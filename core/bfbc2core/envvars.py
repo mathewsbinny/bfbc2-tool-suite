@@ -96,6 +96,11 @@ VARIABLES: dict[str, tuple[str, str]] = {
     'BFBC2_BFO_ROOT': ('paths', "the battlefield-opfor checkout spec/trace.py resolves `bfo:` citations in (its "
                        "docs\\ knowledge base; default: beside the suite)"),
     'BFBC2_DECOMP_DB': ('paths', "the private decompiled database of BFBC2Game.exe (tools/decomp) and OPFOR's private research spec/trace.py's `private:` citations resolve in (default battlefield-decomp-work\\bfbc2-decomp beside or above the suite; round DOC1)"),
+    'BFBC2_EXE': ('paths', "the BFBC2Game.exe build 795745 spec/probes/patch_sites.py checks the patch-site table's bytes "
+                  "and import slots against (default: --exe, else the game copy, else battlefield-opfor's "
+                  "engine\\frostbite.bin beside the suite; round HK0)"),
+    'BFBC2_ROUNDS_ROOT': ('paths', "the rounds folder tasks/build.py next / stale reads the build slots and worktrees "
+                          "from (default: the _rounds folder beside the suite; round HARN1)"),
     'BFBC2_GHIDRA': ('paths', 'the Ghidra install tools/decomp/run_dc.py runs headless (default C:\\Tools\\ghidra_12.1.4_PUBLIC)'),
     'OPFOR_TOOLKIT': ('paths', "the folder holding the suite as Project OPFOR sees it (OPFOR's opforcore.paths)"),
     'OPFOR_GAME': ('paths', "a game folder for levelwrite's export tests (default: OPFOR's game copy)"),

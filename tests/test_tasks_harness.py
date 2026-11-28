@@ -5,16 +5,19 @@ or repositories is read or written.
   python tests\test_tasks_harness.py
 """
 import contextlib
+import importlib
 import io
 import os
 import subprocess
 import sys
 import tempfile
 import time
+from typing import Any
 
 SUITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(SUITE, 'tasks'))
-import build  # noqa: E402
+# tasks/build.py, typed Any: to mypy a bare `import build` names another `build` module
+build: Any = importlib.import_module('build')
 
 REGISTRY = '''[meta]
 schema = 1
