@@ -1,0 +1,323 @@
+# The patch-site table: ww2 (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "ww2.bf1943.restrict_call"
+address = 0x0081ADA8
+length = 5
+kind = "call_redirect"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x0081AC70
+function_size = 491
+at_start = false
+dc0 = "confirmed"
+original_note = "E8 F3 29 FD FF (call 0x007ED7A0)"
+patch = "E8 <rel32 = detour_restrict_input - 0x0081ADAD>"
+purpose = "After BFBC2's input restrictions run, sets the WW2 entry inputs of the local player's vehicle: tank horn (EIA 35 on H, Sherman / Chi-Ha), landing gear (EIA 36 on G, Corsair / Zero), LCVP throttle release request, air-raid bunker auto-fire (EIA 8)."
+convention = "callee 0x7ED7A0 is thiscall(ecx = ClientPlayer), no stack args, plain ret (checked: ret at 0x7ED828); the detour is fastcall(ecx, edx) with no stack args and returns with plain ret - matches"
+preserve = "ebx/esi/edi/ebp (Rust preserves them); the caller reloads ecx at 0x81ADAD and uses no eax/edx from the call - yes"
+callers = "the client input frame 0x81AC70 (2 callers per DC0: 0x81AE60, 0x8219E0); the redirect only changes this one call site"
+gate = "always installed; acts only when the Pacific War era is active (is_pacific_active)"
+rules = [
+  "MOD-WW2-1",
+  "MOD-IN-1",
+  "MOD-CNT-1",
+  "SET-GS-4",
+]
+code = "crates/opfor-host/src/bf1943.rs:602"
+opfor = "src/dll/inputframe.cpp (same address, same bytes, same rel32 construction) + horn.cpp / gear.cpp / boatrelease.cpp handlers: same behaviour, differs in robustness and configuration (see issues)"
+root_cause = "engine"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "Game-memory reads (player+0xC68 entity, entity+0x0C data, data+0x210 NameSid string, data+0x208 HUD type) are unguarded; OPFOR wraps each in __try / GuardEnter, and the host already has levelfix::seh for the same purpose - a dangling vehicle pointer during a vehicle's destruction crashes the client thread.",
+  "When the controlled entity has no readable NameSid (controlled_entity_sid returns None) the whole handler returns before the bunker auto-fire tick, so a bunker whose data has a null NameSid would never auto-fire; OPFOR's bunker handler reads the HUD type independently of the NameSid.",
+  "OPFOR's ini switches are gone: [gamemode] tank_horn / landing_gear / boat_release / repair_stations and [input] horn_key / gear_key - the keys are hard-coded H and G and nothing can be turned off.",
+  "Ground-probe request is not cleared when the handler returns early (no entity / no sid), so the server keeps casting at the last plane position until the player next controls a non-plane entity (harmless cost, stale telemetry).",
+]
+added = "2026-11-26 68d3323 (initial workspace port)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-restrict_call"
+
+[[site]]
+id = "ww2.bf1943.spawner_update_slot"
+address = 0x01429784
+length = 4
+kind = "vtable_slot"
+family = "ww2"
+status = "applied"
+era = "all"
+holds = 0x0072BCA0
+original_note = "A0 BC 72 00 (0x0072BCA0, ServerVehicleSpawnEntity vtable 0x14296D0 slot 45)"
+patch = "address of detour_spawner_update (written only when the slot holds 0x72BCA0)"
+purpose = "BF1943 LCVP cradle release: the spawner standing at the requesting boat's position raises OnOccupantInputTriggered (0x1002950) on itself."
+convention = "thiscall(ecx = spawner, const float* dt), ret 4 (checked at 0x72BCF9); detour fastcall(ecx, edx, dt) pops 4 - matches"
+preserve = "calls 0x72BCA0 first, then the release logic - yes"
+callers = "virtual: the server's per-frame entity update via vtable 0x14296D0 (the only reference to 0x72BCA0 in the image is this slot)"
+gate = "always installed; only acts when a client LCVP request is pending (set only in Pacific War)"
+rules = [
+  "MOD-WW2-1",
+]
+code = "crates/opfor-host/src/bf1943.rs:614"
+opfor = "src/dll/boatrelease.cpp: same slot, same 0x72BCA0 pre-check (answer: yes, ours checks the slot holds 0x72BCA0 before writing, bf1943.rs:615), same match radius 4 m and 2 s request window; differs: no [gamemode] boat_release switch, no log when a request expires, write via write_code (VirtualProtect RWX then restore) instead of OPFOR's data PatchWrite"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Unguarded engine calls (transform 0x610A20 on the spawner, raise 0x1002950); OPFOR guards both with __try.",
+  "No ini switch (OPFOR [gamemode] boat_release).",
+]
+code_literal = false
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-spawner_update_slot"
+
+[[site]]
+id = "ww2.bf1943.repair_handler"
+address = 0x00729C90
+length = 6
+kind = "detour"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x00729C90
+function_size = 225
+function_name = "ServerDamageAreaTriggerEntity event handler (DC0 class name only)"
+at_start = true
+dc0 = "confirmed"
+original = "56 57 8B 7C 24 0C"
+patch = "E9 <rel32 to detour_repair_handler> + 1 x 90"
+purpose = "Keeps the per-station team (Team1/Team2/TeamNeutral) and Allow:<NameSid> events the level sends a repair station; reset on DamageArea."
+convention = "thiscall(ecx = trigger, event*), ret 4 (checked: ret 4 at 0x729D51/62/71); detour fastcall(ecx, edx, event) - matches; trampoline bytes have no relative branch"
+preserve = "records the event then calls the trampoline with the same args - yes"
+callers = "0 direct callers per DC0; referenced only by the ServerDamageAreaTriggerEntity vtable entry at 0x14285F0"
+gate = "always installed; records only when Pacific War is active and the trigger's DamagePerSecond (data+0x94) < 0"
+rules = [
+  "MOD-WW2-1",
+]
+code = "crates/opfor-host/src/bf1943.rs:626"
+opfor = "src/dll/repair.cpp: same address, bytes, hash rule and 8-entry allowed list; differs: ours additionally requires is_pacific_active, no log lines, no [gamemode] repair_stations switch"
+root_cause = "engine"
+better_hook = "vtable slot 0x14285F0 (the only reference to 0x729C90): a slot write with a 'holds 0x729C90' check would avoid the trampoline; equivalent in effect"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Event read (event+0x0C) and station_dps reads are unguarded (OPFOR uses __try); low risk since the engine passes live objects.",
+  "STATIONS map is keyed by trigger address and never cleared between levels; a reused address inherits a stale team until its DamageArea reset event (OPFOR has the same behaviour).",
+]
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-repair_handler"
+
+[[site]]
+id = "ww2.bf1943.repair_area_call"
+address = 0x007283CB
+length = 5
+kind = "call_redirect"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x00728260
+function_size = 747
+at_start = false
+dc0 = "confirmed"
+original_note = "E8 80 8B FB FF (call 0x006E0F50)"
+patch = "E8 <rel32 = thunk - 0x007283D0>; thunk: push [esp+20h]; push esi; push [esp+10h]; push [esp+10h]; mov eax, station_area_test; call eax; add esp,10h; ret"
+purpose = "Wraps the area test so a repair station says no to a vehicle of the wrong team or not in its allowed list."
+convention = "callee 0x6E0F50 is cdecl bool(pos, area), plain ret, caller cleans (add esp,8 at 0x7283D0) - the thunk is cdecl with plain ret and returns the bool in al - matches. At the call: [esp+4] pos, [esp+8] area, esi = vehicle entity, [esp+20h] = the trigger saved by 0x728260 at [esp+14h] (0x72827C) before the two pushes"
+preserve = "eax clobbered (return value anyway), ecx/edx caller-saved; esi/edi/ebx/ebp preserved by Rust - yes"
+callers = "0x728260 (the damage-area apply loop) is called by 0x729BE0 (per-frame update) and 0x729C90"
+gate = "always installed; filters only Pacific War triggers with DamagePerSecond < 0"
+rules = [
+  "MOD-WW2-1",
+  "MOD-CNT-1",
+]
+code = "crates/opfor-host/src/bf1943.rs:624"
+opfor = "src/dll/repair.cpp AreaTestThunk: same stack offsets and argument order; ours loads the target with mov eax + call eax instead of a direct call - equivalent"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "station_area_test reads entity+0x40 team and the NameSid string unguarded (OPFOR VehicleInfo is __try-guarded and filters non-printable characters).",
+]
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-repair_area_call"
+
+[[site]]
+id = "ww2.bf1943.ai_update"
+address = 0x0059E190
+length = 7
+kind = "detour"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x0059E190
+function_size = 180
+function_name = "AI_per_frame_update"
+at_start = true
+dc0 = "confirmed"
+original = "56 8B F1 80 7E 18 00"
+patch = "E9 <rel32 to detour_ai_update> + 2 x 90"
+purpose = "Server-thread sphere cast straight down (0xB145C0 via [0x189037C]+0x130) for the landing gear's 60 m height limit."
+convention = "thiscall(ecx = AI system, dt), ret 4 (checked 0x59E241); detour fastcall(ecx, edx, u32) - matches; trampoline bytes have no relative branch (the jne follows at 0x59E197)"
+preserve = "original first, then the probe - yes"
+callers = "1 caller per DC0: 0x53ECE0 (server frame)"
+gate = "always installed; casts only while the client asks for a height (a Corsair / Zero is controlled)"
+rules = [
+  "MOD-WW2-1",
+  "BOT-CTL-5",
+  "BOT-RT-2",
+]
+code = "crates/opfor-host/src/bf1943.rs:672"
+opfor = "src/dll/gear.cpp: same address, bytes, cast arguments (start 3 m below, radius 0.05, length 1600, 0.5 s freshness); differs: OPFOR guards the cast with __try and logs a fault / missing helper once, and falls back to a probe observer when [debug] probes holds the address (bfo has no generic probe table, so no conflict today)"
+root_cause = "engine"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "The sphere cast and the [0x189037C]+0x130 holder reads are unguarded; OPFOR wraps them in __try because the helper can be torn down during level unload - a fault here kills the server thread.",
+  "Relies on the AI update running every frame; on a level with AI inactive the gear has no height limit (same as OPFOR, which documents it).",
+]
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-ai_update"
+
+[[site]]
+id = "ww2.bf1943.engine_calls"
+address = 0x00612A00
+kind = "engine_call"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x00612A00
+function_size = 140
+at_start = true
+dc0 = "confirmed"
+purpose = "Engine functions the WW2 hooks call: entry-input setter, entity transform, event raise, physics sphere cast, damage-area test."
+convention = "0x612A00 thiscall(state, eia, on) ret 8; 0x610A20 thiscall(entity) -> matrix, plain ret; 0x1002950 thiscall(entity, hash, 0, 1) ret 0xC; 0xB145C0 thiscall(holder, start, dir, radius, length, hitPos, hitNormal) ret 0x18; 0x6E0F50 cdecl(pos, area) - all match the Rust fn types"
+preserve = "n/a"
+callers = "called from detour_restrict_input, detour_spawner_update, detour_ai_update, station_area_test"
+gate = "as the hooks"
+rules = [
+  "MOD-WW2-1",
+]
+code = "crates/opfor-host/src/bf1943.rs:19-49"
+opfor = "same addresses in inputframe.cpp / gear.cpp / boatrelease.cpp / repair.cpp"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "DC0 names 0x612A00 'spec_any_direct_AI' - misleading for the entry-input setter; worth a DC0 rename (not a code bug).",
+]
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-engine_calls"
+
+[[site]]
+id = "ww2.airraid.type_map_build"
+address = 0x004872C0
+length = 9
+kind = "detour"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x004872C0
+function_size = 208
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F8 83 EC 2C"
+patch = "E9 <rel32 to detour_type_map_build> + 4 x 90"
+purpose = "Registers BF1943-only classes TeamVehicleProjectileEntityData (+ server creator with spawn slot 58 / update slot 43 replaced), AirRaidEffectsData and ScorePartComponentData (+ server and client part creators) before the type-name map and isKindOf ranges are built."
+convention = "no register or stack arguments (ecx is loaded before use at 0x4872EF; ebx/esi/edi saved), plain ret; detour extern C fn() -> i32 - matches; trampoline bytes have no relative branch"
+preserve = "registers the three classes once, then runs the original - yes"
+callers = "1 caller per DC0: 0x56EDE0 (start-up)"
+gate = "always (every era; the classes are inert unless a level names them)"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/airraid.rs:921"
+opfor = "OPFOR branch ww2/air-raid (not merged to OPFOR main) src/dll/airraid.cpp InstallAirRaidEarly: same address, bytes, class records, offsets, vtable copies and the 0x711460 / 0x723E80 slot pre-check; the projectile lifecycle (update / spawn / release listener) is a line-for-line port of airraid_rules Step"
+root_cause = "engine"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "No spec rule cites 0x4872C0 or the air-raid lifecycle (decomp --info lists none); the address facts live only in airraid.rs / the OPFOR branch comments.",
+  "BF1943 fidelity gaps shared with the OPFOR branch: the TimeToLive message (0x13 kind 0x10) is never posted, kStopWatching is not acted on, and ownerHasSoldier / vehicleAlive / vehicleUnspawnable are assumed true instead of read; ScorePartComponentData's Score is registered but nothing awards it (BF1943 0x822EC090 behaviour not hooked).",
+  "LIVE_SLOTS / CARRIER_SLOTS are static mut touched from the server update and the message listener without a lock (same as OPFOR).",
+]
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-airraid-type_map_build"
+
+[[site]]
+id = "ww2.airraid.minimap_selector"
+address = 0x0090A920
+length = 6
+kind = "detour"
+family = "ww2"
+status = "applied"
+era = "all"
+function = 0x0090A920
+function_size = 743
+at_start = true
+dc0 = "confirmed"
+original = "51 53 8B 5C 24 0C"
+patch = "E9 <rel32 to detour_minimap_selector> + 1 x 90"
+purpose = "BF1943 minimap icons for the raid bombers (UAV groups 0x76+, always visible) and bunker (Airplane groups 0x7C+)."
+convention = "thiscall(ecx = hud, entity, int* icon, bool* a3, bool* a4) returning bool in al, ret 0x10 (checked); detour fastcall with 4 stack args - matches; team test 0x8FF9E0 thiscall with 5 stack args ret 0x14 - matches"
+preserve = "falls through to the trampoline for other types - yes"
+callers = "1 caller per DC0: 0x938B30 (the minimap's vehicle list)"
+gate = "always installed; overrides only on Pacific War for HUD types 6 (bombers) and 7 (bunker)"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/airraid.rs:933"
+opfor = "OPFOR branch ww2/air-raid airraid.cpp MinimapSelectorDetour: same (address, bytes, team-test argument order, icon arithmetic, a3/a4 for type 6)"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "No spec rule cites 0x90A920 / 0x8FF9E0.",
+  "The entity's data-slot virtual call and +0x208 read are unguarded (same as OPFOR).",
+]
+added = "2026-11-26 68d3323"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-airraid-minimap_selector"
+
+[[site]]
+id = "ww2.voprobe.vo_raise"
+address = 0x00637770
+length = 6
+kind = "detour"
+family = "ww2"
+status = "applied"
+era = "dev"
+function = 0x00637770
+function_size = 878
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to detour_raise> + 1 x 90"
+purpose = "BF1943 multikill call-out: after [vo] multikill_count (3) client-side ETSoldierKilled raises by one inflictor within multikill_window_ms (5000), raises ETGold, which only the WW2 trigger sets answer."
+convention = "thiscall(ecx = VO system, type, inflictor, victim, const float* pos, mode), ret 0x14 (checked); detour fastcall with 5 stack args - matches; trampoline has no relative branch"
+preserve = "original first, then an extra ETGold (40) raise - yes"
+callers = "13 callers per DC0 (AI forwarder 0x57D380, kill scoring 0x86C070, round end 0x67E3F0, capture point 0x8C7190, ticket counter 0x8E9AF0, the client kill raise in 0x800F47 at 0x8012C3 ...)"
+gate = "always (multikill carrier); the probe log only with [debug] vo_probe"
+rules = [
+  "MOD-WW2-1",
+  "SND-EVT-2",
+]
+code = "crates/opfor-host/src/voprobe.rs:222"
+opfor = "src/dll/voprobe.cpp RaiseDetour: same address and bytes; differs in how the client kill raise is recognised - OPFOR tests the return address 0x8012C8, ours tests vo == [0x1571408]; the only immediate 'push 0x11' raise is at 0x8012C3 and its VO pointer is [0x15713D8 singleton]+0x30 = 0x1571408, so equivalent today, but ours would also count a type-0x11 raise passed in a register to the client system"
+root_cause = "engine"
+better_hook = "the call site 0x8012C3 (redirect one call) would scope it exactly to the client kill raise instead of every VO event"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Fires on every era (no Pacific check) - harmless since stock trigger sets do not answer ETGold, same as OPFOR.",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-voprobe-vo_raise"

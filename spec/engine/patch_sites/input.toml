@@ -1,0 +1,182 @@
+# The patch-site table: input (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "in.prompts.platform_push"
+address = 0x0095B7D4
+length = 4
+kind = "byte_patch"
+family = "input"
+status = "applied"
+era = "all"
+function = 0x0095A1B0
+function_size = 14243
+function_name = "spec_manager_s_generic_getter (UI manager generic extern getter)"
+at_start = false
+dc0 = "confirmed"
+original_note = "70 B6 40 01 (imm32 of push 0x140B670 'Win32' at 0x95B7D3)"
+patch = "the address of a host static string 'Win32' / 'Xenon' / 'PS3'"
+purpose = "extern.platform answers the active input device so the Flash button art picks Xbox / PlayStation frames."
+convention = "mid-function immediate; the next instruction call 0xF7C5C0 copies the string into an Apt string (so the buffer only has to live for that call)"
+preserve = "n/a (data operand)"
+callers = "getter 0x95A1B0: 2 callers (main menu extern getter 0x76EC30, HUD getter 0x777B30); the 'platform' case"
+gate = "always (no ini: OPFOR has [input] prompts=auto)"
+rules = [
+  "MOD-IN-1",
+]
+code = "crates/opfor-host/src/prompts.rs:36"
+opfor = "src/dll/prompts.cpp:47-63 / 169-194 - Win32 <-> Xenon only; bfo adds PS3"
+root_cause = "n/a"
+better_hook = "Write the immediate ONCE to point at a host-owned static 8-byte buffer and change the buffer's contents (or keep three static strings and swap a data pointer read by a tiny hook) - no code writes after start-up."
+verdict = "replace"
+confidence = "high"
+issues = [
+  "The first write happens at install (fine), but the same code bytes are rewritten again at run time on every device change (see in.prompts.platform_push_runtime).",
+]
+overlaps = [
+  "in.prompts.platform_push_runtime",
+]
+code_literal = false
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-prompts-platform_push"
+
+[[site]]
+id = "in.prompts.platform_push_runtime"
+address = 0x0095B7D4
+length = 4
+kind = "byte_patch"
+family = "input"
+status = "applied"
+era = "all"
+function = 0x0095A1B0
+function_size = 14243
+function_name = "spec_manager_s_generic_getter"
+at_start = false
+dc0 = "confirmed"
+original_note = "(already patched) host string pointer"
+patch = "pointer to 'Win32' / 'Xenon' / 'PS3' chosen per frame"
+purpose = "Switch the button-prompt platform while the game runs."
+convention = "run-time code write from the UI frame (hooks.rs:695 -> prompts::sync_frame)"
+preserve = "n/a"
+callers = "as above"
+gate = "run time, on every input-device change"
+rules = [
+  "MOD-IN-1",
+]
+code = "crates/opfor-host/src/prompts.rs:61"
+opfor = "prompts.cpp: the same run-time rewrite"
+root_cause = "n/a"
+better_hook = "as in.prompts.platform_push"
+verdict = "replace"
+confidence = "medium"
+issues = [
+  "Run-time code patching (VirtualProtect + write + FlushInstructionCache) on each device flip; safe only while the getter runs on the same thread as sync_frame - a data buffer removes the question.",
+  "sync_frame also calls padaimer::set_pad_active(pad, 1.0, 1.0): the joystick sensitivity (Sensitivity3/4/5, the console formula OPFOR applies) is never passed, so the console aimer speeds ignore the player's sliders.",
+  "set_pad_active uses try_lock and silently drops the switch when the padaimer scan thread holds the lock; LAST_DEVICE is already updated, so the aimer stays in the wrong tuning until the next device change.",
+  "'PS3' as a platform value: no evidence the PC movies have PS3 button frames (OPFOR only ever used Xenon); unverified.",
+]
+overlaps = [
+  "in.prompts.platform_push",
+]
+code_literal = false
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-prompts-platform_push_runtime"
+
+[[site]]
+id = "in.padaimer.scan_heap"
+where = "heap (HaloAimerData instances, vtable 0x0145EF10)"
+length = 192
+kind = "scanner"
+family = "input"
+status = "applied"
+era = "console"
+original_note = "PC HaloAimerData values (YawSpeed 50 / 105 at +0xB4, PitchSpeed +0xB8, polynomial +0x84, Suck* +0x50..+0xB0)"
+patch = "console tuning floats written into the live instances while a pad is in use, saved PC values written back on KBM"
+purpose = "Console aim assist / stick curves for pads."
+convention = "background thread 'opfor-padaimer-scan' every 3 s: VirtualQuery walk of all private RW memory, 4-byte stride compare"
+preserve = "restores the exact saved PC values (when the instance still holds what was written)"
+callers = "n/a"
+gate = "config/opfor_console_aimer.ini present (user-imported console data)"
+rules = [
+  "INP-TUNE-1",
+  "SOLD-AIM-1",
+  "MOD-IN-1",
+]
+code = "crates/opfor-host/src/padaimer.rs:276"
+opfor = "src/dll/padaimer.cpp - same heap scan (OPFOR's design, ported)"
+root_cause = "n/a"
+better_hook = "Pointer walk instead of the scan (DC0 + exe): the client soldier's weapon component (this of 0x8AC980, reached each frame 0x81AC70 -> 0x805E20 -> 0x8AC980) -> current weapon W = (S+0x260)[index], index from 0x6CE960 on S+0x248 (S+0x24C when S+0x114 bit 0 is set), bounds S+0x264 (see 0x882640) -> aiming simulation A = W+0x2C (getter 0x7EFCA0) -> HaloAimerData = *(A+0x20) (the runtime halo aimer at A+0x20 holds its data at +0; same object as *(*(A)+0x78), SoldierAimingSimulationData.HaloAimer, typeinfo.json offset 120); confirm *(ptr) == 0x0145EF10. The aimer math 0x626540 (callers 0x629E10, 0x62A080 <- 0x8AC4E0) reads exactly these fields (+0x6C, +0x70, +0xA4, +0xB4, +0xB8, +0xBC, +0xBD). The 7 instances are shared data (SoldierWeaponData+0x9C -> +0x78), so walking every weapon in S's weapon array (S+0x260..+0x264) reaches the ones in use; re-walk on spawn / weapon switch, no thread. Reaching S from a global was not finished in this audit (the local client soldier's owner chain above 0x81AC70). Note: the joystick yaw / pitch SCALE (setters 0x7CC820 / 0x7CC840 = vtable 0x142F418 slots +0x4C / +0x50, written by the apply method 0x7C4790 = slot +0x44 from Sensitivity3/4/5 via 0x80D0C0) lives in a different object: the client player input (vtable 0x142F418, size 0xBC, ctor 0x7CC7C0, created by 0x596C50 into owner+4), whose +0xB4 / +0xB8 multiply the global pad 0x150A470's stick values (0x150A4DC / 0x150A4E0) in the client input 0x7D2480 right after the pad update call at 0x7D2504. It is not the HaloAimerData owner; the same +0xB4/+0xB8 offsets are a coincidence."
+verdict = "replace"
+confidence = "medium"
+issues = [
+  "The scanner reads memory on another thread with VirtualQuery-then-dereference; a region freed between the query and the read faults, and the host has no SEH - an access violation in the scan thread kills the game.",
+  "Identity check is loose: any object with a vtable in 0x401000-0x1C50000 and the PC values matches; the real HaloAimerData vtable is 0x0145EF10 (stored by its constructors 0x139F0F0 / 0x139FAD0 / 0x13A0FB0) and could be compared exactly.",
+  "After a rescan (a level change moves the instances) console_on is forced false while the pad is still in use, and nothing re-applies the console tuning until prompts sees a device change - the pad plays with PC speeds (30x too fast) after the first level change.",
+  "write_tuning from the scan thread races the game thread's reads of the same floats (benign tearing only, 4-byte aligned).",
+]
+added = "2026-11-27 911dea4 (port runtime features)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-padaimer-scan_heap"
+
+[[site]]
+id = "in.controller.raw_input"
+where = "host code (no exe address)"
+kind = "probe"
+family = "input"
+status = "applied"
+era = "all"
+purpose = "Detects Sony pads (VID 054C) for PlayStation prompts and translates their USB HID report 0x01 into an XInput-style state."
+convention = "WM_INPUT handler on the game window (dx_overlay.rs registers RawInput usage 1/4, 1/5 with RIDEV_INPUTSINK)"
+preserve = "n/a"
+callers = "dx_overlay.rs:1024"
+gate = "always"
+rules = [
+  "INP-PAD-1",
+]
+code = "crates/opfor-host/src/controller.rs:298"
+opfor = "absent (OPFOR has XInput only)"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "RidDeviceInfo is declared 40 bytes (4+4+16+16) but RID_DEVICE_INFO is 32 on x86 (union = the 24-byte keyboard member); cbSize = 40 makes GetRawInputDeviceInfoW(RIDI_DEVICEINFO) fail its size check, so Sony detection (and the whole translation) likely never triggers.",
+  "SONY_STATE is never cleared: after the pad is unplugged poll_sony_xinput keeps returning the last report (stuck sticks / buttons wherever it is consumed).",
+  "Only USB report 0x01 is parsed; Bluetooth DS4 (0x11) / DualSense (0x31) reports are ignored; DS3 is listed but not parsed.",
+  "The translated state reaches the exe only through the XInputGetState import override, which the exe's live code does not call (see in.imports.xinputgetstate): in game the Sony pad is still read through DirectInput's generic profile; the translation feeds ui_state device detection only.",
+]
+added = "2026-11-27 0838b42"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-controller-raw_input"
+
+[[site]]
+id = "in.imports.xinputgetstate"
+address = 0x01405A5C
+length = 4
+kind = "iat"
+family = "input"
+status = "applied"
+era = "all"
+import = "XINPUT1_3.dll!#2 XInputGetState (by ordinal, matched through resolve_ordinal_override)"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "fall back to the translated Sony HID state when no XInput pad is on slot 0"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/imports.rs:124"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "The exe reads XINPUT1_3 only from the console XInput device (IAT reads at 0xE42CE2-0xE42CEE) whose constructor 0x7D6890 has no caller (INP-PAD-1); the PC pad path is DirectInput (0x7CC4A0). The override is effectively dead for the game; bfo's own ui_state loads xinput directly.",
+  "ORIG is a OnceLock set from whichever xinput DLL resolves first; fine.",
+]
+added = "2026-11-27 0838b42"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-imports-xinputgetstate"

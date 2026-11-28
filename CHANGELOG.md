@@ -28,6 +28,16 @@ landed on `main`.
 
 ## [Unreleased]
 
+### Added
+
+- **The patch-site table** (round HK0; spec MOD-SITE-1 - 4, MOD-FIX-2, MOD-BFO-1): `spec/engine/patch_sites/*.toml`,
+  one record per site where battlefield-opfor's host or Project OPFOR's module changes BFBC2Game.exe build 795745
+  (471 records: address, DC0's containing function, original bytes, patch, convention, gate, owning rules, code
+  location, root cause, audit verdict, trail link). `spec/probes/patch_sites.py --check` checks the table, and with
+  the executable, DC0's index or `--bfo <checkout>` the bytes and import slots, the function boundaries and the
+  host's code locations; `--rust <file>` emits the applied sites as a Rust table. Quick tiers `spec-patch-sites`
+  and `patch-sites-tool` (`tests/test_patch_sites.py`, synthetic input).
+
 ## [0.37.0] - 2026-11-27
 
 Round OR15 makes the install ledger one implementation (audit AU5-ARC-3): `bfbc2core.gameledger`'s Python twin is

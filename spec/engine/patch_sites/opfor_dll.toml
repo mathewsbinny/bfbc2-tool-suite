@@ -1,0 +1,806 @@
+# The patch-site table: opfor dll (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "dll.gamemode.set_game_mod"
+address = 0x0075FCB0
+length = 8
+kind = "detour"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 55 8B 6C 24 14"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "SetGameMod (era switch) (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:333"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-set_game_mod"
+
+[[site]]
+id = "dll.gamemode.mod_switch_gate"
+address = 0x0075FCC9
+length = 2
+kind = "byte_patch"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = false
+dc0 = "confirmed"
+original_note = "75 16 -> EB 23"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "jne -> jmp in SetGameMod (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:305"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-mod_switch_gate"
+
+[[site]]
+id = "dll.gamemode.nam_redeem_event"
+address = 0x0075FE35
+length = 2
+kind = "byte_patch"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = false
+dc0 = "confirmed"
+original_note = "75 10 -> EB 10"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "skip the Vietnam redeem event (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:306"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_redeem_event"
+
+[[site]]
+id = "dll.gamemode.nam_label_pushes"
+address = 0x0075FDB7
+length = 10
+kind = "byte_patch"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = false
+dc0 = "confirmed"
+original = "68 74 B2 42 01 68 6C B2 42 01"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "era label pushes (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:321"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_label_pushes"
+
+[[site]]
+id = "dll.gamemode.transport_select"
+address = 0x0054AF2C
+length = 8
+kind = "byte_patch"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0054AEE0
+function_size = 207
+function_name = "spec_createClient"
+at_start = false
+dc0 = "confirmed"
+original_note = "84 DB 74 04 33 ED EB 0E (22 bytes compared)"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "transport select in spec_createClient (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:295"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-transport_select"
+
+[[site]]
+id = "dll.gamemode.menu_extern_getter"
+address = 0x0076EC30
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0076EC30
+function_size = 4415
+function_name = "MenuExternGetter"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC DC 00 00 00"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "main menu extern getter (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:346"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_extern_getter"
+
+[[site]]
+id = "dll.gamemode.min_player_checks"
+address = 0x00865F36
+addresses = [0x00865F36, 0x0086FD12, 0x00842E6A, 0x00842E9A, 0x0083B591]
+length = 4
+kind = "byte_patch"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x00865D70
+function_size = 494
+at_start = false
+dc0 = "confirmed"
+original = "83 F8 04 73"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "offline scoring with < 4 players (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:365"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-min_player_checks"
+
+[[site]]
+id = "dll.gamemode.parse_game_mod"
+address = 0x008FF330
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x008FF330
+function_size = 49
+function_name = "ParseGameMod"
+at_start = true
+dc0 = "confirmed"
+original = "56 8B 74 24 08 56"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "startup mode override (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:373"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-parse_game_mod"
+
+[[site]]
+id = "dll.gamemode.menu_config_pick"
+address = 0x0075AEA1
+length = 22
+kind = "byte_patch"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0075AE80
+function_size = 275
+at_start = false
+dc0 = "confirmed"
+original_note = "push imm at +18 (0x75AEB3) replaced"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "menu config pick (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:388"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_config_pick"
+
+[[site]]
+id = "dll.gamemode.ui_flags"
+address = 0x0092A160
+length = 10
+kind = "detour"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0092A160
+function_size = 761
+function_name = "UiFlags"
+at_start = true
+dc0 = "confirmed"
+original = "56 8B F1 80 BE 2A 3F 0C 00 00"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "UI flag update (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:400"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-ui_flags"
+
+[[site]]
+id = "dll.gamemode.main_menu_dispatcher"
+address = 0x0077BC10
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "inert"
+era = "all"
+function = 0x0077BC10
+function_size = 7328
+function_name = "main_menu_command_dispatcher"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC 08 0A 00 00"
+patch = "see the host record for the same address (crates/opfor-host/src/hooks.rs bc2_795745 table duplicates every constant)"
+purpose = "main menu command dispatcher (legacy proxy copy)"
+convention = "as the host hook"
+preserve = "n/a here"
+callers = "see sites_raw / host record"
+gate = "only when GetModuleHandleW(NULL) == 0x400000 and SetGameMod's prologue matches: never true under OPFOREngine.exe (base 0x300000)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-dll/src/gamemode.rs:413"
+opfor = "gamemode.cpp equivalents"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-main_menu_dispatcher"
+
+[[site]]
+id = "dll.iat_vfs.createfilea"
+where = "host IAT (OPFOREngine.exe) KERNEL32!CreateFileA"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "CreateFileA"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy VFS"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/iat_vfs.rs:51"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilea"
+
+[[site]]
+id = "dll.iat_vfs.createfilew"
+where = "host IAT KERNEL32!CreateFileW"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "CreateFileW"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy VFS"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/iat_vfs.rs:55"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilew"
+
+[[site]]
+id = "dll.iat_vfs.getfileattributesa"
+where = "host IAT KERNEL32!GetFileAttributesA"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "GetFileAttributesA"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy VFS"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/iat_vfs.rs:59"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesa"
+
+[[site]]
+id = "dll.iat_vfs.getfileattributesw"
+where = "host IAT KERNEL32!GetFileAttributesW"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "GetFileAttributesW"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy VFS"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/iat_vfs.rs:63"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesw"
+
+[[site]]
+id = "dll.iat_vfs.getfileattributesexw"
+where = "host IAT KERNEL32!GetFileAttributesExW"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "GetFileAttributesExW"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy VFS"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/iat_vfs.rs:67"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesexw"
+
+[[site]]
+id = "dll.net_guard.connect"
+where = "WS2_32!connect (by name)"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "connect"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:112"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-connect"
+
+[[site]]
+id = "dll.net_guard.sendto"
+where = "WS2_32!sendto"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "sendto"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:116"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-sendto"
+
+[[site]]
+id = "dll.net_guard.bind"
+where = "WS2_32!bind"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "bind"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:120"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-bind"
+
+[[site]]
+id = "dll.net_guard.gethostbyname"
+where = "WS2_32!gethostbyname"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "gethostbyname"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:124"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-gethostbyname"
+
+[[site]]
+id = "dll.net_guard.getaddrinfo"
+where = "WS2_32!getaddrinfo"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "getaddrinfo"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:128"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-getaddrinfo"
+
+[[site]]
+id = "dll.net_guard.winhttpconnect"
+where = "WINHTTP!WinHttpConnect"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "WinHttpConnect"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:132"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpconnect"
+
+[[site]]
+id = "dll.net_guard.winhttpsendrequest"
+where = "WINHTTP!WinHttpSendRequest"
+length = 4
+kind = "iat"
+family = "network"
+status = "inert"
+era = "all"
+import = "WinHttpSendRequest"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy net guard"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/net_guard.rs:135"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpsendrequest"
+
+[[site]]
+id = "dll.window_brand.createwindowexa"
+where = "host IAT USER32!CreateWindowExA"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "CreateWindowExA"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy branding"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/window_brand.rs:71"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own CreateWindowEx import, so the host's branding hook (which calls win32::CreateWindowExA) is branded twice, and any host-created top-level window (overlay, dialogs) gets the proxy's title/icon.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexa"
+
+[[site]]
+id = "dll.window_brand.createwindowexw"
+where = "host IAT USER32!CreateWindowExW"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "CreateWindowExW"
+patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
+purpose = "legacy proxy branding"
+convention = "stdcall"
+preserve = "n/a"
+callers = "OPFOREngine.exe's own calls"
+gate = "always (DllMain of engine/dinput8.dll)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-dll/src/window_brand.rs:75"
+opfor = "the C++ proxy patched the game exe (the proxy WAS the game's dinput8)"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "LIVE BUG: patches OPFOREngine.exe's own CreateWindowEx import, so the host's branding hook (which calls win32::CreateWindowExA) is branded twice, and any host-created top-level window (overlay, dialogs) gets the proxy's title/icon.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexw"

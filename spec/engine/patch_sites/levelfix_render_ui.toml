@@ -1,0 +1,499 @@
+# The patch-site table: levelfix render ui (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "lf.render.ps_bind"
+address = 0x009BC68E
+length = 5
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "all"
+function = 0x009BC230
+function_size = 1429
+function_name = "spec_state_flush"
+at_start = false
+dc0 = "confirmed"
+original = "8B 17 8B 52 20"
+patch = "E9 <rel32 to ps_bind_entry>"
+purpose = "Before PSSetShaderResources, empties each slot in the dirty range whose view is not a live Direct3D (or RenderDoc) view."
+convention = "mid-function in the state flush 0x9BC230 (ebx = state cache, edi = context, esi = program record); entry pushad/pushfd, calls opfor_check_views(ebx, 0x144, 0x214, 0x21C), restores, jumps to the trampoline"
+preserve = "yes: all registers and flags restored; trampoline (mov edx,[edi] / mov edx,[edx+0x20]) has no relative branch and is executed"
+callers = "1 (0x9CEF10): every draw's state flush (hot path, render thread)"
+gate = "always (every era, as OPFOR)"
+rules = [
+  "MOD-FIX-1",
+  "RNDR-CRASH-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:308"
+opfor = "levelfix.cpp PsBindEntry / VsBindEntry + CheckViews (kPsBind 0x9BC68E / kVsBind 0x9BC661): same hook; differs (OPFOR logs each distinct draw with program guid, empty slots and the texture names, srvcheck_rules.h; checks QueryInterface lies in the same d3d module; SEH instead of IsBadReadPtr)"
+root_cause = "data"
+converter_fix = "WW2 / console shader DB staging (wake_install / the suite's bc2_install shader-DB step): check every program's texture records against the level's and the common bundles' textures, using program_lookup.py's guid map; fix or re-point the entries"
+better_hook = "where the program's texture records become slot values (OPFOR notes 0x9B5CA0 reads the blocks): substitute a default texture for the 0xFFFFFFFF handle once, instead of a per-draw scan"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "Regression from OPFOR: the per-draw report (program guid, empty slots, the texture each parameter block names; srvcheck_rules.h) was not ported, so the data fault can no longer be traced.",
+  "view_looks_live accepts any vtable inside the first d3d1x module seen and skips OPFOR's check that QueryInterface lies in the same module; a freed view whose memory was reused by another D3D object passes.",
+  "IsBadReadPtr on every bound view of every flush in every era; when the probe faults, the host VEH (registered first) logs it as a CRASH line.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-ps_bind"
+
+[[site]]
+id = "lf.render.vs_bind"
+address = 0x009BC661
+length = 5
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "all"
+function = 0x009BC230
+function_size = 1429
+function_name = "spec_state_flush"
+at_start = false
+dc0 = "confirmed"
+original = "8B 17 8B 52 64"
+patch = "E9 <rel32 to vs_bind_entry>"
+purpose = "As PS_BIND for the vertex shader slots."
+convention = "as PS_BIND (opfor_check_views(ebx, 0xC4, 0x210, 0x218); VSSetShaderResources)"
+preserve = "yes"
+callers = "as PS_BIND"
+gate = "always (every era, as OPFOR)"
+rules = [
+  "MOD-FIX-1",
+  "RNDR-CRASH-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:318"
+opfor = "levelfix.cpp PsBindEntry / VsBindEntry + CheckViews (kPsBind 0x9BC68E / kVsBind 0x9BC661): same hook; differs (OPFOR logs each distinct draw with program guid, empty slots and the texture names, srvcheck_rules.h; checks QueryInterface lies in the same d3d module; SEH instead of IsBadReadPtr)"
+root_cause = "data"
+converter_fix = "WW2 / console shader DB staging (wake_install / the suite's bc2_install shader-DB step): check every program's texture records against the level's and the common bundles' textures, using program_lookup.py's guid map; fix or re-point the entries"
+better_hook = "as PS_BIND"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "As PS_BIND.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-vs_bind"
+
+[[site]]
+id = "lf.render.mesh_model_init"
+address = 0x005D2070
+length = 7
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x005D2070
+function_size = 155
+at_start = true
+dc0 = "confirmed"
+original = "83 7C 24 0C 01 56 57"
+patch = "E9 <rel32 to detour_mesh_model_init> + 2 x 90"
+purpose = "MeshModel init with a null mesh asset: fills the six LOD slots with -1 and returns."
+convention = "thiscall(ecx = MeshModel, asset, a1, a2; ret 0xC); detour fastcall with 3 stack args - matches"
+preserve = "yes: trampoline copies cmp [esp+0xC],1 / push esi / push edi (no relative branch)"
+callers = "3 (0x5D70C0, 0x5D7100, ClientStaticModelEntity 0x8F9070)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:331"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every StaticModelEntityData.Mesh resolves (or the entity is dropped)"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Leaves [this+0] (the mesh resource normally set by 0x459530) and the +0x22..+0x24 flags uninitialised; later users test [this] for null (MESH_SET_LOD_GUARD) and fault on a garbage non-null value.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_model_init"
+
+[[site]]
+id = "lf.render.mesh_model_res_null"
+address = 0x005D20D4
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x005D2070
+function_size = 155
+at_start = false
+dc0 = "confirmed"
+original = "8B 06 8B 48 0C"
+patch = "E9 <rel32 to mesh_model_res_null_entry>"
+purpose = "MeshModel init: an asset whose mesh resource [esi] did not resolve returns early."
+convention = "mid-function in 0x5D2070 (8 bytes of cdecl args still on the stack)"
+preserve = "yes: add esp,8 / pop edi / pop esi / ret 0xC matches the frame"
+callers = "as MESH_MODEL_INIT"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:342"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every converted MeshAsset's mesh resource is staged in a bundle the level loads"
+verdict = "retire"
+confidence = "high"
+issues = []
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_model_res_null"
+
+[[site]]
+id = "lf.render.render_param_guard"
+address = 0x0098BD66
+length = 12
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x0098BCE0
+function_size = 294
+function_name = "spec_draw_record_builder"
+at_start = false
+dc0 = "confirmed"
+original = "8B 44 24 18 0F 10 48 10 0F 10 42 08"
+patch = "E9 <rel32 to render_param_guard_entry> + 7 x 90"
+purpose = "Draw-record builder: a null program (or part) copies zero vectors instead of faulting at 0x98BD6E."
+convention = "mid-function in the draw-record builder 0x98BCE0 (cdecl; edx = [state+8] program, [esp+0x18] mesh part)"
+preserve = "yes for registers: eax reloaded at 0x98BD72; xmm0/xmm1 set to zero when null"
+callers = "1 (0x9C8400)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "RNDR-DRAW-6",
+  "SHDB-LVL-1",
+  "SHDB-LVL-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:353"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): give every mesh part a program for its own layout and its instanced layout (SHDB-LVL-2), as wake_install does for WW2"
+better_hook = "skip the draw (no record) in the caller 0x9C8400 when [state+8] is null, instead of building a record with a null program"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "The record is built with a null program and zero vectors; whatever later reads the program from the record is not protected.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-render_param_guard"
+
+[[site]]
+id = "lf.render.shader_db_lookup_guard"
+address = 0x009C28A9
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+dc0 = "none"
+original = "8B 4E 0C 0B D0"
+patch = "E9 <rel32 to shader_db_lookup_guard_entry>"
+purpose = "Program lookup by key hash: a null table returns \"not found\"."
+convention = "mid-function in a cdecl hash lookup (key, table, flag) starting 0x9C26B0 (3 callers: 0x9C2ADC, 0x9C308C, 0x9C367C)"
+preserve = "yes: skip 0x9C28CE is DICE's own \"not found\" epilogue (returns 0)"
+callers = "3 direct (0x9C2ADC, 0x9C308C, 0x9C367C); DC0 has no function here (region not defined)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:364"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): stage PC databases for every BFBC1 level"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "DC0 has no function at 0x9C28A9 (its start 0x9C26B0 is missing from the database): flagged.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-shader_db_lookup_guard"
+
+[[site]]
+id = "lf.render.postfx_tex_size_guard"
+address = 0x00BDFA30
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00BDDA10
+function_size = 9048
+at_start = false
+dc0 = "confirmed"
+original = "8B 11 8B 42 20"
+patch = "E9 <rel32 to postfx_tex_size_guard_entry>"
+purpose = "Post-process: a null texture gives 0 inverse sizes instead of a crash."
+convention = "mid-function in 0xBDDA10 (9 KB post-process set-up; ecx = ITexture from [esp+0x80])"
+preserve = "yes: null path stores 0 in the 1/width slot [esp+0x10], fldz stands in for 1/height, re-creates the lea ecx,[esp+0x4F0] the next push needs, joins 0xBDFA88"
+callers = "2 (0xBDFD80, 0xBE0680)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:375"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): stage the textures the level's post-process data names"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-postfx_tex_size_guard"
+
+[[site]]
+id = "lf.render.mesh_lod_select_guard"
+address = 0x00975DF0
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00975DF0
+function_size = 206
+at_start = true
+dc0 = "confirmed"
+original = "8B 44 24 04 8B 48 40"
+patch = "E9 <rel32 to mesh_lod_select_guard_entry> + 2 x 90"
+purpose = "LOD select: a null mesh or null LOD settings (+0x58) returns 0xFF (no level)."
+convention = "cdecl(mesh, ..., distance) at the entry; plain ret; result in al"
+preserve = "flow yes"
+callers = "3 (0x5F3670, 0x975F50, 0x975F70)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "RNDR-DRAW-7",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:386"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every mesh set's LodSettings partition is in a bundle the level loads (or re-pointed to DefaultMeshLodSettings)"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "DICE returns 0 for a one-level mesh (count 1) without reading +0x58; the guard returns 0xFF for it when +0x58 is null, hiding a mesh the engine would draw.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_lod_select_guard"
+
+[[site]]
+id = "lf.render.render_bucket_guard"
+address = 0x00970D52
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00970CC0
+function_size = 957
+at_start = false
+dc0 = "confirmed"
+original = "33 F6 39 32 89 74 24 1C"
+patch = "E9 <rel32 to render_bucket_guard_entry> + 3 x 90"
+purpose = "Render bucket walk: a bucket table below 0x10000 or with a null +0x10 is skipped."
+convention = "mid-function in 0x970CC0 (edx = bucket table)"
+preserve = "yes: re-does xor/mov/cmp and leaves the flags for the jbe at CONT 0x970D5A; skip 0x970F66 is DICE's \"empty\" target"
+callers = "1 (0x97E990)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:397"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion)"
+verdict = "retire"
+confidence = "low"
+issues = [
+  "Also skips a table with a non-zero count and null +0x10, which DICE would walk (the meaning of +0x10 is assumed).",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-render_bucket_guard"
+
+[[site]]
+id = "lf.render.mesh_set_lod_guard"
+address = 0x005CA970
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x005CA970
+function_size = 22
+at_start = true
+dc0 = "confirmed"
+original = "8B 01 8B 50 44"
+patch = "E9 <rel32 to mesh_set_lod_guard_entry>"
+purpose = "setLod: a null MeshModel, mesh or +0x44 returns without setting +0x22."
+convention = "thiscall(ecx = MeshModel, 1 arg; ret 4) at the entry"
+preserve = "yes: null path ret 4"
+callers = "8 (ClientSkinnedMesh / Track / Weapon components, 0x8772E0, ...)"
+gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:408"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "As MESH_MODEL_INIT"
+verdict = "retire"
+confidence = "high"
+issues = []
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_set_lod_guard"
+
+[[site]]
+id = "lf.ui.str_eq"
+address = 0x004304D0
+length = 6
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "all"
+function = 0x004304D0
+function_size = 187
+function_name = "spec_OPFOR_s"
+at_start = true
+dc0 = "confirmed"
+original = "8B 4C 24 08 8B C1"
+patch = "E9 <rel32 to detour_str_eq> + 1 x 90"
+purpose = "\"onslaught\" and \"airsuperiority\" compare equal to the \"conquest\" literal (flag HUD, loading text)."
+convention = "cdecl(EaString*, const char*) -> bool; detour cdecl - matches"
+preserve = "yes: trampoline copies mov ecx,[esp+8] / mov eax,ecx (no relative branch)"
+callers = "95 per DC0 (341 direct call sites): the engine's string == C-string compare; the 7 UiManager sites pass the \"conquest\" literal"
+gate = "always (every era; OPFOR installs it only if 0x142ABD8 reads \"conquest\", the Rust does not check)"
+rules = [
+  "GMD-NEW-2",
+  "GMD-SW-1",
+  "MENU-HUD-4",
+  "MOD-FIX-1",
+  "ONS-MODE-1",
+  "ONS-MODE-3",
+]
+code = "crates/opfor-host/src/levelfix/ui.rs:84"
+opfor = "levelfix.cpp StrEqDetour (kStrEq 0x4304D0): same hook; differs (OPFOR gates on the literal and uses __try)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "The Rust does not check that 0x142ABD8 reads \"conquest\" before installing, as OPFOR does.",
+  "Reads the string bytes without fault protection (OPFOR used __try); a dangling EaString faults inside the detour.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-str_eq"
+
+[[site]]
+id = "lf.ui.sp_alloc_guard"
+address = 0x0040A410
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x0040A410
+function_size = 6
+at_start = true
+dc0 = "confirmed"
+original = "8B 01 8B 00 FF E0"
+patch = "E9 <rel32 to sp_alloc_guard_entry> + 1 x 90"
+purpose = "An allocator object pointer outside 0x01000000..0x7FFF0000 allocates from the global heap instead."
+convention = "the allocator thunk (ecx = allocator, jmp [vtable+0]); callers pass (size, alignment), callee pops 8"
+preserve = "flow yes on the good path; the bad path calls 0x420DB0(size) (global operator new, 1468 callers) and ret 8"
+callers = "18 functions per DC0 (46 direct call sites): every EASTL container allocation through an allocator object"
+gate = "era: bfbc1"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/ui.rs:100"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
+better_hook = "none: find the overwrite (the trie / pool corruption root cause) instead"
+verdict = "replace"
+confidence = "high"
+issues = [
+  "The block comes from a different allocator than the one that will free it (through the same garbage allocator pointer or a repaired one): heap corruption later.",
+  "The alignment argument is ignored.",
+  "Any allocator object above 0x7FFF0000 (LAA host) or below 16 MB is called invalid and silently rerouted.",
+  "Blanket guard on a shared helper with 46 call sites.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-sp_alloc_guard"
+
+[[site]]
+id = "lf.seh.seh"
+where = "host code (no exe address)"
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "all"
+purpose = "seh.rs: the host's __try/__except: a fault the filter accepts (all, with no filter) ends the guarded game call and RESUMES after it; a declined fault continues the search. veh_logger: logs access violation, illegal instruction, divide by zero, stack overflow, heap corruption and breakpoint with registers and image return addresses, then CONTINUE_SEARCH (never resumes them); returns CONTINUE_EXECUTION only for the SetThreadName notification 0x406D1388; stays silent while seh::guarded()."
+convention = "levelfix/seh.rs is NOT a vectored handler: it is a frame-based SEH guard (an EXCEPTION_REGISTRATION pushed on fs:[0], handler listed with .safeseh) used by levelfix/diag.rs (seh::call, read_u32, read_cstr). The vectored handler is main.rs:260 veh_logger (AddVectoredExceptionHandler(1, ...), registered first)."
+preserve = "seh::call: saves ebx/esi/edi/ebp, unwinds the frames above with RtlUnwind, resumes after the call with edx = 1; Rust frames between are not dropped (documented)"
+callers = "seh::call / read_u32 / read_cstr: levelfix/diag.rs only (the six OPFOR level-load guards / probes). veh_logger: every exception in the process."
+gate = "always (seh: when a diag guard runs; VEH: installed at host start)"
+rules = [
+  "MOD-FIX-1",
+]
+code = "crates/opfor-host/src/levelfix/seh.rs:150 (call); crates/opfor-host/src/main.rs:130 (veh_logger), :260 (registration)"
+opfor = "levelfix.cpp CrashLogger: AddVectoredExceptionHandler(0, ...) - registered LAST among vectored handlers; GuardEnter/GuardLeave = seh::enter/leave. The Rust VEH differs: registered first."
+root_cause = "n/a"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "veh_logger is registered first (AddVectoredExceptionHandler(1, ...)), so it logs first-chance faults that a frame handler would handle: every IsBadReadPtr / IsBadWritePtr probe that hits bad memory (PS/VS_BIND views, trie / pool / list guards) and any engine or driver __try fault is written as a \"CRASH\" line. OPFOR registers last (0).",
+  "veh_logger formats strings, allocates and appends to opfor_crash.log inside the handler: on 0xC00000FD (stack overflow) there is no stack for that, and on 0xC0000374 or a fault inside the heap with its lock held the allocation can deadlock.",
+  "veh_logger reads 64 stack words and, at 0x49EA77, [edi+4] and its name pointer without fault protection: a fault inside the handler re-enters exception dispatch.",
+  "seh::call resuming after a fault in an engine call abandons any engine lock taken by the unwound frames (engine C++ does not release them on SEH unwind): a later deadlock instead of a crash.",
+  "The brief's \"levelfix/seh.rs vectored exception handler\" is in main.rs, not seh.rs.",
+]
+added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-seh-seh"
+
+[[site]]
+id = "lf.mod.opfor_is_bad_ptrs"
+where = "host code (no exe address)"
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "all"
+purpose = "Pointer plausibility probes for the guards; view_looks_live also identifies live D3D views by their vtable's module (d3d1x or renderdoc.dll) and caches that module's range."
+convention = "cdecl helpers called from the naked guard entries (eax/ecx/edx clobbered: callers save them)"
+preserve = "callers push eax/ecx/edx around each call (checked in trie.rs entries); render entries use pushad/pushfd"
+callers = "view_looks_live / opfor_check_views: PS_BIND, VS_BIND (every draw); opfor_is_bad_ptr (IsBadReadPtr 4 bytes): TRIE_KEY_4BCB5D, SP_LIST_4968, trie_append_key_bounded; opfor_is_bad_pool_ptr (IsBadWritePtr 4): the four POOL guards; opfor_is_bad_write_ptr (IsBadWritePtr p..p+8 and IsBadReadPtr p-8..p): TRIE_FIND_PTR, TRIE_LEAF, TRIE_INS_PTR, SP_POOL_4CF9, SP_4CF9A6, trie_node_valid"
+gate = "with the guards that call them"
+rules = [
+  "RNDR-CRASH-2",
+]
+code = "crates/opfor-host/src/levelfix/mod.rs:45-155"
+opfor = "levelfix.cpp ViewLooksLive / ViewLooksLiveSlow (SEH, QueryInterface-in-same-module check, up to 4 module ranges); no IsBad* use"
+root_cause = "n/a"
+better_hook = "seh::read_u32-style frame-guarded reads (already in seh.rs) instead of IsBad*Ptr"
+verdict = "replace"
+confidence = "high"
+issues = [
+  "IsBadWritePtr tests by writing back the bytes it reads (a read-modify-write probe): on a pool header or trie node another thread is writing, it can undo that write.",
+  "IsBad*Ptr touching a PAGE_GUARD page consumes the guard (a wild pointer into another thread's stack guard page breaks that stack's growth later); Microsoft documents both functions as unsafe and obsolete.",
+  "They only detect unmapped pages: freed-but-committed heap passes, so use-after-free is not caught - the corruption they react to is mostly in committed memory.",
+  "Each probe that faults is logged as a CRASH by the first-registered VEH (lf.seh.seh).",
+  "The callers' own range tests disagree (0x01000000, 0x02000000, 0x50000000, 0x60000000, 0x7FFF0000) and several reject the LAA host's upper 2 GB outright.",
+  "view_looks_live: fast path trusts any vtable in the first cached module and skips OPFOR's QueryInterface-in-module check; only one module range is kept.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-mod-opfor_is_bad_ptrs"

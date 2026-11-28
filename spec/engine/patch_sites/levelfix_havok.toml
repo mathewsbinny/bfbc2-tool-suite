@@ -1,0 +1,1853 @@
+# The patch-site table: levelfix havok (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "lf.havok.havok.part_setup"
+address = 0x008F4720
+length = 6
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "all"
+function = 0x008F4720
+function_size = 196
+function_name = "spec_static_model_group_part"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 08 57 8B F9"
+patch = "E9 <rel32 to detour_part_setup> + 1 x 90"
+purpose = "Skips a static-model-group member whose physics part lookup (owner vtable +0xD4 with the group index at data+0x18) returns null or a part without +0x50 (Nelson Bay null)."
+convention = "thiscall(ecx=static-model-group part, no stack args, ret); the detour is fastcall(ecx, edx) and calls ORIG through the trampoline"
+preserve = "callee-saved registers by the compiler; the trampoline copies sub esp,8 / push edi / mov edi,ecx (no relative branch) - yes"
+callers = "1 per DC0 info (0x8F9590 ClientStaticModelGroupEntity set-up; raw list also names 0x8F7840)"
+gate = "always (every era)"
+rules = [
+  "AI-CRASH-3",
+  "LOAD-MG-1",
+  "MOD-FIX-1",
+  "ONS-PORT-4",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1464"
+opfor = "levelfix.cpp:32 PartSetupDetour: same hook; differs (C++ skips only when the lookup returns 0, SEH-guarded, logs; Rust also requires [part+0x50] and checks the vtable)"
+root_cause = "data"
+converter_fix = "ONS-PORT-4: build console levels on the Linux server level (bfbc2-tool-suite rust/bc2-install/src/onslaught/linux.rs); add a suite check that every static-group member index resolves to a physics part"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The detour calls the owner's part lookup for any data+0x60 object, while the engine only does so when that object's type is 0x1C084E4; the lookup runs on data the engine never looks up for.",
+  "No log or count of skipped members, unlike OPFOR C++ (levelfix.cpp logs the first 20); a data fault is silently hidden.",
+  "No fault protection around the reads (C++ used __try); a garbage owner vtable faults inside the detour.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-part_setup"
+
+[[site]]
+id = "lf.havok.havok.smg_mesh_guard"
+address = 0x008F9357
+length = 9
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008F9070
+function_size = 1301
+at_start = false
+dc0 = "confirmed"
+original = "8B 8E EC 00 00 00 8B 42 18"
+patch = "E9 <rel32 to smg_mesh_guard_entry> + 4 x 90"
+purpose = "A null element of the entity's part/mesh array ([esp+0x14][ebp]) gets eax=0 instead of faulting on [edx+0x18]."
+convention = "mid-function in ClientStaticModelEntity set-up 0x8F9070 loop (live: esi=entity, edx=array element, ebp=index, ebx=0)"
+preserve = "re-does mov ecx,[esi+0xEC]; sets eax=0 when edx is null; flags dead (add follows) - registers yes"
+callers = "0x8F9070 has 4 callers (StaticModelEntityData 0x88DDF0, FenceModelEntityData 0x88DE90, InteractableStaticModelEntityData 0x88DF30, ClientLadderEntity 0x8F9F30)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1481"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "skip the whole iteration: jump to 0x8F936C (the loop step) when edx is null"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The guard does not prevent the crash: eax=0 is pushed as the first argument of 0x5D2070, which takes [arg+0xC] and passes it to 0x459530, which reads [0xC] - the fault moves from 0x8F935D to 0x459534.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_mesh_guard"
+
+[[site]]
+id = "lf.havok.havok.smg_bbox_guard"
+address = 0x008F7207
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008F7130
+function_size = 1122
+at_start = false
+dc0 = "confirmed"
+original = "8B 0B 8B 41 44"
+patch = "E9 <rel32 to smg_bbox_guard_entry> + 0 x 90"
+purpose = "A part entry with no mesh ([ebx] null) or a mesh without its bounds object (+0x44) is left out of the entity bounding box."
+convention = "mid-function in 0x8F7130 (bbox build, called only from 0x8F9070); live: ebx=part entry (0x28 stride), edi=count, esi=entity"
+preserve = "re-does mov ecx,[ebx] / mov eax,[ecx+0x44]; skip goes to the loop step 0x8F728D - yes"
+callers = "0x8F7130: 1 caller, ClientStaticModelEntity set-up 0x8F9070"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1492"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_bbox_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_set_part_guard"
+address = 0x00AAEE20
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00AAEE20
+function_size = 63
+at_start = true
+dc0 = "confirmed"
+original = "8B 91 88 00 00 00"
+patch = "E9 <rel32 to phys_set_part_guard_entry> + 1 x 90"
+purpose = "A body the Havok factory failed to create (null) is not given its part index."
+convention = "thiscall(ecx=rigid body, 1 stack arg, ret 4); function entry"
+preserve = "re-does mov edx,[ecx+0x88]; null this returns 0 with ret 4 like the engine's no-part path - yes"
+callers = "DC0 lists 0 callers, but two direct calls exist at 0xAF7128 and 0xAF7185 inside the physics factories 0xAF7100 / 0xAF7140 region that DC0 does not define; both pass the factory's new body unchecked"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1503"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "guard at the two call sites 0xAF7126 / 0xAF7183 (test esi) - equivalent, and documents why"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "DC0 call graph misses its two real callers (0xAF7128, 0xAF7185); the region is not defined in DC0.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_set_part_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_create_guard"
+address = 0x0061084A
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x006107E0
+function_size = 172
+at_start = false
+dc0 = "confirmed"
+original = "89 46 04 8B 10"
+patch = "E9 <rel32 to phys_create_guard_entry> + 0 x 90"
+purpose = "A vehicle physics body the world failed to create leaves the object with a null body instead of faulting at 0x61084D."
+convention = "mid-function in 0x6107E0 after the world's create call (live: eax=new body, esi=out object, edi)"
+preserve = "re-does mov [esi+4],eax / mov edx,[eax]; skip to 0x610882 (the engine's empty-loop exit) - yes"
+callers = "0x6107E0: 2 callers, VehicleEntityData 0x6FC360 and ClientVehicleEntity 0x8BBF30"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1514"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "Silent: the vehicle continues without physics and needs PHYS_QUERY / CLIENT_IMPULSE / CLIENT_PHYS_CB downstream; no log.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_create_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_userdata_guard"
+address = 0x00A9F0D0
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00A9F0D0
+function_size = 10
+at_start = true
+dc0 = "confirmed"
+original = "8B 44 24 04 89 41 68"
+patch = "E9 <rel32 to detour_phys_userdata> + 2 x 90"
+purpose = "The user-data setter (+0x68) ignores a null body."
+convention = "thiscall(ecx=body, 1 stack arg, ret 4); detour fastcall(this, edx, val) = ret 4 - matches"
+preserve = "the setter has no other effect - yes"
+callers = "15 callers: banger, tree banger, vehicle, rigid model, static model, terrain, explosion pack, dynamic model (server and client)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1525"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "the create sites (0x8EA0C1, 0x7192D5): one guard there skips both the setter and the next use"
+verdict = "replace"
+confidence = "medium"
+issues = [
+  "Blanket null-this guard on a 15-caller setter: hides every null body in every subsystem in BFBC1 mode.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_userdata_guard"
+
+[[site]]
+id = "lf.havok.havok.smg_client_guard"
+address = 0x0080065C
+length = 12
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008005D0
+function_size = 212
+at_start = false
+dc0 = "confirmed"
+original = "8B 08 8B 79 44 8B 54 24 10 8B 5A 44"
+patch = "E9 <rel32 to smg_client_guard_entry> + 7 x 90"
+purpose = "A static model whose mesh lookup returns a null mesh does not build its 0xA0-byte client object."
+convention = "mid-function in 0x8005D0 (live: eax=result of 0x8C5A10, ebp=new 0xA0-byte object, esi, ebx/edi pushed)"
+preserve = "re-does the four loads; skip pops edi/ebx, sets esi=0 and joins 0x800681 like the failed-allocation path - registers yes"
+callers = "0x8005D0: 1 caller, ClientStaticModelEntity set-up 0x8F9070"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1536"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "test before the allocation at 0x80063A, or free ebp on the skip path"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The skip path leaks the 0xA0-byte object allocated at 0x80063F (ebp is never freed or constructed).",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_client_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_query_guard"
+address = 0x006A0A09
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x006A09A0
+function_size = 513
+at_start = false
+dc0 = "confirmed"
+original = "8B 8E B8 00 00 00"
+patch = "E9 <rel32 to phys_query_guard_entry> + 1 x 90"
+purpose = "A vehicle with no physics body (+0xB8) skips its physics query."
+convention = "mid-function in 0x6A09A0 (ServerVehicleEntity 0x6B3400 path; live: esi=vehicle)"
+preserve = "re-does mov ecx,[esi+0xB8]; skip 0x6A0B9B is the function's own early-out epilogue - yes"
+callers = "0x6A09A0: 1 caller, ServerVehicleEntity 0x6B3400"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1547"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_query_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_get_xform"
+address = 0x00AA72E0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00AA72E0
+function_size = 12
+at_start = true
+dc0 = "confirmed"
+original = "8B 81 8C 00 00 00"
+patch = "E9 <rel32 to detour_phys_get_xform> + 1 x 90"
+purpose = "The body transform getter returns an identity matrix for a null body or a body without its Havok object."
+convention = "thiscall(ecx=body), no args, ret; detour fastcall returns [this+0x8C]+0xE0 - faithful"
+preserve = "eax only - yes"
+callers = "51 callers across server and client entities (track wheels, terrain, explosion packs, 0x873EA0, 0xACDE4E ...)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1558"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "the few callers that see a null body (0xACDE4E after PHYS_BODY_A0, 0x873EA0)"
+verdict = "replace"
+confidence = "medium"
+issues = [
+  "Blanket guard on a 51-caller getter in BFBC1 mode.",
+  "Returns a pointer into a read-only Rust static: a caller that writes through it faults with a confusing address.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_get_xform"
+
+[[site]]
+id = "lf.havok.havok.smg_bbox2_guard"
+address = 0x008F7174
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008F7130
+function_size = 1122
+at_start = false
+dc0 = "confirmed"
+original = "8B 02 8B 40 44"
+patch = "E9 <rel32 to smg_bbox2_guard_entry> + 0 x 90"
+purpose = "An entity whose main mesh (+0xF4) or its bounds object is missing gets a zero bounding box."
+convention = "mid-function in 0x8F7130 (live: edx=[esi+0xF4], eax result)"
+preserve = "re-does the two loads; null gives a pointer to a 64-byte zero buffer that the code only reads (+0x10..+0x28) - yes"
+callers = "0x8F7130: 1 caller, 0x8F9070"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1569"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_bbox2_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_part_bounds"
+address = 0x00AA84D0
+length = 6
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00AA84D0
+function_size = 94
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to detour_phys_part_bounds> + 1 x 90"
+purpose = "A null body returns a zero part bounding box."
+convention = "thiscall(ecx=body, 2 stack args: out AABB, part index; ret 8); detour fastcall(this, edx, out, idx) = ret 8 - matches; trampoline copies push ebp/mov ebp,esp/and esp (no relative branch)"
+preserve = "yes for registers; see issues for the output"
+callers = "3 callers: 0x798E90, 0x798F10, 0xAAF800"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1580"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The output is a 32-byte AABB (the engine writes +0x00..+0x08 and +0x10..+0x18) but the detour types it [f32;4] and zeroes only the first 16 bytes; the max corner is left uninitialised.",
+  "Only a null this is caught; a body whose part table [this+0x88] is null still faults at 0xAA84FF.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_part_bounds"
+
+[[site]]
+id = "lf.havok.havok.smg_render_member_guard"
+address = 0x008FC381
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008FC260
+function_size = 626
+function_name = "model_group_entity_construction"
+at_start = false
+dc0 = "confirmed"
+original = "8B 4B 4C 33 DB"
+patch = "E9 <rel32 to smg_render_member_guard_entry> + 0 x 90"
+purpose = "A forest/group member whose mesh (+0x4C) is null or has no data (+0x70) is not given render parts."
+convention = "mid-function in ClientForestEntity model-group construction 0x8FC260 (live: ebx=member, eax=[member+0x14], esi=0)"
+preserve = "re-does mov ecx,[ebx+0x4C] / xor ebx,ebx; skip 0x8FC438 is the outer loop step, which reloads ebx - yes"
+callers = "0x8FC260: 1 caller, ForestEntityData 0x899D60"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1595"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "Checks more than the replaced bytes fault on ([ecx+0x70]); the engine reads +0x4C later, so the extra test is the real guard - fine, but undocumented.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_render_member_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_ent_init_guard"
+address = 0x008EA0D2
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008EA050
+function_size = 231
+at_start = false
+dc0 = "confirmed"
+original = "8B 4E 5C 8B 11"
+patch = "E9 <rel32 to phys_ent_init_guard_entry> + 0 x 90"
+purpose = "A dynamic model whose body create (+0x5C) returned null skips adding it to the world."
+convention = "mid-function in ClientDynamicModelEntity set-up 0x8EA050 (live: esi=entity, edi=data)"
+preserve = "re-does the loads; skip 0x8EA0E2 skips the vcall +0xD0 (thiscall, 2 pushes inside the skipped range) - stack yes"
+callers = "0x8EA050: 1 caller, DynamicModelEntityData 0x88D850"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1606"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "one guard at 0x8EA0C1 covering the setter call at 0x8EA0CD too (which now relies on PHYS_USERDATA_GUARD)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_ent_init_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_ent_init2_guard"
+address = 0x008E210A
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008E20C0
+function_size = 182
+at_start = false
+dc0 = "confirmed"
+original = "8B 4F 5C 8B 11"
+patch = "E9 <rel32 to phys_ent_init2_guard_entry> + 0 x 90"
+purpose = "The same null body in a follow-up query uses the default value."
+convention = "mid-function in 0x8E20C0 (called from 0x8EA050; live: edi=data/entity with +0x5C body, ebx index)"
+preserve = "skip writes the same default float [0x14D976C] to [esp+0x18] as the engine path, eax=0, joins 0x8E214E (the engine's null-result target) - yes"
+callers = "0x8E20C0: 1 caller, 0x8EA050"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1617"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_ent_init2_guard"
+
+[[site]]
+id = "lf.havok.havok.smg_occluder_guard"
+address = 0x008FC0CC
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008FC060
+function_size = 465
+at_start = false
+dc0 = "confirmed"
+original = "8B B3 38 01 00 00"
+patch = "E9 <rel32 to smg_occluder_guard_entry> + 1 x 90"
+purpose = "A member mesh without its occluder/part object (+0x2C) is treated as having none."
+convention = "mid-function in 0x8FC060 (live: ebx=[mesh+0x2C], ebp=0)"
+preserve = "esi=0 when ebx is null, then the engine's own cmp esi,ebp / je handles it - yes"
+callers = "0x8FC060: 1 caller, 0x8FC260"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1628"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_occluder_guard"
+
+[[site]]
+id = "lf.havok.havok.smg_render_member2_guard"
+address = 0x008EDBAA
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008EDAD0
+function_size = 446
+at_start = false
+dc0 = "confirmed"
+original = "8B 43 40 89 44 24 10"
+patch = "E9 <rel32 to smg_render_member2_guard_entry> + 2 x 90"
+purpose = "Same as SMG_RENDER_MEMBER for middle-growth groups."
+convention = "mid-function in ClientMiddlegrowthModelGroupEntity 0x8EDAD0 (live: ebx=member, esi index)"
+preserve = "re-does the two instructions; skip 0x8EDC62 is the loop step, ebx reloaded at 0x8EDB97 - yes"
+callers = "0x8EDAD0: 1 caller, MiddlegrowthModelGroupEntityData 0x88E4C0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1639"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_render_member2_guard"
+
+[[site]]
+id = "lf.havok.havok.destr_mesh_guard1"
+address = 0x00B9BF6C
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B9BF10
+function_size = 356
+at_start = false
+dc0 = "confirmed"
+original = "8B 48 78 83 C4 08"
+patch = "E9 <rel32 to destr_mesh_guard1_entry> + 1 x 90"
+purpose = "A rigid mesh entity whose data has no mesh (+0x78) returns early."
+convention = "mid-function in 0xB9BF10 (RigidMeshEntity 0xBA0620; live: esi=entity, eax=[esi+0x68] data)"
+preserve = "re-does mov ecx,[eax+0x78] / add esp,8; skip 0xB9C06D pops esi, add esp,0xC, ret 4 - stack yes"
+callers = "0xB9BF10: 1 caller, RigidMeshEntity 0xBA0620"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1650"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "skip to 0xB9C051 (the local buffer clean-up) instead of 0xB9C06D"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Skipping to 0xB9C06D bypasses the free of the local buffer at 0xB9C051-0xB9C06C: a small leak per entity.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_mesh_guard1"
+
+[[site]]
+id = "lf.havok.havok.destr_mesh_guard2"
+address = 0x00B9B9D8
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B9B930
+function_size = 509
+at_start = false
+dc0 = "confirmed"
+original = "8B 5A 78 83 7B 44 00"
+patch = "E9 <rel32 to destr_mesh_guard2_entry> + 2 x 90"
+purpose = "A composite mesh entity whose data has no mesh returns early."
+convention = "mid-function in 0xB9B930 (CompositeMeshEntity 0xBA03E0; live: edx=[esi+0x68], ebx just pushed)"
+preserve = "null: pop ebx restores the saved ebx, then joins the epilogue 0xB9BB25 (pop esi, pop ebp, add esp,0xC, ret 4); non-null: flags of cmp kept for the je at CONT - yes"
+callers = "0xB9B930: 1 caller, CompositeMeshEntity 0xBA03E0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1661"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_mesh_guard2"
+
+[[site]]
+id = "lf.havok.havok.destr_radius_guard1"
+address = 0x00B8BE50
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B8BE50
+function_size = 13
+at_start = true
+dc0 = "confirmed"
+original = "8B 41 68 8B 48 78"
+patch = "E9 <rel32 to destr_radius_guard1_entry> + 1 x 90"
+purpose = "The entity's mesh radius getter ([[[this+0x68]+0x78]+0x30]+0x20) returns 0.0 when the mesh or its bounds object is missing."
+convention = "RigidMeshEntity vtable slot (pointer at 0x1477168); thiscall, returns a float in st0, ret"
+preserve = "checks the chain and jumps to CONT (re-reads [ecx+0x30]); null path pushes 0.0 and returns - FPU depth yes"
+callers = "0 direct callers; one vtable reference at 0x1477168"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1672"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "patch the vtable slot at 0x1477168 to point at the guard (no code bytes touched)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard1"
+
+[[site]]
+id = "lf.havok.havok.destr_radius_guard2"
+address = 0x00B8B6E0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B8B6E0
+function_size = 13
+at_start = true
+dc0 = "confirmed"
+original = "8B 41 68 8B 48 78"
+patch = "E9 <rel32 to destr_radius_guard2_entry> + 1 x 90"
+purpose = "The entity's mesh radius getter ([[[this+0x68]+0x78]+0x30]+0x20) returns 0.0 when the mesh or its bounds object is missing."
+convention = "CompositeMeshEntity vtable slot (pointer at 0x1476EE8); thiscall, returns a float in st0, ret"
+preserve = "checks the chain and jumps to CONT (re-reads [ecx+0x30]); null path pushes 0.0 and returns - FPU depth yes"
+callers = "0 direct callers; one vtable reference at 0x1476EE8"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1683"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "patch the vtable slot at 0x1476EE8 to point at the guard (no code bytes touched)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard2"
+
+[[site]]
+id = "lf.havok.havok.destr_radius_guard3"
+address = 0x008D59F0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008D59F0
+function_size = 15
+at_start = true
+dc0 = "confirmed"
+original = "8B 81 F4 00 00 00"
+patch = "E9 <rel32 to destr_radius_guard3_entry> + 1 x 90"
+purpose = "The mesh set LOD-settings radius ([[[this+0xF4]]+0x58]+0x20) returns 0.0 when unresolved."
+convention = "ClientStaticModelEntity vtable slot (pointers at 0x1439D88, 0x143A5D0); thiscall, float in st0"
+preserve = "re-implements the whole 14-byte body - yes"
+callers = "0 direct callers; two vtable references"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1694"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Misnamed: it is the client mesh set-up LOD read, not destruction.",
+  "A 0.0 radius changes LOD / culling of the mesh silently.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard3"
+
+[[site]]
+id = "lf.havok.havok.destr_bbox_guard1"
+address = 0x00B93510
+length = 6
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B93510
+function_size = 59
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to detour_destr_bbox1> + 1 x 90"
+purpose = "The entity's bounding box getter returns a zero box when this or its mesh (+0x50) is missing."
+convention = "RigidMeshEntity vtable slot (pointer at 0x1477164); thiscall(ecx, 1 stack arg out), ret 4; detour fastcall(this, edx, out) = ret 4 - matches"
+preserve = "trampoline copies push ebp/mov ebp,esp/and esp (no relative branch); zeroes 32 bytes - yes"
+callers = "0 direct callers; one vtable reference at 0x1477164"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1705"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "vtable slot 0x1477164"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "The function also dereferences [[this+0x50]+0x44] (the mesh's bounds object), which the detour does not check; a mesh without it still faults at 0xB9351C.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_bbox_guard1"
+
+[[site]]
+id = "lf.havok.havok.destr_bbox_guard2"
+address = 0x00B92B00
+length = 6
+kind = "detour"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B92B00
+function_size = 59
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to detour_destr_bbox2> + 1 x 90"
+purpose = "The entity's bounding box getter returns a zero box when this or its mesh (+0x50) is missing."
+convention = "CompositeMeshEntity vtable slot (pointer at 0x1476EE4); thiscall(ecx, 1 stack arg out), ret 4; detour fastcall(this, edx, out) = ret 4 - matches"
+preserve = "trampoline copies push ebp/mov ebp,esp/and esp (no relative branch); zeroes 32 bytes - yes"
+callers = "0 direct callers; one vtable reference at 0x1476EE4"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1716"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+better_hook = "vtable slot 0x1476EE4"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "The function also dereferences [[this+0x50]+0x44] (the mesh's bounds object), which the detour does not check; a mesh without it still faults at 0xB92B0C.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_bbox_guard2"
+
+[[site]]
+id = "lf.havok.havok.phys_get_vel_guard"
+address = 0x00AA75B0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00AA75B0
+function_size = 12
+at_start = true
+dc0 = "confirmed"
+original = "8B 81 8C 00 00 00"
+patch = "E9 <rel32 to phys_get_vel_guard_entry> + 1 x 90"
+purpose = "The body velocity getter returns a pointer to a fallback vector when the body is null."
+convention = "thiscall(ecx=body), returns pointer [this+0x8C]+0x150 in eax"
+preserve = "eax only - yes"
+callers = "3 callers: 0x66FFA0, 0x69D820, 0x8AB850"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1727"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The fallback is IDENTITY_MAT4, whose first 16 bytes are (1,0,0,0): a null body reports a velocity of 1 along x instead of zero.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_get_vel_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_slot_null_guard"
+address = 0x005F6354
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x005F5FC0
+function_size = 4783
+at_start = false
+dc0 = "confirmed"
+original = "89 44 24 10 8B 40 0C"
+patch = "E9 <rel32 to phys_slot_null_guard_entry> + 2 x 90"
+purpose = "A mesh with no LOD chosen (index 0xFF) or a garbage LOD entry pointer skips the draw / instance set-up."
+convention = "mid-function in 0x5F5FC0 (4.7 KB vtable method, pointer at 0x141BC4C; mesh draw / LOD path; live: eax=LOD entry [mesh+0x44+lod*4], [esp+0x28]=LOD index, st0 holds a float)"
+preserve = "both paths store eax to [esp+0x10]; skip pops st0 (fstp [esp+0x18]) and clears [esp+0x1F] like the original, esi=0, joins 0x5F6DEA - FPU yes"
+callers = "0 direct callers; called through the vtable (pointer 0x141BC4C)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1738"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
+better_hook = "test the index (0xFF) before the load at 0x5F6346, which already reads [mesh+0x43C] for index 0xFF"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The pointer range check (0x02000000 to 0x7FFF0000) rejects valid pointers: the host is /LARGEADDRESSAWARE (heaps above 2 GB) and low heaps below 32 MB exist; such meshes are silently not drawn.",
+  "Misnamed PHYS_*: this is the render-side mesh LOD path, not physics.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_slot_null_guard"
+
+[[site]]
+id = "lf.havok.havok.ent_bbox_merge_guard"
+address = 0x008946CA
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008946A0
+function_size = 250
+at_start = false
+dc0 = "confirmed"
+original = "8B 00 0F 10 0E 8B 40 44"
+patch = "E9 <rel32 to ent_bbox_merge_guard_entry> + 3 x 90"
+purpose = "An entity whose mesh slot or the mesh's bounds object is null keeps the input box."
+convention = "mid-function in ClientEntity 0x8946A0 (bbox merge; live: eax=mesh from vcall +0xD0, esi=out box)"
+preserve = "re-does the three instructions with null tests; skip 0x894790 is the engine's own \"no mesh\" exit (returns esi) - yes"
+callers = "0x8946A0: 2 callers, ClientPhysicsEntity 0x894A20, ClientPickupEntity 0x894ED0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1749"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-ent_bbox_merge_guard"
+
+[[site]]
+id = "lf.havok.havok.client_impulse_guard"
+address = 0x0087E048
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x0087E020
+function_size = 569
+at_start = false
+dc0 = "confirmed"
+original = "8B 16 8B 82 84 00 00 00"
+patch = "E9 <rel32 to client_impulse_guard_entry> + 3 x 90"
+purpose = "A null physics component from the lookup skips applying the impulse."
+convention = "mid-function in 0x87E020 (live: esi=result of 0x78F650, st0 = [[edi+0x44]+0xC])"
+preserve = "skip pops st0 and joins the epilogue 0x87E250 (pop edi/esi/ebx, ret 0xC) - FPU and stack yes"
+callers = "0x87E020: 3 callers, 0x8AB920, 0x8ABB60, 0x8ABE00"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1760"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "eax is left unspecified on the skip path (the function's return value is not traced).",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-client_impulse_guard"
+
+[[site]]
+id = "lf.havok.havok.destr_radius_guard4"
+address = 0x00894360
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00894360
+function_size = 15
+at_start = true
+dc0 = "confirmed"
+original = "8B 81 CC 01 00 00"
+patch = "E9 <rel32 to destr_radius_guard4_entry> + 1 x 90"
+purpose = "The vehicle mesh set's LOD-settings radius ([[[this+0x1CC]]+0x58]+0x20) returns 0.0 when unresolved."
+convention = "ClientVehicleEntity vtable slot (pointer at 0x1436D90); float in st0"
+preserve = "re-implements the whole body - yes"
+callers = "0 direct callers; one vtable reference"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1771"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "Misnamed (mesh LOD, not destruction).",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard4"
+
+[[site]]
+id = "lf.havok.havok.phys_slot_esi_guard"
+address = 0x005F6CDE
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x005F5FC0
+function_size = 4783
+at_start = false
+dc0 = "confirmed"
+original = "85 C0 89 86 90 00 00 00"
+patch = "E9 <rel32 to phys_slot_esi_guard_entry> + 3 x 90"
+purpose = "A LOD entry of a type other than 0 reaches the handle store with no instance record (esi null)."
+convention = "mid-function in 0x5F5FC0 (live: eax=handle from 0xC44A40, esi=instance record from the LOD type-0 path)"
+preserve = "test eax kept for the je at CONT; skip joins 0x5F6DEA (the engine's null-handle target) - yes"
+callers = "vtable only (0x141BC4C)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1782"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
+verdict = "retire"
+confidence = "low"
+issues = [
+  "The handle returned by 0xC44A40 is dropped on the skip path (possible leak).",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_slot_esi_guard"
+
+[[site]]
+id = "lf.havok.havok.client_phys_cb_guard"
+address = 0x00873EC9
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00873EA0
+function_size = 276
+at_start = false
+dc0 = "confirmed"
+original = "8B 4D 08 8B 11"
+patch = "E9 <rel32 to client_phys_cb_guard_entry> + 0 x 90"
+purpose = "A null physics entity argument skips its virtual call."
+convention = "mid-function in 0x873EA0 (thiscall, 3 stack args, ret 0xC; [ebp+8]=physics entity)"
+preserve = "skip joins the epilogue 0x873EDB - yes"
+callers = "0x873EA0: 3 callers, 0x8AB920, 0x8ABB60, 0x8ABE00"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1793"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "test [ebp+8] once at function entry 0x873EA0"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Only one branch is guarded: the other branch at 0x873EF0 also dereferences [ebp+8] (mov edi,[ebp+8] ... ) unchecked.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-client_phys_cb_guard"
+
+[[site]]
+id = "lf.havok.havok.phys_body_a0_guard"
+address = 0x00ACDE20
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00ACDD60
+function_size = 303
+at_start = false
+dc0 = "confirmed"
+original = "8B 8E A0 00 00 00 8B 01"
+patch = "E9 <rel32 to phys_body_a0_guard_entry> + 3 x 90"
+purpose = "A body set-up whose shape/body object (+0xA0) is null returns before its transform step."
+convention = "mid-function in vtable method 0xACDD60 (pointer at 0x1456314; live: esi=this, edi=desc)"
+preserve = "skip pops edi, esi, restores esp/ebp, ret 4 - matches the prologue and the engine epilogue 0xACDE82"
+callers = "0 direct callers; vtable reference 0x1456314"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1804"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+verdict = "retire"
+confidence = "low"
+issues = [
+  "The skipped tail leaves [esi+0x50..0x58] unset.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_body_a0_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_f8c_guard"
+address = 0x00B11175
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B110E0
+function_size = 1738
+at_start = false
+dc0 = "confirmed"
+original = "D9 80 8C 00 00 00"
+patch = "E9 <rel32 to sp_phys_f8c_guard_entry> + 1 x 90"
+purpose = "Lets a CharacterEntity be constructed with a null CharacterPhysicsData (kept at +0x9C)."
+convention = "mid-function in the CharacterEntity constructor 0xB110E0 (live: eax=2nd argument CharacterPhysicsData, esi=character)"
+preserve = "null pushes 0.0 instead of [eax+0x8C]; continues to CONT - FPU yes"
+callers = "0xB110E0: 1 caller, 0xB12330 (DC0 orphan, the character factory)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1815"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "a single check at the factory 0xB12330 / constructor entry: no character without physics data (or substitute the default data)"
+verdict = "replace"
+confidence = "medium"
+issues = [
+  "This guard creates the cascade: ~17 later guards (SP_PHYS_*) exist only because construction continues with +0x9C null.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_f8c_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_add_guard"
+address = 0x00AF7140
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+dc0 = "none"
+original = "8B 44 24 04 8B 50 2C"
+patch = "E9 <rel32 to sp_phys_add_guard_entry> + 2 x 90"
+purpose = "The model-group part factory returns null for a null PhysicsData instead of faulting at 0xAF7144."
+convention = "vtable slot of the physics factory (pointer at 0x14575DC); thiscall(ecx, 1 stack arg PhysicsData), ret 4"
+preserve = "null returns eax = the null argument with ret 4 - yes"
+callers = "DC0 has no function here (0xAF7140 is in a region DC0 does not define); one vtable reference 0x14575DC"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "LOAD-MG-1",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1826"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs:247-259 (LEVEL-MG-3 check) and rust/bc2-install/src/levelbuild/gates.rs run on BFBC1 output; xenolith bfbc1 dbx.rs dangling-ref clearing is the likely source"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Not in DC0 (outside any defined function): flagged.",
+  "Name is misleading (SP_*): it is the model-group factory of LOAD-MG-1.",
+  "The sibling factory 0xAF7100 reads the same [arg+0x2C] at 0xAF7104 unguarded.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_add_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_9c_guard"
+address = 0x00B090A5
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B090A0
+function_size = 68
+at_start = false
+dc0 = "confirmed"
+original = "8B 8E 9C 00 00 00"
+patch = "E9 <rel32 to sp_phys_9c_guard_entry> + 1 x 90"
+purpose = "Skips filling the pose table from a null CharacterPhysicsData."
+convention = "mid-function in 0xB090A0 (thiscall; esi=character)"
+preserve = "skip joins the epilogue 0xB090E9 (pop edi/esi/ecx, ret); the return value is unused at 0xB1140F - yes"
+callers = "1 caller, 0xB110E0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1837"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_80_guard"
+address = 0x00ABECF0
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00ABECF0
+function_size = 322
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 08 8B 44 24 10"
+patch = "E9 <rel32 to sp_phys_80_guard_entry> + 2 x 90"
+purpose = "Skips a state update that reads MaxAscendAngle from a null CharacterPhysicsData."
+convention = "function entry 0xABECF0 (thiscall, 2 stack args, ret 8); 2nd arg = CharacterPhysicsData (+0x80 MaxAscendAngle)"
+preserve = "re-does sub esp,8 / mov eax,[esp+0x10]; null path undoes sub esp,8, ret 8 - yes"
+callers = "1 caller, 0xAC5690"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1848"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_80_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_4c_guard"
+address = 0x00B03F20
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B03F20
+function_size = 355
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to sp_phys_4c_guard_entry> + 1 x 90"
+purpose = "Skips the proxy shape set-up of a character without physics data or poses."
+convention = "function entry 0xB03F20 (thiscall, no stack args, ret); [this] = character"
+preserve = "tests [this]+0x9C, +0xA0, [+0xA0], then re-does push ebp/mov ebp,esp/and esp,-16 - yes"
+callers = "1 caller, 0xB110E0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1859"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_4c_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_10_guard"
+address = 0x00A9E7F0
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00A9E7F0
+function_size = 92
+at_start = true
+dc0 = "confirmed"
+original = "8B 41 10 25 00 00 00 40"
+patch = "E9 <rel32 to sp_phys_10_guard_entry> + 3 x 90"
+purpose = "The part-entry lookup returns 0 for a null object."
+convention = "function entry 0xA9E7F0 (thiscall, 2 stack args, ret 8)"
+preserve = "null this returns 0 with ret 8 - matches the engine ret 8"
+callers = "5 callers: 0x61C005, 0x631CD0, 0x633520, 0x6EBFF0, 0x8F4720 (static-group part set-up)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1870"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "low"
+issues = [
+  "Null-this guard on a 5-caller shared helper; which caller passes null is not recorded.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_10_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_9c_b_guard"
+address = 0x00B08CE0
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B08CE0
+function_size = 951
+function_name = "spec_RTTI_PHYS"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 14 53 55"
+patch = "E9 <rel32 to sp_phys_9c_b_guard_entry> + 0 x 90"
+purpose = "Skips building the nine character states (SOLD-PHYS-2) when there is no CharacterPhysicsData; context +0x44 and manager +0x48 stay null."
+convention = "function entry of the state builder 0xB08CE0 (thiscall, ret)"
+preserve = "tests [ecx+0x9C], re-does sub esp,0x14/push ebx/push ebp - yes"
+callers = "1 caller, 0xB110E0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "SOLD-PHYS-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1881"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_b_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_44_guard"
+address = 0x00B0C25A
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B0C240
+function_size = 198
+at_start = false
+dc0 = "confirmed"
+original = "8B 4E 44 C6 46 5C 01"
+patch = "E9 <rel32 to sp_phys_44_guard_entry> + 2 x 90"
+purpose = "Skips the context state read when the state context (+0x44) was never built."
+convention = "mid-function in 0xB0C240 (live: esi=character)"
+preserve = "re-does both instructions (order swapped, no dependency); skip 0xB0C27E is the engine's own \"state 0\" target - yes"
+callers = "7 callers (ServerSoldierEntity, entry components, 0xB110E0 ...)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1892"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_c290_guard"
+address = 0x00CCC290
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00CCC290
+function_size = 55
+at_start = true
+dc0 = "confirmed"
+original = "56 8B 74 24 08"
+patch = "E9 <rel32 to sp_phys_c290_guard_entry> + 0 x 90"
+purpose = "Skips a character-proxy update whose phantom/shape (+0x10) is null."
+convention = "vtable slot (pointers 0x1487EE8, 0x148A630, 0x148E350); thiscall, 1 stack arg, ret 4"
+preserve = "tests [ecx+0x10], re-does push esi / mov esi,[esp+8] - yes"
+callers = "0 direct callers; three vtable references"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1903"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c290_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_f80_guard"
+address = 0x00B115A3
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B110E0
+function_size = 1738
+at_start = false
+dc0 = "confirmed"
+original = "D9 81 80 00 00 00"
+patch = "E9 <rel32 to sp_phys_f80_guard_entry> + 1 x 90"
+purpose = "Reads MaxAscendAngle (+0x80) as 0.0 from a null CharacterPhysicsData."
+convention = "mid-function in 0xB110E0 (live: ecx = CharacterPhysicsData)"
+preserve = "null pushes 0.0 instead of MaxAscendAngle - FPU yes"
+callers = "1 caller, 0xB12330"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1914"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_f80_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_c250_guard"
+address = 0x00CCC247
+length = 9
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00CCC220
+function_size = 108
+at_start = false
+dc0 = "confirmed"
+original = "8B 4E 10 DC 0D 88 94 4D 01"
+patch = "E9 <rel32 to sp_phys_c250_guard_entry> + 4 x 90"
+purpose = "Skips the proxy step when its phantom (+0x10) is null."
+convention = "mid-function in 0xCCC220 (thiscall, 2 stack args, ret 8; live: esi=proxy, st0 loaded)"
+preserve = "null: pops st0 and joins the epilogue 0xCCC284 (pop edi/esi, ret 8); keeps the absolute fmul operand - yes"
+callers = "9 callers (character proxy updates 0xB04090, 0xB09390, 0xB109B0, ...)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1925"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c250_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_9c_c_guard"
+address = 0x00B11628
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B110E0
+function_size = 1738
+at_start = false
+dc0 = "confirmed"
+original = "8B 96 9C 00 00 00"
+patch = "E9 <rel32 to sp_phys_9c_c_guard_entry> + 1 x 90"
+purpose = "Skips creating the character proxy from a null CharacterPhysicsData."
+convention = "mid-function in 0xB110E0 (live: esi=character, eax=world from vcall +0xB0)"
+preserve = "null sets [esi+0xCC]=0 and joins 0xB116C6"
+callers = "1 caller, 0xB12330"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1936"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "The skip joins the success path 0xB116C6; the engine's own null result takes the error path at 0xB11647, and the store of eax to [esp+0x30] (0xB11634) is skipped.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_c_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_44_b_guard"
+address = 0x00B0F57B
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B0F560
+function_size = 218
+at_start = false
+dc0 = "confirmed"
+original = "8B 46 44 88 5E 5C"
+patch = "E9 <rel32 to sp_phys_44_b_guard_entry> + 1 x 90"
+purpose = "Skips the state reset when the context (+0x44) is null."
+convention = "mid-function in 0xB0F560 (live: esi=character, ebx=0)"
+preserve = "re-does both instructions; skip 0xB0F5A3 is the engine's own no-state target - yes"
+callers = "10 callers (server soldier, entry components, network 0xB0F760 ...)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1947"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_b_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_cb24_guard"
+address = 0x00AF82A0
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00AF82A0
+function_size = 13
+at_start = true
+dc0 = "confirmed"
+original = "8B 41 44 8B 4C 24 04"
+patch = "E9 <rel32 to sp_phys_cb24_guard_entry> + 2 x 90"
+purpose = "Ignores a context field write ([[this+0x44]+0x24]) when the context is null."
+convention = "function entry 0xAF82A0 (thiscall, 1 stack arg, ret 4)"
+preserve = "re-implements the whole setter - yes"
+callers = "2 callers: ServerSoldierEntity 0x6C4040, ClientSoldierEntity 0x8C2BB0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1958"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_cb24_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_a0_guard"
+address = 0x00B02255
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B02210
+function_size = 106
+at_start = false
+dc0 = "confirmed"
+original = "8B 8E A0 00 00 00"
+patch = "E9 <rel32 to sp_phys_a0_guard_entry> + 1 x 90"
+purpose = "Skips copying the pose's values when the pose table (+0xA0) or its entry is null."
+convention = "mid-function in 0xB02210 (13 callers; live: esi=character, eax=[esi+0x60] pose)"
+preserve = "replaces 6 bytes but re-implements 9 (also mov eax,[ecx+eax*4] at 0xB0225B), so CONT = site+9 is correct; exit joins the epilogue 0xB02273 - yes"
+callers = "13 callers (soldier entities and components)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1969"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_a0_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_44_c_guard"
+address = 0x00B0F698
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B0F640
+function_size = 281
+at_start = false
+dc0 = "confirmed"
+original = "8B 4E 44 E8 D0 14 23 00"
+patch = "E9 <rel32 to sp_phys_44_c_guard_entry> + 3 x 90"
+purpose = "Returns early (0xB0F752, ret 8) when the state context (+0x44) is null."
+convention = "mid-function in 0xB0F640 (live: esi=character, edi=state)"
+preserve = "the replaced bytes hold call 0xD40B70 (mov eax,[ecx+0x10]; ret); the entry inlines it and jumps to CONT = site+8, so the trampoline (with its unrelocated call) is never run - yes"
+callers = "4 callers: 0x68E240, 0x6B04B0, 0x882DA0, 0x8AE1D0"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1980"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
+better_hook = "retire with the cluster; if a guard stays, the one at the CharacterEntity factory 0xB12330"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "The unused trampoline holds a copied rel32 call that would land at a wrong address; harmless only while nothing calls it.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_c_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_bd80_guard"
+address = 0x00B2BD80
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B2BB10
+function_size = 874
+at_start = false
+dc0 = "confirmed"
+original = "8B 0E 8B 11 8B 52 48"
+patch = "E9 <rel32 to sp_phys_bd80_guard_entry> + 2 x 90"
+purpose = "Skips two virtual calls on a body slot that is null or out of a pointer range."
+convention = "mid-function in 0xB2BB10 (2 callers; live: esi = slot holding a Havok body)"
+preserve = "re-does the three loads; skip 0xB2BD95 skips both virtual calls (no pushes) - stack yes"
+callers = "0xB2BB10: 2 callers, 0xB2BF80, 0xB32090"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:1991"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "test [esi] for null only"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "The range checks (0x01000000 to 0x7FFF0000 on esi and [esi]) reject valid pointers under the /LARGEADDRESSAWARE host (heap above 2 GB) and low heaps: valid bodies are silently skipped.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_bd80_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_bd0a_guard"
+address = 0x00B2BD0A
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B2BB10
+function_size = 874
+at_start = false
+dc0 = "confirmed"
+original = "8B 4C 24 18 89 06"
+patch = "E9 <rel32 to sp_phys_bd0a_guard_entry> + 1 x 90"
+purpose = "A body the create returned as null is not passed to 0xAAFA50."
+convention = "mid-function in 0xB2BB10 right after the body create vcall (live: eax=new body, esi=slot)"
+preserve = "stores eax to [esi] only when esi is in range; skip 0xB2BD1F skips the 0xAAFA50 call (stack balanced)"
+callers = "0xB2BB10: 2 callers"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:2002"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "test eax for null only, after the original store"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "Same false range checks as SP_PHYS_BD80 on esi and [esp+0x18].",
+  "When esi is \"out of range\" the new body is not stored to [esi] at all: the slot keeps a stale value and the body leaks.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_bd0a_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_190_guard"
+address = 0x007192EC
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00719290
+function_size = 552
+at_start = false
+dc0 = "confirmed"
+original = "8B 8E 90 01 00 00"
+patch = "E9 <rel32 to sp_phys_190_guard_entry> + 1 x 90"
+purpose = "An explosion pack (C4 / mine) whose body create (+0x190) returned null is not added to the world."
+convention = "mid-function in ServerExplosionPackEntity 0x719290 (vtable; live: esi=entity, edi, ebx)"
+preserve = "skip 0x719306 skips both calls (their pushes are inside the range) - yes"
+callers = "0 direct callers; three vtable references (0x1429E38, 0x1429FD0, 0x142A168)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:2013"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
+better_hook = "one guard at 0x7192D5 covering the setter as well"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "Misnamed SP_*: explosion pack, not soldier physics.",
+]
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_190_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_phys_c970_guard"
+address = 0x00ABC970
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00ABC970
+function_size = 710
+at_start = true
+dc0 = "confirmed"
+original = "53 8B DC 83 EC 08"
+patch = "E9 <rel32 to sp_phys_c970_guard_entry> + 1 x 90"
+purpose = "A null object skips a large physics routine (alloca of 0x4000)."
+convention = "function entry 0xABC970 (thiscall, 3 stack args, ret 0xC)"
+preserve = "null this returns 0 with ret 0xC (matches 0xABCC33); re-does push ebx/mov ebx,esp/sub esp,8 - yes"
+callers = "1 caller, 0x631960"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:2024"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "unknown"
+better_hook = "guard at the caller 0x631960"
+verdict = "retire"
+confidence = "low"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c970_guard"
+
+[[site]]
+id = "lf.havok.havok.sp_cb22b0_guard"
+address = 0x00CB22B0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00CB22B0
+function_size = 227
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 08 56 8B F1"
+patch = "E9 <rel32 to sp_cb22b0_guard_entry> + 1 x 90"
+purpose = "Skips removing an entity when the world pointer is below 0x10000 or fails IsBadWritePtr / IsBadReadPtr."
+convention = "function entry 0xCB22B0 (thiscall ecx=Havok world, 1 stack arg entity, ret 4)"
+preserve = "saves eax/ecx/edx around the probe, re-does sub esp,8/push esi/mov esi,ecx - yes; flags clobbered (dead)"
+callers = "23 callers (the entity remove of the Havok world; the character path 0xB0F5B3 among them)"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:2035"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "unknown"
+better_hook = "guard the specific caller (0xB0F5B3 / the character tear-down) on a precise condition"
+verdict = "replace"
+confidence = "low"
+issues = [
+  "IsBadWritePtr / IsBadReadPtr on every call of a hot, shared Havok function: racy, can consume guard pages, and hides use-after-free instead of reporting it.",
+  "It tests the world (ecx), not the entity argument.",
+]
+added = "2026-11-26 b69dc20 \"Guard hkpWorld::removeEntity (0x00CB22B0) and stricmp\" (in levelfix.rs)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_cb22b0_guard"
+
+[[site]]
+id = "lf.havok.havok.ent_bbox_mesh_guard"
+address = 0x007D49FF
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x007D4900
+function_size = 308
+at_start = false
+dc0 = "confirmed"
+original = "8B 09 8B 41 44"
+patch = "E9 <rel32 to ent_bbox_mesh_guard_entry> + 0 x 90"
+purpose = "A weapon whose mesh or its bounds object is missing reports \"no box\" (false)."
+convention = "mid-function in ClientWeaponComponent 0x7D4900 (vtable 0x1430DC8; live: ecx = mesh slot, esi=out)"
+preserve = "skip returns al=0 with pop edi/esi, mov esp,ebp, pop ebp, ret 4 = the engine epilogue at 0x7D49F7 - yes"
+callers = "0 direct callers; vtable reference 0x1430DC8"
+gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mode is Bfbc1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/havok.rs:2046"
+opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
+root_cause = "data"
+converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-ent_bbox_mesh_guard"

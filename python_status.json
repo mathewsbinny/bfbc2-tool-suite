@@ -2784,7 +2784,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 177,
+   "lines": 179,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "proposed: Tests in Rust",
@@ -3444,7 +3444,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "test",
-   "lines": 497,
+   "lines": 565,
    "note": "Round DF2: the game copy's install ledger and the installs built on it, on scratch game copies made in a te...",
    "path": "core/tests/test_gameledger.py",
    "retiring": "Tests in Rust",
@@ -3624,7 +3624,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1389,
+   "lines": 1393,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "Tests in Rust",
@@ -4080,7 +4080,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 962,
+   "lines": 965,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4228,6 +4228,18 @@
    "note": "read-only probe for spec/engine/settings.md and input.md; checked in the game tier",
    "path": "spec/probes/options.py",
    "retiring": "stays",
+   "rust": "",
+   "status": "stays"
+  },
+  {
+   "callers": "run_tests.py (quick: --check); tests/test_patch_sites.py",
+   "embedded_by": [],
+   "folder": "spec",
+   "kind": "build or dev script",
+   "lines": 442,
+   "note": "the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0)",
+   "path": "spec/probes/patch_sites.py",
+   "retiring": "Python exit (PX)",
    "rust": "",
    "status": "stays"
   },
@@ -4488,7 +4500,7 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
-   "lines": 252,
+   "lines": 250,
    "note": "Regression tests for the suite deep scan of 2026-11-15 (no game data): - C1 stock-MP install --apply is one...",
    "path": "tests/test_deep_scan_fixes.py",
    "retiring": "Tests in Rust",
@@ -4599,6 +4611,18 @@
    "lines": 422,
    "note": "The Rust core is required for texture conversion and NavKit's grid walks (their Python retired on 2026-11-1...",
    "path": "tests/test_native_required.py",
+   "retiring": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
+   "lines": 172,
+   "note": "The patch-site table's probe (spec/probes/patch_sites.py, round HK0) on synthetic input, and the real table...",
+   "path": "tests/test_patch_sites.py",
    "retiring": "Tests in Rust",
    "rust": "",
    "status": "test"
@@ -4817,19 +4841,19 @@
  ],
  "totals": {
   "all": {
-   "files": 393,
-   "lines": 115118
+   "files": 395,
+   "lines": 115807
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1445,
+    "lines": 1449,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1389,
+    "test": 1393,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -5010,13 +5034,13 @@
    },
    "core": {
     "files": 76,
-    "lines": 19902,
-    "live": 768,
+    "lines": 19972,
+    "live": 770,
     "partly": 0,
     "ported": 2078,
     "retired-pending": 0,
     "stays": 0,
-    "test": 15432,
+    "test": 15500,
     "twin": 1624
    },
    "design": {
@@ -5032,35 +5056,35 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7884,
+    "lines": 7887,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7617,
+    "stays": 7620,
     "test": 267,
     "twin": 0
    },
    "spec": {
-    "files": 23,
-    "lines": 8400,
+    "files": 24,
+    "lines": 8842,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 8400,
+    "stays": 8842,
     "test": 0,
     "twin": 0
    },
    "tests": {
-    "files": 30,
-    "lines": 7759,
+    "files": 31,
+    "lines": 7929,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7759,
+    "test": 7929,
     "twin": 0
    },
    "tools": {
@@ -5078,7 +5102,7 @@
   "by_status": {
    "live": {
     "files": 17,
-    "lines": 5089
+    "lines": 5091
    },
    "partly": {
     "files": 19,
@@ -5093,12 +5117,12 @@
     "lines": 310
    },
    "stays": {
-    "files": 81,
-    "lines": 17819
+    "files": 82,
+    "lines": 18264
    },
    "test": {
-    "files": 193,
-    "lines": 53304
+    "files": 194,
+    "lines": 53546
    },
    "twin": {
     "files": 56,

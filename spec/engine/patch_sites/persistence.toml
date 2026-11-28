@@ -1,0 +1,184 @@
+# The patch-site table: persistence (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "pers.persistence.unlocks_compute"
+address = 0x008639D0
+length = 6
+kind = "detour"
+family = "persistence"
+status = "applied"
+era = "all"
+function = 0x008639D0
+function_size = 387
+function_name = "Unlocks::compute"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC 68 01 00 00"
+patch = "E9 <rel32 to detour_unlocks_compute> + 1 x 90 (trampoline: the sub esp,168h verbatim, no relative branch)"
+purpose = "On the join call (stats null) fills the player's stats object from user/stats.txt through 0x848AC0 (find) / 0x7D26C0 (set) and runs the unlock computation with it; also arms the stats-commit slot hook."
+convention = "thiscall(ecx=unlocks manager, 2 stack args player, stats; ret 8) - detour is fastcall(mgr, edx, player, stats) with callee cleanup: matches"
+preserve = "ecx/stack args passed through; callee-saved registers by the Rust ABI; yes"
+callers = "3 per DC0: the server join 0x865D70 (stats = null: defaults only), 0x866000, and the stats-service answer handler 0x86BEB0 (stats filled)"
+gate = "always"
+rules = [
+  "MOD-PERS-1",
+  "PERS-JOIN-1",
+]
+code = "crates/opfor-host/src/persistence.rs:146"
+opfor = "src/dll/persistence.cpp:306 UnlocksComputeDetour - same core; bfo lacks all_progression (MaxStats: 0x420DB0 alloc + 0x7E9960 ctor), the promo-bit check against the rank table (mgr+0x1324/+0x1328) and the 0x7D6BF0 diagnostic reads"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "No fault containment: a bad player pointer reads player+0x20 as a C string with no bound (from_ansi_ptr caps at 4096) - OPFOR's version is no safer here, but the bfo host has no SEH at all.",
+  "The local-player test is by name ('Human player' or the profile name); a bot carrying the profile name would also get the human's stats (same in OPFOR).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-persistence-unlocks_compute"
+
+[[site]]
+id = "pers.persistence.apply_licenses"
+address = 0x008527D0
+length = 8
+kind = "detour"
+family = "persistence"
+status = "applied"
+era = "all"
+function = 0x008527D0
+function_size = 427
+function_name = "Unlocks::applyLicenses"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 08 83 7C 24 0C 00"
+patch = "E9 <rel32 to detour_apply_licenses> + 3 x 90 (trampoline: sub esp,8 / cmp [esp+0Ch],0 verbatim; no relative branch; the copied cmp reads esp+0xC relative to the trampoline's own esp, which equals the original's: correct)"
+purpose = "After the original, sets unlock bits in the state (+0x94 words, +0x9C count, +0xA4 changed)."
+convention = "thiscall(ecx=licence table, 3 stack args player, stats, state; ret 0Ch); detour fastcall with 3 stack args: matches"
+preserve = "yes"
+callers = "1 per DC0: Unlocks::compute 0x8639D0"
+gate = "always (no ini, no era test)"
+rules = [
+  "ERA-LIC-1",
+  "MOD-PERS-1",
+  "PERS-LIC-1",
+]
+code = "crates/opfor-host/src/persistence.rs:157"
+opfor = "src/dll/persistence.cpp:401 ApplyLicensesDetour - DIFFERS: OPFOR grants only 'nam' items ([patches] vietnam, default on) or, on a WW2 level only, every licence item; promos only when redeemed and only after CheckPromoBits confirmed u12 = bit 7"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "grant_licensed(table, state, None, true) unlocks EVERY item in every category in every era - progression items included and every licence item (SPECACT kits, Limited Edition, Veteran, kit shortcut packs): this contradicts the user's rulings (Vietnam owned ruling: SPECACT etc. stay excluded; WW2 licence ruling: the stock game grants no licence items) and the module's own doc comment ('nam on Vietnam, WW2 weapons on 1943').",
+  "With unlock_all the item+0x3C test OPFOR makes (only items that are unlock entries) is skipped, so items whose +0x4C bit field is not an unlock bit can still set bits below bit_count.",
+  "The five promo bits (3, 11, 19, 15, 7) are set unconditionally and never verified against the rank table (OPFOR CheckPromoBits: u12 must be bit 7) - a different Weapons.dbx order sets wrong bits.",
+  "No [redeemed] record and no [unlocks] all_progression switch: the Redeem Code dialog is cosmetic.",
+  "No fault containment around the category / item walk (OPFOR wraps it in SEH and GuardEnter).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-persistence-apply_licenses"
+
+[[site]]
+id = "pers.persistence.listener_commit_slot"
+where = "run-time: *(*(0x01566B68)) + 0x20"
+length = 4
+kind = "vtable_slot"
+family = "persistence"
+status = "applied"
+era = "all"
+original_note = "the listener class's commit method (not known statically; the listener is registered at run time into server singleton 0x1566B18 +0x50)"
+patch = "4-byte pointer to detour_stats_commit, written by write_code on the first Unlocks::compute"
+purpose = "Writes the local player's stats to user/stats.txt at round end before the original upload call."
+convention = "thiscall(ecx=listener, 2 stack args stats, flag=1) from stats finalize 0x84CB90 at 0x84CBF6 (mov eax,[edx+20h]; call eax); detour fastcall(listener, edx, stats, flag) cleans 8: matches"
+preserve = "yes"
+callers = "the only call through +0x20 found: stats finalize 0x84CB90 (6 callers: save 0x687EC0, 0x84F2E0, 0x853AA0, 0x858560, 0x858590, 0x86FAD0), once per stats object whose +0x140F0 changed flag is set"
+gate = "installed at run time, first join (from inside detour_unlocks_compute)"
+rules = [
+  "MOD-PERS-1",
+  "MOD-HOOK-3",
+]
+code = "crates/opfor-host/src/persistence.rs:191"
+opfor = "src/dll/persistence.cpp:210 HookStatsCommit - same idea; OPFOR clears the saved original when the write fails"
+root_cause = "n/a"
+better_hook = "Either verify the slot (value inside .text, log the vtable address) and key ORIG_COMMIT by vtable, or move the hook to a fixed point: the call site 0x84CBF4 (8B CF FF D0: mov ecx,edi / call eax) in stats finalize 0x84CB90, which sees every committed stats object (esi+0x18) - a call redirect needs no run-time vtable write."
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "The slot's current value is never checked: no test that it points into the exe's code (0x401000-0x1400000) or that it is not already our detour; a different listener object (another class, or a later server's) would get its slot overwritten blindly.",
+  "The write patches the class vtable in .rdata, i.e. every object of that class, and ORIG_COMMIT keeps the first class's method forever (OnceLock): if a later session registers a listener of another class, its commit calls the first class's method with the wrong this.",
+  "ORIG_COMMIT is set before the write and never cleared if write_code fails, so the hook is never retried and the stats are never saved (OPFOR resets g_commitOriginal).",
+  "save_stats walks the stats map (+0xA0 first node, +0x9C anchor, node +0x10 name, +0x14 value) with no fault containment (OPFOR: SEH around ReadStatsRaw).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-persistence-listener_commit_slot"
+
+[[site]]
+id = "pers.profile.client_send_join"
+address = 0x0055DFB0
+length = 6
+kind = "detour"
+family = "persistence"
+status = "applied"
+era = "all"
+function = 0x0055DFB0
+function_size = 1140
+function_name = "Client::sendJoin"
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F8"
+patch = "E9 <rel32> + 1 x 90 (trampoline push ebp / mov ebp,esp / and esp,-8 verbatim: position independent)"
+purpose = "Sets client+0x1604 (player name String) and the online profile's clan tag (0x59EDD0 on *(0x15713D8+0x54)) from user/profile.ini before the join message is built; also marks the scene InMatch."
+convention = "thiscall(ecx=client), no stack args, plain ret (0x55E429); detour fastcall(client, edx): matches"
+preserve = "yes"
+callers = "0 direct per DC0 (a virtual method)"
+gate = "always"
+rules = [
+  "MOD-PERS-1",
+  "NET-JOIN-1",
+]
+code = "crates/opfor-host/src/profile.rs:181"
+opfor = "src/dll/profile.cpp:133 ClientSendJoinDetour - same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "The default clan tag when profile.ini has none is \"OPFOR\" (5 characters, never passed through clean_tag), breaking the game's own 4-character rule the module enforces elsewhere; OPFOR's default is empty.",
+  "An invalid dialog name becomes 'Player' instead of keeping the previous name (OPFOR keeps it and logs the rejection).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-profile-client_send_join"
+
+[[site]]
+id = "pers.profile.identity_slot"
+address = 0x01433B3C
+length = 4
+kind = "vtable_slot"
+family = "persistence"
+status = "applied"
+era = "all"
+holds = 0x00841930
+original_note = "30 19 84 00 (0x00841930)"
+patch = "pointer to detour_identity, only when the slot holds 0x00841930"
+purpose = "Replaces 'Human player' in the offline identity's out+8 name with the profile name."
+convention = "thiscall(ecx=self, 2 stack args arg, out; ret 8 at 0x84199C) -> bool; detour fastcall(self, edx, arg, out): matches"
+preserve = "yes"
+callers = "virtual (0 direct); used by the server's player records and the scoreboard"
+gate = "always"
+rules = [
+  "MOD-CNT-1",
+  "MOD-PERS-1",
+]
+code = "crates/opfor-host/src/profile.rs:196"
+opfor = "src/dll/profile.cpp:105-130 IdentityDetour - same, including the slot-value check"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "The NUL is written at out+8+n with n up to 0x80 (out+0x88) - safe only because clean_name caps names at 20; strncpy_s(0x81) in OPFOR is the bound.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-profile-identity_slot"
