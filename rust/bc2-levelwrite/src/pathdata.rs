@@ -561,6 +561,7 @@ pub fn build_bytes(
     let run = inputs::Run {
         clock,
         no_detail: false,
+        features: bc2_navbuild::navfeat::Features::default(),
     };
     inputs::run_build(&g.inputs, &tmp.display().to_string(), run, out, None).map_err(words)?;
     let read = std::fs::read(&tmp).map_err(|e| format!("{}: {e}", tmp.display()));

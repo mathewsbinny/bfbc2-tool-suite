@@ -7085,3 +7085,60 @@ levels' stage 7 now reads back consistent.
   twin; to go with the twins (PR1c).
 - **Unproven until a playtest**: nothing new in game - the bundles are the Python's byte for byte (ONS_MP_004's and
   ONS_MP_005GR's Napisal fixes the user's own October bundles; ONS_MP_004's Dx9 merge the user's installed database).
+
+## NAV-FEAT: NavKit's optional OPFOR features - ladder links, floors, interiors, doorways (2026-11-28, branch `nav-feat`)
+
+`bc2-navbuild::navfeat` (`spec/transforms/navkit.md` section 4). Every build below is `bfbc2 navkit build <lv>
+--features <f>` on OPFOR's prepared levels (MP: the offline samples; campaign: the in-game samples), 7-80 s a level.
+
+### DICE-parity builds unchanged
+
+- The default (`off`) is the build as before: on sp_005, sp_007, sp_003_b and sp_004_b the same file as main's
+  `bfbc2.exe` but for the sectors' date and clock words; 12 of the 15 regression levels the same as the regression's
+  own files (`work\navkit\regress`), the other three (sp_003_b, sp_005, sp_007) differ by input drift since that run,
+  main's exe agreeing with this branch on them.
+- The report is passive: `report` and `off` give the same file (sp_004_b, sp_009).
+- navparity of the 15 default builds against the reference run `regression`: means ground 98.213 -> 98.215 %,
+  extra_ground 8.289 = 8.289 %, connectivity 99.071 -> 99.073 %, over_connection 15.689 -> 15.687 %, ai_pairwise
+  95.893 = 95.893 %; the dips (sp_005 areas_same 1.94 -> 1.86, outline 97.9 -> 97.8; sp_007 nodes_near 58.47 -> 58.41,
+  nodes_paired 27.13 -> 27.04) are the three drifted levels, the same with main's exe.
+- `dice` (no ladder edges, DICE-like campaign files) on the 13 campaign levels: over_connection 17.28 -> 17.04 %,
+  ladder_ground 0.40 -> 0 %, but ai_pairwise 95.26 -> 94.87 % (sp_008 95.5 -> 91.9, sp_004_b 88.3 -> 87.0) and
+  extra_ground 8.61 -> 8.73 %: the old edges stand in for routes DICE walks; they stay the default (XNAV-BLD-3).
+
+### Proof levels: `before` (the default with the report) and `opfor` (every feature)
+
+Floors are the accessible ones (XNAV-FLOOR-1); "+links" counts the side file's ladder, doorway and entry links.
+
+| Level | ladder links | floors reached / accessible (+links) | upper floors reached / accessible | multi-floor connected (+links) | interior on the network | closed interiors (+links) | doors open / all | entry links | breach links |
+|---|---|---|---|---|---|---|---|---|---|
+| Valparaiso mp_002 | 5 of 6 ladders | 166 -> 166 (182) / 250 | 17 / 33 | 8 (10) / 14 | 55.5 % | 96 (80) | 30 / 34 | 12 | 3 |
+| Arica Harbor mp_004 | 13 of 16 | 106 -> 106 (120) / 151 | 24 / 38 | 3 (3) / 18 | 71.2 % | 47 (33) | 20 / 22 | 13 | 2 |
+| Port Valdez mp_005 | 33 of 36 | 174 -> 179 (234) / 300 | 36 -> 40 / 98 | 6 -> 7 (15) / 29 | 65.8 -> 70.9 % | 131 -> 129 (75) | 10 / 12 | 56 | 3 |
+| Laguna Presa mp_009cq | 2 of 2 | 85 -> 85 (107) / 134 | 6 / 14 | 1 (1) / 9 | 69.6 % | 57 (35) | 14 / 15 | 22 | 1 |
+| Laguna Presa mp_009gr | 2 of 2 | 194 -> 194 (228) / 285 | 12 / 26 | 1 (1) / 12 | 72.0 % | 109 (75) | 46 / 46 | 36 | 7 |
+
+Against DICE-like files (`dice`, no ladder edges), the ladder edges themselves: mp_005 159 -> 174 floors reached, upper
+floors 22 -> 36, multi-floor structures connected 2 -> 6; mp_004 102 -> 106, 19 -> 24; mp_002 164 -> 166.
+`all-ground` adds mp_005's 5 more floors (tower frames).
+
+The remaining causes on the opfor builds (accessible floors not reached): step height (mp_005 41, mp_009gr 32: sills and
+risers 0.3 - 1.8 m), missing stair link (9 - 33), closed by a wall or a refused opening (6 - 29), no access, sampling
+gaps, the roof rule, headroom, and one `no route join` (mp_004: the mesh joins it, the route graph does not).
+
+Wake Island (BF1943; `examples/navfeat_level.rs` on the retired BF1943 suite's samples, 55 sectors, 46 detailed, with
+BFBC2's walkability rules, not BF1943's soldier): 16 ladders, 16 links (38 edges with all-ground); accessible floors
+reached 113 -> 115 (120 with links) of 566, multi-floor structures 5 -> 6 of 86; 283 of the unreached floors are refused
+by BFBC2's headroom band (BF1943's soldier differs: its own settings were the BF1943 suite's), 65 by excluded objects.
+
+DICE's doorways (`dice_doors`, its 15 files): 486 of 626 `PdtWhenAlive` doors and gates have DICE ground within 1.2 m,
+never two islands - doorways are plain ground (XNAV-DOOR-1).
+
+### What is left
+
+- Vietnam and BFBC1 levels: not prepared in OPFOR's work folder yet (round NAV-MP1 builds them); the same command
+  measures them.
+- The live check of XNAV-LAD-4 (does an AI soldier enter and climb a ladder under a move target), and whether the
+  entry links' refused openings are passable (a frame the capsule test refuses may be a wall with floor under it).
+- The causes left are generator work outside this round's switches: the sills (step height), the stair links, the
+  route joins.

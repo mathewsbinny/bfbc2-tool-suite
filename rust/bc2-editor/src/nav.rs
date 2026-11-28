@@ -449,6 +449,7 @@ pub fn start_apply(root: &Path, lv: &str, side: &Path, out: &Path) -> Job {
             let run = bc2_navbuild::inputs::Run {
                 clock: bc2_navbuild::inputs::local_clock(),
                 no_detail: false,
+                features: bc2_navbuild::navfeat::Features::default(),
             };
             bc2_navbuild::apply::apply(
                 &r,

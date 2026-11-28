@@ -255,6 +255,8 @@ fn inputs(d: &Bound<'_, PyDict>) -> PyResult<WalkInputs> {
         ladders: ladders.into_iter().map(|(lo, hi)| Ladder { lo, hi }).collect(),
         anchors: points(opt(d, "anchors")?),
         objective_points: points(opt(d, "objective_points")?),
+        ladder_all_ground: false,
+        capture: false,
     })
 }
 

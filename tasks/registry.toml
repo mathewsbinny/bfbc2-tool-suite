@@ -3423,6 +3423,22 @@ decisions = [
 ]
 
 [[task]]
+id = "nav-feat"
+code = "NAV-FEAT"
+title = "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways"
+lane = "run"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navkit", "ladders"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "nav-feat"
+benchmarks = ["NAV-FEAT"]
+spec = ["XNAV-FEAT-1", "XNAV-LAD-1", "XNAV-LAD-2", "XNAV-LAD-3", "XNAV-LAD-4", "XNAV-FLOOR-1", "XNAV-FLOOR-2", "XNAV-DOOR-1", "XNAV-DOOR-2", "XNAV-DOOR-3", "XNAV-SIDE-1"]
+body = "Bots priority track. bc2-navbuild's navfeat: ladder links (off for DICE-parity builds; side file and route graph for OPFOR's MP profile, BF1943's all-ground ends ported), a floors / interiors / doors report with each unreached floor's cause, doorway and conditional breach links in the traversal side file (version 2); bfbc2 navkit build --features"
+source = "the user, 2026-11-28: \"add ladder links and ensure all floors of buildings and towers are walkable and connected via routes and that navmeshes also fill interiors of buildings with openable doors/entry points\""
+
+[[task]]
 id = "nav-obstacle"
 code = "NAV-OBSTACLE"
 title = "Obstacle-order route rule"

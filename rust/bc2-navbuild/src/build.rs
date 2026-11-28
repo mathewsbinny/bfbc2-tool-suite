@@ -21,6 +21,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use crate::graphfile::{self, FileSettings, Layout};
+use crate::navfeat;
 use crate::stage::{
     self, BuildSettings, BuildStats, GridInfo, Ground, Log, StageArgs, StageGraph, Switches, py_g, py_repr,
 };
@@ -97,6 +98,8 @@ pub struct Inputs {
     pub ladders: Option<Vec<Ladder>>,
     /// The level's terrain height field (KYG-DF-1's terrain rule for D lines and F cells; `None`: the step rule).
     pub terrain: Option<std::sync::Arc<bc2_formats::terrain::Heightfield>>,
+    /// The placed objects (`objects.json`) the optional features read (doors, destructible buildings, names).
+    pub objects: Option<Vec<navfeat::Placed>>,
 }
 
 impl Inputs {
@@ -133,6 +136,12 @@ pub struct Report {
     pub bytes: usize,
     /// Per stage, `navwalk.STEEP_STATS`' increments.
     pub steep: Vec<(&'static str, usize)>,
+    /// The optional features' surveys, one per stage (round NAV-FEAT).
+    pub surveys: Vec<navfeat::StageSurvey>,
+    /// Their answer: the report, the side file's links, the log lines.
+    pub features: Option<navfeat::Finished>,
+    /// The written file's SHA-1 (the side file names it).
+    pub sha1: String,
 }
 
 /// One stage's walkability (`stage`'s walkability block): the run, its counts' log lines, the ground.
@@ -145,9 +154,11 @@ fn walk_ground(
     cfg: &BuildSettings,
     ws: &WalkSettings,
     fill: Option<std::sync::Arc<bc2_formats::terrain::Heightfield>>,
+    scope: (Option<&BTreeSet<(i64, i64)>>, Option<&BTreeSet<(i64, i64)>>),
     report: &mut Report,
     log: &mut dyn Log,
 ) -> Result<Ground, NavError> {
+    let feat = cfg.features;
     let soldiers = inp.seeds.clone();
     let mut seeds = inp.seeds.clone();
     let (mut regions, mut unseeds) = (None, Vec::new());
@@ -199,6 +210,8 @@ fn walk_ground(
         ladders: inp.ladders.clone().unwrap_or_default(),
         anchors,
         objective_points: inp.area_orders.clone().unwrap_or_default(),
+        ladder_all_ground: feat.ladder_all_ground && feat.ladder_side(),
+        capture: feat.surveys(),
     };
     let (s, counts, walked) = walk::stage(&si, wi, ws)?;
     if let (Some(e), Some((fw, fu))) = (&inp.edits, counts.edits) {
@@ -243,14 +256,57 @@ fn walk_ground(
     drop(s);
     let roof = walked.stats.roof.map(|r| r.1.unwrap_or((0, 0))).or(Some((0, 0)));
     let objective = Some(walked.stats.objective.unwrap_or((0, 0)));
-    let ladder_pairs = walked
-        .ladder_pairs
-        .iter()
-        .filter_map(|&(f, t)| Some((f?, t?)))
-        .collect();
+    // the ladder links (XNAV-LAD-1, XNAV-LAD-3): each ladder's nearest kept ends, or with `ladder_all_ground` every
+    // pair of ground pieces at its two ends; route edges with `LadderLinks::Legacy` (the default) or `Graph`
+    let ends: Vec<(usize, usize, usize)> = if walked.ladder_options.is_empty() {
+        walked
+            .ladder_pairs
+            .iter()
+            .enumerate()
+            .filter_map(|(li, &(f, t))| Some((li, f?, t?)))
+            .collect()
+    } else {
+        walked
+            .ladder_options
+            .iter()
+            .enumerate()
+            .flat_map(|(li, (feet, tops))| {
+                feet.iter()
+                    .flat_map(move |&f| tops.iter().map(move |&t| (li, f, t)))
+                    .filter(|&(_, f, t)| f != t)
+            })
+            .collect()
+    };
+    let ladder_pairs = if feat.ladder_edges() {
+        ends.iter().map(|&(_, f, t)| (f, t)).collect()
+    } else {
+        Vec::new()
+    };
+    let reasons = walked.reasons.clone();
+    let before_roof = walked.before_roof.clone();
+    let ok = walked.level.keep().to_vec();
     let level = walked
         .level
         .with_keep_terrain(walked.keep, terrain, cfg.pitch, cfg.link_step)?;
+    if feat.surveys()
+        && let (Some(reasons), Some(before_roof)) = (reasons, before_roof)
+    {
+        let sv = navfeat::survey(&navfeat::SurveyIn {
+            level: &level,
+            ok: &ok,
+            reasons: &reasons,
+            before_roof: &before_roof,
+            grid,
+            ladders: inp.ladders.as_deref().unwrap_or(&[]),
+            ladder_ends: &ends,
+            objects: inp.objects.as_deref().unwrap_or(&[]),
+            only: scope.0,
+            skip: scope.1,
+            off: (inp.xoff, inp.zoff),
+            detailed: cfg.is_detailed(),
+        });
+        report.surveys.push(sv);
+    }
     Ok(Ground {
         level,
         grid,
@@ -330,6 +386,7 @@ pub fn build_graphs(
         cfg,
         ws,
         fill.clone(),
+        (None, inp.detailed.as_ref().map(|d| &d.sectors)),
         report,
         log,
     )?;
@@ -373,6 +430,7 @@ pub fn build_graphs(
                 &dcfg,
                 ws,
                 fill,
+                (Some(&dset), None),
                 report,
                 log,
             )?;
@@ -504,9 +562,45 @@ pub fn build(
         return Err(NavError::Cancelled);
     }
     let data = file_bytes(&graphs, Some(anchors(inp)), cfg, sw, clock, &mut report, log)?;
+    features(inp, cfg, &graphs, &data, &mut report, log);
     drop(graphs);
     write_out(out, &data, &report, log)?;
     Ok(report)
+}
+
+/// The optional features' second phase on the merged graphs ([`navfeat::finish`]): the report, the side file's links
+/// and their log lines, in `report`; the file's SHA-1.
+pub fn features(
+    inp: &Inputs,
+    cfg: &BuildSettings,
+    graphs: &[StageGraph],
+    data: &[u8],
+    report: &mut Report,
+    log: &mut dyn Log,
+) {
+    report.sha1 = sha1_smol::Sha1::from(data).digest().to_string();
+    let feat = cfg.features;
+    if !feat.surveys() || report.surveys.is_empty() {
+        return;
+    }
+    log.line(&format!("features: {}", feat.describe()));
+    let dset = inp.detailed.as_ref().map_or_else(BTreeSet::new, |d| d.sectors.clone());
+    let surveys: Vec<&navfeat::StageSurvey> = report.surveys.iter().collect();
+    let got = navfeat::finish(
+        &feat,
+        graphs,
+        &surveys,
+        &dset,
+        (inp.xoff, inp.zoff),
+        inp.ladders.as_deref().unwrap_or(&[]),
+        inp.objects.as_deref().unwrap_or(&[]),
+        report.stats.ladders_linked,
+    );
+    for l in &got.lines {
+        log.line(l);
+    }
+    report.surveys.clear();
+    report.features = Some(got);
 }
 
 /// The file written (`atomicio.write_bytes`) and `write_file`'s last line.

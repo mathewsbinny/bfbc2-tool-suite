@@ -5232,6 +5232,27 @@
 },
 {
 "category": "navai",
+"code": "NAV-FEAT",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nav-feat",
+"lane": "run",
+"note": "Bots priority track. bc2-navbuild's navfeat: ladder links (off for DICE-parity builds; side file and route graph for OPFOR's MP profile, BF1943's all-ground ends ported), a floors / interiors / doors report with each unreached floor's cause, doorway and conditional breach links in the traversal side file (version 2); bfbc2 navkit build --features",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navkit",
+"ladders"
+],
+"title": "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways",
+"version": ""
+},
+{
+"category": "navai",
 "code": "NAV-OBSTACLE",
 "contention": false,
 "date": "2026-10-20",

@@ -54,6 +54,7 @@ pub mod hulls;
 pub mod inputs;
 pub mod levelscan;
 pub mod measures;
+pub mod navfeat;
 pub mod navsample;
 pub mod navtune;
 pub mod ntpath;

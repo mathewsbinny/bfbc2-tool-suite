@@ -1072,6 +1072,11 @@ pub struct WalkInputs {
     pub anchors: Vec<P3>,
     /// `objective_points`.
     pub objective_points: Vec<P3>,
+    /// NAV-FEAT: also find each ladder's end on every piece of ground beside it ([`Walked::ladder_options`]).
+    pub ladder_all_ground: bool,
+    /// NAV-FEAT: record why each surface was turned down and the ground before the roof rule (the report's causes);
+    /// the rules' answer is the same either way.
+    pub capture: bool,
 }
 
 /// What a `walkable` call adds to `navwalk`'s statistics dicts.
@@ -1098,6 +1103,13 @@ pub struct Walked {
     /// Per ladder, its foot and top among the kept surfaces (`ladder_ends(s, keep, keep, lad)`: the stage's ladder
     /// links).
     pub ladder_pairs: Vec<(Option<usize>, Option<usize>)>,
+    /// Per ladder (NAV-FEAT, `WalkInputs::ladder_all_ground`): the kept surfaces nearest it of every piece of ground
+    /// at its foot and at its top ([`ladder_end_options`]); empty when not asked for.
+    pub ladder_options: Vec<(Vec<usize>, Vec<usize>)>,
+    /// Per surface, the rules that turned it down (`navfeat::WHY_*` bits), when `WalkInputs::capture` asked for them.
+    pub reasons: Option<Vec<u8>>,
+    /// The kept surfaces before the roof rule, when `WalkInputs::capture` asked for them.
+    pub before_roof: Option<Vec<bool>>,
 }
 
 impl Walked {
@@ -1277,6 +1289,86 @@ pub fn ladder_ends(
     let [foot, top] = out;
     Ok((foot, top))
 }
+
+/// `navwalk.ladder_end_options` (BF1943's NavKit, `LADDER_ALL_GROUND`): per end of a ladder, the kept surface nearest
+/// it (within the reach and the end's height band, as [`ladder_ends`]) of each piece of ground there that the step
+/// rule does not join within `reach + LADDER_LOCAL` of the ladder. `lv` holds the kept ground. A piece is grown by
+/// the step rule over the window's kept surfaces, nearest candidates first.
+///
+/// # Errors
+/// [`NavError::Shape`] for a bound that is not a number.
+pub fn ladder_end_options(
+    s: &Samples,
+    lv: &Level,
+    lad: &Ladder,
+    set: &WalkSettings,
+) -> Result<(Vec<usize>, Vec<usize>), NavError> {
+    let (lo, hi, reach) = (lad.lo, lad.hi, set.ladder_reach);
+    let pad = reach + LADDER_LOCAL;
+    let i0 = floor_int((lo[0] - pad - s.min_x) / s.pitch)?.max(0);
+    let i1 = ceil_int((hi[0] + pad - s.min_x) / s.pitch)?.min(s.nx as i64 - 1);
+    let j0 = floor_int((lo[2] - pad - s.min_z) / s.pitch)?.max(0);
+    let j1 = ceil_int((hi[2] + pad - s.min_z) / s.pitch)?.min(s.nz as i64 - 1);
+    let keep = lv.keep();
+    let bands = [
+        (lo[1] + set.ladder_foot.0, lo[1] + set.ladder_foot.1),
+        (hi[1] + set.ladder_top.0, hi[1] + set.ladder_top.1),
+    ];
+    let mut out: [Vec<usize>; 2] = [Vec::new(), Vec::new()];
+    for (slot, (y0, y1)) in out.iter_mut().zip(bands) {
+        let (y0, y1) = (weak(y0, s.y_f32), weak(y1, s.y_f32));
+        let mut cand: Vec<(f64, usize)> = Vec::new();
+        for j in j0..=j1 {
+            for i in i0..=i1 {
+                let (x, z) = (s.min_x + i as f64 * s.pitch, s.min_z + j as f64 * s.pitch);
+                let d = pymath::hypot(py_max3(lo[0] - x, 0.0, x - hi[0]), py_max3(lo[2] - z, 0.0, z - hi[2]));
+                if d > reach {
+                    continue;
+                }
+                for k in s.column(i, j) {
+                    let y = s.yk(k);
+                    if keep.get(k).copied().unwrap_or(false) && y0 <= y && y <= y1 {
+                        cand.push((d, k));
+                    }
+                }
+            }
+        }
+        cand.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let mut piece: std::collections::HashSet<usize> = std::collections::HashSet::new();
+        for &(_, k0) in &cand {
+            if piece.contains(&k0) {
+                continue;
+            }
+            slot.push(k0);
+            piece.insert(k0);
+            let mut queue = vec![k0];
+            while let Some(k) = queue.pop() {
+                let c = lv.column_of(k);
+                let (i, j) = ((c % s.nx.max(1)) as i64, (c / s.nx.max(1)) as i64);
+                for dj in -1..=1i64 {
+                    for di in -1..=1i64 {
+                        let (ni, nj) = (i + di, j + dj);
+                        if (di == 0 && dj == 0) || ni < i0 || ni > i1 || nj < j0 || nj > j1 {
+                            continue;
+                        }
+                        for m in lv.surfaces(ni, nj) {
+                            if !piece.contains(&m) && lv.connected(k, m, di, dj, crate::Rule::Slope) {
+                                piece.insert(m);
+                                queue.push(m);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let [feet, tops] = out;
+    Ok((feet, tops))
+}
+
+/// `LADDER_LOCAL` (BF1943's NavKit): a ladder end's candidate ground is grouped by the step rule within this of the
+/// ladder (m), beyond its reach.
+pub const LADDER_LOCAL: f64 = 3.0;
 
 /// The surfaces of column (i, j) within `tol` of `yref` (`walkable`'s `same_layer`).
 fn same_layer(s: &Samples, i: i64, j: i64, yref: f64, tol: f64) -> impl Iterator<Item = usize> + '_ {
@@ -1478,6 +1570,31 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
     let mut ok: Vec<bool> = (0..n)
         .map(|k| flag(&clear, k) && flag(&slope_ok, k) && !flag(&character, k))
         .collect();
+    // NAV-FEAT's report (XNAV-FLOOR-2): which rules turn each surface down, recorded beside the rules, never read by
+    // them
+    let mut why: Option<Vec<u8>> = inp.capture.then(|| {
+        (0..n)
+            .map(|k| {
+                let mut r = 0u8;
+                if !flag(&clear, k) || flag(&character, k) {
+                    r |= crate::navfeat::WHY_CAPSULE;
+                }
+                if !flag(&slope_ok, k) {
+                    r |= crate::navfeat::WHY_SLOPE;
+                }
+                r
+            })
+            .collect()
+    });
+    let note = |why: &mut Option<Vec<u8>>, mask: &[bool], bit: u8| {
+        if let Some(w) = why.as_mut() {
+            for (r, &m) in w.iter_mut().zip(mask) {
+                if m {
+                    *r |= bit;
+                }
+            }
+        }
+    };
     if set.steep_terrain {
         let steep: Vec<bool> = (0..n)
             .map(|k| {
@@ -1644,6 +1761,7 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
         }
     }
     and_not(&mut ok, &onf);
+    note(&mut why, &onf, crate::navfeat::WHY_FORBID);
     let dynamic = inp.dynamic.as_ref().filter(|t| !t.tris.is_empty());
     let mut ondyn = vec![false; n];
     if dynamic.is_some() {
@@ -1652,13 +1770,16 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
         or_into(&mut ondyn, (0..n).map(|k| flag(&graze, k) && !flag(&slope_ok, k)));
     }
     and_not(&mut ok, &ondyn);
+    note(&mut why, &ondyn, crate::navfeat::WHY_DYNAMIC);
     if inp.exclude.as_ref().is_some_and(|t| !t.tris.is_empty()) {
         let on = on_objects(s, &grid, inp.exclude.as_ref(), 0.2)?;
         and_not(&mut ok, &on);
+        note(&mut why, &on, crate::navfeat::WHY_EXCLUDE);
     }
     if inp.exclude_foot.as_ref().is_some_and(|t| !t.tris.is_empty()) {
         let near = near_objects(&grid, n, inp.exclude_foot.as_ref(), 0.3, 1.0, 0.5)?;
         and_not(&mut ok, &near);
+        note(&mut why, &near, crate::navfeat::WHY_EXCLUDE);
     }
     if let Some((lo, hi)) = set.headroom_band {
         let ignore: Vec<bool> = if set.dynamic_absent_headroom {
@@ -1671,6 +1792,10 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
             if v >= lo && v < hi {
                 *o = false;
             }
+        }
+        if why.is_some() {
+            let low: Vec<bool> = h.iter().map(|&v| v >= lo && v < hi).collect();
+            note(&mut why, &low, crate::navfeat::WHY_HEADROOM);
         }
     }
     if let Some(df) = set.dynamic_floor
@@ -1723,6 +1848,7 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
             return Err(shape("force_unwalkable: not a flag per surface"));
         }
         and_not(&mut ok, fu);
+        note(&mut why, fu, crate::navfeat::WHY_EDIT);
     }
     // the seeds on the sector-edge sample lines
     // round((x) % SECTOR, 1) in (1.6, 98.4): Python's equality, exact
@@ -1825,6 +1951,7 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
         level.with_keep(keep.clone())?.flood(&mut one, [first]);
         and_not(&mut keep, &one);
     }
+    let before_roof = inp.capture.then(|| keep.clone());
     if set.roof_prune {
         let mut anchors: Vec<usize> = Vec::new();
         for &p in &inp.anchors {
@@ -1857,11 +1984,25 @@ pub fn walkable(s: &Samples, inp: &WalkInputs, set: &WalkSettings) -> Result<Wal
         .iter()
         .map(|lad| ladder_ends(s, &keep, &keep, lad, set))
         .collect::<Result<Vec<_>, NavError>>()?;
+    // NAV-FEAT (XNAV-LAD-3): with `ladder_all_ground`, every piece of kept ground beside each end, as BF1943's NavKit
+    // linked them (a tower's frame and the floor it encloses both stand at the foot)
+    let ladder_options = if inp.ladder_all_ground {
+        let lv = level.with_keep(keep.clone())?;
+        inp.ladders
+            .iter()
+            .map(|lad| ladder_end_options(s, &lv, lad, set))
+            .collect::<Result<Vec<_>, NavError>>()?
+    } else {
+        Vec::new()
+    };
     Ok(Walked {
         keep,
         level,
         stats,
         ladder_pairs,
+        ladder_options,
+        reasons: why,
+        before_roof,
     })
 }
 

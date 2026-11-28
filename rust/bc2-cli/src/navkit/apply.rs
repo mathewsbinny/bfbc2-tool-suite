@@ -15,10 +15,17 @@ pub(super) fn apply(
     lv: &str,
     (navtune_path, out): (Option<&str>, Option<&str>),
     install_after: bool,
-    no_detail: bool,
+    (no_detail, features): (bool, bc2_navbuild::navfeat::Features),
 ) -> PyResult<()> {
     let mut sink = Print { py, err: None };
-    let r = navapply::apply(&root(pr), lv, (navtune_path, out), run(no_detail), &mut sink, &tool);
+    let r = navapply::apply(
+        &root(pr),
+        lv,
+        (navtune_path, out),
+        run(no_detail, features),
+        &mut sink,
+        &tool,
+    );
     let out = sink.done(r)?;
     if install_after {
         super::driver::install(py, pr, lv, Some(&out))?;

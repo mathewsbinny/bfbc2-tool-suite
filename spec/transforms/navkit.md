@@ -184,6 +184,179 @@ NavKit driver, its Rust twin, the map editor) answer alike.
 [code: rust/bc2-editor/src/navdata.rs:1479-1494]
 [test: core/tests/test_gameledger.py::python_twin] [test: rust/bc2-gamefs/src/ledger_tests.rs::ds1_sequence_keeps_dices_file]
 
+## 4. OPFOR's optional features (round NAV-FEAT)
+
+The user asked on 2026-11-28 for ladder links, every floor of buildings and towers walkable and joined, and interiors
+filled through their doors; the ruling of 2026-10-15 makes ladder links an OPFOR addition beyond DICE's data, optional,
+with the campaign files DICE-like. `rust/bc2-navbuild/src/navfeat.rs` holds them; `bfbc2 navkit build <lv> --features
+<f>` (`off`, `dice`, `report`, `opfor`, or a list of `ladders=off|legacy|side|graph`, `all-ground`, `doors`,
+`breaches`, `report`).
+
+### XNAV-FEAT-1: The features are off unless asked for, and the report never changes the file
+
+Status: **verified**
+
+`Features::default()` (`off`) is the build as it was before this round, the regression's: NavKit's ladder edges
+(`LadderLinks::Legacy`, XNAV-LAD-1), no side file, no report. The report (`report`) only reads what walkability records
+beside its rules (the refusing rule per surface, the ground before the roof rule): with it on the path data is the
+same as without it, but for its sectors' build date and clock words, which the runtime never reads (DQ5). `dice`
+leaves the ladder edges out (DICE-like files); `opfor` is OPFOR's multiplayer profile: every feature on, ladder links
+on every piece of ground in the route graph and the side file.
+
+[code: rust/bc2-navbuild/src/navfeat.rs:61-195] [code: rust/bc2-navbuild/src/walk.rs:1573-1600]
+[test: rust/bc2-navbuild/src/navfeat_tests.rs::features_are_off_unless_asked_for]
+
+### XNAV-LAD-1: DICE's campaign files have no ladder links; NavKit's old ladder edges stay the default
+
+Status: **observed**
+
+DICE's path data has no route edge steeper than walkable ground (`navdata.LADDER_DY` / `LADDER_SLOPE`: none in the 15
+regression files), so floors reached only by ladder are islands. NavKit has linked every ladder whose two ends it
+finds (the foot and top surface nearest the ladder's collision box within 1.5 m and the ends' height bands,
+`walk::ladder_ends`) with an edge in that sector's route graph since 2026-10-21, campaign files included
+(`LadderLinks::Legacy`). Leaving them out (`dice`) makes the files DICE-like but measures worse on the regression:
+the old edges stand in for routes DICE walks that NavKit's ground does not join (sp_008 `ai_pairwise` 95.5 -> 91.9,
+sp_004_b 88.3 -> 87.0) while `over_connection` improves (17.28 -> 17.04 % mean); by XNAV-BLD-3 the old edges stay the
+default until the user rules. The ladder seeding (a ladder whose one end is kept seeds the ground at its other end)
+is in every build.
+
+[data: navparity on the 15 regression levels: ladder_ground 0.02 - 3.27 % on 8 levels with NavKit's old ladder edges, 0 in DICE's files]
+[data: round NAV-FEAT, `dice` against the regression reference (`_rounds/nav-feat/out/parity_dice_vs_regression.json`): 13 campaign levels, mean ground 98.21 = 98.21 %, extra_ground 8.61 -> 8.73 % (the ground the ladders reached counted as extra), connectivity 99.08 -> 99.08 %, ai_pairwise 95.26 -> 94.87 %, over_connection 17.28 -> 17.04 %]
+[code: rust/bc2-navbuild/src/build.rs:259-290]
+
+### XNAV-LAD-2: A ladder link is a route edge in the `.hpd` and a record in the side file
+
+Status: **inferred**
+
+The `.hpd` has no edge kind (an edge is its two nodes and a cost word the runtime never reads, DQ5), so a ladder link
+in the file is an ordinary foot-top edge, which DICE's go-to and OPFOR's planner on the same file both plan through;
+it can only join two nodes of one sector (a ladder whose ends lie in two sectors is a side-file link only). Each link
+is also a record of the side file (XNAV-SIDE-1, kind `ladder`): its ends, the route node and island at each, the
+direction to face (from the foot towards the ladder's box), the box, and `in_graph`. `LadderLinks::Side` keeps the
+edges out of the `.hpd` (DICE's go-to never plans through a ladder; OPFOR's planner adds the records) for the case the
+live check below finds DICE's mover stalling at a ladder.
+
+[inferred: the edge record has no kind field (formats/hpd.md HPD-EDGE-*) and DQ5 found the cost word unread; a ladder edge is indistinguishable from a walk edge to the runtime, so whether a bot climbs depends on the soldier's controller (XNAV-LAD-4), not on the file]
+[code: rust/bc2-navbuild/src/navfeat.rs:913-972] [code: rust/bc2-navbuild/src/sector.rs:187-214]
+
+### XNAV-LAD-3: A ladder's ends on every piece of ground beside it (OPFOR only)
+
+Status: **implemented**
+
+With `all-ground` (BF1943's `LADDER_ALL_GROUND`, `navwalk.ladder_end_options`) each end takes the kept surface nearest
+the ladder of every piece of ground within its reach and height band that the step rule does not join within 3 m
+(`LADDER_LOCAL`), and every foot-top pair is a link: a tower's ladder stands both on the ground outside its frame and
+on the floor the frame encloses (Wake Island's towers, where linking only the nearer left the ladder out of the
+network).
+
+[code: rust/bc2-navbuild/src/walk.rs:1290-1371] [code: rust/bc2-navbuild/src/walk.rs:1989-1998]
+
+### XNAV-LAD-4: Climbing is the soldier controller's ladder state; OPFOR's decision layer walks the bot into it
+
+Status: **inferred**
+
+The soldier controller enters its climbing state (3) from OnGround when its state input reports a ladder in reach
+(+0x30) and the forward input (+0x04) is not below 0, and from InAir on a ladder (round DQ7); DICE's goals and
+behaviours never climb (BOT-RT-7, BOT-MOV-4). An AI soldier is moved by its move target and velocity, its input
+levels unused (PHX0 ph-1), so the forward input stays 0, which the test accepts. OPFOR's layer therefore follows a
+ladder record by sending the bot to the foot node, turning it to the record's `face`, and setting the move target on
+the ladder's top end; leaving the ladder at the top is the controller's. Open (a live check, LIVE-BOT1): who sets
++0x30 for an AI soldier, and whether the climbing state moves an AI soldier up under a move target above it.
+
+[inferred: round DQ7's OnGround / InAir state tests (OnGround 0xAB4750, InAir 0xAB44E0) and PHX0's ph-1 (AI soldiers move by the move target and velocity)]
+
+### XNAV-FLOOR-1: Floors, structures and whether each is reached
+
+Status: **verified**
+
+The report (`<lv>.navfeat.json`) finds on each stage, in the sectors that stage writes, every piece of standable
+surfaces (the capsule fits, flat by the slope rule, not forced out) that has ground 1.8 m or more below it or a roof
+1.9 - 15 m above it, grown by the step rule, 2 m2 or more and level (its heights' 10 - 90 % spread within 0.35 m, or
+5 % of its extent: rock and cliff tops, pitched roofs and ramps are not floors): a floor. Floors sharing a sample
+column are one structure (stacked over one footprint); a structure with accessible floors 1.8 m or more apart is
+multi-floor, and fully connected when all of them are reached. A floor is reached when a route node of the main
+(largest) route island of the graphs written stands on one of its surfaces, or, with no route node on it, when one of
+its kept surfaces lies in a ground component whose nodes are the main island's (the ground's island: the main one when
+it holds any, else its largest); "with ladders" counts the side file's ladder links too, "with links" every side-file
+link but the conditional breaches. A floor is accessible when it is reached, a
+ladder ends at it, or it lies under a roof and not mostly on forbidden objects; kept ground alone is no evidence (the
+sector-edge seeds keep roofs as islands), nor a stair surface beside it (object edges read as stairs). The unreached
+accessible floors are listed with their cause (XNAV-FLOOR-2).
+
+[code: rust/bc2-navbuild/src/navfeat.rs:344-590] [code: rust/bc2-navbuild/src/navfeat.rs:973-1045]
+[test: rust/bc2-navbuild/src/navfeat_tests.rs::a_platform_reached_only_by_ladder_is_a_floor_with_its_cause]
+[test: rust/bc2-navbuild/src/navfeat_tests.rs::a_ladder_link_joins_the_platform_island]
+
+### XNAV-FLOOR-2: The cause of an unreached floor
+
+Status: **verified**
+
+In this order, the first that holds: `ladder only` (reached with the ladder links, not on foot); `no route join`
+(kept, its ground joined to the main island's, the route graph not: a generator join to fix, not a feature);
+`rules: <rule>`
+(no surface of it kept or walkable: the rule that turned most of them down - headroom, no room for the capsule, a
+forbidden, dynamic or excluded object, the slope, or water / extent / hand edit); `roof rule` (kept, then dropped by
+the roof rule: no anchor on it); `step height` (main-network ground beside it that the step rule does not join, the
+smallest height difference given); `sampling gap` (main-network ground at its height beyond columns with no surface
+near that height); `ladder only (no ladder link)` (a ladder ends at it, the links off); `missing stair link` (a stair
+surface beside it); `closed (a refused opening)` (main-network ground at its height beyond columns of refused
+floor, XNAV-DOOR-2) and `closed (a wall)` (beyond a wall: no standable surface between); `rules` again where most of
+it is refused; else `no access`.
+
+[code: rust/bc2-navbuild/src/navfeat.rs:836-900]
+[test: rust/bc2-navbuild/src/navfeat_tests.rs::a_step_too_high_is_named]
+
+### XNAV-DOOR-1: DICE's doorways are plain ground: doors are absent from path data
+
+Status: **observed**
+
+DICE's campaign path data holds walkable ground at its `PdtWhenAlive` doors and gates and never two islands there:
+DICE leaves the doors out (HPD-RT-2) and routes through the opening; it has no door links. NavKit does the same
+(`DYNAMIC_FLOOR`, `DYNAMIC_ABSENT_HEADROOM`), so an interior with a door is filled and joined through it.
+
+[data: DICE's 15 regression files (`_rounds/nav-feat/out/dice_doors.json`): 626 PdtWhenAlive doors and gates; DICE's 0.8 m cells within 1.2 m of 486 of them (sp_02 40 of 40, sp_004_b 98 of 98, sp_005 94 of 114, ons_mp_004 22 of 22), two islands at none; no cells at sp_009's 4 aircraft doors or ONS_MP_002's 34 doors]
+
+### XNAV-DOOR-2: Doorway links where a door's two sides are two route islands
+
+Status: **implemented**
+
+For each `PdtWhenAlive` object named door or gate, the report gathers the kept surfaces within 2 m of its placement
+and 1 m below to 1.2 m above it, by route island: one island is an open door (on or off the main network), none a door
+without ground. Where two or more islands meet at a door, `doors` writes a side-file link (kind `door`, not in the
+route graph) from the main network's side, or the largest island's, to each other island's nearest surface. Most of
+BFBC2's closed rooms have no door object, though: their entries are openings in the building's own mesh that the
+rules refuse (a frame narrower than the capsule, a sill above the step, a slope). An unreached accessible floor with
+ground in the mesh and main-network ground at its height within 2.5 m across such an opening (floor within 0.3 m of its height in every
+column between, so not a wall's body) gets with `doors` a side-file link of kind `entry` through it, `refused_by`
+naming the cause. Windows are counted, never linked: BFBC2's soldier has no vault.
+
+[code: rust/bc2-navbuild/src/navfeat.rs:590-637] [code: rust/bc2-navbuild/src/navfeat.rs:1058-1147]
+
+### XNAV-DOOR-3: Breach links from closed interiors of destructible buildings
+
+Status: **implemented**
+
+A floor under a roof that is not reached, with a `PdtWhenDestroyed` or `PdtWhenPartDestroyed` object within 20 m, gets
+with `breaches` a conditional side-file link (kind `breach`) across its nearest wall (main-network ground at its
+height within 2.5 m, no standable surface between) with `condition` {object, index, `event: destroyed`}: OPFOR's
+layer enables it when that object (or a part of it) is destroyed (BOTS-BREACH). DICE's runtime switches a destroyed
+object's path data off (`PdtWhenDestroyed`, HPD-RT-2); the opening a destruction makes is not in either file.
+
+[code: rust/bc2-navbuild/src/navfeat.rs:1148-1200]
+
+### XNAV-SIDE-1: The side file is `bfbc2-traversal` version 2
+
+Status: **verified**
+
+`<lv>.traversal.json` beside the path data: `format`, `version` 2, `level`, `pathdata`, `pathdata_sha1` (the installer
+carries it only with that exact file, XNAV-INS-1), `links`. A link keeps version 1's fields (`kind`, `two-way`,
+`bottom`, `top`, `rise`, `length`, `bottom_node` and `top_node` {id, pos, island, distance}, `joins_islands`, `by`,
+`when`) and adds `in_graph`, a ladder's `face` and `ladder` {index, lo, hi}, a door's `object` and a breach's
+`condition`. `by` is `navkit` for the generated links; `navkit apply`'s hand traversals stay version 1 records.
+
+[code: rust/bc2-navbuild/src/navfeat.rs:1305-1322] [code: rust/bc2-navbuild/src/inputs.rs:1275-1300]
+[test: rust/bc2-navbuild/src/navfeat_tests.rs::the_side_file_is_version_2_of_the_traversal_format]
+
 ## Parity target
 
 Set by the user, 2026-11-22. "100 % parity" with DICE's path data means a full content match, not byte identity
