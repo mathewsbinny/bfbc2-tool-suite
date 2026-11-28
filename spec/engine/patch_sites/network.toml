@@ -1,0 +1,566 @@
+# The patch-site table: network (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "net.net_guard.socket"
+address = 0x014059EC
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!socket (import by ordinal #23)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-socket"
+
+[[site]]
+id = "net.net_guard.bind"
+address = 0x014059E0
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!bind (import by ordinal #2)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "INADDR_ANY rewritten to 127.0.0.1"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Only AF_INET with len >= 16 is rewritten; an AF_INET6 bind to :: passes untouched and would expose the server on IPv6 (the exe only creates AF_INET sockets as far as seen, so latent).",
+]
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-bind"
+
+[[site]]
+id = "net.net_guard.connect"
+address = 0x014059D0
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!connect (import by ordinal #4)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "loopback only (127/8, ::1)"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-connect"
+
+[[site]]
+id = "net.net_guard.wsaconnect"
+where = "not imported"
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32 (GetProcAddress only)!WSAConnect"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "loopback only"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-wsaconnect"
+
+[[site]]
+id = "net.net_guard.listen"
+address = 0x014059DC
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!listen (import by ordinal #13)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-listen"
+
+[[site]]
+id = "net.net_guard.accept"
+address = 0x014059B4
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!accept (import by ordinal #1)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-accept"
+
+[[site]]
+id = "net.net_guard.send"
+address = 0x014059B8
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!send (import by ordinal #19)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged (connected sockets were checked at connect)"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-send"
+
+[[site]]
+id = "net.net_guard.recv"
+address = 0x014059AC
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!recv (import by ordinal #16)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-recv"
+
+[[site]]
+id = "net.net_guard.sendto"
+address = 0x01405A24
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!sendto (import by ordinal #20)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "loopback only (a null destination is allowed: connected UDP)"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-sendto"
+
+[[site]]
+id = "net.net_guard.wsasendto"
+where = "not imported"
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32 (GetProcAddress only)!WSASendTo"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "loopback only"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-wsasendto"
+
+[[site]]
+id = "net.net_guard.recvfrom"
+address = 0x01405A3C
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!recvfrom (import by ordinal #17)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-recvfrom"
+
+[[site]]
+id = "net.net_guard.closesocket"
+address = 0x01405A48
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!closesocket (import by ordinal #3)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "logged with per-socket counts"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-closesocket"
+
+[[site]]
+id = "net.net_guard.gethostbyname"
+address = 0x014059D4
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!gethostbyname (import by ordinal #52)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "localhost / 127.x literal only"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-gethostbyname"
+
+[[site]]
+id = "net.net_guard.gethostbyaddr"
+address = 0x014059CC
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32!gethostbyaddr (import by ordinal #51)"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "127.x AF_INET only"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-gethostbyaddr"
+
+[[site]]
+id = "net.net_guard.getaddrinfo"
+where = "not imported"
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "ws2_32 (GetProcAddress only)!getaddrinfo"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "localhost / 127.x only; a null node passes (passive / loopback lookup)"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-getaddrinfo"
+
+[[site]]
+id = "net.net_guard.winhttpconnect"
+address = 0x01405920
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "winhttp (by name)!WinHttpConnect"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "always fails"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-winhttpconnect"
+
+[[site]]
+id = "net.net_guard.winhttpsendrequest"
+address = 0x01405934
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "winhttp (by name)!WinHttpSendRequest"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "always fails"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-winhttpsendrequest"
+
+[[site]]
+id = "net.net_guard.icmpsendecho2"
+address = 0x01405B30
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "iphlpapi (by name)!IcmpSendEcho2"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "loopback only"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "IcmpSendEcho (the non-2 variant) is not guarded: the FLEXnet code at 0x11D743B resolves icmp.dll!IcmpSendEcho by GetProcAddress (string 0x152CC3C), which forwards to iphlpapi!IcmpSendEcho - the guard only logs that lookup.",
+]
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-icmpsendecho2"
+
+[[site]]
+id = "net.net_guard.netbios"
+address = 0x01405794
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "netapi32 (by name)!Netbios"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "local enumerate / reset / '*' adapter status only"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-netbios"
+
+[[site]]
+id = "net.net_guard.getprocaddress"
+address = 0x01405314
+length = 4
+kind = "iat"
+family = "network"
+status = "applied"
+era = "all"
+import = "kernel32 (by name)!GetProcAddress"
+patch = "slot resolved to the wrapper when the import's resolved address equals the guarded export's (route_import, pe_loader.rs:204)"
+purpose = "a lookup returning a guarded function returns the wrapper; other network-module lookups logged"
+convention = "stdcall, same signature"
+preserve = "yes; WSA error re-set after logging"
+callers = "the exe's import slot and any GetProcAddress lookup"
+gate = "ini [patches] offline_network_guard (default on)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/net_guard.rs:168"
+opfor = "src/dll/net.cpp:403-421 - same set (15 Winsock, 2 WinHTTP, IcmpSendEcho2, Netbios, GetProcAddress); bfo matches by resolved address, OPFOR by name (missed the ordinal imports)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 5c978fd"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-getprocaddress"

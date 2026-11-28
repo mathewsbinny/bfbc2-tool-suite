@@ -118,7 +118,7 @@ title = "The xenolith migration"
 ruled = "2026-11-27"
 by = "the user"
 source = "three-repo plan step 2; XM0 (the user: \"do the XM rounds\")"
-tasks = ["xm1", "xm2", "xm1-fmt", "sc1", "sc1-sm3", "da0-apply", "dp1-rest", "xm3", "xm4", "xm5-xm8", "xm9-xm11"]
+tasks = ["xm1", "xm2", "xm1-fmt", "sc1", "sc1-sm3", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm4", "xm5-xm8", "xm9-xm11"]
 
 [[priority]]
 rank = 4
@@ -1704,14 +1704,17 @@ source = "ROADMAP Done (The Rust core (`bc2_native`) and retiring the Python); T
 id = "da0"
 code = "DA0"
 title = "The data architecture: one data root, its registry, bfbc2 data where / doctor / plan / apply"
-lane = "merge"
+lane = "done"
 repos = ["suite", "OPFOR", "bfo"]
 category = "repos"
 raised = "2026-11-27"
 started = "2026-11-27"
+done = "2026-11-28"
 owner = "da0 (suite, bfo)"
+version = "unreleased"
+benchmarks = ["DA0"]
 score = { d = 1, t = 1, h = 0.5 }
-body = "Suite da0 2 ahead / 4 behind (OR15 merged in), bfo da0 1 ahead / 20 behind, worktrees clean; Done row written on the branch. The migration itself is the DA0-apply card."
+body = "One data root (BFBC2_DATA, else the settings' data_root, else <projects>\\_data), the registry of 22 data sets, data_path(kind, name) in Rust and Python, bfbc2 data where / doctor / plan / apply (apply guarded, journaled, resumable; not run on real data); OPFOR's paths.work and bfo's opfor-cli --iso follow the data once it moves. The migration itself is the DA0-apply card."
 source = "TR0; da0 branch ROADMAP Done row; BENCHMARKS DA0 (branch); OPFOR git 5e8f791 (branch da0)"
 
 [[task]]
@@ -1928,11 +1931,12 @@ source = "the user, 2026-11-28"
 id = "dq5"
 code = "DQ5"
 title = "DICE's AI start and the Kynapse runtime, statically"
-lane = "run"
+lane = "done"
 repos = ["suite"]
 category = "navai"
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 score = { d = 3, t = 3, h = 4.8 }
 body = "DQ0's round DQ5: what a stock MP level must carry for DICE's AI to start, which .hpd fields the runtime reads and how strictly, and NavKit's parity gaps ranked by their effect at run time; spec rules on branch dq5"
 source = "the user, 2026-11-28"
@@ -1941,11 +1945,12 @@ source = "the user, 2026-11-28"
 id = "dq7"
 code = "DQ7"
 title = "The BFBC2 single-player campaign in battlefield-opfor's host, statically"
-lane = "run"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "host"
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 score = { d = 3, t = 3, h = 4.8 }
 body = "DQ0's round DQ7 (campaign save body, weather, audio, network, soldier questions) and a checklist of what the stock campaign needs in OPFOREngine.exe, with the fix and the verification for each; spec rules on branch dq7"
 source = "the user, 2026-11-28"
@@ -2905,6 +2910,21 @@ body = "The game-accurate view finds a level's weather through its weather entit
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-R"
 
 [[task]]
+id = "harn1"
+code = "HARN1"
+title = "Agent-harness scheduling in the task registry: needs_slot / est_h / actual_h / tokens / worktrees / agent_state, build.py next / stale / budget, merge --actual-h --tokens"
+lane = "done"
+repos = ["suite"]
+category = "tooling"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+owner = "harn1 (suite)"
+version = "unreleased"
+body = "launchable rounds in priority order with slot state read from buildslot.ps1's files; quiet running rounds, orphaned slots and acquire processes; est_h against actual_h per round and group"
+source = "HARN1 (2026-11-28)"
+
+[[task]]
 id = "hg1"
 code = "HG1"
 title = "The Rust test binaries' hangs and slow tests"
@@ -3419,6 +3439,7 @@ repos = ["bfo", "OPFOR"]
 category = "menus"
 tags = ["onslaught", "host"]
 raised = "2026-11-27"
+links = ["suite spec/engine/patch_sites/opfor_only.toml: opfor.era-menus.build_mp_maps (0x9421F0), catalog_base_call (0x95178F), row_mode_name_call (0x956C2F) applied since 2026-11-28 (bfo SP-2, fadd8c5); bfo's patch_sites_check PENDING_SUITE list and vendored patch_sites.rs still to follow"]
 score = { d = 3, t = 3, h = 4.8 }
 body = "OPFOR's 12 BFBC2 menu patches (B9: the BFBC2 blade shows the online login), Ad-Hoc list 0x9421F0, digitless names 0x95178F, mode-name redirect 0x956C2F, the Onslaught menu picture and loading text. Size M."
 source = "TR0; MV0 report ranked list 9, Missing (c)"
@@ -7969,29 +7990,77 @@ source = "XM1 (battlefield-opfor branch xm1)"
 id = "xm2"
 code = "XM2"
 title = "xenolith CI, an MIT-only build, an xma feature in the suite's bc2-convert"
-lane = "run"
+lane = "done"
 repos = ["suite", "xenolith"]
 category = "repos"
 tags = ["formats", "tooling"]
 raised = "2026-11-27"
 started = "2026-11-27"
+done = "2026-11-28"
 owner = "xm2 (suite, xenolith)"
+version = "unreleased"
 score = { d = 2, t = 1, h = 0.5 }
-body = "Worktrees xm2: suite 13 and xenolith 4 uncommitted files, no commits yet. Proof: cargo tree shows no xma in the MIT build."
+body = "bc2-xma behind bc2-convert's xma feature (on by default in bc2-cli and bc2-py; the workspace's bc2-convert dependency without it); the combined MIT + LGPL licensing of bfbc2.exe / bc2_native in README, RELEASING and native.yml; checks.yml's mit-only job. xenolith: CI (fmt, clippy, tests, an MIT-only job whose cargo tree lists no x360-xma, an xma build). Proof: cargo tree shows no xma in either MIT-only build; both builds pass."
 source = "TR0; _rounds/xm0 REPORT (XM rounds); memory three-repo-plan"
 
 [[task]]
 id = "xm3"
 code = "XM3"
 title = "bc2-formats into xenolith's frostbite-core, family by family, deleting xenolith's rewrites"
-lane = "next"
-repos = ["suite", "xenolith"]
+lane = "done"
+repos = ["suite", "xenolith", "bfo"]
 category = "repos"
 tags = ["docs", "formats", "tooling"]
 raised = "2026-11-27"
+started = "2026-11-28"
+done = "2026-11-28"
+owner = "xm3 (xenolith, bfo, suite registry)"
+version = "unreleased"
 score = { d = 4, t = 4, h = 16.0 }
-body = "Fixes xenolith's FbRB / DBX rewrites that corrupt data (XM0 high #4), which bfo inherits through xenolith.exe. Proof: suite tests and the spec corpus identical each step. Size L."
+body = "xenolith engines/frostbite-core: the suite's fbrb, zlib, dbx, dbxedit, xmlinst, apt, aptmodel, aptscan, bigf, varint moved from bc2-formats 13f467a2 with their tests and DbxEdit's recorded XML fingerprints; new Bundle / BundleEntry (a bundle in memory, its layout and size2 kept) and dbxedit::reimport (DbxEdit import --like). x360-frostbite's fbrb.rs / dbx.rs deleted, BIGF from frostbite-core, every caller repointed (bfbc1 upgrader on EditDbx; SectorOffsets XOffset / ZOffset as DICE's integers). bfo opfor-cli: FbrbEntry = BundleEntry, DBX text edits through dbxio (to_xml / reimport). Corruption reproduced first: _rounds/xm3/corruption.json. Proof: _rounds/xm3/results.json, xenolith docs/BENCHMARKS.md XM3. SC1 rebase steps in results.json."
 source = "TR0; _rounds/xm0 REPORT; session"
+
+[[task]]
+id = "xm3b"
+code = "XM3B"
+title = "The suite on xenolith's frostbite-core by tag: bc2-formats' fbrb / dbx / dbxedit / xmlinst / apt / bigf modules become re-exports"
+lane = "next"
+repos = ["suite", "xenolith"]
+category = "repos"
+tags = ["formats", "tooling"]
+raised = "2026-11-28"
+depends = ["xm3"]
+score = { d = 3, t = 2, h = 4.0 }
+body = "After XM3 is merged and pushed and xenolith is tagged: bc2-formats depends on frostbite-core (git tag, no local patch in the lock) and re-exports its modules; culltree / shaderdb keep using them (EditDbx::truncate_nodes is public for culltree). Proof: the suite's tests, the quick tier and spec_corpus identical."
+source = "XM3"
+
+[[task]]
+id = "xm3c"
+code = "XM3C"
+title = "The other copied format families into xenolith (XM0's 97-100% copies: PE, wave, audioframe, aimanim, meshdata in x360-frostbite; STFS / XISO, Havok, Granny in platform / middleware)"
+lane = "next"
+repos = ["suite", "xenolith"]
+category = "repos"
+tags = ["formats"]
+raised = "2026-11-28"
+depends = ["xm3"]
+score = { d = 3, t = 2, h = 6.0 }
+body = "Diff each copy against bc2-formats, keep the suite's code, delete xenolith's, one family per commit; the APT BE-to-LE movie converter (apt::convert_bigf_be_to_le) checked against aptmodel's little-endian write on the BFBC1 / BF1943 menu movies before it is replaced."
+source = "XM3; XM0 duplicates list"
+
+[[task]]
+id = "xm3d"
+code = "XM3D"
+title = "battlefield-opfor's BFBC1 install re-run on the fixed writers"
+lane = "bfo"
+repos = ["bfo"]
+category = "repos"
+tags = ["bfbc1", "formats"]
+raised = "2026-11-28"
+depends = ["xm3"]
+score = { d = 2, t = 2, h = 2.0 }
+body = "The installed modules/bfbc1 and cache bundles were written by xenolith's old writers (corruption.json: the 8 MP descriptions' [00 00] scalars, build_overlay zipped, SectorOffsets as texts, a duplicated shaders entry). Re-run the BFBC1 port and install with xenolith.exe and opfor-cli built from XM3, then compare with the round-trip test (frostbite-core tests/bundle_roundtrip.rs) and a live run the user approves."
+source = "XM3 corruption.json"
 
 [[task]]
 id = "xm4"

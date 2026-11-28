@@ -39,6 +39,50 @@ landed on `main`.
 
 ## [Unreleased]
 
+### Added
+
+- **The patch-site table** (round HK0; spec MOD-SITE-1 - 4, MOD-FIX-2, MOD-BFO-1): `spec/engine/patch_sites/*.toml`,
+  one record per site where battlefield-opfor's host or Project OPFOR's module changes BFBC2Game.exe build 795745
+  (471 records: address, DC0's containing function, original bytes, patch, convention, gate, owning rules, code
+  location, root cause, audit verdict, trail link). `spec/probes/patch_sites.py --check` checks the table, and with
+  the executable, DC0's index or `--bfo <checkout>` the bytes and import slots, the function boundaries and the
+  host's code locations; `--rust <file>` emits the applied sites as a Rust table. Quick tiers `spec-patch-sites`
+  and `patch-sites-tool` (`tests/test_patch_sites.py`, synthetic input).
+- An MIT-only build: `bfbc2.exe` (bc2-cli) and the Rust module (bc2-py) built with `--no-default-features` link no
+  `bc2-xma`, the LGPL-2.1-or-later XMA2 decoder; in that build EA-XMA streams do not decode. The checks workflow's
+  `mit-only` job proves it with `cargo tree` on every push.
+
+### Changed
+
+- `bc2-xma` is behind an `xma` Cargo feature (bc2-convert's, on by default in bc2-cli and bc2-py). The published
+  `bfbc2.exe` and module are built with it, so they combine the suite's MIT code with the LGPL-2.1-or-later decoder;
+  README.md ("Licence"), RELEASING.md and the native release notes say so.
+
+### Added
+
+- `tasks/build.py next`, `stale` and `budget`, and `merge <code> --actual-h X --tokens N`: the agent harness's scheduling helpers, with optional registry fields `needs_slot`, `est_h`, `actual_h`, `tokens`, `worktrees` and `agent_state`.
+
+### Added
+
+- **The data architecture** (round DA0, `docs/DATA_ARCHITECTURE.md`): one data root outside every repository (`BFBC2_DATA`, else the settings' `data_root`, else `<projects>\_data`) with seven categories (sources, extracted, work, staging, installs, private, archive), a registry of 22 data sets (`core/bfbc2core/data_registry.json`, `bfbc2-data-registry/1`) and one resolver, `data_path(kind, name)`, in Rust (`bc2_gamefs::data::registry`) and Python (`bfbc2core.datareg`). The private tier is `battlefield-decomp-work` (one folder per game), outside the data root.
+- `bfbc2 data where <kind> <name>`, `bfbc2 data doctor` (read-only: each set's place, size, budget, manifest check and users; duplicated game copies; stale scratch; junctions and the dangerous ones; privacy; orphaned worktrees and build folders; unregistered folders; a fix for each problem; `--json`, `--full`), `bfbc2 data plan` (the migration as steps with sizes, consumers and the rounds they wait for; writes the plan only) and `bfbc2 data apply <plan>` (nothing without `--yes`; guarded, journaled, resumable).
+- Verification manifests (`bfbc2-data-manifest/1`; the BF1943 extraction's manifest reads as one).
+
+### Changed
+
+- `bfbc2 settings` (OR15) keeps the settings file's `data_root`: `Settings` has the field, and `game-folder` / `--clear` change only the game folder.
+- caches.py: `WORK_KINDS` has `navkit_stage` (a cache); `work_by_kind` reads OPFOR's `work\` from the data root once it has moved (`opfor_work`).
+
+Round XM3: the suite's proven FbRB, DBX (binary, DbxEdit's XML and import), xml-instance and APT / BIGF readers and
+writers now also live in xenolith's `engines/frostbite-core` (moved from `rust/bc2-formats` at commit 13f467a2, with
+their tests and DbxEdit's recorded XML fingerprints), replacing xenolith's own rewrites, which corrupted data. The
+suite's code is unchanged; it keeps its copy until it depends on xenolith by tag (task XM3B).
+
+### Changed
+- `tasks/registry.toml`: XM3 ready to merge (xenolith branch `xm3`, battlefield-opfor branch `xm3`); its follow-ups
+  XM3B (the suite on `frostbite-core` by tag), XM3C (the other copied families) and XM3D (battlefield-opfor's BFBC1
+  install re-run on the fixed writers) registered.
+
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's

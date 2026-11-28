@@ -1,0 +1,842 @@
+# The patch-site table: probes (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "probe.voprobe.vo_match"
+address = 0x00636010
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x00636010
+function_size = 1469
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F8"
+patch = "E9 <rel32 to detour_match> + 1 x 90"
+purpose = "Measures how many trigger rows matched each VO event (thread-local, printed by the raise probe)."
+convention = "thiscall(db, type, params, rows, max), ret 0x10 (checked); detour fastcall with 4 stack args - matches"
+preserve = "returns the original count - yes"
+callers = "1 caller per DC0: 0x637770 (the VO raise)"
+gate = "ini [debug] vo_probe (off in a play install)"
+rules = [
+  "MOD-WW2-1",
+  "SND-EVT-3",
+]
+code = "crates/opfor-host/src/voprobe.rs:215"
+opfor = "src/dll/voprobe.cpp MatchDetour: same"
+root_cause = "n/a"
+better_hook = "the match count is the return value of the one call inside 0x637770; a call-site redirect there would avoid a function detour, but the gain is nil for a dev probe"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "The probe log line omits the caller (OPFOR logs _ReturnAddress), which was the useful part for finding who raises an event.",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-voprobe-vo_match"
+
+[[site]]
+id = "probe.probes.kp_dispatch"
+address = 0x00870070
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+dc0 = "none"
+original = "81 EC 0C 01 00 00"
+patch = "E9 <rel32 to detour_dispatch> + 1 x 90"
+purpose = "Logs each server game event type (+0x88) with its +0x90 / +0x94 words."
+convention = "thiscall(ecx = server game context, event*), ret 4 (checked at 0x8711F6); switch on event+0x88 through the table at 0x8711FC; detour fastcall with 1 stack arg - matches"
+preserve = "logs, then the trampoline - yes"
+callers = "one direct call at 0x87164B inside 0x871620 (DC0 'found by prologue'); the case for type 0x10 calls the kill handler 0x86DC90 at 0x870121"
+gate = "ini [debug] kill_probe (off in a play install)"
+rules = [
+  "MOD-DEV-1",
+  "AI-NEED-5",
+  "BOT-GS-2",
+]
+code = "crates/opfor-host/src/probes.rs:197"
+opfor = "src/dll/killprobe.cpp: same address and bytes"
+root_cause = "n/a"
+better_hook = "the game-message manager subscription (game context 0x547BF0 +0x18, vfunc +8, as airraid.rs's listener) could observe events without a code detour"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "DC0 coverage gap: the dispatcher 0x870070 (about 0x1190 bytes, ret 4 at 0x8711F6) is not a DC0 function although spec rules cite it - add it to DC0.",
+  "safe_read_u32 only range-checks, it does not guard a fault (OPFOR used __try).",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_dispatch"
+
+[[site]]
+id = "probe.probes.kp_killed"
+address = 0x0086DC90
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0086DC90
+function_size = 2712
+function_name = "spec_player_killed_handler"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC 08 01 00 00"
+patch = "E9 <rel32 to detour_killed> + 1 x 90"
+purpose = "Logs victim / killer pointers, their teams (+0xA8) and the headshot flag."
+convention = "thiscall, 6 stack args, ret 0x18 (checked 0x86E72A); detour has 6 stack args - matches"
+preserve = "yes"
+callers = "0 per DC0; called from the dispatcher case at 0x870121"
+gate = "ini [debug] kill_probe"
+rules = [
+  "MOD-DEV-1",
+  "AI-NEED-5",
+  "BOT-CTL-1",
+  "BOT-SCO-1",
+  "BOT-SCO-3",
+  "PERS-AWD-4",
+  "PERS-AWD-6",
+]
+code = "crates/opfor-host/src/probes.rs:203"
+opfor = "src/dll/killprobe.cpp: same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_killed"
+
+[[site]]
+id = "probe.probes.kp_score_kill"
+address = 0x0086C070
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0086C070
+function_size = 5790
+function_name = "spec_kill_scoring"
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to detour_score_kill> + 1 x 90"
+purpose = "Logs killer, victim and the five extra scoring arguments."
+convention = "thiscall, 7 stack args, ret 0x1C (checked); detour has 7 stack args - matches"
+preserve = "yes"
+callers = "1 per DC0: 0x86DC90"
+gate = "ini [debug] kill_probe"
+rules = [
+  "MOD-DEV-1",
+  "AI-NEED-5",
+  "BOT-SCO-1",
+  "BOT-SCO-2",
+  "PERS-SCORE-1",
+  "SND-EVT-4",
+]
+code = "crates/opfor-host/src/probes.rs:209"
+opfor = "src/dll/killprobe.cpp: same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_score_kill"
+
+[[site]]
+id = "probe.probes.kp_award"
+address = 0x0086BE20
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0086BE20
+function_size = 133
+function_name = "spec_score_award"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 56 6A 00"
+patch = "E9 <rel32 to detour_award> + 1 x 90"
+purpose = "Logs each score award's text key (entry+0, P_POINT_...) and player."
+convention = "thiscall(scoring, player, const ScoreEntry*), ret 8 (checked); detour has 2 stack args - matches"
+preserve = "yes"
+callers = "2 per DC0: 0x86C070, 0x86D750"
+gate = "ini [debug] kill_probe"
+rules = [
+  "MOD-DEV-1",
+  "AI-NEED-5",
+  "BOT-SCO-2",
+  "PERS-SCORE-1",
+  "PERS-SCORE-2",
+]
+code = "crates/opfor-host/src/probes.rs:215"
+opfor = "src/dll/killprobe.cpp: same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "The key string is read through from_ansi_ptr without a fault guard (OPFOR __try).",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_award"
+
+[[site]]
+id = "probe.ai_runtime.has_ai_test"
+address = 0x00575046
+length = 7
+kind = "data_write"
+family = "probes"
+status = "applied"
+era = "dev"
+original_note = "80 B9 AE 03 00 00 00 (cmp byte [ecx+3AEh], 0)"
+patch = "E9 <rel32 to force_ai_test_entry> + 2 x 90; entry: pushad/pushfd, on_force_ai(ecx, 1), popfd/popad, jmp trampoline (which re-runs the cmp and jumps to 0x57504D)"
+purpose = "Forces LevelData.HasAI (+0x3AE) to 1 so stock MP levels start AI and path data."
+convention = "mid-function (registers live: ecx = level data; flags produced by the relocated cmp)"
+preserve = "all registers and flags (pushad/pushfd), the compare runs after the write so it sees 1 - yes; no branch targets 0x575047-0x57504C; CONT = target + 7"
+callers = "the server level load 0x574FB0 (1 caller: 0x85F8A0)"
+gate = "ini [dev] force_ai (off in a play install)"
+rules = [
+  "MOD-DEV-1",
+  "AI-START-1",
+  "LVL-RT-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:573"
+opfor = "src/dll/forceai.cpp: same address and effect; differs: OPFOR runs it as an observer of the [debug] probes table (needs probes=1) and also logs Server.IsAiEnabled; ours is a standalone hook"
+root_cause = "data"
+converter_fix = "the Stock-MP bots layer / level install could set HasAI in the level's LevelData DBX (bc2-install level build) so no code write is needed"
+better_hook = "a data patch of the level (HasAI = true) instead of a code hook"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "Logs on every level load (fine for dev).",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-has_ai_test"
+
+[[site]]
+id = "probe.ai_runtime.set_ai_active"
+address = 0x005958F0
+length = 5
+kind = "data_write"
+family = "probes"
+status = "applied"
+era = "dev"
+original = "B8 01 00 00 00"
+patch = "E9 <rel32 to force_ai_set_active_entry>; entry reads arg1 at [esp+40] after pushad+pushfd, on_force_ai(arg1, 0)"
+purpose = "Writes HasAI = 1 again on AI set active (a confirmation; OPFOR found this site alone too late on stock MP)."
+convention = "function entry, arg1 = level data at [esp+4]"
+preserve = "pushad/pushfd - yes"
+callers = "1 per DC0: 0x574FB0 (after the HasAI test)"
+gate = "ini [dev] force_ai"
+rules = [
+  "MOD-DEV-1",
+  "AI-START-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:580"
+opfor = "src/dll/forceai.cpp: same (observer)"
+root_cause = "data"
+converter_fix = "as has_ai_test"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Redundant once 0x575046 has run: 0x5958F0 is reached only after the HasAI test passed.",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-set_ai_active"
+
+[[site]]
+id = "probe.ai_runtime.take_sector_x"
+address = 0x00F20B48
+length = 8
+kind = "data_write"
+family = "probes"
+status = "applied"
+era = "dev"
+original = "89 44 24 6C 89 5C 24 7C"
+patch = "E9 <rel32 to sector_x_entry> + 3 x 90; entry: on_sector_offset(edx, eax, 1) replaces the saved eax ([esp+32] after pushfd) when the asset's X ([edx+1Ch]) is 0"
+purpose = "Replaces a zero SectorOffsetX when a level lacks its SectorOffsets asset."
+convention = "mid-function (registers live: eax = value about to be stored, edx = loaded SectorOffsets object, ebx)"
+preserve = "all but eax (deliberately replaced), flags restored; relocated stores are esp-relative and run at the same esp - yes; no branch into 0xF20B49-0xF20B4F"
+callers = "the Kynapse world set-up 0xF1B980 (1 caller 0xF2EFF0)"
+gate = "ini [dev] sector_offsets=X,Z (off in a play install)"
+rules = [
+  "MOD-DEV-1",
+  "AI-KY-1",
+  "HPD-USE-2",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:595"
+opfor = "src/dll/sectoroffsets.cpp: same address and register use (observer; needs [debug] probes=1)"
+root_cause = "data"
+converter_fix = "the navmesh / path-data pipeline should emit a SectorOffsets asset for every level it ships path data for"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-take_sector_x"
+
+[[site]]
+id = "probe.ai_runtime.take_sector_z"
+address = 0x00F20BB0
+length = 11
+kind = "data_write"
+family = "probes"
+status = "applied"
+era = "dev"
+original = "89 44 24 6C 89 9C 24 90 00 00 00"
+patch = "E9 <rel32 to sector_z_entry> + 6 x 90; on_sector_offset(edx, eax, 0) with [edx+18h]"
+purpose = "Replaces a zero SectorOffsetZ; logs the X/Z outcome once per load."
+convention = "mid-function (eax, edx live)"
+preserve = "as take_sector_x - yes; no branch into the range"
+callers = "as take_sector_x"
+gate = "ini [dev] sector_offsets"
+rules = [
+  "MOD-DEV-1",
+  "AI-KY-1",
+  "HPD-USE-2",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:601"
+opfor = "src/dll/sectoroffsets.cpp: same"
+root_cause = "data"
+converter_fix = "as take_sector_x"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-take_sector_z"
+
+[[site]]
+id = "probe.ai_runtime.pf_goto"
+address = 0x0107FE80
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107FE80
+function_size = 253
+function_name = "spec_Kynapse_go"
+at_start = true
+dc0 = "confirmed"
+original = "53 56 8B F1 33 DB"
+patch = "E9 <rel32 to pf_goto_entry> + 1 x 90 (built by the install loop at ai_runtime.rs:626)"
+purpose = "Counts go-to requests per pathfinder, first/last start and target XZ, distance walked."
+convention = "thiscall(ecx = pathfinder, start, target, x), ret 0xC; entry reads arg1 [esp+40] / arg2 [esp+44] after pushad+pushfd"
+preserve = "pushad/pushfd - yes"
+callers = "1 per DC0: 0x10B1AB0 (call at 0x10B1C02)"
+gate = "ini [dev] unit_counters_dump (off in a play install)"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:615"
+opfor = "src/dll/unitcounters.cpp (observer of probes 0x0107FE80): same address, same pathfinder register (ecx)"
+root_cause = "n/a"
+better_hook = "the pathfinder objects' own state (+0x110 failure code, +0x3BA result, +0x10C) could be sampled per interval from the Kynapse manager [0x1894718]+0x10 instead of nine mid-function hooks"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "UNITS map is unbounded (OPFOR caps at 512).",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_goto"
+
+[[site]]
+id = "probe.ai_runtime.pf_goto_result"
+address = 0x010B1C07
+length = 8
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x010B1AB0
+function_size = 476
+at_start = false
+dc0 = "confirmed"
+original_note = "3A C3 88 9E BA 03 00 00 (cmp al,bl; mov [esi+3BAh],bl)"
+patch = "E9 <rel32 to pf_result_entry> + 3 x 90; on_pf_event(1, esi, eax, 0)"
+purpose = "Counts go-to ok / fail per pathfinder."
+convention = "mid-function, the return point of call 0x107FE80 (al = result, esi = pathfinder); the relocated cmp sets the flags that the jne at 0x10B1C14 reads, and the relocated mov does not change them"
+preserve = "yes; no branch into 0x10B1C08-0x10B1C0E; CONT = 0x10B1C0F"
+callers = "0x10B1AB0 has 0 callers per DC0 (virtual)"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:616"
+opfor = "unitcounters.cpp + probes.cpp 0x010B1C07: same"
+root_cause = "n/a"
+better_hook = "the result is stored in [esi+3BAh] / [esi+3BCh] by the next instructions - readable from the pathfinder object"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_goto_result"
+
+[[site]]
+id = "probe.ai_runtime.pf_compute_false"
+address = 0x0107F8D8
+length = 5
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original_note = "5F 5E 5D 32 C0 (pop edi; pop esi; pop ebp; xor al,al)"
+patch = "E9 <rel32 to pf_compute_false_entry>; on_pf_event(2, esi, 0, 0) before the pops"
+purpose = "Counts failed path computes per pathfinder."
+convention = "mid-function shared failure exit; esi = pathfinder at entry to the label"
+preserve = "yes; six branches target the label start (0x107F7FC, 0x107F840, 0x107F87F, 0x107FA20, 0x107FC97, 0x107FD50) plus the fall-through - none into 0x107F8D9-0x107F8DC; CONT = 0x107F8DD"
+callers = "Flat_compute is called by 0x107FE80"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:617"
+opfor = "probes.cpp / unitcounters.cpp: same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_compute_false"
+
+[[site]]
+id = "probe.ai_runtime.pf_resolve_false"
+address = 0x0107F98D
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original = "8B 46 04 8B 48 14"
+patch = "E9 <rel32 to pf_resolve_false_entry> + 1 x 90; on_pf_event(3, esi, 0, 0) reads [esi+110h]"
+purpose = "Counts resolve failures by code 1 / 2 / other."
+convention = "mid-function merge point (fall-through after call 0x10779E0 with code 1, and jmp from 0x107F9C2 with code 2)"
+preserve = "yes; only the label start is targeted; CONT = 0x107F993"
+callers = "as pf_compute_false"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:618"
+opfor = "same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_resolve_false"
+
+[[site]]
+id = "probe.ai_runtime.pf_start_not_in"
+address = 0x0107FAAB
+length = 11
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original = "5F C7 86 10 01 00 00 01 00 00 00"
+patch = "E9 <rel32 to pf_start_not_in_entry> + 6 x 90; on_pf_event(4, esi, 0, 0)"
+purpose = "Counts 'start not in result' state-7 exits."
+convention = "mid-function exit (esi = pathfinder)"
+preserve = "yes; targeted only at its start (je 0x107FA95); CONT = 0x107FAB6"
+callers = "as above"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:619"
+opfor = "same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_start_not_in"
+
+[[site]]
+id = "probe.ai_runtime.pf_dest_not_in"
+address = 0x0107FAFA
+length = 11
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original = "5F C7 86 10 01 00 00 02 00 00 00"
+patch = "E9 <rel32 to pf_dest_not_in_entry> + 6 x 90; on_pf_event(4, esi, 0, 0)"
+purpose = "Counts 'destination not in result' state-7 exits (merged with start-not-in in the same counter)."
+convention = "mid-function exit"
+preserve = "yes; targeted only at its start (je 0x107FAE4)"
+callers = "as above"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:620"
+opfor = "same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Start-not-in and dest-not-in share kind 4, so the two causes cannot be told apart in the dump.",
+]
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_dest_not_in"
+
+[[site]]
+id = "probe.ai_runtime.pf_equal_a"
+address = 0x0107FC0E
+length = 10
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original = "C7 86 10 01 00 00 03 00 00 00"
+patch = "E9 <rel32 to pf_equal_a_entry> + 5 x 90; on_pf_event(5, esi, 0, 0)"
+purpose = "Counts equal-id exits (A)."
+convention = "mid-function"
+preserve = "yes; targeted only at its start (je 0x107FBF8)"
+callers = "as above"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:621"
+opfor = "same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_equal_a"
+
+[[site]]
+id = "probe.ai_runtime.pf_equal_b"
+address = 0x0107FC8F
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original_note = "8B B6 18 01 00 00 (mov esi,[esi+118h])"
+patch = "E9 <rel32 to pf_equal_b_entry> + 1 x 90; on_pf_event(5, esi, 0, 0) with esi before the relocated load"
+purpose = "Counts equal-id exits (B)."
+convention = "mid-function"
+preserve = "yes; targeted only at its start (je 0x107FC77)"
+callers = "as above"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:622"
+opfor = "same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_equal_b"
+
+[[site]]
+id = "probe.ai_runtime.pf_stage2"
+address = 0x0107FD0F
+length = 8
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = false
+dc0 = "confirmed"
+original = "8B F8 8B 86 0C 01 00 00"
+patch = "E9 <rel32 to pf_stage2_entry> + 3 x 90; on_pf_event(6, esi, eax, 0)"
+purpose = "Counts second-stage results 2 and 4."
+convention = "mid-function, the return point of call 0x10795E0 (eax = stage-2 code)"
+preserve = "yes; no branch into the range; CONT = 0x107FD17"
+callers = "as above"
+gate = "ini [dev] unit_counters_dump"
+rules = [
+  "MOD-DEV-1",
+]
+code = "crates/opfor-host/src/ai_runtime.rs:623"
+opfor = "same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 911dea4"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_stage2"
+
+[[site]]
+id = "probe.diag.sphere_query"
+address = 0x00577390
+length = 6
+kind = "guard"
+family = "probes"
+status = "applied"
+era = "all"
+function = 0x00577390
+function_size = 271
+function_name = "spec_AI_sphere_query"
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to detour_sphere_query> + 1 x 90 (installed by the hook! macro at diag.rs:415)"
+purpose = "Logs the first 200 AI sphere queries and turns a fault inside the cull-tree walk into 'no objects' (return 0)."
+convention = "thiscall(self, out, pos, a3, float radius), ret 0x10 (checked); detour 4 stack args - matches"
+preserve = "yes"
+callers = "3 per DC0: 0x577790, 0x6C7880, 0x836FD0"
+gate = "always (every era, play installs included)"
+rules = [
+  "MOD-FIX-1",
+  "AI-CRASH-1",
+  "ONS-CAP-2",
+]
+code = "crates/opfor-host/src/levelfix/diag.rs:492"
+opfor = "src/dll/levelfix.cpp SphereQueryDetour: same (also logs 200 always)"
+root_cause = "data"
+converter_fix = "the console level converter's cull-tree rebuild (CULL-SLOT-3) - once every shipped level's cull tree is rebuilt, the swallow can go"
+better_hook = "the walk 0x56C4E0 itself (a bounds check on the child index) would be narrower than swallowing any fault in the whole query"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Blanket swallow of every fault in a 3-caller query, with the engine left mid-walk (RtlUnwind of engine frames) - can hide real corruption.",
+  "200 query lines are logged on every play session; the trace is a diagnostic and should be behind [debug].",
+]
+added = "2026-11-27 70e84e2"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-sphere_query"
+
+[[site]]
+id = "probe.diag.ref_read"
+address = 0x004EB4B0
+length = 8
+kind = "guard"
+family = "probes"
+status = "applied"
+era = "all"
+function = 0x004EB4B0
+function_size = 381
+function_name = "Loader_reference_reader"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 08 55 8B 6C 24 18"
+patch = "E9 <rel32 to detour_ref_read> + 3 x 90"
+purpose = "An element flagged as a reference (flags & 8) with no ref value is answered as a null reference instead of faulting at 0x4EB538."
+convention = "thiscall(self, out, element, flags, a4), ret 0x10 (checked); detour 4 stack args - matches; the relocated mov ebp,[esp+18h] is esp-relative and runs with the same frame when the detour calls the trampoline"
+preserve = "yes"
+callers = "1 per DC0: 0x4EB7E0"
+gate = "always"
+rules = [
+  "MOD-FIX-1",
+  "LOAD-PART-2",
+  "XCONS-STG-2",
+]
+code = "crates/opfor-host/src/levelfix/diag.rs:493"
+opfor = "src/dll/levelfix.cpp RefReadDetour: same"
+root_cause = "data"
+converter_fix = "the console-to-PC level converter must give such seats PC input or emit ref=\"null\"; then retire"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "Reads flags as a u32 from a u8 pointer (harmless over-read).",
+]
+added = "2026-11-27 70e84e2"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-ref_read"
+
+[[site]]
+id = "probe.diag.asset_user"
+address = 0x005A5A00
+length = 6
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "all"
+function = 0x005A5A00
+function_size = 935
+function_name = "spec_asset_user"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 50 53 55 56"
+patch = "E9 <rel32 to detour_asset_user> + 1 x 90"
+purpose = "On a fault (null asset at 0x5A5A61) logs the object's strings, then lets the crash go on."
+convention = "thiscall(self, object), ret 4 (checked); detour 1 stack arg - matches"
+preserve = "yes; the SEH filter returns continue-search, so the crash proceeds"
+callers = "1 per DC0: 0x5AC4C0"
+gate = "always"
+rules = [
+  "MOD-FIX-1",
+  "LOAD-PART-3",
+  "XCONS-STG-2",
+]
+code = "crates/opfor-host/src/levelfix/diag.rs:494"
+opfor = "src/dll/levelfix.cpp AssetUserDetour: same"
+root_cause = "data"
+converter_fix = "the level builder's bundle-completeness check (every referenced asset resolves)"
+better_hook = "the host's vectored crash logger already sees the fault; the object pointer is in a register there, so this per-call SEH frame could be folded into the crash logger"
+verdict = "replace"
+confidence = "low"
+issues = [
+  "A per-call SEH frame on every call, in play installs, for a log line.",
+]
+added = "2026-11-27 70e84e2"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-asset_user"
+
+[[site]]
+id = "probe.diag.partition_load"
+address = 0x004AAB60
+length = 5
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "all"
+function = 0x004AAB60
+function_size = 190
+function_name = "spec_partition_load"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 56 57"
+patch = "E9 <rel32 to partition_load_entry> (lea edx,[esp+8]; jmp detour_partition_load)"
+purpose = "On a fault, logs the partition's name read from the caller's stack frame, then lets the crash go on."
+convention = "thiscall(loader, desc), ret 4 (checked 0x4AAC1E); the entry stub passes the caller's post-call esp in edx"
+preserve = "yes; filter continues the search"
+callers = "4 per DC0: 0x4AEB70, 0x4AEF90, 0x4B1EB0, 0x4B56A0"
+gate = "always"
+rules = [
+  "MOD-FIX-1",
+  "LOAD-PART-1",
+]
+code = "crates/opfor-host/src/levelfix/diag.rs:495"
+opfor = "src/dll/levelfix.cpp PartitionLoadDetour: same"
+root_cause = "data"
+converter_fix = "bc2-install level build keeps streamed waves out of level bundles (SND-STRM-1)"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "The frame layout (+0x228 name buffer, +0x80 name pointer, +0x2C) is that of the caller 0x4B56A0 (call at 0x4B5F7F) only; a fault reached from the other three callers logs garbage - check the return address (0x4B5F84) before reading the frame.",
+]
+added = "2026-11-27 70e84e2"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-partition_load"
+
+[[site]]
+id = "probe.diag.kit_lookup"
+address = 0x005DEB30
+length = 6
+kind = "guard"
+family = "probes"
+status = "applied"
+era = "all"
+function = 0x005DEB30
+function_size = 158
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 10 56 8B F1"
+patch = "E9 <rel32 to kit_lookup_entry> + 1 x 90 (mov edx,[esp]; jmp detour_kit_lookup)"
+purpose = "A null key from those two callers gets a zeroed 0x400-byte entry instead of null; misses are logged."
+convention = "thiscall(manager, key), ret 4 (checked); edx = return address"
+preserve = "yes"
+callers = "24 per DC0; the two unchecked readers return to 0x7785D7 (in a DC0 orphan region 0x777C37) and 0x752456 (in 0x752440)"
+gate = "always"
+rules = [
+  "MOD-FIX-1",
+]
+code = "crates/opfor-host/src/levelfix/diag.rs:496"
+opfor = "src/dll/levelfix.cpp KitLookupDetour: same (return-address test)"
+root_cause = "data"
+converter_fix = "the WW2 kits / wake_level spawn-list conversion should not emit empty kit slots; then retire"
+verdict = "retire"
+confidence = "medium"
+issues = [
+  "EMPTY_KIT_ENTRY is one shared writable static; if a caller writes into the returned entry the next caller sees it (same in OPFOR).",
+  "DC0 region around 0x7785D7 is an orphan fragment (0x777C37, 'found by orphan') - flag for DC0.",
+]
+added = "2026-11-27 70e84e2"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-kit_lookup"
+
+[[site]]
+id = "probe.diag.team_kit"
+address = 0x006DC280
+length = 7
+kind = "probe"
+family = "probes"
+status = "applied"
+era = "all"
+function = 0x006DC280
+function_size = 86
+at_start = true
+dc0 = "confirmed"
+original = "8B 44 24 04 8B 0C 81"
+patch = "E9 <rel32 to detour_team_kit> + 2 x 90"
+purpose = "Logs once per team/kit pair a kit with no registered soldier."
+convention = "thiscall(teams, team, kit), ret 8 (checked); detour 2 stack args - matches; relocated bytes are esp/ecx-relative and run under the detour's call with the same layout"
+preserve = "yes"
+callers = "5 per DC0: 0x764020, 0x772A80, 0x93B770, 0x94E0E0, 0x94E260"
+gate = "always"
+rules = [
+  "MOD-FIX-1",
+]
+code = "crates/opfor-host/src/levelfix/diag.rs:497"
+opfor = "src/dll/levelfix.cpp TeamKitDetour: same"
+root_cause = "data"
+converter_fix = "the WW2 soldier / kit conversion registering each kit's soldier"
+verdict = "retire"
+confidence = "medium"
+issues = []
+added = "2026-11-27 70e84e2"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-team_kit"

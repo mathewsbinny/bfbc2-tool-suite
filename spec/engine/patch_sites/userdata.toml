@@ -1,0 +1,256 @@
+# The patch-site table: userdata (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "ud.userdata.shgetspecialfolderpatha"
+address = 0x014057C4
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "SHELL32.dll!SHGetSpecialFolderPathA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "CSIDL_PERSONAL -> the era's Documents folder (prepared on first use)"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "A path not representable in the ANSI code page falls back to the shared Documents folder (logged) - the base game's settings are then shared silently except for one log line.",
+]
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-shgetspecialfolderpatha"
+
+[[site]]
+id = "ud.userdata.shgetfolderpathw"
+address = 0x014057CC
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "SHELL32.dll!SHGetFolderPathW"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "same answer for the wide lookup"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-shgetfolderpathw"
+
+[[site]]
+id = "ud.userdata.regopenkeyexa"
+address = 0x01405014
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "ADVAPI32.dll!RegOpenKeyExA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "HKLM\\SOFTWARE\\DICE\\ROME\\Game -> HKCU\\Software\\Battlefield OPFOR\\BFBC2"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-regopenkeyexa"
+
+[[site]]
+id = "ud.userdata.regcreatekeyexa"
+address = 0x0140501C
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "ADVAPI32.dll!RegCreateKeyExA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "same redirect for the create"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-regcreatekeyexa"
+
+[[site]]
+id = "ud.userdata.createmutexa"
+address = 0x01405118
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!CreateMutexA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "BFBC2* names get '-OPFOR' (single-instance mutex BFBC2-6A8D82A8-... 0x14097C4)"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-createmutexa"
+
+[[site]]
+id = "ud.userdata.createeventa"
+address = 0x01405230
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!CreateEventA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "same renaming"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-createeventa"
+
+[[site]]
+id = "ud.userdata.createsemaphorea"
+address = 0x01405214
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!CreateSemaphoreA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "same renaming (BFBC2Server-124DD424-... 0x14097F0)"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-createsemaphorea"
+
+[[site]]
+id = "ud.userdata.opensemaphorea"
+address = 0x01405114
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!OpenSemaphoreA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "same renaming"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-opensemaphorea"
+
+[[site]]
+id = "ud.userdata.findwindowa"
+address = 0x014057F8
+length = 4
+kind = "iat"
+family = "userdata"
+status = "applied"
+era = "all"
+import = "USER32.dll!FindWindowA"
+patch = "import slot resolved to the host's hook (by name)"
+purpose = "logged only"
+convention = "stdcall, same signature"
+preserve = "yes (GetLastError saved and restored around the logging)"
+callers = "the exe's import slot"
+gate = "[paths] userdata (default separated; 'shared' = trace only)"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/userdata.rs:349"
+opfor = "src/dll/userdata.cpp:441-451 - same redirects; OPFOR's extra 3 + 13 + 5 slots are trace-only logging"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 7de94c9"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-findwindowa"

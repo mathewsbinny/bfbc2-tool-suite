@@ -13,6 +13,7 @@
 //!                                             round OR1: the game-copy installer (Project OPFOR's WW2 install)
 //! bfbc2 install mapedit plan|apply|revert|status ...
 //!                                             round OR6: the map export's install (mapedit_install.py)
+//! bfbc2 data where|doctor|plan|apply ...    round DA0: the data root, its registry, the doctor and the migration
 //! bfbc2 aptcheck|aptrefs|bc2loc|exeref|crashreader|hpdtool|hkpack|convert|aimanim ...
 //!                                             round O2: python <the tool's .py> ... (src/pyproc.rs)
 //! bfbc2 caches|stockmp|aptgraft|audio|dbxcatalogue|dbxparity|portparity|meshview|culltree ...
@@ -103,6 +104,8 @@ mod import;
 mod doctor_cli;
 // round EX1: LevelDiff's command line (LevelDiff.exe retired)
 mod gameledger_cli;
+// round DA0: the data architecture's tools (`bfbc2 data where|doctor|plan|apply`)
+mod data_cli;
 // round OR1: the game-copy installer (Project OPFOR's WW2 install)
 mod install_cli;
 mod leveldiff;
@@ -239,6 +242,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      project share <project.mapedit.json> <folder>   a map project copied to share: no PC name, no paths\n  \
      install plan|apply|revert|marks <plan.json> ...   the game-copy installer: Project OPFOR's WW2 install\n  \
      install mapedit plan|apply|revert|status ...   the map export's install\n  \
+     data where|doctor|plan|apply ...   the data root: where each data set is, its check, the migration to it\n  \
      mods list|status|enable|disable|install|uninstall|verify|restore-original|migrate ...   OPFOR's mod manager\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
@@ -366,6 +370,9 @@ fn main() -> ExitCode {
     }
     if first == "gameledger" {
         return gameledger_cli::main(rest);
+    }
+    if first == "data" {
+        return data_cli::main(rest);
     }
     if first == "doctor" {
         return doctor_cli::doctor(rest, VERSION, SOURCE_HASH);

@@ -7086,6 +7086,28 @@ levels' stage 7 now reads back consistent.
 - **Unproven until a playtest**: nothing new in game - the bundles are the Python's byte for byte (ONS_MP_004's and
   ONS_MP_005GR's Napisal fixes the user's own October bundles; ONS_MP_004's Dx9 merge the user's installed database).
 
+## DA0: the data architecture - one data root, its registry, the data doctor, plan and apply (2026-11-27, branch `da0`, with Project OPFOR's and battlefield-opfor's `da0`)
+
+The design is `docs/DATA_ARCHITECTURE.md`; the code is `bc2-gamefs/src/data/` (registry, fsx, manifest, doctor,
+plan, apply), `bc2-cli/src/data_cli.rs` (`bfbc2 data where|doctor|plan|apply`) and `core/bfbc2core/datareg.py`.
+
+**The doctor on this PC** (debug build, read-only, 2026-11-27/28): 22 registered sets; the projects folder's scoped
+folders walked (238 GB) in 181 s, warm cache (the first cold run 268 s). The BF1943 extraction's manifest verifies
+(90 files, 24 hashed). 93 junctions, 92 of them dangerous (`_rounds\or13`'s folder of junctions into the main
+`game\`). Game copies: the air-raid round's `game\` shares 9.5 GB with OPFOR's, bfo's engine 5.6 GB; each shares
+5.7 - 6.2 GB with retail. OPFOR's `work\` is 116 GB against a 70 GB budget; 13 stale scratch folders hold 25.9 GB.
+
+**The plan** (288 s; written to the round's scratch, nothing executed; `bfbc2 data apply` without `--yes` lists the
+155 steps): 102 GB moved by renames on one volume (instant), 25.9 GB of stale scratch deleted, about 12 GB of game
+copies shared as hard links to a base of retail's files, 92 dangerous junctions removed (the links only). Every
+move waits for the rounds the registry names (OR13, OR15, DP1, bfo-fix3; SC1 for the build folders).
+
+**Tests**: 19 in `bc2-gamefs` `data::` (temp trees with real junctions: a whole plan stopping at an unconfirmed
+round and resuming, a move interrupted before and after its rename, both sides present refused, a live path and a
+fresh lock refused, a delete through a junction into a game copy that leaves the game whole, the doctor finding a
+dangerous link and a duplicate copy); `core/tests/test_datareg.py` (the resolver's rules, and the Rust
+`bfbc2 data where` equal to the Python for all 22 sets); OPFOR `test_paths_datamove`; bfo `datapath` test.
+
 ## BOT-MEAS1: the bot navigation measurement gate in Rust (2026-11-28, branch `bot-meas1`)
 
 `bfbc2 botmeasure measure | run | gate | fixture` (`bc2_navbuild::botmeasure`, `spec/transforms/botmeasure.md`,
