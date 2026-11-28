@@ -39,6 +39,8 @@ flate2.workspace = true
 bc2-levelwrite = { workspace = true, optional = true }
 # round O3: stockmp install's readings of the build and the game folder
 bc2-stockmp = { workspace = true, optional = true }
+# round RQ-DX9: renderqa --api drawn in Rust (the shader group; Direct3D 9Ex / 11 on Windows)
+bc2-render = { workspace = true, optional = true }
 # round O3: dbxcatalogue's cache signature (SHA-1, as hashlib)
 sha1_smol.workspace = true
 
@@ -66,7 +68,7 @@ navtools = []
 harness = []
 texqa = []
 # round O5: the shader tools' command lines (shaderdb, renderqa, xdiff)
-shader = []
+shader = ["dep:bc2-render"]
 # round O5: the console readers' command lines (apt, stfs, xiso); the BF1943 importer's (bf1943import)
 readers = []
 import = []

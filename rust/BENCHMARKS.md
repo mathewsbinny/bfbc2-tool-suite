@@ -7186,3 +7186,44 @@ names that a donor pairs, and no merge output in the game copy but the three Ons
 rebuild's and install's merges (OR13's 7,945 / 21,149 oracle files) give the bytes they gave before; `finish` refuses
 only a taken mesh entry without part names, of which those outputs have none. The WW2 rebuild itself was not re-run
 (both build slots for 12 minutes; listed as an optional confirmation in the round's results).
+
+## RQ-DX9: renderqa on Direct3D 9 - Dx9 programs drawn and held against Dx10 / 11 (2026-11-28, branch `rq-dx9`)
+
+`bc2-render` draws a level's `Dx9_Single.res` programs on a Direct3D 9Ex device (`d3d9.rs`: hidden window, float
+target, D24S8, the stencil's draw classes read through fixed-function quads; `dx9.rs` reads the constant tables,
+`texkill`, the `D3DVERTEXELEMENT9` inputs and the 8-byte sampler records), and `bfbc2 renderqa ... --api
+dx9|dx10|dx11` / `apicompare` draw renderqa's views on any API (`qa.rs`). GPU: NVIDIA GeForce RTX 4060 Laptop
+(D24X8 hardware shadow map), 256 x 256 views, MP_005's light and tonemap. No game launch.
+
+| MP_005 (DICE's own entries) | views | Dx9 vs Dx11: SSIM min | IoU min | largest channel diff | Dx10 vs Dx11 |
+|---|---|---|---|---|---|
+| IND_Warehouse_Mesh (7 draws) | 3 | 0.99999 | 1.0000 | 3 | identical |
+| Cobra_Mesh (11) | 3 | 1.00000 | 1.0000 | 1 | identical |
+| Zu23_Mesh (3) | 3 | 1.00000 | 1.0000 | 2 | identical |
+| Cactus_01_Mesh (2, alpha-tested) | 3 | 0.9986 | 0.9992 | 91 (0.12 % of pixels: test edges) | identical |
+| mp05_RockFormation01_Mesh (1) | 3 | 1.00000 | 1.0000 | 0 | identical |
+| AH64_Mesh (8) | 3 | 1.00000 | 1.0000 | 2 | identical |
+| 25 terrain patches at the centre | 2 | 0.9987 | 0.9998 | 89 (0.02 %) | identical (max 1) |
+
+Tolerance (`tests/dx9.rs`): every Dx9 view SSIM >= 0.995 and IoU >= 0.995 against Dx11. Before the format fix
+below, the warehouse's top view was SSIM 0.976 and the ZU-23's 0.58 - 0.80 (the two APIs read the normal maps
+differently, neither as the game does).
+
+**Formats 19 / 20 are BC3** (spec RNDR-DX9-7): the executable makes them BC3 on Dx10 / 11 (0x9D7850, 0x9D87F0) and
+DXT5 on Dx9 (0x9D6A30); the data decode to unit normals only as BC3 (ZU23_N 0.01 % / Nm_General_001 0 % texels off
+the unit disc, against 1.9 % / 7.6 % as BC5). Both Dx11 harnesses read them as BC5 since round R5 (every normal's x
+read 1). Fixed in `d3d.rs` and `shaderview.cpp` together: `world::mp_005_world_draws_and_matches_the_harness`
+230,400 of 230,400 pixels identical to the rebuilt `shaderview`; the warehouse picture's mean colour (63.8, 57.2,
+48.8) -> (101.1, 89.4, 77.5), coverage the same 73,711.
+
+| BFBC1 MP_Harbour_Day1 (battlefield-opfor's `modules\bfbc1` bundles read in place, database `levels/mp_012gr`) | Dx9 vs Dx11 SSIM (three views) |
+|---|---|
+| EUR_Shed_4x4, AmmoCrate | 0.995 - 0.998 |
+| Billboard_4x2m | 0.963 - 0.996 |
+| IND_Crane_t01v01 | 0.907 - 0.950 |
+| MIL_Bunker_t01v01 | 0.845 - 0.899 |
+| Pine_01 (tree; two textures missing in the bundles read) | 0.576 - 0.740, IoU 0.93 - 0.95 |
+| 49 terrain patches at the centre | 0.166 / 0.199: Dx9 patches draw flat colours (green, magenta, black) where Dx10 / 11 draw the terrain |
+
+Times: a `render` of six Harbour meshes and 49 patches on Dx9 from the bundles, 3.5 s; the full MP_005 `apicompare`
+(six meshes and 25 patches, two APIs), about 6 s.

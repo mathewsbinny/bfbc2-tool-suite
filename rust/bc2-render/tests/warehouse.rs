@@ -115,6 +115,10 @@ fn warehouse_as_the_harness_draws_it() {
     }
 }
 
-/// The harness's picture: pixels covered, and their mean colour (8-bit).
+/// The harness's picture: pixels covered, and their mean colour (8-bit). Round RQ-DX9 (spec RNDR-DX9-7): the normal
+/// maps of format 19 / 20 are BC3 as the game makes them, not BC5 - with x read from alpha the building is lit as the
+/// game lights it (mean (63.8, 57.2, 48.8) before, when every normal's x read 1); both harnesses changed together
+/// (`world::mp_005_world_draws_and_matches_the_harness`: 230,400 of 230,400 pixels identical to the rebuilt
+/// `shaderview`).
 const COVERED: f64 = 73_711.0;
-const MEAN: [f64; 3] = [63.759_873, 57.211_271, 48.768_447];
+const MEAN: [f64; 3] = [101.118_123, 89.416_844, 77.509_137];
