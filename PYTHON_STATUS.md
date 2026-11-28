@@ -30,13 +30,13 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | twin | 56 | 21,840 |
 | ported | 24 | 3,199 |
 | retired-pending | 3 | 311 |
-| stays | 83 | 19,014 |
-| test | 194 | 53,570 |
-| **all** | **396** | **116,620** |
+| stays | 83 | 19,261 |
+| test | 195 | 53,783 |
+| **all** | **397** | **117,080** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `(root)` | 2 | 1,452 | 56 |  |  |  |  |  | 1,396 |
+| `(root)` | 2 | 1,455 | 56 |  |  |  |  |  | 1,399 |
 | `bfbc2-anim-tools` | 8 | 2,717 |  | 1,027 |  | 106 |  |  | 1,584 |
 | `bfbc2-auto-navkit` | 56 | 14,860 | 1,873 | 4,418 | 2,821 | 273 |  |  | 5,475 |
 | `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,836 | 637 | 743 | 1,108 | 40 |  |  | 1,308 |
@@ -55,10 +55,10 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | `bfbc2-stockmp-ai` | 11 | 3,483 |  |  | 2,367 | 38 |  |  | 1,078 |
 | `core` | 76 | 19,998 | 772 |  | 1,648 | 2,078 |  |  | 15,500 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
-| `rust` | 38 | 7,928 |  |  |  |  |  | 7,661 | 267 |
+| `rust` | 38 | 7,929 |  |  |  |  |  | 7,662 | 267 |
 | `spec` | 24 | 8,876 |  |  |  |  |  | 8,876 |  |
-| `tasks` | 1 | 651 |  |  |  |  |  | 651 |  |
-| `tests` | 31 | 7,949 |  |  |  |  |  |  | 7,949 |
+| `tasks` | 1 | 897 |  |  |  |  |  | 897 |  |
+| `tests` | 32 | 8,159 |  |  |  |  |  |  | 8,159 |
 | `tools` | 5 | 836 |  |  |  |  |  | 836 |  |
 
 Lines by status in the folder table.
@@ -71,8 +71,8 @@ Lines by status in the folder table.
 | PX2 | every "partly" file finished | 15 | 10,697 |
 | PX3 | the "stays Python by decision" files reversed (the HLSL compiles, xdiff / xenos_exec, the previews, the game launches) | 5 | 3,859 |
 | PX4 | PY1: the twins retired, bc2-pyrt deleted | 56 | 21,840 |
-| PX5 | Tests in Rust, on the synthetic corpus | 194 | 53,570 |
-| PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 114 | 23,352 |
+| PX5 | Tests in Rust, on the synthetic corpus | 195 | 53,783 |
+| PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 114 | 23,599 |
 | PX7 | the baselines (retires no file) | 0 | 0 |
 
 ## Stays Python by decision (reversed by PX3)
@@ -89,12 +89,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `(root)`
 
-2 files, 1,452 lines.
+2 files, 1,455 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
 | `suite_paths.py` | 56 | library | live |  | every Python tool and test; OPFOR 2 | PX6 | the one sys.path bootstrap |
-| `run_tests.py` | 1396 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | PX5 | the test runner: tiers, ids, scheduling |
+| `run_tests.py` | 1399 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | PX5 | the test runner: tiers, ids, scheduling |
 
 ## `bfbc2-anim-tools`
 
@@ -519,7 +519,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `rust`
 
-38 files, 7,928 lines.
+38 files, 7,929 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
@@ -558,7 +558,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `rust/parity_pacific_menu.py` | 462 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's Pacific War menu edits (bc2_menu::pacific) and texts (bc2_menu::loc) against menu_install.py's Python on aptgraft.py and bc2loc.py: movies, damaged movies, the whole menu step, every language file |
 | `rust/parity_silhouette.py` | 350 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's side silhouettes (bc2_convert::pictures::side, Pillow's polygon fill) against OPFOR's type95_icon.silhouette and Pillow: random polygons, synthetic and game meshes |
 | `rust/parity_texwrite_axes.py` | 233 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's texwrite principal axes (bc2_convert::eigh3) against numpy.linalg.eigh, bit for bit, and the encoded blocks |
-| `rust/python_status.py` | 1006 | build or dev script | stays |  | by hand; tests/test_repo.py | PX6 | this inventory |
+| `rust/python_status.py` | 1007 | build or dev script | stays |  | by hand; tests/test_repo.py | PX6 | this inventory |
 | `rust/bc2-editor/tests/package_levels_check.py` | 168 | test helper or golden recorder | test |  | G3 (by hand); tests 1 | PX5 | G3's independent check of Package-only levels |
 | `rust/bc2-levelwrite/tests/dbxbin_reference.py` | 99 | test helper or golden recorder | test |  | real_levels.rs | PX5 | the Python reference of levelwrite's edits (stockmp's dbxbin) |
 
@@ -595,15 +595,15 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `tasks`
 
-1 files, 651 lines.
+1 files, 897 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
-| `tasks/build.py` | 651 | build or dev script | stays |  | by hand; run_tests.py (tasks-registry) | PX6 | the task registry's generator and check: ROADMAP.md, tasks/board.json, battlefield-opfor's TASKS.md |
+| `tasks/build.py` | 897 | build or dev script | stays |  | by hand; run_tests.py (tasks-registry) | PX6 | the task registry's generator and check: ROADMAP.md, tasks/board.json, battlefield-opfor's TASKS.md |
 
 ## `tests`
 
-31 files, 7,949 lines.
+32 files, 8,159 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
@@ -637,6 +637,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `tests/test_rust.py` | 559 | test | test |  | run_tests.py | PX5 | The Rust core's own checks (rust\): formatting, clippy with warnings as errors, and every crate's tests. |
 | `tests/test_rust_skip.py` | 120 | test | test |  | run_tests.py | PX5 | tests\test_rust.py's own rules (round TS1), on a stand-in workspace in a temp folder (no cargo run): - a cr... |
 | `tests/test_sd1_native.py` | 608 | test | test |  | run_tests.py | PX5 | Round SD1: the shader database reader's last Python in the Rust core - ShaderDb.parse's dispatch (the byte... |
+| `tests/test_tasks_harness.py` | 210 | test | test |  | run_tests.py | PX5 | The task registry's agent-harness commands (tasks/build.py next / stale / budget / merge --actual-h, round... |
 | `tests/test_types.py` | 31 | test | test |  | run_tests.py | PX5 | Types (quick tier): mypy, as pyproject.toml sets it up, finds nothing in any of the suite's Python folders. |
 
 ## `tools`

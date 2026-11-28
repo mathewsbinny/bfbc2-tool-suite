@@ -799,6 +799,7 @@ TABLE: tuple[Row, ...] = (
     T('tests/test_rust.py'),
     T('tests/test_rust_skip.py'),
     T('tests/test_sd1_native.py'),
+    T('tests/test_tasks_harness.py'),
     T('tests/test_types.py'),
 )
 
