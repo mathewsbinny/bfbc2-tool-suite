@@ -30,7 +30,7 @@ use bc2_formats::water;
 use crate::dxbc;
 use crate::error::RenderError;
 use crate::files::Files;
-use crate::material::{self, Db, Draw, Prepared, RenderState, TextureFiles, sampler_states};
+use crate::material::{self, Db, Draw, Prepared, RenderState, TextureFiles};
 use crate::u32_at;
 
 /// The key of the scene's linear depth (`DepthBuffer`), made by the device from the depth drawn so far.
@@ -205,10 +205,7 @@ fn water_draw(
         ps: Arc::clone(&ps.code),
         vs_reflect: Arc::new(dxbc::reflect(&vs.code)),
         ps_reflect,
-        elements: material::vs_elements(&vs.tail)
-            .into_iter()
-            .filter(|e| e.slot == 0)
-            .collect(),
+        elements: db.elements(&vs.tail).into_iter().filter(|e| e.slot == 0).collect(),
         vertex_offset: 0,
         stride: 0,
         index_count: 0,
@@ -224,7 +221,7 @@ fn water_draw(
         ps_window: query::block_registers(block),
         textures,
         vs_textures: Vec::new(),
-        samplers: sampler_states(db.param(ps.param)),
+        samplers: db.samplers(db.param(ps.param)),
         vs_samplers: Vec::new(),
         class: material::draw_class(state.as_ref(), &ps.code),
         state,

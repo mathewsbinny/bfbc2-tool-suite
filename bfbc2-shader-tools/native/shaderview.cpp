@@ -154,8 +154,8 @@ static ID3D11ShaderResourceView *texture_res(const std::string &path) {
     switch (fmt) {
     case 0: case 18: f = srgb ? DXGI_FORMAT_BC1_UNORM_SRGB : DXGI_FORMAT_BC1_UNORM; block = 8; break;
     case 1: f = srgb ? DXGI_FORMAT_BC2_UNORM_SRGB : DXGI_FORMAT_BC2_UNORM; block = 16; break;
-    case 2: f = srgb ? DXGI_FORMAT_BC3_UNORM_SRGB : DXGI_FORMAT_BC3_UNORM; block = 16; break;
-    case 19: case 20: f = DXGI_FORMAT_BC5_UNORM; block = 16; break;
+    // 19 / 20 (normal maps: x in alpha, y in green) are BC3 as the game makes them (0x9D7850; RNDR-DX9-7)
+    case 2: case 19: case 20: f = srgb ? DXGI_FORMAT_BC3_UNORM_SRGB : DXGI_FORMAT_BC3_UNORM; block = 16; break;
     case 13: f = DXGI_FORMAT_R16G16B16A16_FLOAT; bpp = 8; break;
     case 9: f = srgb ? DXGI_FORMAT_B8G8R8A8_UNORM_SRGB : DXGI_FORMAT_B8G8R8A8_UNORM; bpp = 4; break;
     case 10: f = DXGI_FORMAT_R8_UNORM; bpp = 1; break;

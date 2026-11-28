@@ -1,0 +1,898 @@
+# The patch-site table: host core (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "core.hooks.transport_select"
+address = 0x0054AF2C
+length = 22
+kind = "call_redirect"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x0054AEE0
+function_size = 207
+function_name = "spec_createClient"
+at_start = false
+dc0 = "confirmed"
+original = "84 DB 74 04 33 ED EB 0E 33 D2 38 54 24 1C 0F 95 C2 83 C2 01 8B EA"
+patch = "E9 <rel32 to a 33-byte VirtualAlloc stub> + 17 x 90; the stub: test bl,bl / jnz inmem / cmp byte [esp+18h],0 / jnz inmem / xor edx,edx / cmp [esp+1Ch],dl / setnz dl / inc edx / mov ebp,edx / jmp 0x54AF42; inmem: xor ebp,ebp / jmp 0x54AF42"
+purpose = "With the session's local flag set, the client picks the in-memory link (mode 0) instead of a socket transport, so the offline multiplayer host runs inside one process."
+convention = "mid-function in Session::createClient (registers live: ebx = single-player byte, ebp = the transport mode being chosen, esp-relative flags at +0x18 (local, session +0xD4) and +0x1C (+0xD5))"
+preserve = "ebp gets the transport mode, edx is left as the original leaves it on each path; esp unchanged (jmp, not call). `inc edx` instead of `add edx,1` leaves CF untouched, and nothing at 0x54AF42 reads flags. The replaced bytes hold two rel8 branches, but they are re-implemented in the stub, not copied: correct."
+callers = "1 per DC0: Session::startLocalSession 0x565450"
+gate = "always (OPFOR: ini [patches] local_inmemory_transport=1, default 1)"
+rules = [
+  "MOD-HOST-1",
+  "NET-SES-3",
+]
+code = "crates/opfor-host/src/hooks.rs:490"
+opfor = "src/dll/patches.cpp:42-72 PatchLocalTransport: same stub byte for byte; OPFOR gates it on the ini key"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "No ini opt-out: OPFOR and MOD-HOST-1 document `[patches] local_inmemory_transport`; the host applies it unconditionally (low impact, it is always wanted offline).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-transport_select"
+
+[[site]]
+id = "core.hooks.min_player_checks"
+address = 0x00865F36
+addresses = [0x00865F36, 0x0086FD12, 0x00842E6A, 0x00842E9A, 0x0083B591]
+length = 4
+kind = "byte_patch"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00865D70
+function_size = 494
+function_name = "spec_join_handler"
+at_start = false
+dc0 = "confirmed"
+original = "83 F8 04 73"
+patch = "83 F8 00 73 at each (cmp eax,0 makes the unsigned jae always taken)"
+purpose = "Removes the \"fewer than 4 clients: no scoring / stats\" rule so offline matches with bots score as a full server."
+convention = "mid-function, after call 0x53F430 (client count); flags only"
+preserve = "flags-only change, operand byte only: yes"
+callers = "0x865F36 in 0x865D70 (caller 0x653930); 0x86FD12 in 0x86FAD0 (0 static callers); 0x842E6A in 0x842E50 and 0x842E9A in 0x842E80 (0 static callers each, vtable use); 0x83B591 lies outside any DC0 function"
+gate = "always (OPFOR: ini [patches] offline_scoring=1)"
+rules = [
+  "MOD-PATCH-1",
+]
+code = "crates/opfor-host/src/hooks.rs:65"
+opfor = "src/dll/patches.cpp:123-135 PatchOfflineScoring: same bytes, ini-gated"
+root_cause = "engine"
+better_hook = "one patch at the count 0x53F430's callers is what it is; an alternative is answering the count with clients + bots, but that changes other readers"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "No ini opt-out (OPFOR's offline_scoring).",
+  "`installed += 1` is counted when all five bytes match, even if a write fails (patch_verified results are dropped).",
+  "Duplicated in crates/opfor-dll/src/gamemode.rs (the proxy DLL).",
+  "0x83B591 is in no DC0 function: flag for DC0.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-min_player_checks"
+
+[[site]]
+id = "core.hooks.ui_flags"
+address = 0x0092A160
+length = 10
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x0092A160
+function_size = 761
+function_name = "UiFlags"
+at_start = true
+dc0 = "confirmed"
+original = "56 8B F1 80 BE 2A 3F 0C 00 00"
+patch = "E9 <rel32 to detour_ui_flags> + 5 x 90; trampoline = the 10 bytes + jmp 0x92A16A"
+purpose = "The host's per-frame callback after the engine's flag update: server browser timers, Onslaught clock, stats events, pad poll, prompts, held changeResolution, the intro watchdog, the custom era menu's deploy / switch / quit, autostart and the engine-ready signal."
+convention = "thiscall(ecx = UI manager), no stack args, plain ret; detour fastcall(ecx, edx): matches"
+preserve = "the copy ends on an instruction boundary (push esi / mov esi,ecx / cmp byte [esi+0xC3F2A],0) with no relative branch; trampoline safe"
+callers = "1 per DC0: 0x959900 (the UI manager update, main thread)"
+gate = "always"
+rules = [
+  "MOD-BRWS-1",
+]
+code = "crates/opfor-host/src/hooks.rs:628"
+opfor = "src/dll/ui_frame.cpp (same anchor)"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "Resolved (HK1): MENU_SELF (the main-menu screen captured in the dispatcher) is never cleared: 0x909710 deletes that screen and nulls ui+0x82B24 on level load, so the per-frame era-switch dispatch, the held changeResolution, the intro watchdog and run_main_menu_command can call 0x77BC10 / 0x7438B0 on a freed object. Read [ui+0x82B24] (vtable 0x142B4E8) each frame instead.",
+  "Resolved (HK1): Exit from the custom menu calls std::process::exit(0) inside the engine frame: no engine shutdown, no persistence save, and the async logger thread may drop the last lines.",
+  "The era-switch branch sends changeGameMod \"0\" for anything but Vietnam (correct only because pending_mode_switch is BFBC2 or Vietnam today).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: every call into the main-menu screen (the era switch, the held changeResolution, the intro watchdog, the dev command, autostart) goes through hooks::live_menu_self (hooks.rs:321): [[0x19A4CA8] + 0x82B24] with the vtable 0x142B4E8, read under levelfix::seh, and MENU_SELF is dropped when the level load frees the screen; Exit Game saves the stats (persistence::flush_stats) and raises the engine's quit flag 0x155CFEC instead of process::exit mid-frame, so the frame posts WM_CLOSE (0x56FB97) and the engine shuts down",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-ui_flags"
+
+[[site]]
+id = "core.hooks.main_menu_dispatcher"
+address = 0x0077BC10
+length = 6
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x0077BC10
+function_size = 7328
+function_name = "main_menu_command_dispatcher"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC 08 0A 00 00"
+patch = "E9 <rel32 to detour_main_menu_disp> + 1 x 90"
+purpose = "The main menu's FSCommand entry: logs every command, captures the screen pointer, holds an early changeResolution, routes profile / persistence / server-browser / console-shim commands, else calls the original."
+convention = "thiscall(ecx = main-menu screen, name, args; ret 8); detour fastcall(ecx, edx, name, args): matches"
+preserve = "no relative branch in the copy; trampoline safe"
+callers = "0 static callers (found by orphan): main-menu vtable 0x142B4E8 slot +0x30 (0x142B518); also called by the host itself (dev trigger, era switch, intro watchdog, held resolution)"
+gate = "always"
+rules = [
+  "MENU-HUD-5",
+  "MENU-RT-7",
+  "MENU-RT-8",
+  "MOD-BRWS-1",
+  "NET-SES-1",
+]
+code = "crates/opfor-host/src/hooks.rs:640"
+opfor = "src/dll/server_browser.cpp / profile.cpp: same dispatcher"
+root_cause = "n/a"
+better_hook = "XBM0 / MC0: the menu callback 0xFA5380 (pointer 0x1BEAAF8) sees every movie's commands before the screens; the per-era command table should move there, keeping this detour only for main-menu cases"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Resolved (HK1): requestLBList / requestFLList with an empty or comma-less argument over-read the split result at 0x77C16F / 0x77C20E (XB3D0 C); the detour is the place to shim them and does not yet.",
+  "Resolved (HK1): MENU_SELF is captured here but never released (see core.hooks.ui_flags).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the host's own calls into the dispatcher use hooks::live_menu_self (never a freed screen)",
+  "2026-11-28 HK1a: requestLBList / requestFLList with fewer than two non-empty fields (strtok 0x5175F0 drops empty ones; an empty argument gives none) are padded to two ('0' for a missing field) before the original reads [v] and [v + 0xC] (hooks::pad_list_request, hooks.rs:969); after BFBC1's era_ui shim, which still drops them there",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-main_menu_dispatcher"
+
+[[site]]
+id = "core.hooks.engine_call_stop_movies_a"
+address = 0x007438B0
+kind = "engine_call"
+family = "host-core"
+status = "applied"
+era = "console"
+function = 0x007438B0
+function_size = 183
+at_start = true
+dc0 = "confirmed"
+original_note = "n/a (called, not patched)"
+patch = "n/a"
+purpose = "Stops the intro / attract movies, as 0x760270 does before it steps the index past the list."
+convention = "thiscall(ecx = main-menu screen), no stack args; ends in a tail jmp to 0x90C150"
+preserve = "host calls it as fastcall(screen, null): matches"
+callers = "6 per DC0, among them the intro sender 0x760270 (call at 0x760390 with ecx = the screen), 0x7439B0, attractionEnd 0x743A30, 0x75FE70, the main-menu dispatcher"
+gate = "console eras only (BF1943, BFBC1), on a forced intro end"
+rules = [
+  "MENU-RT-8",
+]
+code = "crates/opfor-host/src/hooks.rs:289"
+opfor = "absent (new in battlefield-opfor 2c46139)"
+root_cause = "data"
+converter_fix = "stage the console menus with the PC intro list entries that exist (or none), so the list ends by itself; then retire the forced path"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Resolved (HK1): Called with MENU_SELF, which can be a freed screen (see core.hooks.ui_flags); read ui+0x82B24 instead.",
+]
+added = "2026-11-27 2c46139 (BF1943 menu: intro-list watchdog)"
+changed = [
+  "2026-11-28 HK1a: called with hooks::live_menu_self (the live screen or none)",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_stop_movies_a"
+
+[[site]]
+id = "core.hooks.engine_call_attraction_end"
+address = 0x00743A30
+kind = "engine_call"
+family = "host-core"
+status = "applied"
+era = "console"
+function = 0x00743A30
+function_size = 56
+function_name = "attractionEnd"
+at_start = true
+dc0 = "confirmed"
+original_note = "n/a"
+patch = "n/a"
+purpose = "Ends the attract state and sends attractionEnd, the second half of 0x760270's list end."
+convention = "thiscall(ecx = main-menu screen), no stack args, ret"
+preserve = "matches the host's fastcall(screen, null)"
+callers = "3 per DC0: 0x749DA0, the intro sender 0x760270 (0x760397), the main-menu dispatcher"
+gate = "console eras only, on a forced intro end"
+rules = [
+  "MENU-RT-8",
+]
+code = "crates/opfor-host/src/hooks.rs:290"
+opfor = "absent"
+root_cause = "data"
+converter_fix = "as stop_movies_a"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Resolved (HK1): Same stale-screen risk (MENU_SELF).",
+]
+added = "2026-11-27 2c46139"
+changed = [
+  "2026-11-28 HK1a: called with hooks::live_menu_self",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_attraction_end"
+
+[[site]]
+id = "core.hooks.engine_call_send_menu_event"
+address = 0x00929A70
+kind = "engine_call"
+family = "host-core"
+status = "applied"
+era = "console"
+function = 0x00929A70
+function_size = 309
+function_name = "SendMenuEvent"
+at_start = true
+dc0 = "confirmed"
+original_note = "n/a"
+patch = "n/a"
+purpose = "Sends a no-argument menu event (exitIntroState, unlockInfo, queryBegin) to the movies."
+convention = "thiscall(ecx = UI manager [0x19A4CA8], 1 stack arg = event name, ret 4)"
+preserve = "host fastcall(ui, null, name): matches; ecx must be the UI manager, not the screen: the host passes ui"
+callers = "64 per DC0 (every simple engine event: 0x7603B2 exitIntroState, 0x75FE42 showNamRedeemPopup ...)"
+gate = "intro watchdog (console eras), stats_screens unlockInfo, server_browser queryBegin"
+rules = [
+  "MENU-EVT-1",
+  "MENU-EVT-2",
+  "MOD-HOST-1",
+]
+code = "crates/opfor-host/src/hooks.rs:291"
+opfor = "src/dll/bc2.h:96 (same function)"
+root_cause = "n/a"
+better_hook = "factor every host sender (server_browser, onslaught_hud, stats_screens, hooks) into one event module (XBM0 1.3 step 3)"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_send_menu_event"
+
+[[site]]
+id = "core.hooks.engine_call_make_int"
+address = 0x00F7C5D0
+kind = "engine_call"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00F7C5D0
+function_size = 5
+function_name = "MakeInt"
+at_start = true
+dc0 = "confirmed"
+dc0_decompile = "thunk"
+original_note = "n/a"
+patch = "n/a"
+purpose = "Builds the int values the host returns from the getter."
+convention = "cdecl(int) -> APT value handle; a thunk to 0x12F1F90 (plain ret)"
+preserve = "host cdecl(i32) -> u32: matches"
+callers = "62 per DC0 (the menu getters)"
+gate = "the extern getter, stats_screens"
+rules = [
+  "MENU-EVT-4",
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/hooks.rs:40"
+opfor = "src/dll/gamemode.cpp: same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_make_int"
+
+[[site]]
+id = "core.start_queue.process_start_requests"
+address = 0x00951E00
+length = 6
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "dev"
+function = 0x00951E00
+function_size = 1853
+function_name = "offline_host_request_hostMultiplayerLocal"
+at_start = true
+dc0 = "confirmed"
+original_note = "81 EC EC 01 00 00 (8-byte signature with 53 55 verified)"
+patch = "E9 <rel32 to detour_process_start_requests> + 1 x 90"
+purpose = "Notes every queued start (the Onslaught stopwatch reset, the level-start log) and runs the [dev] level / autostart / F9 trigger before the engine consumes the queue (UI +0x82CD0, 0x110-byte requests)."
+convention = "thiscall(ecx = UI manager), no stack args, plain ret; detour fastcall(ecx, edx): matches"
+preserve = "no relative branch in the copy; trampoline safe"
+callers = "1 per DC0: 0x959900 (UI update, main thread, every frame)"
+gate = "always; the dev trigger only with ini [dev] level"
+rules = [
+  "BOT-DIF-4",
+  "CAMP-SAVE-1",
+  "MOD-HOST-1",
+  "NET-SES-1",
+  "SET-BIN-1",
+]
+code = "crates/opfor-host/src/start_queue.rs:209"
+opfor = "src/dll/opfor.cpp:249-292 NoteQueuedStarts + dev trigger: same, but OPFOR also applies the per-level licence decision here"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "The per-level licence decision (WW2 licence items only on WW2 levels) is deliberately deferred (TODO); until then persistence.rs grants licences globally (MV0 finding 3).",
+  "F9 uses GetAsyncKeyState bit 0 (the \"pressed since last call\" bit, shared process-wide), which can miss or double a press.",
+]
+added = "2026-11-27 18058ba (start-queue hook)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-start_queue-process_start_requests"
+
+[[site]]
+id = "core.stats_screens.value_builders"
+address = 0x00F7C610
+kind = "engine_call"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00F7C610
+function_size = 5
+function_name = "MakeArray"
+at_start = true
+dc0 = "confirmed"
+dc0_decompile = "thunk"
+original_note = "n/a"
+patch = "n/a"
+purpose = "Builds playerStats, unlockGrid, vehicleGrid and weaponProficiency rows from the host's stats."
+convention = "MakeArray cdecl(count, values*) (thunk to 0x12F6E90); MakeString 0xF7C5C0, MakeInt 0xF7C5D0, MakeFloat 0xF7C5E0 (float on the stack), MakeBool 0xF7C600, Not defined 0xF7C620 all cdecl; shared config 0x920860 thiscall(ui) ret; weapon data lookup 0x93C550 thiscall(ui, String*) ret 4"
+preserve = "types match the exe"
+callers = "host, from the extern getter detour"
+gate = "only while the online stats holder ui+0xC38D4 is null (offline)"
+rules = [
+  "MOD-PERS-1",
+  "MENU-EVT-4",
+]
+code = "crates/opfor-host/src/stats_screens.rs:138"
+opfor = "src/dll/stats_screens.cpp: same"
+root_cause = "engine"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "unlockGrid answers every item unlocked, SPECACT and promo weapons included (licence ruling).",
+  "Reads the online singleton 0x15713D8 +0x54 -> +0x2860 (veteran) with only a null check.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-stats_screens-value_builders"
+
+[[site]]
+id = "core.display_mode.adapter_modes"
+address = 0x01572A60
+kind = "scanner"
+family = "host-core"
+status = "applied"
+era = "all"
+original_note = "n/a (reads [0x1572A60] and calls its vtable +0xA4; reads [0x1570EA0] +0xA0 / +0xA4 / +0xA8)"
+patch = "n/a"
+purpose = "Lets the host decide whether a changeResolution asks for the current mode (drop) or comes during boot (hold until settled)."
+convention = "display object thiscall slot +0xA4 -> pointer to a {begin, end} vector of 32-byte modes"
+preserve = "called on the main thread from the dispatcher detour, as the engine's own call at 0x95B892"
+callers = "the engine reads the same: 0x95B892 / 0x960F1C (settings getters) for +0xA4; 0x56B765 and 0x5EEDBA for the settings mode"
+gate = "changeResolution commands only"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/display_mode.rs:152"
+opfor = "absent (new; fixes the BF1943 boot hang with wndthread)"
+root_cause = "engine"
+converter_fix = "the BF1943 menu staging could drop its boot-time changeResolution"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 1a87039"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-display_mode-adapter_modes"
+
+[[site]]
+id = "core.wndthread.switch_to_thread"
+address = 0x01405268
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "kernel32!SwitchToThread"
+patch = "hook_switch_to_thread"
+purpose = "Runs the window thread's message pump while it waits on the render job, so DXGI's mode-change work on that thread can finish (the BF1943 boot deadlock)."
+convention = "stdcall() -> BOOL"
+preserve = "always ends in the real SwitchToThread; pumps only on the window thread, not nested, at most 64 messages, re-posts WM_QUIT"
+callers = "4 call sites in the exe, all job waits: 0x508C95, 0x508CD1, 0x508D15, 0x508D51 (and an unused import thunk 0xC5529E)"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/wndthread.rs:192"
+opfor = "absent"
+root_cause = "engine"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 f121e1c"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-wndthread-switch_to_thread"
+
+[[site]]
+id = "core.dx_overlay.present_slot"
+where = "runtime"
+length = 4
+kind = "vtable_slot"
+family = "host-core"
+status = "applied"
+era = "console"
+original_note = "dxgi IDXGISwapChain::Present (vtable slot 8)"
+patch = "detour_present"
+purpose = "The host's DX11 overlay menus (BF1943 / BFBC1 custom era menus) are drawn over the engine's frame."
+convention = "stdcall(swapchain, sync, flags) -> HRESULT"
+preserve = "calls the saved Present always; draws only while the custom era menu is active"
+callers = "every Present in the process (the vtable belongs to dxgi.dll's swap-chain class, shared by all swap chains)"
+gate = "installed on the game window's creation; draws for the custom BF1943 / BFBC1 menus"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/dx_overlay.rs:580"
+opfor = "absent"
+root_cause = "n/a"
+better_hook = "the engine's own present call (the render job) or the XBM0 console-menu route that makes the overlay unnecessary"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Writes a slot of dxgi.dll's shared vtable from a throw-away D3D11 device created inside the engine's CreateWindowEx: every other swap chain (and other overlays' hooks) goes through it.",
+  "Never reached on the Dx9 renderer, so the custom menus are invisible there.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-dx_overlay-present_slot"
+
+[[site]]
+id = "core.main.tls_index"
+address = 0x0187AC7C
+length = 4
+kind = "data_write"
+family = "host-core"
+status = "retired"
+era = "all"
+original = "00 00 00 00"
+patch = "00 00 00 00 (written before entry)"
+purpose = "Binds the exe's static TLS to slot 0, the host exe's own TLS block."
+convention = "the exe's _tls_index; its TLS template 0x1C48000-0x1C48009 (9 zero bytes, no callbacks)"
+preserve = "n/a"
+callers = "the only TLS user in .text is 0x5185F0 (no static references; not a DC0 function): block +8 = \"initialised\" byte, +4 = cached GetCurrentProcessorNumber pointer, called when non-null"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/main.rs:66 356"
+opfor = "n/a (OPFOR runs in the real exe)"
+root_cause = "n/a"
+better_hook = "give the exe a block of its own: place FROSTBITE_TLS_SLOT0 first in .tls (a .tls$AAA section) or hook the one user 0x5185F0 to call GetCurrentProcessorNumber directly"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Resolved (HK1): Slot 0 is the host's whole TLS block, whose first bytes are Rust's thread locals, not FROSTBITE_TLS_SLOT0 (the main.rs comment claims .tls$AAA; nothing places it there). The built OPFOREngine.exe template has FF FF FF FF at +8, so the exe reads \"initialised\" with a null pointer and gets processor 0; any host write to bytes +4..+8 makes the exe call that value as a function.",
+  "Resolved (HK1): Latent: 0x5185F0 has no static reference, so it may be dead code; prove it before relying on that.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the write (0 over 0) and the FROSTBITE_TLS_SLOT0 thread local are removed; the index stays as mapped and the exe's one TLS reader 0x5185F0 is replaced (core.hooks.exe_tls_user), so no exe code reads the host's TLS block",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-main-tls_index"
+
+[[site]]
+id = "core.hooks.exe_tls_user"
+address = 0x005185F0
+length = 5
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+dc0 = "none"
+at_start = true
+original = "A1 7C AC 87 01"
+patch = "E9 <rel32 to exe_current_processor>"
+purpose = "Replaces the exe's one static-TLS user, so no exe code reads the TLS block the manual mapping cannot give it."
+convention = "cdecl-like: no arguments, returns the processor number in eax, plain ret (the original pushes / pops esi); the host function is extern C fn() -> u32"
+preserve = "ebx / esi / edi / ebp (Rust preserves them); the trampoline is never called"
+callers = "no static references (HK0's scan); possibly dead, replaced either way"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/hooks.rs:694"
+opfor = "n/a (OPFOR runs in the real exe, which has its own TLS)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-28 HK1a"
+audited = "2026-11-28 HK1a"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-exe_tls_user"
+
+[[site]]
+id = "core.pe_loader.map"
+address = 0x00400000
+kind = "data_write"
+family = "host-core"
+status = "applied"
+era = "all"
+original_note = "the host's zero BSS arena (FROSTBITE_ARENA)"
+patch = "frostbite.bin's headers and 9 sections at their native addresses, imports resolved with the host overrides, section protections"
+purpose = "Maps BFBC2Game.exe 795745 at 0x400000 inside OPFOREngine.exe and fills its IAT (with the network guard routed by resolved address and the VFS / window overrides by name)."
+convention = "n/a"
+preserve = "no relocations needed (native base, no reloc directory); BSS tails rely on the arena being zero"
+callers = "main.rs:339, before every hook"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/pe_loader.rs:2"
+opfor = "n/a"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Nothing checks that the arena actually spans 0x400000-0x1D13000: VirtualProtect succeeds on any host page, so a linker change would map the exe over host data silently (main.rs only logs the arena address).",
+  "The header page stays PAGE_READWRITE.",
+  "The exe's TLS template and directory are not applied (see core.main.tls_index).",
+  "hInstance / GetModuleHandle(NULL) is the host image, so the exe's resource lookups (LoadIconA 0x56B825, FindResourceA 0x732FA6, LoadImageA 0x767015) search the host's .rsrc, not the exe's 0x1849000: intended for the icon, unverified for the rest.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the exe's DINPUT8 import is loaded with LOAD_LIBRARY_SEARCH_SYSTEM32 (pe_loader::loads_from_system32), so a dinput8.dll beside the host (the retired opfor-dll proxy, a wrapper) never loads; main.rs logs a note when one is present",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-pe_loader-map"
+
+[[site]]
+id = "in.imports.createfilea"
+address = 0x014052EC
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!CreateFileA"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "VFS: era / module file redirect and hiding"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:108"
+opfor = "userdata.cpp traces CreateFileA; VFS is new"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "A redirected target is passed back to CreateFileA as UTF-8 bytes (CString from to_string_lossy): a non-ASCII install or Documents path opens the wrong file; call CreateFileW with the wide target instead.",
+  "from_ansi_ptr decodes the game's ANSI path as UTF-8 (lossy) before routing: non-ASCII game paths do not match the router.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createfilea"
+
+[[site]]
+id = "in.imports.createfilew"
+address = 0x01405154
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!CreateFileW"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "VFS redirect (wide)"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:109"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createfilew"
+
+[[site]]
+id = "in.imports.getfileattributesa"
+address = 0x014052A4
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!GetFileAttributesA"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "VFS existence checks"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:110"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Same UTF-8-to-ANSI target problem as CreateFileA.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-getfileattributesa"
+
+[[site]]
+id = "in.imports.getfileattributesw"
+where = "not imported"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!GetFileAttributesW"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "VFS existence checks (wide)"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:111"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "BFBC2Game.exe does not import GetFileAttributesW: the override never matches (dead).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-getfileattributesw"
+
+[[site]]
+id = "in.imports.getfileattributesexw"
+where = "not imported"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!GetFileAttributesExW"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "VFS (wide, extended)"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:112"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Not imported by the exe: dead override.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-getfileattributesexw"
+
+[[site]]
+id = "in.imports.outputdebugstringa"
+address = 0x0140533C
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!OutputDebugStringA"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "engine debug strings to the host log ('fb-dbg:')"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/imports.rs:113"
+opfor = "levelfix.cpp import slot (logged with callers)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "MOD-FIX-1 lists 0x140533C as a levelfix diag slot (logged with callers) in OPFOR; in bfo levelfix::diag does not claim it, so this one wins - fine, but the caller address OPFOR logged is lost.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-outputdebugstringa"
+
+[[site]]
+id = "in.imports.switchtothread"
+address = 0x01405268
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "KERNEL32.dll!SwitchToThread"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "the window thread services DXGI's sent messages while the render-job spin yields (wndthread.rs)"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/imports.rs:115"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-27 f121e1c"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-switchtothread"
+
+[[site]]
+id = "in.imports.binkopen"
+address = 0x01405A64
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "binkw32.dll!_BinkOpen@8"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "skip the stock intro movies in BF1943 / BFBC1"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/imports.rs:118"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Era read at each call from hooks::STATE (fine); returns null for skipped movies - the caller must accept a failed open (it does for missing files).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-binkopen"
+
+[[site]]
+id = "in.imports.createwindowexa"
+address = 0x014058AC
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "USER32.dll!CreateWindowExA"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "window title / icon branding, dx_overlay window registration"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:136"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createwindowexa"
+
+[[site]]
+id = "in.imports.createwindowexw"
+where = "not imported"
+length = 4
+kind = "iat"
+family = "host-core"
+status = "applied"
+era = "all"
+import = "USER32.dll!CreateWindowExW"
+patch = "import slot resolved to the host's hook (pe_loader.rs:207)"
+purpose = "branding (wide)"
+convention = "stdcall, same signature as the Win32 export"
+preserve = "yes (GetLastError is whatever the real call left)"
+callers = "the exe's calls through the import slot"
+gate = "always"
+rules = [
+  "MOD-IMP-1",
+]
+code = "crates/opfor-host/src/imports.rs:137"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "retire"
+confidence = "high"
+issues = [
+  "Not imported by the exe: dead override.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createwindowexw"
+
+[[site]]
+id = "hc.crash_record.engine_frame_filter_call"
+address = 0x00401E8D
+length = 5
+kind = "call_redirect"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00401DF0
+function_size = 179
+at_start = false
+dc0 = "confirmed"
+original = "E8 DE F6 FF FF"
+patch = "E8 <rel32 to engine_frame_filter> (call 0x401570 redirected)"
+purpose = "The main loop's own __except (0x401DF0) called the engine's crash filter 0x401570 directly, bypassing the host's top-level filter; the redirected call reports the fault first (user/logs/crashreport.xml in the game's report layout and an opfor_crash.log line), then calls 0x401570, which decides as before."
+convention = "the __except filter expression's call: stdcall(EXCEPTION_POINTERS*) -> filter result"
+preserve = "yes: the wrapper returns 0x401570's result unchanged"
+callers = "1 per DC0: 0x401DF0 is called by spec_WinMain_helper 0x401EE0"
+gate = "always (main.rs: crash_record::install at host start)"
+rules = [
+  "MOD-FIX-1",
+]
+code = "crates/opfor-host/src/crash_record.rs:349"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "6abdc31 2026-11-28 fix5 D6 (battlefield-opfor)"
+audited = "2026-11-28 merge train (fix5)"

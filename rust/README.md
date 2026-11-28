@@ -27,7 +27,7 @@ Listed bottom-up: a crate depends only on crates above it in its group's order. 
 | `bc2-terragen` | `bc2_terragen` | A new terrain from a seed (`spec/transforms/terrain_gen.md`) | formats |
 | `bc2-harness` | `bc2_harness` | The map and bot test harness and the crash reader's tools | formats |
 | `bc2-stockmp` | `bc2_stockmp` | The stock-MP AI layer: the level model, the authoring, the offline checks | formats, gamefs |
-| `bc2-render` | `bc2_render` | The editor's game-accurate view, drawn with DICE's own Dx11 shaders | formats, gamefs |
+| `bc2-render` | `bc2_render` | The editor's game-accurate view, drawn with DICE's own Dx11 shaders; renderqa's drawing on Dx9 (Direct3D 9Ex), Dx10 and Dx11 (`bfbc2 renderqa ... --api`, round RQ-DX9) | formats, gamefs |
 | `bc2-convert` | `bc2_convert` | The converters: console to PC (textures, meshes, Havok, audio), the BF1943 ports, pictures | formats, gamefs, shader, xma |
 | `bc2-navbuild` | `bc2_navbuild` | NavKit's path-data generator: sampling, walks, areas, graphs, the file | formats, tools, gamefs, shader, scene |
 | `bc2-menu` | `bc2_menu` | The menu tools' library: APT model, grafting, the menu art | formats, convert, gamefs, pyrt, tools |

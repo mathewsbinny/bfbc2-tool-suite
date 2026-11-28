@@ -1,0 +1,1676 @@
+# The patch-site table: opfor only (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "opfor.input.pad_update"
+address = 0x007CC4A0
+length = 6
+kind = "detour"
+family = "input"
+status = "opfor-only"
+era = "all"
+function = 0x007CC4A0
+function_size = 633
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F8"
+patch = "E9 <rel32 to PadUpdateStub> + 1 x 90 (OPFOR InstallHook; trampoline holds push ebp / mov ebp,esp / and esp,-8 + jmp 0x7CC4A6)"
+purpose = "Replaces the game's DirectInput global-pad read (18 button floats, 4 axes, both triggers merged on one axis) with an XInput read in the console layout: analog triggers, radial dead zones, LT tap/hold aim, Y toggle, plus the menu pad. Root of the whole MOD-IN-1 controller feature."
+convention = "thiscall(ecx = the global DirectInput pad object 0x150A470), no stack args, plain ret"
+preserve = "ecx and the caller's esi (the player input). OPFOR's naked stub reads [esp] to tell its one caller (return 0x7D2509) and saves esi then, then jumps to a fastcall detour - correct; the copied prologue has no relative branch, so the trampoline is safe"
+callers = "1 per DC0 and per an E8 scan of .text: the client input 0x7D2480, call at 0x7D2504 (returns to 0x7D2509)"
+gate = "ini [input] xinput_pad=1 (default) and XInput present"
+rules = [
+  "MOD-IN-1",
+  "INP-PAD-1",
+  "INP-MOD-1",
+]
+opfor = "src/dll/input.cpp:61-63 (constants), :930-966 (stub + install); absent in battlefield-opfor"
+root_cause = "engine"
+better_hook = "Redirect the single call at 0x7D2504 (E8 rel32 -> a wrapper) instead of a prologue detour plus return-address test: the wrapper gets the player input in esi directly and no trampoline is needed"
+needed = "yes: bfo only overrides XInputGetState (imports.rs:446, a DualShock/DualSense HID fallback) - but the game's gameplay pad path reads DirectInput through 0x7CC4A0, so an Xbox pad still gets the PC DirectInput profile with merged triggers (XBM0: 'Without it no scheme can be faithful')"
+verdict = "port"
+confidence = "high"
+issues = []
+added = "2026-10-24 2371633 (OPFOR, Controllers Goal 2)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-pad_update"
+
+[[site]]
+id = "opfor.input.set_joy_yaw"
+address = 0x007CC820
+length = 6
+kind = "detour"
+family = "input"
+status = "opfor-only"
+era = "all"
+function = 0x007CC820
+function_size = 17
+at_start = true
+dc0 = "confirmed"
+original = "F3 0F 10 44 24 04"
+patch = "E9 <rel32 to SetJoyYawStub> + 1 x 90"
+purpose = "Records the game's joystick yaw scale (0.5-1.5) and computes the console sensitivity from Sensitivity3/4 via 0x80D0C0; with an XInput pad the field is held at 1.0 so the sensitivity goes into the aim speeds instead."
+convention = "thiscall(ecx = player input, 1 float stack arg), ret 4; writes the float to ecx+0xB4"
+preserve = "ecx, the stack arg; the stub also captures edi (the settings object) when the return address lies in 0x7C4790-0x7C4894. Copied bytes are one movss with no relative operand: trampoline safe"
+callers = "0 direct callers per DC0; it is virtual: its address sits in .rdata at 0x142F464 (vtable entry), called from the joystick-settings apply function 0x7C4790 per OPFOR"
+gate = "with the pad hook (same ini)"
+rules = [
+  "MOD-IN-1",
+  "INP-SET-1",
+]
+opfor = "src/dll/input.cpp:211-262, :968; absent in bfo"
+root_cause = "engine"
+better_hook = "the vtable slot 0x142F464 (a data write, no trampoline) - equivalent; or read +0xB4 after the apply function returns"
+needed = "yes, together with the pad update (meaningless without it)"
+verdict = "port"
+confidence = "high"
+issues = []
+added = "2026-10-24 2371633 (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-set_joy_yaw"
+
+[[site]]
+id = "opfor.input.set_joy_pitch"
+address = 0x007CC840
+length = 6
+kind = "detour"
+family = "input"
+status = "opfor-only"
+era = "all"
+dc0 = "none"
+original = "F3 0F 10 44 24 04"
+patch = "E9 <rel32 to SetJoyPitchStub> + 1 x 90"
+purpose = "Pitch twin of set_joy_yaw (Sensitivity5)."
+convention = "thiscall(ecx = player input, 1 float), ret 4; writes ecx+0xB8"
+preserve = "as set_joy_yaw; trampoline safe (movss, no relative operand)"
+callers = "DC0 has NO function at 0x7CC840 (a gap: the twin of 0x7CC820 was not defined); its address is the next vtable entry 0x142F468"
+gate = "with the pad hook"
+rules = [
+  "MOD-IN-1",
+]
+opfor = "src/dll/input.cpp:211, :970; absent in bfo"
+root_cause = "engine"
+better_hook = "vtable slot 0x142F468"
+needed = "yes, with the pad update"
+verdict = "port"
+confidence = "high"
+issues = [
+  "DC0 does not define a function here; the bytes (movss xmm0,[esp+4] / movss [ecx+0xB8],xmm0) were checked with capstone",
+]
+added = "2026-10-24 2371633 (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-set_joy_pitch"
+
+[[site]]
+id = "opfor.input.concept_key_name"
+address = 0x0059F6C0
+length = 6
+kind = "detour"
+family = "input"
+status = "opfor-only"
+era = "all"
+function = 0x0059F6C0
+function_size = 478
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 18 55 56 57"
+patch = "E9 <rel32 to ConceptKeyNameDetour> + 1 x 90"
+purpose = "While the pad is in use, the interaction prompt ('ENTER' + key) names the concept's pad binding as an Xbox button instead of the keyboard key."
+convention = "thiscall(ecx = binding manager 0x1570EF0, string* out, concept id), ret 8"
+preserve = "ecx, both args; the out string must be constructed when the detour answers itself (OPFOR builds it with 0x4014C0). No relative branch in the copied prologue"
+callers = "DC0 lists 0 callers; an E8 scan finds 0x779137 and 0x77917E, both inside the HUD getter 0x777B30, which DC0 defines only partly (355 bytes, the interior an orphan 0x777C37) - the interaction-prompt case 0x7790A3"
+gate = "ini [input] prompts=auto|pad (not pc)"
+rules = [
+  "MOD-IN-1",
+]
+opfor = "src/dll/prompts.cpp:53-54, :192; absent in bfo (prompts.rs only switches extern.platform at 0x95B7D4)"
+root_cause = "engine"
+needed = "yes for controller play: without it the HUD prompts show keyboard keys while the button art says Xenon"
+verdict = "port"
+confidence = "high"
+issues = [
+  "DC0's caller table misses both callers (HUD getter under-defined)",
+]
+added = "2026-10-26 c094e5e (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-concept_key_name"
+
+[[site]]
+id = "opfor.input.bindings_key_name"
+address = 0x00758800
+length = 6
+kind = "detour"
+family = "input"
+status = "opfor-only"
+era = "all"
+function = 0x00758800
+function_size = 1950
+at_start = true
+dc0 = "confirmed"
+original = "81 EC B0 00 00 00"
+patch = "E9 <rel32 to BindingsKeyNameDetour> + 1 x 90"
+purpose = "Hints, the vote hint and SP tooltips take their key text here; with the pad in use the first pad binding is named as an Xbox button."
+convention = "thiscall(ecx = HUD, string* out, const vector of 8-byte binding entries*), ret 8"
+preserve = "ecx, both args; one sub esp copied, no relative operand"
+callers = "1 per DC0 (0x771A40); the E8 scan finds 5: 0x771B79, 0x771D1D (in 0x771A40), 0x7792BE, 0x7792F8, 0x77A54C (inside the partly defined HUD getter 0x777B30)"
+gate = "ini [input] prompts=auto|pad"
+rules = [
+  "MOD-IN-1",
+]
+opfor = "src/dll/prompts.cpp:55-56, :194; absent in bfo"
+root_cause = "engine"
+needed = "yes for controller play"
+verdict = "port"
+confidence = "high"
+issues = []
+added = "2026-10-26 c094e5e (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-bindings_key_name"
+
+[[site]]
+id = "opfor.era-menus.build_mp_maps"
+address = 0x009421F0
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x009421F0
+function_size = 1038
+function_name = "spec_multiplayerMaps_builder"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 54 55 8B E9"
+patch = "E9 <rel32 to the builder detour> + 1 x 90"
+purpose = "Offline Matches / Play Now's mode and map lists: adds an ONSLAUGHT record per Onslaught map and puts Pacific War / Vietnam levels in the right menu mode. The stock builder keeps only records whose MatchmakingModID equals 'BC2' (mod 0) or 'VIETNAM' (mod 1)."
+convention = "thiscall(ecx = the level catalogue, UiManager+0xC3F34), returns the extern value"
+preserve = "ecx; OPFOR swaps the catalogue's record vector (+0x38/+0x3C) for a copy with ONSLAUGHT records appended for the call and restores it; no relative branch in the prologue"
+callers = "1: the main menu's extern getter 0x76EC30 (call at 0x76EF40, extern multiplayerMaps)"
+gate = "bfo: installed always; ONSLAUGHT records added in the BFBC2 era only (OPFOR: always)"
+rules = [
+  "MOD-BRWS-1",
+  "NET-SB-3",
+  "GAME-MODE-7",
+  "ERA-MOD-1",
+  "ERA-NEW-1",
+  "ERA-NEW-2",
+]
+code = "crates/opfor-host/src/server_browser.rs:680"
+opfor = "src/dll/server_browser.cpp:497-560, :805"
+root_cause = "engine"
+converter_fix = "partly: the level description converters could tag WW2 / BFBC1 levels with the tag of the era's engine mod, but Onslaught records do not exist in DICE data at all"
+better_hook = "bfo already detours the only caller, MenuExternGetter 0x76EC30 (hooks.rs detour_extern_getter): handle the name 'multiplayerMaps' there by swapping catalogue+0x38/+0x3C for an era-filtered, Onslaught-extended copy around the original call - no new hook"
+needed = "yes: bfo's BF1943 era runs on engine mod 1, so the stock builder lists only VIETNAM-tagged records there and none of the PACIFIC-tagged WW2 levels; BFBC1 levels are absent everywhere; no Onslaught entries (bfo docs/engine/network-offline.md: Offline Matches uses this builder)"
+verdict = "port"
+confidence = "medium"
+issues = [
+  "bfo's port (SP-2) adds only the ONSLAUGHT records (one per installed maps.ini Onslaught map, the engine's record vector put back after the call), BFBC2 era only; OPFOR's Pacific War / Vietnam menu-mode placement is not ported.",
+]
+added = "2026-10-24 1b0a647 (OPFOR)"
+changed = [
+  "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the detour at the function start (BUILD_MP_MAPS / BUILD_MP_MAPS_PROLOGUE); the panel's startFindServer of an ONSLAUGHT record starts the level offline",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-build_mp_maps"
+
+[[site]]
+id = "opfor.era-menus.catalog_base_call"
+address = 0x0095178F
+length = 5
+kind = "call_redirect"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x00951480
+function_size = 1153
+function_name = "BuildLevelCatalog"
+at_start = false
+dc0 = "confirmed"
+original = "E8 BC 6E D9 FF"
+patch = "E8 <rel32 to CatalogBaseLevel> (call 0x6E8650 redirected)"
+purpose = "The level catalogue derives each description's base level name with 0x6E8650, which empties a name with no digit. WW2 level names (WAKE_ISLAND_S, GUADAL_CANAL, IWO_JIMA_S, CORAL_SEA) then have no catalogue level, so browser rows show no map and the filters / Offline Matches cannot offer them."
+convention = "cdecl(String* in place), caller cleans; mid-function in the catalogue builder"
+preserve = "the wrapper calls 0x6E8650 itself, then restores the original name when the engine's base name came back empty; eax/ecx are caller-saved there (the next instruction reloads ecx). Correct"
+callers = "the builder 0x951480 has 4 callers per DC0 (0x731290, 0x773940, 0x951D30, AddServerRow 0x956A80)"
+gate = "always (OPFOR)"
+rules = [
+  "MOD-BRWS-1",
+  "GMD-CAT-1",
+  "GMD-READ-1",
+  "MENU-CAT-1",
+  "NET-SB-1",
+]
+code = "crates/opfor-host/src/server_browser.rs:670"
+opfor = "src/dll/server_browser.cpp:461-494, :801"
+root_cause = "engine"
+converter_fix = "renaming the WW2 levels to carry a digit would remove it but breaks the DICE-name fidelity rule; keep the redirect"
+needed = "yes: bfo's config/maps.ini lists those four digitless WW2 levels and server_browser.rs fills engine browser rows for them (row_mode_text handles AIR SUPERIORITY)"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-12 3306751 (OPFOR)"
+changed = [
+  "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the call rel32 redirected to catalog_base_level (CATALOG_BASE_CALL / CATALOG_BASE_CALL_BYTES); verdict port to keep",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-catalog_base_call"
+
+[[site]]
+id = "opfor.era-menus.row_mode_name_call"
+address = 0x00956C2F
+length = 5
+kind = "call_redirect"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x00956A80
+function_size = 903
+function_name = "AddServerRow"
+at_start = false
+dc0 = "confirmed"
+original = "E8 8C 27 FD FF"
+patch = "E8 <rel32 to RowModeName> (call 0x9293C0 redirected)"
+purpose = "A row's mode name comes from the first catalogue name of its mode key. Coral Sea's Air Superiority shares the CONQUEST key and comes first, so every CONQUEST row is looked up under 'airsuperiority' and all other Conquest rows lose their map and mode. OPFOR answers its own rows with their catalogue mode name."
+convention = "thiscall(ecx = UiManager+0xC3F34, key String*, out String*), ret 8, returns bool in al (tested at 0x956C34)"
+preserve = "ecx and both args passed through; returns al for the je at 0x956C36. OPFOR's fastcall wrapper matches"
+callers = "inside AddServerRow 0x956A80 (1 caller: WriteServerRows 0x958BF0)"
+gate = "always (OPFOR)"
+rules = [
+  "MOD-BRWS-1",
+  "NET-SB-1",
+  "NET-SB-2",
+]
+code = "crates/opfor-host/src/server_browser.rs:675"
+opfor = "src/dll/server_browser.cpp:420-458, :800"
+root_cause = "data"
+converter_fix = "the WW2 description converter could give Coral Sea its own key, but that changes DICE's data and its stats mapping; keep the redirect"
+needed = "yes: bfo's maps.ini lists CORAL_SEA under Air Superiority, so in the BF1943 era every other Conquest row would blank once Coral Sea is in the catalogue"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-16 6f809e1 (OPFOR)"
+changed = [
+  "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the call rel32 redirected to row_mode_name (ROW_MODE_NAME_CALL / ROW_MODE_NAME_CALL_BYTES); verdict port to keep",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-row_mode_name_call"
+
+[[site]]
+id = "opfor.probes.icon_lookup"
+address = 0x00F88510
+length = 8
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F88510
+function_size = 45
+function_name = "spec_icon_lookup"
+at_start = true
+dc0 = "confirmed"
+original = "51 56 8B F1 8D 44 24 0C"
+patch = "E9 <rel32> + 3 x 90"
+purpose = "Logs HUD icon lookups and misses (why WW2 flag diamonds were missing). Diagnostic only."
+convention = "thiscall(icon table, id), ret 4"
+preserve = "n/a (dev-only)"
+callers = "20 per DC0 (the conquest flag HUD 0x767A30 among them)"
+gate = "ini [debug] icon_probe=0 (default off)"
+rules = [
+  "MOD-MODE-1",
+  "GAME-MODE-6",
+  "MENU-HUD-4",
+]
+opfor = "src/dll/gamemode.cpp:462-471, :528"
+root_cause = "n/a"
+needed = "no for play"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "2026-11-14 279c6e0 (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-icon_lookup"
+
+[[site]]
+id = "opfor.probes.icon_set_load"
+address = 0x00F9C9E0
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F9C9E0
+function_size = 238
+function_name = "icons_data"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 8B 44 24 10"
+patch = "E9 <rel32> + 2 x 90"
+purpose = "Logs which HUD icon set loads. Diagnostic only; bfo era_names.rs already redirects the icon-set names at 0x775D1F / 0x775D24."
+convention = "thiscall(icon table, texture name, data name)"
+preserve = "n/a"
+callers = "0 per DC0 (called from the region 0x775BFF-0x776435 that DC0 leaves not defined; OPFOR names 0x775D02)"
+gate = "ini [debug] icon_probe=0"
+rules = [
+  "MOD-MODE-1",
+  "ERA-MOD-1",
+  "GAME-MODE-6",
+]
+opfor = "src/dll/gamemode.cpp:511-527"
+root_cause = "n/a"
+needed = "no"
+verdict = "dev-only"
+confidence = "high"
+issues = [
+  "DC0 lists no callers: its call site is in the not defined region",
+]
+added = "2026-11-14 279c6e0 (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-icon_set_load"
+
+[[site]]
+id = "opfor.probes.ky_file_open"
+address = 0x00EAA920
+length = 5
+kind = "detour"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00EAA920
+function_size = 320
+function_name = "spec_generator_s_file_capture_hooks"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 53 56"
+patch = "E9 <rel32 to OpenCapture>"
+purpose = "Captures the Kynapse generator's output files during in-game NavKit generation research."
+convention = "Kynapse file open (cdecl per OPFOR)"
+preserve = "n/a"
+callers = "0 per DC0"
+gate = "dev only ([dev] navgen)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/navgen.cpp:308, :379"
+root_cause = "n/a"
+needed = "no for play; the suite's NavKit toolkit generates path data offline"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "2026-10-14 cf2337d (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_file_open"
+
+[[site]]
+id = "opfor.probes.ky_file_write"
+address = 0x00E955D0
+length = 5
+kind = "detour"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+dc0 = "none"
+original = "8B 44 24 10 53"
+patch = "E9 <rel32 to WriteCapture>"
+purpose = "Captures Kynapse generator writes."
+convention = "Kynapse file write"
+preserve = "n/a"
+callers = "DC0 has no function at 0xE955D0 (its address is stored as a callback: 0xF025F3 writes 0xE954C0 nearby into the Kynapse file object)"
+gate = "dev only ([dev] navgen)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/navgen.cpp:308, :380"
+root_cause = "n/a"
+needed = "no"
+verdict = "dev-only"
+confidence = "high"
+issues = [
+  "DC0 does not define a function here",
+]
+added = "2026-10-14 cf2337d (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_file_write"
+
+[[site]]
+id = "opfor.probes.ky_max_worlds"
+address = 0x00F025EF
+length = 1
+kind = "byte_patch"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F025D0
+function_size = 237
+at_start = false
+dc0 = "confirmed"
+original = "01"
+patch = "02 (the immediate of mov dword [esi+8], 1 at 0xF025EC)"
+purpose = "Raises the Kynapse world limit from 1 to 2 so the generator can run beside the level's world."
+convention = "data immediate inside 0xF025D0"
+preserve = "n/a"
+callers = "0xF025D0 has 1 caller (0xF2EFF0)"
+gate = "dev only ([dev] navgen)"
+rules = [
+  "MOD-DEV-1",
+  "AI-KY-2",
+]
+opfor = "src/dll/navgen.cpp:412-416 (verifies C7 46 08 01 00 00 00 at 0xF025EC, writes byte +3)"
+root_cause = "n/a"
+needed = "no"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "2026-10-14 cf2337d (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_max_worlds"
+
+[[site]]
+id = "opfor.probes.ky_autoseed_slot7"
+address = 0x014A83A8
+length = 4
+kind = "vtable_slot"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+original = "60 E3 EF 00"
+patch = "<OPFOR auto-seed capture address>"
+purpose = "Captures the generator's auto-seed point queries."
+convention = "vtable 0x14A838C slot 7 (holds 0xEFE360)"
+preserve = "n/a"
+callers = "virtual"
+gate = "dev only ([dev] navgen)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/navgen.cpp:307, :385"
+root_cause = "n/a"
+needed = "no"
+verdict = "dev-only"
+confidence = "high"
+issues = [
+  "OPFOR writes the slot without checking it holds 0xEFE360 (it does in frostbite.bin)",
+]
+added = "2026-10-14 cf2337d (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_autoseed_slot7"
+
+[[site]]
+id = "opfor.probes.ky_logger_global"
+address = 0x018947D4
+length = 4
+kind = "data_write"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+patch = "<a logger object pointer>"
+purpose = "Sets the Kynapse generator's progress logger, never set in retail."
+convention = "global in the uninitialised tail of .data (no file bytes; zero at load)"
+preserve = "n/a"
+callers = "n/a"
+gate = "dev only ([dev] navgen)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/navgen.cpp:34, :238"
+root_cause = "n/a"
+needed = "no"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "2026-10-14 cf2337d (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_logger_global"
+
+[[site]]
+id = "opfor.probes.nav_add_hit"
+address = 0x00B0D370
+length = 6
+kind = "detour"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00B0D370
+function_size = 235
+function_name = "physics_ray_collector_add_hit"
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F0"
+patch = "E9 <rel32 to AddHitCapture> + 1 x 90"
+purpose = "Records ray-hit bodies for NavKit level sampling research."
+convention = "thiscall (physics ray collector add-hit)"
+preserve = "n/a"
+callers = "0 per DC0 (virtual)"
+gate = "dev only ([dev] navsample)"
+rules = [
+  "MOD-DEV-1",
+  "AI-KY-4",
+]
+opfor = "src/dll/navsample.cpp:397-398"
+root_cause = "n/a"
+needed = "no"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "2026-10-14 d5b7fd7 (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-nav_add_hit"
+
+[[site]]
+id = "opfor.userdata.trace_imports"
+where = "host code (no exe address)"
+kind = "iat"
+family = "userdata"
+status = "opfor-only"
+era = "all"
+patch = "import slots matched by resolved address: SHCreateDirectoryExA; CreateDirectoryA/W, DeleteFileA/W, MoveFileA/W, CopyFileA, GetTempPathA, GetPrivateProfileStringA, GetPrivateProfileIntA, WritePrivateProfileStringA; RegQueryValueExA/W, RegSetValueExA/W, RegDeleteValueA"
+purpose = "Log-once tracing of user-folder file operations, INI files and registry values. None of these changes behaviour: the redirect itself is SHGetSpecialFolderPathA / SHGetFolderPathW, RegOpenKeyExA / RegCreateKeyExA and the named-object functions, which bfo's userdata.rs ports."
+convention = "stdcall Win32 imports"
+preserve = "n/a"
+callers = "the exe's imports"
+gate = "always (OPFOR), logging only"
+rules = [
+  "MOD-IMP-1",
+]
+opfor = "src/dll/userdata.cpp:266-337, :416-451; bfo userdata.rs:349-363 hooks the redirecting subset only"
+root_cause = "n/a"
+needed = "no for play; useful to prove nothing still writes into the base game's folders"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "2026-10-14 (OPFOR userdata.cpp)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-userdata-trace_imports"
+
+[[site]]
+id = "opfor.host-core.signatures"
+where = "host code (no exe address)"
+kind = "guard"
+family = "host-core"
+status = "opfor-only"
+era = "all"
+original_note = "21 byte signatures (bc2.h kSignatures)"
+patch = "none (compare only)"
+purpose = "All-or-nothing build check before patching."
+convention = "n/a"
+preserve = "n/a"
+callers = "n/a"
+gate = "always (OPFOR): any mismatch and nothing is patched"
+rules = [
+  "MOD-EXE-1",
+  "MOD-HOOK-3",
+]
+opfor = "src/dll/bc2.h:128-160, src/dll/opfor.cpp:175-188; bfo keeps one (is_bfbc2_795745 at SetGameMod) plus every site's own byte check"
+root_cause = "n/a"
+better_hook = "a whole-file SHA-256 of engine\\frostbite.bin checked by the host before mapping (closes MOD open question 1 better than 21 signatures)"
+needed = "superseded: bfo ships and loads its own frostbite.bin, and each install_detour / patch_verified checks its bytes; the remaining gap is partial installs on a near-match exe"
+verdict = "superseded"
+confidence = "high"
+issues = []
+added = "2026-10-12 (OPFOR)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-host-core-signatures"
+
+[[site]]
+id = "opfor.probes.hostgamemessage_ctor_consumer_posted_host_msg_0x13"
+address = 0x00918D70
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00918D70
+function_size = 42
+function_name = "HostGameMessage_constructor"
+at_start = true
+dc0 = "confirmed"
+original = "8B C1 33 D2 89 50 1C"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'HostGameMessage::ctor (consumer posted host msg 0x13)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:71 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-hostgamemessage_ctor_consumer_posted_host_msg_0x13"
+
+[[site]]
+id = "opfor.probes.session_onmessage_arg1_type"
+address = 0x0056A890
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+dc0 = "none"
+original = "8B 44 24 04 83 C0 F0"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'Session::onMessage (arg1 = type)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:73 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_onmessage_arg1_type"
+
+[[site]]
+id = "opfor.probes.session_updatestate_arg1_state"
+address = 0x0056A6D0
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0056A6D0
+function_size = 402
+function_name = "updateState"
+at_start = true
+dc0 = "confirmed"
+original = "55 8B 6C 24 08"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'Session::updateState (arg1 = state)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:75 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_updatestate_arg1_state"
+
+[[site]]
+id = "opfor.probes.session_setstate_arg1_new_state"
+address = 0x00557150
+length = 8
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00557150
+function_size = 115
+function_name = "setState"
+at_start = true
+dc0 = "confirmed"
+original = "8B C1 8B 90 88 00 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 3 x 90"
+purpose = "OPFOR diagnostic probe 'Session::setState (arg1 = new state)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:77 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_setstate_arg1_new_state"
+
+[[site]]
+id = "opfor.probes.session_startlocalsession"
+address = 0x00565450
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00565450
+function_size = 836
+function_name = "startLocalSession"
+at_start = true
+dc0 = "confirmed"
+original = "B8 E4 41 01 00"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'Session::startLocalSession': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:79 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_startlocalsession"
+
+[[site]]
+id = "opfor.probes.gm_onjoinrequest"
+address = 0x00DBC440
+length = 10
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00DBC440
+function_size = 1199
+function_name = "game_server_join_request"
+at_start = true
+dc0 = "confirmed"
+original = "8B 44 24 04 81 EC 5C 06 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 5 x 90"
+purpose = "OPFOR diagnostic probe 'GM::onJoinRequest': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:81 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_onjoinrequest"
+
+[[site]]
+id = "opfor.probes.gm_player_dropped_not_approved"
+address = 0x00DBA466
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00DBA300
+function_size = 744
+at_start = false
+dc0 = "confirmed"
+original = "8B 16 8B E8 8B 5D 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'GM: player DROPPED - not approved': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:83 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_player_dropped_not_approved"
+
+[[site]]
+id = "opfor.probes.gm_player_dropped_ticket_mismatch"
+address = 0x00DBA4DE
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00DBA300
+function_size = 744
+at_start = false
+dc0 = "confirmed"
+original = "8B 16 8B E8 8B 5D 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'GM: player DROPPED - ticket mismatch': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:84 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_player_dropped_ticket_mismatch"
+
+[[site]]
+id = "opfor.probes.ui_cmd_generic"
+address = 0x00753540
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00753540
+function_size = 123
+function_name = "UI_command_generic"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 53 55"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'UI cmd [generic]': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:89 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ui_cmd_generic"
+
+[[site]]
+id = "opfor.probes.ui_cmd_lookup"
+address = 0x00929C40
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00929C40
+function_size = 60
+function_name = "UI_command_name_lookup"
+at_start = true
+dc0 = "confirmed"
+original = "8B 44 24 04 83 EC 08"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'UI cmd lookup': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:91 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ui_cmd_lookup"
+
+[[site]]
+id = "opfor.probes.stats_get"
+address = 0x007D6BF0
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x007D6BF0
+function_size = 59
+function_name = "get"
+at_start = true
+dc0 = "confirmed"
+original = "51 8B 44 24 08"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'Stats::get': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:95 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-stats_get"
+
+[[site]]
+id = "opfor.probes.stats_set"
+address = 0x007D26C0
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x007D26C0
+function_size = 101
+function_name = "set"
+at_start = true
+dc0 = "confirmed"
+original = "51 8B 44 24 08"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'Stats::set': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:97 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-stats_set"
+
+[[site]]
+id = "opfor.probes.ai_server_level_load"
+address = 0x00574FB0
+length = 6
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00574FB0
+function_size = 797
+function_name = "AI_server_level_load"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC D8 00 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 1 x 90"
+purpose = "OPFOR diagnostic probe 'AI: server level load': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:101 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_server_level_load"
+
+[[site]]
+id = "opfor.probes.ai_init_arg1_difficulty"
+address = 0x005B33C0
+length = 6
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x005B33C0
+function_size = 886
+function_name = "AI_init_difficulty"
+at_start = true
+dc0 = "confirmed"
+original = "55 8B EC 83 E4 F8"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 1 x 90"
+purpose = "OPFOR diagnostic probe 'AI: init (arg1 = difficulty)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:103 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_init_arg1_difficulty"
+
+[[site]]
+id = "opfor.probes.ai_path_data_world"
+address = 0x005AF5F0
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x005AF5F0
+function_size = 337
+function_name = "AI_path_data_world"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 08 53 55"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: path data world': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:110 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_data_world"
+
+[[site]]
+id = "opfor.probes.ai_kynapse_wait_ready"
+address = 0x010074E0
+length = 6
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x010074E0
+function_size = 2138
+function_name = "spec_Kynapse_wait_ready"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC 84 00 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 1 x 90"
+purpose = "OPFOR diagnostic probe 'AI: Kynapse wait-ready': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:113 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_wait_ready"
+
+[[site]]
+id = "opfor.probes.ai_kynapse_memory_release"
+address = 0x01046AA0
+length = 6
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x01046AA0
+function_size = 38
+function_name = "Kynapse_memory_release_through_the_allocator"
+at_start = true
+dc0 = "confirmed"
+original = "8B 0D 18 85 B5 01"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 1 x 90"
+purpose = "OPFOR diagnostic probe 'AI: Kynapse memory release': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:120 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_memory_release"
+
+[[site]]
+id = "opfor.probes.quit_flag_writer_a"
+address = 0x005418B0
+length = 6
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x005418B0
+function_size = 46
+function_name = "quit_flag_writer"
+at_start = true
+dc0 = "confirmed"
+original = "56 8B F1 8B 4E 04"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 1 x 90"
+purpose = "OPFOR diagnostic probe 'quit flag writer A': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:122 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-quit_flag_writer_a"
+
+[[site]]
+id = "opfor.probes.quit_flag_writer_b"
+address = 0x0095E680
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0095E680
+function_size = 215
+function_name = "quit_flag_writer_B"
+at_start = true
+dc0 = "confirmed"
+original = "B8 B8 23 00 00"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'quit flag writer B': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:124 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-quit_flag_writer_b"
+
+[[site]]
+id = "opfor.probes.ai_kynapse_world"
+address = 0x00F1B980
+length = 6
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F1B980
+function_size = 22165
+function_name = "AI_Kynapse_world"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC 98 04 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 1 x 90"
+purpose = "OPFOR diagnostic probe 'AI: Kynapse world': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:126 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_world"
+
+[[site]]
+id = "opfor.probes.ai_path_end_vs_destination"
+address = 0x010B1C1E
+length = 9
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x010B1AB0
+function_size = 476
+at_start = false
+dc0 = "confirmed"
+original = "8B 46 60 8B 88 B8 01 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 4 x 90"
+purpose = "OPFOR diagnostic probe 'AI: path end vs destination': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:143 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_end_vs_destination"
+
+[[site]]
+id = "opfor.probes.ai_follow_branch"
+address = 0x010B2467
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x010B2400
+function_size = 508
+at_start = false
+dc0 = "confirmed"
+original = "8B 06 8B 50 70"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: follow branch': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:147 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_follow_branch"
+
+[[site]]
+id = "opfor.probes.ai_path_compute_flat_mode"
+address = 0x0107F620
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0107F620
+function_size = 2134
+function_name = "Flat_compute"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 30 53 55"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: path compute (Flat mode)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:151 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_compute_flat_mode"
+
+[[site]]
+id = "opfor.probes.ai_kynapse_container_dtor"
+address = 0x010A22D0
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x010A22D0
+function_size = 79
+at_start = true
+dc0 = "confirmed"
+original = "56 8B F1 83 7E 18 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'AI: Kynapse container dtor': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:156 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_container_dtor"
+
+[[site]]
+id = "opfor.probes.ai_node_gather"
+address = 0x0105EEE4
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0105ED80
+function_size = 1554
+function_name = "spec_start_destination_lookups"
+at_start = false
+dc0 = "confirmed"
+original = "3B C3 89 47 0C"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: node gather': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:187 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_gather"
+
+[[site]]
+id = "opfor.probes.ai_node_candidate"
+address = 0x0105F278
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0105ED80
+function_size = 1554
+function_name = "spec_start_destination_lookups"
+at_start = false
+dc0 = "confirmed"
+original = "83 47 08 01 8B 47 08"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'AI: node candidate': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:189 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_candidate"
+
+[[site]]
+id = "opfor.probes.ai_node_accept_no_checks"
+address = 0x0105F2C8
+length = 9
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0105ED80
+function_size = 1554
+function_name = "spec_start_destination_lookups"
+at_start = false
+dc0 = "confirmed"
+original = "8B 03 8B 8C 24 68 01 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 4 x 90"
+purpose = "OPFOR diagnostic probe 'AI: node accept (no checks)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:191 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_no_checks"
+
+[[site]]
+id = "opfor.probes.ai_node_accept_checked"
+address = 0x0105F2EE
+length = 9
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0105ED80
+function_size = 1554
+function_name = "spec_start_destination_lookups"
+at_start = false
+dc0 = "confirmed"
+original = "8B 13 8B 84 24 68 01 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 4 x 90"
+purpose = "OPFOR diagnostic probe 'AI: node accept (checked)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:193 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_checked"
+
+[[site]]
+id = "opfor.probes.ai_node_accept_fallback"
+address = 0x0105F335
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x0105ED80
+function_size = 1554
+function_name = "spec_start_destination_lookups"
+at_start = false
+dc0 = "confirmed"
+original = "8B 47 10 85 C0"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: node accept (fallback)': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:195 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_fallback"
+
+[[site]]
+id = "opfor.probes.ai_point_query"
+address = 0x00F093E2
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F09360
+function_size = 139
+function_name = "spec_point_query"
+at_start = false
+dc0 = "confirmed"
+original = "3C 01 0F 94 C0"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: point query': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:201 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_query"
+
+[[site]]
+id = "opfor.probes.ai_point_snap"
+address = 0x00F01250
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F01250
+function_size = 1138
+function_name = "spec_failed_point_query_the_snap"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 50 8B 44 24 60"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'AI: point snap': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:206 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_snap"
+
+[[site]]
+id = "opfor.probes.ai_point_snap_result"
+address = 0x00F09680
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F095C0
+function_size = 386
+function_name = "Point_route_node"
+at_start = false
+dc0 = "confirmed"
+original = "83 C4 14 84 C0"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: point snap result': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:207 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_snap_result"
+
+[[site]]
+id = "opfor.probes.ai_node_lookup"
+address = 0x01086CE0
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x01086CE0
+function_size = 350
+function_name = "spec_node_lookup"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 28 53 55"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: node lookup': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:208 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup"
+
+[[site]]
+id = "opfor.probes.ai_node_lookup_cached_id"
+address = 0x01086DA3
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x01086CE0
+function_size = 350
+function_name = "spec_node_lookup"
+at_start = false
+dc0 = "confirmed"
+original = "5F 5E 5D 89 0A"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: node lookup cached id': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:209 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_cached_id"
+
+[[site]]
+id = "opfor.probes.ai_node_lookup_found"
+address = 0x01086E26
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x01086CE0
+function_size = 350
+function_name = "spec_node_lookup"
+at_start = false
+dc0 = "confirmed"
+original = "5F 5E 5D B0 01"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: node lookup found': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:210 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_found"
+
+[[site]]
+id = "opfor.probes.ai_node_lookup_failed"
+address = 0x01086E32
+length = 5
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x01086CE0
+function_size = 350
+function_name = "spec_node_lookup"
+at_start = false
+dc0 = "confirmed"
+original = "5F 5E 5D 32 C0"
+patch = "E9 <rel32 to stub>"
+purpose = "OPFOR diagnostic probe 'AI: node lookup failed': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:211 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_failed"
+
+[[site]]
+id = "opfor.probes.ai_sector_offsets_load"
+address = 0x00F20AD2
+length = 7
+kind = "probe"
+family = "probes"
+status = "opfor-only"
+era = "dev"
+function = 0x00F1B980
+function_size = 22165
+function_name = "AI_Kynapse_world"
+at_start = false
+dc0 = "confirmed"
+original = "8B 8C 24 A8 01 00 00"
+patch = "E9 <rel32 to a pushad/pushfd logging stub> + 2 x 90"
+purpose = "OPFOR diagnostic probe 'AI: sector offsets load': logs each hit"
+convention = "mid-function or entry; the stub saves every register and the flags, logs, then runs the relocated bytes and jumps back"
+gate = "dev only ([debug] probes=1)"
+rules = [
+  "MOD-DEV-1",
+]
+opfor = "src/dll/probes.cpp:216 (kProbes table)"
+needed = "no for play; a research aid"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_sector_offsets_load"

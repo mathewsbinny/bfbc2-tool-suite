@@ -76,6 +76,9 @@ pub fn chunk<'a>(dxbc: &'a [u8], tag: &[u8; 4]) -> Option<&'a [u8]> {
 /// The `RDEF` chunk read: `$Globals` and the resource bindings (empty when there is none).
 #[must_use]
 pub fn reflect(dxbc: &[u8]) -> Reflection {
+    if crate::dx9::is_d3d9(dxbc) {
+        return crate::dx9::reflect(dxbc); // a Dx9 database's shader (round RQ-DX9)
+    }
     let Some(r) = chunk(dxbc, b"RDEF") else {
         return Reflection::default();
     };

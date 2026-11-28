@@ -9,6 +9,7 @@
 //! | [`ledger`] | the game copy's install ledger (`opfor-ledger/1`): installs and reverts in any order |
 //! | [`liveness`] | whether a process runs (the ledger's and the map project's locks), the host name |
 //! | [`bundles`] | the bundle cache: reads of the same bundles made cheap, in the process and on disk |
+//! | [`data`] | the data architecture: the data root, its registry and resolver, the data doctor, plan and apply |
 //! | [`budget`] | the caches' budget: every cache's folder and cap, the pruning (one implementation) |
 //! | [`points`] | restart points kept on disk by content (the BF1943 source's payloads) |
 //! | [`meshindex`] | the index of a game copy's meshes and shaders |
@@ -23,6 +24,7 @@
 pub mod atomic;
 pub mod budget;
 pub mod bundles;
+pub mod data;
 pub mod game;
 pub mod ledger;
 pub mod liveness;

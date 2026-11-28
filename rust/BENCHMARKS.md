@@ -7086,6 +7086,28 @@ levels' stage 7 now reads back consistent.
 - **Unproven until a playtest**: nothing new in game - the bundles are the Python's byte for byte (ONS_MP_004's and
   ONS_MP_005GR's Napisal fixes the user's own October bundles; ONS_MP_004's Dx9 merge the user's installed database).
 
+## DA0: the data architecture - one data root, its registry, the data doctor, plan and apply (2026-11-27, branch `da0`, with Project OPFOR's and battlefield-opfor's `da0`)
+
+The design is `docs/DATA_ARCHITECTURE.md`; the code is `bc2-gamefs/src/data/` (registry, fsx, manifest, doctor,
+plan, apply), `bc2-cli/src/data_cli.rs` (`bfbc2 data where|doctor|plan|apply`) and `core/bfbc2core/datareg.py`.
+
+**The doctor on this PC** (debug build, read-only, 2026-11-27/28): 22 registered sets; the projects folder's scoped
+folders walked (238 GB) in 181 s, warm cache (the first cold run 268 s). The BF1943 extraction's manifest verifies
+(90 files, 24 hashed). 93 junctions, 92 of them dangerous (`_rounds\or13`'s folder of junctions into the main
+`game\`). Game copies: the air-raid round's `game\` shares 9.5 GB with OPFOR's, bfo's engine 5.6 GB; each shares
+5.7 - 6.2 GB with retail. OPFOR's `work\` is 116 GB against a 70 GB budget; 13 stale scratch folders hold 25.9 GB.
+
+**The plan** (288 s; written to the round's scratch, nothing executed; `bfbc2 data apply` without `--yes` lists the
+155 steps): 102 GB moved by renames on one volume (instant), 25.9 GB of stale scratch deleted, about 12 GB of game
+copies shared as hard links to a base of retail's files, 92 dangerous junctions removed (the links only). Every
+move waits for the rounds the registry names (OR13, OR15, DP1, bfo-fix3; SC1 for the build folders).
+
+**Tests**: 19 in `bc2-gamefs` `data::` (temp trees with real junctions: a whole plan stopping at an unconfirmed
+round and resuming, a move interrupted before and after its rename, both sides present refused, a live path and a
+fresh lock refused, a delete through a junction into a game copy that leaves the game whole, the doctor finding a
+dangerous link and a duplicate copy); `core/tests/test_datareg.py` (the resolver's rules, and the Rust
+`bfbc2 data where` equal to the Python for all 22 sets); OPFOR `test_paths_datamove`; bfo `datapath` test.
+
 ## BOT-MEAS1: the bot navigation measurement gate in Rust (2026-11-28, branch `bot-meas1`)
 
 `bfbc2 botmeasure measure | run | gate | fixture` (`bc2_navbuild::botmeasure`, `spec/transforms/botmeasure.md`,
@@ -7275,3 +7297,63 @@ Build times are the offline sampler plus the build on this PC (4 cargo jobs' bui
 RAM the largest working set of the round's processes in a step.
 
 - clippy `--all-targets -D warnings` on bc2-navbuild and bc2-cli clean; `cargo test -p bc2-navbuild --lib` 124 passed; cargo fmt; `spec/trace.py --emit` / `--check` 1,694 rules; `tasks/build.py --check`.
+## CV1: the shader-database merge takes each taken entry's mesh-part names (2026-11-28, branch `cv1`)
+
+CT1 traced the Onslaught road-sign crash on Isla Inocentes (0x98BD6E, OPFOR's C1) to the merger: a need naming an
+entry (`mesh/shader`) took the entry and none of its mesh's part names (spec SHDB-MRG-2). Nothing was written to
+OPFOR's `game\`; the game never launched. Scratch: `_rounds\cv1\s` (a root whose `game\` is junctions, the four
+Onslaught level bundles real copies of their `.opfor-shaders-orig`).
+
+| Proof | Before CV1 | After |
+|---|---|---|
+| base `.opfor-soldiers-orig` ONS_MP_004 Dx9 + `mp_012cq`, need the sign's 3 entry names | 3 entries, 0 part names; sha256 cc13c46b... = the crashing 2026-10-30 database | 3 entries, 82 part names (16 SpeedSign_40_Mesh, 66 for the base's partless house entries); c3fc8420...; 0 mesh entries without part names |
+| stage 7 + audit, ONS_MP_004 rebuilt from `.opfor-shaders-orig` | signs left out by hand (invisible), audit skipped them | +64 entries / +432 part names per database; signs 10 entries / 56 part names; audit: 0 pair gaps |
+| stage 7, ONS_MP_002 / 005 / 008 | - | +10 / +59 / +79 entries; all 12 databases 0 mesh entries without part names; no installed entry or part name removed |
+| every database of the game copy (261: stock, WW2, Vietnam, BFBC1, console) | - | entries without their own part names that any database's part names would pair: 99, all ONS_MP_002 / 004 / 005 (house_01_10x8, SpeedSign_40) |
+
+The last row is the oracle argument: the new part pass adds a name only for an entry left without its mesh's part
+names that a donor pairs, and no merge output in the game copy but the three Onslaught levels has one, so the WW2
+rebuild's and install's merges (OR13's 7,945 / 21,149 oracle files) give the bytes they gave before; `finish` refuses
+only a taken mesh entry without part names, of which those outputs have none. The WW2 rebuild itself was not re-run
+(both build slots for 12 minutes; listed as an optional confirmation in the round's results).
+
+## RQ-DX9: renderqa on Direct3D 9 - Dx9 programs drawn and held against Dx10 / 11 (2026-11-28, branch `rq-dx9`)
+
+`bc2-render` draws a level's `Dx9_Single.res` programs on a Direct3D 9Ex device (`d3d9.rs`: hidden window, float
+target, D24S8, the stencil's draw classes read through fixed-function quads; `dx9.rs` reads the constant tables,
+`texkill`, the `D3DVERTEXELEMENT9` inputs and the 8-byte sampler records), and `bfbc2 renderqa ... --api
+dx9|dx10|dx11` / `apicompare` draw renderqa's views on any API (`qa.rs`). GPU: NVIDIA GeForce RTX 4060 Laptop
+(D24X8 hardware shadow map), 256 x 256 views, MP_005's light and tonemap. No game launch.
+
+| MP_005 (DICE's own entries) | views | Dx9 vs Dx11: SSIM min | IoU min | largest channel diff | Dx10 vs Dx11 |
+|---|---|---|---|---|---|
+| IND_Warehouse_Mesh (7 draws) | 3 | 0.99999 | 1.0000 | 3 | identical |
+| Cobra_Mesh (11) | 3 | 1.00000 | 1.0000 | 1 | identical |
+| Zu23_Mesh (3) | 3 | 1.00000 | 1.0000 | 2 | identical |
+| Cactus_01_Mesh (2, alpha-tested) | 3 | 0.9986 | 0.9992 | 91 (0.12 % of pixels: test edges) | identical |
+| mp05_RockFormation01_Mesh (1) | 3 | 1.00000 | 1.0000 | 0 | identical |
+| AH64_Mesh (8) | 3 | 1.00000 | 1.0000 | 2 | identical |
+| 25 terrain patches at the centre | 2 | 0.9987 | 0.9998 | 89 (0.02 %) | identical (max 1) |
+
+Tolerance (`tests/dx9.rs`): every Dx9 view SSIM >= 0.995 and IoU >= 0.995 against Dx11. Before the format fix
+below, the warehouse's top view was SSIM 0.976 and the ZU-23's 0.58 - 0.80 (the two APIs read the normal maps
+differently, neither as the game does).
+
+**Formats 19 / 20 are BC3** (spec RNDR-DX9-7): the executable makes them BC3 on Dx10 / 11 (0x9D7850, 0x9D87F0) and
+DXT5 on Dx9 (0x9D6A30); the data decode to unit normals only as BC3 (ZU23_N 0.01 % / Nm_General_001 0 % texels off
+the unit disc, against 1.9 % / 7.6 % as BC5). Both Dx11 harnesses read them as BC5 since round R5 (every normal's x
+read 1). Fixed in `d3d.rs` and `shaderview.cpp` together: `world::mp_005_world_draws_and_matches_the_harness`
+230,400 of 230,400 pixels identical to the rebuilt `shaderview`; the warehouse picture's mean colour (63.8, 57.2,
+48.8) -> (101.1, 89.4, 77.5), coverage the same 73,711.
+
+| BFBC1 MP_Harbour_Day1 (battlefield-opfor's `modules\bfbc1` bundles read in place, database `levels/mp_012gr`) | Dx9 vs Dx11 SSIM (three views) |
+|---|---|
+| EUR_Shed_4x4, AmmoCrate | 0.995 - 0.998 |
+| Billboard_4x2m | 0.963 - 0.996 |
+| IND_Crane_t01v01 | 0.907 - 0.950 |
+| MIL_Bunker_t01v01 | 0.845 - 0.899 |
+| Pine_01 (tree; two textures missing in the bundles read) | 0.576 - 0.740, IoU 0.93 - 0.95 |
+| 49 terrain patches at the centre | 0.166 / 0.199: Dx9 patches draw flat colours (green, magenta, black) where Dx10 / 11 draw the terrain |
+
+Times: a `render` of six Harbour meshes and 49 patches on Dx9 from the bundles, 3.5 s; the full MP_005 `apicompare`
+(six meshes and 25 patches, two APIs), about 6 s.

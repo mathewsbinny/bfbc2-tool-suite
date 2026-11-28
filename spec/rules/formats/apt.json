@@ -517,6 +517,23 @@
   {
    "evidence": [
     {
+     "kind": "data",
+     "ref": "FIX6 survey of the installed converted bundles, 19 movies with every function exchanged, 49 PC donor movies with at most 3 each (2026-11-28)"
+    },
+    {
+     "kind": "doc",
+     "ref": "private:opfor-research/DEVELOPMENT_NOTES.md:735-738"
+    }
+   ],
+   "file": "spec/formats/apt.md",
+   "id": "APT-CODE-8",
+   "status": "observed",
+   "title": "A converter swaps DefineFunction2's word 2 as two u16s",
+   "variants": "Xbox 360"
+  },
+  {
+   "evidence": [
+    {
      "kind": "exe",
      "ref": "BFBC2Game.exe 0x1309880 (byte code offsets to pointers), 0x1319730 (character walk and its inverse)"
     },

@@ -38,8 +38,9 @@ fn re(p: &str) -> Regex {
 static INST: LazyLock<Regex> =
     LazyLock::new(|| re(r#"(?s)<instance guid="([^"]+)" type="([^"]+)"[^>]*>(.*?)</instance>"#));
 static REF: LazyLock<Regex> = LazyLock::new(|| re(r#"ref="([A-Za-z0-9_/\-]+)/[0-9A-Fa-f\-]{36}""#));
-static KNOWN: LazyLock<Regex> =
-    LazyLock::new(|| re(r"/kitupgrade_\d+b$|^objects/objects/roadsigns/speedsign_40/speedsign_40_mesh/"));
+/// Pairs the audit does not count (the kit upgrades' `_<n>b` sets). The 40 km/h sign's pairs were skipped here until
+/// round CV1 (its entries, merged without mesh-part names, crashed the renderer and were taken out by hand).
+static KNOWN: LazyLock<Regex> = LazyLock::new(|| re(r"/kitupgrade_\d+b$"));
 static SURFACE: LazyLock<Regex> =
     LazyLock::new(|| re(r#"<field name="Name">([^<]*)</field>\s*<field ref="([^"]+)" name="Shader""#));
 static NAME: LazyLock<Regex> = LazyLock::new(|| re(r#"<field name="Name">([^<]*)</field>"#));
@@ -110,17 +111,23 @@ impl Index {
         }
     }
 
-    /// The XML of a partition (lower-case path), `None` when it is not indexed or has no XML.
+    /// The XML of a partition (lower-case path): beside it, else its DBX converted; `None` when it is not indexed or
+    /// cannot be read.
     pub fn xml(&self, part: &str) -> Option<Rc<str>> {
         let f = self.files.get(part)?;
         if let Some(x) = self.cache.borrow().get(f) {
             return x.clone();
         }
         let x = format!("{}.xml", super::stem4(f));
+        // no XML beside it (an unpack with XML for some partitions only: the shared mp_common's road signs, their
+        // Banger and stop-sign meshes, were not reached before round CV1): the DBX converted in memory
         let got: Option<Rc<str>> = if std::path::Path::new(&x).is_file() {
             read_text(&x).ok().map(Rc::from)
         } else {
-            None
+            std::fs::read(f)
+                .ok()
+                .and_then(|d| bc2_formats::dbx::to_xml(&d).ok())
+                .map(Rc::from)
         };
         self.cache.borrow_mut().insert(f.clone(), got.clone());
         got
@@ -394,16 +401,30 @@ fn latin_lower(b: &[u8]) -> String {
     b.iter().map(|&c| char::from(c)).collect::<String>().to_lowercase()
 }
 
-/// `databases(folder, name)`: each kind's entry names (lower case).
+/// `databases(folder, name)`: each kind's entry names (lower case) that can draw: a mesh entry whose mesh has no
+/// mesh-part name in the file is left out, so its pair counts as missing (round CV1, SHDB-MRG-2: such an entry has
+/// no vertex layout and crashed the renderer at 0x98BD6E; no DICE database has one).
 fn databases(root: &str, folder: &str, name: &str) -> R<Vec<(String, BTreeSet<String>)>> {
     let mut out = Vec::new();
     for dx in DXS {
         let f = find(folder, &format!("Levels/{name}/Shaders/{dx}_Single.res"))?;
         let l = load_db(root, &f)?;
         let db = l.db().map_err(|e| shader_err(&e))?;
-        out.push((dx.to_owned(), db.entries.iter().map(|e| latin_lower(&e.name)).collect()));
+        out.push((dx.to_owned(), drawable_entries(&db)));
     }
     Ok(out)
+}
+
+/// A database's entry names (lower case) but the mesh entries whose mesh has no mesh-part name in it.
+fn drawable_entries(db: &bc2_formats::shaderdb::ShaderDb<'_>) -> BTreeSet<String> {
+    use bc2_formats::shaderdb::{merge, query};
+    let meshes: std::collections::HashSet<Vec<u8>> =
+        db.parts.iter().filter_map(|p| query::part_mesh(&p.name)).collect();
+    db.entries
+        .iter()
+        .filter(|e| merge::entry_mesh(&e.name, &meshes).is_some() || merge::named_mesh(&e.name).is_none())
+        .map(|e| latin_lower(&e.name))
+        .collect()
 }
 
 /// An entry's programs: {vertex layout: {(pass, skinning kind)}}.
@@ -1081,12 +1102,36 @@ mod tests {
 <field ref="objects/x/shaders/metal/1234" name="Shader" />"#;
         assert_eq!(surfaces(b)["metal"], "objects/x/shaders/metal/1234");
         assert!(KNOWN.is_match("objects/w/m_mesh/kitupgrade_3b"));
-        assert!(KNOWN.is_match("objects/objects/roadsigns/speedsign_40/speedsign_40_mesh/x"));
-        assert!(!KNOWN.is_match("objects/objects/roadsigns/speedsign_50/speedsign_50_mesh/x"));
+        assert!(!KNOWN.is_match("objects/objects/roadsigns/speedsign_40/speedsign_40_mesh/x"));
         let lv = r#"<instance guid="s" type="Entity.VehicleSpawnEntityData"><field ref="Objects/Vehicles/Land/T90/T90/00000000-0000-0000-0000-000000000000" name="Vehicle" /><field name="MeshShaderSetNumber">2</field></instance>"#;
         assert_eq!(
             spawned_vehicles(lv).into_iter().collect::<Vec<_>>(),
             [("objects/vehicles/land/t90/t90".to_owned(), 2)]
+        );
+    }
+
+    #[test]
+    fn a_mesh_entry_without_part_names_does_not_count() {
+        // spec: SHDB-MRG-2 (ONS_MP_004's signs as merged on 2026-10-30)
+        use bc2_formats::shaderdb::{Named, ShaderDb};
+        use std::borrow::Cow;
+        let named = |n: &str| Named {
+            name: Cow::Owned(n.as_bytes().to_vec()),
+            guid: &[0; 16],
+        };
+        let db = ShaderDb {
+            entries: vec![
+                named("Objects/A/A_Mesh/Shaders/Metal"),
+                named("Objects/S/S_Mesh/Shaders/Signs"),
+                named("Objects/Vegetation/Fern/Billboard"),
+            ],
+            parts: vec![named("Objects/A/A_Mesh_lod0/p/Standard")],
+            ..ShaderDb::default()
+        };
+        let got: Vec<String> = drawable_entries(&db).into_iter().collect();
+        assert_eq!(
+            got,
+            ["objects/a/a_mesh/shaders/metal", "objects/vegetation/fern/billboard"]
         );
     }
 }
