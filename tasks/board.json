@@ -12238,14 +12238,14 @@
 "category": "repos",
 "code": "XM3",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-11-28",
 "decided": false,
 "depends": [],
 "id": "xm3",
-"lane": "next",
-"note": "Fixes xenolith's FbRB / DBX rewrites that corrupt data (XM0 high #4), which bfo inherits through xenolith.exe. Proof: suite tests and the spec corpus identical each step. Size L.",
+"lane": "done",
+"note": "xenolith engines/frostbite-core: the suite's fbrb, zlib, dbx, dbxedit, xmlinst, apt, aptmodel, aptscan, bigf, varint moved from bc2-formats 13f467a2 with their tests and DbxEdit's recorded XML fingerprints; new Bundle / BundleEntry (a bundle in memory, its layout and size2 kept) and dbxedit::reimport (DbxEdit import --like). x360-frostbite's fbrb.rs / dbx.rs deleted, BIGF from frostbite-core, every caller repointed (bfbc1 upgrader on EditDbx; SectorOffsets XOffset / ZOffset as DICE's integers). bfo opfor-cli: FbrbEntry = BundleEntry, DBX text edits through dbxio (to_xml / reimport). Corruption reproduced first: _rounds/xm3/corruption.json. Proof: _rounds/xm3/results.json, xenolith docs/BENCHMARKS.md XM3. SC1 rebase steps in results.json.",
 "onRoadmap": true,
-"repo": "suite · xenolith",
+"repo": "suite · xenolith · bfo",
 "score": {
 "d": 4,
 "h": 16.0,
@@ -12257,6 +12257,83 @@
 "tooling"
 ],
 "title": "bc2-formats into xenolith's frostbite-core, family by family, deleting xenolith's rewrites",
+"version": "unreleased"
+},
+{
+"category": "repos",
+"code": "XM3B",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3b",
+"lane": "next",
+"note": "After XM3 is merged and pushed and xenolith is tagged: bc2-formats depends on frostbite-core (git tag, no local patch in the lock) and re-exports its modules; culltree / shaderdb keep using them (EditDbx::truncate_nodes is public for culltree). Proof: the suite's tests, the quick tier and spec_corpus identical.",
+"onRoadmap": true,
+"repo": "suite · xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 2
+},
+"tags": [
+"formats",
+"tooling"
+],
+"title": "The suite on xenolith's frostbite-core by tag: bc2-formats' fbrb / dbx / dbxedit / xmlinst / apt / bigf modules become re-exports",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM3C",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3c",
+"lane": "next",
+"note": "Diff each copy against bc2-formats, keep the suite's code, delete xenolith's, one family per commit; the APT BE-to-LE movie converter (apt::convert_bigf_be_to_le) checked against aptmodel's little-endian write on the BFBC1 / BF1943 menu movies before it is replaced.",
+"onRoadmap": true,
+"repo": "suite · xenolith",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 2
+},
+"tags": [
+"formats"
+],
+"title": "The other copied format families into xenolith (XM0's 97-100% copies: PE, wave, audioframe, aimanim, meshdata in x360-frostbite; STFS / XISO, Havok, Granny in platform / middleware)",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM3D",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3d",
+"lane": "bfo",
+"note": "The installed modules/bfbc1 and cache bundles were written by xenolith's old writers (corruption.json: the 8 MP descriptions' [00 00] scalars, build_overlay zipped, SectorOffsets as texts, a duplicated shaders entry). Re-run the BFBC1 port and install with xenolith.exe and opfor-cli built from XM3, then compare with the round-trip test (frostbite-core tests/bundle_roundtrip.rs) and a live run the user approves.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"formats"
+],
+"title": "battlefield-opfor's BFBC1 install re-run on the fixed writers",
 "version": ""
 },
 {
