@@ -1395,14 +1395,16 @@ source = "bfo 911dea4"
 id = "bot-meas1"
 code = "BOT-MEAS1"
 title = "The bot navigation measurement gate in Rust (bfbc2 botmeasure)"
-lane = "run"
+lane = "done"
 repos = ["suite"]
 category = "navai"
 tags = ["bots", "navigation", "gate"]
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 owner = "bot-meas1"
 parent = "bot0"
+version = "unreleased"
 benchmarks = ["BOT-MEAS1"]
 spec = ["BOTM-PTS-1", "BOTM-PTS-2", "BOTM-PTS-3", "BOTM-GRF-1", "BOTM-GRF-2", "BOTM-RTE-1", "BOTM-RTE-2", "BOTM-RTE-3", "BOTM-PAR-1", "BOTM-PAR-2", "BOTM-GATE-1", "BOTM-GATE-2", "BOTM-GATE-3"]
 body = "BOT0's round plan item 4: spawns routed to objectives on .hpd files (routes found, Rush advances, median length and detour, times at 3.5 / 6.3 m/s, islands, main share, walkable area, one-way traps, a DICE parity column), a stored baseline and a gate; BOT0's numbers reproduced; quick tier on a synthetic level, game tier on BOT0's levels"
@@ -3471,6 +3473,19 @@ tags = ["editor"]
 raised = "2026-10-20"
 reason = "Not adopted: fired on campaign levels and its nodes were pruned"
 source = "DEVELOPMENT_NOTES section 7"
+
+[[task]]
+id = "nav-parity-retake"
+code = "NAV-PARITY-RETAKE"
+title = "Re-take the editor's game-tier nav_parity answers"
+lane = "next"
+repos = ["suite"]
+category = "navai"
+tags = ["editor"]
+raised = "2026-11-28"
+score = { d = 1, t = 1, h = 0.5 }
+body = "The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are stale; re-record them from the rebuilt file and check the differences are the rebuild's. Game tier only: the quick tier is not affected."
+source = "the coordinator, 2026-11-28 (merge train)"
 
 [[task]]
 id = "nav-regen"
