@@ -1066,7 +1066,7 @@ address = 0x004CF9A6
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
 era = "console"
 function = 0x004CF980
 function_size = 257
@@ -1098,6 +1098,7 @@ added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS,
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
+  "2026-11-28 bfo-fix4: removed (c44175f: it sat inside the 0x004CF9A2 guard's patch and never installed); HK1's merge (39ef26f) kept the removal: levelfix::install expects 274 (BFBC1) and 36 (BF1943)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-sp_4cf9a6_guard"
