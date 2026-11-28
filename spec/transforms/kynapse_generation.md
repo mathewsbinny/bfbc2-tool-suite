@@ -150,9 +150,18 @@ Exceptions: the five Onslaught files (ONS_MP_002 / 004 / 005 / 005GR / 008) are 
 partitions NavKit prepares for those levels: ONS_MP_002's infantry ground reaches 242 m past them in +x and ONS_MP_008's
 39 m in -z. ONS_MP_005 has no prepared partition.
 
+NavKit applies the box only where it is verified: on a level with DICE path data it keeps DICE's extent, and on a level
+without it (`bc2_navbuild::inputs::build_bounds`) only on a campaign level (`sp_*`, `spawn_rect_applies`). A
+multiplayer level without DICE data keeps the whole sampling box, its combat areas + 50 m (round NAV-MP1): DICE's
+multiplayer files run past their spawns (the Onslaught exception above; ONS_MP_002 reaches x 434 against the PC
+MP_002 spawns' box's x 201), and on the stock MP maps the box cut walkable ground inside the combat areas off the main
+network. The 15 regression levels all have DICE path data, so their builds do not take this branch.
+
 [data: per file, the outline box against the outer sector lines (probe): e.g. sp_004_b infantry 37.2 / 73.1 / 13.2 / 62.7 m (min x / max x / min z / max z), sp_005 13.2 / 96.4 / 45.2 / 5.2, ons_mp_004 4.4 / 4.4 / 1.2 / 28.1; a box reaches past the outer grid line on 9 files: 1.5 m on 8 vehicle files, 0.4 m on sp_01 infantry (the margins, KYM-HDR-2)]
 [data: round NKS-rest (`kynapse_fit`): the vehicle file's ground box lies within 2.5 m of the infantry file's on 13 of 68 sides (17 levels) and 2.6-1,094 m inside it on the other 55, so the vehicle ground (seeded from vehicle spawns) shows no shared level-wide rectangle; on sp_04 all four sides lie 2.3-10.8 m apart]
 [test: rust/bc2-scene/tests/kynapse_rect.rs::ground_stops_25_m_beyond_the_spawns]
+[test: rust/bc2-navbuild/src/inputs.rs::tests::spawn_rectangle_on_campaign_levels_only]
+[data: round NAV-MP1 (BOT0's measure, `bfbc2 botmeasure`), stock MP builds with the box against without it: MP_008 main island inside the combat box 65,061 -> 100,854 m2 (October's build 101,729), spawn routes 336 -> 342 of 366, main share 78.4 -> 92.2 %; MP_002SR walkable 36,837 -> 109,513 m2; MP_012GR 320,791 -> 378,694 m2; MP_005 unchanged (its spawns' box lies outside the sampling box)]
 [data: round NKS-rest2 (`bc2-scene` example `kynapse_geom`, `rect` fit, 17 prepared levels): the infantry ground's sides against the spawns' box + 25 m, inset per side: sp_007 0.11 / 0.49 / 0.39 / 0.83 m, sp_02 0.20 / 0.50 / 0.41 / 0.19, sp_01 0.48 / 0.33 / 0.53 / 0.76, sp_003_b 0.63 / 0.80 / 0.79 / 0.22; the 45 sides at the box 0.110-0.908 m; vehicle sides at the box sp_003_b 2.33, sp_005_b 2.54, sp_007 2.33, sp_008 2.60 / 2.37, sp_008_b 3.09, sp_04 3.07]
 [data: round NKS-deep D, `rect` (scratch) on the 13 campaign levels, the infantry ground's box against the soldier and vehicle spawns' box + 24.5 m per side: without the alternate spawns all 52 sides within -0.39 .. +0.41 m (the band above), none passed; with them 45 of 52 (round NKS-rest2's); without team 1's spawns 37, the ground passing the box on 8 sides; the Onslaught files stay outside the rule (ons_mp_002's -z side 228.7 m past the box)]
 [data: round NKS-rest2, other boxes against the 68 infantry sides (17 levels): the ground lies more than 2 m outside the combat areas' box on 27 sides and outside the placed objects' box on 19; the height field's box ends more than 25 m beyond the ground on 66 sides and inside it on 2; with soldier spawns alone (+ 25 m) the ground passes the box (by more than 0.2 m) on 36 of the 132 sides of the 33 files, with vehicle spawns alone on 34, with both on 2 (Onslaught)]

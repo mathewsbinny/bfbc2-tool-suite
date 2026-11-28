@@ -181,7 +181,7 @@ no ledger owner holds is answered by the markers of before the ledger (the earli
 NavKit driver, its Rust twin, the map editor) answer alike.
 
 [code: bfbc2-auto-navkit/navkit.py:77-108] [code: rust/bc2-navbuild/src/inputs.rs:168-234]
-[code: rust/bc2-editor/src/navdata.rs:1479-1494]
+[code: rust/bc2-editor/src/navdata.rs:871-886]
 [test: core/tests/test_gameledger.py::python_twin] [test: rust/bc2-gamefs/src/ledger_tests.rs::ds1_sequence_keeps_dices_file]
 
 ## 4. OPFOR's optional features (round NAV-FEAT)
@@ -217,7 +217,9 @@ finds (the foot and top surface nearest the ladder's collision box within 1.5 m 
 (`LadderLinks::Legacy`). Leaving them out (`dice`) makes the files DICE-like but measures worse on the regression:
 the old edges stand in for routes DICE walks that NavKit's ground does not join (sp_008 `ai_pairwise` 95.5 -> 91.9,
 sp_004_b 88.3 -> 87.0) while `over_connection` improves (17.28 -> 17.04 % mean); by XNAV-BLD-3 the old edges stay the
-default until the user rules. The ladder seeding (a ladder whose one end is kept seeds the ground at its other end)
+default until the user rules. The user ruled (2026-11-28): the ladder edges stay in the generated .hpd by default for
+now; revisit DICE-like (`--features dice`) once our planner uses the side-file ladder links and a live climb passes.
+The ladder seeding (a ladder whose one end is kept seeds the ground at its other end)
 is in every build.
 
 [data: navparity on the 15 regression levels: ladder_ground 0.02 - 3.27 % on 8 levels with NavKit's old ladder edges, 0 in DICE's files]
@@ -328,7 +330,9 @@ BFBC2's closed rooms have no door object, though: their entries are openings in 
 rules refuse (a frame narrower than the capsule, a sill above the step, a slope). An unreached accessible floor with
 ground in the mesh and main-network ground at its height within 2.5 m across such an opening (floor within 0.3 m of its height in every
 column between, so not a wall's body) gets with `doors` a side-file link of kind `entry` through it, `refused_by`
-naming the cause. Windows are counted, never linked: BFBC2's soldier has no vault.
+naming the cause. Windows are counted, never linked: BFBC2's soldier has no vault. The user accepted these entry
+links as OPFOR-only side-file links (2026-11-28); they are verified live in the next bots live block, and any opening
+that fails there is dropped.
 
 [code: rust/bc2-navbuild/src/navfeat.rs:590-637] [code: rust/bc2-navbuild/src/navfeat.rs:1058-1147]
 
@@ -440,5 +444,6 @@ DICE's detailed sectors from the offline 0.2 m samples were measured and left of
   a full content match, not byte identity, as the parity target above sets it.
 - ~~Offline sampling is not yet a `navkit.py` step~~: it is `navkit.py sample <level> --offline` on the Rust core's
   offline sampler (`bc2_navbuild::sampler`, round NKS-deep C).
-- The game's own check that a level's path data matches its level (the runtime loads data built for another state of
-  the level without an error: HPD-RT-2).
+- ~~The game's own check that a level's path data matches its level~~: there is none (KYRT-LOAD-5, round DQ5); the
+  runtime loads data built for another state of the level without an error (HPD-RT-2), so the suite's checks are the
+  only ones.

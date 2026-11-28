@@ -146,7 +146,7 @@
    ],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
-   "lines": 1085,
+   "lines": 1094,
    "note": "Rust answers every command but the in-game sample (it starts the game; all runs it as a child): build, all and apply on a NavKit base since NK5 (bc2_navbuild::build), sample --offline since NKS-deep C (bc2_navbuild::sampler); left: the GUI and the tests call its functions",
    "path": "bfbc2-auto-navkit/navkit.py",
    "retiring": "PX2",
@@ -773,7 +773,7 @@
    "embedded_by": [],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
-   "lines": 323,
+   "lines": 325,
    "note": "the regression builds call navwalk.build (Rust since NK5); left: the run, its inputs and measures in Python",
    "path": "bfbc2-auto-navkit/tools/navregress.py",
    "retiring": "PX1",
@@ -2957,7 +2957,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "tool entry point",
-   "lines": 947,
+   "lines": 963,
    "note": "the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate",
    "path": "core/bfbc2core/caches.py",
    "retiring": "PX4",
@@ -2977,6 +2977,19 @@
    "retiring_before_px": "NK5",
    "rust": "bc2_scene::collision (havok_index, triangles)",
    "status": "ported"
+  },
+  {
+   "callers": "caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up)",
+   "embedded_by": [],
+   "folder": "core",
+   "kind": "library",
+   "lines": 181,
+   "note": "the data registry and resolver (round DA0): data_path(kind, name)",
+   "path": "core/bfbc2core/datareg.py",
+   "retiring": "PX4",
+   "retiring_before_px": "the last Python",
+   "rust": "bc2-gamefs data::registry; bfbc2 data where",
+   "status": "twin"
   },
   {
    "callers": "47 suite modules; tests 24; OPFOR 33",
@@ -3009,7 +3022,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 181,
+   "lines": 187,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "PX6",
@@ -3581,6 +3594,19 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "test",
+   "lines": 132,
+   "note": "bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,...",
+   "path": "core/tests/test_datareg.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "core",
+   "kind": "test",
    "lines": 58,
    "note": "Checks the core's DBX reader (the Rust core's since round F1a, 2026-11-18; test_dbx_native.py compares it w...",
    "path": "core/tests/test_dbx.py",
@@ -3919,7 +3945,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1392,
+   "lines": 1406,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "PX5",
@@ -4413,7 +4439,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 1003,
+   "lines": 1012,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "PX6",
@@ -4578,6 +4604,19 @@
    "status": "stays"
   },
   {
+   "callers": "run_tests.py (quick: --check); tests/test_patch_sites.py",
+   "embedded_by": [],
+   "folder": "spec",
+   "kind": "build or dev script",
+   "lines": 452,
+   "note": "the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0)",
+   "path": "spec/probes/patch_sites.py",
+   "retiring": "PX6",
+   "retiring_before_px": "Python exit (PX)",
+   "rust": "",
+   "status": "stays"
+  },
+  {
    "callers": "core/tests/test_spec_probes.py (game)",
    "embedded_by": [],
    "folder": "spec",
@@ -4738,7 +4777,7 @@
    "embedded_by": [],
    "folder": "tasks",
    "kind": "build or dev script",
-   "lines": 651,
+   "lines": 897,
    "note": "the task registry's generator and check: ROADMAP.md, tasks/board.json, battlefield-opfor's TASKS.md",
    "path": "tasks/build.py",
    "retiring": "PX6",
@@ -4806,6 +4845,19 @@
    "lines": 293,
    "note": "Pixel-level regressions for BF1943 texture, mask, emitter and shader fidelity.",
    "path": "tests/test_asset_accuracy.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
+   "lines": 117,
+   "note": "The bot navigation gate (`bfbc2 botmeasure`, round BOT-MEAS1, spec/transforms/botmeasure.md, BOTM-*).",
+   "path": "tests/test_botmeasure.py",
    "retiring": "PX5",
    "retiring_before_px": "Tests in Rust",
    "rust": "",
@@ -4998,6 +5050,19 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
+   "lines": 175,
+   "note": "The patch-site table's probe (spec/probes/patch_sites.py, round HK0) on synthetic input, and the real table...",
+   "path": "tests/test_patch_sites.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
    "lines": 357,
    "note": "The repository's own rules, checked before anything is pushed (no game data needed): - no game file types a...",
    "path": "tests/test_repo.py",
@@ -5128,6 +5193,19 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
+   "lines": 213,
+   "note": "The task registry's agent-harness commands (tasks/build.py next / stale / budget / merge --actual-h, round...",
+   "path": "tests/test_tasks_harness.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
    "lines": 31,
    "note": "Types (quick tier): mypy, as pyproject.toml sets it up, finds nothing in any of the suite's Python folders.",
    "path": "tests/test_types.py",
@@ -5223,19 +5301,19 @@
  ],
  "totals": {
   "all": {
-   "files": 394,
-   "lines": 115986
+   "files": 400,
+   "lines": 117558
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1448,
+    "lines": 1462,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1392,
+    "test": 1406,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -5251,9 +5329,9 @@
    },
    "bfbc2-auto-navkit": {
     "files": 56,
-    "lines": 14860,
-    "live": 1873,
-    "partly": 4418,
+    "lines": 14871,
+    "live": 1875,
+    "partly": 4427,
     "ported": 273,
     "retired-pending": 0,
     "stays": 0,
@@ -5415,15 +5493,15 @@
     "twin": 2367
    },
    "core": {
-    "files": 76,
-    "lines": 19998,
-    "live": 772,
+    "files": 78,
+    "lines": 20333,
+    "live": 778,
     "partly": 0,
     "ported": 2078,
     "retired-pending": 0,
     "stays": 0,
-    "test": 15500,
-    "twin": 1648
+    "test": 15632,
+    "twin": 1845
    },
    "design": {
     "files": 1,
@@ -5438,46 +5516,46 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7925,
+    "lines": 7934,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7658,
+    "stays": 7667,
     "test": 267,
     "twin": 0
    },
    "spec": {
-    "files": 23,
-    "lines": 8424,
+    "files": 24,
+    "lines": 8876,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 8424,
+    "stays": 8876,
     "test": 0,
     "twin": 0
    },
    "tasks": {
     "files": 1,
-    "lines": 651,
+    "lines": 897,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 651,
+    "stays": 897,
     "test": 0,
     "twin": 0
    },
    "tests": {
-    "files": 30,
-    "lines": 7774,
+    "files": 33,
+    "lines": 8279,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7774,
+    "test": 8279,
     "twin": 0
    },
    "tools": {
@@ -5495,11 +5573,11 @@
   "by_status": {
    "live": {
     "files": 17,
-    "lines": 5094
+    "lines": 5102
    },
    "partly": {
     "files": 19,
-    "lines": 13592
+    "lines": 13601
    },
    "ported": {
     "files": 24,
@@ -5510,16 +5588,16 @@
     "lines": 311
    },
    "stays": {
-    "files": 82,
-    "lines": 18559
+    "files": 83,
+    "lines": 19266
    },
    "test": {
-    "files": 193,
-    "lines": 53391
+    "files": 197,
+    "lines": 54042
    },
    "twin": {
-    "files": 56,
-    "lines": 21840
+    "files": 57,
+    "lines": 22037
    }
   }
  }

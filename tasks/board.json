@@ -567,6 +567,27 @@
 },
 {
 "category": "repos",
+"code": "APT-FN2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "apt-fn2",
+"lane": "done",
+"note": "xenolith branch apt-fn2: word 2 of 0x8E swapped as two u16s, a synthetic-movie test and an env-gated real-data test against bfo's repaired output. Suite branch apt-fn2: no APT swapper copy exists (aptgraft already writes 2H); patch site 0x00F9CAA0 registered; rule APT-CODE-8. bfo's opfor_apt::fn2 stays as the idempotent install repair.",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 1,
+"h": 0.5,
+"t": 1
+},
+"tags": [],
+"title": "xenolith's AptSwapper swaps DefineFunction2's register count and flags as two u16s (FIX6 V1 at the source); patch site lf.ui.sp_f9caa0_guard registered",
+"version": "unreleased"
+},
+{
+"category": "repos",
 "code": "ARCH-AUDIT",
 "contention": false,
 "date": "2026-11-09",
@@ -2068,6 +2089,78 @@
 "version": ""
 },
 {
+"category": "release",
+"code": "BOT-GATE1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"bot-meas1",
+"bot-setup1",
+"setup-suite-cli"
+],
+"id": "bot-gate1",
+"lane": "later",
+"note": "the BOT-MEAS1 gate per level in Setup, logged and shown",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "The BOT-MEAS1 gate per level in Setup, logged and shown",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-MEAS1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "bot-meas1",
+"lane": "done",
+"note": "BOT0's round plan item 4: spawns routed to objectives on .hpd files (routes found, Rush advances, median length and detour, times at 3.5 / 6.3 m/s, islands, main share, walkable area, one-way traps, a DICE parity column), a stored baseline and a gate; BOT0's numbers reproduced; quick tier on a synthetic level, game tier on BOT0's levels",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navigation",
+"gate"
+],
+"title": "The bot navigation measurement gate in Rust (bfbc2 botmeasure)",
+"version": "unreleased"
+},
+{
+"category": "release",
+"code": "BOT-SETUP1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"bots-kits",
+"nav-setup1",
+"setup-suite-cli",
+"stockmp-next"
+],
+"id": "bot-setup1",
+"lane": "later",
+"note": "the bots stage: suite stockmp generate / build / validate / install per level into the era's overlay; WW2 kits only on Pacific levels; retire or delegate bfo author-stockmp-ai; one sector-offset rule",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 2.5,
+"t": 2
+},
+"tags": [],
+"title": "Setup's bots stage: suite stockmp generate / build / validate / install per level into the era's overlay",
+"version": ""
+},
+{
 "category": "navai",
 "code": "BOT0",
 "contention": false,
@@ -2075,13 +2168,34 @@
 "decided": false,
 "depends": [],
 "id": "bot0",
-"lane": "run",
-"note": "A capability matrix (the retired BF1943 bot module, Project Phoenix, BFBC2 today, DICE's AI), offline measurements per map, a gap ranking, the orders-or-input decision and a round plan for the priority track; read-only; report in _rounds/bot0",
+"lane": "done",
+"note": "The baseline (_rounds/bot0): capability matrix of the retired BF1943 bot module, Project Phoenix, BFBC2 today and DICE's AI; offline measurements per map; gap ranking; the hybrid architecture's round plan; BOT-MEAS1 built the measurement gate.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": null,
 "tags": [],
 "title": "The bot baseline: the BF1943 bot work and Project Phoenix against ours, measured",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOTM-AIR",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "botm-air",
+"lane": "later",
+"note": "Round NAV-MP1: some AlternateSpawnEntityData stand 80-110 m above the ground under them (MP_012GR 9 spawns at y 147-150 over ground at 41-44; MP_008 4 at y 257-268 over 179-186): air spawns, not ground spawns. Their routes ('no route node within 15 m of the start point': 72 and 24) are counted as path-data failures today. Proposed BOTM-PTS rule: a spawn more than 20 m above the highest walkable cell or terrain under it (within 2 m in plan), or one flagged as an air / parachute spawn in its data, is an air spawn, reported apart and left out of the ground routes. NAV-MP1's baseline records them in its about text until the rule lands.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navigation",
+"gate"
+],
+"title": "botmeasure: air spawns excluded from the ground routes",
 "version": ""
 },
 {
@@ -2334,6 +2448,29 @@
 "version": ""
 },
 {
+"category": "tooling",
+"code": "CLI-RENAME",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [],
+"id": "cli-rename",
+"lane": "next",
+"note": "User ruling 2026-11-28, part of the PR1c naming work. Scope: the binary name in bc2-cli and every reference to it in the suite (docs, run_tests, CI workflows, scripts, include_str! keyed help text, environment variables such as BFBC2_EXE, which keeps working as a deprecated alias), OPFOR's wrappers, bfo (Setup / opfor-cli calls and SETUP-SUITE-CLI's contract) and xenolith's docs. Migration: a bfbc2.exe forwarding shim for one release. Run it when few branches are open, to avoid conflicts. About 2-3 h.",
+"onRoadmap": true,
+"repo": "suite · OPFOR · bfo · xenolith",
+"score": {
+"d": 2,
+"h": 2.5,
+"t": 2
+},
+"tags": [
+"naming"
+],
+"title": "The suite's CLI binary bfbc2.exe renamed to bc2tools.exe, with a forwarding bfbc2.exe shim for one release",
+"version": ""
+},
+{
 "category": "editor",
 "code": "CM0",
 "contention": false,
@@ -2398,6 +2535,23 @@
 ],
 "title": "Culltree add streamed",
 "version": "0.24.0"
+},
+{
+"category": "tooling",
+"code": "CTR1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "ctr1",
+"lane": "done",
+"note": "_rounds/ct1/triage.json: 710 tracker items re-classed with a cause and a fix round each; the 81 sha1-identical donors become not-needed; the console-only UI items are back in scope (CUI0-CUI2); 44 fix rounds (CV1-CV12d, SCR1-SCR10, LIVE-CT1). The registry code CT1 belongs to the 2026-11-19 Culltree round, so this round is CTR1.",
+"onRoadmap": true,
+"repo": "suite · bfo · xenolith",
+"score": null,
+"tags": [],
+"title": "The conversion tracker triaged with evidence (round CT1, 2026-11-28)",
+"version": "unreleased"
 },
 {
 "category": "input",
@@ -2493,6 +2647,683 @@
 "version": ""
 },
 {
+"category": "menus",
+"code": "CUI0",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cui0",
+"lane": "next",
+"note": "Read-only (CT1's console-only UI items, back in scope by the 2026-11-28 console-menu ruling): the reference for every era's controller look. Tracker mapping: XBM5 (BF1943 fonts, collectibles, credits), XBM6 (BFBC1), INP0 / INP2 / INP4 / INP5, UI7 and XBM7 own the ported items (12 items, 72 h estimated); Xbox Live and EA online services stay excluded and ownership checks are never touched.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"input"
+],
+"title": "BFBC2 Xbox controller-look inventory and field compare against the PC (platform_buttons, settings controller pages, HUD layers, safe area)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "CUI1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cui0",
+"ui7"
+],
+"id": "cui1",
+"lane": "later",
+"note": "UI7's first slice: switch the PC glyph and prompt set live by the input device in use; after SP-2's ui_state.rs.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"input"
+],
+"title": "extern.opforDevice and the live device switch of the stock PC glyph / prompt set (UI7 slice)",
+"version": ""
+},
+{
+"category": "input",
+"code": "CUI2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cui1"
+],
+"id": "cui2",
+"lane": "later",
+"note": "INP2's slice: HUD key names change with the device in use; after CUI1.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"menus"
+],
+"title": "HUD key names on device change (INP2 slice)",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "CV1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv1",
+"lane": "done",
+"note": "SHDB-MRG-2: the merger pairs every taken entry with its mesh's part names and repairs base entries left without them; finish refuses a partless mesh entry. Stage 7 needs the audit's closure (ONS_MP_004's signs: 10 entries, 56 part names). The audit reads DBX without XML and counts only entries with part names. Live check of the signs in the next approved run; XVAL-SHDR-2 to remove after it. The xenolith merge.rs mirror goes with SC1b-4.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"shaders"
+],
+"title": "Shader-database merge takes the mesh-part names of every entry it takes (the road-sign crash C1, 0x98BD6E)",
+"version": "unreleased"
+},
+{
+"category": "eras",
+"code": "CV10a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv10a",
+"lane": "bfo",
+"note": "Per-era HUD: BFBC1 era-1 lookups point at its own hudConfig / icons / GameTips. CT1 impact: donor; when: after SP-2; 3 tracker items; groups: bc1-hud-own, era-hud-assets.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Per-era HUD: BFBC1 era-1 lookups point at its own hudConfig / icons / GameTips",
+"version": ""
+},
+{
+"category": "eras",
+"code": "CV10b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv10b",
+"lane": "bfo",
+"note": "Per-era HUD: BF1943 stand-ins (U1, U6, U7) to its own data, part 1. CT1 impact: donor; when: after SP-2; 3 tracker items; groups: era-hud-standins.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Per-era HUD: BF1943 stand-ins (U1, U6, U7) to its own data, part 1",
+"version": ""
+},
+{
+"category": "eras",
+"code": "CV10c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv10b"
+],
+"id": "cv10c",
+"lane": "bfo",
+"note": "Per-era HUD: BF1943 stand-ins, part 2 + offline validator. CT1 impact: donor; when: after CV10b; 3 tracker items; groups: era-hud-standins.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Per-era HUD: BF1943 stand-ins, part 2 + offline validator",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV11a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv11a",
+"lane": "bfo",
+"note": "BF1943-only classes (aircraft HUD tracker etc.): registration in the host, part 1. CT1 impact: broken; when: bfo phase; 1 tracker items; groups: missing-bf1943-classes.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BF1943-only classes (aircraft HUD tracker etc.): registration in the host, part 1",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV11b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv11a"
+],
+"id": "cv11b",
+"lane": "bfo",
+"note": "BF1943-only classes, part 2 + converter stops dropping them. CT1 impact: broken; when: after CV11a; 1 tracker items; groups: missing-bf1943-classes.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BF1943-only classes, part 2 + converter stops dropping them",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV11c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"live-ct1"
+],
+"id": "cv11c",
+"lane": "bfo",
+"note": "Coral Sea plane-death crash: fault-report decode (needs the live repro first). CT1 impact: broken; when: after LIVE-CT1; 2 tracker items; groups: coral-sea-crash, hut-c7-live.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Coral Sea plane-death crash: fault-report decode (needs the live repro first)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV12a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"ww2b0"
+],
+"id": "cv12a",
+"lane": "later",
+"note": "BF1943 tripod pose tree from its own data (KORD window). CT1 impact: donor; when: after WW2B0; 2 tracker items; groups: tripod-pose-tree, remap-30cal-window-proof.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BF1943 tripod pose tree from its own data (KORD window)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV12b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"ww2b0"
+],
+"id": "cv12b",
+"lane": "later",
+"note": "BF1943 soldier sound port (Vietnam stand-in out). CT1 impact: donor; when: after WW2B0; 1 tracker items; groups: soldier-sound-port.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BF1943 soldier sound port (Vietnam stand-in out)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV12c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"ww2b0"
+],
+"id": "cv12c",
+"lane": "later",
+"note": "BF1943 weapon animation audit -> per-weapon conversion list. CT1 impact: partial; when: after WW2B0; 1 tracker items; groups: weapon-anims-audit.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BF1943 weapon animation audit -> per-weapon conversion list",
+"version": ""
+},
+{
+"category": "menus",
+"code": "CV12d",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv12d",
+"lane": "bfo",
+"note": "Menu UI sound selection RE (static) then BF1943 front-end waves. CT1 impact: donor; when: bfo phase; 2 tracker items; groups: menu-ui-sounds-re.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Menu UI sound selection RE (static) then BF1943 front-end waves",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv2",
+"lane": "run",
+"note": "Running (_rounds/cv2): bfo's port.rs and sns.rs report instead of dropping untranscodable streams. Same work as SETUP-AUD0's VO1 (BFBC1 VO stream data, B21), counted once here.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [],
+"title": "BFBC1 VO streams: referenced-SNS keys and --waves from every bundle under levels/<lv>/ incl. vo/en-00 (B21)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "CV3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv3",
+"lane": "next",
+"note": "BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed. CT1 impact: broken; when: now (bundle_port.rs, not SC1 files; tell WW2B0); 2 tracker items; groups: occluder-irradiance-port, hut-children-source.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed",
+"version": ""
+},
+{
+"category": "tooling",
+"code": "CV4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv4",
+"lane": "next",
+"note": "Coverage counts hash-identical DICE twins as native (xenolith coverage.rs) and the tracker reads the same rule; drop the two sourceless boat rows. CT1 impact: classification; when: tracker side now (coordinator); coverage.rs after SC1; 93 tracker items; groups: twin-identity-hash, d1-twin-buildings, boat-duplicates-no-source.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 2,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"ct1"
+],
+"title": "Coverage counts hash-identical DICE twins as native (xenolith coverage.rs) and the tracker reads the same rule; drop the two sourceless boat rows",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV5a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv5a",
+"lane": "next",
+"note": "BFBC1 dedup content proof: every removed vehicle/weapon partition field-compared with PC mp_common (BC1-DICE). CT1 impact: unverified; when: now; 3 tracker items; groups: bc1-dedup-content.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 dedup content proof: every removed vehicle/weapon partition field-compared with PC mp_common (BC1-DICE)",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV5b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv5b",
+"lane": "next",
+"note": "BFBC1 animation-tree oracle on a BFBC2 Xbox tree whose PC twin DICE ships. CT1 impact: unverified; when: now; 1 tracker items; groups: bc1-animtree-oracle.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 animation-tree oracle on a BFBC2 Xbox tree whose PC twin DICE ships",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV5c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "cv5c",
+"lane": "next",
+"note": "BFBC1 Havok sanity guard: record which 5 of 226 hit it, decode, fix the converter. CT1 impact: broken; when: now; 1 tracker items; groups: bc1-havok-guard.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 Havok sanity guard: record which 5 of 226 hit it, decode, fix the converter",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "CV6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nav-mp1",
+"nav-feat"
+],
+"id": "cv6",
+"lane": "later",
+"note": "Onslaught DLPP slots remapped through the GUID-to-slot map (validator 19/19). CT1 impact: broken; when: after NAV-MP1 / NAV-FEAT (linux.rs, KYRT-DYN); 7 tracker items; groups: ons-dlpp-slot-remap.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Onslaught DLPP slots remapped through the GUID-to-slot map (validator 19/19)",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "CV7a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv6"
+],
+"id": "cv7a",
+"lane": "later",
+"note": "Onslaught explosives branch ported (C2), part 1: entities + slots. CT1 impact: broken; when: after CV6; 1 tracker items; groups: ons-explosives-branch.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Onslaught explosives branch ported (C2), part 1: entities + slots",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "CV7b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv7a"
+],
+"id": "cv7b",
+"lane": "later",
+"note": "Onslaught explosives branch, part 2: guard hit counters (HK1) + offline checks. CT1 impact: broken; when: after CV7a; 1 tracker items; groups: ons-explosives-branch.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Onslaught explosives branch, part 2: guard hit counters (HK1) + offline checks",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "CV7c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv6"
+],
+"id": "cv7c",
+"lane": "later",
+"note": "Community-mod cull-slot remap (C6), only if the mod levels are re-imported. CT1 impact: broken; when: later (ONS-FAITHFUL may retire it); 1 tracker items; groups: napisal-cull-remap.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "Community-mod cull-slot remap (C6), only if the mod levels are re-imported",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV8a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nav-mp1",
+"nav-feat"
+],
+"id": "cv8a",
+"lane": "later",
+"note": "BFBC1 HPD: decode Kynogon InPlace Mesh vs RuntimeMesh layouts against DICE PC HPDs. CT1 impact: broken; when: after NAV-MP1 / NAV-FEAT; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 HPD: decode Kynogon InPlace Mesh vs RuntimeMesh layouts against DICE PC HPDs",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV8b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv8a"
+],
+"id": "cv8b",
+"lane": "later",
+"note": "BFBC1 HPD: InPlace->Runtime converter in hpd.rs. CT1 impact: broken; when: after CV8a; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 HPD: InPlace->Runtime converter in hpd.rs",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV8c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv8b"
+],
+"id": "cv8c",
+"lane": "later",
+"note": "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck. CT1 impact: broken; when: after CV8b; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck",
+"version": ""
+},
+{
+"category": "bfbc1",
+"code": "CV8d",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cv8c"
+],
+"id": "cv8d",
+"lane": "later",
+"note": "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle. CT1 impact: broken; when: after CV8c; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "D1",
 "contention": false,
@@ -2510,15 +3341,40 @@
 "version": "0.9.0"
 },
 {
+"category": "host",
+"code": "D4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"fix6"
+],
+"id": "d4",
+"lane": "later",
+"note": "FIX5 left it open (the white window's cause): a live run with window_thread=dedicated and a procdump -ma of the window, the [debug] probes on. Combine with VR3's session.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.0,
+"t": 1
+},
+"tags": [
+"live"
+],
+"title": "FIX5's D4: the white-window live run with window_thread=dedicated, a procdump and the debug probes",
+"version": ""
+},
+{
 "category": "repos",
 "code": "DA0",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-11-28",
 "decided": false,
 "depends": [],
 "id": "da0",
-"lane": "merge",
-"note": "Suite da0 2 ahead / 4 behind (OR15 merged in), bfo da0 1 ahead / 20 behind, worktrees clean; Done row written on the branch. The migration itself is the DA0-apply card.",
+"lane": "done",
+"note": "One data root (BFBC2_DATA, else the settings' data_root, else <projects>\\_data), the registry of 22 data sets, data_path(kind, name) in Rust and Python, bfbc2 data where / doctor / plan / apply (apply guarded, journaled, resumable; not run on real data); OPFOR's paths.work and bfo's opfor-cli --iso follow the data once it moves. The migration itself is the DA0-apply card.",
 "onRoadmap": true,
 "repo": "suite · OPFOR · bfo",
 "score": {
@@ -2528,7 +3384,7 @@
 },
 "tags": [],
 "title": "The data architecture: one data root, its registry, bfbc2 data where / doctor / plan / apply",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "repos",
@@ -2864,8 +3720,8 @@
 "decided": false,
 "depends": [],
 "id": "dq0",
-"lane": "run",
-"note": "Each spec / KB open question classed STATIC, STATIC-PARTLY, LIVE, DATA or SETTLED, checked against DC0 and Project Phoenix's engine notes, grouped into 1-3 h research rounds by value to the priority track; report in _rounds/dq0",
+"lane": "done",
+"note": "Every open RE question classed STATIC, STATIC-PARTLY, LIVE, DATA or SETTLED and grouped into research rounds by value to the bots + single-player track (_rounds/dq0: questions.json, REPORT.md); DQ5 and DQ7 came out of it.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": null,
@@ -2881,7 +3737,7 @@
 "decided": false,
 "depends": [],
 "id": "dq5",
-"lane": "run",
+"lane": "done",
 "note": "DQ0's round DQ5: what a stock MP level must carry for DICE's AI to start, which .hpd fields the runtime reads and how strictly, and NavKit's parity gaps ranked by their effect at run time; spec rules on branch dq5",
 "onRoadmap": true,
 "repo": "suite",
@@ -2902,7 +3758,7 @@
 "decided": false,
 "depends": [],
 "id": "dq7",
-"lane": "run",
+"lane": "done",
 "note": "DQ0's round DQ7 (campaign save body, weather, audio, network, soldier questions) and a checklist of what the stock campaign needs in OPFOREngine.exe, with the fix and the verification for each; spec rules on branch dq7",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -4012,6 +4868,52 @@
 "version": "0.10.0"
 },
 {
+"category": "host",
+"code": "FIX5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "fix5",
+"lane": "done",
+"note": "Branch fix5 in battlefield-opfor (2 commits, from main 9538bd5): fixes D1-D7 for the four crash causes VR-fix4 diagnosed (BFBC1 levels get a GameMode, the main-loop frame filter at 0x401E8D, the crash report). Left: D4 (a live run with window_thread=dedicated and a procdump of the white window), D5 (MP_001's return to the menu), the live checks of D1/D2/D3/D6/D7. VR2 later showed D6's report is still never written.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"pacific",
+"bfbc1"
+],
+"title": "The crash fixes from VR-fix4: BFBC1 / BF1943 level game modes, the engine-frame filter and the host crash report",
+"version": "unreleased"
+},
+{
+"category": "host",
+"code": "FIX6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"vr2"
+],
+"id": "fix6",
+"lane": "run",
+"note": "Running (_rounds/fix6, battlefield-opfor branch fix6). VR2's diagnoses V1-V7: aptcheck the BFBC1 loading and menu movies (unrelocated pools, the Try 0x8F operand layout), BF1943 menu/minimap/icons0 and icons_data under the era names (and a null-set guard at 0xF9CAA3), hook_exit reporting, presenceConnected after saving the BFBC2 profile, FIX5 D6's crash report. VR3 re-runs the verification.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Fixes for VR2's findings: BFBC1 APT movie load crash (V1), BF1943 HUD icon-set null (V3), the exit report, BFBC2 JOIN GAME presence, the crash report",
+"version": ""
+},
+{
 "category": "editor",
 "code": "FM1",
 "contention": false,
@@ -4324,20 +5226,123 @@
 "decided": false,
 "depends": [],
 "id": "grk0-grk4",
-"lane": "bfo",
+"lane": "dropped",
 "note": "Renamed from GR0-GR4 (2026-11-27): GRK0 static, GRK1 meshes / textures, GRK2 per-scene shaders, GRK3 host glue and weapon row, GRK4 polish; fixes B24. KB TASKS still lists 'GR0-GR4, name to confirm'.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 5,
-"h": 30.0,
-"t": 4
-},
+"score": null,
 "tags": [
 "shaders",
 "formats"
 ],
 "title": "The Gunrack on the engine's UI 3D scene path",
+"version": ""
+},
+{
+"category": "menus",
+"code": "GRK1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm6"
+],
+"id": "grk1",
+"lane": "bfo",
+"note": "the 40 skinned mesh sets, 41 MeshData, Granny models and the 40 animations (ske01, export1p), 73+ textures and UICamera_Mesh converted for real (replacing the donor copy), in the converter Offline proof: mesh / texture parity against DICE's PC formats (suite meshview / texqa)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Gunrack meshes and textures",
+"version": ""
+},
+{
+"category": "menus",
+"code": "GRK2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"grk1",
+"sc1a"
+],
+"id": "grk2",
+"lane": "bfo",
+"note": "each scene's <name>/Shaders database on PC (Dx9 / 10 / 11) from SC1a, not the mp_012gr donor Live steps: L-GR3: Dx9 / 10 / 11 Offline proof: every scene's shader database resolves every mesh's material (shaderdb check)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Gunrack per-scene shaders",
+"version": ""
+},
+{
+"category": "menus",
+"code": "GRK3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"grk2",
+"hk4",
+"xbm9"
+],
+"id": "grk3",
+"lane": "bfo",
+"note": "setGunrackWeapon / zoomGunrackCamera, extern.currentGunrackWeapon (11-12 field row from the side table XBM9 writes), right-stick rotation and zoom through the view's camera matrix Live steps: LT-B5 / L-GR2: all 40 scenes cycled 10 times, memory and handles flat; L-GR4: reference captures from the recompilation Offline proof: host tests on the row and camera math",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 2.5,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Gunrack host glue and the weapon row",
+"version": ""
+},
+{
+"category": "menus",
+"code": "GRK4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"grk3"
+],
+"id": "grk4",
+"lane": "bfo",
+"note": "lighting / fov parity with the captures; the redeem button left as an ownership flow (hidden only if the ruling says so) Live steps: captures compared Offline proof:  Decision needed: the Gunrack's redeem button: an ownership flow; leave it visible (default) or hide it",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.2,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Gunrack polish",
 "version": ""
 },
 {
@@ -4360,6 +5365,23 @@
 ],
 "title": "The game-accurate view finds a level's weather through its weather entity and the bundle ...",
 "version": "0.10.0"
+},
+{
+"category": "tooling",
+"code": "HARN1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "harn1",
+"lane": "done",
+"note": "launchable rounds in priority order with slot state read from buildslot.ps1's files; quiet running rounds, orphaned slots and acquire processes; est_h against actual_h per round and group",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "Agent-harness scheduling in the task registry: needs_slot / est_h / actual_h / tokens / worktrees / agent_state, build.py next / stale / budget, merge --actual-h --tokens",
+"version": "unreleased"
 },
 {
 "category": "tooling",
@@ -4503,7 +5525,9 @@
 "contention": false,
 "date": "2026-11-28",
 "decided": false,
-"depends": [],
+"depends": [
+"fix5"
+],
 "id": "hk3",
 "lane": "bfo",
 "note": "userLogin / settingsLoaded senders, menu callback pointer 0x1BEAAF8, HUD getter 0x777B30, generic getter 0x95A1B0, the event filter; with XBM2 / XBM3. Size M; live run L5.",
@@ -4511,8 +5535,8 @@
 "repo": "bfo",
 "score": {
 "d": 4,
-"h": 6.4,
-"t": 3
+"h": 2.5,
+"t": 2
 },
 "tags": [
 "host"
@@ -4526,7 +5550,11 @@
 "contention": false,
 "date": "2026-11-28",
 "decided": false,
-"depends": [],
+"depends": [
+"fix5",
+"hk3",
+"xbm2"
+],
 "id": "hk4",
 "lane": "bfo",
 "note": "loadScene 0xFA8D80, bind body 0xFA4BF0, createView 0xFA4550, 0xFA7EB0; with the GRK rounds. Size M.",
@@ -4534,7 +5562,7 @@
 "repo": "bfo",
 "score": {
 "d": 4,
-"h": 6.4,
+"h": 3.0,
 "t": 3
 },
 "tags": [
@@ -4805,6 +5833,29 @@
 },
 {
 "category": "host",
+"code": "LIVE-CT1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "live-ct1",
+"lane": "hold",
+"note": "One approved live run: the CT1 live checklist (horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus). CT1 impact: unverified; when: needs the user; 12 tracker items; groups: pacific-human-checks, bc1-live-pass.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "One approved live run: the CT1 live checklist (horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus)",
+"version": ""
+},
+{
+"category": "host",
 "code": "LIVE-RUNS",
 "contention": false,
 "date": "2026-11-27",
@@ -4830,21 +5881,43 @@
 },
 {
 "category": "menus",
+"code": "LOC1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm9"
+],
+"id": "loc1",
+"lane": "bfo",
+"note": "find BF1943's LANGUAGE_*_NORMAL.BIN, list the keys the BF1943 movies use, append the missing ones to the era localisation (MENU-ED-10) Live steps: LX-B6 (with XBM5's fonts): no missing-key text on BF1943 pages New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: every key the movies use resolves (report)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.2,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "(new) BF1943 localisation merge",
+"version": ""
+},
+{
+"category": "menus",
 "code": "LS0-LS7",
 "contention": false,
 "date": "2026-11-27",
 "decided": false,
 "depends": [],
 "id": "ls0-ls7",
-"lane": "bfo",
+"lane": "dropped",
 "note": "LS0 static, LS1 service core, LS2 BFBC1 server list, LS3 BFBC1 saves (B26), LS4 leaderboards and friends, LS5 careers and BF1943's grid, LS6 BFBC1 award import, LS7 BFBC1 dog tags; on XBM2 / XBM4.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 4,
-"h": 16.0,
-"t": 4
-},
+"score": null,
 "tags": [
 "bfbc1",
 "pacific",
@@ -4855,25 +5928,290 @@
 },
 {
 "category": "menus",
+"code": "LS2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"lv1",
+"xbm4"
+],
+"id": "ls2",
+"lane": "bfo",
+"note": "setServerFilter + serverList from maps.ini / server_browser.rs; joinMultiplayer to the local host Live steps: L-LS2: BFBC1 mp server list shows the installed maps and joins one Offline proof: host tests: rows from maps.ini",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.2,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "BFBC1 server list",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LS3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm3",
+"xbm4"
+],
+"id": "ls3",
+"lane": "bfo",
+"note": "fix the profile.rs:288 / hooks.rs:473 bypass of case 0x81 -> 0x76AE90; querySavedGames Begin / End, savedGames rows, mapCompletionName / mapCompletion Live steps: LT-B6: sp page shows saved games; continueSP loads the mission Offline proof: host tests on the save rows",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "BFBC1 saves (B26)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LS4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"lv3",
+"xbm4"
+],
+"id": "ls4",
+"lane": "bfo",
+"note": "setLBListPageNr -> requestLBList -> LBListReady -> lbList / lbLocalUserInfo (19 per page) from the local stats; friends empty; the LV3 filter for leaderboards removed Live steps: L-LS4: leaderboard pages of both consoles fill and page Offline proof: host tests on the row schema",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Leaderboards and friends (then unhidden)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LS5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"gm3",
+"xbm3",
+"xbm4"
+],
+"id": "ls5",
+"lane": "bfo",
+"note": "BF1943 8 x 6 grid via awardGridCursor / awardGridQuery / awardGrid[0] and rankData (50 ranks, 25 insignia: the user's decision), weaponUnlock; from OPFOR's awards.json and the career files Live steps: L-LS5: BF1943 awards page and rank show the career Offline proof: host tests on grid rows",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Per-era careers; BF1943's award grid",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LS6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm4",
+"xbm8"
+],
+"id": "ls6",
+"lane": "bfo",
+"note": "the 15 x 16 grid, awardProgressList, setActiveAward / setActiveAwardInRound, an award engine from BFBC1's rules (disc import) Live steps: L-LS6: an award earned in a BFBC1 round appears in the grid Offline proof: award rules tests against the imported definitions",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "BFBC1 award import and engine",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LS7",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"lv3",
+"xbm4",
+"xbm8"
+],
+"id": "ls7",
+"lane": "bfo",
+"note": "dogTagListReady / setDogTagListPage / dogTagList (19 per page) from a knife-kill log; the LV3 filter removed Live steps: L-LS7: dog tags page fills after a knife kill Offline proof: host tests",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "BFBC1 dog tags (then unhidden)",
+"version": ""
+},
+{
+"category": "menus",
 "code": "LV0-LV4",
 "contention": false,
 "date": "2026-11-27",
 "decided": false,
 "depends": [],
 "id": "lv0-lv4",
-"lane": "bfo",
+"lane": "dropped",
 "note": "LV0 static, LV1 host answers and command remaps (B28), LV2 operand patch table, LV3 appended filters, LV4 live runs. Decided 2026-11-27: keep the achievements blade (trophies) and quick match; hide leaderboards and dog tags until LS4 / LS7. Ownership checks never touched.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 3,
-"h": 4.8,
-"t": 3
-},
+"score": null,
 "tags": [
 "persistence"
 ],
 "title": "Removing Live and the EA sign-in gates",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LV1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm2"
+],
+"id": "lv1",
+"lane": "bfo",
+"note": "first LV0's remaining static items (0.3 h); then readyToLogin -> userLogin -> settingsLoaded; presenceRequestOnline answered locally (BF1943 presenceConnected; BFBC1 presenceConnecting then presenceConnected); presenceRestartLogin / AcceptTos / CreateAccount acknowledged; startFindServer / startFindPrivateServer from the offline list; the event filter drops engine-sent presence / couch / invite events; 'PS3' -> 'Ps3' fix; hooks.rs 0x75FCC9 / 0x75FE35 left for the deferred licensing work Live steps: L-LV1: no sign-in prompt on any page of either console menu; EULA still shown Offline proof: host tests of the presence state machine per era; no licence site touched (grep test as bfbc2_menus' banned list)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Host answers and command remaps for sign-in and presence (B28)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LV2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm1"
+],
+"id": "lv2",
+"lane": "bfo",
+"note": "the pass gains guard retargets: E3a u8 constant index in platform == 'Xenon' guards, E3b '== Ps3' flips (12 12 -> 17 73); BFBC1 MP gate 0x35F40, BF1943 start-page gate 0x1FF38 and auto sign-in 0x205D8; each site found by pattern on the pristine movie, not by hard offsets Live steps: L-LV2: BFBC1 mp and BF1943 squad / team pages open with no sign-in Offline proof: gate: offsets unchanged, aptcheck clean, every guard site matched on the pristine movie exactly once",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.2,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "The operand patch table (E3) in the rewrite pass",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LV3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"lv2",
+"xbm1"
+],
+"id": "lv3",
+"lane": "bfo",
+"note": "appended frame actions that filter each page's menu arrays so focus compacts: Live / party / marketplace / gamer card buttons and prompts (sites in the trace rewrite_tables), BF1943 squad entry, the tutorial entry, leaderboards (both) and BFBC1 dog tags until LS4 / LS7; achievements and Quick Match kept; needs avm.rs operand forms beyond today's (DefineFunction2 / PushData / SetRegister) for the filters Live steps: L-LV3: pad and keyboard focus walk every start / main page with no hidden button reachable Offline proof: gate: new streams only, aptcheck verify shows no decode shift, each filtered array's remaining entries listed in the report",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Appended filters (E4): the dropped commands' buttons, leaderboards and dog tags hidden",
+"version": ""
+},
+{
+"category": "menus",
+"code": "LV4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"fix5"
+],
+"id": "lv4",
+"lane": "bfo",
+"note": "the live steps of every round above in one approved session series, in dependency order, with the agent_rules live protocol Live steps: all L-* / LT-* / LX-* steps listed per round Offline proof: ",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "The combined live block",
 "version": ""
 },
 {
@@ -5009,26 +6347,101 @@
 },
 {
 "category": "menus",
+"code": "MMAP0",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "mmap0",
+"lane": "bfo",
+"note": "whether bfo-fix3's MinimapTexture keeps the HUD off mode 1; mode 1's draw / update / zoom; the module hooks 0x921CDB / 0x921CF7; the setter's camera writes Offline proof: static notes (decomp-work) + results JSON",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.2,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "3D minimap static",
+"version": ""
+},
+{
+"category": "menus",
 "code": "MMAP0-MMAP2",
 "contention": false,
 "date": "2026-11-27",
 "decided": false,
 "depends": [],
 "id": "mmap0-mmap2",
-"lane": "bfo",
+"lane": "dropped",
 "note": "Renamed from MM0-MM2: MMAP0 static, MMAP1 one level (the cheaper first proof of the scene path), MMAP2 the other 14 levels; answers Q5.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 4,
-"h": 6.4,
-"t": 3
-},
+"score": null,
 "tags": [
 "bfbc1",
 "editor"
 ],
 "title": "BFBC1's 3D minimap through the HUD minimap's mode 1",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MMAP1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"fix5",
+"mmap0",
+"sc1a",
+"xbm8"
+],
+"id": "mmap1",
+"lane": "bfo",
+"note": "minimap_final / minimap_raw and minimap_scenesettings converted for one BFBC1 level, no minimap texture (description +0x158 = 0), icons_data from XBM9 Live steps: L-MM1: the 3D minimap draws, updates and zooms in a round (the first proof of the scene path) Offline proof: the scene's meshes / shaders / partition converted and resolved",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "3D minimap: one level",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MMAP2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"mmap1"
+],
+"id": "mmap2",
+"lane": "bfo",
+"note": "the remaining 7 MP and 7 SP levels Live steps: L-MM2: each level's minimap draws once Offline proof: per level as MMAP1",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "3D minimap: the other 14 levels",
 "version": ""
 },
 {
@@ -5097,7 +6510,7 @@
 "depends": [],
 "id": "mv0-11",
 "lane": "bfo",
-"note": "all_progression, the PERS-SCORE-2 kills fix (C10), the stats screens' ini keys, stats per era; atomic stats.txt and save_ini's [unlocks] / [redeemed] done in bfo-fix3. Licence grants excluded (deferred).",
+"note": "all_progression, the PERS-SCORE-2 kills fix (C10), the stats screens' ini keys, stats per era; atomic stats.txt and save_ini's [unlocks] / [redeemed] done in bfo-fix3. Licence grants excluded (deferred). SP-2 (done 2026-11-28) did the persistence parts it covered; the rest stays open.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -5192,7 +6605,7 @@
 "depends": [],
 "id": "mv0-9",
 "lane": "bfo",
-"note": "OPFOR's 12 BFBC2 menu patches (B9: the BFBC2 blade shows the online login), Ad-Hoc list 0x9421F0, digitless names 0x95178F, mode-name redirect 0x956C2F, the Onslaught menu picture and loading text. Size M.",
+"note": "OPFOR's 12 BFBC2 menu patches (B9: the BFBC2 blade shows the online login), Ad-Hoc list 0x9421F0, digitless names 0x95178F, mode-name redirect 0x956C2F, the Onslaught menu picture and loading text. Size M. SP-2 (done 2026-11-28) applied the Ad-Hoc list, digitless-name and mode-name patches; the rest stays open.",
 "onRoadmap": false,
 "repo": "bfo · OPFOR",
 "score": {
@@ -5231,14 +6644,207 @@
 "version": ""
 },
 {
-"category": "navai",
-"code": "NAV-FEAT",
+"category": "onslaught",
+"code": "NAP0",
 "contention": false,
 "date": "2026-11-28",
 "decided": false,
 "depends": [],
+"id": "nap0",
+"lane": "done",
+"note": "_rounds/nap0/recipe.json: 97.3% of the 20.2 GB is class a (pure copies / renames of DICE data), class b rules on DICE data, class c (his hand layer: 13,105 new + 58,573 changed level instances, tuning values, 5 textures) well under 1% of the bytes. A 14-step recipe and a P1-P7 proof plan; rounds NAP1-NAP7 (64 h, 74 with NAP7).",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": null,
+"tags": [],
+"title": "The community mod's Onslaught install taken apart: provenance of 286,427 entries and the recipe",
+"version": "unreleased"
+},
+{
+"category": "onslaught",
+"code": "NAP1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap0",
+"xm6"
+],
+"id": "nap1",
+"lane": "later",
+"note": "stream-index the DICE sources and <napisal>; classify a/b/c; write the per-level manifest (names, sha1s, renames, aliases, markers, graft/drop GUID lists, his layer extracted as JSON); port of this round's Python. Proof: reproduces this round's counts. Decisions for the user: D1 his authored layer (13105 new + 58573 changed level instances, the tuning values, 5 textures): ship as a credited JSON data layer in battlefield-opfor (recommended; his release allows community use with credit), read it from his install at build time, or drop it and re-author | D2 faithful or fixed by default: keep his bugs (wrong path data on MP_SP_001GR / 003GR, DefaultSoldier template, no sector offsets, stale cull slots) or run the fix stage by default (recommended: build faithful, prove, fixes on by default) | D3 the Linux server data is a required input (his game layers are the Linux partitions): confirm it counts as the user's own data | D4 scope and order: the 3 Onslaught levels first (recommended), then the 20 others and the two 3.7 GB commons | D5 location: xenolith after XM6 (recommended) or the suite now",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"napisal"
+],
+"title": "Provenance index + manifest generator (Rust)",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "NAP2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap1"
+],
+"id": "nap2",
+"lane": "later",
+"note": "steps 1-3, 9-11: copy/rename/alias/markers/shader patches, pack; ONS_MP_002/004/005GR first, then the rest + the commons. Proof: P1, P2, P6 on all 23 levels + 2 commons.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 12.0,
+"t": 5
+},
+"tags": [
+"napisal"
+],
+"title": "Bundle assembler",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "NAP3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap2"
+],
+"id": "nap3",
+"lane": "later",
+"note": "steps 4, 5, 7, 8: renames, clones (UUIDv5), descriptions, tuning tables. Proof: P3 on every b entry (4,477 changed DBX + the clones).",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 5,
+"h": 14.0,
+"t": 5
+},
+"tags": [
+"napisal"
+],
+"title": "DBX rules",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "NAP4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap3"
+],
+"id": "nap4",
+"lane": "later",
+"note": "step 6 on the suite's mpconvert / dbx graft; the layer applied from the credited file. Proof: P3 + P4 on the 23 level partitions.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 5,
+"h": 14.0,
+"t": 5
+},
+"tags": [
+"napisal"
+],
+"title": "Level partition graft + his layer",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "NAP5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap4"
+],
+"id": "nap5",
+"lane": "later",
+"note": "steps 10, 12, 13; OPFOR import_onslaught.bat retired for the Napisal version. Proof: P5; the fix stage against OR13's outputs.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"napisal"
+],
+"title": "Registration, path data, fix stage",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "NAP6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap5"
+],
+"id": "nap6",
+"lane": "later",
+"note": "step 14 as a Rust command, BENCHMARKS section; user-approved live load of 3 levels. Proof: P1-P7.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"napisal"
+],
+"title": "Proof command + live run",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "NAP7",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nap4"
+],
+"id": "nap7",
+"lane": "hold",
+"note": "MP_SP_001GR (SP_01 world) and MP_SP_003GR (SP_03 world), plus MP-area coverage. Proof: NavKit parity tooling; bots walk the MP layer.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 10.0,
+"t": 5
+},
+"tags": [
+"napisal"
+],
+"title": "NavKit path data for the mismatched maps (optional)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-FEAT",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [],
 "id": "nav-feat",
-"lane": "run",
+"lane": "done",
 "note": "Bots priority track. bc2-navbuild's navfeat: ladder links (off for DICE-parity builds; side file and route graph for OPFOR's MP profile, BF1943's all-ground ends ported), a floors / interiors / doors report with each unreached floor's cause, doorway and conditional breach links in the traversal side file (version 2); bfbc2 navkit build --features",
 "onRoadmap": true,
 "repo": "suite",
@@ -5249,7 +6855,50 @@
 "ladders"
 ],
 "title": "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways",
+"version": "unreleased"
+},
+{
+"category": "navai",
+"code": "NAV-JOINGAP",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nav-joingap",
+"lane": "later",
+"note": "Round NAV-MP1: a soldier spawn stands beside a small detailed (0.2 m) area of about 26-30 cells (0-1 portals) that forms its own 3-20 node route island 0.1-0.5 m from the main island at the same height, typically ground rising onto an object (y range about 2 m). The island is anchored by the spawn, so the shadow-island rule keeps it, and since round NKS-deep B (DICE's node placement, KYG-NODE-7) one of its nodes is the spawn's nearest node, so the spawn joins the island and none of its routes is found. October's builds had the same areas and islands (MP_006 area 0x403/160, 26 cells, a 3-node island) but their nearest node was a main-island node. Spots (spawn positions): MP_009GR (123.6, 67.6, -85.8), (118.3, 67.7, -81.8), (123.2, 67.6, -82.3) sector 0x705 area 87 against main area 86, (160.2, 75.7, -97.0); MP_009CQ (-30.5, 78.4, 20.5); MP_012GR (-104.0, 9.0, -265.2), (-83.6, 9.0, -259.4) detailed sector (2, 3); MP_006 (-53.7, 62.7, -48.9), (-57.7, 62.7, -48.5) sector 0x403 area 163 against 162; MP_005SR (-61.3, 62.0, 117.0) 20 nodes; MP_004SDM (-106.6, 99.2, 180.2); MP_005GR spawns (-210.0, 65.7, 92.3), (-2.4, 65.2, 322.2), (225.1, 67.9, 490.7) and an M-COM (176.8, 68.5, 467.5), where DICE's ONS_MP_005GR file joins 3 of the 4 to its main island (MP_005GR 707 of 832 routes against DICE's 760 on the same points, the length +1 %). Lost spawn routes: MP_009GR 50, MP_012GR 16, MP_006 6 (99.04 -> 97.12 %), MP_005SR 1 spawn (100 -> 95.65 %). To decide: why the area has no portal to its same-height neighbour (navboundary at the spots) and what DICE does; candidate fixes: the shadow rule lets a spawn anchor protect an island only when the spawn's own ground is on it, or the join is made across the shared boundary. DQ5 ranks node placement first for the runtime (its resolver takes the first node in list order), so the game may resolve these spawns into the islands too.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navigation",
+"navkit",
+"generator"
+],
+"title": "Spawns and objectives resolved into 3-20 node islands beside the main island (small detailed areas, since KYG-NODE-7 placement)",
 "version": ""
+},
+{
+"category": "navai",
+"code": "NAV-MP1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nav-mp1",
+"lane": "done",
+"note": "BOT0's round plan item 3, widened: the stock MP levels (then the package-only variants, the BFBC1 maps, Vietnam, BF1943) rebuilt offline, their Infantry SectorOffsets partitions made from the builds' own sector ids (as stockmp does), measured with bfbc2 botmeasure and kept as a BOTM-GATE-3 baseline; root causes of every cut-off spawn and island; generator fix: a multiplayer level without DICE data keeps its combat-area box (KYG-RECT-1 on campaign levels only)",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navigation",
+"navkit"
+],
+"title": "NavKit path data rebuilt for every multiplayer level with the current generator, SectorOffsets, and the baseline",
+"version": "unreleased"
 },
 {
 "category": "navai",
@@ -5272,6 +6921,29 @@
 },
 {
 "category": "navai",
+"code": "NAV-PARITY-RETAKE",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nav-parity-retake",
+"lane": "next",
+"note": "The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are stale; re-record them from the rebuilt file and check the differences are the rebuild's. Game tier only: the quick tier is not affected.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 1,
+"h": 0.5,
+"t": 1
+},
+"tags": [
+"editor"
+],
+"title": "Re-take the editor's game-tier nav_parity answers",
+"version": ""
+},
+{
+"category": "navai",
 "code": "NAV-REGEN",
 "contention": false,
 "date": "2026-10-23",
@@ -5288,6 +6960,33 @@
 "formats"
 ],
 "title": "Regenerate path data in game",
+"version": ""
+},
+{
+"category": "release",
+"code": "NAV-SETUP1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"nav-feat",
+"nav-mp1",
+"nk-prep-r",
+"setup-g1",
+"setup-suite-cli"
+],
+"id": "nav-setup1",
+"lane": "later",
+"note": "the NavKit stage: per installed MP level per enabled era, input-hash cache, background, resumable, ledger; SP path data as shipped",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.0,
+"t": 3
+},
+"tags": [],
+"title": "Setup's NavKit stage: per installed MP level per enabled era, input-hash cache, background, resumable, ledger",
 "version": ""
 },
 {
@@ -5463,6 +7162,29 @@
 ],
 "title": "BFBC2's network layer in depth, static only",
 "version": "0.25.0"
+},
+{
+"category": "navai",
+"code": "NK-PREP-R",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nk-prep-r",
+"lane": "next",
+"note": "navkit prepare in Rust (NAV-MP1 still runs the Python prepare)",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"python-exit"
+],
+"title": "`navkit prepare` in Rust (NAV-MP1 still runs the Python prepare)",
+"version": ""
 },
 {
 "category": "navai",
@@ -5891,6 +7613,25 @@
 "version": "0.17.0"
 },
 {
+"category": "formats",
+"code": "NRM-BC3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nrm-bc3",
+"lane": "next",
+"note": "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"shaders"
+],
+"title": "Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "O1",
 "contention": false,
@@ -6060,6 +7801,29 @@
 },
 {
 "category": "onslaught",
+"code": "ONS-HAND1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm6"
+],
+"id": "ons-hand1",
+"lane": "later",
+"note": "turn the hand-made state into data: the ONS_MP_004 Dx9 hand edit as a recorded rule, Nelson Bay's stage 2 as a stage, work/xbox_dlc extracts from the STFS",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [],
+"title": "Turn the hand-made Onslaught state into data: the ONS_MP_004 Dx9 hand edit as a rule, Nelson Bay stage 2, work/xbox_dlc extracts",
+"version": ""
+},
+{
+"category": "onslaught",
 "code": "ONS-IMPORT",
 "contention": false,
 "date": "2026-10-15",
@@ -6153,6 +7917,54 @@
 "formats"
 ],
 "title": "Nelson Bay console Onslaught on PC",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-SH1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-3",
+"xm6"
+],
+"id": "ons-sh1",
+"lane": "later",
+"note": "translate the console Onslaught levels' shaders (shader-100 ruling) instead of merging donor programs; keep SHDB-MRG-1 for the base",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [],
+"title": "Translate the console Onslaught levels' shaders instead of merging donor programs (shader-100 ruling)",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-SIGN1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm6",
+"cv1"
+],
+"id": "ons-sign1",
+"lane": "later",
+"note": "road signs at 0x98BD6E: give the sign parts a PC vertex layout program instead of leaving the 40 km/h sign out",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [],
+"title": "Road signs at 0x98BD6E: a PC vertex-layout program for the sign parts instead of leaving the 40 km/h sign out",
 "version": ""
 },
 {
@@ -8004,8 +9816,8 @@
 "decided": false,
 "depends": [],
 "id": "phx0",
-"lane": "run",
-"note": "Every address, offset and vtable slot Project Phoenix (a BFBC2 dedicated-server bot mod, PolyForm Noncommercial: facts only) relies on, matched to the client 795745 through DC0 with a confidence each; which bot_ai.md RE items it settles; how each mechanism fits the hybrid bot architecture (ruled 2026-11-28); report in _rounds/phx0",
+"lane": "done",
+"note": "Mapped (_rounds/phx0: mapping.json, phoenix_deps.json): every Project Phoenix mechanism matched to a BFBC2Game.exe address with a confidence (facts only, NC licence), the bot_ai.md RE items it settles, and how each fits the hybrid bot architecture.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -8452,7 +10264,7 @@
 "depends": [],
 "id": "px1",
 "lane": "run",
-"note": "Worktree px1 sits on OR16's WIP commit (1 ahead, 11 behind main); sub-worktrees harness (16 files) and navdiag (14 files) hold uncommitted work. Absorbs OR16.",
+"note": "Worktree px1 sits on OR16's WIP commit (1 ahead, 11 behind main); sub-worktrees harness (16 files) and navdiag (14 files) hold uncommitted work. Absorbs OR16. Queued again after the other rounds in flight.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -8707,7 +10519,10 @@
 "contention": false,
 "date": "2026-11-27",
 "decided": false,
-"depends": [],
+"depends": [
+"ui0-ui3",
+"xbm2"
+],
 "id": "qm",
 "lane": "bfo",
 "note": "From the LV decision to keep quick match; new-screen work (MC0 option 3) once UI1 / UI3 exist.",
@@ -8715,7 +10530,7 @@
 "repo": "bfo",
 "score": {
 "d": 3,
-"h": 4.8,
+"h": 3.0,
 "t": 3
 },
 "tags": [],
@@ -9088,8 +10903,8 @@
 "decided": false,
 "depends": [],
 "id": "ref1",
-"lane": "run",
-"note": "File Porter's console-to-PC rules diffed against the console-converter spec; the spline-plane lake method for TGEN-WATER-1 and RD1; the Mod Loader's flow for MM1-rest and Setup; a scored UI comparison with ours. Read-only, no code copied (GPL-3 / unlicensed); report in _rounds/ref1",
+"lane": "done",
+"note": "Read (_rounds/ref1): File Porter's rules against the console-converter spec, the spline-plane lake method, the Mod Loader's flow, a scored UI comparison; the user's tooling ruling of 2026-11-28 (resource workbench, conflict solver, spline tool, level look panel, hub mod tracker, Setup repair) is what remains.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -9204,6 +11019,29 @@
 ],
 "title": "Texture conversion's and NavKit's E1d Python retired",
 "version": ""
+},
+{
+"category": "editor",
+"code": "RQ-DX9",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "rq-dx9",
+"lane": "done",
+"note": "bc2-render d3d9.rs / dx9.rs / qa.rs; bfbc2 renderqa render|patches|apicompare --api dx9|dx10|dx11. DICE's MP_005: Dx9 vs Dx11 SSIM >= 0.9986, Dx10 identical. Formats 19 / 20 are BC3 (exe 0x9D7850 / 0x9D6A30): both Dx11 harnesses fixed (RNDR-DX9-7); converters' BC5 writing is a follow-up. BFBC1 Harbour Dx9 patches draw flat colours (SC1b).",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"shaders"
+],
+"title": "renderqa on Direct3D 9: the Dx9 programs drawn offline (D3D9Ex) and held against Dx10 / 11",
+"version": "unreleased"
 },
 {
 "category": "tooling",
@@ -9390,7 +11228,7 @@
 "depends": [],
 "id": "sc1",
 "lane": "run",
-"note": "xenolith branch sc1: 2 commits (hlsl.rs synced with bc2-shader, an SM3 / Dx9 emission mode) plus an uncommitted frostbite-shaders crate; bfo-shaders worktree 3 files. Targets: Gunrack shaders, mp_beachhead_day1's PC path, BF1943 hand-held weapons and Dx9 soldiers, Wake water, minimap, rifle grenades, provenance of installed translations (Q8).",
+"note": "xenolith branch sc1: 2 commits (hlsl.rs synced with bc2-shader, an SM3 / Dx9 emission mode) plus an uncommitted frostbite-shaders crate; bfo-shaders worktree 3 files. Targets: Gunrack shaders, mp_beachhead_day1's PC path, BF1943 hand-held weapons and Dx9 soldiers, Wake water, minimap, rifle grenades, provenance of installed translations (Q8). SC1a done (Gunrack 161 / 161, BFBC1 per-level counts on main); SC1b-1 and SC1b-2 running, SC1b-3 and SC1b-4 queued; CT1 hands on the SCR rounds.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -9430,6 +11268,118 @@
 "version": ""
 },
 {
+"category": "shaders",
+"code": "SC1a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "sc1a",
+"lane": "done",
+"note": "xenolith engines/frostbite-shaders merged on main: translate / plan / pcbuild, SM3 (Dx9) emission, coverage by cause. Gunrack 161 of 161 entries on all three APIs; BFBC1 per-level coverage counted honestly (the earlier 100% came from a forbidden by-index fallback); the Dx9 sampler states audited against DICE's 8-byte records. Hands the remaining causes A-H to SC1b-1..4 and CT1's SCR rounds.",
+"onRoadmap": true,
+"repo": "xenolith · bfo · suite",
+"score": null,
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "SC1's first part: the PC shader databases for the Gunrack and the BFBC1 levels, and the BF1943 translation counts",
+"version": "unreleased"
+},
+{
+"category": "shaders",
+"code": "SC1b-1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "sc1b-1",
+"lane": "run",
+"note": "Running (_rounds/sc1b-1). Plan: case alias (A), the generalised template-layout path and fragment alias (B / C), the (stream, offset) element map (D), the Dx9 cut, sampler count and shadow contract (E-H), FB1.0 weather check and emitters (faithful BFBC1 ShaderFragment translation by default, optional VTex backup behind a build switch), the two-pass split for the harbour's 20-sampler Dx9 patches. Proof: coverage per level and API plus read-back.",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 4,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bfbc1"
+],
+"title": "SC1b-1: the BFBC1 level shaders' remaining causes A-H and the FB1.0 emitter / weather decisions",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SC1b-2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "sc1b-2",
+"lane": "run",
+"note": "Running (_rounds/sc1b-2). The BF1943 side of SC1's handoff, built from OPFOR's oracle-proven rebuild output (not the Antigravity-patched module); weapons and soldiers translated as a switchable output with the working donor default (K26).",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 4,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"pacific"
+],
+"title": "SC1b-2: BF1943's shaders (Wake and the other levels) on the proven rebuild input",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SC1b-3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "sc1b-3",
+"lane": "next",
+"note": "Read the OR13 report and BENCHMARKS for the console shader state, prove the OR13 oracle still matches, then translate per the shader-100 ruling (ONS-SH1 is the same work in Setup).",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"onslaught"
+],
+"title": "SC1b-3: the console Onslaught levels' shader state, from suite main after OR13",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SC1b-4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "sc1b-4",
+"lane": "next",
+"note": "Every translator change goes to xenolith platform/x360-xenos-shader hlsl.rs and the suite's rust/bc2-shader hlsl.rs (byte-identical apart from the crate name and the SM3 additions), and plan.rs / shadertranslate.rs and merge.rs (CV1's mirror); overlaps SC1-SM3 and XM4.",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"onslaught"
+],
+"title": "SC1b-4: the translator's fork pair kept identical (xenolith hlsl.rs and the suite's bc2-shader)",
+"version": ""
+},
+{
 "category": "persistence",
 "code": "SCOREBOARD-NAME",
 "contention": false,
@@ -9446,6 +11396,427 @@
 "menus"
 ],
 "title": "Profile name on the scoreboard",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "scr1",
+"lane": "next",
+"note": "SC1-rest: full compiler messages in the logs + causes.py buckets on the first error (fixes the unproven X4008 rows). CT1 impact: donor; when: inside SC1 or right after; 29 tracker items; groups: dx9-compile-log-truncation, dx9-patch-error-unlogged.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: full compiler messages in the logs + causes.py buckets on the first error (fixes the unproven X4008 rows)",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR10",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-2"
+],
+"id": "scr10",
+"lane": "next",
+"note": "SC1-rest: the Mark V's own Xbox programs translated. CT1 impact: donor; when: after SC1; 1 tracker items; groups: sc1-markv-translation.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: the Mark V's own Xbox programs translated",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "scr2",
+"lane": "next",
+"note": "SC1-rest: SM3 sampler map from live tfetch samplers (X4509). CT1 impact: donor; when: inside SC1 or right after; 7 tracker items; groups: sm3-x4509-sampler-map.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: SM3 sampler map from live tfetch samplers (X4509)",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr3",
+"lane": "next",
+"note": "SC1-rest: meshless billboard entries get DICE's billboard layout. CT1 impact: donor; when: after SC1; 22 tracker items; groups: billboard-meshless-layout, billboard-no-parts.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: meshless billboard entries get DICE's billboard layout",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR4a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr4a",
+"lane": "next",
+"note": "SC1-rest: undergrowth instancing-kind key compare (plan.rs byte 4) + validator. CT1 impact: donor; when: after SC1; 46 tracker items; groups: undergrowth-instanced-layouts.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: undergrowth instancing-kind key compare (plan.rs byte 4) + validator",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR4b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr4a"
+],
+"id": "scr4b",
+"lane": "later",
+"note": "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out)",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR5a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr5a",
+"lane": "next",
+"note": "SC1-rest: entry matching by material map for ported meshes named after DICE materials. CT1 impact: donor; when: after SC1; 2 tracker items; groups: ported-mesh-dice-material-names.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: entry matching by material map for ported meshes named after DICE materials",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR5b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr5a"
+],
+"id": "scr5b",
+"lane": "later",
+"note": "SC1-rest: sibling-entry fallback for Dx9 names missing from the Xbox database. CT1 impact: donor; when: after SCR5a; 3 tracker items; groups: xbox-name-sibling-map.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: sibling-entry fallback for Dx9 names missing from the Xbox database",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR6a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr6a",
+"lane": "next",
+"note": "SC1-rest: KEEP_DONOR limited to hash-identical DICE parts; BF1943-only glass translated, part 1. CT1 impact: donor; when: after SC1; 4 tracker items; groups: keep-donor-glass.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: KEEP_DONOR limited to hash-identical DICE parts; BF1943-only glass translated, part 1",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR6b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr6a"
+],
+"id": "scr6b",
+"lane": "later",
+"note": "SC1-rest: BF1943-only glass, part 2 + render QA. CT1 impact: donor; when: after SCR6a; 4 tracker items; groups: keep-donor-glass.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: BF1943-only glass, part 2 + render QA",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR7a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr7a",
+"lane": "next",
+"note": "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9. CT1 impact: donor; when: after SC1; 48 tracker items; groups: sm3-interpolator-packing.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR7b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr7a"
+],
+"id": "scr7b",
+"lane": "later",
+"note": "SC1-rest: interpolator packing, the 47 objects compiled + render QA. CT1 impact: donor; when: after SCR7a; 48 tracker items; groups: sm3-interpolator-packing.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: interpolator packing, the 47 objects compiled + render QA",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR8a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr8a",
+"lane": "next",
+"note": "SC1-rest: X4505 temporaries, sequential per-layer blocks. CT1 impact: donor; when: after SC1; 65 tracker items; groups: sm3-x4505-temp-limit.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: X4505 temporaries, sequential per-layer blocks",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR8b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr8a"
+],
+"id": "scr8b",
+"lane": "later",
+"note": "SC1-rest: X4505, lower-opt retry + the 65 patches compiled. CT1 impact: donor; when: after SCR8a; 65 tracker items; groups: sm3-x4505-temp-limit.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: X4505, lower-opt retry + the 65 patches compiled",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR9a",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"sc1b-1"
+],
+"id": "scr9a",
+"lane": "hold",
+"note": "SC1-rest: X4510 >16 samplers, the DICE-evidenced Dx9 reduction or two-pass split (needs the user's ruling), part 1. CT1 impact: donor; when: after the ruling; 107 tracker items; groups: sm3-x4510-sampler-limit.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: X4510 >16 samplers, the DICE-evidenced Dx9 reduction or two-pass split (needs the user's ruling), part 1",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR9b",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr9a"
+],
+"id": "scr9b",
+"lane": "later",
+"note": "SC1-rest: X4510, part 2. CT1 impact: donor; when: after SCR9a; 107 tracker items; groups: sm3-x4510-sampler-limit.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: X4510, part 2",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR9c",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"scr9b"
+],
+"id": "scr9c",
+"lane": "later",
+"note": "SC1-rest: X4510, 107 + 8 patches compiled, mask atlas render QA. CT1 impact: donor; when: after SCR9b; 107 tracker items; groups: sm3-x4510-sampler-limit.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1"
+],
+"title": "SC1-rest: X4510, 107 + 8 patches compiled, mask atlas render QA",
 "version": ""
 },
 {
@@ -9491,6 +11862,159 @@
 },
 {
 "category": "release",
+"code": "SETUP-AUD0",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "setup-aud0",
+"lane": "done",
+"note": "_rounds/setup-aud0/plan.json: preflight -> extract -> convert -> install -> modify -> NavKit -> bots -> validate as one step graph with a per-step input-hash cache, a ledger, per-era opt-outs and a headless `opfor-cli install`; 26 rounds in the SETUP-*, ONS-*, WW2B and NAV / BOT sets, 103 h. Decisions for the user: the BF1943 kit count (WW2B2: 4 to match content and rulings, or a 3-kit variant) | whether Setup's NavKit / bots stage runs by default or as an opt-in 'build bots' action (5-24 h of machine time with every era on) | Onslaught inputs: keep depending on the Napisal install + backup and the Linux server levels, or wait for the Napisal-free port (on hold) | whether WW2 path data waits for the WW2 navmesh planning ruling (on hold) or Setup's NavKit stage skips BF1943 until then | the Dx9 decisions D1-D3 (the out-of-tree SM3 build has no ruling)",
+"onRoadmap": true,
+"repo": "bfo · xenolith · suite",
+"score": null,
+"tags": [],
+"title": "The full Setup pipeline audited and the rounds to build it planned",
+"version": "unreleased"
+},
+{
+"category": "release",
+"code": "SETUP-DRY1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "setup-dry1",
+"lane": "later",
+"note": "the deferred scratch dry run (see matrix.json dry_run)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "The deferred scratch dry run of Setup (matrix.json dry_run), one build slot",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-G1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"setup-g2",
+"setup-g3",
+"setup-p0"
+],
+"id": "setup-g1",
+"lane": "next",
+"note": "the step graph runner with per-step input-hash cache, the ledger (repair / uninstall / per-era opt-out), `opfor-cli install` headless mode; Setup calls it",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.5,
+"t": 3
+},
+"tags": [],
+"title": "Setup: the step-graph runner, the ledger (repair / uninstall / opt-out) and headless `opfor-cli install`",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-G2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "setup-g2",
+"lane": "next",
+"note": "manifest.toml writer from the mode table; cache bootstrap (startup-00 from engine Package/async, overlay-00 from engine Dist, bundleManifest from engine Dist) before any port; Vietnam split + toggle (reuse copy_package_split_vietnam); sync-cache + build-hub as the last step; BF1943 module layout (levels/<lv>, not ported/)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [],
+"title": "Setup: manifest writer, cache bootstrap before any port, the Vietnam split and toggle",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-G3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"setup-g2"
+],
+"id": "setup-g3",
+"lane": "next",
+"note": "Also covers CT1's CV9 (the BFBC1 Oasis name, with a test). fold bfbc1-menu-fix (loop guard), rename-xenon-atlases, bfbc1-fonts-merge, native-menu placement and the ww2-common base into the steps; B36 (Oasis = MP_Ignition_Day1); SectorOffsets for every BFBC1 level with an HPD",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "Setup: fold the loose fix-up commands into the steps; B36 (Oasis = MP_Ignition_Day1); SectorOffsets for every BFBC1 level",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-ONS1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm6",
+"ons-hand1",
+"setup-g1"
+],
+"id": "setup-ons1",
+"lane": "later",
+"note": "Onslaught step + its preflight inputs (Update #3, Linux levels, Napisal install / backup); retire enrich_onslaught_loader_ingame into it",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [],
+"title": "Setup: the Onslaught step and its preflight inputs (Update #3, Linux levels, Napisal install / backup)",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-P0",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "setup-p0",
+"lane": "next",
+"note": "preflight by hash and version, disk / RAM, no silent skips",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "Setup: preflight by hash and version, disk / RAM, no silent skips",
+"version": ""
+},
+{
+"category": "release",
 "code": "SETUP-R1",
 "contention": false,
 "date": "2026-11-28",
@@ -9508,6 +12032,131 @@
 },
 "tags": [],
 "title": "Hub mod tracker with toggles and visible mod state; Setup repair and uninstall",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-REH",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"setup-v1",
+"bot-gate1",
+"setup-ons1"
+],
+"id": "setup-reh",
+"lane": "later",
+"note": "clean-machine rehearsal into a scratch root: empty modules / cache / work, full run, verify-module, hash comparison against today's install",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"live"
+],
+"title": "Clean-machine rehearsal of the whole Setup into a scratch root with hash comparison against today's install",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SETUP-SH1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"setup-g1",
+"sc1"
+],
+"id": "setup-sh1",
+"lane": "later",
+"note": "wire xenolith bfbc1-level-shaders / gunrack-shaders / bf1943-level-shaders (donor | translated weapons) into the steps, replacing the mp_012gr donor append",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "Setup: wire xenolith's bfbc1 / gunrack / bf1943 shader commands into the steps (replacing the mp_012gr donor append)",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-SUITE-CLI",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"setup-g1",
+"setup-p0",
+"setup-g2",
+"setup-g3"
+],
+"id": "setup-suite-cli",
+"lane": "later",
+"note": "User ruling 2026-11-28: NavKit and the bot layer stay in the suite, and battlefield-opfor uses pinned copies of xenolith.exe AND the suite's bfbc2.exe through versioned CLI contracts (this replaces the dropped XM12). bfo's Setup ships the pinned bfbc2.exe and calls its NavKit, stockmp and botmeasure commands; the contract (command names, arguments, exit codes, output formats, a version command) is versioned in the suite; a contract test in bfo's CI runs the pinned binary against fixtures. About 4-6 h. NAV-SETUP1, BOT-SETUP1 and BOT-GATE1 call through it. The binary is bc2tools.exe once CLI-RENAME lands (a bfbc2.exe shim for one release).",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 4
+},
+"tags": [
+"bots"
+],
+"title": "Setup ships and calls a pinned suite bfbc2.exe (NavKit / stockmp / botmeasure) through a versioned contract",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-UI1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"setup-g1"
+],
+"id": "setup-ui1",
+"lane": "later",
+"note": "Setup GUI: per-era and per-stage toggles, progress per step, background stages, repair / uninstall buttons, the files-it-will-write list (REF1 SETUP-R1)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [],
+"title": "Setup GUI: per-era and per-stage toggles, per-step progress, repair / uninstall buttons, the files-it-will-write list",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-V1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"setup-g1"
+],
+"id": "setup-v1",
+"lane": "later",
+"note": "verify-module per era: per-entry hashes against baselines (WW2 oracles, a BFBC1 baseline captured from today's install, Onslaught oracles) with allowed deltas",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [],
+"title": "Setup: verify-module per era against baselines with allowed deltas",
 "version": ""
 },
 {
@@ -9529,6 +12178,25 @@
 ],
 "title": "Static group members editable",
 "version": "0.12.0"
+},
+{
+"category": "menus",
+"code": "SP-2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "sp-2",
+"lane": "done",
+"note": "Branch sp2 of battlefield-opfor: the Ad-Hoc list 0x9421F0, digitless names 0x95178F and mode-name redirect 0x956C2F patches (recorded in the suite's patch-site table) and the persistence parts of MV0-11; the rest of MV0-9 and MV0-11 stays open under their own codes.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"persistence"
+],
+"title": "The BFBC2 menu patches and the persistence work of MV0-9 / MV0-11 in bfo's host",
+"version": "unreleased"
 },
 {
 "category": "docs",
@@ -10690,7 +13358,10 @@
 "contention": false,
 "date": "2026-11-27",
 "decided": true,
-"depends": [],
+"depends": [
+"xbm2",
+"xbm7"
+],
 "id": "ui7",
 "lane": "bfo",
 "note": "battlefield-opfor half of the UI family; UI4 = XBM2, UI5 = HUB3 / HUB4, UI6 = HUB1 / HUB2 (duplicates noted, counted once). Shrunk to UI7: UI4 is XBM2, UI5 HUB3-HUB4, UI6 HUB1-HUB2, so each piece of work has one owner",
@@ -10698,8 +13369,8 @@
 "repo": "bfo",
 "score": {
 "d": 4,
-"h": 16.0,
-"t": 4
+"h": 2.5,
+"t": 2
 },
 "tags": [
 "eras"
@@ -10793,8 +13464,8 @@
 "decided": false,
 "depends": [],
 "id": "vr-fix4",
-"lane": "next",
-"note": "An approved verification run; the dev trigger came back with bfo-fix3's start-queue hook (0x951E00). Overlaps HK0's live run L1.",
+"lane": "done",
+"note": "FAILED and diagnosed (_rounds/vr-fix4): every era crashed, none reached spawn; four root causes found, which FIX5 then fixed in part. A verification run after fix 4 and HK1 that reached Wake through the dev trigger.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -10806,6 +13477,53 @@
 "pacific"
 ],
 "title": "Verification run after fix 4 and HK1, reaching Wake through the dev trigger",
+"version": ""
+},
+{
+"category": "host",
+"code": "VR2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "vr2",
+"lane": "done",
+"note": "PARTIAL (_rounds/vr2/results.json). Passes: the BFBC2 SP campaign, an MP spawn and walk, a clean exit 0, the stats split. Fails: BFBC1 MP_Beachhead_Day1 and SP_01_Greenacres crash about 40 s into the load in the APT interpreter (V1: the converted loading movie's constant pool / Try opcode 0x8F), BF1943 Wake crashes at 0xF9CAA3 in the HUD icon-set load (V3); V2 black BFBC1 main menu, V4 exit report never logged, V5 BFBC2 JOIN GAME reopens the profile dialog, V6 empty BF1943 native list rows, V7 FIX5's crash report still never written. Seeds FIX6, CV1-CV3 and VR3.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"pacific",
+"bfbc1"
+],
+"title": "The second verification run: BFBC2 campaign and MP pass in game, BFBC1 and BF1943 still crash at level load",
+"version": "unreleased"
+},
+{
+"category": "host",
+"code": "VR3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"fix6",
+"cv1",
+"cv2"
+],
+"id": "vr3",
+"lane": "later",
+"note": "A live run the user approves (agent_rules.md live protocol): BFBC1 MP_Beachhead_Day1 and SP_01_Greenacres, BF1943 Wake, the BFBC2 campaign and MP again; D4's white-window run folds in. Waits for FIX6.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"live"
+],
+"title": "The next verification run: BFBC1 / BF1943 level loads after FIX6, CV1 and CV2 (an approved live run)",
 "version": ""
 },
 {
@@ -11932,6 +14650,154 @@
 "version": ""
 },
 {
+"category": "pacific",
+"code": "WW2B0",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "ww2b0",
+"lane": "done",
+"note": "_rounds/ww2b0/inventory.json: 50 assets classed a (out-of-game, may ship with attribution), b (EA-derived, recipe only: 26) and c (mixed, recipe only: 10). Correction to the brief: bfo's BF1943 module already holds the WW2 bundles, identical to OPFOR's and the oracle on all four levels apart from the Dx9/10/11 shader entries. Designs assets/ww2 and the 16-round plan (WW2B1-WW2B6, XM7-W1..W10).",
+"onRoadmap": true,
+"repo": "bfo · xenolith · suite",
+"score": null,
+"tags": [
+"onslaught"
+],
+"title": "The WW2 asset inventory and the Setup-side design (read-only)",
+"version": "unreleased"
+},
+{
+"category": "pacific",
+"code": "WW2B1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "ww2b1",
+"lane": "done",
+"note": "Branch ww2b1 of battlefield-opfor (local, not pushed): assets/ww2 split A1-A4, manifest.toml, licences, CREDITS (BAR, Type 99 and M1903A3 marked unused), .gitignore exceptions, the 1 MB CI check and the reassembly test; root CREDITS.md fixed.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [],
+"title": "bfo's assets/ww2: the own and CC-BY assets split under 1 MB with manifest, licences and credits",
+"version": "unreleased"
+},
+{
+"category": "pacific",
+"code": "WW2B2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "ww2b2",
+"lane": "done",
+"note": "kit_count 4 in modes.rs and manifest.toml with tests, and the KB contradiction entry (same branch as WW2B1).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [],
+"title": "bfo's BF1943 kit_count 4 to match the content and the rulings",
+"version": "unreleased"
+},
+{
+"category": "pacific",
+"code": "WW2B3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "ww2b3",
+"lane": "later",
+"note": "opfor-cli verify-module bf1943: per-entry hashes against the split install oracle + allowed deltas; run it on today's module (expected result: the stale waves / textures)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "opfor-cli verify-module bf1943: per-entry hashes against the split install oracle with allowed deltas",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "WW2B4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm5"
+],
+"id": "ww2b4",
+"lane": "later",
+"note": "Setup: the Pacific War opt-out UI, presence checks (Vietnam DLC, sp_01), ledger records for module and cache writes, uninstall",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 2
+},
+"tags": [],
+"title": "Setup: the Pacific War opt-out UI, presence checks, ledger records for the module and cache writes, uninstall",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "WW2B5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7",
+"xm8",
+"ww2b4",
+"ww2b3"
+],
+"id": "ww2b5",
+"lane": "later",
+"note": "Setup wiring: reassemble assets, run xenolith's ports/bf1943 'ww2', install through the ledger, verify (WW2B3)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [],
+"title": "Setup wiring: reassemble the assets, run xenolith ports/bf1943 ww2, install through the ledger, verify",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "WW2B6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"ww2b5"
+],
+"id": "ww2b6",
+"lane": "later",
+"note": "clean-machine rehearsal: empty work / cache / modules/bf1943, a full Setup run, the three-tier proof, the hash manifest recorded",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"live"
+],
+"title": "Clean-machine rehearsal of the WW2 build: empty work / cache / modules, a full Setup run, the three-tier proof",
+"version": ""
+},
+{
 "category": "menus",
 "code": "XB3D0",
 "contention": false,
@@ -11949,6 +14815,23 @@
 ],
 "title": "Research: the Xbox UI 3D scenes (Gunrack, 3D minimap, list screens, Live)",
 "version": ""
+},
+{
+"category": "menus",
+"code": "XBM-T0",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "xbm-t0",
+"lane": "done",
+"note": "Two read-only halves (_rounds/xbm1/trace_bfbc1.json, trace_bf1943.json): 46 BFBC1 and 49 BF1943 structures traced; answers most of LV0 / LS0 / GRK0's static items; proposed XBM8 and XBM9 for both eras; track plan in _rounds/xbm1/track.json (31 rounds, 77.5 h).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [],
+"title": "The deep trace of the BFBC1 and BF1943 console menus, movie script to PC handler to data source",
+"version": "unreleased"
 },
 {
 "category": "menus",
@@ -11973,27 +14856,264 @@
 },
 {
 "category": "menus",
+"code": "XBM1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "xbm1",
+"lane": "done",
+"note": "Branch xbm1 of battlefield-opfor (2 commits, on sp2; merged into local main): opfor_apt::movie walks every action stream, opfor_apt::console scans FSCommand URLs and fscommandProxy calls with an abstract stack and rewrites with append-only repoints; the gate and the menus-apt KB page.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [],
+"title": "The console-call rewrite pass for the Xbox menus: movie walk, its gate and normalised command lists",
+"version": "unreleased"
+},
+{
+"category": "menus",
 "code": "XBM1-XBM7",
 "contention": false,
 "date": "2026-11-27",
 "decided": false,
 "depends": [],
 "id": "xbm1-xbm7",
-"lane": "bfo",
+"lane": "dropped",
 "note": "XBM1 Setup / pristine BFBC1 menu / aptcheck gate / console-call rewrite pass (BIGF writer done in bfo-fix); XBM2 = UI4 registries; XBM3 profile, saves, settings; XBM4 list service (M per MC0); XBM5 BF1943 bundle (tutorial mapping: tutorial excluded); XBM6 BFBC1 campaign + Gunrack; XBM7 mouse / keys.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 5,
-"h": 90.0,
-"t": 5
-},
+"score": null,
 "tags": [
 "bfbc1",
 "pacific",
 "input"
 ],
 "title": "BF1943's and BFBC1's original Xbox menus in the PC engine",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"hk3",
+"xbm1"
+],
+"id": "xbm2",
+"lane": "bfo",
+"note": "per-era pass / rename / emulate / drop table (the routes files' host column becomes the registry's rows); constant externs answered (isTrial 0, hasCoralSea 1, trialTimeLeft 0, canChangeStorageDevice 0, hasPendingInvite 0, chatRestricted 0, isPlaygroupOwner 1, onlineFriends / onlineCouch / privateMatch* empty arrays, popupElorank none); every extern a movie dereferences answered with its shape (MENU-ED-3, never undefined arrays); startCoralSea -> hostMultiplayer Levels/coral_sea; onEnterPage / consoleTrace / assert logged and dropped; the 0x77C16F / 0x77C20E empty-argument shim Live steps: L1: BF1943 root through show_menu with registry logging; L2: BFBC1 root into sp and mp; L4: HUD shims on 0x7764F0 in a match Offline proof: host tests: each route file row has a registry row (no pass/host row unserved); value shapes checked against the movies' reads (XBM-T0 inventories)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.5,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "(= UI4) one command registry, one value registry, one event sender; era_ui off 0x753540",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"lv1",
+"xbm2"
+],
+"id": "xbm3",
+"lane": "bfo",
+"note": "profile handshake answered once (hasProfile 1, the auto-save notice once), savingStart / savingStop around saves, settings / saves / stats in the era's own Documents folder, memCardResponse / storage acknowledged; the achievements blade's trophies overlay (kept) Live steps: L-XBM3: settings change survives a restart in each console era; LX-B9 achievements overlay opens Offline proof: host tests: per-era paths, first-use copy, atomic writes",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.5,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "The console services that keep state, per era",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm2"
+],
+"id": "xbm4",
+"lane": "bfo",
+"note": "first LS0's remaining static items (0x5B / 0x5C call semantics, 0.3 h); setArray* / refreshArray / setArraySelection / popupRequest answered synchronously with activeArrayReady; on the PC list registry 0x919120 where it fits, else MakeArray 0xF7C610; every array the HUD reads answered; RC oracles for row shapes Live steps: L-XBM4: BFBC1 mapList and serverList pages fill; no EventManager hang Offline proof: host tests against DICE's own debug rows (main_nav 0x1B39C ...) as fixtures",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "The console list service (includes LS1, the service core)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"fix5",
+"hub0-hub5",
+"loc1",
+"xbm1",
+"xbm2",
+"xbm9"
+],
+"id": "xbm5",
+"lane": "bfo",
+"note": "menu/main/mainmenu_bf1943 built from the pristine Xbox bundle (movies through the XBM1 pass, Xbox textures to ITexture, XMA to EA-XAS), the name thunks at the two UI +0xC3F20 sites 0x9294E0 / 0x9098B0, registration (bundleManifest + package.mft), fonts, the music / Coral Sea mappings, the hybrid's BFBC2 main_root / main_popups gone (first-wins conflict); the re-skin kept as a fallback Live steps: L5: the renamed bundle loads with no checksum fault; L6 / LX-B5: Coral Sea starts from its button; LX-B6: fonts render Offline proof: the staged bundle: every movie gate-clean, its texture / sound entries converted (counts), manifest checksums Decision needed: BF1943 ranks 26-50: reuse R025, author new insignia, or cap the display at 25 (PointSystemParams has 50, 25 insignia ship)",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "BF1943's Xbox bundle under its own name",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"fix5",
+"hub0-hub5",
+"xbm1",
+"xbm2",
+"xbm3",
+"xbm9"
+],
+"id": "xbm6",
+"lane": "bfo",
+"note": "menu/main/mainmenu_bc1 from the pristine Xbox bundle (movies through the XBM1 pass, no mouse code, the NaN loop guards), the name thunks, registration, the campaign flow (newSP / continueSP / querySavedGames), the Gunrack shell for GRK1-GRK3 Live steps: L2: BFBC1 root into sp and mp; a mission starts from New Game Offline proof: every movie gate-clean; no mouse injection; manifest checksums",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "BFBC1's bundle: re-staged from pristine, the campaign flow",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM7",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm2",
+"xbm5"
+],
+"id": "xbm7",
+"lane": "bfo",
+"note": "host translation of mouse and keys to pad events through 0xF82020 (A 0x12E, B 0x12F, D-pad 0x0E / 0x0F / 0x01 / 0x02), hover from the live display tree (MENU-RT-5); replaces the injected mouse listener Live steps: L-XBM7: every BF1943 / BFBC1 page reachable by keyboard and by mouse Offline proof: host tests of the key map; no movie bytes",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Keyboard and mouse in the console menus",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM8",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"gm3",
+"hk3",
+"xbm2"
+],
+"id": "xbm8",
+"lane": "bfo",
+"note": "HUD getter detour 0x777B30 (prologue 55 8B EC 83 E4 F0) and an event translator at the drain 0x918E50 (51 53 8B D9 89 5C 24 04) / senders 0x929A70 / 0x9299B0: kill feed (deathServer / deathLocal -> deathMessage + rows, clearDeathMessages), score events, top5Scores / topSquadScores / localScores / mySquadScores, damageLevels, vehWpns, rplWpns, actionState, autoinject, ammo crate, getGold, lmsShow, uMisUpdate / uMisFind, multiplayerMaps in the HUD, uAward reshape, popupRankup / hitA / infAmmo / vdd answers; the HUD setter guard at slot 0x142B7C8 for single-value minimapSize (case 0x61) Live steps: LT-B3 / LX-B3: kill feed and score events in a BFBC1 MP and a BF1943 Conquest round; LX-B4: scoreboard fills; LT-B2: igm_sp map screen open with no crash; LT-B7: rank-up popup with no crash New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: host tests: each translated row against the movies' row schemas (decoded from hud_root / hud_root_cq); patch_sites_check",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 5.0,
+"t": 4
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "(new, both eras) HUD data model: console-pull rows from the PC's pushed events",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM9",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"gm3",
+"xbm1"
+],
+"id": "xbm9",
+"lane": "bfo",
+"note": "first a static read of how the PC DBX reader treats unknown members; then the converter maps MenuConfigAsset (BF1943: empty IntroMovies, BackgroundMusic, AwardGrid; BFBC1: credits into CreditsData, music; Gunrack / LevelMovies / Tutorial fields to a host side table or dropped), HudConfigAsset, UIHudConfig, UINametag to the PC members; BFBC1's StaticText swap moved into the byte-order converter; the BFBC2 page movies dropped from the BFBC1 bundle; icons_data handed to MMAP1 Live steps: LX-B1: BF1943 exitIntroState arrives with no watchdog; LT-B4 / LX-B7: the converted configs load without a partition fault New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: converter output checked against the census and the PC schema (suite dbx tools); BF1943 menuConfig intro list empty",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "(new, both eras) menu and HUD data classes converted at port time",
 "version": ""
 },
 {
@@ -12172,12 +15292,12 @@
 "category": "repos",
 "code": "XM1",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-11-28",
 "decided": true,
 "depends": [],
 "id": "xm1",
-"lane": "merge",
-"note": "Branch xm1: 5 commits (lock from xenolith rev e2bd23c, Rust 1.100 + i686, launch.ini.example, synthetic router test root, GitHub Actions checks), worktree clean, 8 behind main. bfo is never pushed without the user's say-so.",
+"lane": "done",
+"note": "XM1 merged into battlefield-opfor's local main (not pushed): the lock without the local patch, rust-toolchain / rust-version, launch.ini.example, a synthetic router test root and GitHub Actions checks; clean-clone proof and the pre-push history scan recorded in _rounds/xm1.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -12189,7 +15309,7 @@
 "tooling"
 ],
 "title": "bfo hygiene: the lock without the local patch, rust-toolchain / rust-version, launch.ini as a template, CI workflow",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "repos",
@@ -12216,14 +15336,31 @@
 },
 {
 "category": "repos",
+"code": "XM12",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [],
+"id": "xm12",
+"lane": "dropped",
+"note": "Proposed by the coordinator (about 15-20 h) and then dropped.",
+"onRoadmap": true,
+"repo": "xenolith · suite · bfo",
+"score": null,
+"tags": [],
+"title": "NavKit's generator, the stockmp layer writer and the bot gate move into xenolith, so bfo needs only xenolith",
+"version": ""
+},
+{
+"category": "repos",
 "code": "XM2",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-11-28",
 "decided": false,
 "depends": [],
 "id": "xm2",
-"lane": "run",
-"note": "Worktrees xm2: suite 13 and xenolith 4 uncommitted files, no commits yet. Proof: cargo tree shows no xma in the MIT build.",
+"lane": "done",
+"note": "bc2-xma behind bc2-convert's xma feature (on by default in bc2-cli and bc2-py; the workspace's bc2-convert dependency without it); the combined MIT + LGPL licensing of bfbc2.exe / bc2_native in README, RELEASING and native.yml; checks.yml's mit-only job. xenolith: CI (fmt, clippy, tests, an MIT-only job whose cargo tree lists no x360-xma, an xma build). Proof: cargo tree shows no xma in either MIT-only build; both builds pass.",
 "onRoadmap": true,
 "repo": "suite · xenolith",
 "score": {
@@ -12236,20 +15373,20 @@
 "tooling"
 ],
 "title": "xenolith CI, an MIT-only build, an xma feature in the suite's bc2-convert",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "repos",
 "code": "XM3",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-11-28",
 "decided": false,
 "depends": [],
 "id": "xm3",
-"lane": "next",
-"note": "Fixes xenolith's FbRB / DBX rewrites that corrupt data (XM0 high #4), which bfo inherits through xenolith.exe. Proof: suite tests and the spec corpus identical each step. Size L.",
+"lane": "done",
+"note": "xenolith engines/frostbite-core: the suite's fbrb, zlib, dbx, dbxedit, xmlinst, apt, aptmodel, aptscan, bigf, varint moved from bc2-formats 13f467a2 with their tests and DbxEdit's recorded XML fingerprints; new Bundle / BundleEntry (a bundle in memory, its layout and size2 kept) and dbxedit::reimport (DbxEdit import --like). x360-frostbite's fbrb.rs / dbx.rs deleted, BIGF from frostbite-core, every caller repointed (bfbc1 upgrader on EditDbx; SectorOffsets XOffset / ZOffset as DICE's integers). bfo opfor-cli: FbrbEntry = BundleEntry, DBX text edits through dbxio (to_xml / reimport). Corruption reproduced first: _rounds/xm3/corruption.json. Proof: _rounds/xm3/results.json, xenolith docs/BENCHMARKS.md XM3. SC1 rebase steps in results.json.",
 "onRoadmap": true,
-"repo": "suite · xenolith",
+"repo": "suite · xenolith · bfo",
 "score": {
 "d": 4,
 "h": 16.0,
@@ -12261,6 +15398,106 @@
 "tooling"
 ],
 "title": "bc2-formats into xenolith's frostbite-core, family by family, deleting xenolith's rewrites",
+"version": "unreleased"
+},
+{
+"category": "repos",
+"code": "XM3-BFO",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3-bfo",
+"lane": "run",
+"note": "Running (_rounds/xm3-bfo): opfor-cli moved onto frostbite-core (bundle entries keep their size2, DBX text edits through DbxEdit's XML and import), commit 0cf0393 on branch xm3-bfo.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [],
+"title": "XM3's battlefield-opfor half: opfor-cli on xenolith's frostbite-core",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM3B",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3b",
+"lane": "next",
+"note": "After XM3 is merged and pushed and xenolith is tagged: bc2-formats depends on frostbite-core (git tag, no local patch in the lock) and re-exports its modules; culltree / shaderdb keep using them (EditDbx::truncate_nodes is public for culltree). Proof: the suite's tests, the quick tier and spec_corpus identical.",
+"onRoadmap": true,
+"repo": "suite · xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 2
+},
+"tags": [
+"formats",
+"tooling"
+],
+"title": "The suite on xenolith's frostbite-core by tag: bc2-formats' fbrb / dbx / dbxedit / xmlinst / apt / bigf modules become re-exports",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM3C",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3c",
+"lane": "next",
+"note": "Diff each copy against bc2-formats, keep the suite's code, delete xenolith's, one family per commit; the APT BE-to-LE movie converter (apt::convert_bigf_be_to_le) checked against aptmodel's little-endian write on the BFBC1 / BF1943 menu movies before it is replaced.",
+"onRoadmap": true,
+"repo": "suite · xenolith",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 2
+},
+"tags": [
+"formats"
+],
+"title": "The other copied format families into xenolith (XM0's 97-100% copies: PE, wave, audioframe, aimanim, meshdata in x360-frostbite; STFS / XISO, Havok, Granny in platform / middleware)",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM3D",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm3d",
+"lane": "bfo",
+"note": "The installed modules/bfbc1 and cache bundles were written by xenolith's old writers (corruption.json: the 8 MP descriptions' [00 00] scalars, build_overlay zipped, SectorOffsets as texts, a duplicated shaders entry). Re-run the BFBC1 port and install with xenolith.exe and opfor-cli built from XM3, then compare with the round-trip test (frostbite-core tests/bundle_roundtrip.rs) and a live run the user approves.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"formats"
+],
+"title": "battlefield-opfor's BFBC1 install re-run on the fixed writers",
 "version": ""
 },
 {
@@ -12291,27 +15528,369 @@
 },
 {
 "category": "repos",
+"code": "XM5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm5",
+"lane": "next",
+"note": "XM5 of the XM5-XM8 family (split out 2026-11-28): the suite's ledger, atomic writes and stage runner become xenolith's, bfo adopts them (SETUP-G1's ledger builds on it).",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 4,
+"h": 6.0,
+"t": 4
+},
+"tags": [],
+"title": "A ledger, atomic writes and stages in xenolith, adopted by bfo's Setup",
+"version": ""
+},
+{
+"category": "repos",
 "code": "XM5-XM8",
 "contention": false,
 "date": "2026-11-27",
 "decided": false,
 "depends": [],
 "id": "xm5-xm8",
-"lane": "next",
+"lane": "dropped",
 "note": "XM5 ledger (bfo adopts it), XM6 onslaught -> ports/bfbc2-console (OR9-OR13 byte for byte), XM7 levelbuild / WW2 -> ports/bf1943 (XL; rebuild 7,945 / install 21,149 / qa 8 of 8), XM8 BFBC1 upgraders + versioned CLI contract.",
 "onRoadmap": true,
 "repo": "suite · xenolith · bfo",
-"score": {
-"d": 4,
-"h": 48.0,
-"t": 5
-},
+"score": null,
 "tags": [
 "bfbc1",
 "onslaught",
 "pacific"
 ],
 "title": "Ledger / atomic writes / stages, the Onslaught port, the WW2 port, the BFBC1 upgraders into xenolith",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm6",
+"lane": "next",
+"note": "Split out of the XM5-XM8 family (2026-11-28 TK1); the user ranked it in the decoupling group. move the suite's bc2-install onslaught (stages 1-14, audit, Napisal fixes, driver) into xenolith ports/bfbc2-console with OR13's oracles",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 4,
+"h": 6.0,
+"t": 4
+},
+"tags": [],
+"title": "Move the suite's Onslaught install (stages 1-14, audit, Napisal fixes, driver) into xenolith ports/bfbc2-console with OR13's oracles",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM7",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm7",
+"lane": "next",
+"note": "XM7 core (the L round of the XM5-XM8 family; split out 2026-11-28): the suite's 46-function ww2build Rust and the remaining WW2 Python (shader tools, console-convert terrain / texture, havokport); proof against the 7,945-file rebuild and the 21,149-file install oracles. WW2B0 sizes the sub-rounds XM7-W1..W10 (34.5 h) and the bfo rounds WW2B3-WW2B6.",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 5,
+"h": 12.0,
+"t": 5
+},
+"tags": [],
+"title": "WW2 level build, install closure, shared bundles and registration from the suite's ww2build Rust into xenolith ports/bf1943",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3",
+"xm7"
+],
+"id": "xm7-w1",
+"lane": "later",
+"note": "glTF reader + Type 30 + Type 38 (type38.py, gltf.py) -> work/ww2/type38 identical to the oracle.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ww2"
+],
+"title": "glTF reader + Type 30 + Type 38 (type38.py, gltf.py) -> work/ww2/type38 identical to the oracle",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W10",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w9"
+],
+"id": "xm7-w10",
+"lane": "later",
+"note": "menu_art + menu_install (optional). Waits on the user's call: keep the BFBC2-style Pacific War menu?",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ww2"
+],
+"title": "menu_art + menu_install (optional)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w1"
+],
+"id": "xm7-w2",
+"lane": "later",
+"note": "winchester1897 -> m1897.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"ww2"
+],
+"title": "winchester1897 -> m1897",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w1"
+],
+"id": "xm7-w3",
+"lane": "later",
+"note": "attachments + rifle_grenades + rg_projectiles -> meshes, rifle_grenades.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ww2"
+],
+"title": "attachments + rifle_grenades + rg_projectiles -> meshes, rifle_grenades",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7"
+],
+"id": "xm7-w4",
+"lane": "later",
+"note": "scopes + type100 + shingunto.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ww2"
+],
+"title": "scopes + type100 + shingunto",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7"
+],
+"id": "xm7-w5",
+"lane": "later",
+"note": "soldiers + kitbags + ww2_char_shaders + skinning.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 5.0,
+"t": 4
+},
+"tags": [
+"ww2"
+],
+"title": "soldiers + kitbags + ww2_char_shaders + skinning",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w3",
+"xm7-w4"
+],
+"id": "xm7-w6",
+"lane": "later",
+"note": "weapons + melee + anims + duplicates.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ww2"
+],
+"title": "weapons + melee + anims + duplicates",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W7",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w5",
+"xm7-w6"
+],
+"id": "xm7-w7",
+"lane": "later",
+"note": "kits + names.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"ww2"
+],
+"title": "kits + names",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W8",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w1",
+"xm7-w4"
+],
+"id": "xm7-w8",
+"lane": "later",
+"note": "grime --apply.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 2.5,
+"t": 2
+},
+"tags": [
+"ww2"
+],
+"title": "grime --apply",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "XM7-W9",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm7-w8"
+],
+"id": "xm7-w9",
+"lane": "later",
+"note": "the meshview renderer; pictures + weapon_icons + type95_icon.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 5.0,
+"t": 4
+},
+"tags": [
+"ww2"
+],
+"title": "the meshview renderer; pictures + weapon_icons + type95_icon",
+"version": ""
+},
+{
+"category": "repos",
+"code": "XM8",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xm3"
+],
+"id": "xm8",
+"lane": "later",
+"note": "XM8 of the XM5-XM8 family (split out 2026-11-28): the BFBC1 upgraders and the versioned command-line contract between xenolith and bfo.",
+"onRoadmap": true,
+"repo": "xenolith · suite",
+"score": {
+"d": 4,
+"h": 6.0,
+"t": 4
+},
+"tags": [],
+"title": "The BFBC1 upgraders and a versioned CLI contract in xenolith",
 "version": ""
 },
 {

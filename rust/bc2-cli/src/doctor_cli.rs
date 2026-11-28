@@ -252,7 +252,10 @@ pub fn settings_main(args: &[String]) -> ExitCode {
             ExitCode::SUCCESS
         }
         ["game-folder", "--clear"] => {
-            let s = Settings { game_folder: None };
+            let s = Settings {
+                game_folder: None,
+                ..current.clone()
+            };
             match s.save() {
                 Ok(()) => {
                     show(&s);
@@ -270,7 +273,10 @@ pub fn settings_main(args: &[String]) -> ExitCode {
                 eprintln!("settings: {why} (nothing changed)");
                 return ExitCode::from(1);
             }
-            let s = Settings { game_folder: Some(p) };
+            let s = Settings {
+                game_folder: Some(p),
+                ..current.clone()
+            };
             match s.save() {
                 Ok(()) => {
                     show(&s);

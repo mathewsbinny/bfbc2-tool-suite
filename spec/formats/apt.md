@@ -362,6 +362,21 @@ the end of the function body that holds it (`branch-target`).
 
 [test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/aptscan.rs:131-139]
 
+### APT-CODE-8: A converter swaps DefineFunction2's word 2 as two u16s
+
+Status: **observed** · Variants: Xbox 360
+
+Converting a big-endian movie to the PC byte order swaps every operand word as a u32 except DefineFunction2's third
+word, which holds two u16s (register count at +8, flags at +10; APT-CODE-4) and is swapped as two 16-bit values in
+place. A u32 swap exchanges them: the Xbox bytes `00 02 00 29` come out `29 00 02 00` (41 registers, flags 2) instead
+of the PC's `02 00 29 00`. xenolith's AptSwapper did this until round APT-FN2 (every function of every converted
+Xbox movie: BFBC1 main_nav 752 of 752, main_root 348 of 348, BF1943 common_screens 480 of 480); DICE's PC movies read
+the other way (register counts 2-14). Try (0x8F) is still swapped as five u32 words: no converted movie uses it, its
+layout is unverified.
+
+[data: FIX6 survey of the installed converted bundles, 19 movies with every function exchanged, 49 PC donor movies with at most 3 each (2026-11-28)]
+[doc: private:opfor-research/DEVELOPMENT_NOTES.md:735-738]
+
 ## The loader
 
 ### APT-LOAD-1: The loader converts offsets to pointers in place, once

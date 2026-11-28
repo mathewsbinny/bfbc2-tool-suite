@@ -1,0 +1,128 @@
+{
+  "format": "bfbc2-botmeasure",
+  "levels": {
+    "synthetic": {
+      "mesh": {
+        "dice": {
+          "cells_0p8": 5169,
+          "edges": 5,
+          "file": "synthetic/synthetic.hpd",
+          "islands": 2,
+          "islands_ge25": 0,
+          "main_area_m2": 3200,
+          "main_nodes_pct": 80.0,
+          "nodes": 5,
+          "objective_to_next_stage": {
+            "detour_median": 1.0,
+            "fail_reasons": {
+              "the points are on different islands": 1
+            },
+            "found": 1,
+            "found_pct": 50.0,
+            "len_median_m": 40.0,
+            "pairs": 2,
+            "run_s_max": 11.4,
+            "run_s_median": 11.4,
+            "sprint_s_median": 6.3
+          },
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 4,
+          "sha1": "a5f72e9f73bc4de8",
+          "spawn_to_objective": {
+            "detour_median": 0.784,
+            "fail_reasons": {
+              "same island, but no route along the edges' directions": 2,
+              "the points are on different islands": 2
+            },
+            "found": 3,
+            "found_pct": 42.86,
+            "len_median_m": 20.0,
+            "pairs": 7,
+            "run_s_max": 11.4,
+            "run_s_median": 5.7,
+            "sprint_s_median": 3.2
+          },
+          "walkable_area_m2": 3308
+        },
+        "navkit": {
+          "cells_0p8": 5169,
+          "edges": 5,
+          "file": "synthetic/synthetic.hpd",
+          "islands": 2,
+          "islands_ge25": 0,
+          "main_area_m2": 3200,
+          "main_nodes_pct": 80.0,
+          "nodes": 5,
+          "objective_to_next_stage": {
+            "detour_median": 1.0,
+            "fail_reasons": {
+              "the points are on different islands": 1
+            },
+            "found": 1,
+            "found_pct": 50.0,
+            "len_median_m": 40.0,
+            "pairs": 2,
+            "run_s_max": 11.4,
+            "run_s_median": 11.4,
+            "sprint_s_median": 6.3
+          },
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 4,
+          "sha1": "a5f72e9f73bc4de8",
+          "spawn_to_objective": {
+            "detour_median": 0.784,
+            "fail_reasons": {
+              "same island, but no route along the edges' directions": 2,
+              "the points are on different islands": 2
+            },
+            "found": 3,
+            "found_pct": 42.86,
+            "len_median_m": 20.0,
+            "pairs": 7,
+            "run_s_max": 11.4,
+            "run_s_median": 5.7,
+            "sprint_s_median": 3.2
+          },
+          "walkable_area_m2": 3308
+        }
+      },
+      "parity": {
+        "navkit": {
+          "advance_found_delta": 0,
+          "advance_len_median_pct": 0.0,
+          "found_delta": 0,
+          "islands_ge25_delta": 0,
+          "len_median_pct": 0.0,
+          "main_area_pct": 0.0,
+          "reference": "dice",
+          "walkable_area_pct": 0.0
+        }
+      },
+      "points": {
+        "advance_pairs": 2,
+        "objectives": 3,
+        "pairs": 7,
+        "source": "synthetic_config.json",
+        "spawns": 3
+      }
+    }
+  },
+  "rules": {
+    "cell_area_m2": 0.64,
+    "join_xz": 15.0,
+    "join_y": 4.0,
+    "large_island_nodes": 25,
+    "run_speed": 3.5,
+    "sprint_speed": 6.3
+  },
+  "tolerance": {
+    "detour_median": 0.02,
+    "found_pct": 0.0,
+    "islands_ge25": 0,
+    "len_median_pct": 2.0,
+    "main_nodes_pct": 1.0,
+    "one_way_trap_nodes": 0,
+    "walkable_area_pct": 2.0
+  },
+  "version": 1
+}

@@ -43,6 +43,7 @@ use thiserror::Error;
 #[cfg(feature = "graphedit")]
 pub mod apply;
 pub mod astar;
+pub mod botmeasure;
 pub mod build;
 pub mod detail;
 pub mod domains;
@@ -55,6 +56,7 @@ pub mod inputs;
 pub mod levelscan;
 pub mod measures;
 pub mod navfeat;
+pub mod navdata;
 pub mod navsample;
 pub mod navtune;
 pub mod ntpath;

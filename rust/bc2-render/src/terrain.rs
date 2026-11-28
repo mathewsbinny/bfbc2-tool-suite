@@ -34,7 +34,7 @@ use bc2_formats::terrain::Heightfield;
 use crate::dxbc;
 use crate::error::RenderError;
 use crate::files::Files;
-use crate::material::{self, Db, Draw, Element, Prepared, RenderState, TextureFiles, sampler_states};
+use crate::material::{self, Db, Draw, Element, Prepared, RenderState, TextureFiles};
 use crate::{cstr_at, f32_at, u32_at};
 
 /// The patch vertex layout with mask tiles (`renderqa.PATCH_LAYOUT`).
@@ -47,6 +47,39 @@ pub const PATCH_LAYOUT_NO_TILES: [u8; 16] = [
 ];
 /// Bytes per patch vertex: the grid point (2 x `i16`) at 0, mask coordinates (4 x `snorm16`) at 4 and 12.
 pub const PATCH_STRIDE: u32 = 20;
+
+/// Dx9's patch layout with mask tiles (round RQ-DX9, spec RNDR-DX9-6: the twin of [`PATCH_LAYOUT`]).
+pub const PATCH_LAYOUT_DX9: [u8; 16] = [
+    0xf6, 0xcc, 0xff, 0x1f, 0x24, 0x35, 0x22, 0x87, 0xd7, 0xca, 0xf6, 0xb4, 0x77, 0x99, 0xfa, 0xc4,
+];
+/// Dx9's grid-only patch layout (the twin of [`PATCH_LAYOUT_NO_TILES`]).
+pub const PATCH_LAYOUT_NO_TILES_DX9: [u8; 16] = [
+    0x1b, 0xed, 0xdd, 0xdb, 0x2a, 0xad, 0x4d, 0xae, 0x76, 0x4a, 0x28, 0xe5, 0x4f, 0x18, 0x32, 0x63,
+];
+/// Bytes per Dx9 patch vertex: [`PATCH_STRIDE`]'s, then the height (`SHORT2N`) at 20.
+pub const PATCH_STRIDE_DX9: u32 = 24;
+
+/// A Dx9 patch input element at its place in the one interleaved stream (spec RNDR-DX9-6): DICE's Dx9 patch
+/// programs read the grid point (`TEXCOORD0`, `SHORT2`, stream 0), the height (`TEXCOORD1`, `SHORT2N`, stream 1:
+/// `y = h * 0.5 + 0.5`, then `* posScale + posOffset`) and the mask atlas coordinates (`TEXCOORD2..`, `SHORT4N`,
+/// stream 2, two masks each).
+fn patch_element_dx9(e: &Element) -> Option<Element> {
+    let offset = match (e.semantic, e.format) {
+        (0, 6) => 0,
+        (_, 9) => 20,
+        (k @ 2..=3, 10) => 4 + 8 * (k - 2),
+        _ => return None,
+    };
+    Some(Element { slot: 0, offset, ..*e })
+}
+
+/// A height field sample as Dx9's patch height stream holds it: the stored `u16` moved to `i16` (`v - 32768`), which
+/// the vertex shader's `SHORT2N` read and `* 0.5 + 0.5` take back to the Dx10 / 11 height map's `v / 65535` within
+/// 1 / 65,534 of the range.
+#[must_use]
+pub fn dx9_height(v: u16) -> i16 {
+    i16::from_le_bytes((v ^ 0x8000).to_le_bytes())
+}
 
 /// A patch shader of the `VisualTerrain`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -448,6 +481,7 @@ fn patch_element(semantic: u32) -> Option<Element> {
         slot: 0,
         offset,
         instance: 0,
+        usage: material::USAGE_TEXCOORD,
     })
 }
 
@@ -487,16 +521,26 @@ fn terrain_draw(
                     .is_some_and(|p| p.key_byte(0x30) == 0 && p.key_byte(0x34) == 0 && &p.layout() == layout)
             })
             .collect();
-        let lit: Vec<usize> = all
+        let mut lit: Vec<usize> = all
             .iter()
             .copied()
             .filter(|&k| db.programs.get(k).is_some_and(|p| p.key_byte(0x38) == 0))
             .collect();
-        lit.first().or(all.first()).copied()
+        if lit.is_empty() {
+            lit = all;
+        }
+        material::dx9_shadow_variant(db, &mut lit);
+        lit.first().copied()
+    };
+    let dx9 = db.api == 9;
+    let (with_tiles, no_tiles) = if dx9 {
+        (&PATCH_LAYOUT_DX9, &PATCH_LAYOUT_NO_TILES_DX9)
+    } else {
+        (&PATCH_LAYOUT, &PATCH_LAYOUT_NO_TILES)
     };
     let k = match on {
-        On::Patch(tiled) => (if tiled == 0 { main(&PATCH_LAYOUT_NO_TILES) } else { None })
-            .or_else(|| main(&PATCH_LAYOUT))
+        On::Patch(tiled) => (if tiled == 0 { main(no_tiles) } else { None })
+            .or_else(|| main(with_tiles))
             .ok_or_else(|| RenderError::Data(format!("{entry}: no main-pass program for the patch layout")))?,
         On::Strip => main(&STRIP_LAYOUT)
             .ok_or_else(|| RenderError::Data(format!("{entry}: no main-pass program for the strip layout")))?,
@@ -519,14 +563,13 @@ fn terrain_draw(
     let mut ps_named = query::block_constants(block, false);
     ps_named.extend(query::block_constants(db.param(ps.param), false));
     let elements: Vec<Element> = match on {
-        On::Patch(_) => material::vs_elements(&vs.tail)
+        On::Patch(_) if dx9 => db.elements(&vs.tail).iter().filter_map(patch_element_dx9).collect(),
+        On::Patch(_) => db
+            .elements(&vs.tail)
             .iter()
             .filter_map(|e| patch_element(e.semantic).filter(|p| p.format == e.format && e.instance == 0))
             .collect(),
-        On::Strip => material::vs_elements(&vs.tail)
-            .into_iter()
-            .filter(|e| e.slot == 0)
-            .collect(),
+        On::Strip => db.elements(&vs.tail).into_iter().filter(|e| e.slot == 0).collect(),
     };
     let state = RenderState::of(prog.state.0, prog.state.1);
     let ps_reflect = Arc::new(dxbc::reflect(&ps.code));
@@ -582,7 +625,11 @@ fn terrain_draw(
         ps_reflect,
         elements,
         vertex_offset: 0,
-        stride: if on == On::Strip { ROAD_STRIDE } else { PATCH_STRIDE },
+        stride: match on {
+            On::Strip => ROAD_STRIDE,
+            On::Patch(_) if dx9 => PATCH_STRIDE_DX9,
+            On::Patch(_) => PATCH_STRIDE,
+        },
         index_count: 0,
         first_index: 0,
         kind: 0,
@@ -597,8 +644,8 @@ fn terrain_draw(
         ps_extra: extra(ps_named),
         textures,
         vs_textures,
-        samplers: sampler_states(db.param(ps.param)),
-        vs_samplers: sampler_states(vblock),
+        samplers: db.samplers(db.param(ps.param)),
+        vs_samplers: db.samplers(vblock),
         class: material::draw_class(state.as_ref(), &ps.code),
         state,
         centre: None,
@@ -725,6 +772,8 @@ pub struct Terrain {
     /// (its strips in layer order; a strip has no centre, so blended strips keep that order, after the other blended
     /// draws).
     pub strips: Vec<Prepared>,
+    /// Drawn with a Dx9 database: patch vertices carry their height ([`PATCH_STRIDE_DX9`], round RQ-DX9).
+    pub dx9: bool,
 }
 
 impl Terrain {
@@ -806,6 +855,7 @@ impl Terrain {
             indices: Arc::new(idx.iter().flat_map(|v| v.to_le_bytes()).collect()),
             lods,
             strips,
+            dx9: db.api == 9,
         })
     }
 
@@ -835,7 +885,8 @@ impl Terrain {
         let (aw, ah) = (self.atlas_size[0] as f32, self.atlas_size[1] as f32);
         let span = tile.saturating_sub(2 * border) as f32;
         let snorm = |v: f32| ((v.clamp(-1.0, 1.0) * 32767.0).round() as i16).to_le_bytes();
-        let mut vb = Vec::with_capacity((q + 1) * (q + 1) * PATCH_STRIDE as usize);
+        let mut vb = Vec::with_capacity((q + 1) * (q + 1) * PATCH_STRIDE_DX9 as usize);
+        let size = self.hf.size as usize;
         for j in 0..=q {
             for i in 0..=q {
                 let gx = (px * q + i) as i16;
@@ -855,6 +906,14 @@ impl Terrain {
                     let v = ((row * tile + border) as f32 + (oz + fz) / k * span) / ah;
                     vb.extend(snorm(u));
                     vb.extend(snorm(v));
+                }
+                if self.dx9 {
+                    // the Dx9 height stream (RNDR-DX9-6): the sample under the grid point, edges clamped as the Dx11
+                    // height map's sampler clamps
+                    let (sx, sz) = ((px * q + i).min(size - 1), (pz * q + j).min(size - 1));
+                    let h = dx9_height(self.hf.raw.get(sz * size + sx).copied().unwrap_or(0));
+                    vb.extend(h.to_le_bytes());
+                    vb.extend(h.to_le_bytes());
                 }
             }
         }

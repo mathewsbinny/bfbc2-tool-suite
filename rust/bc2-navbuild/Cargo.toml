@@ -23,6 +23,9 @@ libm.workspace = true
 regex.workspace = true
 thiserror.workspace = true
 rayon.workspace = true
+# the bot measurement gate's plans, reports and baselines (botmeasure, round BOT-MEAS1)
+serde.workspace = true
+serde_json.workspace = true
 
 # the sectors' build date and clock as the Python's time.localtime() gives them (inputs::local_clock, round NK6)
 [target.'cfg(windows)'.dependencies]

@@ -1,0 +1,20 @@
+{
+  "about": "BOTM-GATE-2: the quick tier's plan, on the synthetic level `bfbc2 botmeasure fixture <folder>` writes (run with --root <folder>)",
+  "tolerance": {
+    "found_pct": 0.0,
+    "len_median_pct": 2.0,
+    "detour_median": 0.02,
+    "islands_ge25": 0,
+    "main_nodes_pct": 1.0,
+    "walkable_area_pct": 2.0,
+    "one_way_trap_nodes": 0
+  },
+  "levels": [
+    {
+      "name": "synthetic",
+      "points": {"config": "synthetic_config.json"},
+      "meshes": {"dice": "synthetic.hpd", "navkit": "synthetic.hpd"},
+      "reference": "dice"
+    }
+  ]
+}

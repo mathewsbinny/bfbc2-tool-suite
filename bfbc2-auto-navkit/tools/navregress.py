@@ -154,6 +154,8 @@ def build_bounds(root, lv):
     ref = reference_bounds(root, lv)
     if ref is not None and RECT_ON_DICE_LEVELS and not lv.lower().startswith('ons_'):
         return spawn_bounds(root, lv) or ref
+    if ref is None and not lv.lower().startswith('sp_'):
+        return None        # a multiplayer level keeps its sampling box (bc2_navbuild::inputs::spawn_rect_applies)
     return ref or spawn_bounds(root, lv)
 
 

@@ -4,7 +4,8 @@
 //!   `bc2_formats::shaderdb`, with this round's port of the merge (`merge`) and of `level_meshes`.
 //! - `bfbc2 renderqa` / `bfbc2 xdiff`: their command lines up to the drawing (the parsers and the errors before it); a
 //!   run that draws (Direct3D 11 through `shaderview.exe`, NumPy's measures, Pillow's sheets, `xenos_exec.py`'s
-//!   interpreter) is handed to the Python.
+//!   interpreter) is handed to the Python. A renderqa run with `--api dx9|dx10|dx11` (or `apicompare`) is drawn in Rust
+//!   on Direct3D 9Ex or 11 (`renderqa_native`, round RQ-DX9).
 
 // ports of Python functions kept in the reference's shape: its single-letter names, its long functions (argparse's
 // loop, Merger.add_donor, the subcommands' bodies), its tuples of records; extensions compared on names already
@@ -30,6 +31,9 @@ mod argp;
 )]
 mod merge;
 mod renderqa;
+// round RQ-DX9: `renderqa ... --api dx9|dx10|dx11` drawn in Rust (bc2_render::qa)
+#[cfg(windows)]
+mod renderqa_native;
 #[allow(
     clippy::indexing_slicing,
     clippy::cast_possible_truncation,

@@ -15,7 +15,7 @@ use regex::Regex;
 use super::{Body, Geometry, Grid, KIND_CONVEX, Samples, Stats};
 use crate::hulls::{self, Piece};
 use crate::inputs::{self, Root, ToolRun};
-use crate::ntpath::{self as os, Fail, Res, join, join2, navkit_error, raise};
+use crate::ntpath::{self as os, Fail, Res, join2, navkit_error, raise};
 use crate::offline::Field;
 use crate::pyjson::{self, Value};
 
@@ -386,15 +386,13 @@ pub fn level_geometry(
     Ok((geo, info))
 }
 
-/// `common_bases(root)`: `work\navkit\common\sp_common`, `mp_common`.
+/// `common_bases(root)`: `work\navkit\common\sp_common`, `mp_common`, then any add-on's shared bundles unpacked
+/// beside them ([`crate::inputs::common_dirs`]).
 ///
 /// # Errors
 /// A path the join refuses.
 pub fn common_bases(r: &Root) -> Res<Vec<String>> {
-    ["sp_common", "mp_common"]
-        .iter()
-        .map(|c| join(&r.work, &["navkit", "common", c]))
-        .collect()
+    inputs::common_dirs(&r.work, &["sp_common", "mp_common"])
 }
 
 /// A level's height field as the sampler reads it: the heights (`float32`), the size, min and cell.
