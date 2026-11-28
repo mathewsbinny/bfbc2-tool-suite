@@ -7144,3 +7144,134 @@ holds a top-level `generator` and `about`, and per file an optional `build` reco
   the October builds' baseline is the next gate run.
 - Vehicle path data, and the times against play (BOT0's live pass line: 90 % of bots at their first objective within
   1.5x the offline time).
+
+## NAV-MP1: the stock multiplayer levels rebuilt with the current NavKit, and the multiplayer build box (2026-11-28, branch `nav-mp1`)
+
+Offline builds (`bfbc2 navkit prepare` through the stock-MP prepare's combat-area box, `sample --offline`, `build`,
+`check`) of the stock MP levels into the round's folder, nothing installed; measured with `bfbc2 botmeasure` on each
+level XML's points (BOTM-PTS-1), October's builds (`work\navkit_offline\<lv>`) measured beside them by the same code.
+
+### The fix: KYG-RECT-1 on campaign levels only
+
+`bc2_navbuild::inputs::build_bounds` cut a level without DICE path data to its spawns' box grown by 25 m. That box is
+verified on the 13 campaign levels; DICE's multiplayer files run past it (ONS_MP_002 to x 434, the PC MP_002 spawns'
+box to x 201). With the cut, against without it (`spawn_rect_applies`: `sp_*` only):
+
+| level | routes found | main share % | walkable m2 | main island in the combat box m2 |
+|---|---|---|---|---|
+| mp_002sr | 42 / 42 -> 42 / 42 | 75.39 -> 68.71 | 36,837 -> 109,513 | 28,991 -> 35,747 |
+| mp_008 | 336 -> 342 / 366 | 78.37 -> 92.24 | 83,805 -> 204,718 | 65,061 -> 100,854 |
+| mp_012gr | 696 -> 696 / 784 | 95.51 -> 95.51 | 320,791 -> 378,694 | 290,526 -> 297,845 |
+| mp_009cq | 147 -> 147 / 150 | 77.47 -> 50.22 | 76,136 -> 155,402 | 60,615 -> 63,602 |
+
+(mp_009cq's share falls because the ground the box had left out is mostly closed building interiors, islands of
+their own; its main island grows.) The regression's 15 levels all have DICE path data (`reference_bounds` answers),
+so their builds do not reach the changed branch: the regression is unchanged by construction.
+
+### Checks
+
+- `inputs::tests::spawn_rectangle_on_campaign_levels_only`.
+
+### All multiplayer levels (2026-11-28): the baseline
+
+73 levels built offline and measured (`bfbc2 botmeasure`, the level XML's points; October's builds beside them where
+they exist), the baseline in BOTM-GATE-3's format with build records: `tests/botmeasure/navmp1_baseline.json` (86
+entries: the levels, the head-to-heads against DICE's Onslaught files, Vietnam Rush on its M-COMs). Levels the game
+only has in `Package` (the eight variants, Cold War, Heavy Metal, Oasis, Harvest Day, Vietnam, BF1943) are prepared
+from a Dist folder holding the variant's level bundle over its base level's (or, for an add-on, its common bundle's
+terrain), with the add-on's shared bundle (`mp2_common`, `nam_common`, `ww2_common`) unpacked beside sp_common and
+mp_common: `inputs::common_dirs` reads every unpack there, so their blueprints resolve (before: MP_001SDM's harbour
+objects had no collision). BFBC1's converted levels come from battlefield-opfor's installed module, read only.
+
+Against DICE: Valparaiso Rush (BFBC2 MP_002 on the stock-MP configuration's points) 80 / 80 routes at +4.8 % median
+length; Atacama Conquest (MP_005) 48 / 48 at +3.9 %; Atacama Rush (MP_005GR on its XML's points against ONS_MP_005GR)
+707 / 832 against DICE's 760 at +1.0 %; BFBC1 MP_BEACHHEAD_DAY1 walkable +0.4 %, main area +0.6 %, large islands -2.
+The campaign and Onslaught builds of the regression (same generator) against DICE: walkable area +2.5 to +6.8 %,
+SP_03 / SP_04 routes equal, ONS_MP_004 336 of DICE's 342.
+
+Read with care: air spawns (an alternate spawn 80-110 m above the ground: MP_012GR 9, MP_008 4, MP_008CQ 5,
+MP_SP_002GR 5) are failed routes until BOTM-AIR; SDM capture points are aerial team-base markers; Vietnam's M-COMs
+(`mp_objective_vietnam`) and BFBC1's Gold Rush crates are not read by BOTM-PTS-1 (Vietnam's `_mcom` entries measure
+the M-COMs); Coral Sea is an air map. The largest generator gap is NAV-JOINGAP (spawns and objectives resolved into
+3-20 node islands beside the main island; the October builds had the same islands but a main-island node nearest).
+Root causes per level: `_rounds/nav-mp1/results.json`, the spots for NAV-FEAT in `navfeat_spots.json`.
+| level | routes found | median m / detour | islands 25+ | main % | walkable m2 | build s / peak MB |
+|---|---|---|---|---|---|---|
+| bc1_harvest_day_cq | 232 / 232 | 239.4 / 1.203 | 9 | 96.93 | 865,464 | 45 / 2898 |
+| bc1_harvest_day_gr | 455 / 544 | 330.2 / 1.21 | 9 | 96.77 | 832,479 | 44 / 3027 |
+| bc1_harvest_day_sdm | 14 / 14 | 128.7 / 1.282 | 6 | 93.58 | 199,761 | 21 / 2070 |
+| bc1_harvest_day_sr | 32 / 32 | 156.0 / 1.32 | 6 | 93.57 | 192,920 | 20 / 1798 |
+| bc1_oasis_cq | 126 / 126 | 152.5 / 1.386 | 3 | 97.74 | 216,691 | 23 / 1695 |
+| bc1_oasis_gr | 740 / 740 | 418.6 / 1.226 | 4 | 98.11 | 945,746 | 39 / 2569 |
+| bc1_oasis_sdm | 21 / 21 | 136.1 / 1.342 | 2 | 98.14 | 137,118 | 20 / 1496 |
+| bc1_oasis_sr | 38 / 38 | 158.4 / 1.319 | 3 | 94.41 | 165,262 | 20 / 1586 |
+| coral_sea | 0 / 12 | - | 34 | 12.62 | 179,750 | 23 / 3946 |
+| guadal_canal | 67 / 145 | 299.6 / 1.284 | 12 | 87.12 | 237,082 | 24 / 1753 |
+| iwo_jima_s | 95 / 160 | 264.4 / 1.308 | 10 | 91.23 | 182,840 | 20 / 1725 |
+| mp_001 | 264 -> 264 / 268 | 219.1 / 1.276 | 11 | 95.2 | 280,685 | 33 / 2364 |
+| mp_001sdm | 0 / 170 | - | 10 | 91.89 | 116,845 | 23 / 2251 |
+| mp_001sr | 32 -> 32 / 32 | 106.9 / 1.401 | 10 | 92.47 | 110,313 | 21 / 2253 |
+| mp_002 | 1070 -> 1100 / 1110 | 367.8 / 1.267 | 9 | 88.76 | 362,245 | 28 / 1963 |
+| mp_002sr | 0 -> 42 / 42 | 162.7 / 1.436 | 7 | 68.71 | 109,513 | 21 / 1437 |
+| mp_003 | 138 -> 144 / 150 | 212.5 / 1.333 | 8 | 68.49 | 158,824 | 25 / 1451 |
+| mp_003sr | 40 / 40 | 120.3 / 1.601 | 8 | 81.4 | 101,750 | 16 / 1175 |
+| mp_004 | 342 -> 342 / 342 | 325.4 / 1.379 | 6 | 95.35 | 209,132 | 32 / 1382 |
+| mp_004sdm | 18 -> 18 / 19 | 83.5 / 1.361 | 8 | 60.82 | 64,621 | 15 / 770 |
+| mp_005 | 102 -> 108 / 123 | 228.6 / 1.186 | 7 | 94.75 | 638,881 | 48 / 3878 |
+| mp_005gr | 707 / 832 | 304.3 / 1.269 | 6 | 94.55 | 676,654 | 42 / 3906 |
+| mp_005sr | 46 -> 44 / 46 | 106.7 / 1.341 | 4 | 95.27 | 177,723 | 26 / 3703 |
+| mp_006 | 1030 -> 1010 / 1040 | 350.8 / 1.32 | 10 | 94.4 | 651,290 | 43 / 3098 |
+| mp_006cq | 186 -> 186 / 195 | 136.1 / 1.225 | 9 | 93.64 | 256,390 | 28 / 2722 |
+| mp_006sdm | 29 -> 29 / 150 | 107.0 / 1.335 | 9 | 92.08 | 149,358 | 21 / 2599 |
+| mp_007 | 147 -> 147 / 147 | 168.7 / 1.263 | 14 | 84.57 | 121,402 | 18 / 1295 |
+| mp_007gr | 282 / 282 | 163.4 / 1.385 | 12 | 86.05 | 114,821 | 21 / 1238 |
+| mp_007sdm | 19 -> 19 / 19 | 95.8 / 1.227 | 12 | 82.68 | 89,733 | 16 / 1074 |
+| mp_008 | 342 -> 342 / 366 | 186.5 / 1.379 | 5 | 92.24 | 204,718 | 24 / 1825 |
+| mp_008cq | 296 / 320 | 149.4 / 1.254 | 6 | 91.95 | 207,514 | 23 / 1786 |
+| mp_008sdm | 29 / 29 | 116.5 / 1.214 | 5 | 80.89 | 106,143 | 18 / 1312 |
+| mp_009cq | 144 -> 147 / 150 | 153.5 / 1.195 | 19 | 50.22 | 155,402 | 22 / 1904 |
+| mp_009gr | 1360 -> 1350 / 1400 | 329.9 / 1.271 | 27 | 64.04 | 335,849 | 29 / 2224 |
+| mp_009sdm | - | - | 11 | 67.89 | 117,166 | 20 / 1641 |
+| mp_009sr | 44 / 44 | 81.0 / 1.38 | 4 | 90.53 | 152,866 | 22 / 1742 |
+| mp_012cq | 195 / 195 | 315.8 / 1.231 | 6 | 95.28 | 378,853 | 33 / 2174 |
+| mp_012gr | 696 -> 696 / 784 | 326.3 / 1.345 | 6 | 95.51 | 378,694 | 29 / 2180 |
+| mp_012sr | 50 -> 50 / 50 | 188.1 / 1.367 | 2 | 94.96 | 118,262 | 20 / 1655 |
+| mp_beachhead_day1 | - | - | 18 | 88.07 | 499,911 | 25 / 2080 |
+| mp_beachhead_day2 | 32 / 33 | 193.0 / 1.627 | 15 | 86.72 | 269,863 | 20 / 1936 |
+| mp_harbour_day1 | - | - | 13 | 93.09 | 325,098 | 21 / 1670 |
+| mp_harbour_day2 | 0 / 84 | - | 19 | 71.44 | 196,517 | 19 / 1417 |
+| mp_ignition_day1 | - | - | 22 | 94.79 | 933,434 | 27 / 2307 |
+| mp_ignition_day2 | - | - | 10 | 91.49 | 226,845 | 23 / 1662 |
+| mp_monastery_day1 | - | - | 20 | 89.11 | 714,876 | 39 / 2379 |
+| mp_monastery_day2 | - | - | 11 | 85.45 | 137,540 | 17 / 1204 |
+| mp_sp_002gr | 318 / 348 | 168.4 / 1.529 | 6 | 94.36 | 162,161 | 24 / 2807 |
+| mp_sp_002sdm | 0 / 24 | - | 5 | 93.88 | 85,050 | 20 / 2467 |
+| mp_sp_002sr | 40 / 42 | 92.4 / 1.281 | 5 | 93.99 | 115,007 | 23 / 2540 |
+| mp_sp_005cq | 186 / 189 | 527.8 / 1.164 | 28 | 95.49 | 918,038 | 50 / 3377 |
+| mp_sp_005sdm | 18 / 18 | 123.4 / 1.39 | 3 | 97.42 | 112,190 | 21 / 2622 |
+| nam_mp_002cq | 168 / 171 | 341.6 / 1.391 | 8 | 92.65 | 246,040 | 23 / 1929 |
+| nam_mp_002r | 146 / 365 | 218.1 / 1.381 | 9 | 93.39 | 253,946 | 22 / 1893 |
+| nam_mp_002sdm | - | - | 7 | 91.89 | 140,639 | 19 / 1524 |
+| nam_mp_002sr | 0 / 58 | - | 6 | 92.65 | 190,323 | 23 / 1908 |
+| nam_mp_003cq | 171 / 174 | 176.8 / 1.248 | 24 | 77.45 | 195,003 | 23 / 1377 |
+| nam_mp_003r | - | - | 27 | 77.76 | 267,838 | 25 / 1823 |
+| nam_mp_003sdm | - | - | 13 | 78.52 | 112,428 | 15 / 1136 |
+| nam_mp_003sr | 32 / 68 | 173.6 / 1.399 | 12 | 87.74 | 142,734 | 15 / 1480 |
+| nam_mp_005cq | 150 / 213 | 164.1 / 1.264 | 17 | 40.8 | 113,932 | 16 / 1279 |
+| nam_mp_005r | 0 / 265 | - | 19 | 40.31 | 121,388 | 16 / 1325 |
+| nam_mp_005sdm | - | - | 11 | 29.66 | 80,348 | 14 / 970 |
+| nam_mp_005sr | 0 / 76 | - | 11 | 29.51 | 76,871 | 14 / 874 |
+| nam_mp_006cq | 82 / 171 | 147.0 / 1.251 | 5 | 54.26 | 365,216 | 20 / 1832 |
+| nam_mp_006r | 80 / 310 | 204.3 / 1.142 | 4 | 53.8 | 309,518 | 18 / 1976 |
+| nam_mp_006sdm | 0 / 23 | - | 4 | 50.13 | 219,954 | 15 / 1761 |
+| nam_mp_006sr | 0 / 72 | - | 4 | 50.53 | 163,127 | 16 / 1591 |
+| nam_mp_007cq | 168 / 180 | 244.9 / 1.202 | 2 | 98.37 | 278,477 | 16 / 1738 |
+| nam_mp_007r | 59 / 300 | 187.4 / 1.196 | 1 | 98.8 | 235,226 | 15 / 1792 |
+| nam_mp_007sdm | - | - | 1 | 98.67 | 179,091 | 15 / 1682 |
+| nam_mp_007sr | 0 / 60 | - | 1 | 97.93 | 182,151 | 17 / 1562 |
+| wake_island_s | 100 / 160 | 412.7 / 1.314 | 5 | 92.91 | 214,119 | 24 / 2637 |
+
+Build times are the offline sampler plus the build on this PC (4 cargo jobs' build, the tools' release build); peak
+RAM the largest working set of the round's processes in a step.
+
+- clippy `--all-targets -D warnings` on bc2-navbuild and bc2-cli clean; `cargo test -p bc2-navbuild --lib` 124 passed; cargo fmt; `spec/trace.py --emit` / `--check` 1,694 rules; `tasks/build.py --check`.

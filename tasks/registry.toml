@@ -1421,6 +1421,19 @@ body = "A capability matrix (the retired BF1943 bot module, Project Phoenix, BFB
 source = "the user, 2026-11-28 (priority ruling)"
 
 [[task]]
+id = "botm-air"
+code = "BOTM-AIR"
+title = "botmeasure: air spawns excluded from the ground routes"
+lane = "later"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "gate"]
+raised = "2026-11-28"
+parent = "bot-meas1"
+body = "Round NAV-MP1: some AlternateSpawnEntityData stand 80-110 m above the ground under them (MP_012GR 9 spawns at y 147-150 over ground at 41-44; MP_008 4 at y 257-268 over 179-186): air spawns, not ground spawns. Their routes ('no route node within 15 m of the start point': 72 and 24) are counted as path-data failures today. Proposed BOTM-PTS rule: a spawn more than 20 m above the highest walkable cell or terrain under it (within 2 m in plan), or one flagged as an air / parachute spawn in its data, is an air spawn, reported apart and left out of the ground routes. NAV-MP1's baseline records them in its about text until the rule lands."
+source = "NAV-MP1 diagnosis (2026-11-28)"
+
+[[task]]
 id = "bots-breach"
 code = "BOTS-BREACH"
 title = "Breach links through destruction"
@@ -3438,6 +3451,36 @@ source = "KB1 contradiction K15"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (K15) and chat, 2026-11-28", choice = "Yes: bots on every Vietnam map (NavKit builds and stock-MP AI layers for them)", note = "Vietnam's maps also get bots and restoration to playability" },
 ]
+
+[[task]]
+id = "nav-joingap"
+code = "NAV-JOINGAP"
+title = "Spawns and objectives resolved into 3-20 node islands beside the main island (small detailed areas, since KYG-NODE-7 placement)"
+lane = "later"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "navkit", "generator"]
+raised = "2026-11-28"
+parent = "nav-mp1"
+body = "Round NAV-MP1: a soldier spawn stands beside a small detailed (0.2 m) area of about 26-30 cells (0-1 portals) that forms its own 3-20 node route island 0.1-0.5 m from the main island at the same height, typically ground rising onto an object (y range about 2 m). The island is anchored by the spawn, so the shadow-island rule keeps it, and since round NKS-deep B (DICE's node placement, KYG-NODE-7) one of its nodes is the spawn's nearest node, so the spawn joins the island and none of its routes is found. October's builds had the same areas and islands (MP_006 area 0x403/160, 26 cells, a 3-node island) but their nearest node was a main-island node. Spots (spawn positions): MP_009GR (123.6, 67.6, -85.8), (118.3, 67.7, -81.8), (123.2, 67.6, -82.3) sector 0x705 area 87 against main area 86, (160.2, 75.7, -97.0); MP_009CQ (-30.5, 78.4, 20.5); MP_012GR (-104.0, 9.0, -265.2), (-83.6, 9.0, -259.4) detailed sector (2, 3); MP_006 (-53.7, 62.7, -48.9), (-57.7, 62.7, -48.5) sector 0x403 area 163 against 162; MP_005SR (-61.3, 62.0, 117.0) 20 nodes; MP_004SDM (-106.6, 99.2, 180.2); MP_005GR spawns (-210.0, 65.7, 92.3), (-2.4, 65.2, 322.2), (225.1, 67.9, 490.7) and an M-COM (176.8, 68.5, 467.5), where DICE's ONS_MP_005GR file joins 3 of the 4 to its main island (MP_005GR 707 of 832 routes against DICE's 760 on the same points, the length +1 %). Lost spawn routes: MP_009GR 50, MP_012GR 16, MP_006 6 (99.04 -> 97.12 %), MP_005SR 1 spawn (100 -> 95.65 %). To decide: why the area has no portal to its same-height neighbour (navboundary at the spots) and what DICE does; candidate fixes: the shadow rule lets a spawn anchor protect an island only when the spawn's own ground is on it, or the join is made across the shared boundary. DQ5 ranks node placement first for the runtime (its resolver takes the first node in list order), so the game may resolve these spawns into the islands too."
+source = "NAV-MP1 diagnosis (2026-11-28), _rounds/nav-mp1/navfeat_spots.json"
+
+[[task]]
+id = "nav-mp1"
+code = "NAV-MP1"
+title = "NavKit path data rebuilt for every multiplayer level with the current generator, SectorOffsets, and the baseline"
+lane = "run"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "navkit"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "nav-mp1"
+parent = "bot0"
+benchmarks = ["NAV-MP1"]
+spec = ["KYG-RECT-1"]
+body = "BOT0's round plan item 3, widened: the stock MP levels (then the package-only variants, the BFBC1 maps, Vietnam, BF1943) rebuilt offline, their Infantry SectorOffsets partitions made from the builds' own sector ids (as stockmp does), measured with bfbc2 botmeasure and kept as a BOTM-GATE-3 baseline; root causes of every cut-off spawn and island; generator fix: a multiplayer level without DICE data keeps its combat-area box (KYG-RECT-1 on campaign levels only)"
+source = "BOT0 report, round plan item 3 (2026-11-28)"
 
 [[task]]
 id = "nav-obstacle"

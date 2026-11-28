@@ -301,6 +301,16 @@ def level_names(pr: Project) -> list[tuple[str, bool]]:
     return [(lv, pr.dice_pathdata(lv) is not None) for lv in pr.level_dirs()]
 
 
+def common_extra(work: str) -> list[str]:
+    """An add-on's shared bundles unpacked beside sp_common and mp_common in work\\navkit\\common (mp1_common,
+    mp2_common, nam_common, ...: a folder with an fbrb.manifest), by name (bc2_navbuild::inputs::common_dirs)."""
+    base = os.path.join(work, 'navkit', 'common')
+    if not os.path.isdir(base):
+        return []
+    return [os.path.join(base, d) for d in sorted(os.listdir(base))
+            if d.lower() not in ('sp_common', 'mp_common') and os.path.isfile(os.path.join(base, d, 'fbrb.manifest'))]
+
+
 def prepare(pr: Project, lv: str, log: Log = print, box: list[float] | None = None,
             y: list[float] | None = None) -> None:
     import levelobjects
@@ -310,6 +320,7 @@ def prepare(pr: Project, lv: str, log: Log = print, box: list[float] | None = No
         dest = os.path.join(pr.work, 'navkit', 'common', c)
         pr.unpack(os.path.join(pr.game, 'Dist', 'win32', 'levels', c, 'level-00.fbrb'), dest, log)
         common.append(dest)
+    common += common_extra(pr.work)
     L = pr.level_work(lv)
     pr.unpack(os.path.join(pr.level_dirs()[lv], 'level-00.fbrb'), os.path.join(L, 'dist'), log)
     pkg = os.path.join(pr.game, 'Package', 'levels', os.path.basename(pr.level_dirs()[lv]), 'level-00.fbrb')
@@ -508,7 +519,7 @@ def detailed_sectors(pr: Project, lv: str) -> list[tuple[int, ...]]:
     c = atomicio.read_json(cache, {})           # a damaged cache is a miss (C6)
     if isinstance(c, dict) and c.get('key') == key and isinstance(c.get('sectors'), list):
         return [tuple(x) for x in c['sectors']]
-    common = [os.path.join(pr.work, 'navkit', 'common', c) for c in ('mp_common', 'sp_common')]
+    common = [os.path.join(pr.work, 'navkit', 'common', c) for c in ('mp_common', 'sp_common')] + common_extra(pr.work)
     chosen, why = detailed.choose(pr.level_work(lv), common, sp, s['xoff'], s['zoff'])
     atomicio.write_json(cache, {'key': key, 'sectors': chosen, 'why': why})
     return [tuple(x) for x in chosen]       # as the cached answer gives them

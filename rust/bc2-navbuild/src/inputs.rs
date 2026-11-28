@@ -475,10 +475,7 @@ fn detailed_sectors(r: &Root, lv: &str, s: &Value) -> Res<Vec<(i64, i64)>> {
             })
             .collect();
     }
-    let common: Vec<String> = ["mp_common", "sp_common"]
-        .iter()
-        .map(|c| join(&r.work, &["navkit", "common", c]))
-        .collect::<Res<_>>()?;
+    let common = common_dirs(&r.work, &["mp_common", "sp_common"])?;
     let flag = flagged_sectors(&r.level_work(lv)?, &common, xoff, zoff)?;
     let stacked: BTreeSet<(i64, i64)> = match &sp {
         Some(p) => stacked_columns(p, xoff, zoff)?
@@ -950,14 +947,51 @@ pub const ALTERNATE_SPAWN: &str = "AlternateSpawnEntityData";
 pub const RECT_ON_DICE_LEVELS: bool = false;
 
 /// `navregress.build_bounds(root, lv)`: the extent a build keeps - DICE's ([`reference_bounds`]) on a level with DICE
-/// path data (the spawns' rectangle instead on a campaign level with [`RECT_ON_DICE_LEVELS`]), else the spawns'
-/// rectangle ([`spawn_bounds`]), else `None`.
+/// path data (the spawns' rectangle instead on a campaign level with [`RECT_ON_DICE_LEVELS`]), else on a campaign
+/// level the spawns' rectangle ([`spawn_bounds`], [`spawn_rect_applies`]), else `None` (the sampling box).
 pub fn build_bounds(r: &Root, lv: &str) -> Res<Option<[f64; 4]>> {
     match reference_bounds(r, lv)? {
         Some(b) if !RECT_ON_DICE_LEVELS || lv.to_lowercase().starts_with("ons_") => Ok(Some(b)),
         Some(b) => Ok(spawn_bounds(r, lv)?.or(Some(b))),
-        None => spawn_bounds(r, lv),
+        None if spawn_rect_applies(lv) => spawn_bounds(r, lv),
+        None => Ok(None),
     }
+}
+
+/// The shared bundles' unpacks a level's objects resolve through, `work\navkit\common\<name>`: `first` in its order
+/// (BFBC2's `sp_common` and `mp_common`, which prepare unpacks), then every other unpack there (a folder holding an
+/// `fbrb.manifest`) by name - the add-on content's shared bundles (`mp1_common`, `mp2_common`, `nam_common`, ...)
+/// that a level of an add-on needs, unpacked beside them by the caller (round NAV-MP1: Cold War, Heavy Metal, the
+/// BFBC1 maps, Vietnam). With only the two, the list is the two, as before.
+///
+/// # Errors
+/// A path the join refuses.
+pub fn common_dirs(work: &str, first: &[&str]) -> Res<Vec<String>> {
+    let mut out: Vec<String> = first
+        .iter()
+        .map(|c| join(work, &["navkit", "common", c]))
+        .collect::<Res<_>>()?;
+    let base = PathBuf::from(join(work, &["navkit", "common"])?);
+    for p in sorted_dir(&base) {
+        let name = p
+            .file_name()
+            .map_or_else(String::new, |n| n.to_string_lossy().to_lowercase());
+        if p.join("fbrb.manifest").is_file() && !first.iter().any(|f| f.eq_ignore_ascii_case(&name)) {
+            out.push(p.to_string_lossy().into_owned());
+        }
+    }
+    Ok(out)
+}
+
+/// Whether a level without DICE path data is bounded by the spawns' rectangle (KYG-RECT-1, verified on the 13
+/// campaign levels): a campaign level (`sp_*`) only. A multiplayer level keeps its whole sampling box (its combat
+/// areas + 50 m: the stock-MP prepare's box; round NAV-MP1). DICE's multiplayer path data reaches well past the spawns
+/// (`ONS_MP_002` x -103..434 against the PC `MP_002` spawns' rectangle x -131..201), and on the stock MP maps the
+/// rectangle cut walkable ground inside the combat areas off the main network (`MP_008`: the main island inside the
+/// combat box 101,729 m2 in October's build, 65,061 with the rectangle).
+#[must_use]
+pub fn spawn_rect_applies(lv: &str) -> bool {
+    lv.to_lowercase().starts_with("sp_")
 }
 
 /// `navregress.area_orders_of` for a level prepared before `area_orders.json` existed: `levelobjects.area_orders` of
@@ -1338,4 +1372,18 @@ fn local_now() -> (u32, u32, u32, u32, u32, u32) {
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
     let y = yoe + era * 400 + i64::from(m <= 2);
     (y as u32, m as u32, d as u32, rem / 3600, rem % 3600 / 60, rem % 60)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::spawn_rect_applies;
+
+    #[test]
+    fn spawn_rectangle_on_campaign_levels_only() {
+        assert!(spawn_rect_applies("sp_004_b"));
+        assert!(spawn_rect_applies("SP_01"));
+        for lv in ["mp_002sr", "MP_008", "ons_mp_002", "nam_mp_002"] {
+            assert!(!spawn_rect_applies(lv), "{lv}");
+        }
+    }
 }

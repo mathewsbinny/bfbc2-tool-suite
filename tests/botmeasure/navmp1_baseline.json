@@ -1,0 +1,4947 @@
+{
+  "about": "NAV-MP1 (2026-11-28): the NavKit baseline of every multiplayer level (BFBC2 stock and package-only, Cold War, Heavy Metal, Oasis, Harvest Day, Vietnam, BFBC1 converted, BF1943 converted), rebuilt offline with the current generator; points from each level XML (BOTM-PTS-1). Valparaiso Rush, Atacama Conquest and Atacama Rush also against DICE's Onslaught files of the same world, BFBC1 against its converted DICE files. Read with care: (1) air spawns (an AlternateSpawn more than 20 m above the ground under it: MP_012GR 9, MP_008 4, MP_008CQ 5, MP_SP_002GR 5) count as failed \"no route node within 15 m of the start point\" routes until BOTM-AIR excludes them from the ground routes; (2) SDM levels' capture points are aerial team-base markers, not objectives (0 % there is not path data); (3) Vietnam Rush / SR M-COMs are mp_objective_vietnam, which BOTM-PTS-1 does not read: the *_mcom entries measure them; (4) BFBC1 Gold Rush crates are not read either (0 objectives); (5) Coral Sea is an air map (ships, no ground route between them).",
+  "format": "bfbc2-botmeasure",
+  "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+  "levels": {
+    "bc1_harvest_day_cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 45.0,
+            "counts": {
+              "areas": 8808,
+              "build_seconds": 36,
+              "closed_interiors": 13,
+              "detailed_sectors": 55,
+              "edges": 78684,
+              "ladder_only_areas": 105,
+              "ladders": 32,
+              "nodes": 19285,
+              "prepare_seconds": 10,
+              "sample_seconds": 9,
+              "sectors": 96,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 11067016,
+            "peak_ram_mb": 2898.0
+          },
+          "cells_0p8": 1352289,
+          "edges": 78684,
+          "file": "bc1_harvest_day_cq/pathdata.hpd",
+          "islands": 35,
+          "islands_ge25": 9,
+          "main_area_m2": 863246,
+          "main_nodes_pct": 96.93,
+          "nodes": 19285,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 18693,
+          "sha1": "91c177a085bdceef",
+          "spawn_to_objective": {
+            "detour_median": 1.203,
+            "fail_reasons": {},
+            "found": 232,
+            "found_pct": 100.0,
+            "len_median_m": 239.4,
+            "pairs": 232,
+            "run_s_max": 214.0,
+            "run_s_median": 68.4,
+            "sprint_s_median": 38.0
+          },
+          "walkable_area_m2": 865464
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 4,
+        "pairs": 232,
+        "source": "level.xml",
+        "spawns": 58
+      }
+    },
+    "bc1_harvest_day_gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 44.0,
+            "counts": {
+              "areas": 8966,
+              "build_seconds": 35,
+              "closed_interiors": 13,
+              "detailed_sectors": 54,
+              "edges": 77184,
+              "ladder_only_areas": 105,
+              "ladders": 32,
+              "nodes": 19148,
+              "prepare_seconds": 12,
+              "sample_seconds": 9,
+              "sectors": 96,
+              "unreachable_upper_floors": 13
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 11206752,
+            "peak_ram_mb": 3027.0
+          },
+          "cells_0p8": 1300749,
+          "edges": 77184,
+          "file": "bc1_harvest_day_gr/pathdata.hpd",
+          "islands": 39,
+          "islands_ge25": 9,
+          "main_area_m2": 830132,
+          "main_nodes_pct": 96.77,
+          "nodes": 19148,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 18529,
+          "sha1": "ad1ec6a9dad0aba7",
+          "spawn_to_objective": {
+            "detour_median": 1.21,
+            "fail_reasons": {
+              "the points are on different islands": 89
+            },
+            "found": 455,
+            "found_pct": 83.64,
+            "len_median_m": 330.2,
+            "pairs": 544,
+            "run_s_max": 317.0,
+            "run_s_median": 94.4,
+            "sprint_s_median": 52.4
+          },
+          "walkable_area_m2": 832479
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 8,
+        "pairs": 544,
+        "source": "level.xml",
+        "spawns": 68
+      }
+    },
+    "bc1_harvest_day_sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 4354,
+              "build_seconds": 14,
+              "closed_interiors": 6,
+              "detailed_sectors": 16,
+              "edges": 25994,
+              "ladder_only_areas": 70,
+              "ladders": 32,
+              "nodes": 7295,
+              "prepare_seconds": 10,
+              "sample_seconds": 7,
+              "sectors": 25,
+              "unreachable_upper_floors": 7
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5577692,
+            "peak_ram_mb": 2070.0
+          },
+          "cells_0p8": 312127,
+          "edges": 25994,
+          "file": "bc1_harvest_day_sdm/pathdata.hpd",
+          "islands": 23,
+          "islands_ge25": 6,
+          "main_area_m2": 198161,
+          "main_nodes_pct": 93.58,
+          "nodes": 7295,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6827,
+          "sha1": "c6ddbf1539636ae4",
+          "spawn_to_objective": {
+            "detour_median": 1.282,
+            "fail_reasons": {},
+            "found": 14,
+            "found_pct": 100.0,
+            "len_median_m": 128.7,
+            "pairs": 14,
+            "run_s_max": 68.8,
+            "run_s_median": 36.8,
+            "sprint_s_median": 20.4
+          },
+          "walkable_area_m2": 199761
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 14,
+        "source": "level.xml",
+        "spawns": 14
+      }
+    },
+    "bc1_harvest_day_sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 4190,
+              "build_seconds": 13,
+              "closed_interiors": 6,
+              "detailed_sectors": 15,
+              "edges": 25222,
+              "ladder_only_areas": 70,
+              "ladders": 32,
+              "nodes": 7107,
+              "prepare_seconds": 10,
+              "sample_seconds": 7,
+              "sectors": 25,
+              "unreachable_upper_floors": 7
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5414672,
+            "peak_ram_mb": 1798.0
+          },
+          "cells_0p8": 301439,
+          "edges": 25222,
+          "file": "bc1_harvest_day_sr/pathdata.hpd",
+          "islands": 20,
+          "islands_ge25": 6,
+          "main_area_m2": 191326,
+          "main_nodes_pct": 93.57,
+          "nodes": 7107,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6650,
+          "sha1": "11bc3ceb73a6bb58",
+          "spawn_to_objective": {
+            "detour_median": 1.32,
+            "fail_reasons": {},
+            "found": 32,
+            "found_pct": 100.0,
+            "len_median_m": 156.0,
+            "pairs": 32,
+            "run_s_max": 63.7,
+            "run_s_median": 44.6,
+            "sprint_s_median": 24.8
+          },
+          "walkable_area_m2": 192920
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 32,
+        "source": "level.xml",
+        "spawns": 16
+      }
+    },
+    "bc1_oasis_cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 7788,
+              "build_seconds": 16,
+              "closed_interiors": 28,
+              "detailed_sectors": 15,
+              "edges": 34008,
+              "ladder_only_areas": 1162,
+              "ladders": 148,
+              "nodes": 10868,
+              "prepare_seconds": 10,
+              "sample_seconds": 7,
+              "sectors": 30,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6931476,
+            "peak_ram_mb": 1695.0
+          },
+          "cells_0p8": 338581,
+          "edges": 34008,
+          "file": "bc1_oasis_cq/pathdata.hpd",
+          "islands": 39,
+          "islands_ge25": 3,
+          "main_area_m2": 214553,
+          "main_nodes_pct": 97.74,
+          "nodes": 10868,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 10622,
+          "sha1": "6d40ce41356c1508",
+          "spawn_to_objective": {
+            "detour_median": 1.386,
+            "fail_reasons": {},
+            "found": 126,
+            "found_pct": 100.0,
+            "len_median_m": 152.5,
+            "pairs": 126,
+            "run_s_max": 104.9,
+            "run_s_median": 43.6,
+            "sprint_s_median": 24.2
+          },
+          "walkable_area_m2": 216691
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 126,
+        "source": "level.xml",
+        "spawns": 42
+      }
+    },
+    "bc1_oasis_gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 39.0,
+            "counts": {
+              "areas": 13539,
+              "build_seconds": 29,
+              "closed_interiors": 85,
+              "detailed_sectors": 42,
+              "edges": 91788,
+              "ladder_only_areas": 1423,
+              "ladders": 150,
+              "nodes": 25086,
+              "prepare_seconds": 11,
+              "sample_seconds": 10,
+              "sectors": 126,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 14527340,
+            "peak_ram_mb": 2569.0
+          },
+          "cells_0p8": 1477729,
+          "edges": 91788,
+          "file": "bc1_oasis_gr/pathdata.hpd",
+          "islands": 105,
+          "islands_ge25": 4,
+          "main_area_m2": 940828,
+          "main_nodes_pct": 98.11,
+          "nodes": 25086,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 24613,
+          "sha1": "9f24f9d75b6b6965",
+          "spawn_to_objective": {
+            "detour_median": 1.226,
+            "fail_reasons": {},
+            "found": 740,
+            "found_pct": 100.0,
+            "len_median_m": 418.6,
+            "pairs": 740,
+            "run_s_max": 300.4,
+            "run_s_median": 119.6,
+            "sprint_s_median": 66.4
+          },
+          "walkable_area_m2": 945746
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 740,
+        "source": "level.xml",
+        "spawns": 74
+      }
+    },
+    "bc1_oasis_sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 6337,
+              "build_seconds": 13,
+              "closed_interiors": 21,
+              "detailed_sectors": 12,
+              "edges": 24656,
+              "ladder_only_areas": 923,
+              "ladders": 148,
+              "nodes": 8265,
+              "prepare_seconds": 10,
+              "sample_seconds": 7,
+              "sectors": 20,
+              "unreachable_upper_floors": 1
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5462564,
+            "peak_ram_mb": 1496.0
+          },
+          "cells_0p8": 214248,
+          "edges": 24656,
+          "file": "bc1_oasis_sdm/pathdata.hpd",
+          "islands": 30,
+          "islands_ge25": 2,
+          "main_area_m2": 136030,
+          "main_nodes_pct": 98.14,
+          "nodes": 8265,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8111,
+          "sha1": "7979167a709c1eb7",
+          "spawn_to_objective": {
+            "detour_median": 1.342,
+            "fail_reasons": {},
+            "found": 21,
+            "found_pct": 100.0,
+            "len_median_m": 136.1,
+            "pairs": 21,
+            "run_s_max": 52.0,
+            "run_s_median": 38.9,
+            "sprint_s_median": 21.6
+          },
+          "walkable_area_m2": 137118
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 21,
+        "source": "level.xml",
+        "spawns": 21
+      }
+    },
+    "bc1_oasis_sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 7496,
+              "build_seconds": 13,
+              "closed_interiors": 28,
+              "detailed_sectors": 14,
+              "edges": 29978,
+              "ladder_only_areas": 1149,
+              "ladders": 148,
+              "nodes": 9957,
+              "prepare_seconds": 10,
+              "sample_seconds": 7,
+              "sectors": 24,
+              "unreachable_upper_floors": 1
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6540780,
+            "peak_ram_mb": 1586.0
+          },
+          "cells_0p8": 258223,
+          "edges": 29978,
+          "file": "bc1_oasis_sr/pathdata.hpd",
+          "islands": 37,
+          "islands_ge25": 3,
+          "main_area_m2": 137868,
+          "main_nodes_pct": 94.41,
+          "nodes": 9957,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 9400,
+          "sha1": "020c553ac1312191",
+          "spawn_to_objective": {
+            "detour_median": 1.319,
+            "fail_reasons": {},
+            "found": 38,
+            "found_pct": 100.0,
+            "len_median_m": 158.4,
+            "pairs": 38,
+            "run_s_max": 80.8,
+            "run_s_median": 45.3,
+            "sprint_s_median": 25.1
+          },
+          "walkable_area_m2": 165262
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 38,
+        "source": "level.xml",
+        "spawns": 19
+      }
+    },
+    "coral_sea": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 5065,
+              "build_seconds": 15,
+              "closed_interiors": 119,
+              "detailed_sectors": 59,
+              "edges": 26024,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 9123,
+              "prepare_seconds": 13,
+              "sample_seconds": 8,
+              "sectors": 106,
+              "unreachable_upper_floors": 20
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 7301004,
+            "peak_ram_mb": 3946.0
+          },
+          "cells_0p8": 280860,
+          "edges": 26024,
+          "file": "coral_sea/pathdata.hpd",
+          "islands": 181,
+          "islands_ge25": 34,
+          "main_area_m2": 24239,
+          "main_nodes_pct": 12.62,
+          "nodes": 9123,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 36,
+          "sha1": "1f8cf769f9447edf",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "the points are on different islands": 12
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 12
+          },
+          "walkable_area_m2": 179750
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 12,
+        "source": "level.xml",
+        "spawns": 12
+      }
+    },
+    "guadal_canal": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 24.0,
+            "counts": {
+              "areas": 5521,
+              "build_seconds": 17,
+              "closed_interiors": 51,
+              "detailed_sectors": 33,
+              "edges": 37846,
+              "ladder_only_areas": 56,
+              "ladders": 16,
+              "nodes": 12611,
+              "prepare_seconds": 26,
+              "sample_seconds": 7,
+              "sectors": 53,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9414508,
+            "peak_ram_mb": 1753.0
+          },
+          "cells_0p8": 370442,
+          "edges": 37846,
+          "file": "guadal_canal/pathdata.hpd",
+          "islands": 92,
+          "islands_ge25": 12,
+          "main_area_m2": 210090,
+          "main_nodes_pct": 87.12,
+          "nodes": 12611,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 10987,
+          "sha1": "4c6e7999e2c3874b",
+          "spawn_to_objective": {
+            "detour_median": 1.284,
+            "fail_reasons": {
+              "the points are on different islands": 78
+            },
+            "found": 67,
+            "found_pct": 46.21,
+            "len_median_m": 299.6,
+            "pairs": 145,
+            "run_s_max": 191.3,
+            "run_s_median": 85.6,
+            "sprint_s_median": 47.6
+          },
+          "walkable_area_m2": 237082
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 145,
+        "source": "level.xml",
+        "spawns": 29
+      }
+    },
+    "iwo_jima_s": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 4629,
+              "build_seconds": 13,
+              "closed_interiors": 41,
+              "detailed_sectors": 34,
+              "edges": 37760,
+              "ladder_only_areas": 38,
+              "ladders": 13,
+              "nodes": 12236,
+              "prepare_seconds": 15,
+              "sample_seconds": 7,
+              "sectors": 52,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 8233544,
+            "peak_ram_mb": 1725.0
+          },
+          "cells_0p8": 285688,
+          "edges": 37760,
+          "file": "iwo_jima_s/pathdata.hpd",
+          "islands": 70,
+          "islands_ge25": 10,
+          "main_area_m2": 156259,
+          "main_nodes_pct": 91.23,
+          "nodes": 12236,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 11163,
+          "sha1": "f004e26f2293c335",
+          "spawn_to_objective": {
+            "detour_median": 1.308,
+            "fail_reasons": {
+              "the points are on different islands": 65
+            },
+            "found": 95,
+            "found_pct": 59.38,
+            "len_median_m": 264.4,
+            "pairs": 160,
+            "run_s_max": 188.3,
+            "run_s_median": 75.5,
+            "sprint_s_median": 42.0
+          },
+          "walkable_area_m2": 182840
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 160,
+        "source": "level.xml",
+        "spawns": 32
+      }
+    },
+    "mp_001": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 33.0,
+            "counts": {
+              "areas": 9545,
+              "build_seconds": 23,
+              "closed_interiors": 53,
+              "detailed_sectors": 26,
+              "edges": 45104,
+              "ladder_only_areas": 25,
+              "ladders": 26,
+              "nodes": 14815,
+              "prepare_seconds": 21,
+              "sample_seconds": 10,
+              "sectors": 38,
+              "unreachable_upper_floors": 11
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 11231848,
+            "peak_ram_mb": 2364.0
+          },
+          "cells_0p8": 438571,
+          "edges": 45104,
+          "file": "mp_001/pathdata.hpd",
+          "islands": 103,
+          "islands_ge25": 11,
+          "main_area_m2": 271549,
+          "main_nodes_pct": 95.2,
+          "nodes": 14815,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14104,
+          "sha1": "77e20fbcc5c514ee",
+          "spawn_to_objective": {
+            "detour_median": 1.276,
+            "fail_reasons": {
+              "the points are on different islands": 4
+            },
+            "found": 264,
+            "found_pct": 98.51,
+            "len_median_m": 219.1,
+            "pairs": 268,
+            "run_s_max": 160.1,
+            "run_s_median": 62.6,
+            "sprint_s_median": 34.8
+          },
+          "walkable_area_m2": 280685
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 4,
+        "pairs": 268,
+        "source": "level.xml",
+        "spawns": 67
+      }
+    },
+    "mp_001sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 6572,
+              "build_seconds": 14,
+              "closed_interiors": 39,
+              "detailed_sectors": 16,
+              "edges": 24740,
+              "ladder_only_areas": 20,
+              "ladders": 26,
+              "nodes": 8655,
+              "prepare_seconds": 13,
+              "sample_seconds": 9,
+              "sectors": 16,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6411028,
+            "peak_ram_mb": 2251.0
+          },
+          "cells_0p8": 182571,
+          "edges": 24740,
+          "file": "mp_001sdm/pathdata.hpd",
+          "islands": 79,
+          "islands_ge25": 10,
+          "main_area_m2": 105541,
+          "main_nodes_pct": 91.89,
+          "nodes": 8655,
+          "sha1": "3a081e814a4a6cfe",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 170
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 170
+          },
+          "walkable_area_m2": 116845
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 170,
+        "source": "level.xml",
+        "spawns": 34
+      }
+    },
+    "mp_001sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 6290,
+              "build_seconds": 13,
+              "closed_interiors": 43,
+              "detailed_sectors": 14,
+              "edges": 24662,
+              "ladder_only_areas": 10,
+              "ladders": 26,
+              "nodes": 8720,
+              "prepare_seconds": 12,
+              "sample_seconds": 8,
+              "sectors": 14,
+              "unreachable_upper_floors": 12
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6733908,
+            "peak_ram_mb": 2253.0
+          },
+          "cells_0p8": 172365,
+          "edges": 24662,
+          "file": "mp_001sr/pathdata.hpd",
+          "islands": 80,
+          "islands_ge25": 10,
+          "main_area_m2": 104567,
+          "main_nodes_pct": 92.47,
+          "nodes": 8720,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8063,
+          "sha1": "c18e8c7b4439e70b",
+          "spawn_to_objective": {
+            "detour_median": 1.401,
+            "fail_reasons": {},
+            "found": 32,
+            "found_pct": 100.0,
+            "len_median_m": 106.9,
+            "pairs": 32,
+            "run_s_max": 67.9,
+            "run_s_median": 30.5,
+            "sprint_s_median": 17.0
+          },
+          "walkable_area_m2": 110313
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 32,
+        "source": "level.xml",
+        "spawns": 16
+      }
+    },
+    "mp_002": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 28.0,
+            "counts": {
+              "areas": 8823,
+              "build_seconds": 20,
+              "closed_interiors": 98,
+              "detailed_sectors": 34,
+              "edges": 51526,
+              "ladder_only_areas": 20,
+              "ladders": 6,
+              "nodes": 16446,
+              "prepare_seconds": 10,
+              "sample_seconds": 8,
+              "sectors": 57,
+              "unreachable_upper_floors": 17
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 11202296,
+            "peak_ram_mb": 1963.0
+          },
+          "cells_0p8": 566008,
+          "edges": 51526,
+          "file": "mp_002/pathdata.hpd",
+          "islands": 141,
+          "islands_ge25": 9,
+          "main_area_m2": 330821,
+          "main_nodes_pct": 88.76,
+          "nodes": 16446,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14597,
+          "sha1": "8a1b8281b0f6d9a6",
+          "spawn_to_objective": {
+            "detour_median": 1.267,
+            "fail_reasons": {
+              "the points are on different islands": 10
+            },
+            "found": 1100,
+            "found_pct": 99.1,
+            "len_median_m": 367.8,
+            "pairs": 1110,
+            "run_s_max": 328.0,
+            "run_s_median": 105.1,
+            "sprint_s_median": 58.4
+          },
+          "walkable_area_m2": 362245
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 1110,
+        "source": "level.xml",
+        "spawns": 111
+      }
+    },
+    "mp_002_rush": {
+      "mesh": {
+        "dice_ons_mp_002": {
+          "cells_0p8": 441463,
+          "edges": 34284,
+          "file": "infantry/pathdata.hpd",
+          "islands": 28,
+          "islands_ge25": 6,
+          "main_area_m2": 203710,
+          "main_nodes_pct": 74.69,
+          "nodes": 9781,
+          "objective_to_next_stage": {
+            "detour_median": 1.19,
+            "fail_reasons": {},
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 227.2,
+            "pairs": 16,
+            "run_s_max": 83.9,
+            "run_s_median": 64.9,
+            "sprint_s_median": 36.1
+          },
+          "one_way_trap_nodes": 3,
+          "reach_from_main_nodes": 7298,
+          "sha1": "27787d221eba0aed",
+          "spawn_to_objective": {
+            "detour_median": 1.271,
+            "fail_reasons": {},
+            "found": 80,
+            "found_pct": 100.0,
+            "len_median_m": 127.1,
+            "pairs": 80,
+            "run_s_max": 83.4,
+            "run_s_median": 36.3,
+            "sprint_s_median": 20.2
+          },
+          "walkable_area_m2": 282536
+        },
+        "navkit": {
+          "build": {
+            "build_seconds": 28.0,
+            "counts": {
+              "areas": 8823,
+              "build_seconds": 20,
+              "closed_interiors": 98,
+              "detailed_sectors": 34,
+              "edges": 51526,
+              "ladder_only_areas": 20,
+              "ladders": 6,
+              "nodes": 16446,
+              "prepare_seconds": 10,
+              "sample_seconds": 8,
+              "sectors": 57,
+              "unreachable_upper_floors": 17
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 11202296,
+            "peak_ram_mb": 1963.0
+          },
+          "cells_0p8": 566008,
+          "edges": 51526,
+          "file": "mp_002/pathdata.hpd",
+          "islands": 141,
+          "islands_ge25": 9,
+          "main_area_m2": 330821,
+          "main_nodes_pct": 88.76,
+          "nodes": 16446,
+          "objective_to_next_stage": {
+            "detour_median": 1.271,
+            "fail_reasons": {},
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 234.7,
+            "pairs": 16,
+            "run_s_max": 109.1,
+            "run_s_median": 67.1,
+            "sprint_s_median": 37.3
+          },
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14597,
+          "sha1": "8a1b8281b0f6d9a6",
+          "spawn_to_objective": {
+            "detour_median": 1.379,
+            "fail_reasons": {},
+            "found": 80,
+            "found_pct": 100.0,
+            "len_median_m": 133.2,
+            "pairs": 80,
+            "run_s_max": 112.3,
+            "run_s_median": 38.1,
+            "sprint_s_median": 21.1
+          },
+          "walkable_area_m2": 362245
+        }
+      },
+      "parity": {
+        "navkit": {
+          "advance_found_delta": 0,
+          "advance_len_median_pct": 3.3,
+          "found_delta": 0,
+          "islands_ge25_delta": 3,
+          "len_median_pct": 4.8,
+          "main_area_pct": 62.4,
+          "reference": "dice_ons_mp_002",
+          "walkable_area_pct": 28.2
+        }
+      },
+      "points": {
+        "advance_pairs": 16,
+        "objectives": 10,
+        "pairs": 80,
+        "source": "config.json",
+        "spawns": 40
+      }
+    },
+    "mp_002sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 4589,
+              "build_seconds": 11,
+              "closed_interiors": 43,
+              "detailed_sectors": 15,
+              "edges": 20632,
+              "ladder_only_areas": 13,
+              "ladders": 6,
+              "nodes": 7149,
+              "prepare_seconds": 14,
+              "sample_seconds": 10,
+              "sectors": 19,
+              "unreachable_upper_floors": 5
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5543884,
+            "peak_ram_mb": 1437.0
+          },
+          "cells_0p8": 171115,
+          "edges": 20632,
+          "file": "mp_002sr/pathdata.hpd",
+          "islands": 64,
+          "islands_ge25": 7,
+          "main_area_m2": 68984,
+          "main_nodes_pct": 68.71,
+          "nodes": 7149,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 4912,
+          "sha1": "61664b479aee0268",
+          "spawn_to_objective": {
+            "detour_median": 1.436,
+            "fail_reasons": {},
+            "found": 42,
+            "found_pct": 100.0,
+            "len_median_m": 162.7,
+            "pairs": 42,
+            "run_s_max": 96.9,
+            "run_s_median": 46.5,
+            "sprint_s_median": 25.8
+          },
+          "walkable_area_m2": 109513
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 42,
+        "source": "level.xml",
+        "spawns": 21
+      }
+    },
+    "mp_003": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 25.0,
+            "counts": {
+              "areas": 5868,
+              "build_seconds": 14,
+              "closed_interiors": 52,
+              "detailed_sectors": 15,
+              "edges": 30608,
+              "ladder_only_areas": 0,
+              "ladders": 5,
+              "nodes": 10035,
+              "prepare_seconds": 19,
+              "sample_seconds": 11,
+              "sectors": 30,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 7449380,
+            "peak_ram_mb": 1451.0
+          },
+          "cells_0p8": 248163,
+          "edges": 30608,
+          "file": "mp_003/pathdata.hpd",
+          "islands": 90,
+          "islands_ge25": 8,
+          "main_area_m2": 104012,
+          "main_nodes_pct": 68.49,
+          "nodes": 10035,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6873,
+          "sha1": "8029f1fac31b6a94",
+          "spawn_to_objective": {
+            "detour_median": 1.333,
+            "fail_reasons": {
+              "the points are on different islands": 6
+            },
+            "found": 144,
+            "found_pct": 96.0,
+            "len_median_m": 212.5,
+            "pairs": 150,
+            "run_s_max": 95.7,
+            "run_s_median": 60.7,
+            "sprint_s_median": 33.7
+          },
+          "walkable_area_m2": 158824
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 150,
+        "source": "level.xml",
+        "spawns": 50
+      }
+    },
+    "mp_003sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 5438,
+              "build_seconds": 10,
+              "closed_interiors": 45,
+              "detailed_sectors": 11,
+              "edges": 22762,
+              "ladder_only_areas": 0,
+              "ladders": 5,
+              "nodes": 7575,
+              "prepare_seconds": 10,
+              "sample_seconds": 6,
+              "sectors": 16,
+              "unreachable_upper_floors": 1
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6306564,
+            "peak_ram_mb": 1175.0
+          },
+          "cells_0p8": 158985,
+          "edges": 22762,
+          "file": "mp_003sr/pathdata.hpd",
+          "islands": 83,
+          "islands_ge25": 8,
+          "main_area_m2": 82666,
+          "main_nodes_pct": 81.4,
+          "nodes": 7575,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6166,
+          "sha1": "fd148bece64514b5",
+          "spawn_to_objective": {
+            "detour_median": 1.601,
+            "fail_reasons": {},
+            "found": 40,
+            "found_pct": 100.0,
+            "len_median_m": 120.3,
+            "pairs": 40,
+            "run_s_max": 59.2,
+            "run_s_median": 34.4,
+            "sprint_s_median": 19.1
+          },
+          "walkable_area_m2": 101750
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 40,
+        "source": "level.xml",
+        "spawns": 20
+      }
+    },
+    "mp_004": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 32.0,
+            "counts": {
+              "areas": 7368,
+              "build_seconds": 26,
+              "closed_interiors": 54,
+              "detailed_sectors": 18,
+              "edges": 38886,
+              "ladder_only_areas": 111,
+              "ladders": 16,
+              "nodes": 12845,
+              "prepare_seconds": 11,
+              "sample_seconds": 6,
+              "sectors": 43,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 8997716,
+            "peak_ram_mb": 1382.0
+          },
+          "cells_0p8": 326770,
+          "edges": 38886,
+          "file": "mp_004/pathdata.hpd",
+          "islands": 99,
+          "islands_ge25": 6,
+          "main_area_m2": 204706,
+          "main_nodes_pct": 95.35,
+          "nodes": 12845,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 12248,
+          "sha1": "4203f697bf57fcd9",
+          "spawn_to_objective": {
+            "detour_median": 1.379,
+            "fail_reasons": {},
+            "found": 342,
+            "found_pct": 100.0,
+            "len_median_m": 325.4,
+            "pairs": 342,
+            "run_s_max": 232.3,
+            "run_s_median": 93.0,
+            "sprint_s_median": 51.6
+          },
+          "walkable_area_m2": 209132
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 342,
+        "source": "level.xml",
+        "spawns": 57
+      }
+    },
+    "mp_004sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 3312,
+              "build_seconds": 9,
+              "closed_interiors": 29,
+              "detailed_sectors": 7,
+              "edges": 14964,
+              "ladder_only_areas": 72,
+              "ladders": 13,
+              "nodes": 5082,
+              "prepare_seconds": 9,
+              "sample_seconds": 6,
+              "sectors": 11,
+              "unreachable_upper_floors": 0
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 3828700,
+            "peak_ram_mb": 770.0
+          },
+          "cells_0p8": 100971,
+          "edges": 14964,
+          "file": "mp_004sdm/pathdata.hpd",
+          "islands": 54,
+          "islands_ge25": 8,
+          "main_area_m2": 38615,
+          "main_nodes_pct": 60.82,
+          "nodes": 5082,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 3091,
+          "sha1": "32fdfe6be93a088d",
+          "spawn_to_objective": {
+            "detour_median": 1.361,
+            "fail_reasons": {
+              "the points are on different islands": 1
+            },
+            "found": 18,
+            "found_pct": 94.74,
+            "len_median_m": 83.5,
+            "pairs": 19,
+            "run_s_max": 38.4,
+            "run_s_median": 23.9,
+            "sprint_s_median": 13.3
+          },
+          "walkable_area_m2": 64621
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 19,
+        "source": "level.xml",
+        "spawns": 19
+      }
+    },
+    "mp_005": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 48.0,
+            "counts": {
+              "areas": 9224,
+              "build_seconds": 39,
+              "closed_interiors": 89,
+              "detailed_sectors": 41,
+              "edges": 56148,
+              "ladder_only_areas": 335,
+              "ladders": 36,
+              "nodes": 14839,
+              "prepare_seconds": 8,
+              "sample_seconds": 9,
+              "sectors": 81,
+              "unreachable_upper_floors": 17
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12109200,
+            "peak_ram_mb": 3878.0
+          },
+          "cells_0p8": 998252,
+          "edges": 56148,
+          "file": "mp_005/pathdata.hpd",
+          "islands": 131,
+          "islands_ge25": 7,
+          "main_area_m2": 629390,
+          "main_nodes_pct": 94.75,
+          "nodes": 14839,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14060,
+          "sha1": "d9792312949b052b",
+          "spawn_to_objective": {
+            "detour_median": 1.186,
+            "fail_reasons": {
+              "the points are on different islands": 15
+            },
+            "found": 108,
+            "found_pct": 87.8,
+            "len_median_m": 228.6,
+            "pairs": 123,
+            "run_s_max": 185.4,
+            "run_s_median": 65.3,
+            "sprint_s_median": 36.3
+          },
+          "walkable_area_m2": 638881
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 123,
+        "source": "level.xml",
+        "spawns": 41
+      }
+    },
+    "mp_005_conquest": {
+      "mesh": {
+        "dice_ons_mp_005gr": {
+          "cells_0p8": 759250,
+          "edges": 39432,
+          "file": "infantry/pathdata.hpd",
+          "islands": 16,
+          "islands_ge25": 1,
+          "main_area_m2": 485239,
+          "main_nodes_pct": 99.0,
+          "nodes": 8813,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 8721,
+          "sha1": "3ea133205858e52c",
+          "spawn_to_objective": {
+            "detour_median": 1.082,
+            "fail_reasons": {},
+            "found": 48,
+            "found_pct": 100.0,
+            "len_median_m": 480.3,
+            "pairs": 48,
+            "run_s_max": 188.1,
+            "run_s_median": 137.2,
+            "sprint_s_median": 76.2
+          },
+          "walkable_area_m2": 485920
+        },
+        "navkit": {
+          "build": {
+            "build_seconds": 48.0,
+            "counts": {
+              "areas": 9224,
+              "build_seconds": 39,
+              "closed_interiors": 89,
+              "detailed_sectors": 41,
+              "edges": 56148,
+              "ladder_only_areas": 335,
+              "ladders": 36,
+              "nodes": 14839,
+              "prepare_seconds": 8,
+              "sample_seconds": 9,
+              "sectors": 81,
+              "unreachable_upper_floors": 17
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12109200,
+            "peak_ram_mb": 3878.0
+          },
+          "cells_0p8": 998252,
+          "edges": 56148,
+          "file": "mp_005/pathdata.hpd",
+          "islands": 131,
+          "islands_ge25": 7,
+          "main_area_m2": 629390,
+          "main_nodes_pct": 94.75,
+          "nodes": 14839,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14060,
+          "sha1": "d9792312949b052b",
+          "spawn_to_objective": {
+            "detour_median": 1.121,
+            "fail_reasons": {},
+            "found": 48,
+            "found_pct": 100.0,
+            "len_median_m": 498.8,
+            "pairs": 48,
+            "run_s_max": 200.0,
+            "run_s_median": 142.5,
+            "sprint_s_median": 79.2
+          },
+          "walkable_area_m2": 638881
+        }
+      },
+      "parity": {
+        "navkit": {
+          "found_delta": 0,
+          "islands_ge25_delta": 6,
+          "len_median_pct": 3.9,
+          "main_area_pct": 29.7,
+          "reference": "dice_ons_mp_005gr",
+          "walkable_area_pct": 31.5
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 48,
+        "source": "config.json",
+        "spawns": 16
+      }
+    },
+    "mp_005gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 42.0,
+            "counts": {
+              "areas": 9291,
+              "build_seconds": 32,
+              "closed_interiors": 112,
+              "detailed_sectors": 40,
+              "edges": 59026,
+              "ladder_only_areas": 355,
+              "ladders": 46,
+              "nodes": 15566,
+              "prepare_seconds": 12,
+              "sample_seconds": 10,
+              "sectors": 77,
+              "unreachable_upper_floors": 19
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12389048,
+            "peak_ram_mb": 3906.0
+          },
+          "cells_0p8": 1057273,
+          "edges": 59026,
+          "file": "mp_005gr/pathdata.hpd",
+          "islands": 158,
+          "islands_ge25": 6,
+          "main_area_m2": 664971,
+          "main_nodes_pct": 94.55,
+          "nodes": 15566,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14717,
+          "sha1": "ef6c15c6e715ab61",
+          "spawn_to_objective": {
+            "detour_median": 1.269,
+            "fail_reasons": {
+              "the points are on different islands": 125
+            },
+            "found": 707,
+            "found_pct": 84.98,
+            "len_median_m": 304.3,
+            "pairs": 832,
+            "run_s_max": 289.4,
+            "run_s_median": 86.9,
+            "sprint_s_median": 48.3
+          },
+          "walkable_area_m2": 676654
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 8,
+        "pairs": 832,
+        "source": "level.xml",
+        "spawns": 104
+      }
+    },
+    "mp_005gr_vs_ons": {
+      "mesh": {
+        "dice_ons_mp_005gr": {
+          "cells_0p8": 759250,
+          "edges": 39432,
+          "file": "infantry/pathdata.hpd",
+          "islands": 16,
+          "islands_ge25": 1,
+          "main_area_m2": 485239,
+          "main_nodes_pct": 99.0,
+          "nodes": 8813,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 8721,
+          "sha1": "3ea133205858e52c",
+          "spawn_to_objective": {
+            "detour_median": 1.227,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 64,
+              "the points are on different islands": 8
+            },
+            "found": 760,
+            "found_pct": 91.35,
+            "len_median_m": 301.4,
+            "pairs": 832,
+            "run_s_max": 280.2,
+            "run_s_median": 86.1,
+            "sprint_s_median": 47.8
+          },
+          "walkable_area_m2": 485920
+        },
+        "navkit": {
+          "build": {
+            "build_seconds": 42.0,
+            "counts": {
+              "areas": 9291,
+              "build_seconds": 32,
+              "closed_interiors": 112,
+              "detailed_sectors": 40,
+              "edges": 59026,
+              "ladder_only_areas": 355,
+              "ladders": 46,
+              "nodes": 15566,
+              "prepare_seconds": 12,
+              "sample_seconds": 10,
+              "sectors": 77,
+              "unreachable_upper_floors": 19
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12389048,
+            "peak_ram_mb": 3906.0
+          },
+          "cells_0p8": 1057273,
+          "edges": 59026,
+          "file": "mp_005gr/pathdata.hpd",
+          "islands": 158,
+          "islands_ge25": 6,
+          "main_area_m2": 664971,
+          "main_nodes_pct": 94.55,
+          "nodes": 15566,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14717,
+          "sha1": "ef6c15c6e715ab61",
+          "spawn_to_objective": {
+            "detour_median": 1.269,
+            "fail_reasons": {
+              "the points are on different islands": 125
+            },
+            "found": 707,
+            "found_pct": 84.98,
+            "len_median_m": 304.3,
+            "pairs": 832,
+            "run_s_max": 289.4,
+            "run_s_median": 86.9,
+            "sprint_s_median": 48.3
+          },
+          "walkable_area_m2": 676654
+        }
+      },
+      "parity": {
+        "navkit": {
+          "found_delta": -53,
+          "islands_ge25_delta": 5,
+          "len_median_pct": 1.0,
+          "main_area_pct": 37.0,
+          "reference": "dice_ons_mp_005gr",
+          "walkable_area_pct": 39.3
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 8,
+        "pairs": 832,
+        "source": "level.xml",
+        "spawns": 104
+      }
+    },
+    "mp_005sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 26.0,
+            "counts": {
+              "areas": 5336,
+              "build_seconds": 17,
+              "closed_interiors": 27,
+              "detailed_sectors": 16,
+              "edges": 23914,
+              "ladder_only_areas": 334,
+              "ladders": 37,
+              "nodes": 7163,
+              "prepare_seconds": 7,
+              "sample_seconds": 9,
+              "sectors": 22,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6784792,
+            "peak_ram_mb": 3703.0
+          },
+          "cells_0p8": 277693,
+          "edges": 23914,
+          "file": "mp_005sr/pathdata.hpd",
+          "islands": 56,
+          "islands_ge25": 4,
+          "main_area_m2": 174152,
+          "main_nodes_pct": 95.27,
+          "nodes": 7163,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6824,
+          "sha1": "cab13d932ac26c7d",
+          "spawn_to_objective": {
+            "detour_median": 1.341,
+            "fail_reasons": {
+              "the points are on different islands": 2
+            },
+            "found": 44,
+            "found_pct": 95.65,
+            "len_median_m": 106.7,
+            "pairs": 46,
+            "run_s_max": 91.0,
+            "run_s_median": 30.5,
+            "sprint_s_median": 16.9
+          },
+          "walkable_area_m2": 177723
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 46,
+        "source": "level.xml",
+        "spawns": 23
+      }
+    },
+    "mp_006": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 43.0,
+            "counts": {
+              "areas": 13379,
+              "build_seconds": 33,
+              "closed_interiors": 198,
+              "detailed_sectors": 51,
+              "edges": 74078,
+              "ladder_only_areas": 263,
+              "ladders": 71,
+              "nodes": 22405,
+              "prepare_seconds": 10,
+              "sample_seconds": 10,
+              "sectors": 92,
+              "unreachable_upper_floors": 15
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 16516044,
+            "peak_ram_mb": 3098.0
+          },
+          "cells_0p8": 1017642,
+          "edges": 74078,
+          "file": "mp_006/pathdata.hpd",
+          "islands": 245,
+          "islands_ge25": 10,
+          "main_area_m2": 633651,
+          "main_nodes_pct": 94.4,
+          "nodes": 22405,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 21150,
+          "sha1": "162b7369a0d95025",
+          "spawn_to_objective": {
+            "detour_median": 1.32,
+            "fail_reasons": {
+              "the points are on different islands": 30
+            },
+            "found": 1010,
+            "found_pct": 97.12,
+            "len_median_m": 350.8,
+            "pairs": 1040,
+            "run_s_max": 338.8,
+            "run_s_median": 100.2,
+            "sprint_s_median": 55.7
+          },
+          "walkable_area_m2": 651290
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 1040,
+        "source": "level.xml",
+        "spawns": 104
+      }
+    },
+    "mp_006cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 28.0,
+            "counts": {
+              "areas": 7892,
+              "build_seconds": 19,
+              "closed_interiors": 114,
+              "detailed_sectors": 25,
+              "edges": 39776,
+              "ladder_only_areas": 251,
+              "ladders": 71,
+              "nodes": 13002,
+              "prepare_seconds": 9,
+              "sample_seconds": 9,
+              "sectors": 32,
+              "unreachable_upper_floors": 7
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 10408752,
+            "peak_ram_mb": 2722.0
+          },
+          "cells_0p8": 400610,
+          "edges": 39776,
+          "file": "mp_006cq/pathdata.hpd",
+          "islands": 138,
+          "islands_ge25": 9,
+          "main_area_m2": 246121,
+          "main_nodes_pct": 93.64,
+          "nodes": 13002,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 12175,
+          "sha1": "c08431687130bc70",
+          "spawn_to_objective": {
+            "detour_median": 1.225,
+            "fail_reasons": {
+              "the points are on different islands": 9
+            },
+            "found": 186,
+            "found_pct": 95.38,
+            "len_median_m": 136.1,
+            "pairs": 195,
+            "run_s_max": 94.4,
+            "run_s_median": 38.9,
+            "sprint_s_median": 21.6
+          },
+          "walkable_area_m2": 256390
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 195,
+        "source": "level.xml",
+        "spawns": 65
+      }
+    },
+    "mp_006sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 5403,
+              "build_seconds": 13,
+              "closed_interiors": 59,
+              "detailed_sectors": 16,
+              "edges": 26356,
+              "ladder_only_areas": 243,
+              "ladders": 71,
+              "nodes": 8852,
+              "prepare_seconds": 8,
+              "sample_seconds": 8,
+              "sectors": 20,
+              "unreachable_upper_floors": 7
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 7125856,
+            "peak_ram_mb": 2599.0
+          },
+          "cells_0p8": 233372,
+          "edges": 26356,
+          "file": "mp_006sdm/pathdata.hpd",
+          "islands": 78,
+          "islands_ge25": 9,
+          "main_area_m2": 142768,
+          "main_nodes_pct": 92.08,
+          "nodes": 8852,
+          "sha1": "ee70cfe38f3f73d2",
+          "spawn_to_objective": {
+            "detour_median": 1.335,
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 120,
+              "the points are on different islands": 1
+            },
+            "found": 29,
+            "found_pct": 19.33,
+            "len_median_m": 107.0,
+            "pairs": 150,
+            "run_s_max": 52.4,
+            "run_s_median": 30.6,
+            "sprint_s_median": 17.0
+          },
+          "walkable_area_m2": 149358
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 150,
+        "source": "level.xml",
+        "spawns": 30
+      }
+    },
+    "mp_007": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 18.0,
+            "counts": {
+              "areas": 5058,
+              "build_seconds": 12,
+              "closed_interiors": 42,
+              "detailed_sectors": 18,
+              "edges": 25612,
+              "ladder_only_areas": 48,
+              "ladders": 13,
+              "nodes": 8244,
+              "prepare_seconds": 9,
+              "sample_seconds": 6,
+              "sectors": 24,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6144776,
+            "peak_ram_mb": 1295.0
+          },
+          "cells_0p8": 189692,
+          "edges": 25612,
+          "file": "mp_007/pathdata.hpd",
+          "islands": 77,
+          "islands_ge25": 14,
+          "main_area_m2": 110183,
+          "main_nodes_pct": 84.57,
+          "nodes": 8244,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6972,
+          "sha1": "250e0f48eb323df3",
+          "spawn_to_objective": {
+            "detour_median": 1.263,
+            "fail_reasons": {},
+            "found": 147,
+            "found_pct": 100.0,
+            "len_median_m": 168.7,
+            "pairs": 147,
+            "run_s_max": 118.9,
+            "run_s_median": 48.2,
+            "sprint_s_median": 26.8
+          },
+          "walkable_area_m2": 121402
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 147,
+        "source": "level.xml",
+        "spawns": 49
+      }
+    },
+    "mp_007gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 4996,
+              "build_seconds": 14,
+              "closed_interiors": 36,
+              "detailed_sectors": 17,
+              "edges": 25054,
+              "ladder_only_areas": 49,
+              "ladders": 15,
+              "nodes": 8069,
+              "prepare_seconds": 14,
+              "sample_seconds": 7,
+              "sectors": 20,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6030288,
+            "peak_ram_mb": 1238.0
+          },
+          "cells_0p8": 179409,
+          "edges": 25054,
+          "file": "mp_007gr/pathdata.hpd",
+          "islands": 68,
+          "islands_ge25": 12,
+          "main_area_m2": 105484,
+          "main_nodes_pct": 86.05,
+          "nodes": 8069,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6943,
+          "sha1": "180c7c85fc2de75a",
+          "spawn_to_objective": {
+            "detour_median": 1.385,
+            "fail_reasons": {},
+            "found": 282,
+            "found_pct": 100.0,
+            "len_median_m": 163.4,
+            "pairs": 282,
+            "run_s_max": 113.7,
+            "run_s_median": 46.7,
+            "sprint_s_median": 25.9
+          },
+          "walkable_area_m2": 114821
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 282,
+        "source": "level.xml",
+        "spawns": 47
+      }
+    },
+    "mp_007sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 4333,
+              "build_seconds": 10,
+              "closed_interiors": 30,
+              "detailed_sectors": 12,
+              "edges": 20408,
+              "ladder_only_areas": 47,
+              "ladders": 13,
+              "nodes": 6697,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 20,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5021544,
+            "peak_ram_mb": 1074.0
+          },
+          "cells_0p8": 140208,
+          "edges": 20408,
+          "file": "mp_007sdm/pathdata.hpd",
+          "islands": 57,
+          "islands_ge25": 12,
+          "main_area_m2": 80363,
+          "main_nodes_pct": 82.68,
+          "nodes": 6697,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 5537,
+          "sha1": "4b45606dac400850",
+          "spawn_to_objective": {
+            "detour_median": 1.227,
+            "fail_reasons": {},
+            "found": 19,
+            "found_pct": 100.0,
+            "len_median_m": 95.8,
+            "pairs": 19,
+            "run_s_max": 42.7,
+            "run_s_median": 27.4,
+            "sprint_s_median": 15.2
+          },
+          "walkable_area_m2": 89733
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 19,
+        "source": "level.xml",
+        "spawns": 19
+      }
+    },
+    "mp_008": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 24.0,
+            "counts": {
+              "areas": 7700,
+              "build_seconds": 17,
+              "closed_interiors": 85,
+              "detailed_sectors": 25,
+              "edges": 35764,
+              "ladder_only_areas": 12,
+              "ladders": 11,
+              "nodes": 10996,
+              "prepare_seconds": 8,
+              "sample_seconds": 7,
+              "sectors": 32,
+              "unreachable_upper_floors": 1
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9449004,
+            "peak_ram_mb": 1825.0
+          },
+          "cells_0p8": 319872,
+          "edges": 35764,
+          "file": "mp_008/pathdata.hpd",
+          "islands": 117,
+          "islands_ge25": 5,
+          "main_area_m2": 199943,
+          "main_nodes_pct": 92.24,
+          "nodes": 10996,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 10143,
+          "sha1": "1a557b72afa965f6",
+          "spawn_to_objective": {
+            "detour_median": 1.379,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 24
+            },
+            "found": 342,
+            "found_pct": 93.44,
+            "len_median_m": 186.5,
+            "pairs": 366,
+            "run_s_max": 194.3,
+            "run_s_median": 53.3,
+            "sprint_s_median": 29.6
+          },
+          "walkable_area_m2": 204718
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 366,
+        "source": "level.xml",
+        "spawns": 61
+      }
+    },
+    "mp_008cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 7688,
+              "build_seconds": 16,
+              "closed_interiors": 83,
+              "detailed_sectors": 24,
+              "edges": 36220,
+              "ladder_only_areas": 21,
+              "ladders": 11,
+              "nodes": 11103,
+              "prepare_seconds": 12,
+              "sample_seconds": 7,
+              "sectors": 39,
+              "unreachable_upper_floors": 1
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9396108,
+            "peak_ram_mb": 1786.0
+          },
+          "cells_0p8": 324242,
+          "edges": 36220,
+          "file": "mp_008cq/pathdata.hpd",
+          "islands": 108,
+          "islands_ge25": 6,
+          "main_area_m2": 201468,
+          "main_nodes_pct": 91.95,
+          "nodes": 11103,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 10209,
+          "sha1": "b1d2e4183fca6a94",
+          "spawn_to_objective": {
+            "detour_median": 1.254,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 20,
+              "the points are on different islands": 4
+            },
+            "found": 296,
+            "found_pct": 92.5,
+            "len_median_m": 149.4,
+            "pairs": 320,
+            "run_s_max": 112.0,
+            "run_s_median": 42.7,
+            "sprint_s_median": 23.7
+          },
+          "walkable_area_m2": 207514
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 4,
+        "pairs": 320,
+        "source": "level.xml",
+        "spawns": 80
+      }
+    },
+    "mp_008sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 18.0,
+            "counts": {
+              "areas": 4355,
+              "build_seconds": 11,
+              "closed_interiors": 56,
+              "detailed_sectors": 14,
+              "edges": 20580,
+              "ladder_only_areas": 13,
+              "ladders": 11,
+              "nodes": 6647,
+              "prepare_seconds": 12,
+              "sample_seconds": 7,
+              "sectors": 16,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5784524,
+            "peak_ram_mb": 1312.0
+          },
+          "cells_0p8": 165849,
+          "edges": 20580,
+          "file": "mp_008sdm/pathdata.hpd",
+          "islands": 76,
+          "islands_ge25": 5,
+          "main_area_m2": 81575,
+          "main_nodes_pct": 80.89,
+          "nodes": 6647,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 5377,
+          "sha1": "31a99576b804e2ee",
+          "spawn_to_objective": {
+            "detour_median": 1.214,
+            "fail_reasons": {},
+            "found": 29,
+            "found_pct": 100.0,
+            "len_median_m": 116.5,
+            "pairs": 29,
+            "run_s_max": 46.1,
+            "run_s_median": 33.3,
+            "sprint_s_median": 18.5
+          },
+          "walkable_area_m2": 106143
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 29,
+        "source": "level.xml",
+        "spawns": 29
+      }
+    },
+    "mp_009cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 22.0,
+            "counts": {
+              "areas": 6002,
+              "build_seconds": 14,
+              "closed_interiors": 131,
+              "detailed_sectors": 25,
+              "edges": 39042,
+              "ladder_only_areas": 5,
+              "ladders": 2,
+              "nodes": 13681,
+              "prepare_seconds": 7,
+              "sample_seconds": 8,
+              "sectors": 30,
+              "unreachable_upper_floors": 7
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9133632,
+            "peak_ram_mb": 1904.0
+          },
+          "cells_0p8": 242817,
+          "edges": 39042,
+          "file": "mp_009cq/pathdata.hpd",
+          "islands": 212,
+          "islands_ge25": 19,
+          "main_area_m2": 82862,
+          "main_nodes_pct": 50.22,
+          "nodes": 13681,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 6871,
+          "sha1": "88e34aca8fef39b1",
+          "spawn_to_objective": {
+            "detour_median": 1.195,
+            "fail_reasons": {
+              "the points are on different islands": 3
+            },
+            "found": 147,
+            "found_pct": 98.0,
+            "len_median_m": 153.5,
+            "pairs": 150,
+            "run_s_max": 76.2,
+            "run_s_median": 43.9,
+            "sprint_s_median": 24.4
+          },
+          "walkable_area_m2": 155402
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 150,
+        "source": "level.xml",
+        "spawns": 50
+      }
+    },
+    "mp_009gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 29.0,
+            "counts": {
+              "areas": 11246,
+              "build_seconds": 20,
+              "closed_interiors": 195,
+              "detailed_sectors": 44,
+              "edges": 71698,
+              "ladder_only_areas": 5,
+              "ladders": 2,
+              "nodes": 24390,
+              "prepare_seconds": 8,
+              "sample_seconds": 9,
+              "sectors": 71,
+              "unreachable_upper_floors": 12
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 16115100,
+            "peak_ram_mb": 2224.0
+          },
+          "cells_0p8": 524765,
+          "edges": 71698,
+          "file": "mp_009gr/pathdata.hpd",
+          "islands": 291,
+          "islands_ge25": 27,
+          "main_area_m2": 222311,
+          "main_nodes_pct": 64.04,
+          "nodes": 24390,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 15619,
+          "sha1": "a0ab2fe29d3dcf97",
+          "spawn_to_objective": {
+            "detour_median": 1.271,
+            "fail_reasons": {
+              "the points are on different islands": 50
+            },
+            "found": 1350,
+            "found_pct": 96.43,
+            "len_median_m": 329.9,
+            "pairs": 1400,
+            "run_s_max": 253.9,
+            "run_s_median": 94.3,
+            "sprint_s_median": 52.4
+          },
+          "walkable_area_m2": 335849
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 1400,
+        "source": "level.xml",
+        "spawns": 140
+      }
+    },
+    "mp_009sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 4865,
+              "build_seconds": 13,
+              "closed_interiors": 80,
+              "detailed_sectors": 18,
+              "edges": 27802,
+              "ladder_only_areas": 5,
+              "ladders": 2,
+              "nodes": 9654,
+              "prepare_seconds": 7,
+              "sample_seconds": 7,
+              "sectors": 19,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6746584,
+            "peak_ram_mb": 1641.0
+          },
+          "cells_0p8": 183072,
+          "edges": 27802,
+          "file": "mp_009sdm/pathdata.hpd",
+          "islands": 124,
+          "islands_ge25": 11,
+          "main_area_m2": 77862,
+          "main_nodes_pct": 67.89,
+          "nodes": 9654,
+          "sha1": "a0f256e359a3397c",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 117166
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 18
+      }
+    },
+    "mp_009sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 22.0,
+            "counts": {
+              "areas": 4676,
+              "build_seconds": 14,
+              "closed_interiors": 38,
+              "detailed_sectors": 17,
+              "edges": 27699,
+              "ladder_only_areas": 0,
+              "ladders": 2,
+              "nodes": 9099,
+              "prepare_seconds": 11,
+              "sample_seconds": 8,
+              "sectors": 25,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6078428,
+            "peak_ram_mb": 1742.0
+          },
+          "cells_0p8": 238854,
+          "edges": 27699,
+          "file": "mp_009sr/pathdata.hpd",
+          "islands": 52,
+          "islands_ge25": 4,
+          "main_area_m2": 136564,
+          "main_nodes_pct": 90.53,
+          "nodes": 9099,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8237,
+          "sha1": "498178ce00240074",
+          "spawn_to_objective": {
+            "detour_median": 1.38,
+            "fail_reasons": {},
+            "found": 44,
+            "found_pct": 100.0,
+            "len_median_m": 81.0,
+            "pairs": 44,
+            "run_s_max": 57.2,
+            "run_s_median": 23.2,
+            "sprint_s_median": 12.9
+          },
+          "walkable_area_m2": 152866
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 44,
+        "source": "level.xml",
+        "spawns": 22
+      }
+    },
+    "mp_012cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 33.0,
+            "counts": {
+              "areas": 9403,
+              "build_seconds": 24,
+              "closed_interiors": 66,
+              "detailed_sectors": 46,
+              "edges": 54480,
+              "ladder_only_areas": 54,
+              "ladders": 35,
+              "nodes": 16896,
+              "prepare_seconds": 13,
+              "sample_seconds": 9,
+              "sectors": 63,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12909384,
+            "peak_ram_mb": 2174.0
+          },
+          "cells_0p8": 591958,
+          "edges": 54480,
+          "file": "mp_012cq/pathdata.hpd",
+          "islands": 104,
+          "islands_ge25": 6,
+          "main_area_m2": 363708,
+          "main_nodes_pct": 95.28,
+          "nodes": 16896,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 16098,
+          "sha1": "dabf26f855741462",
+          "spawn_to_objective": {
+            "detour_median": 1.231,
+            "fail_reasons": {},
+            "found": 195,
+            "found_pct": 100.0,
+            "len_median_m": 315.8,
+            "pairs": 195,
+            "run_s_max": 231.2,
+            "run_s_median": 90.2,
+            "sprint_s_median": 50.1
+          },
+          "walkable_area_m2": 378853
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 195,
+        "source": "level.xml",
+        "spawns": 65
+      }
+    },
+    "mp_012gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 29.0,
+            "counts": {
+              "areas": 9485,
+              "build_seconds": 21,
+              "closed_interiors": 63,
+              "detailed_sectors": 46,
+              "edges": 55358,
+              "ladder_only_areas": 55,
+              "ladders": 35,
+              "nodes": 17235,
+              "prepare_seconds": 9,
+              "sample_seconds": 8,
+              "sectors": 63,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12969284,
+            "peak_ram_mb": 2180.0
+          },
+          "cells_0p8": 591710,
+          "edges": 55358,
+          "file": "mp_012gr/pathdata.hpd",
+          "islands": 101,
+          "islands_ge25": 6,
+          "main_area_m2": 363830,
+          "main_nodes_pct": 95.51,
+          "nodes": 17235,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 16461,
+          "sha1": "90d0ba8b11a486de",
+          "spawn_to_objective": {
+            "detour_median": 1.345,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 72,
+              "the points are on different islands": 16
+            },
+            "found": 696,
+            "found_pct": 88.78,
+            "len_median_m": 326.3,
+            "pairs": 784,
+            "run_s_max": 233.8,
+            "run_s_median": 93.2,
+            "sprint_s_median": 51.8
+          },
+          "walkable_area_m2": 378694
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 8,
+        "pairs": 784,
+        "source": "level.xml",
+        "spawns": 98
+      }
+    },
+    "mp_012sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 4530,
+              "build_seconds": 12,
+              "closed_interiors": 17,
+              "detailed_sectors": 18,
+              "edges": 23160,
+              "ladder_only_areas": 23,
+              "ladders": 34,
+              "nodes": 7494,
+              "prepare_seconds": 10,
+              "sample_seconds": 8,
+              "sectors": 18,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5672668,
+            "peak_ram_mb": 1655.0
+          },
+          "cells_0p8": 184785,
+          "edges": 23160,
+          "file": "mp_012sr/pathdata.hpd",
+          "islands": 37,
+          "islands_ge25": 2,
+          "main_area_m2": 116464,
+          "main_nodes_pct": 94.96,
+          "nodes": 7494,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 7116,
+          "sha1": "fc9ad228765b227b",
+          "spawn_to_objective": {
+            "detour_median": 1.367,
+            "fail_reasons": {},
+            "found": 50,
+            "found_pct": 100.0,
+            "len_median_m": 188.1,
+            "pairs": 50,
+            "run_s_max": 101.4,
+            "run_s_median": 53.7,
+            "sprint_s_median": 29.9
+          },
+          "walkable_area_m2": 118262
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 50,
+        "source": "level.xml",
+        "spawns": 25
+      }
+    },
+    "mp_beachhead_day1": {
+      "mesh": {
+        "dice": {
+          "cells_0p8": 778070,
+          "edges": 50386,
+          "file": "infantry/pathdata.hpd",
+          "islands": 61,
+          "islands_ge25": 20,
+          "main_area_m2": 491810,
+          "main_nodes_pct": 86.71,
+          "nodes": 13224,
+          "sha1": "c8c79a71a1232c6a",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 497964
+        },
+        "navkit": {
+          "build": {
+            "build_seconds": 25.0,
+            "counts": {
+              "areas": 8131,
+              "build_seconds": 18,
+              "closed_interiors": 30,
+              "detailed_sectors": 30,
+              "edges": 50072,
+              "ladder_only_areas": 255,
+              "ladders": 38,
+              "nodes": 13180,
+              "prepare_seconds": 26,
+              "sample_seconds": 7,
+              "sectors": 60,
+              "unreachable_upper_floors": 15
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 8963472,
+            "peak_ram_mb": 2080.0
+          },
+          "cells_0p8": 781112,
+          "edges": 50072,
+          "file": "mp_beachhead_day1/pathdata.hpd",
+          "islands": 57,
+          "islands_ge25": 18,
+          "main_area_m2": 494927,
+          "main_nodes_pct": 88.07,
+          "nodes": 13180,
+          "sha1": "e52176877cb41ade",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 499911
+        }
+      },
+      "parity": {
+        "navkit": {
+          "found_delta": 0,
+          "islands_ge25_delta": -2,
+          "main_area_pct": 0.6,
+          "reference": "dice",
+          "walkable_area_pct": 0.4
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 70
+      }
+    },
+    "mp_beachhead_day2": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 6968,
+              "build_seconds": 14,
+              "closed_interiors": 19,
+              "detailed_sectors": 18,
+              "edges": 35340,
+              "ladder_only_areas": 163,
+              "ladders": 28,
+              "nodes": 10033,
+              "prepare_seconds": 9,
+              "sample_seconds": 6,
+              "sectors": 42,
+              "unreachable_upper_floors": 16
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 7931632,
+            "peak_ram_mb": 1936.0
+          },
+          "cells_0p8": 421662,
+          "edges": 35340,
+          "file": "mp_beachhead_day2/pathdata.hpd",
+          "islands": 48,
+          "islands_ge25": 15,
+          "main_area_m2": 265733,
+          "main_nodes_pct": 86.72,
+          "nodes": 10033,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8701,
+          "sha1": "4257bb1dbfcbfd1e",
+          "spawn_to_objective": {
+            "detour_median": 1.627,
+            "fail_reasons": {
+              "the points are on different islands": 1
+            },
+            "found": 32,
+            "found_pct": 96.97,
+            "len_median_m": 193.0,
+            "pairs": 33,
+            "run_s_max": 129.1,
+            "run_s_median": 55.1,
+            "sprint_s_median": 30.6
+          },
+          "walkable_area_m2": 269863
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 33,
+        "source": "level.xml",
+        "spawns": 33
+      }
+    },
+    "mp_harbour_day1": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 9517,
+              "build_seconds": 14,
+              "closed_interiors": 90,
+              "detailed_sectors": 21,
+              "edges": 57158,
+              "ladder_only_areas": 267,
+              "ladders": 36,
+              "nodes": 18631,
+              "prepare_seconds": 11,
+              "sample_seconds": 7,
+              "sectors": 54,
+              "unreachable_upper_floors": 8
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12191800,
+            "peak_ram_mb": 1670.0
+          },
+          "cells_0p8": 507966,
+          "edges": 57158,
+          "file": "mp_harbour_day1/pathdata.hpd",
+          "islands": 140,
+          "islands_ge25": 13,
+          "main_area_m2": 313420,
+          "main_nodes_pct": 93.09,
+          "nodes": 18631,
+          "sha1": "f45b21724452f3ff",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 325098
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 43
+      }
+    },
+    "mp_harbour_day2": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 19.0,
+            "counts": {
+              "areas": 7214,
+              "build_seconds": 12,
+              "closed_interiors": 71,
+              "detailed_sectors": 16,
+              "edges": 34494,
+              "ladder_only_areas": 161,
+              "ladders": 34,
+              "nodes": 10914,
+              "prepare_seconds": 12,
+              "sample_seconds": 7,
+              "sectors": 35,
+              "unreachable_upper_floors": 11
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6592632,
+            "peak_ram_mb": 1417.0
+          },
+          "cells_0p8": 307058,
+          "edges": 34494,
+          "file": "mp_harbour_day2/pathdata.hpd",
+          "islands": 107,
+          "islands_ge25": 19,
+          "main_area_m2": 162772,
+          "main_nodes_pct": 71.44,
+          "nodes": 10914,
+          "sha1": "01e022e1d2b86916",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 84
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 84
+          },
+          "walkable_area_m2": 196517
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 84,
+        "source": "level.xml",
+        "spawns": 42
+      }
+    },
+    "mp_ignition_day1": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 27.0,
+            "counts": {
+              "areas": 9577,
+              "build_seconds": 20,
+              "closed_interiors": 37,
+              "detailed_sectors": 33,
+              "edges": 83214,
+              "ladder_only_areas": 1239,
+              "ladders": 102,
+              "nodes": 22027,
+              "prepare_seconds": 10,
+              "sample_seconds": 7,
+              "sectors": 117,
+              "unreachable_upper_floors": 16
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 10944804,
+            "peak_ram_mb": 2307.0
+          },
+          "cells_0p8": 1458491,
+          "edges": 83214,
+          "file": "mp_ignition_day1/pathdata.hpd",
+          "islands": 64,
+          "islands_ge25": 22,
+          "main_area_m2": 925514,
+          "main_nodes_pct": 94.79,
+          "nodes": 22027,
+          "sha1": "6668f79938c85698",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 933434
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 51
+      }
+    },
+    "mp_ignition_day2": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 5213,
+              "build_seconds": 16,
+              "closed_interiors": 28,
+              "detailed_sectors": 17,
+              "edges": 26404,
+              "ladder_only_areas": 125,
+              "ladders": 44,
+              "nodes": 8171,
+              "prepare_seconds": 12,
+              "sample_seconds": 7,
+              "sectors": 32,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5349784,
+            "peak_ram_mb": 1662.0
+          },
+          "cells_0p8": 354446,
+          "edges": 26404,
+          "file": "mp_ignition_day2/pathdata.hpd",
+          "islands": 47,
+          "islands_ge25": 10,
+          "main_area_m2": 218757,
+          "main_nodes_pct": 91.49,
+          "nodes": 8171,
+          "sha1": "65b6be2a0e78de9e",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 226845
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 35
+      }
+    },
+    "mp_monastery_day1": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 39.0,
+            "counts": {
+              "areas": 7046,
+              "build_seconds": 30,
+              "closed_interiors": 70,
+              "detailed_sectors": 38,
+              "edges": 68450,
+              "ladder_only_areas": 156,
+              "ladders": 26,
+              "nodes": 17306,
+              "prepare_seconds": 14,
+              "sample_seconds": 9,
+              "sectors": 106,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9612488,
+            "peak_ram_mb": 2379.0
+          },
+          "cells_0p8": 1116995,
+          "edges": 68450,
+          "file": "mp_monastery_day1/pathdata.hpd",
+          "islands": 90,
+          "islands_ge25": 20,
+          "main_area_m2": 686408,
+          "main_nodes_pct": 89.11,
+          "nodes": 17306,
+          "sha1": "2ad8faa7a2db4e21",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 714876
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 57
+      }
+    },
+    "mp_monastery_day2": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 17.0,
+            "counts": {
+              "areas": 4358,
+              "build_seconds": 11,
+              "closed_interiors": 17,
+              "detailed_sectors": 9,
+              "edges": 22099,
+              "ladder_only_areas": 84,
+              "ladders": 22,
+              "nodes": 6550,
+              "prepare_seconds": 12,
+              "sample_seconds": 6,
+              "sectors": 20,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5261964,
+            "peak_ram_mb": 1204.0
+          },
+          "cells_0p8": 214907,
+          "edges": 22099,
+          "file": "mp_monastery_day2/pathdata.hpd",
+          "islands": 37,
+          "islands_ge25": 11,
+          "main_area_m2": 133498,
+          "main_nodes_pct": 85.45,
+          "nodes": 6550,
+          "sha1": "8416597569c57633",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 137540
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 47
+      }
+    },
+    "mp_sp_002gr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 24.0,
+            "counts": {
+              "areas": 4326,
+              "build_seconds": 15,
+              "closed_interiors": 21,
+              "detailed_sectors": 20,
+              "edges": 33288,
+              "ladder_only_areas": 8,
+              "ladders": 2,
+              "nodes": 10818,
+              "prepare_seconds": 12,
+              "sample_seconds": 9,
+              "sectors": 23,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 8149992,
+            "peak_ram_mb": 2807.0
+          },
+          "cells_0p8": 253378,
+          "edges": 33288,
+          "file": "mp_sp_002gr/pathdata.hpd",
+          "islands": 67,
+          "islands_ge25": 6,
+          "main_area_m2": 160504,
+          "main_nodes_pct": 94.36,
+          "nodes": 10818,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 10208,
+          "sha1": "65302470ac57839e",
+          "spawn_to_objective": {
+            "detour_median": 1.529,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 30
+            },
+            "found": 318,
+            "found_pct": 91.38,
+            "len_median_m": 168.4,
+            "pairs": 348,
+            "run_s_max": 121.0,
+            "run_s_median": 48.1,
+            "sprint_s_median": 26.7
+          },
+          "walkable_area_m2": 162161
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 348,
+        "source": "level.xml",
+        "spawns": 58
+      }
+    },
+    "mp_sp_002sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 3487,
+              "build_seconds": 12,
+              "closed_interiors": 14,
+              "detailed_sectors": 12,
+              "edges": 23228,
+              "ladder_only_areas": 8,
+              "ladders": 2,
+              "nodes": 7842,
+              "prepare_seconds": 10,
+              "sample_seconds": 8,
+              "sectors": 12,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6496948,
+            "peak_ram_mb": 2467.0
+          },
+          "cells_0p8": 132892,
+          "edges": 23228,
+          "file": "mp_sp_002sdm/pathdata.hpd",
+          "islands": 48,
+          "islands_ge25": 5,
+          "main_area_m2": 84171,
+          "main_nodes_pct": 93.88,
+          "nodes": 7842,
+          "sha1": "e6316aefae2a3834",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 24
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 24
+          },
+          "walkable_area_m2": 85050
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 24,
+        "source": "level.xml",
+        "spawns": 24
+      }
+    },
+    "mp_sp_002sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 3735,
+              "build_seconds": 14,
+              "closed_interiors": 16,
+              "detailed_sectors": 15,
+              "edges": 25742,
+              "ladder_only_areas": 8,
+              "ladders": 2,
+              "nodes": 8508,
+              "prepare_seconds": 10,
+              "sample_seconds": 9,
+              "sectors": 15,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6926664,
+            "peak_ram_mb": 2540.0
+          },
+          "cells_0p8": 179699,
+          "edges": 25742,
+          "file": "mp_sp_002sr/pathdata.hpd",
+          "islands": 51,
+          "islands_ge25": 5,
+          "main_area_m2": 112496,
+          "main_nodes_pct": 93.99,
+          "nodes": 8508,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 7997,
+          "sha1": "6d1427da88803598",
+          "spawn_to_objective": {
+            "detour_median": 1.281,
+            "fail_reasons": {
+              "the points are on different islands": 2
+            },
+            "found": 40,
+            "found_pct": 95.24,
+            "len_median_m": 92.4,
+            "pairs": 42,
+            "run_s_max": 61.7,
+            "run_s_median": 26.4,
+            "sprint_s_median": 14.7
+          },
+          "walkable_area_m2": 115007
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 42,
+        "source": "level.xml",
+        "spawns": 21
+      }
+    },
+    "mp_sp_005cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 50.0,
+            "counts": {
+              "areas": 17496,
+              "build_seconds": 39,
+              "closed_interiors": 113,
+              "detailed_sectors": 61,
+              "edges": 140948,
+              "ladder_only_areas": 307,
+              "ladders": 41,
+              "nodes": 40912,
+              "prepare_seconds": 12,
+              "sample_seconds": 11,
+              "sectors": 119,
+              "unreachable_upper_floors": 31
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 23441060,
+            "peak_ram_mb": 3377.0
+          },
+          "cells_0p8": 1434435,
+          "edges": 140948,
+          "file": "mp_sp_005cq/pathdata.hpd",
+          "islands": 198,
+          "islands_ge25": 28,
+          "main_area_m2": 905728,
+          "main_nodes_pct": 95.49,
+          "nodes": 40912,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 39067,
+          "sha1": "e51af2fc8e729278",
+          "spawn_to_objective": {
+            "detour_median": 1.164,
+            "fail_reasons": {
+              "the points are on different islands": 3
+            },
+            "found": 186,
+            "found_pct": 98.41,
+            "len_median_m": 527.8,
+            "pairs": 189,
+            "run_s_max": 364.8,
+            "run_s_median": 150.8,
+            "sprint_s_median": 83.8
+          },
+          "walkable_area_m2": 918038
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 189,
+        "source": "level.xml",
+        "spawns": 63
+      }
+    },
+    "mp_sp_005sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 21.0,
+            "counts": {
+              "areas": 3558,
+              "build_seconds": 13,
+              "closed_interiors": 13,
+              "detailed_sectors": 11,
+              "edges": 25282,
+              "ladder_only_areas": 379,
+              "ladders": 58,
+              "nodes": 7664,
+              "prepare_seconds": 10,
+              "sample_seconds": 8,
+              "sectors": 12,
+              "unreachable_upper_floors": 1
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 4751608,
+            "peak_ram_mb": 2622.0
+          },
+          "cells_0p8": 175297,
+          "edges": 25282,
+          "file": "mp_sp_005sdm/pathdata.hpd",
+          "islands": 32,
+          "islands_ge25": 3,
+          "main_area_m2": 111068,
+          "main_nodes_pct": 97.42,
+          "nodes": 7664,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 7466,
+          "sha1": "bdcbce2d00803431",
+          "spawn_to_objective": {
+            "detour_median": 1.39,
+            "fail_reasons": {},
+            "found": 18,
+            "found_pct": 100.0,
+            "len_median_m": 123.4,
+            "pairs": 18,
+            "run_s_max": 52.2,
+            "run_s_median": 35.3,
+            "sprint_s_median": 19.6
+          },
+          "walkable_area_m2": 112190
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 18,
+        "source": "level.xml",
+        "spawns": 18
+      }
+    },
+    "nam_mp_002cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 8890,
+              "build_seconds": 17,
+              "closed_interiors": 89,
+              "detailed_sectors": 21,
+              "edges": 42660,
+              "ladder_only_areas": 7,
+              "ladders": 3,
+              "nodes": 15058,
+              "prepare_seconds": 11,
+              "sample_seconds": 6,
+              "sectors": 35,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12543632,
+            "peak_ram_mb": 1929.0
+          },
+          "cells_0p8": 384438,
+          "edges": 42660,
+          "file": "nam_mp_002cq/pathdata.hpd",
+          "islands": 117,
+          "islands_ge25": 8,
+          "main_area_m2": 230672,
+          "main_nodes_pct": 92.65,
+          "nodes": 15058,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 13951,
+          "sha1": "9ed89b532b5d9316",
+          "spawn_to_objective": {
+            "detour_median": 1.391,
+            "fail_reasons": {
+              "the points are on different islands": 3
+            },
+            "found": 168,
+            "found_pct": 98.25,
+            "len_median_m": 341.6,
+            "pairs": 171,
+            "run_s_max": 159.2,
+            "run_s_median": 97.6,
+            "sprint_s_median": 54.2
+          },
+          "walkable_area_m2": 246040
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 171,
+        "source": "level.xml",
+        "spawns": 57
+      }
+    },
+    "nam_mp_002r": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 22.0,
+            "counts": {
+              "areas": 8971,
+              "build_seconds": 16,
+              "closed_interiors": 92,
+              "detailed_sectors": 22,
+              "edges": 43190,
+              "ladder_only_areas": 7,
+              "ladders": 3,
+              "nodes": 15285,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 40,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12686172,
+            "peak_ram_mb": 1893.0
+          },
+          "cells_0p8": 396791,
+          "edges": 43190,
+          "file": "nam_mp_002r/pathdata.hpd",
+          "islands": 120,
+          "islands_ge25": 9,
+          "main_area_m2": 241153,
+          "main_nodes_pct": 93.39,
+          "nodes": 15285,
+          "sha1": "f085862902412d00",
+          "spawn_to_objective": {
+            "detour_median": 1.381,
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 219
+            },
+            "found": 146,
+            "found_pct": 40.0,
+            "len_median_m": 218.1,
+            "pairs": 365,
+            "run_s_max": 177.6,
+            "run_s_median": 62.3,
+            "sprint_s_median": 34.6
+          },
+          "walkable_area_m2": 253946
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 365,
+        "source": "level.xml",
+        "spawns": 73
+      }
+    },
+    "nam_mp_002r_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 22.0,
+            "counts": {
+              "areas": 8971,
+              "build_seconds": 16,
+              "closed_interiors": 92,
+              "detailed_sectors": 22,
+              "edges": 43190,
+              "ladder_only_areas": 7,
+              "ladders": 3,
+              "nodes": 15285,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 40,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 12686172,
+            "peak_ram_mb": 1893.0
+          },
+          "cells_0p8": 396791,
+          "edges": 43190,
+          "file": "nam_mp_002r/pathdata.hpd",
+          "islands": 120,
+          "islands_ge25": 9,
+          "main_area_m2": 241153,
+          "main_nodes_pct": 93.39,
+          "nodes": 15285,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 14274,
+          "sha1": "f085862902412d00",
+          "spawn_to_objective": {
+            "detour_median": 1.419,
+            "fail_reasons": {
+              "the points are on different islands": 73
+            },
+            "found": 365,
+            "found_pct": 83.33,
+            "len_median_m": 242.6,
+            "pairs": 438,
+            "run_s_max": 179.4,
+            "run_s_median": 69.3,
+            "sprint_s_median": 38.5
+          },
+          "walkable_area_m2": 253946
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 438,
+        "source": "points_mcom.json",
+        "spawns": 73
+      }
+    },
+    "nam_mp_002sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 19.0,
+            "counts": {
+              "areas": 6715,
+              "build_seconds": 13,
+              "closed_interiors": 65,
+              "detailed_sectors": 14,
+              "edges": 29271,
+              "ladder_only_areas": 7,
+              "ladders": 3,
+              "nodes": 10550,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 20,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9073400,
+            "peak_ram_mb": 1524.0
+          },
+          "cells_0p8": 219749,
+          "edges": 29271,
+          "file": "nam_mp_002sdm/pathdata.hpd",
+          "islands": 85,
+          "islands_ge25": 7,
+          "main_area_m2": 130249,
+          "main_nodes_pct": 91.89,
+          "nodes": 10550,
+          "sha1": "2a99b071befdeadb",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 140639
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 19
+      }
+    },
+    "nam_mp_002sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 7788,
+              "build_seconds": 17,
+              "closed_interiors": 76,
+              "detailed_sectors": 17,
+              "edges": 35420,
+              "ladder_only_areas": 7,
+              "ladders": 3,
+              "nodes": 12755,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 25,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 10883792,
+            "peak_ram_mb": 1908.0
+          },
+          "cells_0p8": 297380,
+          "edges": 35420,
+          "file": "nam_mp_002sr/pathdata.hpd",
+          "islands": 95,
+          "islands_ge25": 6,
+          "main_area_m2": 178005,
+          "main_nodes_pct": 92.65,
+          "nodes": 12755,
+          "sha1": "1c1a6878836646e9",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 58
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 58
+          },
+          "walkable_area_m2": 190323
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 58,
+        "source": "level.xml",
+        "spawns": 29
+      }
+    },
+    "nam_mp_002sr_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 7788,
+              "build_seconds": 17,
+              "closed_interiors": 76,
+              "detailed_sectors": 17,
+              "edges": 35420,
+              "ladder_only_areas": 7,
+              "ladders": 3,
+              "nodes": 12755,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 25,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 10883792,
+            "peak_ram_mb": 1908.0
+          },
+          "cells_0p8": 297380,
+          "edges": 35420,
+          "file": "nam_mp_002sr/pathdata.hpd",
+          "islands": 95,
+          "islands_ge25": 6,
+          "main_area_m2": 178005,
+          "main_nodes_pct": 92.65,
+          "nodes": 12755,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 11817,
+          "sha1": "1c1a6878836646e9",
+          "spawn_to_objective": {
+            "detour_median": 1.51,
+            "fail_reasons": {},
+            "found": 58,
+            "found_pct": 100.0,
+            "len_median_m": 188.9,
+            "pairs": 58,
+            "run_s_max": 97.1,
+            "run_s_median": 54.0,
+            "sprint_s_median": 30.0
+          },
+          "walkable_area_m2": 190323
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 58,
+        "source": "points_mcom.json",
+        "spawns": 29
+      }
+    },
+    "nam_mp_003cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 23.0,
+            "counts": {
+              "areas": 7203,
+              "build_seconds": 16,
+              "closed_interiors": 115,
+              "detailed_sectors": 27,
+              "edges": 27352,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 9289,
+              "prepare_seconds": 9,
+              "sample_seconds": 7,
+              "sectors": 34,
+              "unreachable_upper_floors": 14
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 8696000,
+            "peak_ram_mb": 1377.0
+          },
+          "cells_0p8": 304693,
+          "edges": 27352,
+          "file": "nam_mp_003cq/pathdata.hpd",
+          "islands": 159,
+          "islands_ge25": 24,
+          "main_area_m2": 138114,
+          "main_nodes_pct": 77.45,
+          "nodes": 9289,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 7192,
+          "sha1": "58d88d73442421d0",
+          "spawn_to_objective": {
+            "detour_median": 1.248,
+            "fail_reasons": {
+              "the points are on different islands": 3
+            },
+            "found": 171,
+            "found_pct": 98.28,
+            "len_median_m": 176.8,
+            "pairs": 174,
+            "run_s_max": 130.4,
+            "run_s_median": 50.5,
+            "sprint_s_median": 28.1
+          },
+          "walkable_area_m2": 195003
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 174,
+        "source": "level.xml",
+        "spawns": 58
+      }
+    },
+    "nam_mp_003r": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 25.0,
+            "counts": {
+              "areas": 8190,
+              "build_seconds": 17,
+              "closed_interiors": 123,
+              "detailed_sectors": 32,
+              "edges": 33228,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 11045,
+              "prepare_seconds": 9,
+              "sample_seconds": 8,
+              "sectors": 46,
+              "unreachable_upper_floors": 20
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9937968,
+            "peak_ram_mb": 1823.0
+          },
+          "cells_0p8": 418497,
+          "edges": 33228,
+          "file": "nam_mp_003r/pathdata.hpd",
+          "islands": 183,
+          "islands_ge25": 27,
+          "main_area_m2": 202723,
+          "main_nodes_pct": 77.76,
+          "nodes": 11045,
+          "sha1": "c9214a20c707115e",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 267838
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 55
+      }
+    },
+    "nam_mp_003r_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 25.0,
+            "counts": {
+              "areas": 8190,
+              "build_seconds": 17,
+              "closed_interiors": 123,
+              "detailed_sectors": 32,
+              "edges": 33228,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 11045,
+              "prepare_seconds": 9,
+              "sample_seconds": 8,
+              "sectors": 46,
+              "unreachable_upper_floors": 20
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 9937968,
+            "peak_ram_mb": 1823.0
+          },
+          "cells_0p8": 418497,
+          "edges": 33228,
+          "file": "nam_mp_003r/pathdata.hpd",
+          "islands": 183,
+          "islands_ge25": 27,
+          "main_area_m2": 202723,
+          "main_nodes_pct": 77.76,
+          "nodes": 11045,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8589,
+          "sha1": "c9214a20c707115e",
+          "spawn_to_objective": {
+            "detour_median": 1.467,
+            "fail_reasons": {},
+            "found": 330,
+            "found_pct": 100.0,
+            "len_median_m": 218.2,
+            "pairs": 330,
+            "run_s_max": 181.9,
+            "run_s_median": 62.3,
+            "sprint_s_median": 34.6
+          },
+          "walkable_area_m2": 267838
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 330,
+        "source": "points_mcom.json",
+        "spawns": 55
+      }
+    },
+    "nam_mp_003sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 4861,
+              "build_seconds": 10,
+              "closed_interiors": 85,
+              "detailed_sectors": 16,
+              "edges": 17668,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6233,
+              "prepare_seconds": 8,
+              "sample_seconds": 5,
+              "sectors": 23,
+              "unreachable_upper_floors": 10
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5813072,
+            "peak_ram_mb": 1136.0
+          },
+          "cells_0p8": 175670,
+          "edges": 17668,
+          "file": "nam_mp_003sdm/pathdata.hpd",
+          "islands": 118,
+          "islands_ge25": 13,
+          "main_area_m2": 81717,
+          "main_nodes_pct": 78.52,
+          "nodes": 6233,
+          "sha1": "c134d06747565f60",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 112428
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 17
+      }
+    },
+    "nam_mp_003sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 5183,
+              "build_seconds": 10,
+              "closed_interiors": 67,
+              "detailed_sectors": 15,
+              "edges": 19730,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6721,
+              "prepare_seconds": 8,
+              "sample_seconds": 5,
+              "sectors": 20,
+              "unreachable_upper_floors": 6
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5972120,
+            "peak_ram_mb": 1480.0
+          },
+          "cells_0p8": 223023,
+          "edges": 19730,
+          "file": "nam_mp_003sr/pathdata.hpd",
+          "islands": 92,
+          "islands_ge25": 12,
+          "main_area_m2": 124311,
+          "main_nodes_pct": 87.74,
+          "nodes": 6721,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 5897,
+          "sha1": "29d1d0670b1c4695",
+          "spawn_to_objective": {
+            "detour_median": 1.399,
+            "fail_reasons": {
+              "the points are on different islands": 36
+            },
+            "found": 32,
+            "found_pct": 47.06,
+            "len_median_m": 173.6,
+            "pairs": 68,
+            "run_s_max": 59.5,
+            "run_s_median": 49.6,
+            "sprint_s_median": 27.5
+          },
+          "walkable_area_m2": 142734
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 68,
+        "source": "level.xml",
+        "spawns": 34
+      }
+    },
+    "nam_mp_003sr_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 5183,
+              "build_seconds": 10,
+              "closed_interiors": 67,
+              "detailed_sectors": 15,
+              "edges": 19730,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6721,
+              "prepare_seconds": 8,
+              "sample_seconds": 5,
+              "sectors": 20,
+              "unreachable_upper_floors": 6
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5972120,
+            "peak_ram_mb": 1480.0
+          },
+          "cells_0p8": 223023,
+          "edges": 19730,
+          "file": "nam_mp_003sr/pathdata.hpd",
+          "islands": 92,
+          "islands_ge25": 12,
+          "main_area_m2": 124311,
+          "main_nodes_pct": 87.74,
+          "nodes": 6721,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 5897,
+          "sha1": "29d1d0670b1c4695",
+          "spawn_to_objective": {
+            "detour_median": 1.45,
+            "fail_reasons": {
+              "the points are on different islands": 4
+            },
+            "found": 64,
+            "found_pct": 94.12,
+            "len_median_m": 132.1,
+            "pairs": 68,
+            "run_s_max": 85.0,
+            "run_s_median": 37.7,
+            "sprint_s_median": 21.0
+          },
+          "walkable_area_m2": 142734
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 68,
+        "source": "points_mcom.json",
+        "spawns": 34
+      }
+    },
+    "nam_mp_005cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 5814,
+              "build_seconds": 10,
+              "closed_interiors": 157,
+              "detailed_sectors": 21,
+              "edges": 18876,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6866,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 30,
+              "unreachable_upper_floors": 18
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6391000,
+            "peak_ram_mb": 1279.0
+          },
+          "cells_0p8": 178020,
+          "edges": 18876,
+          "file": "nam_mp_005cq/pathdata.hpd",
+          "islands": 217,
+          "islands_ge25": 17,
+          "main_area_m2": 34206,
+          "main_nodes_pct": 40.8,
+          "nodes": 6866,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 2801,
+          "sha1": "169805d7f400d858",
+          "spawn_to_objective": {
+            "detour_median": 1.264,
+            "fail_reasons": {
+              "the points are on different islands": 63
+            },
+            "found": 150,
+            "found_pct": 70.42,
+            "len_median_m": 164.1,
+            "pairs": 213,
+            "run_s_max": 144.1,
+            "run_s_median": 46.9,
+            "sprint_s_median": 26.1
+          },
+          "walkable_area_m2": 113932
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 213,
+        "source": "level.xml",
+        "spawns": 71
+      }
+    },
+    "nam_mp_005r": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 5917,
+              "build_seconds": 10,
+              "closed_interiors": 161,
+              "detailed_sectors": 23,
+              "edges": 19476,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 7036,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 30,
+              "unreachable_upper_floors": 19
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6494012,
+            "peak_ram_mb": 1325.0
+          },
+          "cells_0p8": 189669,
+          "edges": 19476,
+          "file": "nam_mp_005r/pathdata.hpd",
+          "islands": 221,
+          "islands_ge25": 19,
+          "main_area_m2": 34311,
+          "main_nodes_pct": 40.31,
+          "nodes": 7036,
+          "sha1": "9ebbd1811266d889",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 265
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 265
+          },
+          "walkable_area_m2": 121388
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 265,
+        "source": "level.xml",
+        "spawns": 53
+      }
+    },
+    "nam_mp_005r_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 5917,
+              "build_seconds": 10,
+              "closed_interiors": 161,
+              "detailed_sectors": 23,
+              "edges": 19476,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 7036,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 30,
+              "unreachable_upper_floors": 19
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6494012,
+            "peak_ram_mb": 1325.0
+          },
+          "cells_0p8": 189669,
+          "edges": 19476,
+          "file": "nam_mp_005r/pathdata.hpd",
+          "islands": 221,
+          "islands_ge25": 19,
+          "main_area_m2": 34311,
+          "main_nodes_pct": 40.31,
+          "nodes": 7036,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 219,
+          "sha1": "9ebbd1811266d889",
+          "spawn_to_objective": {
+            "detour_median": 1.335,
+            "fail_reasons": {
+              "the points are on different islands": 208
+            },
+            "found": 110,
+            "found_pct": 34.59,
+            "len_median_m": 119.9,
+            "pairs": 318,
+            "run_s_max": 110.3,
+            "run_s_median": 34.3,
+            "sprint_s_median": 19.0
+          },
+          "walkable_area_m2": 121388
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 318,
+        "source": "points_mcom.json",
+        "spawns": 53
+      }
+    },
+    "nam_mp_005sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 14.0,
+            "counts": {
+              "areas": 3926,
+              "build_seconds": 8,
+              "closed_interiors": 119,
+              "detailed_sectors": 16,
+              "edges": 12158,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 4464,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 18,
+              "unreachable_upper_floors": 14
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 4290704,
+            "peak_ram_mb": 970.0
+          },
+          "cells_0p8": 125545,
+          "edges": 12158,
+          "file": "nam_mp_005sdm/pathdata.hpd",
+          "islands": 165,
+          "islands_ge25": 11,
+          "main_area_m2": 13474,
+          "main_nodes_pct": 29.66,
+          "nodes": 4464,
+          "sha1": "4725bb0372cfb7f6",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 80348
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 24
+      }
+    },
+    "nam_mp_005sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 14.0,
+            "counts": {
+              "areas": 3813,
+              "build_seconds": 8,
+              "closed_interiors": 109,
+              "detailed_sectors": 15,
+              "edges": 11956,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 4385,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 18,
+              "unreachable_upper_floors": 11
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 4170264,
+            "peak_ram_mb": 874.0
+          },
+          "cells_0p8": 120111,
+          "edges": 11956,
+          "file": "nam_mp_005sr/pathdata.hpd",
+          "islands": 149,
+          "islands_ge25": 11,
+          "main_area_m2": 13472,
+          "main_nodes_pct": 29.51,
+          "nodes": 4385,
+          "sha1": "87b1f3043d54691c",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 76
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 76
+          },
+          "walkable_area_m2": 76871
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 76,
+        "source": "level.xml",
+        "spawns": 38
+      }
+    },
+    "nam_mp_005sr_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 14.0,
+            "counts": {
+              "areas": 3813,
+              "build_seconds": 8,
+              "closed_interiors": 109,
+              "detailed_sectors": 15,
+              "edges": 11956,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 4385,
+              "prepare_seconds": 8,
+              "sample_seconds": 6,
+              "sectors": 18,
+              "unreachable_upper_floors": 11
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 4170264,
+            "peak_ram_mb": 874.0
+          },
+          "cells_0p8": 120111,
+          "edges": 11956,
+          "file": "nam_mp_005sr/pathdata.hpd",
+          "islands": 149,
+          "islands_ge25": 11,
+          "main_area_m2": 13472,
+          "main_nodes_pct": 29.51,
+          "nodes": 4385,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 324,
+          "sha1": "87b1f3043d54691c",
+          "spawn_to_objective": {
+            "detour_median": 1.302,
+            "fail_reasons": {
+              "the points are on different islands": 63
+            },
+            "found": 13,
+            "found_pct": 17.11,
+            "len_median_m": 40.3,
+            "pairs": 76,
+            "run_s_max": 36.0,
+            "run_s_median": 11.5,
+            "sprint_s_median": 6.4
+          },
+          "walkable_area_m2": 76871
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 76,
+        "source": "points_mcom.json",
+        "spawns": 38
+      }
+    },
+    "nam_mp_006cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 20.0,
+            "counts": {
+              "areas": 4872,
+              "build_seconds": 14,
+              "closed_interiors": 15,
+              "detailed_sectors": 17,
+              "edges": 36590,
+              "ladder_only_areas": 0,
+              "ladders": 4,
+              "nodes": 10141,
+              "prepare_seconds": 9,
+              "sample_seconds": 6,
+              "sectors": 48,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6405136,
+            "peak_ram_mb": 1832.0
+          },
+          "cells_0p8": 570650,
+          "edges": 36590,
+          "file": "nam_mp_006cq/pathdata.hpd",
+          "islands": 26,
+          "islands_ge25": 5,
+          "main_area_m2": 195557,
+          "main_nodes_pct": 54.26,
+          "nodes": 10141,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 4439,
+          "sha1": "6a0723863cad0756",
+          "spawn_to_objective": {
+            "detour_median": 1.251,
+            "fail_reasons": {
+              "the points are on different islands": 89
+            },
+            "found": 82,
+            "found_pct": 47.95,
+            "len_median_m": 147.0,
+            "pairs": 171,
+            "run_s_max": 113.6,
+            "run_s_median": 42.0,
+            "sprint_s_median": 23.3
+          },
+          "walkable_area_m2": 365216
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 171,
+        "source": "level.xml",
+        "spawns": 57
+      }
+    },
+    "nam_mp_006r": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 18.0,
+            "counts": {
+              "areas": 4786,
+              "build_seconds": 13,
+              "closed_interiors": 14,
+              "detailed_sectors": 17,
+              "edges": 32802,
+              "ladder_only_areas": 0,
+              "ladders": 4,
+              "nodes": 9372,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 48,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6227752,
+            "peak_ram_mb": 1976.0
+          },
+          "cells_0p8": 483623,
+          "edges": 32802,
+          "file": "nam_mp_006r/pathdata.hpd",
+          "islands": 23,
+          "islands_ge25": 4,
+          "main_area_m2": 160846,
+          "main_nodes_pct": 53.8,
+          "nodes": 9372,
+          "sha1": "8f0928c566df7d90",
+          "spawn_to_objective": {
+            "detour_median": 1.142,
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 186,
+              "the points are on different islands": 44
+            },
+            "found": 80,
+            "found_pct": 25.81,
+            "len_median_m": 204.3,
+            "pairs": 310,
+            "run_s_max": 90.5,
+            "run_s_median": 58.4,
+            "sprint_s_median": 32.4
+          },
+          "walkable_area_m2": 309518
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 310,
+        "source": "level.xml",
+        "spawns": 62
+      }
+    },
+    "nam_mp_006r_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 18.0,
+            "counts": {
+              "areas": 4786,
+              "build_seconds": 13,
+              "closed_interiors": 14,
+              "detailed_sectors": 17,
+              "edges": 32802,
+              "ladder_only_areas": 0,
+              "ladders": 4,
+              "nodes": 9372,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 48,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6227752,
+            "peak_ram_mb": 1976.0
+          },
+          "cells_0p8": 483623,
+          "edges": 32802,
+          "file": "nam_mp_006r/pathdata.hpd",
+          "islands": 23,
+          "islands_ge25": 4,
+          "main_area_m2": 160846,
+          "main_nodes_pct": 53.8,
+          "nodes": 9372,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 5042,
+          "sha1": "8f0928c566df7d90",
+          "spawn_to_objective": {
+            "detour_median": 1.18,
+            "fail_reasons": {
+              "the points are on different islands": 168
+            },
+            "found": 204,
+            "found_pct": 54.84,
+            "len_median_m": 150.3,
+            "pairs": 372,
+            "run_s_max": 102.3,
+            "run_s_median": 42.9,
+            "sprint_s_median": 23.9
+          },
+          "walkable_area_m2": 309518
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 372,
+        "source": "points_mcom.json",
+        "spawns": 62
+      }
+    },
+    "nam_mp_006sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 4223,
+              "build_seconds": 10,
+              "closed_interiors": 12,
+              "detailed_sectors": 15,
+              "edges": 25486,
+              "ladder_only_areas": 0,
+              "ladders": 4,
+              "nodes": 7541,
+              "prepare_seconds": 18,
+              "sample_seconds": 5,
+              "sectors": 36,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5476312,
+            "peak_ram_mb": 1761.0
+          },
+          "cells_0p8": 343679,
+          "edges": 25486,
+          "file": "nam_mp_006sdm/pathdata.hpd",
+          "islands": 21,
+          "islands_ge25": 4,
+          "main_area_m2": 104084,
+          "main_nodes_pct": 50.13,
+          "nodes": 7541,
+          "sha1": "ff3bf024fa92dfcd",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 23
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 23
+          },
+          "walkable_area_m2": 219954
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 23,
+        "source": "level.xml",
+        "spawns": 23
+      }
+    },
+    "nam_mp_006sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 3648,
+              "build_seconds": 11,
+              "closed_interiors": 21,
+              "detailed_sectors": 14,
+              "edges": 21128,
+              "ladder_only_areas": 0,
+              "ladders": 4,
+              "nodes": 6525,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 25,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 4848688,
+            "peak_ram_mb": 1591.0
+          },
+          "cells_0p8": 254887,
+          "edges": 21128,
+          "file": "nam_mp_006sr/pathdata.hpd",
+          "islands": 31,
+          "islands_ge25": 4,
+          "main_area_m2": 77349,
+          "main_nodes_pct": 50.53,
+          "nodes": 6525,
+          "sha1": "50c0680432a8f6b5",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 70,
+              "no route node within 15 m of the start point": 2
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 72
+          },
+          "walkable_area_m2": 163127
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 72,
+        "source": "level.xml",
+        "spawns": 36
+      }
+    },
+    "nam_mp_006sr_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 3648,
+              "build_seconds": 11,
+              "closed_interiors": 21,
+              "detailed_sectors": 14,
+              "edges": 21128,
+              "ladder_only_areas": 0,
+              "ladders": 4,
+              "nodes": 6525,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 25,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 4848688,
+            "peak_ram_mb": 1591.0
+          },
+          "cells_0p8": 254887,
+          "edges": 21128,
+          "file": "nam_mp_006sr/pathdata.hpd",
+          "islands": 31,
+          "islands_ge25": 4,
+          "main_area_m2": 77349,
+          "main_nodes_pct": 50.53,
+          "nodes": 6525,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 35,
+          "sha1": "50c0680432a8f6b5",
+          "spawn_to_objective": {
+            "detour_median": 1.391,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 2,
+              "the points are on different islands": 59
+            },
+            "found": 11,
+            "found_pct": 15.28,
+            "len_median_m": 80.8,
+            "pairs": 72,
+            "run_s_max": 24.5,
+            "run_s_median": 23.1,
+            "sprint_s_median": 12.8
+          },
+          "walkable_area_m2": 163127
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 72,
+        "source": "points_mcom.json",
+        "spawns": 36
+      }
+    },
+    "nam_mp_007cq": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 16.0,
+            "counts": {
+              "areas": 5122,
+              "build_seconds": 11,
+              "closed_interiors": 18,
+              "detailed_sectors": 16,
+              "edges": 30732,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 8859,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 48,
+              "unreachable_upper_floors": 4
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6075016,
+            "peak_ram_mb": 1738.0
+          },
+          "cells_0p8": 435121,
+          "edges": 30732,
+          "file": "nam_mp_007cq/pathdata.hpd",
+          "islands": 28,
+          "islands_ge25": 2,
+          "main_area_m2": 276369,
+          "main_nodes_pct": 98.37,
+          "nodes": 8859,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8715,
+          "sha1": "0f2e902038eee238",
+          "spawn_to_objective": {
+            "detour_median": 1.202,
+            "fail_reasons": {
+              "the points are on different islands": 12
+            },
+            "found": 168,
+            "found_pct": 93.33,
+            "len_median_m": 244.9,
+            "pairs": 180,
+            "run_s_max": 141.7,
+            "run_s_median": 70.0,
+            "sprint_s_median": 38.9
+          },
+          "walkable_area_m2": 278477
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 4,
+        "pairs": 180,
+        "source": "level.xml",
+        "spawns": 45
+      }
+    },
+    "nam_mp_007r": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 5019,
+              "build_seconds": 10,
+              "closed_interiors": 15,
+              "detailed_sectors": 16,
+              "edges": 28416,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 8317,
+              "prepare_seconds": 8,
+              "sample_seconds": 5,
+              "sectors": 36,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5944352,
+            "peak_ram_mb": 1792.0
+          },
+          "cells_0p8": 367542,
+          "edges": 28416,
+          "file": "nam_mp_007r/pathdata.hpd",
+          "islands": 23,
+          "islands_ge25": 1,
+          "main_area_m2": 234320,
+          "main_nodes_pct": 98.8,
+          "nodes": 8317,
+          "sha1": "9742cfbbdaf82a09",
+          "spawn_to_objective": {
+            "detour_median": 1.196,
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 236,
+              "no route node within 15 m of the start point": 5
+            },
+            "found": 59,
+            "found_pct": 19.67,
+            "len_median_m": 187.4,
+            "pairs": 300,
+            "run_s_max": 115.5,
+            "run_s_median": 53.5,
+            "sprint_s_median": 29.7
+          },
+          "walkable_area_m2": 235226
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 300,
+        "source": "level.xml",
+        "spawns": 60
+      }
+    },
+    "nam_mp_007r_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 5019,
+              "build_seconds": 10,
+              "closed_interiors": 15,
+              "detailed_sectors": 16,
+              "edges": 28416,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 8317,
+              "prepare_seconds": 8,
+              "sample_seconds": 5,
+              "sectors": 36,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5944352,
+            "peak_ram_mb": 1792.0
+          },
+          "cells_0p8": 367542,
+          "edges": 28416,
+          "file": "nam_mp_007r/pathdata.hpd",
+          "islands": 23,
+          "islands_ge25": 1,
+          "main_area_m2": 234320,
+          "main_nodes_pct": 98.8,
+          "nodes": 8317,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8217,
+          "sha1": "9742cfbbdaf82a09",
+          "spawn_to_objective": {
+            "detour_median": 1.22,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 6
+            },
+            "found": 354,
+            "found_pct": 98.33,
+            "len_median_m": 227.8,
+            "pairs": 360,
+            "run_s_max": 116.4,
+            "run_s_median": 65.1,
+            "sprint_s_median": 36.2
+          },
+          "walkable_area_m2": 235226
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 360,
+        "source": "points_mcom.json",
+        "spawns": 60
+      }
+    },
+    "nam_mp_007sdm": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 15.0,
+            "counts": {
+              "areas": 4517,
+              "build_seconds": 10,
+              "closed_interiors": 14,
+              "detailed_sectors": 15,
+              "edges": 22660,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6762,
+              "prepare_seconds": 8,
+              "sample_seconds": 5,
+              "sectors": 25,
+              "unreachable_upper_floors": 2
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5358056,
+            "peak_ram_mb": 1682.0
+          },
+          "cells_0p8": 279831,
+          "edges": 22660,
+          "file": "nam_mp_007sdm/pathdata.hpd",
+          "islands": 20,
+          "islands_ge25": 1,
+          "main_area_m2": 178194,
+          "main_nodes_pct": 98.67,
+          "nodes": 6762,
+          "sha1": "0c1f68ec52ca3c29",
+          "spawn_to_objective": {
+            "fail_reasons": {},
+            "found": 0,
+            "found_pct": null,
+            "pairs": 0
+          },
+          "walkable_area_m2": 179091
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 0,
+        "pairs": 0,
+        "source": "level.xml",
+        "spawns": 18
+      }
+    },
+    "nam_mp_007sr": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 17.0,
+            "counts": {
+              "areas": 4555,
+              "build_seconds": 12,
+              "closed_interiors": 19,
+              "detailed_sectors": 15,
+              "edges": 23066,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6917,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 30,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5386900,
+            "peak_ram_mb": 1562.0
+          },
+          "cells_0p8": 284611,
+          "edges": 23066,
+          "file": "nam_mp_007sr/pathdata.hpd",
+          "islands": 29,
+          "islands_ge25": 1,
+          "main_area_m2": 180636,
+          "main_nodes_pct": 97.93,
+          "nodes": 6917,
+          "sha1": "1bde81ffae5892cd",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 60
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 60
+          },
+          "walkable_area_m2": 182151
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 60,
+        "source": "level.xml",
+        "spawns": 30
+      }
+    },
+    "nam_mp_007sr_mcom": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 17.0,
+            "counts": {
+              "areas": 4555,
+              "build_seconds": 12,
+              "closed_interiors": 19,
+              "detailed_sectors": 15,
+              "edges": 23066,
+              "ladder_only_areas": 0,
+              "ladders": 0,
+              "nodes": 6917,
+              "prepare_seconds": 9,
+              "sample_seconds": 5,
+              "sectors": 30,
+              "unreachable_upper_floors": 3
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 5386900,
+            "peak_ram_mb": 1562.0
+          },
+          "cells_0p8": 284611,
+          "edges": 23066,
+          "file": "nam_mp_007sr/pathdata.hpd",
+          "islands": 29,
+          "islands_ge25": 1,
+          "main_area_m2": 180636,
+          "main_nodes_pct": 97.93,
+          "nodes": 6917,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6774,
+          "sha1": "1bde81ffae5892cd",
+          "spawn_to_objective": {
+            "detour_median": 1.19,
+            "fail_reasons": {},
+            "found": 60,
+            "found_pct": 100.0,
+            "len_median_m": 150.4,
+            "pairs": 60,
+            "run_s_max": 95.7,
+            "run_s_median": 43.0,
+            "sprint_s_median": 23.9
+          },
+          "walkable_area_m2": 182151
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 60,
+        "source": "points_mcom.json",
+        "spawns": 30
+      }
+    },
+    "wake_island_s": {
+      "mesh": {
+        "navkit": {
+          "build": {
+            "build_seconds": 24.0,
+            "counts": {
+              "areas": 4832,
+              "build_seconds": 16,
+              "closed_interiors": 13,
+              "detailed_sectors": 49,
+              "edges": 30382,
+              "ladder_only_areas": 44,
+              "ladders": 16,
+              "nodes": 9752,
+              "prepare_seconds": 18,
+              "sample_seconds": 8,
+              "sectors": 57,
+              "unreachable_upper_floors": 5
+            },
+            "generator": "bfbc2-tool-suite nav-mp1 (base 7ad73c30 + the NAV-MP1 changes: build_bounds KYG-RECT-1 on sp_* only, common_dirs), bc2-navbuild version = 0.1.0, BuildSettings::default (detail features on), Switches::default (terrain_fill off), WalkSettings::navkit(40); offline sampler 0.8 m + 0.2 m detailed sectors",
+            "output_bytes": 6744528,
+            "peak_ram_mb": 2637.0
+          },
+          "cells_0p8": 334561,
+          "edges": 30382,
+          "file": "wake_island_s/pathdata.hpd",
+          "islands": 40,
+          "islands_ge25": 5,
+          "main_area_m2": 200187,
+          "main_nodes_pct": 92.91,
+          "nodes": 9752,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 9061,
+          "sha1": "5e002af0b6828741",
+          "spawn_to_objective": {
+            "detour_median": 1.314,
+            "fail_reasons": {
+              "the points are on different islands": 60
+            },
+            "found": 100,
+            "found_pct": 62.5,
+            "len_median_m": 412.7,
+            "pairs": 160,
+            "run_s_max": 224.4,
+            "run_s_median": 117.9,
+            "sprint_s_median": 65.5
+          },
+          "walkable_area_m2": 214119
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 160,
+        "source": "level.xml",
+        "spawns": 32
+      }
+    }
+  },
+  "rules": {
+    "cell_area_m2": 0.64,
+    "join_xz": 15.0,
+    "join_y": 4.0,
+    "large_island_nodes": 25,
+    "run_speed": 3.5,
+    "sprint_speed": 6.3
+  },
+  "tolerance": {
+    "detour_median": 0.02,
+    "found_pct": 0.0,
+    "islands_ge25": 0,
+    "len_median_pct": 2.0,
+    "main_nodes_pct": 1.0,
+    "one_way_trap_nodes": 0,
+    "walkable_area_pct": 2.0
+  },
+  "version": 1
+}

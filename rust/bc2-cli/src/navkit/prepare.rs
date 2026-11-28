@@ -193,6 +193,9 @@ pub fn prepare(
         )?;
         common.push(dest);
     }
+    // an add-on's shared bundles unpacked beside them (bc2_navbuild::inputs::common_dirs; round NAV-MP1)
+    let common =
+        bc2_navbuild::inputs::common_dirs(&pr.work, &["sp_common", "mp_common"]).map_err(super::build::fail)?;
     let l = pr.level_work(lv)?;
     let ldir = pr.level_dir(lv)?;
     pr.unpack(py, &join2(&ldir, "level-00.fbrb")?, &join2(&l, "dist")?, log)?;
