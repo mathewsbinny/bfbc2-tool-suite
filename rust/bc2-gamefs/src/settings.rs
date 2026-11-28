@@ -41,6 +41,8 @@ pub fn path() -> Option<PathBuf> {
 pub struct Settings {
     /// The game copy installs write into.
     pub game_folder: Option<PathBuf>,
+    /// The data root (round DA0, `docs/DATA_ARCHITECTURE.md`; `BFBC2_DATA` comes first). Kept by every save.
+    pub data_root: Option<PathBuf>,
 }
 
 impl Settings {
@@ -69,7 +71,12 @@ impl Settings {
             Some(Value::String(s)) if !s.is_empty() => Some(PathBuf::from(s)),
             Some(_) => return Err(bad("game_folder is not a folder name")),
         };
-        Ok(Self { game_folder })
+        let data_root = match v.get("data_root") {
+            None | Some(Value::Null) => None,
+            Some(Value::String(s)) if !s.is_empty() => Some(PathBuf::from(s)),
+            Some(_) => return Err(bad("data_root is not a folder name")),
+        };
+        Ok(Self { game_folder, data_root })
     }
 
     /// The settings in [`path`]'s file.
@@ -88,7 +95,10 @@ impl Settings {
     /// # Errors
     /// The write failed.
     pub fn save_to(&self, file: &Path) -> Result<(), String> {
-        let v = json!({ "format": FORMAT, "game_folder": self.game_folder.as_ref().map(|p| p.to_string_lossy()) });
+        let mut v = json!({ "format": FORMAT, "game_folder": self.game_folder.as_ref().map(|p| p.to_string_lossy()) });
+        if let (Some(r), Some(o)) = (&self.data_root, v.as_object_mut()) {
+            o.insert("data_root".into(), Value::String(r.to_string_lossy().into_owned()));
+        }
         let mut text = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?;
         text.push('\n');
         if let Some(d) = file.parent() {
@@ -176,6 +186,7 @@ mod tests {
         assert_eq!(Settings::load_from(&f).unwrap(), Settings::default());
         let s = Settings {
             game_folder: Some(PathBuf::from(r"D:\Games\BFBC2")),
+            data_root: Some(PathBuf::from(r"D:\data")),
         };
         s.save_to(&f).unwrap();
         assert_eq!(Settings::load_from(&f).unwrap(), s);

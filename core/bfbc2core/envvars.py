@@ -85,6 +85,7 @@ VARIABLES: dict[str, tuple[str, str]] = {
     'BC2_RENDER_NO_CB_OFFSETS': ('switch', "the renderer does not use Direct3D 11.1's constant buffer offsets"),
     'BC2_RENDER_UNCACHED': ('switch', "the renderer reads a level's bundles one after another without the bundle cache"),
     # paths
+    'BFBC2_DATA': ('paths', 'the data root (round DA0; default: settings data_root, else <projects>\\_data)'),
     'BFBC2_DBXEDIT_EXE': ('paths', "a DbxEdit.exe to record answers from (the retired exe's tests)"),
     'BFBC2_FBRBTOOL_EXE': ('paths', "an FbrbTool.exe to record answers from (the retired exe's tests)"),
     'BFBC2_SETTINGS': ('paths', "the suite's settings file (the game folder installs write into; default "

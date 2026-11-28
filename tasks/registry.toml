@@ -1687,14 +1687,17 @@ source = "ROADMAP Done (The Rust core (`bc2_native`) and retiring the Python); T
 id = "da0"
 code = "DA0"
 title = "The data architecture: one data root, its registry, bfbc2 data where / doctor / plan / apply"
-lane = "merge"
+lane = "done"
 repos = ["suite", "OPFOR", "bfo"]
 category = "repos"
 raised = "2026-11-27"
 started = "2026-11-27"
+done = "2026-11-28"
 owner = "da0 (suite, bfo)"
+version = "unreleased"
+benchmarks = ["DA0"]
 score = { d = 1, t = 1, h = 0.5 }
-body = "Suite da0 2 ahead / 4 behind (OR15 merged in), bfo da0 1 ahead / 20 behind, worktrees clean; Done row written on the branch. The migration itself is the DA0-apply card."
+body = "One data root (BFBC2_DATA, else the settings' data_root, else <projects>\\_data), the registry of 22 data sets, data_path(kind, name) in Rust and Python, bfbc2 data where / doctor / plan / apply (apply guarded, journaled, resumable; not run on real data); OPFOR's paths.work and bfo's opfor-cli --iso follow the data once it moves. The migration itself is the DA0-apply card."
 source = "TR0; da0 branch ROADMAP Done row; BENCHMARKS DA0 (branch); OPFOR git 5e8f791 (branch da0)"
 
 [[task]]

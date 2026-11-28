@@ -25,18 +25,18 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 
 | Status | Files | Lines |
 |---|---:|---:|
-| live | 17 | 5,094 |
+| live | 17 | 5,095 |
 | partly | 19 | 13,592 |
-| twin | 56 | 21,840 |
+| twin | 57 | 22,037 |
 | ported | 24 | 3,199 |
 | retired-pending | 3 | 311 |
-| stays | 83 | 19,261 |
-| test | 195 | 53,783 |
-| **all** | **397** | **117,080** |
+| stays | 83 | 19,265 |
+| test | 196 | 53,916 |
+| **all** | **399** | **117,415** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `(root)` | 2 | 1,455 | 56 |  |  |  |  |  | 1,399 |
+| `(root)` | 2 | 1,456 | 56 |  |  |  |  |  | 1,400 |
 | `bfbc2-anim-tools` | 8 | 2,717 |  | 1,027 |  | 106 |  |  | 1,584 |
 | `bfbc2-auto-navkit` | 56 | 14,860 | 1,873 | 4,418 | 2,821 | 273 |  |  | 5,475 |
 | `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,836 | 637 | 743 | 1,108 | 40 |  |  | 1,308 |
@@ -53,9 +53,9 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | `bfbc2-navigation-studio` | 2 | 359 |  |  |  |  | 271 |  | 88 |
 | `bfbc2-shader-tools` | 18 | 11,541 | 1,657 | 3,780 | 984 | 126 |  |  | 4,994 |
 | `bfbc2-stockmp-ai` | 11 | 3,483 |  |  | 2,367 | 38 |  |  | 1,078 |
-| `core` | 76 | 19,998 | 772 |  | 1,648 | 2,078 |  |  | 15,500 |
+| `core` | 78 | 20,328 | 773 |  | 1,845 | 2,078 |  |  | 15,632 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
-| `rust` | 38 | 7,929 |  |  |  |  |  | 7,662 | 267 |
+| `rust` | 38 | 7,933 |  |  |  |  |  | 7,666 | 267 |
 | `spec` | 24 | 8,876 |  |  |  |  |  | 8,876 |  |
 | `tasks` | 1 | 897 |  |  |  |  |  | 897 |  |
 | `tests` | 32 | 8,159 |  |  |  |  |  |  | 8,159 |
@@ -70,9 +70,9 @@ Lines by status in the folder table.
 | PX1 | OR16-rest: navregress, the harness's run and libraries, dbxparitylib, the NavKit diagnostics, hpdview | 12 | 3,302 |
 | PX2 | every "partly" file finished | 15 | 10,697 |
 | PX3 | the "stays Python by decision" files reversed (the HLSL compiles, xdiff / xenos_exec, the previews, the game launches) | 5 | 3,859 |
-| PX4 | PY1: the twins retired, bc2-pyrt deleted | 56 | 21,840 |
-| PX5 | Tests in Rust, on the synthetic corpus | 195 | 53,783 |
-| PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 114 | 23,599 |
+| PX4 | PY1: the twins retired, bc2-pyrt deleted | 57 | 22,037 |
+| PX5 | Tests in Rust, on the synthetic corpus | 196 | 53,916 |
+| PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 114 | 23,604 |
 | PX7 | the baselines (retires no file) | 0 | 0 |
 
 ## Stays Python by decision (reversed by PX3)
@@ -89,12 +89,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `(root)`
 
-2 files, 1,455 lines.
+2 files, 1,456 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
 | `suite_paths.py` | 56 | library | live |  | every Python tool and test; OPFOR 2 | PX6 | the one sys.path bootstrap |
-| `run_tests.py` | 1399 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | PX5 | the test runner: tiers, ids, scheduling |
+| `run_tests.py` | 1400 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | PX5 | the test runner: tiers, ids, scheduling |
 
 ## `bfbc2-anim-tools`
 
@@ -428,16 +428,17 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `core`
 
-76 files, 19,998 lines.
+78 files, 20,328 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
 | `core/bfbc2core/__init__.py` | 25 | library | live |  | every Python tool; OPFOR | PX6 | the package; __version__ from VERSION |
-| `core/bfbc2core/envvars.py` | 181 | library | live |  | run_tests.py; tests 1 (test_envvars) | PX6 | the registry of every environment variable the suite (Python and Rust) reads |
+| `core/bfbc2core/envvars.py` | 182 | library | live |  | run_tests.py; tests 1 (test_envvars) | PX6 | the registry of every environment variable the suite (Python and Rust) reads |
 | `core/bfbc2core/native.py` | 566 | library | live | bc2-cli pyproc (RETIRED list mirrored) | 63 suite modules, CI workflows; tests 53; OPFOR 11 | PX6 | finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI |
 | `core/bfbc2core/appicon.py` | 35 | library | twin | rust/app_icon.rs, bc2-editor appicon | hub (.pyw); tests 1 | PX4 | the icon lookup the Rust builds also make |
 | `core/bfbc2core/atomicio.py` | 150 | library | twin | bc2_formats' one whole-file writer (PR1a) | 17 suite modules; tests 5 | PX4 | atomic whole-file writes for the Python tools |
-| `core/bfbc2core/caches.py` | 947 | tool entry point | twin | bc2-cli caches / budget; bfbc2 caches | 25 suite modules; tests 3 | PX4 | the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate |
+| `core/bfbc2core/caches.py` | 963 | tool entry point | twin | bc2-cli caches / budget; bfbc2 caches | 25 suite modules; tests 3 | PX4 | the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate |
+| `core/bfbc2core/datareg.py` | 181 | library | twin | bc2-gamefs data::registry; bfbc2 data where | caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up) | PX4 | the data registry and resolver (round DA0): data_path(kind, name) |
 | `core/bfbc2core/errors.py` | 184 | library | twin | bc2-cli pyproc / pylog (errors.setup / guard emulated) | 36 suite modules; tests 5; OPFOR 2 | PX4 | the Python tools' day logs and error reports |
 | `core/bfbc2core/navtune.py` | 169 | library | twin | bc2-cli navkit apply, bc2-editor navtune | navkit.py; tests 9 | PX4 | the navtune side files; the editor and bfbc2 navkit apply have their own |
 | `core/bfbc2core/paths.py` | 163 | library | twin | bc2-cli / bc2-editor find_opfor, pyos | 23 suite modules; tests 39; OPFOR 2 (opforcore.paths) | PX4 | the Python tools' path discovery; the Rust tools each have their own (PR1b-2's bc2-gamefs) |
@@ -483,6 +484,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `core/tests/test_cli_o4.py` | 218 | test | test |  | run_tests.py | PX5 | Round O4's command lines in Rust (rust\bc2-cli, bfbc2.exe: NavKit's driver navkit.py, the editor's prepare_... |
 | `core/tests/test_cli_o5.py` | 105 | test | test |  | run_tests.py | PX5 | Round O5's command lines in Rust (rust\bc2-cli, bfbc2.exe: the shader tools' command lines - shaderdb, rend... |
 | `core/tests/test_core_edges.py` | 71 | test | test |  | run_tests.py | PX5 | Edge cases of the core package, without game data (quick tier); regression tests for the round-3 audit: - t... |
+| `core/tests/test_datareg.py` | 132 | test | test |  | run_tests.py | PX5 | bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,... |
 | `core/tests/test_dbx.py` | 58 | test | test |  | run_tests.py | PX5 | Checks the core's DBX reader (the Rust core's since round F1a, 2026-11-18; test_dbx_native.py compares it w... |
 | `core/tests/test_dbx_native.py` | 319 | test | test |  | run_tests.py | PX5 | The DBX reader (rust/bc2-formats dbx, through the bc2_native module) against what the retired Python reader... |
 | `core/tests/test_dbx_write_native.py` | 236 | test | test |  | run_tests.py | PX5 | The DBX writer (bc2_native.dbx_write, rust/bc2-formats dbx::Writer) against what the retired Python writer... |
@@ -519,7 +521,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `rust`
 
-38 files, 7,929 lines.
+38 files, 7,933 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
@@ -558,7 +560,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `rust/parity_pacific_menu.py` | 462 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's Pacific War menu edits (bc2_menu::pacific) and texts (bc2_menu::loc) against menu_install.py's Python on aptgraft.py and bc2loc.py: movies, damaged movies, the whole menu step, every language file |
 | `rust/parity_silhouette.py` | 350 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's side silhouettes (bc2_convert::pictures::side, Pillow's polygon fill) against OPFOR's type95_icon.silhouette and Pillow: random polygons, synthetic and game meshes |
 | `rust/parity_texwrite_axes.py` | 233 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's texwrite principal axes (bc2_convert::eigh3) against numpy.linalg.eigh, bit for bit, and the encoded blocks |
-| `rust/python_status.py` | 1007 | build or dev script | stays |  | by hand; tests/test_repo.py | PX6 | this inventory |
+| `rust/python_status.py` | 1011 | build or dev script | stays |  | by hand; tests/test_repo.py | PX6 | this inventory |
 | `rust/bc2-editor/tests/package_levels_check.py` | 168 | test helper or golden recorder | test |  | G3 (by hand); tests 1 | PX5 | G3's independent check of Package-only levels |
 | `rust/bc2-levelwrite/tests/dbxbin_reference.py` | 99 | test helper or golden recorder | test |  | real_levels.rs | PX5 | the Python reference of levelwrite's edits (stockmp's dbxbin) |
 
