@@ -668,6 +668,27 @@
   {
    "evidence": [
     {
+     "kind": "test",
+     "ref": "bfbc2-shader-tools/tests/test_shaderdb_merge.py::main"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs::finish_refuses_a_mesh_entry_its_donor_has_no_part_names_for"
+    },
+    {
+     "kind": "data",
+     "ref": "round CV1 at the merge, 2026-11-28: the 21 cases run with the merger before CV1 (suite main 77f862c71ee7) and after it (79d7312dc21e), lists compared unhashed - only part_names (old a subset of new in every operation) and report differ, plus the 15 refusals"
+    }
+   ],
+   "file": "spec/formats/shaderdb.md",
+   "id": "SHDB-MRG-3",
+   "status": "verified",
+   "title": "Where the merge departs from the retired Python merger",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
      "kind": "code",
      "ref": "rust/bc2-render/src/material.rs:203-307"
     },
