@@ -205,7 +205,7 @@ export uses it to add the entries a level reaches (SHDB-LVL-2); OPFOR's installs
 `clone_entry` (an entry under a new name, textures retargeted) and `add_part` (a part layout from a donor).
 
 [code: rust/bc2-formats/src/shaderdb/merge.rs:1-6]
-[code: rust/bc2-formats/src/shaderdb/merge.rs:329-340]
+[code: rust/bc2-formats/src/shaderdb/merge.rs:359-370]
 [code: bfbc2-shader-tools/shaderdb.py:1003-1010]
 [code: bfbc2-shader-tools/shaderdb.py:1128-1130]
 [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]

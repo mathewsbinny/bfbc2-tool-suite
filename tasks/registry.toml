@@ -1690,6 +1690,20 @@ body = "Console on-foot layout, analog triggers, console sensitivity; vehicles b
 source = "OPFOR git 2371633; bfo docs/plans/opfor/CONTROLLER_PLAN.md"
 
 [[task]]
+id = "cv1"
+code = "CV1"
+title = "Shader-database merge takes the mesh-part names of every entry it takes (the road-sign crash C1, 0x98BD6E)"
+lane = "merge"
+repos = ["suite"]
+category = "onslaught"
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "cv1 (suite)"
+score = { d = 2, t = 2, h = 3.0 }
+body = "SHDB-MRG-2: the merger pairs every taken entry with its mesh's part names and repairs base entries left without them; finish refuses a partless mesh entry. Stage 7 needs the audit's closure (ONS_MP_004's signs: 10 entries, 56 part names). The audit reads DBX without XML and counts only entries with part names. Live check of the signs in the next approved run; XVAL-SHDR-2 to remove after it."
+source = "CT1 triage (C1 / CV1); _rounds/cv1/results.json"
+
+[[task]]
 id = "d1"
 code = "D1"
 title = "The disk budget"
