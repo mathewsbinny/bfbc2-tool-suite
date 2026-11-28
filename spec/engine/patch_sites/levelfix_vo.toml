@@ -2944,6 +2944,7 @@ issues = [
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_fda3_guard"
@@ -3207,6 +3208,7 @@ issues = [
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_free_41b8b0_guard"
@@ -3754,6 +3756,7 @@ issues = [
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b2ed3_guard"
@@ -4017,6 +4020,7 @@ issues = [
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_free_41b7f0_guard"
@@ -4093,6 +4097,7 @@ issues = [
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_45ae5d_guard"
@@ -4133,6 +4138,7 @@ issues = [
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_465311_guard"
@@ -4245,6 +4251,7 @@ issues = [
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b8341_guard"
@@ -4286,6 +4293,7 @@ issues = [
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_490ab0_guard"
@@ -5093,6 +5101,7 @@ issues = [
 added = "b69dc20 2026-11-26 Guard hkpWorld::removeEntity (0x00CB22B0) and stricmp (0x00508220) against bad pointers"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_508220_guard"
@@ -5205,6 +5214,7 @@ issues = [
 added = "9b5e489 2026-11-26 Fix SvSoldier NULL-weapon ghost bitstream desync + post-snapshot guards (268/268)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_40a3c0_guard"
@@ -5507,6 +5517,7 @@ issues = [
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4495e0_guard"
