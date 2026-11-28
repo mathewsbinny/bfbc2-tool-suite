@@ -133,6 +133,12 @@ against each other (round RQ-DX9).
 - Normal maps of texture formats 19 / 20 are read as BC3 (x in alpha, y in green), as the game makes them, in both
   Dx11 harnesses (`bc2-render`, `shaderview.cpp`); they were read as BC5, every normal's x as 1 (spec RNDR-DX9-7).
 
+### Fixed
+- xenolith's Xbox-to-PC APT conversion swaps DefineFunction2's register count and flags as two 16-bit fields instead of one 32-bit word, so converted movies no longer have them exchanged (spec rule APT-CODE-8).
+
+### Added
+- Patch-site table: lf.ui.sp_f9caa0_guard (0x00F9CAA0, the BF1943 icons_data null-group guard).
+
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's

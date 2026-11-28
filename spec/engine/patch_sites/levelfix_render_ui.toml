@@ -472,6 +472,42 @@ audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-sp_alloc_guard"
 
 [[site]]
+id = "lf.ui.sp_f9caa0_guard"
+address = 0x00F9CAA0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "console"
+function = 0x00F9C9E0
+function_size = 0
+at_start = false
+dc0 = "unconfirmed"
+original = "8B 0C B7 8B 51 60"
+patch = "E9 <rel32 to sp_f9caa0_guard_entry> + 1 x 90"
+purpose = "The HUD icon-set load skips a null group of icons_data's Groups (counting a hit) instead of reading [group+0x60] through null at 0x00F9CAA3."
+convention = "mid-function in the loop over icons_data's Groups (edi = group list, esi = index, ebx = count); the entry reloads ecx, tests it, and on a valid group re-runs mov edx,[ecx+0x60] and returns to 0x00F9CAA6; on null calls opfor_guard_hit and goes to the next group or the loop exit 0x00F9CAC2"
+preserve = "yes on the good path (ecx / edx as the original); the null path advances esi as the loop's own tail does"
+callers = "1: the HUD icon-set load (hud / minimap icons_data)"
+gate = "era: console (BF1943 and BFBC1 ports)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/ui.rs:39 (entry), :147 (install) on battlefield-opfor branch fix6"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+root_cause = "data"
+converter_fix = "bf1943-icons-fix / era-ui-input-parity (battlefield-opfor): BF1943's UI.UIAnimatedTextureDataGroup / DataInfo classes, which BFBC2Game.exe lacks, become DICE's UIAnimatedTextureGroup / Frame; the guard counts zero hits once an install's icons_data is translated"
+better_hook = "none: the data fix removes the null groups"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "A stopgap: a group the engine could not create is silently skipped, so its icons do not draw.",
+]
+added = "FIX6 2026-11-28 (battlefield-opfor branch fix6, V3)"
+audited = "2026-11-28 APT-FN2 (registered from FIX6's results; function_size and dc0 pending a DC0 pass)"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md"
+
+[[site]]
 id = "lf.seh.seh"
 where = "host code (no exe address)"
 kind = "guard"
