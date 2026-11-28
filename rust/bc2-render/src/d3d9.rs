@@ -1276,7 +1276,10 @@ mod tests {
             (1, 1, 1, TEXF_LINEAR, TEXF_ANISOTROPIC, TEXF_LINEAR)
         );
         let s = sampler_states(&[2, 2, 1, 3, 3, 1, 0]);
-        assert_eq!((s[0], s[2], s[4], s[5], s[6]), (3, 1, TEXF_LINEAR, TEXF_LINEAR, TEXF_POINT));
+        assert_eq!(
+            (s[0], s[2], s[4], s[5], s[6]),
+            (3, 1, TEXF_LINEAR, TEXF_LINEAR, TEXF_POINT)
+        );
         // the block's 8-byte records (register first) from offset 0x14, their count at 0x1e
         let mut block = vec![0u8; 0x30];
         block[0x14] = 0x20;
