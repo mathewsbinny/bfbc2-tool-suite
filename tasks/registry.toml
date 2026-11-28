@@ -110,7 +110,7 @@ title = "Bug fixing"
 ruled = "2026-11-28"
 by = "the user"
 source = "chat, 2026-11-28: after bots + single-player come the bug-fixing rounds (FIX6, CV1-CV3, the Onslaught DLPP slots, XBM5, XBM6, D4), then decoupling (XM4, XM6, XM7 plus the SETUP core), then porting (PX2-PX7)"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3"]
 
 [[priority]]
 rank = 3
@@ -4933,6 +4933,18 @@ body = "The Kynapse generator's rules against the levels' own data (partly done;
 source = "ROADMAP Done (Process and specification); TR0 group NKS-NKG"
 
 [[task]]
+id = "nrm-bc3"
+code = "NRM-BC3"
+title = "Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa"
+lane = "next"
+repos = ["suite"]
+category = "formats"
+tags = ["shaders"]
+raised = "2026-11-28"
+body = "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps."
+source = "RQ-DX9 (2026-11-28), relayed by the coordinator at its merge"
+
+[[task]]
 id = "o1"
 code = "O1"
 title = "The orchestration inventory; FbrbTool's and DbxEdit's command lines as bfbc2.exe fbrbtool ..."
@@ -7103,13 +7115,15 @@ source = "suite merge retire-e1; TR0 group E0-E4f"
 id = "rq-dx9"
 code = "RQ-DX9"
 title = "renderqa on Direct3D 9: the Dx9 programs drawn offline (D3D9Ex) and held against Dx10 / 11"
-lane = "merge"
+lane = "done"
 repos = ["suite"]
 category = "editor"
 tags = ["shaders"]
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 owner = "rq-dx9 (suite)"
+version = "unreleased"
 benchmarks = ["RQ-DX9"]
 score = { d = 3, t = 3, h = 3.0 }
 needs_slot = true

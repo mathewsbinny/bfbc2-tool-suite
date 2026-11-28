@@ -7555,6 +7555,25 @@
 "version": "0.17.0"
 },
 {
+"category": "formats",
+"code": "NRM-BC3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nrm-bc3",
+"lane": "next",
+"note": "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"shaders"
+],
+"title": "Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "O1",
 "contention": false,
@@ -10951,7 +10970,7 @@
 "decided": false,
 "depends": [],
 "id": "rq-dx9",
-"lane": "merge",
+"lane": "done",
 "note": "bc2-render d3d9.rs / dx9.rs / qa.rs; bfbc2 renderqa render|patches|apicompare --api dx9|dx10|dx11. DICE's MP_005: Dx9 vs Dx11 SSIM >= 0.9986, Dx10 identical. Formats 19 / 20 are BC3 (exe 0x9D7850 / 0x9D6A30): both Dx11 harnesses fixed (RNDR-DX9-7); converters' BC5 writing is a follow-up. BFBC1 Harbour Dx9 patches draw flat colours (SC1b).",
 "onRoadmap": true,
 "repo": "suite",
@@ -10964,7 +10983,7 @@
 "shaders"
 ],
 "title": "renderqa on Direct3D 9: the Dx9 programs drawn offline (D3D9Ex) and held against Dx10 / 11",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "tooling",
