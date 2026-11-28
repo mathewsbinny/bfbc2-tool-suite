@@ -472,6 +472,20 @@ body = "Named in the ROADMAP's priority text and EDITOR_ARCHITECTURE section 10,
 source = "TR0; ROADMAP Priority order 2 (GUIs); bfo docs/architecture/opfor-readme.md Status"
 
 [[task]]
+id = "apt-fn2"
+code = "APT-FN2"
+title = "xenolith's AptSwapper swaps DefineFunction2's register count and flags as two u16s (FIX6 V1 at the source); patch site lf.ui.sp_f9caa0_guard registered"
+lane = "merge"
+repos = ["xenolith", "suite"]
+category = "repos"
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "apt-fn2 (xenolith, suite)"
+score = { d = 1, t = 1, h = 0.5 }
+body = "xenolith branch apt-fn2: word 2 of 0x8E swapped as two u16s, a synthetic-movie test and an env-gated real-data test against bfo's repaired output. Suite branch apt-fn2: no APT swapper copy exists (aptgraft already writes 2H); patch site 0x00F9CAA0 registered; rule APT-CODE-8. bfo's opfor_apt::fn2 stays as the idempotent install repair."
+source = "FIX6 results.json (V1, decisions_needed)"
+
+[[task]]
 id = "arch-audit"
 code = "ARCH-AUDIT"
 title = "The suite's architecture audit (read-only)"
