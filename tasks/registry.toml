@@ -7990,13 +7990,15 @@ source = "TR0; _rounds/xm0 REPORT (XM rounds); memory three-repo-plan"
 id = "xm3"
 code = "XM3"
 title = "bc2-formats into xenolith's frostbite-core, family by family, deleting xenolith's rewrites"
-lane = "merge"
+lane = "done"
 repos = ["suite", "xenolith", "bfo"]
 category = "repos"
 tags = ["docs", "formats", "tooling"]
 raised = "2026-11-27"
 started = "2026-11-28"
+done = "2026-11-28"
 owner = "xm3 (xenolith, bfo, suite registry)"
+version = "unreleased"
 score = { d = 4, t = 4, h = 16.0 }
 body = "xenolith engines/frostbite-core: the suite's fbrb, zlib, dbx, dbxedit, xmlinst, apt, aptmodel, aptscan, bigf, varint moved from bc2-formats 13f467a2 with their tests and DbxEdit's recorded XML fingerprints; new Bundle / BundleEntry (a bundle in memory, its layout and size2 kept) and dbxedit::reimport (DbxEdit import --like). x360-frostbite's fbrb.rs / dbx.rs deleted, BIGF from frostbite-core, every caller repointed (bfbc1 upgrader on EditDbx; SectorOffsets XOffset / ZOffset as DICE's integers). bfo opfor-cli: FbrbEntry = BundleEntry, DBX text edits through dbxio (to_xml / reimport). Corruption reproduced first: _rounds/xm3/corruption.json. Proof: _rounds/xm3/results.json, xenolith docs/BENCHMARKS.md XM3. SC1 rebase steps in results.json."
 source = "TR0; _rounds/xm0 REPORT; session"

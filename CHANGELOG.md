@@ -73,6 +73,16 @@ landed on `main`.
 - `bfbc2 settings` (OR15) keeps the settings file's `data_root`: `Settings` has the field, and `game-folder` / `--clear` change only the game folder.
 - caches.py: `WORK_KINDS` has `navkit_stage` (a cache); `work_by_kind` reads OPFOR's `work\` from the data root once it has moved (`opfor_work`).
 
+Round XM3: the suite's proven FbRB, DBX (binary, DbxEdit's XML and import), xml-instance and APT / BIGF readers and
+writers now also live in xenolith's `engines/frostbite-core` (moved from `rust/bc2-formats` at commit 13f467a2, with
+their tests and DbxEdit's recorded XML fingerprints), replacing xenolith's own rewrites, which corrupted data. The
+suite's code is unchanged; it keeps its copy until it depends on xenolith by tag (task XM3B).
+
+### Changed
+- `tasks/registry.toml`: XM3 ready to merge (xenolith branch `xm3`, battlefield-opfor branch `xm3`); its follow-ups
+  XM3B (the suite on `frostbite-core` by tag), XM3C (the other copied families) and XM3D (battlefield-opfor's BFBC1
+  install re-run on the fixed writers) registered.
+
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's
