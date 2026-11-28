@@ -359,6 +359,31 @@ whose needs are meshes and whose base pairs every mesh entry gives the bytes it 
 [data: round CV1, 2026-11-28: 39 stock databases (13 levels by Dx9 / 10 / 11): 109 - 158 entries each with no part mesh, none of them named as a mesh's; every database of the game copy (stock, WW2, Vietnam, BFBC1, console ports): none but ONS_MP_002 (12), 004 (9), 005 (12), the house_01_10x8 and SpeedSign_40 entries of OPFOR's old stage 7]
 [data: round CV1, 2026-11-28: Onslaught stage 7 rebuilt from each level's .opfor-shaders-orig: ONS_MP_004 +64 entries +432 part names, the signs 10 entries and 56 part names (SpeedSign_40 16, its Banger 12, StopSign 16, its Banger 12); ONS_MP_002 / 005 / 008 +10 / +59 / +79 entries; all 12 databases 0 mesh entries without part names, no entry or part name of the installed databases removed]
 
+### SHDB-MRG-3: Where the merge departs from the retired Python merger
+
+Status: **verified** · Variants: PC, Xbox 360
+
+The merge's test (`bfbc2-shader-tools/tests/test_shaderdb_merge.py`) compares it with the answers the retired
+Python `shaderdb.Merger` recorded before it went (`merge_golden.json`). The Python merger took an entry without its
+mesh's part names, which no DICE database does (SHDB-MRG-2: in the 39 stock databases and every database of the game
+copy built from them, no mesh entry lacks its part names; the database where one did is the one that crashed at
+0x98BD6E). So DICE's data, not the Python merger, decides here (the porting rule of 2026-11-21), and 21 of the 271
+recorded cases (36 of 1,709 operations) are the Rust merger's answers since round CV1:
+
+- 15 `finish` operations (10 random cases, the five damaged-input cases) are now refused with "entries taken have no
+  mesh-part name for their mesh". Each of them took a mesh entry from a donor that has no part name for its mesh.
+  The Python merger let each file through, and its own read-back check already found it broken (programs in no entry
+  group, unnamed fragments or vertex layouts).
+- 21 `donor` / `part` / `clone` / `finish` operations of 6 random cases take more part names: the merger's part names
+  are a superset of the Python merger's in every one (the old ones kept), and its report counts them
+  (`<donor>: N entries, M mesh-part names`). Nothing else in the merger's lists changes.
+
+The other 250 cases (1,673 operations) still match the Python merger's recorded answers exactly.
+
+[test: bfbc2-shader-tools/tests/test_shaderdb_merge.py::main]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::finish_refuses_a_mesh_entry_its_donor_has_no_part_names_for]
+[data: round CV1 at the merge, 2026-11-28: the 21 cases run with the merger before CV1 (suite main 77f862c71ee7) and after it (79d7312dc21e), lists compared unhashed - only part_names (old a subset of new in every operation) and report differ, plus the 15 refusals]
+
 ## Render state
 
 ### SHDB-RS-1: The program's state word
