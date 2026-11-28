@@ -31,8 +31,8 @@ pub mod registry;
 
 use std::path::Path;
 
-/// A path as shown in a report: the user's profile folder (`USERPROFILE`) replaced by `%USERPROFILE%`, compared
-/// without regard to case; other paths as they are.
+/// A path as shown in a report: the suite's one anonymisation ([`crate::privacy::anonymise`], round OR15: the
+/// profile folder `%USERPROFILE%`, the PC's and the user's names `<this PC>` / `<user>`), without a `\\?\` prefix.
 #[must_use]
 pub fn anonymise(p: &Path) -> String {
     anonymise_str(&p.display().to_string())
@@ -41,22 +41,7 @@ pub fn anonymise(p: &Path) -> String {
 /// [`anonymise`] on text (any number of paths in it).
 #[must_use]
 pub fn anonymise_str(s: &str) -> String {
-    let s = s.strip_prefix(r"\\?\").unwrap_or(s);
-    let Some(home) = std::env::var_os("USERPROFILE").filter(|v| v.len() > 3) else {
-        return s.to_string();
-    };
-    let home = home.to_string_lossy().trim_end_matches(['\\', '/']).to_string();
-    let lower = s.to_lowercase();
-    let hl = home.to_lowercase();
-    let mut out = String::with_capacity(s.len());
-    let mut i = 0;
-    while let Some(off) = lower.get(i..).and_then(|t| t.find(&hl)) {
-        out.push_str(s.get(i..i + off).unwrap_or_default());
-        out.push_str("%USERPROFILE%");
-        i += off + hl.len();
-    }
-    out.push_str(s.get(i..).unwrap_or_default());
-    out
+    crate::privacy::anonymise(&s.replace(r"\\?\", ""))
 }
 
 /// A byte count for people: `12.3 GB` (powers of 1,000, as Explorer's properties and the JS0 scan give them).

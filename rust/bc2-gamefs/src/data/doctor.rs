@@ -71,6 +71,9 @@ pub struct Problem {
     pub bytes: u64,
     /// What to do.
     pub fix: String,
+    /// The real path (for the plan; never shown).
+    #[serde(skip)]
+    pub real: PathBuf,
 }
 
 /// A registered set as found.
@@ -121,6 +124,9 @@ pub struct Duplicate {
     pub linked_bytes: u64,
     /// Whether contents were hashed in full (else size, head and tail).
     pub full: bool,
+    /// The copy's real path (for the plan; never shown).
+    #[serde(skip)]
+    pub real_copy: PathBuf,
 }
 
 /// A link found.
@@ -136,6 +142,9 @@ pub struct LinkReport {
     pub dangerous: bool,
     /// A registered set's compat link.
     pub registered: bool,
+    /// The link's real path (for the plan; never shown).
+    #[serde(skip)]
+    pub real_at: PathBuf,
 }
 
 /// The whole report.
@@ -172,6 +181,7 @@ fn problem(r: &mut Report, section: &str, what: String, path: &Path, bytes: u64,
         path: anonymise(path),
         bytes,
         fix,
+        real: path.to_path_buf(),
     });
 }
 
@@ -262,6 +272,7 @@ pub fn compare_copies(copy: &Path, with: &Path, full: bool) -> Duplicate {
         same_files: alike.len() as u64,
         linked_bytes: alike.iter().filter(|x| x.1).map(|x| x.0).sum(),
         full,
+        real_copy: copy.to_path_buf(),
     }
 }
 
@@ -650,6 +661,7 @@ fn check_links(reg: &Registry, w: &Walk, copies: &[PathBuf], located: &[(&Set, P
             alive: l.alive,
             dangerous,
             registered,
+            real_at: l.at.clone(),
         });
     }
 }
@@ -749,7 +761,12 @@ fn check_privacy(reg: &Registry, w: &Walk, r: &mut Report) {
             .collect()
     });
     public.sort();
-    public.retain(|p| !private.iter().any(|x| fsx::is_under(p, x)) && !remotes(p).is_empty());
+    // the projects the data architecture covers (the registry's scope; the user's other projects are not read)
+    let in_scope = |p: &Path| {
+        reg.scope.is_empty()
+            || p.file_name().is_some_and(|n| reg.scope.iter().any(|s| s.eq_ignore_ascii_case(&n.to_string_lossy())))
+    };
+    public.retain(|p| in_scope(p) && !private.iter().any(|x| fsx::is_under(p, x)) && !remotes(p).is_empty());
     r.private_checked = private.len();
     r.public_repos = public.iter().map(|p| anonymise(p)).collect();
     for l in &w.links {

@@ -230,8 +230,9 @@ bfbc2 data apply <plan.json> [--yes] [--done ROUND]... [--live PATH]... [--steps
 - **plan** writes `bfbc2-data-plan/1` and executes nothing. Its steps, in order:
   1. make the root and its categories;
   2. write manifests for sources and extractions (BF1943's copied in);
-  3. move each set home, innermost first, then verify it and leave a compat link;
-  4. delete stale scratch and orphan build folders, and remove dangerous links (the link, not the target);
+  3. delete stale scratch and orphan build folders, and remove dangerous links (the link, not the target), so nothing
+     is moved only to be deleted;
+  4. move each set home, innermost first, then verify it and leave a compat link;
   5. make the base, then hard-link each copy's unchanged files to it.
 
   Each step carries its size, why it is there, the consumers to update and the rounds it waits for.

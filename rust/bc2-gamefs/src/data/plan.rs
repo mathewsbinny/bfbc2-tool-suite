@@ -5,10 +5,11 @@
 //! 1. the data root and its categories made;
 //! 2. a manifest for every source and extraction that has none (hashes read where the set is today), the BF1943
 //!    extraction's own manifest copied in;
-//! 3. every set still at its old place moved home - innermost first (OPFOR's sources leave `work\` before `work\`
+//! 3. stale scratch and orphaned build folders deleted, dangerous links removed (the link, never its target) - before
+//!    the moves, so nothing is moved only to be deleted;
+//! 4. every set still at its old place moved home - innermost first (OPFOR's sources leave `work\` before `work\`
 //!    itself moves) - then checked against its manifest, and its old path left as a junction (a folder) or a hard
 //!    link (a file) so callers that still use it keep working until they ask the resolver;
-//! 4. stale scratch and orphaned build folders deleted, dangerous links removed (the link, never its target);
 //! 5. the shared base of the game's unchanged files made (`installs\bfbc2-base`: hard links to a copy's files that
 //!    match the retail install), then each game copy's unchanged files made hard links to it.
 //!
@@ -233,7 +234,81 @@ pub fn compute(reg: &Registry, opts: &Options) -> Plan {
             }
         }
     }
-    // 3. moves, innermost first
+    // 3. stale scratch, orphaned build folders and dangerous links (before the moves: nothing is moved to be deleted)
+    for s in reg.ordered().into_iter().filter(|s| !s.scratch.is_empty()) {
+        let loc = reg.locate(s);
+        for name in &s.scratch {
+            let p = loc.path.join(name);
+            if !p.is_dir() || fsx::is_link(&p) {
+                continue;
+            }
+            let w = fsx::walk(&p, 0, &|_| false);
+            let age = w
+                .newest
+                .and_then(|t| std::time::SystemTime::now().duration_since(t).ok())
+                .unwrap_or_default();
+            if w.bytes == 0 || age < opts.doctor.stale {
+                continue;
+            }
+            let step = b.add(
+                Op::Delete,
+                Some(p.clone()),
+                None,
+                Some(s),
+                w.bytes,
+                format!("stale scratch ({name}: a step's working folder, deleted at the step's end since round D1)"),
+            );
+            step.wait_for.clone_from(&s.scratch_wait_for);
+            step.consumers = vec![format!(
+                "its own stage script only (caches.py WORK_KINDS '{name}': scratch)"
+            )];
+        }
+    }
+    let report = doctor::run(reg, super::registry::RootFrom::Given, &opts.doctor);
+    for p in report
+        .problems
+        .iter()
+        .filter(|p| p.section == "orphans" && p.what.starts_with("build folder"))
+    {
+        {
+            let path = p.real.clone();
+            let step = b.add(
+                Op::Delete,
+                Some(path),
+                None,
+                None,
+                p.bytes,
+                format!("{} (rebuilt by cargo when needed)", p.what),
+            );
+            step.wait_for = vec!["SC1".into()];
+        }
+    }
+    for l in report.links.iter().filter(|l| l.dangerous) {
+        {
+            let at = l.real_at.clone();
+            let owner = round_of(reg, &at);
+            let step = b.add(
+                Op::Unlink,
+                Some(at),
+                None,
+                None,
+                0,
+                format!(
+                    "a game copy reached through a link ({}); the link goes, its target stays",
+                    l.target
+                ),
+            );
+            step.wait_for = owner.into_iter().collect();
+        }
+    }
+    // the bytes each move takes: what is under it, less what moved out before it or was deleted from it
+    let mut gone: Vec<(PathBuf, u64)> = b
+        .steps
+        .iter()
+        .filter(|s| s.op == Op::Delete)
+        .filter_map(|s| s.from.clone().map(|f| (f, s.bytes)))
+        .collect();
+    // 4. moves, innermost first
     moving.sort_by_key(|(_, from, _)| std::cmp::Reverse(depth(from)));
     for (s, from, home) in &moving {
         let w = fsx::walk(from, 0, &|_| false);
@@ -251,12 +326,19 @@ pub fn compute(reg: &Registry, opts: &Options) -> Plan {
                 "a link into the set itself would point at the old place after the move".into(),
             );
         }
+        let inner: u64 = gone
+            .iter()
+            .filter(|(g, _)| fsx::is_under(g, from) && g != from)
+            .map(|(_, n)| *n)
+            .sum();
+        let bytes = w.bytes.saturating_sub(inner);
+        gone.push((from.clone(), bytes));
         b.add(
             Op::Move,
             Some(from.clone()),
             Some(home.clone()),
             Some(s),
-            w.bytes,
+            bytes,
             format!("{} files home ({})", w.files, s.kind),
         );
         let has_manifest = matches!(s.kind.as_str(), "sources" | "extracted") || reg.manifest(s).is_some();
@@ -294,71 +376,6 @@ pub fn compute(reg: &Registry, opts: &Options) -> Plan {
             _ => {}
         }
     }
-    // 4. deletions and dangerous links
-    for s in reg.ordered().into_iter().filter(|s| !s.scratch.is_empty()) {
-        let loc = reg.locate(s);
-        for name in &s.scratch {
-            let p = loc.path.join(name);
-            if !p.is_dir() || fsx::is_link(&p) {
-                continue;
-            }
-            let w = fsx::walk(&p, 0, &|_| false);
-            let age = w
-                .newest
-                .and_then(|t| std::time::SystemTime::now().duration_since(t).ok())
-                .unwrap_or_default();
-            if w.bytes == 0 || age < opts.doctor.stale {
-                continue;
-            }
-            let step = b.add(
-                Op::Delete,
-                Some(p.clone()),
-                None,
-                Some(s),
-                w.bytes,
-                format!("stale scratch ({name}: a step's working folder, deleted at the step's end since round D1)"),
-            );
-            step.wait_for.clone_from(&s.scratch_wait_for);
-            step.consumers = vec![format!(
-                "its own stage script only (caches.py WORK_KINDS '{name}': scratch)"
-            )];
-        }
-    }
-    let report = doctor::run(reg, super::registry::RootFrom::Given, &opts.doctor);
-    for p in report
-        .problems
-        .iter()
-        .filter(|p| p.section == "orphans" && p.what.starts_with("build folder"))
-    {
-        if let Some(path) = report_path(reg, &p.path) {
-            let step = b.add(
-                Op::Delete,
-                Some(path),
-                None,
-                None,
-                p.bytes,
-                format!("{} (rebuilt by cargo when needed)", p.what),
-            );
-            step.wait_for = vec!["SC1".into()];
-        }
-    }
-    for l in report.links.iter().filter(|l| l.dangerous) {
-        if let Some(at) = report_path(reg, &l.at) {
-            let owner = round_of(reg, &at);
-            let step = b.add(
-                Op::Unlink,
-                Some(at),
-                None,
-                None,
-                0,
-                format!(
-                    "a game copy reached through a link ({}); the link goes, its target stays",
-                    l.target
-                ),
-            );
-            step.wait_for = owner.into_iter().collect();
-        }
-    }
     // 5. the base and the hard-linked copies
     plan_base(reg, &report, &mut b);
     Plan {
@@ -367,17 +384,6 @@ pub fn compute(reg: &Registry, opts: &Options) -> Plan {
         projects: reg.projects.clone(),
         steps: b.steps,
     }
-}
-
-/// The real path behind an anonymised one (the doctor's report).
-fn report_path(_reg: &Registry, shown: &str) -> Option<PathBuf> {
-    let home = std::env::var_os("USERPROFILE").map(PathBuf::from);
-    let p = match (shown.strip_prefix("%USERPROFILE%"), home) {
-        (Some(rest), Some(h)) => PathBuf::from(format!("{}{rest}", h.display())),
-        (Some(_), None) => return None,
-        (None, _) => PathBuf::from(shown),
-    };
-    Some(p)
 }
 
 /// The round a path belongs to (`_rounds\<round>\...`), upper-cased as rounds are named.
@@ -411,7 +417,7 @@ fn plan_base(reg: &Registry, report: &doctor::Report, b: &mut Builder) {
     }
     for d in &report.duplicates {
         if let Some(p) =
-            report_path(reg, &d.copy).filter(|p| is_game_copy(p) && !copies.iter().any(|c| fsx::is_under(p, c)))
+            Some(d.real_copy.clone()).filter(|p| is_game_copy(p) && !copies.iter().any(|c| fsx::is_under(p, c)))
         {
             copies.push(p);
         }
@@ -440,7 +446,8 @@ fn plan_base(reg: &Registry, report: &doctor::Report, b: &mut Builder) {
         step.retail = Some(retail.clone());
     }
     for c in copies.iter().filter(|c| **c != from) {
-        let d = doctor::compare_copies(c, &from, false);
+        // the base holds retail's files: what a copy shares with it is what the copy shares with retail
+        let d = doctor::compare_copies(c, &retail, false);
         let gain = d.same_bytes.saturating_sub(d.linked_bytes);
         if gain == 0 {
             continue;

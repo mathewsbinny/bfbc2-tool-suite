@@ -1,4 +1,37 @@
 {
+ "exceptions": [
+  {
+   "files": [
+    "bfbc2-shader-tools/pcbuild.py"
+   ],
+   "what": "the HLSL compiles",
+   "why": "Microsoft's d3dcompiler_47 compiles the shaders (through ctypes); a Rust path would call the same DLL, so there is nothing of ours to port"
+  },
+  {
+   "files": [
+    "bfbc2-shader-tools/renderqa.py",
+    "bfbc2-shader-tools/xdiff.py",
+    "opfor:src/tools/ww2/wake_preview.py",
+    "opfor:src/tools/ww2/weapon_preview.py"
+   ],
+   "what": "the preview tools that launch shaderview",
+   "why": "they drive shaderview.exe (D3D11) and measure its pictures for people looking at them; their command lines and errors are Rust already (bfbc2 renderqa / xdiff)"
+  },
+  {
+   "files": [
+    "opfor:src/tools/testrun/testrun.py"
+   ],
+   "what": "testrun's game launch",
+   "why": "it starts the game (BFBC2Game.exe) with a temporary opfor.ini and watches it; its ini edits are Rust (bc2_native.testrun_*); in-game tests are paused (the user, 2026-11-20)"
+  },
+  {
+   "files": [
+    "opfor:src/tools/testrun/playtest.py"
+   ],
+   "what": "playtest.py",
+   "why": "the unattended in-game test driver (scenarios, the virtual pad, key input, screenshots of the game's window): it only runs beside the game"
+  }
+ ],
  "files": [
   {
    "callers": "bf1943import; tests 2; OPFOR 2 (bf1943_weapons, weapon_preview)",
@@ -2320,7 +2353,7 @@
    "lines": 544,
    "note": "HLSL compiled with d3dcompiler_47 (ctypes), its cache and the database bindings; no Rust compile path",
    "path": "bfbc2-shader-tools/pcbuild.py",
-   "retiring": "OPFOR in Rust stage 3",
+   "retiring": "stays by decision (OR15)",
    "rust": "",
    "status": "live"
   },
@@ -2332,7 +2365,7 @@
    "lines": 2141,
    "note": "left: every drawing (shaderview.exe D3D11), the NumPy measures and the Pillow sheets",
    "path": "bfbc2-shader-tools/renderqa.py",
-   "retiring": "OPFOR in Rust stage 3",
+   "retiring": "stays by decision (OR15)",
    "rust": "bfbc2 renderqa (argparse, errors); bc2-render (the draw)",
    "status": "partly"
   },
@@ -2490,7 +2523,7 @@
    "lines": 562,
    "note": "the translator's differential test (xenos_exec, WARP draws)",
    "path": "bfbc2-shader-tools/xdiff.py",
-   "retiring": "OPFOR in Rust stage 3",
+   "retiring": "stays by decision (OR15)",
    "rust": "bfbc2 xdiff (argparse, errors only)",
    "status": "live"
   },
@@ -2727,7 +2760,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 177,
+   "lines": 181,
    "note": "the data registry and resolver (round DA0): data_path(kind, name)",
    "path": "core/bfbc2core/datareg.py",
    "retiring": "the last Python",
@@ -2763,7 +2796,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 179,
+   "lines": 180,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "proposed: Tests in Rust",
@@ -2807,16 +2840,16 @@
    "status": "ported"
   },
   {
-   "callers": "navkit.py, texqa, stockmp pipeline / lib; tests 8; OPFOR 1 (test)",
+   "callers": "navkit.py, texqa, stockmp pipeline / lib, OPFOR opforcore.stages / migrate; tests 8",
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 806,
-   "note": "the Python twin of the install ledger (no install_keep / restate)",
+   "lines": 169,
+   "note": "a client of the one install ledger (round OR15: the 913-line twin retired, OPFOR's ledger.py too)",
    "path": "core/bfbc2core/gameledger.py",
-   "retiring": "IN1",
-   "rust": "bc2_formats::gameledger; bfbc2 gameledger",
-   "status": "twin"
+   "retiring": "OR15",
+   "rust": "bc2_gamefs::ledger, bc2_install::ledgerapi (bc2_native.ledger_call); bfbc2 gameledger",
+   "status": "ported"
   },
   {
    "callers": "13 suite modules; tests 9",
@@ -3291,7 +3324,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "test",
-   "lines": 130,
+   "lines": 132,
    "note": "bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,...",
    "path": "core/tests/test_datareg.py",
    "retiring": "Tests in Rust",
@@ -3435,8 +3468,8 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "test",
-   "lines": 397,
-   "note": "Round DF2: the game copy's install ledger (bfbc2core.gameledger, the twin of rust\\bc2-formats\\src\\gameledge...",
+   "lines": 565,
+   "note": "Round DF2: the game copy's install ledger and the installs built on it, on scratch game copies made in a te...",
    "path": "core/tests/test_gameledger.py",
    "retiring": "Tests in Rust",
    "rust": "",
@@ -4071,7 +4104,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 926,
+   "lines": 966,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4479,7 +4512,7 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
-   "lines": 252,
+   "lines": 250,
    "note": "Regression tests for the suite deep scan of 2026-11-15 (no game data): - C1 stock-MP install --apply is one...",
    "path": "tests/test_deep_scan_fixes.py",
    "retiring": "Tests in Rust",
@@ -4809,7 +4842,7 @@
  "totals": {
   "all": {
    "files": 395,
-   "lines": 115945
+   "lines": 115521
   },
   "by_folder": {
    "(root)": {
@@ -5001,14 +5034,14 @@
    },
    "core": {
     "files": 78,
-    "lines": 20764,
-    "live": 770,
+    "lines": 20302,
+    "live": 771,
     "partly": 0,
-    "ported": 1909,
+    "ported": 2078,
     "retired-pending": 0,
     "stays": 0,
-    "test": 15462,
-    "twin": 2623
+    "test": 15632,
+    "twin": 1821
    },
    "design": {
     "files": 1,
@@ -5023,12 +5056,12 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7848,
+    "lines": 7888,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7581,
+    "stays": 7621,
     "test": 267,
     "twin": 0
    },
@@ -5045,13 +5078,13 @@
    },
    "tests": {
     "files": 30,
-    "lines": 7759,
+    "lines": 7757,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7759,
+    "test": 7757,
     "twin": 0
    },
    "tools": {
@@ -5069,15 +5102,15 @@
   "by_status": {
    "live": {
     "files": 17,
-    "lines": 5091
+    "lines": 5092
    },
    "partly": {
     "files": 19,
     "lines": 13587
    },
    "ported": {
-    "files": 23,
-    "lines": 3030
+    "files": 24,
+    "lines": 3199
    },
    "retired-pending": {
     "files": 3,
@@ -5085,15 +5118,15 @@
    },
    "stays": {
     "files": 81,
-    "lines": 17783
+    "lines": 17823
    },
    "test": {
     "files": 194,
-    "lines": 53335
+    "lines": 53503
    },
    "twin": {
-    "files": 58,
-    "lines": 22809
+    "files": 57,
+    "lines": 22007
    }
   }
  }

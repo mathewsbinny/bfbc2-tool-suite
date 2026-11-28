@@ -24,14 +24,14 @@ rounds NK4 and NK5.
 
 | Status | Files | Lines |
 |---|---:|---:|
-| live | 17 | 5,091 |
+| live | 17 | 5,092 |
 | partly | 19 | 13,587 |
-| twin | 58 | 22,809 |
-| ported | 23 | 3,030 |
+| twin | 57 | 22,007 |
+| ported | 24 | 3,199 |
 | retired-pending | 3 | 310 |
-| stays | 81 | 17,783 |
-| test | 194 | 53,335 |
-| **all** | **395** | **115,945** |
+| stays | 81 | 17,823 |
+| test | 194 | 53,503 |
+| **all** | **395** | **115,521** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -52,14 +52,26 @@ rounds NK4 and NK5.
 | `bfbc2-navigation-studio` | 2 | 358 |  |  |  |  | 270 |  | 88 |
 | `bfbc2-shader-tools` | 18 | 11,536 | 1,657 | 3,775 | 984 | 126 |  |  | 4,994 |
 | `bfbc2-stockmp-ai` | 11 | 3,481 |  |  | 2,365 | 38 |  |  | 1,078 |
-| `core` | 78 | 20,764 | 770 |  | 2,623 | 1,909 |  |  | 15,462 |
+| `core` | 78 | 20,302 | 771 |  | 1,821 | 2,078 |  |  | 15,632 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
-| `rust` | 38 | 7,848 |  |  |  |  |  | 7,581 | 267 |
+| `rust` | 38 | 7,888 |  |  |  |  |  | 7,621 | 267 |
 | `spec` | 23 | 8,400 |  |  |  |  |  | 8,400 |  |
-| `tests` | 30 | 7,759 |  |  |  |  |  |  | 7,759 |
+| `tests` | 30 | 7,757 |  |  |  |  |  |  | 7,757 |
 | `tools` | 5 | 812 |  |  |  |  |  | 812 |  |
 
 Lines by status in the folder table.
+
+## Stays Python by decision
+
+The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exceptions rather than port work.
+(`opfor:` paths are Project OPFOR BFBC2's files.)
+
+| What | Files | Why |
+|---|---|---|
+| the HLSL compiles | `bfbc2-shader-tools/pcbuild.py` | Microsoft's d3dcompiler_47 compiles the shaders (through ctypes); a Rust path would call the same DLL, so there is nothing of ours to port |
+| the preview tools that launch shaderview | `bfbc2-shader-tools/renderqa.py`, `bfbc2-shader-tools/xdiff.py`, `opfor:src/tools/ww2/wake_preview.py`, `opfor:src/tools/ww2/weapon_preview.py` | they drive shaderview.exe (D3D11) and measure its pictures for people looking at them; their command lines and errors are Rust already (bfbc2 renderqa / xdiff) |
+| testrun's game launch | `opfor:src/tools/testrun/testrun.py` | it starts the game (BFBC2Game.exe) with a temporary opfor.ini and watches it; its ini edits are Rust (bc2_native.testrun_*); in-game tests are paused (the user, 2026-11-20) |
+| playtest.py | `opfor:src/tools/testrun/playtest.py` | the unattended in-game test driver (scenarios, the virtual pad, key input, screenshots of the game's window): it only runs beside the game |
 
 ## `(root)`
 
@@ -363,10 +375,10 @@ Lines by status in the folder table.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
-| `bfbc2-shader-tools/pcbuild.py` | 544 | library | live |  | renderqa, xdiff; tests 6; OPFOR 10 | OPFOR in Rust stage 3 | HLSL compiled with d3dcompiler_47 (ctypes), its cache and the database bindings; no Rust compile path |
-| `bfbc2-shader-tools/xdiff.py` | 562 | tool entry point | live | bfbc2 xdiff (argparse, errors only) | tests 5; OPFOR 4 (xdiff.main in process) | OPFOR in Rust stage 3 | the translator's differential test (xenos_exec, WARP draws) |
+| `bfbc2-shader-tools/pcbuild.py` | 544 | library | live |  | renderqa, xdiff; tests 6; OPFOR 10 | stays by decision (OR15) | HLSL compiled with d3dcompiler_47 (ctypes), its cache and the database bindings; no Rust compile path |
+| `bfbc2-shader-tools/xdiff.py` | 562 | tool entry point | live | bfbc2 xdiff (argparse, errors only) | tests 5; OPFOR 4 (xdiff.main in process) | stays by decision (OR15) | the translator's differential test (xenos_exec, WARP draws) |
 | `bfbc2-shader-tools/xenos_exec.py` | 551 | library | live |  | xdiff; tests 2 | OPFOR in Rust stage 3 | the NumPy reference interpreter of Xenos microcode (kept Python since E3f by measurement) |
-| `bfbc2-shader-tools/renderqa.py` | 2141 | tool entry point | partly | bfbc2 renderqa (argparse, errors); bc2-render (the draw) | meshview, xdiff; tests 7; OPFOR 6 | OPFOR in Rust stage 3 | left: every drawing (shaderview.exe D3D11), the NumPy measures and the Pillow sheets |
+| `bfbc2-shader-tools/renderqa.py` | 2141 | tool entry point | partly | bfbc2 renderqa (argparse, errors); bc2-render (the draw) | meshview, xdiff; tests 7; OPFOR 6 | stays by decision (OR15) | left: every drawing (shaderview.exe D3D11), the NumPy measures and the Pillow sheets |
 | `bfbc2-shader-tools/shaderdb.py` | 1634 | tool entry point | partly | bc2_formats::shaderdb (open, merge, levels); bc2_convert::shaderlevels, shadertranslate, shadercmd; bc2_native.ShaderMerger (shaderdb.merger); bfbc2 shaderdb; embedded | 33 suite modules; tests 37; OPFOR 54 | OPFOR in Rust stage 3 | reader (SD1), queries (E4b), the command line, the in-process merge (OR3a: the Python Merger retired, OPFOR's 21 sites on shaderdb.merger), retexture, the level cover index and the level scan (OR3b: bc2_convert::shaderlevels, the pickles retired) and OPFOR's BF1943 shader translation driver (OR3c: bc2_convert::shadertranslate - translate_plan, missing / foreign entries, discards, the soldier glue) are Rust; the needs and merge commands are also a library (OR10: bc2_convert::shadercmd, from bfbc2 shaderdb, for OPFOR's console port stage 7, which no longer runs this script); left: path glue, level_meshes (DBX reading) |
 | `bfbc2-shader-tools/xenos.py` | 984 | library | twin | bc2_shader::xenos (decoder, disasm) | xdiff, xenos_exec, xenos_hlsl; tests 5; OPFOR 4 | OPFOR in Rust stage 3 | parse_shader_python for damaged blobs and disasm for edited trees kept by ruling |
 | `bfbc2-shader-tools/xenos_hlsl.py` | 126 | library | ported | bc2_shader::hlsl (translate) | xdiff, xenos_exec; tests 3; OPFOR 3 | OPFOR in Rust stage 3 | translate_python retired (R3); a thin call into the Rust translator |
@@ -402,19 +414,18 @@ Lines by status in the folder table.
 
 ## `core`
 
-78 files, 20,764 lines.
+78 files, 20,302 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
 | `core/bfbc2core/__init__.py` | 25 | library | live |  | every Python tool; OPFOR | the last Python | the package; __version__ from VERSION |
-| `core/bfbc2core/envvars.py` | 179 | library | live |  | run_tests.py; tests 1 (test_envvars) | proposed: Tests in Rust | the registry of every environment variable the suite (Python and Rust) reads |
+| `core/bfbc2core/envvars.py` | 180 | library | live |  | run_tests.py; tests 1 (test_envvars) | proposed: Tests in Rust | the registry of every environment variable the suite (Python and Rust) reads |
 | `core/bfbc2core/native.py` | 566 | library | live | bc2-cli pyproc (RETIRED list mirrored) | 63 suite modules, CI workflows; tests 53; OPFOR 11 | PR1b-2 (one registry), then the last Python | finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI |
 | `core/bfbc2core/appicon.py` | 35 | library | twin | rust/app_icon.rs, bc2-editor appicon | hub (.pyw); tests 1 | proposed: with the hub | the icon lookup the Rust builds also make |
 | `core/bfbc2core/atomicio.py` | 150 | library | twin | bc2_formats' one whole-file writer (PR1a) | 17 suite modules; tests 5 | PR1b-2 | atomic whole-file writes for the Python tools |
 | `core/bfbc2core/caches.py` | 963 | tool entry point | twin | bc2-cli caches / budget; bfbc2 caches | 25 suite modules; tests 3 | PR1b-2 | the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate |
-| `core/bfbc2core/datareg.py` | 177 | library | twin | bc2-gamefs data::registry; bfbc2 data where | caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up) | the last Python | the data registry and resolver (round DA0): data_path(kind, name) |
+| `core/bfbc2core/datareg.py` | 181 | library | twin | bc2-gamefs data::registry; bfbc2 data where | caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up) | the last Python | the data registry and resolver (round DA0): data_path(kind, name) |
 | `core/bfbc2core/errors.py` | 184 | library | twin | bc2-cli pyproc / pylog (errors.setup / guard emulated) | 36 suite modules; tests 5; OPFOR 2 | the last Python | the Python tools' day logs and error reports |
-| `core/bfbc2core/gameledger.py` | 806 | library | twin | bc2_formats::gameledger; bfbc2 gameledger | navkit.py, texqa, stockmp pipeline / lib; tests 8; OPFOR 1 (test) | IN1 | the Python twin of the install ledger (no install_keep / restate) |
 | `core/bfbc2core/navtune.py` | 169 | library | twin | bc2-cli navkit apply, bc2-editor navtune | navkit.py; tests 9 | NK5 | the navtune side files; the editor and bfbc2 navkit apply have their own |
 | `core/bfbc2core/paths.py` | 139 | library | twin | bc2-cli / bc2-editor find_opfor, pyos | 23 suite modules; tests 39; OPFOR 2 (opforcore.paths) | the last Python | the Python tools' path discovery; the Rust tools each have their own (PR1b-2's bc2-gamefs) |
 | `core/bfbc2core/collision.py` | 96 | library | ported | bc2_scene::collision (havok_index, triangles) | detailed, ladders, levelobjects, navsample_offline, navwater_mesh, level; tests 3 | NK5 | the Python walk retired (F1a); a thin module over the core |
@@ -422,6 +433,7 @@ Lines by status in the folder table.
 | `core/bfbc2core/dbxedit.py` | 162 | library | ported | bc2_formats::dbxedit; bfbc2 dbxedit | navkit.py, validate, dbxedit.py; tests 9; OPFOR 3 | PR1b-2 | DbxEdit's commands in process |
 | `core/bfbc2core/fbrb.py` | 172 | library | ported | bc2_formats::fbrb | 32 suite modules; tests 39; OPFOR 26 | PR1b-1c | a thin module over the core (the bundle cache in Rust) |
 | `core/bfbc2core/fbrbtool.py` | 156 | library | ported | bc2_formats::fbrb::tool; bfbc2 fbrbtool | fbrbtool.py, navkit.py, hub; tests 11 | PR1b-2 | FbrbTool's commands in process |
+| `core/bfbc2core/gameledger.py` | 169 | library | ported | bc2_gamefs::ledger, bc2_install::ledgerapi (bc2_native.ledger_call); bfbc2 gameledger | navkit.py, texqa, stockmp pipeline / lib, OPFOR opforcore.stages / migrate; tests 8 | OR15 | a client of the one install ledger (round OR15: the 913-line twin retired, OPFOR's ledger.py too) |
 | `core/bfbc2core/level.py` | 340 | library | ported | bc2_scene (scene_load) | 13 suite modules; tests 9 | PR1b-1c | the level loader in Rust (E1a); the Python builds the tools' Entity / Level objects |
 | `core/bfbc2core/navdata.py` | 346 | library | ported | bc2_navbuild parity / bc2-editor navdata | navboundary, navparity, navwater_mesh, harness, overlay; tests 11 | NK5 | its Python twins retired (E3o); cells and areas from the core |
 | `core/bfbc2core/navpath.py` | 148 | library | ported | bc2_navbuild astar / navpath | harness checks; tests 6 | PR1b-2 | the path test over the route graph, in Rust |
@@ -458,7 +470,7 @@ Lines by status in the folder table.
 | `core/tests/test_cli_o4.py` | 218 | test | test |  | run_tests.py | Tests in Rust | Round O4's command lines in Rust (rust\bc2-cli, bfbc2.exe: NavKit's driver navkit.py, the editor's prepare_... |
 | `core/tests/test_cli_o5.py` | 105 | test | test |  | run_tests.py | Tests in Rust | Round O5's command lines in Rust (rust\bc2-cli, bfbc2.exe: the shader tools' command lines - shaderdb, rend... |
 | `core/tests/test_core_edges.py` | 71 | test | test |  | run_tests.py | Tests in Rust | Edge cases of the core package, without game data (quick tier); regression tests for the round-3 audit: - t... |
-| `core/tests/test_datareg.py` | 130 | test | test |  | run_tests.py | Tests in Rust | bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,... |
+| `core/tests/test_datareg.py` | 132 | test | test |  | run_tests.py | Tests in Rust | bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,... |
 | `core/tests/test_dbx.py` | 58 | test | test |  | run_tests.py | Tests in Rust | Checks the core's DBX reader (the Rust core's since round F1a, 2026-11-18; test_dbx_native.py compares it w... |
 | `core/tests/test_dbx_native.py` | 319 | test | test |  | run_tests.py | Tests in Rust | The DBX reader (rust/bc2-formats dbx, through the bc2_native module) against what the retired Python reader... |
 | `core/tests/test_dbx_write_native.py` | 236 | test | test |  | run_tests.py | Tests in Rust | The DBX writer (bc2_native.dbx_write, rust/bc2-formats dbx::Writer) against what the retired Python writer... |
@@ -470,7 +482,7 @@ Lines by status in the folder table.
 | `core/tests/test_fbrb_pack_native.py` | 344 | test | test |  | run_tests.py | Tests in Rust | The Rust bundle packer (rust/bc2-formats fbrb::pack and zlib, through the bc2_native module) against what F... |
 | `core/tests/test_fbrb_unpack_native.py` | 247 | test | test |  | run_tests.py | Tests in Rust | The in-process unpack (rust/bc2-formats fbrb::unpack through the bc2_native module, bfbc2core.fbrb.unpack)... |
 | `core/tests/test_fbrbtool.py` | 602 | test | test |  | run_tests.py | Tests in Rust | FbrbTool's commands in process (bfbc2core.fbrbtool, rust\bc2-formats\src\fbrb\tool.rs) against what FbrbToo... |
-| `core/tests/test_gameledger.py` | 397 | test | test |  | run_tests.py | Tests in Rust | Round DF2: the game copy's install ledger (bfbc2core.gameledger, the twin of rust\bc2-formats\src\gameledge... |
+| `core/tests/test_gameledger.py` | 565 | test | test |  | run_tests.py | Tests in Rust | Round DF2: the game copy's install ledger and the installs built on it, on scratch game copies made in a te... |
 | `core/tests/test_geometry_native.py` | 340 | test | test |  | run_tests.py | Tests in Rust | The geometry readers (rust/bc2-formats terrain, water, havok and rust/bc2-scene collision, through the bc2_... |
 | `core/tests/test_level.py` | 76 | test | test |  | run_tests.py | Tests in Rust | level.load against a saved snapshot: per level, the entity counts by category and team, shapes, collision,... |
 | `core/tests/test_logs_caches.py` | 342 | test | test |  | run_tests.py | Tests in Rust | The logs' caps and day rollover and the project caches (bfbc2core.caches, errors.DayLog; round E3q), on tem... |
@@ -495,7 +507,7 @@ Lines by status in the folder table.
 
 ## `rust`
 
-38 files, 7,848 lines.
+38 files, 7,888 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -534,7 +546,7 @@ Lines by status in the folder table.
 | `rust/parity_pacific_menu.py` | 462 | benchmark or parity script | stays |  | by hand | stays | round OR14's Pacific War menu edits (bc2_menu::pacific) and texts (bc2_menu::loc) against menu_install.py's Python on aptgraft.py and bc2loc.py: movies, damaged movies, the whole menu step, every language file |
 | `rust/parity_silhouette.py` | 350 | benchmark or parity script | stays |  | by hand | stays | round OR14's side silhouettes (bc2_convert::pictures::side, Pillow's polygon fill) against OPFOR's type95_icon.silhouette and Pillow: random polygons, synthetic and game meshes |
 | `rust/parity_texwrite_axes.py` | 233 | benchmark or parity script | stays |  | by hand | stays | round OR14's texwrite principal axes (bc2_convert::eigh3) against numpy.linalg.eigh, bit for bit, and the encoded blocks |
-| `rust/python_status.py` | 926 | build or dev script | stays |  | by hand; tests/test_repo.py | stays | this inventory |
+| `rust/python_status.py` | 966 | build or dev script | stays |  | by hand; tests/test_repo.py | stays | this inventory |
 | `rust/bc2-editor/tests/package_levels_check.py` | 168 | test helper or golden recorder | test |  | G3 (by hand); tests 1 | Tests in Rust | G3's independent check of Package-only levels |
 | `rust/bc2-levelwrite/tests/dbxbin_reference.py` | 99 | test helper or golden recorder | test |  | real_levels.rs | PR1b-2 | the Python reference of levelwrite's edits (stockmp's dbxbin) |
 
@@ -570,7 +582,7 @@ Lines by status in the folder table.
 
 ## `tests`
 
-30 files, 7,759 lines.
+30 files, 7,757 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -583,7 +595,7 @@ Lines by status in the folder table.
 | `tests/test_converter_edges.py` | 84 | test | test |  | run_tests.py | Tests in Rust | Edge cases of the converters and readers, without game data (quick tier). |
 | `tests/test_converter_units.py` | 321 | test | test |  | run_tests.py | Tests in Rust | Unit tests of the converters' Stage 3 fixes, without game data (quick tier): - havokport: a model group's s... |
 | `tests/test_decomp_tools.py` | 129 | test | test |  | run_tests.py | Tests in Rust | The decompiled database's tools (tools/decomp) on synthetic input only: the name extraction from spec-style... |
-| `tests/test_deep_scan_fixes.py` | 252 | test | test |  | run_tests.py | Tests in Rust | Regression tests for the suite deep scan of 2026-11-15 (no game data): - C1 stock-MP install --apply is one... |
+| `tests/test_deep_scan_fixes.py` | 250 | test | test |  | run_tests.py | Tests in Rust | Regression tests for the suite deep scan of 2026-11-15 (no game data): - C1 stock-MP install --apply is one... |
 | `tests/test_e3o_native.py` | 652 | test | test |  | run_tests.py | Tests in Rust | Round E3o (rust/BENCHMARKS.md, "E3o"): each faster path against the code it replaced, compared exactly (eve... |
 | `tests/test_editor.py` | 89 | test | test |  | run_tests.py | Tests in Rust | The map editor's headless proof (rust\bc2-editor, rounds G1 and E2; rust\bc2-levelwrite): their tests, with... |
 | `tests/test_envvars.py` | 68 | test | test |  | run_tests.py | Tests in Rust | The environment-variable registry (core\bfbc2core\envvars.py, round QW1): every quoted BFBC2_* / BC2_* / BF... |
