@@ -135,10 +135,9 @@ mp2_common provides (XCONS-ONS-4). The plan is the suite's since round OR13 (XCO
 Status: **observed** · Variants: Xbox 360
 
 Three stages exist because the unconverted data crashed the PC game: console-only vehicle builds (stage 5,
-0x5A5A61), console action maps (stage 9, a reference without a value dereferenced at 0x4EB538), and Isla Inocentes'
-PC road signs merged without their mesh-part names, so drawn without a vertex layout (0x98BD6E; the merger's cause
-fixed by SHDB-MRG-2 in round CV1, the live check pending). The engine side of each: LOAD-PART-3, LOAD-PART-2,
-RNDR-DRAW-6.
+0x5A5A61), console action maps (stage 9, a reference without a value dereferenced at 0x4EB538), and console road
+and stop signs drawn without a PC vertex layout (0x98BD6E, still open on Isla Inocentes). The engine side of each:
+LOAD-PART-3, LOAD-PART-2, RNDR-DRAW-6.
 
 [exe: BFBC2Game.exe 0x5A5A61 (console-only vehicle mesh and physics), 0x4EB538 (null string of a value-less reference), 0x98BD6E (renderer)]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1266-1270] [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1350]
@@ -267,12 +266,8 @@ them: XML beside an unpacked partition (a folder with none converted whole; a pa
 then the game copy's mesh index. A base whose programs some entry group does not own (ONS_MP_004's stage 7 input:
 the 40 km/h sign's three entries taken out by hand on 2026-10-30, their 32 programs left) merges without them
 (SHDB-MRG-1, round OR13): before, both sides refused that level's Dx9 merge alike ("32 programs in no entry group").
-Decided in round CV1 (no longer the retired Python's needs): `needs.txt` also names every mesh the level reaches
-through references in its own, the PC map's and the shared bundles (the shader audit's closure, a partition without
-XML read from its DBX), so the placed `mp_common` objects with no entry - ONS_MP_004's 40 km/h and stop signs and
-their Banger meshes, the house interiors, the building blocks - are merged with their mesh-part names (SHDB-MRG-2).
 
-[code: rust/bc2-install/src/onslaught/shaders.rs:98-124] [code: rust/bc2-install/src/onslaught/shaders.rs:244-428] [code: rust/bc2-convert/src/shadercmd.rs:560-700] [code: opfor:src/tools/onslaught/console_shaders.py:38-55]
+[code: rust/bc2-install/src/onslaught/shaders.rs:94-120] [code: rust/bc2-install/src/onslaught/shaders.rs:240-330] [code: rust/bc2-convert/src/shadercmd.rs:560-700] [code: opfor:src/tools/onslaught/console_shaders.py:38-55]
 [test: rust/bc2-install/src/onslaught/shaders.rs::patterns_and_donors] [test: rust/bc2-convert/src/shadercmd.rs::needs_from_a_file]
 [data: round OR10, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's, the merged databases among them; on ONS_MP_004 both sides refused the Dx9 merge alike (32 programs in no entry group)] [data: round OR13, 2026-11-27: with SHDB-MRG-1, ONS_MP_004's stages 5 - 7 succeed on both sides, the merged Dx9 database byte for byte the user's installed one]
 
@@ -435,13 +430,10 @@ excused where the stock PC map lacks the same pair drawn the same way or no stoc
 vehicle's and placed object's parts by entry, vertex layout, pass and skinning kind (a mesh set or level of detail it
 cannot read is a gap, not a pass), and the seats' PC input (XCONS-ONS-9's rules). Decided: a placed part's line named
 its database with a stray prefix (`DxDx9`, or `Dx-` for a mesh it could not read: the f-string's `Dx{dx}`); it says
-`Dx9` (`-`). Decided in round CV1 (SHDB-MRG-2): a partition with no XML beside it (the shared `mp_common` unpack has
-XML for some partitions only) is read from its DBX, so the road signs' blueprints, their Banger and stop-sign meshes
-and the container shader sets are reached; a mesh entry whose mesh has no mesh-part name in the database does not
-cover its pair; and the 40 km/h sign is no longer skipped as a known gap.
+`Dx9` (`-`).
 
-[code: rust/bc2-install/src/onslaught/audit.rs:306-380] [code: rust/bc2-install/src/onslaught/audit.rs:497-620] [code: rust/bc2-install/src/onslaught/audit.rs:923-1061]
-[test: rust/bc2-install/src/onslaught/audit.rs::a_mesh_set_that_does_not_parse_is_a_gap_not_a_pass] [test: rust/bc2-install/src/onslaught/audit.rs::instances_surfaces_and_known_gaps] [test: rust/bc2-install/src/onslaught/audit.rs::a_mesh_entry_without_part_names_does_not_count]
+[code: rust/bc2-install/src/onslaught/audit.rs:299-373] [code: rust/bc2-install/src/onslaught/audit.rs:476-599] [code: rust/bc2-install/src/onslaught/audit.rs:902-1040]
+[test: rust/bc2-install/src/onslaught/audit.rs::a_mesh_set_that_does_not_parse_is_a_gap_not_a_pass] [test: rust/bc2-install/src/onslaught/audit.rs::instances_surfaces_and_known_gaps]
 [data: round OR13, 2026-11-27: the user's four levels (ONS_MP_008 reports 10 vehicle part gaps and 2 placed-object part gaps, mesh sets the reader does not read), the report and every work file identical to the Python's but the decided prefix]
 
 ### XCONS-ONS-16: The driver's plan is the retired Python's

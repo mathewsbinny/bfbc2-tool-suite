@@ -446,11 +446,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-install/src/onslaught/shaders.rs:98-124"
+     "ref": "rust/bc2-install/src/onslaught/shaders.rs:94-120"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-install/src/onslaught/shaders.rs:244-428"
+     "ref": "rust/bc2-install/src/onslaught/shaders.rs:240-330"
     },
     {
      "kind": "code",
@@ -718,15 +718,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-install/src/onslaught/audit.rs:306-380"
+     "ref": "rust/bc2-install/src/onslaught/audit.rs:299-373"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-install/src/onslaught/audit.rs:497-620"
+     "ref": "rust/bc2-install/src/onslaught/audit.rs:476-599"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-install/src/onslaught/audit.rs:923-1061"
+     "ref": "rust/bc2-install/src/onslaught/audit.rs:902-1040"
     },
     {
      "kind": "test",
@@ -735,10 +735,6 @@
     {
      "kind": "test",
      "ref": "rust/bc2-install/src/onslaught/audit.rs::instances_surfaces_and_known_gaps"
-    },
-    {
-     "kind": "test",
-     "ref": "rust/bc2-install/src/onslaught/audit.rs::a_mesh_entry_without_part_names_does_not_count"
     },
     {
      "kind": "data",

@@ -7166,23 +7166,3 @@ holds a top-level `generator` and `about`, and per file an optional `build` reco
   the October builds' baseline is the next gate run.
 - Vehicle path data, and the times against play (BOT0's live pass line: 90 % of bots at their first objective within
   1.5x the offline time).
-
-## CV1: the shader-database merge takes each taken entry's mesh-part names (2026-11-28, branch `cv1`)
-
-CT1 traced the Onslaught road-sign crash on Isla Inocentes (0x98BD6E, OPFOR's C1) to the merger: a need naming an
-entry (`mesh/shader`) took the entry and none of its mesh's part names (spec SHDB-MRG-2). Nothing was written to
-OPFOR's `game\`; the game never launched. Scratch: `_rounds\cv1\s` (a root whose `game\` is junctions, the four
-Onslaught level bundles real copies of their `.opfor-shaders-orig`).
-
-| Proof | Before CV1 | After |
-|---|---|---|
-| base `.opfor-soldiers-orig` ONS_MP_004 Dx9 + `mp_012cq`, need the sign's 3 entry names | 3 entries, 0 part names; sha256 cc13c46b... = the crashing 2026-10-30 database | 3 entries, 82 part names (16 SpeedSign_40_Mesh, 66 for the base's partless house entries); c3fc8420...; 0 mesh entries without part names |
-| stage 7 + audit, ONS_MP_004 rebuilt from `.opfor-shaders-orig` | signs left out by hand (invisible), audit skipped them | +64 entries / +432 part names per database; signs 10 entries / 56 part names; audit: 0 pair gaps |
-| stage 7, ONS_MP_002 / 005 / 008 | - | +10 / +59 / +79 entries; all 12 databases 0 mesh entries without part names; no installed entry or part name removed |
-| every database of the game copy (261: stock, WW2, Vietnam, BFBC1, console) | - | entries without their own part names that any database's part names would pair: 99, all ONS_MP_002 / 004 / 005 (house_01_10x8, SpeedSign_40) |
-
-The last row is the oracle argument: the new part pass adds a name only for an entry left without its mesh's part
-names that a donor pairs, and no merge output in the game copy but the three Onslaught levels has one, so the WW2
-rebuild's and install's merges (OR13's 7,945 / 21,149 oracle files) give the bytes they gave before; `finish` refuses
-only a taken mesh entry without part names, of which those outputs have none. The WW2 rebuild itself was not re-run
-(both build slots for 12 minutes; listed as an optional confirmation in the round's results).
