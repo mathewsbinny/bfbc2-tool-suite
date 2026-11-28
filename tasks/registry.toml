@@ -102,26 +102,34 @@ title = "Bots in offline MP and the BFBC2 single-player in battlefield-opfor's h
 ruled = "2026-11-28"
 by = "the user"
 source = "chat, 2026-11-28: \"let's focus on the priority order (bots + single-player first); use the bot work from BF1943 as a point of reference to start from, and measure where we could improve and how\""
-tasks = ["bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs"]
+tasks = ["bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2"]
 
 [[priority]]
 rank = 2
-title = "Finish the OR rounds, then the Python exit"
-ruled = "2026-11-27"
+title = "Bug fixing"
+ruled = "2026-11-28"
 by = "the user"
-source = "three-repo plan step 1; the Python exit goal PX1-PX7 (PY1 became PX4, Tests in Rust PX5)"
-tasks = ["or13", "hk0-table", "dp1", "da0", "px1", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7"]
+source = "chat, 2026-11-28: after bots + single-player come the bug-fixing rounds (FIX6, CV1-CV3, the Onslaught DLPP slots, XBM5, XBM6, D4), then decoupling (XM4, XM6, XM7 plus the SETUP core), then porting (PX2-PX7)"
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3"]
 
 [[priority]]
 rank = 3
-title = "The xenolith migration"
-ruled = "2026-11-27"
+title = "Decoupling: the xenolith migration and the Setup core"
+ruled = "2026-11-28"
 by = "the user"
-source = "three-repo plan step 2; XM0 (the user: \"do the XM rounds\")"
-tasks = ["xm1", "xm2", "xm1-fmt", "sc1", "sc1-sm3", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm4", "xm5-xm8", "xm9-xm11"]
+source = "chat, 2026-11-28 (XM4, XM6, XM7 plus the SETUP core); the three-repo plan step 2 (2026-11-27); the pinned-suite-tool ruling (SETUP-SUITE-CLI)"
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "ons-hand1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "bot-gate1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4"]
 
 [[priority]]
 rank = 4
+title = "Porting: finish the OR rounds, then the Python exit (PX2-PX7)"
+ruled = "2026-11-28"
+by = "the user"
+source = "three-repo plan step 1; the Python exit goal PX1-PX7 (PY1 became PX4, Tests in Rust PX5); the user's order of 2026-11-28 (PX1 stays with the bots group)"
+tasks = ["or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7"]
+
+[[priority]]
+rank = 5
 title = "battlefield-opfor's phase"
 ruled = "2026-11-27"
 by = "the user"
@@ -129,7 +137,7 @@ source = "three-repo plan step 3; XBM0, MC0, XB3D0, HK0"
 lanes = ["bfo"]
 
 [[priority]]
-rank = 5
+rank = 6
 title = "The post-Rust improvements' rest"
 ruled = "2026-11-19"
 by = "the user"
@@ -137,7 +145,7 @@ source = "priority 4, re-scoped 2026-11-20 (PR0) and 2026-11-21 (AU5)"
 tasks = ["pr1c", "au6"]
 
 [[priority]]
-rank = 6
+rank = 7
 title = "The editor, its export and the rendering"
 ruled = "2026-11-19"
 by = "the user"
@@ -145,7 +153,7 @@ source = "priority 7, with the 2026-11-21 to 2026-11-27 additions (VW, TG, AUT);
 tasks = ["e6", "renderdoc", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0"]
 
 [[priority]]
-rank = 7
+rank = 8
 title = "The specification, NavKit parity and the reverse-engineering oracles"
 ruled = "2026-11-27"
 by = "the user"
@@ -153,7 +161,7 @@ source = "NKM / ER / RC beside DC0 (2026-11-27); the spec follow-ups (2026-11-23
 tasks = ["nkm0-nkmn", "er0-ern", "rc0-rc3", "spg-rests", "gm0-rest", "ui0-ui3", "nk5-rest2"]
 
 [[priority]]
-rank = 8
+rank = 9
 title = "After the BFBC2 editor is complete"
 ruled = "2026-11-22"
 by = "the user"
@@ -161,7 +169,7 @@ source = "the multi-game goal; the x64 recompilation (2026-11-27)"
 tasks = ["mg0", "rcx0-rcxn"]
 
 [[priority]]
-rank = 9
+rank = 10
 title = "Last: the full suite release (ask the user first)"
 ruled = "2026-11-22"
 by = "the user"
@@ -1392,6 +1400,20 @@ body = "Runtime features ported, the stock-MP bots layer, a console aimer CLI, l
 source = "bfo 911dea4"
 
 [[task]]
+id = "bot-gate1"
+code = "BOT-GATE1"
+title = "The BOT-MEAS1 gate per level in Setup, logged and shown"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["bot-meas1", "bot-setup1", "setup-suite-cli"]
+score = { d = 3, t = 2, h = 1.5 }
+body = "the BOT-MEAS1 gate per level in Setup, logged and shown"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
 id = "bot-meas1"
 code = "BOT-MEAS1"
 title = "The bot navigation measurement gate in Rust (bfbc2 botmeasure)"
@@ -1411,15 +1433,30 @@ body = "BOT0's round plan item 4: spawns routed to objectives on .hpd files (rou
 source = "BOT0 report, round plan item 4 (2026-11-28)"
 
 [[task]]
+id = "bot-setup1"
+code = "BOT-SETUP1"
+title = "Setup's bots stage: suite stockmp generate / build / validate / install per level into the era's overlay"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["bots-kits", "nav-setup1", "setup-suite-cli", "stockmp-next"]
+score = { d = 4, t = 2, h = 2.5 }
+body = "the bots stage: suite stockmp generate / build / validate / install per level into the era's overlay; WW2 kits only on Pacific levels; retire or delegate bfo author-stockmp-ai; one sector-offset rule"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
 id = "bot0"
 code = "BOT0"
 title = "The bot baseline: the BF1943 bot work and Project Phoenix against ours, measured"
-lane = "run"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "navai"
 raised = "2026-11-28"
 started = "2026-11-28"
-body = "A capability matrix (the retired BF1943 bot module, Project Phoenix, BFBC2 today, DICE's AI), offline measurements per map, a gap ranking, the orders-or-input decision and a round plan for the priority track; read-only; report in _rounds/bot0"
+done = "2026-11-28"
+body = "The baseline (_rounds/bot0): capability matrix of the retired BF1943 bot module, Project Phoenix, BFBC2 today and DICE's AI; offline measurements per map; gap ranking; the hybrid architecture's round plan; BOT-MEAS1 built the measurement gate."
 source = "the user, 2026-11-28 (priority ruling)"
 
 [[task]]
@@ -1588,6 +1625,23 @@ body = "xbm0, mc0, xb3d0, ca0, mv0 reports have KB copies; xm0's REPORT.md has n
 source = "TR0; session; memory worktree-junction-cleanup"
 
 [[task]]
+id = "cli-rename"
+code = "CLI-RENAME"
+title = "The suite's CLI binary bfbc2.exe renamed to bc2tools.exe, with a forwarding bfbc2.exe shim for one release"
+lane = "next"
+repos = ["suite", "OPFOR", "bfo", "xenolith"]
+category = "tooling"
+tags = ["naming"]
+raised = "2026-11-28"
+parent = "pr1c"
+score = { d = 2, t = 2, h = 2.5 }
+body = "User ruling 2026-11-28, part of the PR1c naming work. Scope: the binary name in bc2-cli and every reference to it in the suite (docs, run_tests, CI workflows, scripts, include_str! keyed help text, environment variables such as BFBC2_EXE, which keeps working as a deprecated alias), OPFOR's wrappers, bfo (Setup / opfor-cli calls and SETUP-SUITE-CLI's contract) and xenolith's docs. Migration: a bfbc2.exe forwarding shim for one release. Run it when few branches are open, to avoid conflicts. About 2-3 h."
+source = "the coordinator, 2026-11-28 (the user ruling)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "bfbc2.exe is renamed bc2tools.exe; a forwarding shim for one release; BFBC2_EXE stays as a deprecated alias" },
+]
+
+[[task]]
 id = "cm0"
 code = "CM0"
 title = "Classic BF1942 / BF Vietnam maps remade with BFBC2 and BF1943 assets"
@@ -1630,6 +1684,21 @@ version = "0.24.0"
 benchmarks = ["CT1"]
 body = "Culltree add streamed: 1.65 GB / 7.3 s down to 80-90 MB / 0.7 s warm; row cache shared with the Python; outputs identical on the 8 Onslaught bundles"
 source = "ROADMAP Done (Command lines in Rust (`bfbc2.exe`, `rust/bc2-cli`)); TR0 group O1-O5"
+
+[[task]]
+id = "ctr1"
+code = "CTR1"
+title = "The conversion tracker triaged with evidence (round CT1, 2026-11-28)"
+lane = "done"
+repos = ["suite", "bfo", "xenolith"]
+category = "tooling"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+aliases = ["CT1-triage"]
+version = "unreleased"
+body = "_rounds/ct1/triage.json: 710 tracker items re-classed with a cause and a fix round each; the 81 sha1-identical donors become not-needed; the console-only UI items are back in scope (CUI0-CUI2); 44 fix rounds (CV1-CV12d, SCR1-SCR10, LIVE-CT1). The registry code CT1 belongs to the 2026-11-19 Culltree round, so this round is CTR1."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
 id = "ctrl-aimcurve"
@@ -1690,6 +1759,422 @@ body = "Console on-foot layout, analog triggers, console sensitivity; vehicles b
 source = "OPFOR git 2371633; bfo docs/plans/opfor/CONTROLLER_PLAN.md"
 
 [[task]]
+id = "cui0"
+code = "CUI0"
+title = "BFBC2 Xbox controller-look inventory and field compare against the PC (platform_buttons, settings controller pages, HUD layers, safe area)"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["input"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 2, t = 3, h = 3.0 }
+body = "Read-only (CT1's console-only UI items, back in scope by the 2026-11-28 console-menu ruling): the reference for every era's controller look. Tracker mapping: XBM5 (BF1943 fonts, collectibles, credits), XBM6 (BFBC1), INP0 / INP2 / INP4 / INP5, UI7 and XBM7 own the ported items (12 items, 72 h estimated); Xbox Live and EA online services stay excluded and ownership checks are never touched."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json console_ui"
+
+[[task]]
+id = "cui1"
+code = "CUI1"
+title = "extern.opforDevice and the live device switch of the stock PC glyph / prompt set (UI7 slice)"
+lane = "later"
+repos = ["bfo"]
+category = "menus"
+tags = ["input"]
+raised = "2026-11-28"
+parent = "ui7"
+depends = ["cui0", "ui7"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "UI7's first slice: switch the PC glyph and prompt set live by the input device in use; after SP-2's ui_state.rs."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json console_ui"
+
+[[task]]
+id = "cui2"
+code = "CUI2"
+title = "HUD key names on device change (INP2 slice)"
+lane = "later"
+repos = ["bfo"]
+category = "input"
+tags = ["menus"]
+raised = "2026-11-28"
+parent = "inp0-inp6"
+depends = ["cui1"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "INP2's slice: HUD key names change with the device in use; after CUI1."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json console_ui"
+
+[[task]]
+id = "cv1"
+code = "CV1"
+title = "Shader-database merge takes mesh-part names for entry-name needs; Onslaught stage 7 sign needs; finish refuses a mesh entry with no part name (road-sign crash C1)"
+lane = "run"
+repos = ["suite"]
+category = "onslaught"
+tags = ["shaders"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "cv1 (suite)"
+parent = "ctr1"
+score = { d = 3, t = 3, h = 3.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/cv1): the suite side of the ONS_MP_004 road-sign crash; the xenolith merge.rs mirror goes with SC1b-4."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json round CV1"
+
+[[task]]
+id = "cv10a"
+code = "CV10a"
+title = "Per-era HUD: BFBC1 era-1 lookups point at its own hudConfig / icons / GameTips"
+lane = "bfo"
+repos = ["bfo"]
+category = "eras"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 3, t = 3, h = 4.0 }
+body = "Per-era HUD: BFBC1 era-1 lookups point at its own hudConfig / icons / GameTips. CT1 impact: donor; when: after SP-2; 3 tracker items; groups: bc1-hud-own, era-hud-assets."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv10b"
+code = "CV10b"
+title = "Per-era HUD: BF1943 stand-ins (U1, U6, U7) to its own data, part 1"
+lane = "bfo"
+repos = ["bfo"]
+category = "eras"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 3, t = 3, h = 4.0 }
+body = "Per-era HUD: BF1943 stand-ins (U1, U6, U7) to its own data, part 1. CT1 impact: donor; when: after SP-2; 3 tracker items; groups: era-hud-standins."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv10c"
+code = "CV10c"
+title = "Per-era HUD: BF1943 stand-ins, part 2 + offline validator"
+lane = "bfo"
+repos = ["bfo"]
+category = "eras"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv10b"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "Per-era HUD: BF1943 stand-ins, part 2 + offline validator. CT1 impact: donor; when: after CV10b; 3 tracker items; groups: era-hud-standins."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv11a"
+code = "CV11a"
+title = "BF1943-only classes (aircraft HUD tracker etc.): registration in the host, part 1"
+lane = "bfo"
+repos = ["bfo"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 4, t = 3, h = 4.0 }
+body = "BF1943-only classes (aircraft HUD tracker etc.): registration in the host, part 1. CT1 impact: broken; when: bfo phase; 1 tracker items; groups: missing-bf1943-classes."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv11b"
+code = "CV11b"
+title = "BF1943-only classes, part 2 + converter stops dropping them"
+lane = "bfo"
+repos = ["bfo"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv11a"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "BF1943-only classes, part 2 + converter stops dropping them. CT1 impact: broken; when: after CV11a; 1 tracker items; groups: missing-bf1943-classes."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv11c"
+code = "CV11c"
+title = "Coral Sea plane-death crash: fault-report decode (needs the live repro first)"
+lane = "bfo"
+repos = ["bfo"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["live-ct1"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "Coral Sea plane-death crash: fault-report decode (needs the live repro first). CT1 impact: broken; when: after LIVE-CT1; 2 tracker items; groups: coral-sea-crash, hut-c7-live."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv12a"
+code = "CV12a"
+title = "BF1943 tripod pose tree from its own data (KORD window)"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["ww2b0"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "BF1943 tripod pose tree from its own data (KORD window). CT1 impact: donor; when: after WW2B0; 2 tracker items; groups: tripod-pose-tree, remap-30cal-window-proof."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv12b"
+code = "CV12b"
+title = "BF1943 soldier sound port (Vietnam stand-in out)"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["ww2b0"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "BF1943 soldier sound port (Vietnam stand-in out). CT1 impact: donor; when: after WW2B0; 1 tracker items; groups: soldier-sound-port."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv12c"
+code = "CV12c"
+title = "BF1943 weapon animation audit -> per-weapon conversion list"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["ww2b0"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "BF1943 weapon animation audit -> per-weapon conversion list. CT1 impact: partial; when: after WW2B0; 1 tracker items; groups: weapon-anims-audit."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv12d"
+code = "CV12d"
+title = "Menu UI sound selection RE (static) then BF1943 front-end waves"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 3, t = 3, h = 4.0 }
+body = "Menu UI sound selection RE (static) then BF1943 front-end waves. CT1 impact: donor; when: bfo phase; 2 tracker items; groups: menu-ui-sounds-re."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv2"
+code = "CV2"
+title = "BFBC1 VO streams: referenced-SNS keys and --waves from every bundle under levels/<lv>/ incl. vo/en-00 (B21)"
+lane = "run"
+repos = ["bfo"]
+category = "bfbc1"
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "cv2 (bfo)"
+parent = "ctr1"
+aliases = ["VO1"]
+score = { d = 3, t = 3, h = 3.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/cv2): bfo's port.rs and sns.rs report instead of dropping untranscodable streams. Same work as SETUP-AUD0's VO1 (BFBC1 VO stream data, B21), counted once here."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json round CV2"
+
+[[task]]
+id = "cv3"
+code = "CV3"
+title = "BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed"
+lane = "next"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 4, t = 3, h = 4.0 }
+body = "BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed. CT1 impact: broken; when: now (bundle_port.rs, not SC1 files; tell WW2B0); 2 tracker items; groups: occluder-irradiance-port, hut-children-source."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv4"
+code = "CV4"
+title = "Coverage counts hash-identical DICE twins as native (xenolith coverage.rs) and the tracker reads the same rule; drop the two sourceless boat rows"
+lane = "next"
+repos = ["xenolith"]
+category = "tooling"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 2, t = 2, h = 2.0 }
+body = "Coverage counts hash-identical DICE twins as native (xenolith coverage.rs) and the tracker reads the same rule; drop the two sourceless boat rows. CT1 impact: classification; when: tracker side now (coordinator); coverage.rs after SC1; 93 tracker items; groups: twin-identity-hash, d1-twin-buildings, boat-duplicates-no-source."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv5a"
+code = "CV5a"
+title = "BFBC1 dedup content proof: every removed vehicle/weapon partition field-compared with PC mp_common (BC1-DICE)"
+lane = "next"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 2, t = 3, h = 4.0 }
+body = "BFBC1 dedup content proof: every removed vehicle/weapon partition field-compared with PC mp_common (BC1-DICE). CT1 impact: unverified; when: now; 3 tracker items; groups: bc1-dedup-content."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv5b"
+code = "CV5b"
+title = "BFBC1 animation-tree oracle on a BFBC2 Xbox tree whose PC twin DICE ships"
+lane = "next"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 2, t = 3, h = 4.0 }
+body = "BFBC1 animation-tree oracle on a BFBC2 Xbox tree whose PC twin DICE ships. CT1 impact: unverified; when: now; 1 tracker items; groups: bc1-animtree-oracle."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv5c"
+code = "CV5c"
+title = "BFBC1 Havok sanity guard: record which 5 of 226 hit it, decode, fix the converter"
+lane = "next"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 4, t = 3, h = 3.0 }
+body = "BFBC1 Havok sanity guard: record which 5 of 226 hit it, decode, fix the converter. CT1 impact: broken; when: now; 1 tracker items; groups: bc1-havok-guard."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv6"
+code = "CV6"
+title = "Onslaught DLPP slots remapped through the GUID-to-slot map (validator 19/19)"
+lane = "later"
+repos = ["suite"]
+category = "onslaught"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["nav-mp1", "nav-feat"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "Onslaught DLPP slots remapped through the GUID-to-slot map (validator 19/19). CT1 impact: broken; when: after NAV-MP1 / NAV-FEAT (linux.rs, KYRT-DYN); 7 tracker items; groups: ons-dlpp-slot-remap."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv7a"
+code = "CV7a"
+title = "Onslaught explosives branch ported (C2), part 1: entities + slots"
+lane = "later"
+repos = ["suite"]
+category = "onslaught"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv6"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "Onslaught explosives branch ported (C2), part 1: entities + slots. CT1 impact: broken; when: after CV6; 1 tracker items; groups: ons-explosives-branch."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv7b"
+code = "CV7b"
+title = "Onslaught explosives branch, part 2: guard hit counters (HK1) + offline checks"
+lane = "later"
+repos = ["suite"]
+category = "onslaught"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv7a"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "Onslaught explosives branch, part 2: guard hit counters (HK1) + offline checks. CT1 impact: broken; when: after CV7a; 1 tracker items; groups: ons-explosives-branch."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv7c"
+code = "CV7c"
+title = "Community-mod cull-slot remap (C6), only if the mod levels are re-imported"
+lane = "later"
+repos = ["suite"]
+category = "onslaught"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv6"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "Community-mod cull-slot remap (C6), only if the mod levels are re-imported. CT1 impact: broken; when: later (ONS-FAITHFUL may retire it); 1 tracker items; groups: napisal-cull-remap."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv8a"
+code = "CV8a"
+title = "BFBC1 HPD: decode Kynogon InPlace Mesh vs RuntimeMesh layouts against DICE PC HPDs"
+lane = "later"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["nav-mp1", "nav-feat"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "BFBC1 HPD: decode Kynogon InPlace Mesh vs RuntimeMesh layouts against DICE PC HPDs. CT1 impact: broken; when: after NAV-MP1 / NAV-FEAT; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv8b"
+code = "CV8b"
+title = "BFBC1 HPD: InPlace->Runtime converter in hpd.rs"
+lane = "later"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv8a"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "BFBC1 HPD: InPlace->Runtime converter in hpd.rs. CT1 impact: broken; when: after CV8a; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv8c"
+code = "CV8c"
+title = "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck"
+lane = "later"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv8b"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck. CT1 impact: broken; when: after CV8b; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "cv8d"
+code = "CV8d"
+title = "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle"
+lane = "later"
+repos = ["xenolith"]
+category = "bfbc1"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv8c"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle. CT1 impact: broken; when: after CV8c; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
 id = "d1"
 code = "D1"
 title = "The disk budget"
@@ -1701,6 +2186,21 @@ version = "0.9.0"
 benchmarks = ["D1"]
 body = "The disk budget: cargo builds outside the checkout, binaries in bin\\, one budget for every cache"
 source = "ROADMAP Done (The Rust core (`bc2_native`) and retiring the Python); TR0 group PROCESS; OPFOR git 40eec62; OPFOR git 8bb4767, c6936f6"
+
+[[task]]
+id = "d4"
+code = "D4"
+title = "FIX5's D4: the white-window live run with window_thread=dedicated, a procdump and the debug probes"
+lane = "later"
+repos = ["bfo"]
+category = "host"
+tags = ["live"]
+raised = "2026-11-28"
+parent = "fix5"
+depends = ["fix6"]
+score = { d = 3, t = 1, h = 1.0 }
+body = "FIX5 left it open (the white window's cause): a live run with window_thread=dedicated and a procdump -ma of the window, the [debug] probes on. Combine with VR3's session."
+source = "TK1 (2026-11-28) from _rounds/fix5/results.json left"
 
 [[task]]
 id = "da0"
@@ -1921,12 +2421,13 @@ source = "TR0; dp1 branch ROADMAP row; BENCHMARKS DP1 Left"
 id = "dq0"
 code = "DQ0"
 title = "Every open RE question sorted: answerable from the decompiled database or needing the game"
-lane = "run"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "navai"
 raised = "2026-11-28"
 started = "2026-11-28"
-body = "Each spec / KB open question classed STATIC, STATIC-PARTLY, LIVE, DATA or SETTLED, checked against DC0 and Project Phoenix's engine notes, grouped into 1-3 h research rounds by value to the priority track; report in _rounds/dq0"
+done = "2026-11-28"
+body = "Every open RE question classed STATIC, STATIC-PARTLY, LIVE, DATA or SETTLED and grouped into research rounds by value to the bots + single-player track (_rounds/dq0: questions.json, REPORT.md); DQ5 and DQ7 came out of it."
 source = "the user, 2026-11-28"
 
 [[task]]
@@ -2681,6 +3182,39 @@ body = "F3's leftovers in Rust: the disassembler's header, audio decode and ffmp
 source = "ROADMAP Done (The Rust core (`bc2_native`) and retiring the Python); TR0 group F-R-RT"
 
 [[task]]
+id = "fix5"
+code = "FIX5"
+title = "The crash fixes from VR-fix4: BFBC1 / BF1943 level game modes, the engine-frame filter and the host crash report"
+lane = "done"
+repos = ["bfo"]
+category = "host"
+tags = ["pacific", "bfbc1"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+version = "unreleased"
+body = "Branch fix5 in battlefield-opfor (2 commits, from main 9538bd5): fixes D1-D7 for the four crash causes VR-fix4 diagnosed (BFBC1 levels get a GameMode, the main-loop frame filter at 0x401E8D, the crash report). Left: D4 (a live run with window_thread=dedicated and a procdump of the white window), D5 (MP_001's return to the menu), the live checks of D1/D2/D3/D6/D7. VR2 later showed D6's report is still never written."
+source = "TK1 (2026-11-28) from _rounds/fix5/results.json"
+
+[[task]]
+id = "fix6"
+code = "FIX6"
+title = "Fixes for VR2's findings: BFBC1 APT movie load crash (V1), BF1943 HUD icon-set null (V3), the exit report, BFBC2 JOIN GAME presence, the crash report"
+lane = "run"
+repos = ["bfo"]
+category = "host"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "fix6 (bfo)"
+depends = ["vr2"]
+score = { d = 4, t = 4, h = 6.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/fix6, battlefield-opfor branch fix6). VR2's diagnoses V1-V7: aptcheck the BFBC1 loading and menu movies (unrelocated pools, the Try 0x8F operand layout), BF1943 menu/minimap/icons0 and icons_data under the era names (and a null-set guard at 0xF9CAA3), hook_exit reporting, presenceConnected after saving the BFBC2 profile, FIX5 D6's crash report. VR3 re-runs the verification."
+source = "TK1 (2026-11-28) from _rounds/vr2/results.json diagnoses"
+
+[[task]]
 id = "fm1"
 code = "FM1"
 title = "The map editor's own folder bfbc2-map-editor\\"
@@ -2888,14 +3422,75 @@ source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`
 id = "grk0-grk4"
 code = "GRK0-GRK4"
 title = "The Gunrack on the engine's UI 3D scene path"
-lane = "bfo"
+lane = "dropped"
 repos = ["bfo"]
 category = "menus"
 tags = ["shaders", "formats"]
 raised = "2026-11-27"
-score = { d = 5, t = 4, h = 30.0 }
+merged_into = ["grk1", "grk2", "grk3", "grk4"]
+reason = "Split into GRK1-GRK4 (GRK0 folded into HK4 as its first step)"
 body = "Renamed from GR0-GR4 (2026-11-27): GRK0 static, GRK1 meshes / textures, GRK2 per-scene shaders, GRK3 host glue and weapon row, GRK4 polish; fixes B24. KB TASKS still lists 'GR0-GR4, name to confirm'."
 source = "TR0; XB3D0 report A; KB plans/bfo-phase.md"
+
+[[task]]
+id = "grk1"
+code = "GRK1"
+title = "Gunrack meshes and textures"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "grk0-grk4"
+depends = ["xbm6"]
+score = { d = 4, t = 3, h = 3.0 }
+body = "the 40 skinned mesh sets, 41 MeshData, Granny models and the 40 animations (ske01, export1p), 73+ textures and UICamera_Mesh converted for real (replacing the donor copy), in the converter Offline proof: mesh / texture parity against DICE's PC formats (suite meshview / texqa)"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "grk2"
+code = "GRK2"
+title = "Gunrack per-scene shaders"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "grk0-grk4"
+depends = ["grk1", "sc1a"]
+score = { d = 4, t = 3, h = 3.0 }
+body = "each scene's <name>/Shaders database on PC (Dx9 / 10 / 11) from SC1a, not the mp_012gr donor Live steps: L-GR3: Dx9 / 10 / 11 Offline proof: every scene's shader database resolves every mesh's material (shaderdb check)"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "grk3"
+code = "GRK3"
+title = "Gunrack host glue and the weapon row"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "grk0-grk4"
+depends = ["grk2", "hk4", "xbm9"]
+score = { d = 4, t = 2, h = 2.5 }
+body = "setGunrackWeapon / zoomGunrackCamera, extern.currentGunrackWeapon (11-12 field row from the side table XBM9 writes), right-stick rotation and zoom through the view's camera matrix Live steps: LT-B5 / L-GR2: all 40 scenes cycled 10 times, memory and handles flat; L-GR4: reference captures from the recompilation Offline proof: host tests on the row and camera math"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "grk4"
+code = "GRK4"
+title = "Gunrack polish"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "grk0-grk4"
+depends = ["grk3"]
+score = { d = 3, t = 2, h = 1.2 }
+body = "lighting / fov parity with the captures; the redeem button left as an ownership flow (hidden only if the ruling says so) Live steps: captures compared Offline proof:  Decision needed: the Gunrack's redeem button: an ownership flow; leave it visible (default) or hide it"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
 id = "gw1"
@@ -3017,9 +3612,10 @@ repos = ["bfo"]
 category = "menus"
 tags = ["host"]
 raised = "2026-11-28"
-score = { d = 4, t = 3, h = 6.4 }
+depends = ["fix5"]
+score = { d = 4, t = 2, h = 2.5 }
 body = "userLogin / settingsLoaded senders, menu callback pointer 0x1BEAAF8, HUD getter 0x777B30, generic getter 0x95A1B0, the event filter; with XBM2 / XBM3. Size M; live run L5."
-source = "TR0; HK0 report section 5"
+source = "TR0; HK0 report section 5; TK1: XBM-T0 track"
 
 [[task]]
 id = "hk4"
@@ -3030,9 +3626,10 @@ repos = ["bfo"]
 category = "menus"
 tags = ["host"]
 raised = "2026-11-28"
-score = { d = 4, t = 3, h = 6.4 }
+depends = ["fix5", "hk3", "xbm2"]
+score = { d = 4, t = 3, h = 3.0 }
 body = "loadScene 0xFA8D80, bind body 0xFA4BF0, createView 0xFA4550, 0xFA7EB0; with the GRK rounds. Size M."
-source = "TR0; HK0 report section 5"
+source = "TR0; HK0 report section 5; TK1: XBM-T0 track"
 
 [[task]]
 id = "hub0-hub5"
@@ -3199,6 +3796,20 @@ body = "persistence.rs grants, the promo bits, the Vietnam opt-in gate on 0x75FC
 source = "TR0; memory console-menu-offline-ruling; KB TASKS On hold"
 
 [[task]]
+id = "live-ct1"
+code = "LIVE-CT1"
+title = "One approved live run: the CT1 live checklist (horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus)"
+lane = "hold"
+repos = ["bfo"]
+category = "host"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 2, t = 3, h = 3.0 }
+body = "One approved live run: the CT1 live checklist (horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus). CT1 impact: unverified; when: needs the user; 12 tracker items; groups: pacific-human-checks, bc1-live-pass."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
 id = "live-runs"
 code = "LIVE-RUNS"
 title = "The research rounds' live runs"
@@ -3212,32 +3823,199 @@ body = "XBM0 L1-L15, MC0 L-MC1 to L-MC3, XB3D0 L-GRK1 to L-GRK4, HK0 L1-L5, EP0 
 source = "TR0; XBM0, MC0, XB3D0, HK0, EP0, MV0 reports"
 
 [[task]]
+id = "loc1"
+code = "LOC1"
+title = "(new) BF1943 localisation merge"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["xbm9"]
+score = { d = 3, t = 2, h = 1.2 }
+body = "find BF1943's LANGUAGE_*_NORMAL.BIN, list the keys the BF1943 movies use, append the missing ones to the era localisation (MENU-ED-10) Live steps: LX-B6 (with XBM5's fonts): no missing-key text on BF1943 pages New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: every key the movies use resolves (report)"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
 id = "ls0-ls7"
 code = "LS0-LS7"
 title = "The native list screens, fed by the host"
-lane = "bfo"
+lane = "dropped"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific", "persistence"]
 raised = "2026-11-27"
+merged_into = ["ls2", "ls3", "ls4", "ls5", "ls6", "ls7"]
 kb = ["docs/research/rounds/xb3d0-summary.md"]
-score = { d = 4, t = 4, h = 16.0 }
+reason = "Split into LS2-LS7 (LS0 answered by XBM-T0, LS1 is XBM4)"
 body = "LS0 static, LS1 service core, LS2 BFBC1 server list, LS3 BFBC1 saves (B26), LS4 leaderboards and friends, LS5 careers and BF1943's grid, LS6 BFBC1 award import, LS7 BFBC1 dog tags; on XBM2 / XBM4."
 source = "TR0; XB3D0 report C; KB plans/bfo-phase.md"
+
+[[task]]
+id = "ls2"
+code = "LS2"
+title = "BFBC1 server list"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["lv1", "xbm4"]
+score = { d = 3, t = 2, h = 1.2 }
+body = "setServerFilter + serverList from maps.ini / server_browser.rs; joinMultiplayer to the local host Live steps: L-LS2: BFBC1 mp server list shows the installed maps and joins one Offline proof: host tests: rows from maps.ini"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "ls3"
+code = "LS3"
+title = "BFBC1 saves (B26)"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["xbm3", "xbm4"]
+score = { d = 3, t = 2, h = 1.5 }
+body = "fix the profile.rs:288 / hooks.rs:473 bypass of case 0x81 -> 0x76AE90; querySavedGames Begin / End, savedGames rows, mapCompletionName / mapCompletion Live steps: LT-B6: sp page shows saved games; continueSP loads the mission Offline proof: host tests on the save rows"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "ls4"
+code = "LS4"
+title = "Leaderboards and friends (then unhidden)"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["lv3", "xbm4"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "setLBListPageNr -> requestLBList -> LBListReady -> lbList / lbLocalUserInfo (19 per page) from the local stats; friends empty; the LV3 filter for leaderboards removed Live steps: L-LS4: leaderboard pages of both consoles fill and page Offline proof: host tests on the row schema"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "ls5"
+code = "LS5"
+title = "Per-era careers; BF1943's award grid"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["gm3", "xbm3", "xbm4"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "BF1943 8 x 6 grid via awardGridCursor / awardGridQuery / awardGrid[0] and rankData (50 ranks, 25 insignia: the user's decision), weaponUnlock; from OPFOR's awards.json and the career files Live steps: L-LS5: BF1943 awards page and rank show the career Offline proof: host tests on grid rows"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "ls6"
+code = "LS6"
+title = "BFBC1 award import and engine"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["xbm4", "xbm8"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "the 15 x 16 grid, awardProgressList, setActiveAward / setActiveAwardInRound, an award engine from BFBC1's rules (disc import) Live steps: L-LS6: an award earned in a BFBC1 round appears in the grid Offline proof: award rules tests against the imported definitions"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "ls7"
+code = "LS7"
+title = "BFBC1 dog tags (then unhidden)"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["lv3", "xbm4", "xbm8"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "dogTagListReady / setDogTagListPage / dogTagList (19 per page) from a knife-kill log; the LV3 filter removed Live steps: L-LS7: dog tags page fills after a knife kill Offline proof: host tests"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
 id = "lv0-lv4"
 code = "LV0-LV4"
 title = "Removing Live and the EA sign-in gates"
-lane = "bfo"
+lane = "dropped"
 repos = ["bfo"]
 category = "menus"
 tags = ["persistence"]
 raised = "2026-11-27"
+merged_into = ["lv1", "lv2", "lv3", "lv4"]
 kb = ["docs/research/rounds/xb3d0-summary.md"]
-score = { d = 3, t = 3, h = 4.8 }
+reason = "Split into LV1-LV4 (LV0 answered by XBM-T0 and folded into LV1)"
 body = "LV0 static, LV1 host answers and command remaps (B28), LV2 operand patch table, LV3 appended filters, LV4 live runs. Decided 2026-11-27: keep the achievements blade (trophies) and quick match; hide leaderboards and dog tags until LS4 / LS7. Ownership checks never touched."
 source = "TR0; XB3D0 report D; memory console-menu-offline-ruling"
+
+[[task]]
+id = "lv1"
+code = "LV1"
+title = "Host answers and command remaps for sign-in and presence (B28)"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "lv0-lv4"
+depends = ["xbm2"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "first LV0's remaining static items (0.3 h); then readyToLogin -> userLogin -> settingsLoaded; presenceRequestOnline answered locally (BF1943 presenceConnected; BFBC1 presenceConnecting then presenceConnected); presenceRestartLogin / AcceptTos / CreateAccount acknowledged; startFindServer / startFindPrivateServer from the offline list; the event filter drops engine-sent presence / couch / invite events; 'PS3' -> 'Ps3' fix; hooks.rs 0x75FCC9 / 0x75FE35 left for the deferred licensing work Live steps: L-LV1: no sign-in prompt on any page of either console menu; EULA still shown Offline proof: host tests of the presence state machine per era; no licence site touched (grep test as bfbc2_menus' banned list)"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "lv2"
+code = "LV2"
+title = "The operand patch table (E3) in the rewrite pass"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "lv0-lv4"
+depends = ["xbm1"]
+score = { d = 3, t = 2, h = 1.2 }
+body = "the pass gains guard retargets: E3a u8 constant index in platform == 'Xenon' guards, E3b '== Ps3' flips (12 12 -> 17 73); BFBC1 MP gate 0x35F40, BF1943 start-page gate 0x1FF38 and auto sign-in 0x205D8; each site found by pattern on the pristine movie, not by hard offsets Live steps: L-LV2: BFBC1 mp and BF1943 squad / team pages open with no sign-in Offline proof: gate: offsets unchanged, aptcheck clean, every guard site matched on the pristine movie exactly once"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "lv3"
+code = "LV3"
+title = "Appended filters (E4): the dropped commands' buttons, leaderboards and dog tags hidden"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "lv0-lv4"
+depends = ["lv2", "xbm1"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "appended frame actions that filter each page's menu arrays so focus compacts: Live / party / marketplace / gamer card buttons and prompts (sites in the trace rewrite_tables), BF1943 squad entry, the tutorial entry, leaderboards (both) and BFBC1 dog tags until LS4 / LS7; achievements and Quick Match kept; needs avm.rs operand forms beyond today's (DefineFunction2 / PushData / SetRegister) for the filters Live steps: L-LV3: pad and keyboard focus walk every start / main page with no hidden button reachable Offline proof: gate: new streams only, aptcheck verify shows no decode shift, each filtered array's remaining entries listed in the report"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "lv4"
+code = "LV4"
+title = "The combined live block"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "lv0-lv4"
+depends = ["fix5"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "the live steps of every round above in one approved session series, in dependency order, with the agent_rules live protocol Live steps: all L-* / LT-* / LX-* steps listed per round Offline proof: "
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
 id = "mc0"
@@ -3329,17 +4107,62 @@ decisions = [
 ]
 
 [[task]]
+id = "mmap0"
+code = "MMAP0"
+title = "3D minimap static"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "mmap0-mmap2"
+score = { d = 3, t = 2, h = 1.2 }
+body = "whether bfo-fix3's MinimapTexture keeps the HUD off mode 1; mode 1's draw / update / zoom; the module hooks 0x921CDB / 0x921CF7; the setter's camera writes Offline proof: static notes (decomp-work) + results JSON"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
 id = "mmap0-mmap2"
 code = "MMAP0-MMAP2"
 title = "BFBC1's 3D minimap through the HUD minimap's mode 1"
-lane = "bfo"
+lane = "dropped"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "editor"]
 raised = "2026-11-27"
-score = { d = 4, t = 3, h = 6.4 }
+merged_into = ["mmap0", "mmap1", "mmap2"]
+reason = "Split into MMAP0, MMAP1, MMAP2"
 body = "Renamed from MM0-MM2: MMAP0 static, MMAP1 one level (the cheaper first proof of the scene path), MMAP2 the other 14 levels; answers Q5."
 source = "TR0; XB3D0 report B; KB plans/bfo-phase.md"
+
+[[task]]
+id = "mmap1"
+code = "MMAP1"
+title = "3D minimap: one level"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "mmap0-mmap2"
+depends = ["fix5", "mmap0", "sc1a", "xbm8"]
+score = { d = 4, t = 3, h = 3.0 }
+body = "minimap_final / minimap_raw and minimap_scenesettings converted for one BFBC1 level, no minimap texture (description +0x158 = 0), icons_data from XBM9 Live steps: L-MM1: the 3D minimap draws, updates and zooms in a round (the first proof of the scene path) Offline proof: the scene's meshes / shaders / partition converted and resolved"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "mmap2"
+code = "MMAP2"
+title = "3D minimap: the other 14 levels"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "mmap0-mmap2"
+depends = ["mmap1"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "the remaining 7 MP and 7 SP levels Live steps: L-MM2: each level's minimap draws once Offline proof: per level as MMAP1"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
 id = "mp-combat"
@@ -3387,7 +4210,7 @@ category = "persistence"
 tags = ["host"]
 raised = "2026-11-27"
 score = { d = 3, t = 2, h = 1.8 }
-body = "all_progression, the PERS-SCORE-2 kills fix (C10), the stats screens' ini keys, stats per era; atomic stats.txt and save_ini's [unlocks] / [redeemed] done in bfo-fix3. Licence grants excluded (deferred)."
+body = "all_progression, the PERS-SCORE-2 kills fix (C10), the stats screens' ini keys, stats per era; atomic stats.txt and save_ini's [unlocks] / [redeemed] done in bfo-fix3. Licence grants excluded (deferred). SP-2 (done 2026-11-28) did the persistence parts it covered; the rest stays open."
 source = "TR0; MV0 report ranked list 11"
 
 [[task]]
@@ -3443,7 +4266,7 @@ tags = ["onslaught", "host"]
 raised = "2026-11-27"
 links = ["suite spec/engine/patch_sites/opfor_only.toml: opfor.era-menus.build_mp_maps (0x9421F0), catalog_base_call (0x95178F), row_mode_name_call (0x956C2F) applied since 2026-11-28 (bfo SP-2, fadd8c5); bfo's patch_sites_check PENDING_SUITE list and vendored patch_sites.rs still to follow"]
 score = { d = 3, t = 3, h = 4.8 }
-body = "OPFOR's 12 BFBC2 menu patches (B9: the BFBC2 blade shows the online login), Ad-Hoc list 0x9421F0, digitless names 0x95178F, mode-name redirect 0x956C2F, the Onslaught menu picture and loading text. Size M."
+body = "OPFOR's 12 BFBC2 menu patches (B9: the BFBC2 blade shows the online login), Ad-Hoc list 0x9421F0, digitless names 0x95178F, mode-name redirect 0x956C2F, the Onslaught menu picture and loading text. Size M. SP-2 (done 2026-11-28) applied the Ad-Hoc list, digitless-name and mode-name patches; the rest stays open."
 source = "TR0; MV0 report ranked list 9, Missing (c)"
 
 [[task]]
@@ -3461,6 +4284,161 @@ source = "KB1 contradiction K15"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (K15) and chat, 2026-11-28", choice = "Yes: bots on every Vietnam map (NavKit builds and stock-MP AI layers for them)", note = "Vietnam's maps also get bots and restoration to playability" },
 ]
+
+[[task]]
+id = "nap0"
+code = "NAP0"
+title = "The community mod's Onslaught install taken apart: provenance of 286,427 entries and the recipe"
+lane = "done"
+repos = ["xenolith", "suite"]
+category = "onslaught"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "ons-faithful"
+version = "unreleased"
+body = "_rounds/nap0/recipe.json: 97.3% of the 20.2 GB is class a (pure copies / renames of DICE data), class b rules on DICE data, class c (his hand layer: 13,105 new + 58,573 changed level instances, tuning values, 5 textures) well under 1% of the bytes. A 14-step recipe and a P1-P7 proof plan; rounds NAP1-NAP7 (64 h, 74 with NAP7)."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap1"
+code = "NAP1"
+title = "Provenance index + manifest generator (Rust)"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap0", "xm6"]
+score = { d = 4, t = 4, h = 8.0 }
+body = "stream-index the DICE sources and <napisal>; classify a/b/c; write the per-level manifest (names, sha1s, renames, aliases, markers, graft/drop GUID lists, his layer extracted as JSON); port of this round's Python. Proof: reproduces this round's counts. Decisions for the user: D1 his authored layer (13105 new + 58573 changed level instances, the tuning values, 5 textures): ship as a credited JSON data layer in battlefield-opfor (recommended; his release allows community use with credit), read it from his install at build time, or drop it and re-author | D2 faithful or fixed by default: keep his bugs (wrong path data on MP_SP_001GR / 003GR, DefaultSoldier template, no sector offsets, stale cull slots) or run the fix stage by default (recommended: build faithful, prove, fixes on by default) | D3 the Linux server data is a required input (his game layers are the Linux partitions): confirm it counts as the user's own data | D4 scope and order: the 3 Onslaught levels first (recommended), then the 20 others and the two 3.7 GB commons | D5 location: xenolith after XM6 (recommended) or the suite now"
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap2"
+code = "NAP2"
+title = "Bundle assembler"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap1"]
+score = { d = 4, t = 5, h = 12.0 }
+body = "steps 1-3, 9-11: copy/rename/alias/markers/shader patches, pack; ONS_MP_002/004/005GR first, then the rest + the commons. Proof: P1, P2, P6 on all 23 levels + 2 commons."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap3"
+code = "NAP3"
+title = "DBX rules"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap2"]
+score = { d = 5, t = 5, h = 14.0 }
+body = "steps 4, 5, 7, 8: renames, clones (UUIDv5), descriptions, tuning tables. Proof: P3 on every b entry (4,477 changed DBX + the clones)."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap4"
+code = "NAP4"
+title = "Level partition graft + his layer"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap3"]
+score = { d = 5, t = 5, h = 14.0 }
+body = "step 6 on the suite's mpconvert / dbx graft; the layer applied from the credited file. Proof: P3 + P4 on the 23 level partitions."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap5"
+code = "NAP5"
+title = "Registration, path data, fix stage"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap4"]
+score = { d = 4, t = 4, h = 8.0 }
+body = "steps 10, 12, 13; OPFOR import_onslaught.bat retired for the Napisal version. Proof: P5; the fix stage against OR13's outputs."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap6"
+code = "NAP6"
+title = "Proof command + live run"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap5"]
+score = { d = 4, t = 4, h = 8.0 }
+body = "step 14 as a Rust command, BENCHMARKS section; user-approved live load of 3 levels. Proof: P1-P7."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap7"
+code = "NAP7"
+title = "NavKit path data for the mismatched maps (optional)"
+lane = "hold"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap4"]
+score = { d = 4, t = 5, h = 10.0 }
+body = "MP_SP_001GR (SP_01 world) and MP_SP_003GR (SP_03 world), plus MP-area coverage. Proof: NavKit parity tooling; bots walk the MP layer."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nav-feat"
+code = "NAV-FEAT"
+title = "NavKit generator features for the MP levels (settings the stock MP path data needs)"
+lane = "run"
+repos = ["suite"]
+category = "navai"
+tags = ["bots"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "nav-feat (suite)"
+score = { d = 4, t = 3, h = 4.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/nav-feat). The generator-side features and settings NAV-MP1's builds use; the cache key of the NavKit stage includes its generator settings."
+source = "TK1 (2026-11-28) from the coordinator's round list and _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "nav-mp1"
+code = "NAV-MP1"
+title = "NavKit path data for BFBC2's stock MP levels (20), built and measured with the BOT-MEAS1 gate"
+lane = "run"
+repos = ["suite"]
+category = "navai"
+tags = ["bots"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "nav-mp1 (suite)"
+depends = ["bot-meas1"]
+score = { d = 4, t = 4, h = 6.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/nav-mp1). The stock multiplayer levels get path data from NavKit through the Rust build, about 18 min per level including prepare and measure (a 7-25 min band); the prepare step is still the Python one until NK-PREP-R. Feeds NAV-SETUP1 and the bots stage."
+source = "TK1 (2026-11-28) from the coordinator's round list and _rounds/setup-aud0/plan.json"
 
 [[task]]
 id = "nav-obstacle"
@@ -3498,6 +4476,20 @@ tags = ["host", "formats"]
 raised = "2026-10-23"
 reason = "Ruled out: builder port into the DLL and live Kynapse edits; breach links instead"
 source = "DEVELOPMENT_NOTES section 7"
+
+[[task]]
+id = "nav-setup1"
+code = "NAV-SETUP1"
+title = "Setup's NavKit stage: per installed MP level per enabled era, input-hash cache, background, resumable, ledger"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["nav-feat", "nav-mp1", "nk-prep-r", "setup-g1", "setup-suite-cli"]
+score = { d = 4, t = 3, h = 3.0 }
+body = "the NavKit stage: per installed MP level per enabled era, input-hash cache, background, resumable, ledger; SP path data as shipped"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 
 [[task]]
 id = "navkit-13"
@@ -3613,6 +4605,20 @@ done = "2026-11-23"
 version = "0.25.0"
 body = "BFBC2's network layer in depth, static only (spec/engine/network.md, 9 -> 25 rules): the transport is one process-wide socket factory (in-memory, UDP, the online one), the game's own sockets are UDP only under a challenge-handshake ..."
 source = "ROADMAP Done (Process and specification); TR0 group SPEC"
+
+[[task]]
+id = "nk-prep-r"
+code = "NK-PREP-R"
+title = "`navkit prepare` in Rust (NAV-MP1 still runs the Python prepare)"
+lane = "next"
+repos = ["suite"]
+category = "navai"
+tags = ["python-exit"]
+raised = "2026-11-28"
+parent = "setup-aud0"
+score = { d = 3, t = 3, h = 3.0 }
+body = "navkit prepare in Rust (NAV-MP1 still runs the Python prepare)"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 
 [[task]]
 id = "nk1"
@@ -4033,6 +5039,20 @@ body = "Keep the mod install and its backups for now; the night lamps of ONS_MP_
 source = "TR0; ROADMAP On hold; memory onslaught-without-napisal-goal; OPFOR git 3f6ecbc; STOCK_MP_AI_PLAN 11"
 
 [[task]]
+id = "ons-hand1"
+code = "ONS-HAND1"
+title = "Turn the hand-made Onslaught state into data: the ONS_MP_004 Dx9 hand edit as a rule, Nelson Bay stage 2, work/xbox_dlc extracts"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["xm6"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "turn the hand-made state into data: the ONS_MP_004 Dx9 hand edit as a recorded rule, Nelson Bay's stage 2 as a stage, work/xbox_dlc extracts from the STFS"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
 id = "ons-import"
 code = "ONS-IMPORT"
 title = "Napisal's Onslaught levels imported"
@@ -4091,6 +5111,34 @@ tags = ["formats"]
 done = "2026-10-15"
 body = "Xbox DLC Nelson Bay merged onto PC Nelson Bay; loads and plays with AI; cull-slot fix"
 source = "OPFOR git 4622591, c5738b9, 4486506"
+
+[[task]]
+id = "ons-sh1"
+code = "ONS-SH1"
+title = "Translate the console Onslaught levels' shaders instead of merging donor programs (shader-100 ruling)"
+lane = "later"
+repos = ["xenolith", "bfo"]
+category = "onslaught"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["sc1b-3", "xm6"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "translate the console Onslaught levels' shaders (shader-100 ruling) instead of merging donor programs; keep SHDB-MRG-1 for the base"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "ons-sign1"
+code = "ONS-SIGN1"
+title = "Road signs at 0x98BD6E: a PC vertex-layout program for the sign parts instead of leaving the 40 km/h sign out"
+lane = "later"
+repos = ["xenolith"]
+category = "onslaught"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["xm6", "cv1"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "road signs at 0x98BD6E: give the sign parts a PC vertex layout program instead of leaving the 40 km/h sign out"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 
 [[task]]
 id = "ons-vehfix"
@@ -5242,13 +6290,14 @@ source = "TK0 review page (PAC-SYSTEMS)"
 id = "phx0"
 code = "PHX0"
 title = "Project Phoenix's server-side mechanisms mapped to BFBC2Game.exe"
-lane = "run"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "navai"
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 score = { d = 4, t = 3, h = 6.4 }
-body = "Every address, offset and vtable slot Project Phoenix (a BFBC2 dedicated-server bot mod, PolyForm Noncommercial: facts only) relies on, matched to the client 795745 through DC0 with a confidence each; which bot_ai.md RE items it settles; how each mechanism fits the hybrid bot architecture (ruled 2026-11-28); report in _rounds/phx0"
+body = "Mapped (_rounds/phx0: mapping.json, phoenix_deps.json): every Project Phoenix mechanism matched to a BFBC2Game.exe address with a confidence (facts only, NC licence), the bot_ai.md RE items it settles, and how each fits the hybrid bot architecture."
 source = "the user, 2026-11-28"
 
 [[task]]
@@ -5564,7 +6613,8 @@ started = "2026-11-27"
 owner = "px1 (suite)"
 aliases = ["OR16", "OR16-rest"]
 score = { d = 3, t = 3, h = 4.8 }
-body = "Worktree px1 sits on OR16's WIP commit (1 ahead, 11 behind main); sub-worktrees harness (16 files) and navdiag (14 files) hold uncommitted work. Absorbs OR16."
+agent_state = "queued"
+body = "Worktree px1 sits on OR16's WIP commit (1 ahead, 11 behind main); sub-worktrees harness (16 files) and navdiag (14 files) hold uncommitted work. Absorbs OR16. Queued again after the other rounds in flight."
 scope = "the Python exit, part 1 (the user, 2026-11-27: \"complete our porting ... delete any and all python leftover and establish functionality, performance, and accuracy/parity baselines from the Rust tool suite\"): OR16-rest - navregress run in Rust (inputs, build_level on bc2_navbuild::build, estimates, compare; sp_009 / sp_004_b byte for byte, then one full regression), the harness's run and testharness libraries (classify, levelchecks, levelinfo), `dbxparitylib.instances`, the NavKit diagnostics (navboundary, navwater, navwater_mesh, navsample flood / compare, detailed --score), hpdview deleted (PR1c)"
 source = "TR0; ROADMAP Queued PX1; memory python-exit-goal"
 
@@ -5726,9 +6776,10 @@ lane = "bfo"
 repos = ["bfo"]
 category = "menus"
 raised = "2026-11-27"
-score = { d = 3, t = 3, h = 4.8 }
+depends = ["ui0-ui3", "xbm2"]
+score = { d = 3, t = 3, h = 3.0 }
 body = "From the LV decision to keep quick match; new-screen work (MC0 option 3) once UI1 / UI3 exist."
-source = "TR0; memory console-menu-offline-ruling; session"
+source = "TR0; memory console-menu-offline-ruling; session; TK1: XBM-T0 track"
 
 [[task]]
 id = "qt1"
@@ -5974,13 +7025,14 @@ source = "OPFOR git 61854da"
 id = "ref1"
 code = "REF1"
 title = "The old community tools read for ideas: FBOneTools and the Unity BC2 map editor, and their UI against ours"
-lane = "run"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "tooling"
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 score = { d = 2, t = 2, h = 1.5 }
-body = "File Porter's console-to-PC rules diffed against the console-converter spec; the spline-plane lake method for TGEN-WATER-1 and RD1; the Mod Loader's flow for MM1-rest and Setup; a scored UI comparison with ours. Read-only, no code copied (GPL-3 / unlicensed); report in _rounds/ref1"
+body = "Read (_rounds/ref1): File Porter's rules against the console-converter spec, the spline-plane lake method, the Mod Loader's flow, a scored UI comparison; the user's tooling ruling of 2026-11-28 (resource workbench, conflict solver, spline tool, level look panel, hub mod tracker, Setup repair) is what remains."
 source = "the user, 2026-11-28"
 
 [[task]]
@@ -6174,7 +7226,7 @@ started = "2026-11-27"
 owner = "bfo-shaders (bfo), sc1 (xenolith)"
 kb = ["docs/research/rounds/ca0-summary.md"]
 score = { d = 4, t = 4, h = 16.0 }
-body = "xenolith branch sc1: 2 commits (hlsl.rs synced with bc2-shader, an SM3 / Dx9 emission mode) plus an uncommitted frostbite-shaders crate; bfo-shaders worktree 3 files. Targets: Gunrack shaders, mp_beachhead_day1's PC path, BF1943 hand-held weapons and Dx9 soldiers, Wake water, minimap, rifle grenades, provenance of installed translations (Q8)."
+body = "xenolith branch sc1: 2 commits (hlsl.rs synced with bc2-shader, an SM3 / Dx9 emission mode) plus an uncommitted frostbite-shaders crate; bfo-shaders worktree 3 files. Targets: Gunrack shaders, mp_beachhead_day1's PC path, BF1943 hand-held weapons and Dx9 soldiers, Wake water, minimap, rifle grenades, provenance of installed translations (Q8). SC1a done (Gunrack 161 / 161, BFBC1 per-level counts on main); SC1b-1 and SC1b-2 running, SC1b-3 and SC1b-4 queued; CT1 hands on the SCR rounds."
 scope = "The WW2 hand-held weapons and soldiers (K26, with WW2-TRANSLATE merged in): translated fully with BF1943's own shaders on Dx9, Dx10 and Dx11, for completeness, as switchable output; the working donor weapons with their own shaders stay the in-game default (they aim down sights in first person). What SC1 does not finish becomes SC1-rest."
 source = "TR0; KB plans/bfo-phase.md SC; KB TASKS Issued; CA0 report"
 decisions = [
@@ -6196,6 +7248,87 @@ body = "XM0 prerequisite before XM4: the shader translator has forked (XM0 high 
 source = "TR0; session; _rounds/xm0 REPORT prerequisites"
 
 [[task]]
+id = "sc1a"
+code = "SC1a"
+title = "SC1's first part: the PC shader databases for the Gunrack and the BFBC1 levels, and the BF1943 translation counts"
+lane = "done"
+repos = ["xenolith", "bfo", "suite"]
+category = "shaders"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "sc1"
+version = "unreleased"
+body = "xenolith engines/frostbite-shaders merged on main: translate / plan / pcbuild, SM3 (Dx9) emission, coverage by cause. Gunrack 161 of 161 entries on all three APIs; BFBC1 per-level coverage counted honestly (the earlier 100% came from a forbidden by-index fallback); the Dx9 sampler states audited against DICE's 8-byte records. Hands the remaining causes A-H to SC1b-1..4 and CT1's SCR rounds."
+source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json"
+
+[[task]]
+id = "sc1b-1"
+code = "SC1b-1"
+title = "SC1b-1: the BFBC1 level shaders' remaining causes A-H and the FB1.0 emitter / weather decisions"
+lane = "run"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["bfbc1"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "sc1b-1 (xenolith, suite)"
+parent = "sc1"
+score = { d = 4, t = 4, h = 6.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/sc1b-1). Plan: case alias (A), the generalised template-layout path and fragment alias (B / C), the (stream, offset) element map (D), the Dx9 cut, sampler count and shadow contract (E-H), FB1.0 weather check and emitters (faithful BFBC1 ShaderFragment translation by default, optional VTex backup behind a build switch), the two-pass split for the harbour's 20-sampler Dx9 patches. Proof: coverage per level and API plus read-back."
+source = "TK1 (2026-11-28) from _rounds/sc1b-1/results.json"
+
+[[task]]
+id = "sc1b-2"
+code = "SC1b-2"
+title = "SC1b-2: BF1943's shaders (Wake and the other levels) on the proven rebuild input"
+lane = "run"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["pacific"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "sc1b-2 (xenolith, suite)"
+parent = "sc1"
+score = { d = 4, t = 4, h = 6.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/sc1b-2). The BF1943 side of SC1's handoff, built from OPFOR's oracle-proven rebuild output (not the Antigravity-patched module); weapons and soldiers translated as a switchable output with the working donor default (K26)."
+source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json sc1b_handoff"
+
+[[task]]
+id = "sc1b-3"
+code = "SC1b-3"
+title = "SC1b-3: the console Onslaught levels' shader state, from suite main after OR13"
+lane = "next"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["onslaught"]
+raised = "2026-11-28"
+parent = "sc1"
+score = { d = 3, t = 3, h = 3.0 }
+needs_slot = true
+body = "Read the OR13 report and BENCHMARKS for the console shader state, prove the OR13 oracle still matches, then translate per the shader-100 ruling (ONS-SH1 is the same work in Setup)."
+source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json sc1b_handoff"
+
+[[task]]
+id = "sc1b-4"
+code = "SC1b-4"
+title = "SC1b-4: the translator's fork pair kept identical (xenolith hlsl.rs and the suite's bc2-shader)"
+lane = "next"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["onslaught"]
+raised = "2026-11-28"
+parent = "sc1"
+score = { d = 3, t = 2, h = 2.0 }
+body = "Every translator change goes to xenolith platform/x360-xenos-shader hlsl.rs and the suite's rust/bc2-shader hlsl.rs (byte-identical apart from the crate name and the SM3 additions), and plan.rs / shadertranslate.rs and merge.rs (CV1's mirror); overlaps SC1-SM3 and XM4."
+source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json sc1b_handoff"
+
+[[task]]
 id = "scoreboard-name"
 code = "SCOREBOARD-NAME"
 title = "Profile name on the scoreboard"
@@ -6206,6 +7339,259 @@ tags = ["menus"]
 done = "2026-10-24"
 body = "Local player listed under the profile name instead of 'Human player'"
 source = "OPFOR git 1b0a647"
+
+[[task]]
+id = "scr1"
+code = "SCR1"
+title = "SC1-rest: full compiler messages in the logs + causes.py buckets on the first error (fixes the unproven X4008 rows)"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 3, t = 2, h = 2.0 }
+body = "SC1-rest: full compiler messages in the logs + causes.py buckets on the first error (fixes the unproven X4008 rows). CT1 impact: donor; when: inside SC1 or right after; 29 tracker items; groups: dx9-compile-log-truncation, dx9-patch-error-unlogged."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr10"
+code = "SCR10"
+title = "SC1-rest: the Mark V's own Xbox programs translated"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["sc1b-2"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: the Mark V's own Xbox programs translated. CT1 impact: donor; when: after SC1; 1 tracker items; groups: sc1-markv-translation."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr2"
+code = "SCR2"
+title = "SC1-rest: SM3 sampler map from live tfetch samplers (X4509)"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+score = { d = 3, t = 3, h = 3.0 }
+body = "SC1-rest: SM3 sampler map from live tfetch samplers (X4509). CT1 impact: donor; when: inside SC1 or right after; 7 tracker items; groups: sm3-x4509-sampler-map."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr3"
+code = "SCR3"
+title = "SC1-rest: meshless billboard entries get DICE's billboard layout"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "SC1-rest: meshless billboard entries get DICE's billboard layout. CT1 impact: donor; when: after SC1; 22 tracker items; groups: billboard-meshless-layout, billboard-no-parts."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr4a"
+code = "SCR4a"
+title = "SC1-rest: undergrowth instancing-kind key compare (plan.rs byte 4) + validator"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: undergrowth instancing-kind key compare (plan.rs byte 4) + validator. CT1 impact: donor; when: after SC1; 46 tracker items; groups: undergrowth-instanced-layouts."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr4b"
+code = "SCR4b"
+title = "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out)"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["scr4a"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr5a"
+code = "SCR5a"
+title = "SC1-rest: entry matching by material map for ported meshes named after DICE materials"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "SC1-rest: entry matching by material map for ported meshes named after DICE materials. CT1 impact: donor; when: after SC1; 2 tracker items; groups: ported-mesh-dice-material-names."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr5b"
+code = "SCR5b"
+title = "SC1-rest: sibling-entry fallback for Dx9 names missing from the Xbox database"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["scr5a"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "SC1-rest: sibling-entry fallback for Dx9 names missing from the Xbox database. CT1 impact: donor; when: after SCR5a; 3 tracker items; groups: xbox-name-sibling-map."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr6a"
+code = "SCR6a"
+title = "SC1-rest: KEEP_DONOR limited to hash-identical DICE parts; BF1943-only glass translated, part 1"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: KEEP_DONOR limited to hash-identical DICE parts; BF1943-only glass translated, part 1. CT1 impact: donor; when: after SC1; 4 tracker items; groups: keep-donor-glass."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr6b"
+code = "SCR6b"
+title = "SC1-rest: BF1943-only glass, part 2 + render QA"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["scr6a"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: BF1943-only glass, part 2 + render QA. CT1 impact: donor; when: after SCR6a; 4 tracker items; groups: keep-donor-glass."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr7a"
+code = "SCR7a"
+title = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9. CT1 impact: donor; when: after SC1; 48 tracker items; groups: sm3-interpolator-packing."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr7b"
+code = "SCR7b"
+title = "SC1-rest: interpolator packing, the 47 objects compiled + render QA"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["scr7a"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: interpolator packing, the 47 objects compiled + render QA. CT1 impact: donor; when: after SCR7a; 48 tracker items; groups: sm3-interpolator-packing."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr8a"
+code = "SCR8a"
+title = "SC1-rest: X4505 temporaries, sequential per-layer blocks"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: X4505 temporaries, sequential per-layer blocks. CT1 impact: donor; when: after SC1; 65 tracker items; groups: sm3-x4505-temp-limit."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr8b"
+code = "SCR8b"
+title = "SC1-rest: X4505, lower-opt retry + the 65 patches compiled"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["scr8a"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: X4505, lower-opt retry + the 65 patches compiled. CT1 impact: donor; when: after SCR8a; 65 tracker items; groups: sm3-x4505-temp-limit."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr9a"
+code = "SCR9a"
+title = "SC1-rest: X4510 >16 samplers, the DICE-evidenced Dx9 reduction or two-pass split (needs the user's ruling), part 1"
+lane = "hold"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["sc1b-1"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: X4510 >16 samplers, the DICE-evidenced Dx9 reduction or two-pass split (needs the user's ruling), part 1. CT1 impact: donor; when: after the ruling; 107 tracker items; groups: sm3-x4510-sampler-limit."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr9b"
+code = "SCR9b"
+title = "SC1-rest: X4510, part 2"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["scr9a"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: X4510, part 2. CT1 impact: donor; when: after SCR9a; 107 tracker items; groups: sm3-x4510-sampler-limit."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr9c"
+code = "SCR9c"
+title = "SC1-rest: X4510, 107 + 8 patches compiled, mask atlas render QA"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["scr9b"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "SC1-rest: X4510, 107 + 8 patches compiled, mask atlas render QA. CT1 impact: donor; when: after SCR9b; 107 tracker items; groups: sm3-x4510-sampler-limit."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
 id = "sd1"
@@ -6239,6 +7625,102 @@ decisions = [
 ]
 
 [[task]]
+id = "setup-aud0"
+code = "SETUP-AUD0"
+title = "The full Setup pipeline audited and the rounds to build it planned"
+lane = "done"
+repos = ["bfo", "xenolith", "suite"]
+category = "release"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+version = "unreleased"
+body = "_rounds/setup-aud0/plan.json: preflight -> extract -> convert -> install -> modify -> NavKit -> bots -> validate as one step graph with a per-step input-hash cache, a ledger, per-era opt-outs and a headless `opfor-cli install`; 26 rounds in the SETUP-*, ONS-*, WW2B and NAV / BOT sets, 103 h. Decisions for the user: the BF1943 kit count (WW2B2: 4 to match content and rulings, or a 3-kit variant) | whether Setup's NavKit / bots stage runs by default or as an opt-in 'build bots' action (5-24 h of machine time with every era on) | Onslaught inputs: keep depending on the Napisal install + backup and the Linux server levels, or wait for the Napisal-free port (on hold) | whether WW2 path data waits for the WW2 navmesh planning ruling (on hold) or Setup's NavKit stage skips BF1943 until then | the Dx9 decisions D1-D3 (the out-of-tree SM3 build has no ruling)"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-dry1"
+code = "SETUP-DRY1"
+title = "The deferred scratch dry run of Setup (matrix.json dry_run), one build slot"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+score = { d = 3, t = 2, h = 1.5 }
+body = "the deferred scratch dry run (see matrix.json dry_run)"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-g1"
+code = "SETUP-G1"
+title = "Setup: the step-graph runner, the ledger (repair / uninstall / opt-out) and headless `opfor-cli install`"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["setup-g2", "setup-g3", "setup-p0"]
+score = { d = 4, t = 3, h = 3.5 }
+body = "the step graph runner with per-step input-hash cache, the ledger (repair / uninstall / per-era opt-out), `opfor-cli install` headless mode; Setup calls it"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-g2"
+code = "SETUP-G2"
+title = "Setup: manifest writer, cache bootstrap before any port, the Vietnam split and toggle"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+score = { d = 3, t = 2, h = 2.0 }
+body = "manifest.toml writer from the mode table; cache bootstrap (startup-00 from engine Package/async, overlay-00 from engine Dist, bundleManifest from engine Dist) before any port; Vietnam split + toggle (reuse copy_package_split_vietnam); sync-cache + build-hub as the last step; BF1943 module layout (levels/<lv>, not ported/)"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-g3"
+code = "SETUP-G3"
+title = "Setup: fold the loose fix-up commands into the steps; B36 (Oasis = MP_Ignition_Day1); SectorOffsets for every BFBC1 level"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["setup-g2"]
+aliases = ["CV9"]
+score = { d = 3, t = 2, h = 1.5 }
+body = "Also covers CT1's CV9 (the BFBC1 Oasis name, with a test). fold bfbc1-menu-fix (loop guard), rename-xenon-atlases, bfbc1-fonts-merge, native-menu placement and the ww2-common base into the steps; B36 (Oasis = MP_Ignition_Day1); SectorOffsets for every BFBC1 level with an HPD"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-ons1"
+code = "SETUP-ONS1"
+title = "Setup: the Onslaught step and its preflight inputs (Update #3, Linux levels, Napisal install / backup)"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["xm6", "ons-hand1", "setup-g1"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "Onslaught step + its preflight inputs (Update #3, Linux levels, Napisal install / backup); retire enrich_onslaught_loader_ingame into it"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-p0"
+code = "SETUP-P0"
+title = "Setup: preflight by hash and version, disk / RAM, no silent skips"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+score = { d = 3, t = 2, h = 1.5 }
+body = "preflight by hash and version, disk / RAM, no silent skips"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
 id = "setup-r1"
 code = "SETUP-R1"
 title = "Hub mod tracker with toggles and visible mod state; Setup repair and uninstall"
@@ -6249,6 +7731,81 @@ raised = "2026-11-28"
 score = { d = 3, t = 3, h = 4.8 }
 body = "The hub: a mod tracker listing every installed module and mod with its state, per-module toggles through the ledger, an all-off state shown in words, the 'OPTION B MODULES' heading reworded. Setup: Verify / Repair and Uninstall (on bfbc2 mods verify / restore-original), path checks before Start (opfor-setup main.rs:174-175 skips a missing ISO / XBLA silently), and the list of files it will write. Themed per DL1 (REF1 idea 5); our own design, better than the reference, never its implementation (the user, 2026-11-28): the design notes record where it improves on the original"
 source = "the user, 2026-11-28 (after REF1)"
+
+[[task]]
+id = "setup-reh"
+code = "SETUP-REH"
+title = "Clean-machine rehearsal of the whole Setup into a scratch root with hash comparison against today's install"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+tags = ["live"]
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["setup-v1", "bot-gate1", "setup-ons1"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "clean-machine rehearsal into a scratch root: empty modules / cache / work, full run, verify-module, hash comparison against today's install"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-sh1"
+code = "SETUP-SH1"
+title = "Setup: wire xenolith's bfbc1 / gunrack / bf1943 shader commands into the steps (replacing the mp_012gr donor append)"
+lane = "later"
+repos = ["bfo"]
+category = "shaders"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["setup-g1", "sc1"]
+score = { d = 3, t = 2, h = 1.5 }
+body = "wire xenolith bfbc1-level-shaders / gunrack-shaders / bf1943-level-shaders (donor | translated weapons) into the steps, replacing the mp_012gr donor append"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-suite-cli"
+code = "SETUP-SUITE-CLI"
+title = "Setup ships and calls a pinned suite bfbc2.exe (NavKit / stockmp / botmeasure) through a versioned contract"
+lane = "later"
+repos = ["bfo", "suite"]
+category = "release"
+tags = ["bots"]
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["setup-g1", "setup-p0", "setup-g2", "setup-g3"]
+score = { d = 3, t = 4, h = 5.0 }
+body = "User ruling 2026-11-28: NavKit and the bot layer stay in the suite, and battlefield-opfor uses pinned copies of xenolith.exe AND the suite's bfbc2.exe through versioned CLI contracts (this replaces the dropped XM12). bfo's Setup ships the pinned bfbc2.exe and calls its NavKit, stockmp and botmeasure commands; the contract (command names, arguments, exit codes, output formats, a version command) is versioned in the suite; a contract test in bfo's CI runs the pinned binary against fixtures. About 4-6 h. NAV-SETUP1, BOT-SETUP1 and BOT-GATE1 call through it. The binary is bc2tools.exe once CLI-RENAME lands (a bfbc2.exe shim for one release)."
+source = "the coordinator, 2026-11-28 (the user ruling)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "bfo uses pinned xenolith.exe and suite bfbc2.exe via versioned CLI contracts; NavKit and the bot layer stay in the suite" },
+]
+
+[[task]]
+id = "setup-ui1"
+code = "SETUP-UI1"
+title = "Setup GUI: per-era and per-stage toggles, per-step progress, repair / uninstall buttons, the files-it-will-write list"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-r1"
+depends = ["setup-g1"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "Setup GUI: per-era and per-stage toggles, progress per step, background stages, repair / uninstall buttons, the files-it-will-write list (REF1 SETUP-R1)"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "setup-v1"
+code = "SETUP-V1"
+title = "Setup: verify-module per era against baselines with allowed deltas"
+lane = "later"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+depends = ["setup-g1"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "verify-module per era: per-entry hashes against baselines (WW2 oracles, a BFBC1 baseline captured from today's install, Onslaught oracles) with allowed deltas"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 
 [[task]]
 id = "sg1"
@@ -6263,6 +7820,21 @@ version = "0.12.0"
 benchmarks = ["SG1"]
 body = "Static group members editable (Wake: 2,999 of its objects): selected, moved and turned with the gizmo, deleted, duplicated, pasted and placed into a group from the asset browser like any object, one History step each ..."
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-2"
+
+[[task]]
+id = "sp-2"
+code = "SP-2"
+title = "The BFBC2 menu patches and the persistence work of MV0-9 / MV0-11 in bfo's host"
+lane = "done"
+repos = ["bfo"]
+category = "menus"
+tags = ["persistence"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+version = "unreleased"
+body = "Branch sp2 of battlefield-opfor: the Ad-Hoc list 0x9421F0, digitless names 0x95178F and mode-name redirect 0x956C2F patches (recorded in the suite's patch-site table) and the persistence parts of MV0-11; the rest of MV0-9 and MV0-11 stays open under their own codes."
+source = "TK1 (2026-11-28) from _rounds/sp2 and the MV0-9 link"
 
 [[task]]
 id = "sp1"
@@ -6594,7 +8166,7 @@ lane = "dropped"
 repos = ["OPFOR"]
 category = "persistence"
 raised = "2026-10-26"
-merged_into = ["mv0-11", "ls0-ls7"]
+merged_into = ["ls5"]
 score = { d = 3, t = 3, h = 4.8 }
 reason = "awards to MV0-11, dog tags to LS0-LS7 (LS7)"
 body = "Still empty offline"
@@ -7041,11 +8613,12 @@ repos = ["bfo"]
 category = "menus"
 tags = ["eras"]
 raised = "2026-11-27"
+depends = ["xbm2", "xbm7"]
 aliases = ["UI4-UI7"]
-score = { d = 4, t = 4, h = 16.0 }
+score = { d = 4, t = 2, h = 2.5 }
 body = "battlefield-opfor half of the UI family; UI4 = XBM2, UI5 = HUB3 / HUB4, UI6 = HUB1 / HUB2 (duplicates noted, counted once). Shrunk to UI7: UI4 is XBM2, UI5 HUB3-HUB4, UI6 HUB1-HUB2, so each piece of work has one owner"
 scope = "the user, 2026-11-27: an APT menu viewer and editor (2D UI only) and the in-engine 4-blade hub. **UI0** static RE: the FSCommand callback 0xFA4930 / pointer 0x1BEAAF8, unknown command ids per screen, the HUD and generic extern getters, UIMenuNameTranslation / MenuConfigAsset aliasing, the main-menu bundle lifetime, GotoFrame2 label case, Morph and Button layouts. **UI1** formats: Morph (+ Button) in aptmodel, an aptscan rule for opcodes the PC cannot run and for the FSCommand vocabulary, byte-exact round trips of the BFBC2 Xbox, BF1943 Xbox and BFBC1 Xbox menus and their re-conversion against xenolith's output. **UI2** viewer: display-list evaluator, wgpu renderer, atlas and glyph text, frame scrubber, binding inspector, per-target / per-variant previews (a Menu tool in the editor). **UI3** edit + export: an action / binding IR compiled by graft::Builder, layout edits, per-variant data, recipes (never EA content) -> movie -> bundle -> registration. **UI4** battlefield-opfor: a callback-level FSCommand registry, extern registry, event sender; era_ui moved off the loading screen's 0x753540. **UI5** the in-engine hub (hub main_root, opforEnterMode) and splash, restart hidden first. **UI6** era switch without restart (superset registration, mutable router, era hooks always installed). **UI7** console / PC variants by input device (extern.opforDevice + event). UI0 - UI3 are suite work (after the OR rounds, with the xenolith migration); UI4 - UI7 are in the battlefield-opfor phase. Research report: the coordinator's analysis of 2026-11-27; GM0's findings for these rounds (the era and mode externs, the HUD getter's table, what an era switch reloads and what follows the level): spec engine/gamemodes.md, last section"
-source = "TR0; ROADMAP Queued UI0 - UI7"
+source = "TR0; ROADMAP Queued UI0 - UI7; TK1: XBM-T0 track"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "shrink to UI7 only" },
 ]
@@ -7104,14 +8677,45 @@ source = "OPFOR git 1b0a647"
 id = "vr-fix4"
 code = "VR-fix4"
 title = "Verification run after fix 4 and HK1, reaching Wake through the dev trigger"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "host"
 tags = ["pacific"]
 raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
 score = { d = 2, t = 1, h = 0.5 }
-body = "An approved verification run; the dev trigger came back with bfo-fix3's start-queue hook (0x951E00). Overlaps HK0's live run L1."
+body = "FAILED and diagnosed (_rounds/vr-fix4): every era crashed, none reached spawn; four root causes found, which FIX5 then fixed in part. A verification run after fix 4 and HK1 that reached Wake through the dev trigger."
 source = "TR0; session only"
+
+[[task]]
+id = "vr2"
+code = "VR2"
+title = "The second verification run: BFBC2 campaign and MP pass in game, BFBC1 and BF1943 still crash at level load"
+lane = "done"
+repos = ["bfo"]
+category = "host"
+tags = ["pacific", "bfbc1"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+version = "unreleased"
+body = "PARTIAL (_rounds/vr2/results.json). Passes: the BFBC2 SP campaign, an MP spawn and walk, a clean exit 0, the stats split. Fails: BFBC1 MP_Beachhead_Day1 and SP_01_Greenacres crash about 40 s into the load in the APT interpreter (V1: the converted loading movie's constant pool / Try opcode 0x8F), BF1943 Wake crashes at 0xF9CAA3 in the HUD icon-set load (V3); V2 black BFBC1 main menu, V4 exit report never logged, V5 BFBC2 JOIN GAME reopens the profile dialog, V6 empty BF1943 native list rows, V7 FIX5's crash report still never written. Seeds FIX6, CV1-CV3 and VR3."
+source = "TK1 (2026-11-28) from _rounds/vr2/results.json"
+
+[[task]]
+id = "vr3"
+code = "VR3"
+title = "The next verification run: BFBC1 / BF1943 level loads after FIX6, CV1 and CV2 (an approved live run)"
+lane = "later"
+repos = ["bfo"]
+category = "host"
+tags = ["live"]
+raised = "2026-11-28"
+depends = ["fix6", "cv1", "cv2"]
+score = { d = 2, t = 2, h = 2.0 }
+body = "A live run the user approves (agent_rules.md live protocol): BFBC1 MP_Beachhead_Day1 and SP_01_Greenacres, BF1943 Wake, the BFBC2 campaign and MP again; D4's white-window run folds in. Waits for FIX6."
+source = "TK1 (2026-11-28) from _rounds/vr2/results.json"
 
 [[task]]
 id = "vw1"
@@ -7821,6 +9425,107 @@ body = "Ported meshes drawn with BF1943's own shaders on Dx10/11; vertex fetch a
 source = "OPFOR git 384e5be..8b568ae"
 
 [[task]]
+id = "ww2b0"
+code = "WW2B0"
+title = "The WW2 asset inventory and the Setup-side design (read-only)"
+lane = "done"
+repos = ["bfo", "xenolith", "suite"]
+category = "pacific"
+tags = ["onslaught"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+version = "unreleased"
+body = "_rounds/ww2b0/inventory.json: 50 assets classed a (out-of-game, may ship with attribution), b (EA-derived, recipe only: 26) and c (mixed, recipe only: 10). Correction to the brief: bfo's BF1943 module already holds the WW2 bundles, identical to OPFOR's and the oracle on all four levels apart from the Dx9/10/11 shader entries. Designs assets/ww2 and the 16-round plan (WW2B1-WW2B6, XM7-W1..W10)."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "ww2b1"
+code = "WW2B1"
+title = "bfo's assets/ww2: the own and CC-BY assets split under 1 MB with manifest, licences and credits"
+lane = "done"
+repos = ["bfo"]
+category = "pacific"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "ww2b0"
+version = "unreleased"
+body = "Branch ww2b1 of battlefield-opfor (local, not pushed): assets/ww2 split A1-A4, manifest.toml, licences, CREDITS (BAR, Type 99 and M1903A3 marked unused), .gitignore exceptions, the 1 MB CI check and the reassembly test; root CREDITS.md fixed."
+source = "TK1 (2026-11-28) from _rounds/ww2b1/results.json"
+
+[[task]]
+id = "ww2b2"
+code = "WW2B2"
+title = "bfo's BF1943 kit_count 4 to match the content and the rulings"
+lane = "done"
+repos = ["bfo"]
+category = "pacific"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "ww2b0"
+version = "unreleased"
+body = "kit_count 4 in modes.rs and manifest.toml with tests, and the KB contradiction entry (same branch as WW2B1)."
+source = "TK1 (2026-11-28) from _rounds/ww2b1/results.json"
+
+[[task]]
+id = "ww2b3"
+code = "WW2B3"
+title = "opfor-cli verify-module bf1943: per-entry hashes against the split install oracle with allowed deltas"
+lane = "later"
+repos = ["bfo"]
+category = "pacific"
+raised = "2026-11-28"
+parent = "ww2b0"
+score = { d = 3, t = 2, h = 1.5 }
+body = "opfor-cli verify-module bf1943: per-entry hashes against the split install oracle + allowed deltas; run it on today's module (expected result: the stale waves / textures)"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "ww2b4"
+code = "WW2B4"
+title = "Setup: the Pacific War opt-out UI, presence checks, ledger records for the module and cache writes, uninstall"
+lane = "later"
+repos = ["bfo"]
+category = "pacific"
+raised = "2026-11-28"
+parent = "ww2b0"
+depends = ["xm5"]
+score = { d = 3, t = 2, h = 1.5 }
+body = "Setup: the Pacific War opt-out UI, presence checks (Vietnam DLC, sp_01), ledger records for module and cache writes, uninstall"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "ww2b5"
+code = "WW2B5"
+title = "Setup wiring: reassemble the assets, run xenolith ports/bf1943 ww2, install through the ledger, verify"
+lane = "later"
+repos = ["bfo"]
+category = "pacific"
+raised = "2026-11-28"
+parent = "ww2b0"
+depends = ["xm7", "xm8", "ww2b4", "ww2b3"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "Setup wiring: reassemble assets, run xenolith's ports/bf1943 'ww2', install through the ledger, verify (WW2B3)"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "ww2b6"
+code = "WW2B6"
+title = "Clean-machine rehearsal of the WW2 build: empty work / cache / modules, a full Setup run, the three-tier proof"
+lane = "later"
+repos = ["bfo"]
+category = "pacific"
+tags = ["live"]
+raised = "2026-11-28"
+parent = "ww2b0"
+depends = ["ww2b5"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "clean-machine rehearsal: empty work / cache / modules/bf1943, a full Setup run, the three-tier proof, the hash manifest recorded"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
 id = "xb3d0"
 code = "XB3D0"
 title = "Research: the Xbox UI 3D scenes (Gunrack, 3D minimap, list screens, Live)"
@@ -7832,6 +9537,21 @@ done = "2026-11-27"
 kb = ["docs/research/rounds/xb3d0-summary.md"]
 body = "Static research; led to GRK, MMAP, LS and LV."
 source = "KB research 2026-11-27-xb3d0; TR0 group RESEARCH-27"
+
+[[task]]
+id = "xbm-t0"
+code = "XBM-T0"
+title = "The deep trace of the BFBC1 and BF1943 console menus, movie script to PC handler to data source"
+lane = "done"
+repos = ["bfo"]
+category = "menus"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "xbm1-xbm7"
+version = "unreleased"
+body = "Two read-only halves (_rounds/xbm1/trace_bfbc1.json, trace_bf1943.json): 46 BFBC1 and 49 BF1943 structures traced; answers most of LV0 / LS0 / GRK0's static items; proposed XBM8 and XBM9 for both eras; track plan in _rounds/xbm1/track.json (31 rounds, 77.5 h)."
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
 id = "xbm0"
@@ -7847,18 +9567,154 @@ body = "Static research; led to XBM1-XBM7, INP0-INP6, HUB0-HUB5."
 source = "KB research 2026-11-27-xbm0; TR0 group RESEARCH-27"
 
 [[task]]
+id = "xbm1"
+code = "XBM1"
+title = "The console-call rewrite pass for the Xbox menus: movie walk, its gate and normalised command lists"
+lane = "done"
+repos = ["bfo"]
+category = "menus"
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "xbm1-xbm7"
+version = "unreleased"
+body = "Branch xbm1 of battlefield-opfor (2 commits, on sp2; merged into local main): opfor_apt::movie walks every action stream, opfor_apt::console scans FSCommand URLs and fscommandProxy calls with an abstract stack and rewrites with append-only repoints; the gate and the menus-apt KB page."
+source = "TK1 (2026-11-28) from _rounds/xbm1/results.json"
+
+[[task]]
 id = "xbm1-xbm7"
 code = "XBM1-XBM7"
 title = "BF1943's and BFBC1's original Xbox menus in the PC engine"
-lane = "bfo"
+lane = "dropped"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific", "input"]
 raised = "2026-11-27"
-score = { d = 5, t = 5, h = 90.0 }
+merged_into = ["xbm1", "xbm2", "xbm3", "xbm4", "xbm5", "xbm6", "xbm7"]
+reason = "Split into XBM1-XBM9, LOC1 and the sub-rounds of _rounds/xbm1/track.json (TK1, 2026-11-28)"
 body = "XBM1 Setup / pristine BFBC1 menu / aptcheck gate / console-call rewrite pass (BIGF writer done in bfo-fix); XBM2 = UI4 registries; XBM3 profile, saves, settings; XBM4 list service (M per MC0); XBM5 BF1943 bundle (tutorial mapping: tutorial excluded); XBM6 BFBC1 campaign + Gunrack; XBM7 mouse / keys."
 scope = "battlefield-opfor phase (the user, 2026-11-27; research round XBM0, its report `_rounds/xbm0/REPORT.md`, kept outside the repos): BF1943's and BFBC1's original Xbox menus in the BFBC2 PC engine, unmodified (APT 74 on both, no opcode outside the PC's table, aptcheck clean; only byte order and textures / audio converted) - **XBM1** Setup stops overwriting OPFOREngine.exe, BFBC1's menu re-staged from pristine without the mouse blob, a Rust aptcheck gate on every staged movie, the BIGF writer on DICE's layout, the era codes aligned with ERA-NAT-1; the console-call rewrite pass at conversion (the user, 2026-11-27): a per-game table that renames FSCommands with a PC equivalent in the constant pool, removes Xbox-only buttons and screens (marketplace, party, gamer card, storage device, trial, Live friends, achievements blade) and turns constant externs into constants (`isTrial` 0, `hasCoralSea` 1, `canChangeStorageDevice` 0), every edit through opfor-apt's assembler (avm.rs), aptcheck-gated and verified against the pristine movie, constant-pool renames before removals before code rewrites; the user's own converted copy only, never shipped (S - M); **XBM2** (= UI4) one FSCommand registry at the menu callback (0x1BEAAF8 / 0xFA5380), one extern registry (0x76EC30, 0x95A1B0, the HUD getter 0x777B30) and one event sender, a per-era pass / rename / emulate / drop table; era_ui off 0x753540 (M); **XBM3** the console services that keep state, per era: the profile handshake (`userLogin` then `settingsLoaded`), saves, settings and stats into the era's own Documents folder; presence, party, store, storage and achievements left to the rewrite pass (S - M); **XBM4** the console list service (UIArray: leaderboards, awards, dog tags, saved games; with the RC oracles) (L); **XBM5** BF1943's Xbox bundle under its own name (`menu/main/mainmenu_bf1943`, name thunks at the two UI +0xC3F20 sites 0x9294E0 / 0x9098B0), its fonts, the Coral Sea / music / trial / tutorial mappings through the rewrite pass's BF1943 table, the re-skin kept as a fallback (M); **XBM6** BFBC1's bundle: the campaign flow and the Gunrack decision (host 3D or 2D stats) (M - L); **XBM7** keyboard and mouse in the console menus by host translation to pad events (0xF82020), replacing the injected mouse listener (M)"
 source = "TR0; ROADMAP Queued XBM1 - XBM7; KB plans/bfo-phase.md"
+
+[[task]]
+id = "xbm2"
+code = "XBM2"
+title = "(= UI4) one command registry, one value registry, one event sender; era_ui off 0x753540"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["hk3", "xbm1"]
+score = { d = 4, t = 3, h = 3.5 }
+body = "per-era pass / rename / emulate / drop table (the routes files' host column becomes the registry's rows); constant externs answered (isTrial 0, hasCoralSea 1, trialTimeLeft 0, canChangeStorageDevice 0, hasPendingInvite 0, chatRestricted 0, isPlaygroupOwner 1, onlineFriends / onlineCouch / privateMatch* empty arrays, popupElorank none); every extern a movie dereferences answered with its shape (MENU-ED-3, never undefined arrays); startCoralSea -> hostMultiplayer Levels/coral_sea; onEnterPage / consoleTrace / assert logged and dropped; the 0x77C16F / 0x77C20E empty-argument shim Live steps: L1: BF1943 root through show_menu with registry logging; L2: BFBC1 root into sp and mp; L4: HUD shims on 0x7764F0 in a match Offline proof: host tests: each route file row has a registry row (no pass/host row unserved); value shapes checked against the movies' reads (XBM-T0 inventories)"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm3"
+code = "XBM3"
+title = "The console services that keep state, per era"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["lv1", "xbm2"]
+score = { d = 3, t = 2, h = 2.5 }
+body = "profile handshake answered once (hasProfile 1, the auto-save notice once), savingStart / savingStop around saves, settings / saves / stats in the era's own Documents folder, memCardResponse / storage acknowledged; the achievements blade's trophies overlay (kept) Live steps: L-XBM3: settings change survives a restart in each console era; LX-B9 achievements overlay opens Offline proof: host tests: per-era paths, first-use copy, atomic writes"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm4"
+code = "XBM4"
+title = "The console list service (includes LS1, the service core)"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["xbm2"]
+score = { d = 4, t = 3, h = 3.0 }
+body = "first LS0's remaining static items (0x5B / 0x5C call semantics, 0.3 h); setArray* / refreshArray / setArraySelection / popupRequest answered synchronously with activeArrayReady; on the PC list registry 0x919120 where it fits, else MakeArray 0xF7C610; every array the HUD reads answered; RC oracles for row shapes Live steps: L-XBM4: BFBC1 mapList and serverList pages fill; no EventManager hang Offline proof: host tests against DICE's own debug rows (main_nav 0x1B39C ...) as fixtures"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm5"
+code = "XBM5"
+title = "BF1943's Xbox bundle under its own name"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["fix5", "hub0-hub5", "loc1", "xbm1", "xbm2", "xbm9"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "menu/main/mainmenu_bf1943 built from the pristine Xbox bundle (movies through the XBM1 pass, Xbox textures to ITexture, XMA to EA-XAS), the name thunks at the two UI +0xC3F20 sites 0x9294E0 / 0x9098B0, registration (bundleManifest + package.mft), fonts, the music / Coral Sea mappings, the hybrid's BFBC2 main_root / main_popups gone (first-wins conflict); the re-skin kept as a fallback Live steps: L5: the renamed bundle loads with no checksum fault; L6 / LX-B5: Coral Sea starts from its button; LX-B6: fonts render Offline proof: the staged bundle: every movie gate-clean, its texture / sound entries converted (counts), manifest checksums Decision needed: BF1943 ranks 26-50: reuse R025, author new insignia, or cap the display at 25 (PointSystemParams has 50, 25 insignia ship)"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm6"
+code = "XBM6"
+title = "BFBC1's bundle: re-staged from pristine, the campaign flow"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["fix5", "hub0-hub5", "xbm1", "xbm2", "xbm3", "xbm9"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "menu/main/mainmenu_bc1 from the pristine Xbox bundle (movies through the XBM1 pass, no mouse code, the NaN loop guards), the name thunks, registration, the campaign flow (newSP / continueSP / querySavedGames), the Gunrack shell for GRK1-GRK3 Live steps: L2: BFBC1 root into sp and mp; a mission starts from New Game Offline proof: every movie gate-clean; no mouse injection; manifest checksums"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm7"
+code = "XBM7"
+title = "Keyboard and mouse in the console menus"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["xbm2", "xbm5"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "host translation of mouse and keys to pad events through 0xF82020 (A 0x12E, B 0x12F, D-pad 0x0E / 0x0F / 0x01 / 0x02), hover from the live display tree (MENU-RT-5); replaces the injected mouse listener Live steps: L-XBM7: every BF1943 / BFBC1 page reachable by keyboard and by mouse Offline proof: host tests of the key map; no movie bytes"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm8"
+code = "XBM8"
+title = "(new, both eras) HUD data model: console-pull rows from the PC's pushed events"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["gm3", "hk3", "xbm2"]
+score = { d = 4, t = 4, h = 5.0 }
+body = "HUD getter detour 0x777B30 (prologue 55 8B EC 83 E4 F0) and an event translator at the drain 0x918E50 (51 53 8B D9 89 5C 24 04) / senders 0x929A70 / 0x9299B0: kill feed (deathServer / deathLocal -> deathMessage + rows, clearDeathMessages), score events, top5Scores / topSquadScores / localScores / mySquadScores, damageLevels, vehWpns, rplWpns, actionState, autoinject, ammo crate, getGold, lmsShow, uMisUpdate / uMisFind, multiplayerMaps in the HUD, uAward reshape, popupRankup / hitA / infAmmo / vdd answers; the HUD setter guard at slot 0x142B7C8 for single-value minimapSize (case 0x61) Live steps: LT-B3 / LX-B3: kill feed and score events in a BFBC1 MP and a BF1943 Conquest round; LX-B4: scoreboard fills; LT-B2: igm_sp map screen open with no crash; LT-B7: rank-up popup with no crash New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: host tests: each translated row against the movies' row schemas (decoded from hud_root / hud_root_cq); patch_sites_check"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "xbm9"
+code = "XBM9"
+title = "(new, both eras) menu and HUD data classes converted at port time"
+lane = "bfo"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "xbm1-xbm7"
+depends = ["gm3", "xbm1"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "first a static read of how the PC DBX reader treats unknown members; then the converter maps MenuConfigAsset (BF1943: empty IntroMovies, BackgroundMusic, AwardGrid; BFBC1: credits into CreditsData, music; Gunrack / LevelMovies / Tutorial fields to a host side table or dropped), HudConfigAsset, UIHudConfig, UINametag to the PC members; BFBC1's StaticText swap moved into the byte-order converter; the BFBC2 page movies dropped from the BFBC1 bundle; icons_data handed to MMAP1 Live steps: LX-B1: BF1943 exitIntroState arrives with no watchdog; LT-B4 / LX-B7: the converted configs load without a partition fault New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: converter output checked against the census and the PC schema (suite dbx tools); BF1943 menuConfig intro list empty"
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
 id = "xd2"
@@ -7974,15 +9830,16 @@ source = "TR0; _rounds/xm0 REPORT"
 id = "xm1"
 code = "XM1"
 title = "bfo hygiene: the lock without the local patch, rust-toolchain / rust-version, launch.ini as a template, CI workflow"
-lane = "merge"
+lane = "done"
 repos = ["bfo"]
 category = "repos"
 tags = ["tooling"]
 raised = "2026-11-27"
 started = "2026-11-27"
-owner = "xm1 (bfo)"
+done = "2026-11-28"
+version = "unreleased"
 score = { d = 1, t = 1, h = 0.5 }
-body = "Branch xm1: 5 commits (lock from xenolith rev e2bd23c, Rust 1.100 + i686, launch.ini.example, synthetic router test root, GitHub Actions checks), worktree clean, 8 behind main. bfo is never pushed without the user's say-so."
+body = "XM1 merged into battlefield-opfor's local main (not pushed): the lock without the local patch, rust-toolchain / rust-version, launch.ini.example, a synthetic router test root and GitHub Actions checks; clean-clone proof and the pre-push history scan recorded in _rounds/xm1."
 source = "TR0; _rounds/xm0 REPORT; session (launch.ini template)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "XM1's launch.ini template is neutral (decided)" },
@@ -8000,6 +9857,21 @@ parent = "xm1"
 depends = ["xm1", "bfo-fix4", "hk1a-c", "sc1", "da0"]
 body = "XM1's checks need the workspace formatted; formatting now would conflict with every open battlefield-opfor branch (bfo-fix4, hk1, bfo-shaders, da0), so it is one formatting-only commit after they merge"
 source = "XM1 (battlefield-opfor branch xm1)"
+
+[[task]]
+id = "xm12"
+code = "XM12"
+title = "NavKit's generator, the stockmp layer writer and the bot gate move into xenolith, so bfo needs only xenolith"
+lane = "dropped"
+repos = ["xenolith", "suite", "bfo"]
+category = "repos"
+raised = "2026-11-28"
+reason = "user ruling 2026-11-28: pinned suite tool instead (NavKit and the bot layer stay in the suite; bfo calls a pinned bfbc2.exe, see SETUP-SUITE-CLI)"
+body = "Proposed by the coordinator (about 15-20 h) and then dropped."
+source = "TK1 (2026-11-28) from the coordinator (2026-11-28)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "NavKit and the bot layer stay in the suite; bfo uses pinned copies of xenolith.exe and the suite bfbc2.exe through versioned CLI contracts" },
+]
 
 [[task]]
 id = "xm2"
@@ -8034,6 +9906,23 @@ version = "unreleased"
 score = { d = 4, t = 4, h = 16.0 }
 body = "xenolith engines/frostbite-core: the suite's fbrb, zlib, dbx, dbxedit, xmlinst, apt, aptmodel, aptscan, bigf, varint moved from bc2-formats 13f467a2 with their tests and DbxEdit's recorded XML fingerprints; new Bundle / BundleEntry (a bundle in memory, its layout and size2 kept) and dbxedit::reimport (DbxEdit import --like). x360-frostbite's fbrb.rs / dbx.rs deleted, BIGF from frostbite-core, every caller repointed (bfbc1 upgrader on EditDbx; SectorOffsets XOffset / ZOffset as DICE's integers). bfo opfor-cli: FbrbEntry = BundleEntry, DBX text edits through dbxio (to_xml / reimport). Corruption reproduced first: _rounds/xm3/corruption.json. Proof: _rounds/xm3/results.json, xenolith docs/BENCHMARKS.md XM3. SC1 rebase steps in results.json."
 source = "TR0; _rounds/xm0 REPORT; session"
+
+[[task]]
+id = "xm3-bfo"
+code = "XM3-BFO"
+title = "XM3's battlefield-opfor half: opfor-cli on xenolith's frostbite-core"
+lane = "run"
+repos = ["bfo"]
+category = "repos"
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "xm3-bfo (bfo)"
+depends = ["xm3"]
+score = { d = 3, t = 2, h = 2.0 }
+needs_slot = true
+agent_state = "running"
+body = "Running (_rounds/xm3-bfo): opfor-cli moved onto frostbite-core (bundle entries keep their size2, DBX text edits through DbxEdit's XML and import), commit 0cf0393 on branch xm3-bfo."
+source = "TK1 (2026-11-28) from the coordinator's round list"
 
 [[task]]
 id = "xm3b"
@@ -8092,17 +9981,224 @@ body = "After SC1-SM3. Proof: the translator's recorded answers; XMA-DEC-1. Size
 source = "TR0; _rounds/xm0 REPORT"
 
 [[task]]
+id = "xm5"
+code = "XM5"
+title = "A ledger, atomic writes and stages in xenolith, adopted by bfo's Setup"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "repos"
+raised = "2026-11-28"
+parent = "xm5-xm8"
+depends = ["xm3"]
+score = { d = 4, t = 4, h = 6.0 }
+body = "XM5 of the XM5-XM8 family (split out 2026-11-28): the suite's ledger, atomic writes and stage runner become xenolith's, bfo adopts them (SETUP-G1's ledger builds on it)."
+source = "registry XM5-XM8 (TR0)"
+
+[[task]]
 id = "xm5-xm8"
 code = "XM5-XM8"
 title = "Ledger / atomic writes / stages, the Onslaught port, the WW2 port, the BFBC1 upgraders into xenolith"
-lane = "next"
+lane = "dropped"
 repos = ["suite", "xenolith", "bfo"]
 category = "repos"
 tags = ["bfbc1", "onslaught", "pacific"]
 raised = "2026-11-27"
-score = { d = 4, t = 5, h = 48.0 }
+merged_into = ["xm5", "xm6", "xm7", "xm8"]
+reason = "Split into XM5, XM6, XM7 (with XM7-W1..W10) and XM8"
 body = "XM5 ledger (bfo adopts it), XM6 onslaught -> ports/bfbc2-console (OR9-OR13 byte for byte), XM7 levelbuild / WW2 -> ports/bf1943 (XL; rebuild 7,945 / install 21,149 / qa 8 of 8), XM8 BFBC1 upgraders + versioned CLI contract."
 source = "TR0; _rounds/xm0 REPORT; memory three-repo-plan"
+
+[[task]]
+id = "xm6"
+code = "XM6"
+title = "Move the suite's Onslaught install (stages 1-14, audit, Napisal fixes, driver) into xenolith ports/bfbc2-console with OR13's oracles"
+lane = "next"
+repos = ["xenolith", "suite"]
+category = "repos"
+raised = "2026-11-28"
+parent = "xm5-xm8"
+depends = ["xm3"]
+score = { d = 4, t = 4, h = 6.0 }
+body = "Split out of the XM5-XM8 family (2026-11-28 TK1); the user ranked it in the decoupling group. move the suite's bc2-install onslaught (stages 1-14, audit, Napisal fixes, driver) into xenolith ports/bfbc2-console with OR13's oracles"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "xm7"
+code = "XM7"
+title = "WW2 level build, install closure, shared bundles and registration from the suite's ww2build Rust into xenolith ports/bf1943"
+lane = "next"
+repos = ["xenolith", "suite"]
+category = "repos"
+raised = "2026-11-28"
+parent = "xm5-xm8"
+depends = ["xm3"]
+score = { d = 5, t = 5, h = 12.0 }
+body = "XM7 core (the L round of the XM5-XM8 family; split out 2026-11-28): the suite's 46-function ww2build Rust and the remaining WW2 Python (shader tools, console-convert terrain / texture, havokport); proof against the 7,945-file rebuild and the 21,149-file install oracles. WW2B0 sizes the sub-rounds XM7-W1..W10 (34.5 h) and the bfo rounds WW2B3-WW2B6."
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "xm7-w1"
+code = "XM7-W1"
+title = "glTF reader + Type 30 + Type 38 (type38.py, gltf.py) -> work/ww2/type38 identical to the oracle"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm3", "xm7"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "glTF reader + Type 30 + Type 38 (type38.py, gltf.py) -> work/ww2/type38 identical to the oracle."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w10"
+code = "XM7-W10"
+title = "menu_art + menu_install (optional)"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w9"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "menu_art + menu_install (optional). Waits on the user's call: keep the BFBC2-style Pacific War menu?"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w2"
+code = "XM7-W2"
+title = "winchester1897 -> m1897"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w1"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "winchester1897 -> m1897."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w3"
+code = "XM7-W3"
+title = "attachments + rifle_grenades + rg_projectiles -> meshes, rifle_grenades"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w1"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "attachments + rifle_grenades + rg_projectiles -> meshes, rifle_grenades."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w4"
+code = "XM7-W4"
+title = "scopes + type100 + shingunto"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "scopes + type100 + shingunto."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w5"
+code = "XM7-W5"
+title = "soldiers + kitbags + ww2_char_shaders + skinning"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7"]
+score = { d = 4, t = 4, h = 5.0 }
+body = "soldiers + kitbags + ww2_char_shaders + skinning."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w6"
+code = "XM7-W6"
+title = "weapons + melee + anims + duplicates"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w3", "xm7-w4"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "weapons + melee + anims + duplicates."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w7"
+code = "XM7-W7"
+title = "kits + names"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w5", "xm7-w6"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "kits + names."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w8"
+code = "XM7-W8"
+title = "grime --apply"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w1", "xm7-w4"]
+score = { d = 3, t = 2, h = 2.5 }
+body = "grime --apply."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w9"
+code = "XM7-W9"
+title = "the meshview renderer; pictures + weapon_icons + type95_icon"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w8"]
+score = { d = 4, t = 4, h = 5.0 }
+body = "the meshview renderer; pictures + weapon_icons + type95_icon."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm8"
+code = "XM8"
+title = "The BFBC1 upgraders and a versioned CLI contract in xenolith"
+lane = "later"
+repos = ["xenolith", "suite"]
+category = "repos"
+raised = "2026-11-28"
+parent = "xm5-xm8"
+depends = ["xm3"]
+score = { d = 4, t = 4, h = 6.0 }
+body = "XM8 of the XM5-XM8 family (split out 2026-11-28): the BFBC1 upgraders and the versioned command-line contract between xenolith and bfo."
+source = "registry XM5-XM8 (TR0)"
 
 [[task]]
 id = "xm9-xm11"
