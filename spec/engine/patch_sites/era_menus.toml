@@ -146,17 +146,20 @@ rules = [
   "MENU-RT-8",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:513"
+code = "crates/opfor-host/src/hooks.rs:516"
 opfor = "src/dll/gamemode.cpp: hooks the same setter but tells the menu's call (return address 0x77D87F) from a replay; the host does not"
 root_cause = "engine"
 verdict = "fix"
 confidence = "medium"
 issues = [
-  "The argument is read as a menu code for every caller: the presence re-apply (0x94EB3F) and the UI message (0x964E4A) pass the engine value, and engine value 1 maps to Vietnam, so a re-apply during a BF1943 or BFBC1 session would switch the host to Vietnam (OPFOR checked the return address 0x77D87F).",
+  "Resolved (HK1): The argument is read as a menu code for every caller: the presence re-apply (0x94EB3F) and the UI message (0x964E4A) pass the engine value, and engine value 1 maps to Vietnam, so a re-apply during a BF1943 or BFBC1 session would switch the host to Vietnam (OPFOR checked the return address 0x77D87F).",
   "Menu codes disagree in three places (XBM0 K5: ModeId 2/3, menu_code 3/4, hub layout), so a console menu sending changeGameMod(\"2\") selects BF1943 while its menu_code() answers 3.",
   "The log line runs on every call, including replays (harmless).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the naked entry set_game_mod_entry passes the caller's return address; only the menu's changeGameMod (return 0x77D87F, OPFOR's kMenuSetterReturn) is read as a menu code; a replay (presence re-apply 0x94EB3F, UI message 0x964E4A) carries the engine mod, which keeps an era that rides it and otherwise moves the era to base 0 / 1 (hooks::setter_request); the log line names menu / replay and the caller",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-set_game_mod"
 
@@ -229,16 +232,19 @@ rules = [
   "GAME-MODE-6",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:550"
+code = "crates/opfor-host/src/hooks.rs:554"
 opfor = "src/dll/gamemode.cpp: parses the level string and maps the era tags (PACIFIC -> 1); the host differs"
 root_cause = "n/a"
 verdict = "fix"
 confidence = "high"
 issues = [
-  "Returns the active era's engine value for every level, ignoring the string: a BFBC2 level in a Vietnam / BF1943 / BFBC1 session loads as mode 1 (Vietnam HUD config and icon set on a BFBC2 common bundle) and a Vietnam level in a BFBC2 session as 0 (ERA-OPF-2).",
-  "Calls sync_mode_buffers (and logs) on every level load.",
+  "Resolved (HK1): Returns the active era's engine value for every level, ignoring the string: a BFBC2 level in a Vietnam / BF1943 / BFBC1 session loads as mode 1 (Vietnam HUD config and icon set on a BFBC2 common bundle) and a Vietnam level in a BFBC2 session as 0 (ERA-OPF-2).",
+  "Resolved (HK1): Calls sync_mode_buffers (and logs) on every level load.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: parses the level's own MatchmakingModID (the eastl::string read under levelfix::seh): BC2 0, VIETNAM 1, PACIFIC (BF1943) and BC1 / BFBC1 (BFBC1) on their base (1 today), anything else 0 (ModeId::from_level_tag, hooks::level_era); measured exception: the console eras' converted level-00 descriptions carry the donor's BC2 (15 BFBC1, 4 BF1943), so in a BF1943 / BFBC1 session a BC2 or unknown tag is read as the session's era until the conversions write BC1 / PACIFIC; the mode-1 name buffers are refilled for the level's era only when it changes; one log line per change",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-parse_game_mod"
 

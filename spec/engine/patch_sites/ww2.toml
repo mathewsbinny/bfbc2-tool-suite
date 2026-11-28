@@ -32,12 +32,15 @@ root_cause = "engine"
 verdict = "fix"
 confidence = "high"
 issues = [
-  "Game-memory reads (player+0xC68 entity, entity+0x0C data, data+0x210 NameSid string, data+0x208 HUD type) are unguarded; OPFOR wraps each in __try / GuardEnter, and the host already has levelfix::seh for the same purpose - a dangling vehicle pointer during a vehicle's destruction crashes the client thread.",
-  "When the controlled entity has no readable NameSid (controlled_entity_sid returns None) the whole handler returns before the bunker auto-fire tick, so a bunker whose data has a null NameSid would never auto-fire; OPFOR's bunker handler reads the HUD type independently of the NameSid.",
+  "Resolved (HK1): Game-memory reads (player+0xC68 entity, entity+0x0C data, data+0x210 NameSid string, data+0x208 HUD type) are unguarded; OPFOR wraps each in __try / GuardEnter, and the host already has levelfix::seh for the same purpose - a dangling vehicle pointer during a vehicle's destruction crashes the client thread.",
+  "Resolved (HK1): When the controlled entity has no readable NameSid (controlled_entity_sid returns None) the whole handler returns before the bunker auto-fire tick, so a bunker whose data has a null NameSid would never auto-fire; OPFOR's bunker handler reads the HUD type independently of the NameSid.",
   "OPFOR's ini switches are gone: [gamemode] tank_horn / landing_gear / boat_release / repair_stations and [input] horn_key / gear_key - the keys are hard-coded H and G and nothing can be turned off.",
-  "Ground-probe request is not cleared when the handler returns early (no entity / no sid), so the server keeps casting at the last plane position until the player next controls a non-plane entity (harmless cost, stale telemetry).",
+  "Resolved (HK1): Ground-probe request is not cleared when the handler returns early (no entity / no sid), so the server keeps casting at the last plane position until the player next controls a non-plane entity (harmless cost, stale telemetry).",
 ]
 added = "2026-11-26 68d3323 (initial workspace port)"
+changed = [
+  "2026-11-28 HK1a: every read (player +0xC74 state, +0xC68 entity, +0x0C data, +0x210 NameSid, +0x208 HUD type, the throttle) goes through levelfix::seh (bf1943::rd / rd_ptr / name_sid, printable NameSid only) and SetEntryInput (0x612A00) and the transform (0x610A20) run guarded; a missing NameSid no longer skips the bunker tick; no controlled entity clears the plane state and the ground-probe request",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-restrict_call"
 
@@ -66,11 +69,14 @@ root_cause = "engine"
 verdict = "keep"
 confidence = "high"
 issues = [
-  "Unguarded engine calls (transform 0x610A20 on the spawner, raise 0x1002950); OPFOR guards both with __try.",
+  "Resolved (HK1): Unguarded engine calls (transform 0x610A20 on the spawner, raise 0x1002950); OPFOR guards both with __try.",
   "No ini switch (OPFOR [gamemode] boat_release).",
 ]
 code_literal = false
 added = "2026-11-26 68d3323"
+changed = [
+  "2026-11-28 HK1a: the spawner's transform (0x610A20) and the raise (0x1002950) run under levelfix::seh; a faulted raise is logged",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-spawner_update_slot"
 
@@ -104,10 +110,13 @@ better_hook = "vtable slot 0x14285F0 (the only reference to 0x729C90): a slot wr
 verdict = "keep"
 confidence = "high"
 issues = [
-  "Event read (event+0x0C) and station_dps reads are unguarded (OPFOR uses __try); low risk since the engine passes live objects.",
+  "Resolved (HK1): Event read (event+0x0C) and station_dps reads are unguarded (OPFOR uses __try); low risk since the engine passes live objects.",
   "STATIONS map is keyed by trigger address and never cleared between levels; a reused address inherits a stale team until its DamageArea reset event (OPFOR has the same behaviour).",
 ]
 added = "2026-11-26 68d3323"
+changed = [
+  "2026-11-28 HK1a: the event hash (+0x0C) and station_dps (+0x0C, +0x94) are read under levelfix::seh",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-repair_handler"
 
@@ -140,9 +149,12 @@ root_cause = "engine"
 verdict = "keep"
 confidence = "high"
 issues = [
-  "station_area_test reads entity+0x40 team and the NameSid string unguarded (OPFOR VehicleInfo is __try-guarded and filters non-printable characters).",
+  "Resolved (HK1): station_area_test reads entity+0x40 team and the NameSid string unguarded (OPFOR VehicleInfo is __try-guarded and filters non-printable characters).",
 ]
 added = "2026-11-26 68d3323"
+changed = [
+  "2026-11-28 HK1a: station_area_test reads the team (+0x40) and the NameSid under levelfix::seh (printable only); an unreadable team keeps the stock answer",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-repair_area_call"
 
@@ -177,10 +189,13 @@ root_cause = "engine"
 verdict = "fix"
 confidence = "medium"
 issues = [
-  "The sphere cast and the [0x189037C]+0x130 holder reads are unguarded; OPFOR wraps them in __try because the helper can be torn down during level unload - a fault here kills the server thread.",
+  "Resolved (HK1): The sphere cast and the [0x189037C]+0x130 holder reads are unguarded; OPFOR wraps them in __try because the helper can be torn down during level unload - a fault here kills the server thread.",
   "Relies on the AI update running every frame; on a level with AI inactive the gear has no height limit (same as OPFOR, which documents it).",
 ]
 added = "2026-11-26 68d3323"
+changed = [
+  "2026-11-28 HK1a: the [0x189037C] +0x130 holder reads and the sphere cast 0xB145C0 run under levelfix::seh; a faulted cast is logged once and ends the probe step",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-ai_update"
 
@@ -280,9 +295,12 @@ verdict = "keep"
 confidence = "high"
 issues = [
   "No spec rule cites 0x90A920 / 0x8FF9E0.",
-  "The entity's data-slot virtual call and +0x208 read are unguarded (same as OPFOR).",
+  "Resolved (HK1): The entity's data-slot virtual call and +0x208 read are unguarded (same as OPFOR).",
 ]
 added = "2026-11-26 68d3323"
+changed = [
+  "2026-11-28 HK1a: the entity's data-slot call and the +0x208 HUD type read run under levelfix::seh; a fault falls through to DICE's selector",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-airraid-minimap_selector"
 

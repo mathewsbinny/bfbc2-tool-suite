@@ -100,17 +100,20 @@ gate = "always"
 rules = [
   "MOD-BRWS-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:575"
+code = "crates/opfor-host/src/hooks.rs:613"
 opfor = "src/dll/ui_frame.cpp (same anchor)"
 root_cause = "n/a"
 verdict = "fix"
 confidence = "high"
 issues = [
-  "MENU_SELF (the main-menu screen captured in the dispatcher) is never cleared: 0x909710 deletes that screen and nulls ui+0x82B24 on level load, so the per-frame era-switch dispatch, the held changeResolution, the intro watchdog and run_main_menu_command can call 0x77BC10 / 0x7438B0 on a freed object. Read [ui+0x82B24] (vtable 0x142B4E8) each frame instead.",
-  "Exit from the custom menu calls std::process::exit(0) inside the engine frame: no engine shutdown, no persistence save, and the async logger thread may drop the last lines.",
+  "Resolved (HK1): MENU_SELF (the main-menu screen captured in the dispatcher) is never cleared: 0x909710 deletes that screen and nulls ui+0x82B24 on level load, so the per-frame era-switch dispatch, the held changeResolution, the intro watchdog and run_main_menu_command can call 0x77BC10 / 0x7438B0 on a freed object. Read [ui+0x82B24] (vtable 0x142B4E8) each frame instead.",
+  "Resolved (HK1): Exit from the custom menu calls std::process::exit(0) inside the engine frame: no engine shutdown, no persistence save, and the async logger thread may drop the last lines.",
   "The era-switch branch sends changeGameMod \"0\" for anything but Vietnam (correct only because pending_mode_switch is BFBC2 or Vietnam today).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: every call into the main-menu screen (the era switch, the held changeResolution, the intro watchdog, the dev command, autostart) goes through hooks::live_menu_self (hooks.rs:321): [[0x19A4CA8] + 0x82B24] with the vtable 0x142B4E8, read under levelfix::seh, and MENU_SELF is dropped when the level load frees the screen; Exit Game saves the stats (persistence::flush_stats) and raises the engine's quit flag 0x155CFEC instead of process::exit mid-frame, so the frame posts WM_CLOSE (0x56FB97) and the engine shuts down",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-ui_flags"
 
@@ -148,10 +151,14 @@ better_hook = "XBM0 / MC0: the menu callback 0xFA5380 (pointer 0x1BEAAF8) sees e
 verdict = "keep"
 confidence = "high"
 issues = [
-  "requestLBList / requestFLList with an empty or comma-less argument over-read the split result at 0x77C16F / 0x77C20E (XB3D0 C); the detour is the place to shim them and does not yet.",
-  "MENU_SELF is captured here but never released (see core.hooks.ui_flags).",
+  "Resolved (HK1): requestLBList / requestFLList with an empty or comma-less argument over-read the split result at 0x77C16F / 0x77C20E (XB3D0 C); the detour is the place to shim them and does not yet.",
+  "Resolved (HK1): MENU_SELF is captured here but never released (see core.hooks.ui_flags).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the host's own calls into the dispatcher use hooks::live_menu_self (never a freed screen)",
+  "2026-11-28 HK1a: requestLBList / requestFLList with fewer than two non-empty fields (strtok 0x5175F0 drops empty ones; an empty argument gives none) are padded to two ('0' for a missing field) before the original reads [v] and [v + 0xC] (hooks::pad_list_request, hooks.rs:969); after BFBC1's era_ui shim, which still drops them there",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-main_menu_dispatcher"
 
@@ -183,9 +190,12 @@ converter_fix = "stage the console menus with the PC intro list entries that exi
 verdict = "keep"
 confidence = "medium"
 issues = [
-  "Called with MENU_SELF, which can be a freed screen (see core.hooks.ui_flags); read ui+0x82B24 instead.",
+  "Resolved (HK1): Called with MENU_SELF, which can be a freed screen (see core.hooks.ui_flags); read ui+0x82B24 instead.",
 ]
 added = "2026-11-27 2c46139 (BF1943 menu: intro-list watchdog)"
+changed = [
+  "2026-11-28 HK1a: called with hooks::live_menu_self (the live screen or none)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_stop_movies_a"
 
@@ -218,9 +228,12 @@ converter_fix = "as stop_movies_a"
 verdict = "keep"
 confidence = "medium"
 issues = [
-  "Same stale-screen risk (MENU_SELF).",
+  "Resolved (HK1): Same stale-screen risk (MENU_SELF).",
 ]
 added = "2026-11-27 2c46139"
+changed = [
+  "2026-11-28 HK1a: called with hooks::live_menu_self",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_attraction_end"
 
@@ -464,7 +477,7 @@ address = 0x0187AC7C
 length = 4
 kind = "data_write"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 original = "00 00 00 00"
 patch = "00 00 00 00 (written before entry)"
@@ -476,19 +489,52 @@ gate = "always"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/main.rs:360"
+code = "crates/opfor-host/src/main.rs:66 356"
 opfor = "n/a (OPFOR runs in the real exe)"
 root_cause = "n/a"
 better_hook = "give the exe a block of its own: place FROSTBITE_TLS_SLOT0 first in .tls (a .tls$AAA section) or hook the one user 0x5185F0 to call GetCurrentProcessorNumber directly"
 verdict = "fix"
 confidence = "medium"
 issues = [
-  "Slot 0 is the host's whole TLS block, whose first bytes are Rust's thread locals, not FROSTBITE_TLS_SLOT0 (the main.rs comment claims .tls$AAA; nothing places it there). The built OPFOREngine.exe template has FF FF FF FF at +8, so the exe reads \"initialised\" with a null pointer and gets processor 0; any host write to bytes +4..+8 makes the exe call that value as a function.",
-  "Latent: 0x5185F0 has no static reference, so it may be dead code; prove it before relying on that.",
+  "Resolved (HK1): Slot 0 is the host's whole TLS block, whose first bytes are Rust's thread locals, not FROSTBITE_TLS_SLOT0 (the main.rs comment claims .tls$AAA; nothing places it there). The built OPFOREngine.exe template has FF FF FF FF at +8, so the exe reads \"initialised\" with a null pointer and gets processor 0; any host write to bytes +4..+8 makes the exe call that value as a function.",
+  "Resolved (HK1): Latent: 0x5185F0 has no static reference, so it may be dead code; prove it before relying on that.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the write (0 over 0) and the FROSTBITE_TLS_SLOT0 thread local are removed; the index stays as mapped and the exe's one TLS reader 0x5185F0 is replaced (core.hooks.exe_tls_user), so no exe code reads the host's TLS block",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-main-tls_index"
+
+[[site]]
+id = "core.hooks.exe_tls_user"
+address = 0x005185F0
+length = 5
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+dc0 = "none"
+at_start = true
+original = "A1 7C AC 87 01"
+patch = "E9 <rel32 to exe_current_processor>"
+purpose = "Replaces the exe's one static-TLS user, so no exe code reads the TLS block the manual mapping cannot give it."
+convention = "cdecl-like: no arguments, returns the processor number in eax, plain ret (the original pushes / pops esi); the host function is extern C fn() -> u32"
+preserve = "ebx / esi / edi / ebp (Rust preserves them); the trampoline is never called"
+callers = "no static references (HK0's scan); possibly dead, replaced either way"
+gate = "always"
+rules = [
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/hooks.rs:676"
+opfor = "n/a (OPFOR runs in the real exe, which has its own TLS)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = []
+added = "2026-11-28 HK1a"
+audited = "2026-11-28 HK1a"
+trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-exe_tls_user"
 
 [[site]]
 id = "core.pe_loader.map"
@@ -519,6 +565,9 @@ issues = [
   "hInstance / GetModuleHandle(NULL) is the host image, so the exe's resource lookups (LoadIconA 0x56B825, FindResourceA 0x732FA6, LoadImageA 0x767015) search the host's .rsrc, not the exe's 0x1849000: intended for the icon, unverified for the rest.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the exe's DINPUT8 import is loaded with LOAD_LIBRARY_SEARCH_SYSTEM32 (pe_loader::loads_from_system32), so a dinput8.dll beside the host (the retired opfor-dll proxy, a wrapper) never loads; main.rs logs a note when one is present",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-pe_loader-map"
 

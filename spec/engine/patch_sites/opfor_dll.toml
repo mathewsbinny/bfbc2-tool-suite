@@ -7,7 +7,7 @@ address = 0x0075FCB0
 length = 8
 kind = "detour"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0075FCB0
 function_size = 386
@@ -33,6 +33,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-set_game_mod"
 
@@ -42,7 +45,7 @@ address = 0x0075FCC9
 length = 2
 kind = "byte_patch"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0075FCB0
 function_size = 386
@@ -68,6 +71,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-mod_switch_gate"
 
@@ -77,7 +83,7 @@ address = 0x0075FE35
 length = 2
 kind = "byte_patch"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0075FCB0
 function_size = 386
@@ -103,6 +109,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_redeem_event"
 
@@ -112,7 +121,7 @@ address = 0x0075FDB7
 length = 10
 kind = "byte_patch"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0075FCB0
 function_size = 386
@@ -138,6 +147,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_label_pushes"
 
@@ -147,7 +159,7 @@ address = 0x0054AF2C
 length = 8
 kind = "byte_patch"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0054AEE0
 function_size = 207
@@ -173,6 +185,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-transport_select"
 
@@ -182,7 +197,7 @@ address = 0x0076EC30
 length = 6
 kind = "detour"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0076EC30
 function_size = 4415
@@ -208,6 +223,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_extern_getter"
 
@@ -218,7 +236,7 @@ addresses = [0x00865F36, 0x0086FD12, 0x00842E6A, 0x00842E9A, 0x0083B591]
 length = 4
 kind = "byte_patch"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x00865D70
 function_size = 494
@@ -243,6 +261,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-min_player_checks"
 
@@ -252,7 +273,7 @@ address = 0x008FF330
 length = 6
 kind = "detour"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x008FF330
 function_size = 49
@@ -278,6 +299,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-parse_game_mod"
 
@@ -287,7 +311,7 @@ address = 0x0075AEA1
 length = 22
 kind = "byte_patch"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0075AE80
 function_size = 275
@@ -312,6 +336,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_config_pick"
 
@@ -321,7 +348,7 @@ address = 0x0092A160
 length = 10
 kind = "detour"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0092A160
 function_size = 761
@@ -347,6 +374,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-ui_flags"
 
@@ -356,7 +386,7 @@ address = 0x0077BC10
 length = 6
 kind = "detour"
 family = "era-menus"
-status = "inert"
+status = "retired"
 era = "all"
 function = 0x0077BC10
 function_size = 7328
@@ -382,6 +412,9 @@ issues = [
   "Duplicate of the host's hooks.rs site; dead under the host (gate false) - but would double-hook and make the host's install_detour byte check fail if the gate ever passed.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-main_menu_dispatcher"
 
@@ -391,7 +424,7 @@ where = "host IAT (OPFOREngine.exe) KERNEL32!CreateFileA"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "CreateFileA"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -412,6 +445,9 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilea"
 
@@ -421,7 +457,7 @@ where = "host IAT KERNEL32!CreateFileW"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "CreateFileW"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -442,6 +478,9 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilew"
 
@@ -451,7 +490,7 @@ where = "host IAT KERNEL32!GetFileAttributesA"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "GetFileAttributesA"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -472,6 +511,9 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesa"
 
@@ -481,7 +523,7 @@ where = "host IAT KERNEL32!GetFileAttributesW"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "GetFileAttributesW"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -502,6 +544,9 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesw"
 
@@ -511,7 +556,7 @@ where = "host IAT KERNEL32!GetFileAttributesExW"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "GetFileAttributesExW"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -532,6 +577,9 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own import slot, so every host file call (the host's own VFS hooks forward through win32::CreateFile*/GetFileAttributes*, std::fs, the log, stats.txt) is routed a second time by a VfsRouter frozen at the launch.ini era; after an in-host era switch, paths the host passes through can be redirected to the launch era's files.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesexw"
 
@@ -541,7 +589,7 @@ where = "WS2_32!connect (by name)"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "connect"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -562,6 +610,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-connect"
 
@@ -571,7 +622,7 @@ where = "WS2_32!sendto"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "sendto"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -592,6 +643,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-sendto"
 
@@ -601,7 +655,7 @@ where = "WS2_32!bind"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "bind"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -622,6 +676,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-bind"
 
@@ -631,7 +688,7 @@ where = "WS2_32!gethostbyname"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "gethostbyname"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -652,6 +709,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-gethostbyname"
 
@@ -661,7 +721,7 @@ where = "WS2_32!getaddrinfo"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "getaddrinfo"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -682,6 +742,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-getaddrinfo"
 
@@ -691,7 +754,7 @@ where = "WINHTTP!WinHttpConnect"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "WinHttpConnect"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -712,6 +775,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpconnect"
 
@@ -721,7 +787,7 @@ where = "WINHTTP!WinHttpSendRequest"
 length = 4
 kind = "iat"
 family = "network"
-status = "inert"
+status = "retired"
 era = "all"
 import = "WinHttpSendRequest"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -742,6 +808,9 @@ issues = [
   "Inert under the host: the host imports only WSAGetLastError / WSASetLastError from WS2_32 ('0 IAT slots' in the live log); the exe's own slots are guarded by the host's net_guard.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpsendrequest"
 
@@ -751,7 +820,7 @@ where = "host IAT USER32!CreateWindowExA"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "CreateWindowExA"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -772,6 +841,9 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own CreateWindowEx import, so the host's branding hook (which calls win32::CreateWindowExA) is branded twice, and any host-created top-level window (overlay, dialogs) gets the proxy's title/icon.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexa"
 
@@ -781,7 +853,7 @@ where = "host IAT USER32!CreateWindowExW"
 length = 4
 kind = "iat"
 family = "host-core"
-status = "applied"
+status = "retired"
 era = "all"
 import = "CreateWindowExW"
 patch = "the proxy's hook (patch_iat on GetModuleHandleW(NULL) = the host exe, not frostbite.bin)"
@@ -802,5 +874,8 @@ issues = [
   "LIVE BUG: patches OPFOREngine.exe's own CreateWindowEx import, so the host's branding hook (which calls win32::CreateWindowExA) is branded twice, and any host-created top-level window (overlay, dialogs) gets the proxy's title/icon.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexw"
