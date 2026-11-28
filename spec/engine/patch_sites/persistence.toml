@@ -25,7 +25,7 @@ rules = [
   "MOD-PERS-1",
   "PERS-JOIN-1",
 ]
-code = "crates/opfor-host/src/persistence.rs:170"
+code = "crates/opfor-host/src/persistence.rs:287"
 opfor = "src/dll/persistence.cpp:306 UnlocksComputeDetour - same core; bfo lacks all_progression (MaxStats: 0x420DB0 alloc + 0x7E9960 ctor), the promo-bit check against the rank table (mgr+0x1324/+0x1328) and the 0x7D6BF0 diagnostic reads"
 root_cause = "engine"
 verdict = "keep"
@@ -63,7 +63,7 @@ rules = [
   "MOD-PERS-1",
   "PERS-LIC-1",
 ]
-code = "crates/opfor-host/src/persistence.rs:181"
+code = "crates/opfor-host/src/persistence.rs:298"
 opfor = "src/dll/persistence.cpp:401 ApplyLicensesDetour - DIFFERS: OPFOR grants only 'nam' items ([patches] vietnam, default on) or, on a WW2 level only, every licence item; promos only when redeemed and only after CheckPromoBits confirmed u12 = bit 7"
 root_cause = "n/a"
 verdict = "fix"

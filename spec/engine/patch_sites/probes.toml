@@ -643,7 +643,7 @@ rules = [
   "AI-CRASH-1",
   "ONS-CAP-2",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:424"
+code = "crates/opfor-host/src/levelfix/diag.rs:492"
 opfor = "src/dll/levelfix.cpp SphereQueryDetour: same (also logs 200 always)"
 root_cause = "data"
 converter_fix = "the console level converter's cull-tree rebuild (CULL-SLOT-3) - once every shipped level's cull tree is rebuilt, the swallow can go"
@@ -683,7 +683,7 @@ rules = [
   "LOAD-PART-2",
   "XCONS-STG-2",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:425"
+code = "crates/opfor-host/src/levelfix/diag.rs:493"
 opfor = "src/dll/levelfix.cpp RefReadDetour: same"
 root_cause = "data"
 converter_fix = "the console-to-PC level converter must give such seats PC input or emit ref=\"null\"; then retire"
@@ -721,7 +721,7 @@ rules = [
   "LOAD-PART-3",
   "XCONS-STG-2",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:426"
+code = "crates/opfor-host/src/levelfix/diag.rs:494"
 opfor = "src/dll/levelfix.cpp AssetUserDetour: same"
 root_cause = "data"
 converter_fix = "the level builder's bundle-completeness check (every referenced asset resolves)"
@@ -759,7 +759,7 @@ rules = [
   "MOD-FIX-1",
   "LOAD-PART-1",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:427"
+code = "crates/opfor-host/src/levelfix/diag.rs:495"
 opfor = "src/dll/levelfix.cpp PartitionLoadDetour: same"
 root_cause = "data"
 converter_fix = "bc2-install level build keeps streamed waves out of level bundles (SND-STRM-1)"
@@ -794,7 +794,7 @@ gate = "always"
 rules = [
   "MOD-FIX-1",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:428"
+code = "crates/opfor-host/src/levelfix/diag.rs:496"
 opfor = "src/dll/levelfix.cpp KitLookupDetour: same (return-address test)"
 root_cause = "data"
 converter_fix = "the WW2 kits / wake_level spawn-list conversion should not emit empty kit slots; then retire"
@@ -830,7 +830,7 @@ gate = "always"
 rules = [
   "MOD-FIX-1",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:429"
+code = "crates/opfor-host/src/levelfix/diag.rs:497"
 opfor = "src/dll/levelfix.cpp TeamKitDetour: same"
 root_cause = "data"
 converter_fix = "the WW2 soldier / kit conversion registering each kit's soldier"

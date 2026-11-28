@@ -25,7 +25,7 @@ rules = [
   "MOD-BRWS-1",
   "NET-SB-2",
 ]
-code = "crates/opfor-host/src/server_browser.rs:567"
+code = "crates/opfor-host/src/server_browser.rs:825"
 opfor = "src/dll/server_browser.cpp:429-491: same patch; OPFOR also redirects 0x956C2F (mode name) and 0x95178F (digitless level names); battlefield-opfor ports both since SP-2"
 root_cause = "data"
 converter_fix = "give the Onslaught / Air Superiority layers their own catalogue mode names; then retire"
@@ -63,7 +63,7 @@ rules = [
   "MOD-HOST-1",
   "NET-SB-1",
 ]
-code = "crates/opfor-host/src/server_browser.rs:265"
+code = "crates/opfor-host/src/server_browser.rs:358"
 opfor = "src/dll/server_browser.cpp: same calls"
 root_cause = "n/a"
 verdict = "keep"

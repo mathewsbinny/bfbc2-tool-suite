@@ -25,7 +25,7 @@ rules = [
   "MOD-HOST-1",
   "NET-SES-3",
 ]
-code = "crates/opfor-host/src/hooks.rs:475"
+code = "crates/opfor-host/src/hooks.rs:490"
 opfor = "src/dll/patches.cpp:42-72 PatchLocalTransport: same stub byte for byte; OPFOR gates it on the ini key"
 root_cause = "engine"
 verdict = "keep"
@@ -100,7 +100,7 @@ gate = "always"
 rules = [
   "MOD-BRWS-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:613"
+code = "crates/opfor-host/src/hooks.rs:628"
 opfor = "src/dll/ui_frame.cpp (same anchor)"
 root_cause = "n/a"
 verdict = "fix"
@@ -144,7 +144,7 @@ rules = [
   "MOD-BRWS-1",
   "NET-SES-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:625"
+code = "crates/opfor-host/src/hooks.rs:640"
 opfor = "src/dll/server_browser.cpp / profile.cpp: same dispatcher"
 root_cause = "n/a"
 better_hook = "XBM0 / MC0: the menu callback 0xFA5380 (pointer 0x1BEAAF8) sees every movie's commands before the screens; the per-era command table should move there, keeping this detour only for main-menu cases"
@@ -333,7 +333,7 @@ rules = [
   "NET-SES-1",
   "SET-BIN-1",
 ]
-code = "crates/opfor-host/src/start_queue.rs:199"
+code = "crates/opfor-host/src/start_queue.rs:209"
 opfor = "src/dll/opfor.cpp:249-292 NoteQueuedStarts + dev trigger: same, but OPFOR also applies the per-level licence decision here"
 root_cause = "n/a"
 verdict = "keep"
@@ -400,7 +400,7 @@ gate = "changeResolution commands only"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/display_mode.rs:126"
+code = "crates/opfor-host/src/display_mode.rs:152"
 opfor = "absent (new; fixes the BF1943 boot hang with wndthread)"
 root_cause = "engine"
 converter_fix = "the BF1943 menu staging could drop its boot-time changeResolution"
@@ -526,7 +526,7 @@ gate = "always"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:679"
+code = "crates/opfor-host/src/hooks.rs:694"
 opfor = "n/a (OPFOR runs in the real exe, which has its own TLS)"
 root_cause = "n/a"
 verdict = "keep"
@@ -865,3 +865,34 @@ issues = [
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createwindowexw"
+
+[[site]]
+id = "hc.crash_record.engine_frame_filter_call"
+address = 0x00401E8D
+length = 5
+kind = "call_redirect"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00401DF0
+function_size = 179
+at_start = false
+dc0 = "confirmed"
+original = "E8 DE F6 FF FF"
+patch = "E8 <rel32 to engine_frame_filter> (call 0x401570 redirected)"
+purpose = "The main loop's own __except (0x401DF0) called the engine's crash filter 0x401570 directly, bypassing the host's top-level filter; the redirected call reports the fault first (user/logs/crashreport.xml in the game's report layout and an opfor_crash.log line), then calls 0x401570, which decides as before."
+convention = "the __except filter expression's call: stdcall(EXCEPTION_POINTERS*) -> filter result"
+preserve = "yes: the wrapper returns 0x401570's result unchanged"
+callers = "1 per DC0: 0x401DF0 is called by spec_WinMain_helper 0x401EE0"
+gate = "always (main.rs: crash_record::install at host start)"
+rules = [
+  "MOD-FIX-1",
+]
+code = "crates/opfor-host/src/crash_record.rs:349"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "6abdc31 2026-11-28 fix5 D6 (battlefield-opfor)"
+audited = "2026-11-28 merge train (fix5)"

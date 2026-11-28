@@ -252,7 +252,7 @@ gate = "always (every era; the classes are inert unless a level names them)"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/airraid.rs:932"
+code = "crates/opfor-host/src/airraid.rs:934"
 opfor = "OPFOR branch ww2/air-raid (not merged to OPFOR main) src/dll/airraid.cpp InstallAirRaidEarly: same address, bytes, class records, offsets, vtable copies and the 0x711460 / 0x723E80 slot pre-check; the projectile lifecycle (update / spawn / release listener) is a line-for-line port of airraid_rules Step"
 root_cause = "engine"
 verdict = "keep"
@@ -288,7 +288,7 @@ gate = "always installed; overrides only on Pacific War for HUD types 6 (bombers
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/airraid.rs:944"
+code = "crates/opfor-host/src/airraid.rs:946"
 opfor = "OPFOR branch ww2/air-raid airraid.cpp MinimapSelectorDetour: same (address, bytes, team-test argument order, icon arithmetic, a3/a4 for type 6)"
 root_cause = "engine"
 verdict = "keep"
