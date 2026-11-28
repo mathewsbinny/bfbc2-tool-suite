@@ -24,22 +24,22 @@ rounds NK4 and NK5.
 
 | Status | Files | Lines |
 |---|---:|---:|
-| live | 17 | 5,092 |
+| live | 17 | 5,095 |
 | partly | 19 | 13,587 |
-| twin | 57 | 22,007 |
+| twin | 57 | 22,036 |
 | ported | 24 | 3,199 |
-| retired-pending | 3 | 310 |
-| stays | 81 | 17,823 |
-| test | 194 | 53,503 |
-| **all** | **395** | **115,521** |
+| retired-pending | 3 | 311 |
+| stays | 81 | 17,871 |
+| test | 194 | 53,521 |
+| **all** | **395** | **115,620** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `(root)` | 2 | 1,446 | 56 |  |  |  |  |  | 1,390 |
 | `bfbc2-anim-tools` | 8 | 2,717 |  | 1,027 |  | 106 |  |  | 1,584 |
 | `bfbc2-auto-navkit` | 56 | 14,860 | 1,873 | 4,418 | 2,821 | 273 |  |  | 5,475 |
-| `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,835 | 636 | 743 | 1,108 | 40 |  |  | 1,308 |
-| `bfbc2-bf1943-import` | 27 | 10,328 | 99 | 1,540 | 3,273 | 196 |  |  | 5,220 |
+| `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,836 | 637 | 743 | 1,108 | 40 |  |  | 1,308 |
+| `bfbc2-bf1943-import` | 27 | 10,332 | 99 | 1,540 | 3,276 | 196 |  |  | 5,221 |
 | `bfbc2-console-convert` | 24 | 6,498 |  | 1,817 | 1,209 | 36 |  |  | 3,436 |
 | `bfbc2-console-readers` | 6 | 1,805 |  |  | 835 |  |  |  | 970 |
 | `bfbc2-culltree` | 4 | 1,898 |  |  | 1,051 |  |  |  | 847 |
@@ -49,15 +49,15 @@ rounds NK4 and NK5.
 | `bfbc2-menu-tools` | 12 | 6,659 |  |  | 4,407 |  |  |  | 2,252 |
 | `bfbc2-mesh-viewer` | 4 | 614 |  |  |  | 306 |  | 78 | 230 |
 | `bfbc2-model-tools` | 9 | 2,093 |  | 267 | 851 |  |  |  | 975 |
-| `bfbc2-navigation-studio` | 2 | 358 |  |  |  |  | 270 |  | 88 |
+| `bfbc2-navigation-studio` | 2 | 359 |  |  |  |  | 271 |  | 88 |
 | `bfbc2-shader-tools` | 18 | 11,536 | 1,657 | 3,775 | 984 | 126 |  |  | 4,994 |
-| `bfbc2-stockmp-ai` | 11 | 3,481 |  |  | 2,365 | 38 |  |  | 1,078 |
-| `core` | 78 | 20,302 | 771 |  | 1,821 | 2,078 |  |  | 15,632 |
+| `bfbc2-stockmp-ai` | 11 | 3,483 |  |  | 2,367 | 38 |  |  | 1,078 |
+| `core` | 78 | 20,328 | 773 |  | 1,845 | 2,078 |  |  | 15,632 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
 | `rust` | 38 | 7,888 |  |  |  |  |  | 7,621 | 267 |
-| `spec` | 23 | 8,400 |  |  |  |  |  | 8,400 |  |
-| `tests` | 30 | 7,757 |  |  |  |  |  |  | 7,757 |
-| `tools` | 5 | 812 |  |  |  |  |  | 812 |  |
+| `spec` | 23 | 8,424 |  |  |  |  |  | 8,424 |  |
+| `tests` | 30 | 7,774 |  |  |  |  |  |  | 7,774 |
+| `tools` | 5 | 836 |  |  |  |  |  | 836 |  |
 
 Lines by status in the folder table.
 
@@ -162,12 +162,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `bfbc2-automated-map-and-bot-test-harness`
 
-15 files, 3,835 lines.
+15 files, 3,836 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
 | `bfbc2-automated-map-and-bot-test-harness/testharness/classify.py` | 179 | library | live |  | harness.py, checks, levelinfo; tests 2 | PR1b-2 | which level points are infantry points |
-| `bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py` | 115 | library | live |  | harness.py; tests 2 | PR1b-2 | a level's AI-readiness checks from files |
+| `bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py` | 116 | library | live |  | harness.py; tests 2 | PR1b-2 | a level's AI-readiness checks from files |
 | `bfbc2-automated-map-and-bot-test-harness/testharness/levelinfo.py` | 342 | library | live |  | harness.py; tests 3 | PR1b-2 | what the harness reads about a level (points, AI layer, load set) |
 | `bfbc2-automated-map-and-bot-test-harness/harness.py` | 371 | tool entry point | partly | bfbc2 harness (bc2-cli harness: cli, runs); embedded | tests 5 | PR1b-2, Tests in Rust | Rust answers everything but run (NumPy draws, NavKit builds) |
 | `bfbc2-automated-map-and-bot-test-harness/testharness/__init__.py` | 3 | library | partly |  | harness.py; tests 3 | PR1b-2 | the package of the harness's library (its modules' rows below) |
@@ -184,7 +184,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `bfbc2-bf1943-import`
 
-27 files, 10,328 lines.
+27 files, 10,332 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -192,9 +192,9 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `bfbc2-bf1943-import/bf1943import.py` | 877 | tool entry point | partly | bc2_formats::bf1943 (Source: the bundle check, payload reads, RESTARTS); bc2-cli bf1943src / import; bfbc2 bf1943import; embedded | meshport, texqa, renderqa, xdiff; tests 28; OPFOR 28 | PR1b-1c | Source reads through the Rust reader (PR1b-1-rest: restart points on disk); left: import / check (the Importer), the source index pickle, the Python reader kept as the reference |
 | `bfbc2-bf1943-import/dbxcatalogue.py` | 288 | tool entry point | partly | bc2_convert::dbxcatalogue (catalogue_build) and its cache (catalogue_load); bfbc2 dbxcatalogue | dbxport; tests 8; OPFOR 8 | proposed: OPFOR in Rust stage 2 | the pass is Rust (F2b), the cache Rust's own file (PR1b-1e: the pickle retired); left: the Catalogue class OPFOR's WW2 modules and dbxport's Python ask, and build_reference (the reference) |
 | `bfbc2-bf1943-import/meshport.py` | 375 | library | partly | bc2_convert::meshport (the searches; Porter for bfbc2 portparity and OPFOR's install ports) | tests 4; OPFOR 5 | OPFOR in Rust stage 4 (the soldiers' and kits' renamed ports) | searches in Rust; the Porter in Rust too (PR1b-1d; its shader plan and bare meshes OR2: OPFOR's install ports, bc2_install::levelbuild::ports); left: renames, donors and poses (OPFOR's soldier and kit builds) |
-| `bfbc2-bf1943-import/dbxport.py` | 2058 | library | twin | bc2_convert::dbxport (port, rules) | effectport; tests 9; OPFOR 10 | PR1b-1c | the partition port is Rust (E4d); port_python kept as reference and fallback |
+| `bfbc2-bf1943-import/dbxport.py` | 2059 | library | twin | bc2_convert::dbxport (port, rules) | effectport; tests 9; OPFOR 10 | PR1b-1c | the partition port is Rust (E4d); port_python kept as reference and fallback |
 | `bfbc2-bf1943-import/emitteratlas.py` | 807 | library | twin | bc2_convert::emitteratlas | texqa, texwrite; tests 3; OPFOR 3 | PR1b-1c | Rust since F2b; the Python kept (an unreadable chunk is recorded, float near-ties by design) |
-| `bfbc2-bf1943-import/havokport.py` | 306 | library | twin | bc2_convert::havokport | tests 3; rust/bench_ports; OPFOR 5 | PR1b-1c | Rust since F2b; its Python reference waits for recorded goldens (RT1) |
+| `bfbc2-bf1943-import/havokport.py` | 308 | library | twin | bc2_convert::havokport | tests 3; rust/bench_ports; OPFOR 5 | PR1b-1c | Rust since F2b; its Python reference waits for recorded goldens (RT1) |
 | `bfbc2-bf1943-import/mopp.py` | 102 | library | twin | bc2_convert::mopp | havokport; tests 3 | PR1b-1c | Rust since F2b; its Python reference waits for recorded goldens (RT1) |
 | `bfbc2-bf1943-import/effectport.py` | 140 | library | ported | bc2_convert::effectport, bc2_convert::soundport (bc2_native.effectport_*, soundport_port) | tests 3; rust/bench_ports; OPFOR 9 (wake_level.port_sounds among them) | OR8 (done) | BF1943 effects with their emitters and textures, and the sound porter (OPFOR's port_sounds): a wrapper over the Rust core since OR8, the Python twin retired after the parity proof (rust/BENCHMARKS.md "OR8") |
 | `bfbc2-bf1943-import/importcore.py` | 56 | shim | ported | bc2_native (the importer's functions) | dbxcatalogue, emitteratlas, havokport, meshport, mopp; tests 3 | PR1b-2 | the importer's native loader |
@@ -205,7 +205,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `bfbc2-bf1943-import/tests/test_dbxport_native.py` | 440 | test | test |  | run_tests.py | Tests in Rust | dbxport.port in the Rust core against its Python reference (round E4d; quick tier: no game data). |
 | `bfbc2-bf1943-import/tests/test_dbxport_opfor.py` | 159 | test | test |  | run_tests.py | Tests in Rust | Project OPFOR's BF1943 builds replayed with dbxport.port run both ways (round E4d's fix; game tier). |
 | `bfbc2-bf1943-import/tests/test_dbxport_ranking.py` | 163 | test | test |  | run_tests.py | Tests in Rust | dbxport's template ranking from an index (round E3d): Templates.choose ranks through _Ranking, which must m... |
-| `bfbc2-bf1943-import/tests/test_dbxport_rules.py` | 640 | test | test |  | run_tests.py | Tests in Rust | dbxport's rules on crafted partitions (quick tier: no game data). |
+| `bfbc2-bf1943-import/tests/test_dbxport_rules.py` | 641 | test | test |  | run_tests.py | Tests in Rust | dbxport's rules on crafted partitions (quick tier: no game data). |
 | `bfbc2-bf1943-import/tests/test_dbxport_tables.py` | 270 | test | test |  | run_tests.py | Tests in Rust | dbxport's conversion tables in the Rust port against the Python reference (round E4d's fix; quick tier). |
 | `bfbc2-bf1943-import/tests/test_emitteratlas.py` | 223 | test | test |  | run_tests.py | Tests in Rust | emitteratlas.py, the merged emitter atlas (quick tier: synthetic atlases and emitter partitions, no game da... |
 | `bfbc2-bf1943-import/tests/test_emitteratlas_native.py` | 173 | test | test |  | run_tests.py | Tests in Rust | Round F2b (rust/BENCHMARKS.md, "F2b"): emitteratlas.build / prove / same_but_uv in the Rust core against bu... |
@@ -362,11 +362,11 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `bfbc2-navigation-studio`
 
-2 files, 358 lines.
+2 files, 359 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
-| `bfbc2-navigation-studio/overlay.py` | 270 | tool entry point | retired-pending | bc2-editor nav (the Navigation panel's overlays) | tests 2 | PR1c | headless JSON exports the editor's AI workspace also makes (GR2) |
+| `bfbc2-navigation-studio/overlay.py` | 271 | tool entry point | retired-pending | bc2-editor nav (the Navigation panel's overlays) | tests 2 | PR1c | headless JSON exports the editor's AI workspace also makes (GR2) |
 | `bfbc2-navigation-studio/tests/test_overlay_offline.py` | 88 | test | test |  | run_tests.py | Tests in Rust | overlay.py's headless exports without the game (the command lines kept when the Navigation Studio's window... |
 
 ## `bfbc2-shader-tools`
@@ -396,14 +396,14 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `bfbc2-stockmp-ai`
 
-11 files, 3,481 lines.
+11 files, 3,483 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
-| `bfbc2-stockmp-ai/author.py` | 347 | library | twin | bc2_stockmp (schema, write) | pipeline; tests 5 | PR1b-2 | author_native is Rust (E4a); the Python reference remains |
+| `bfbc2-stockmp-ai/author.py` | 348 | library | twin | bc2_stockmp (schema, write) | pipeline; tests 5 | PR1b-2 | author_native is Rust (E4a); the Python reference remains |
 | `bfbc2-stockmp-ai/config.py` | 287 | library | twin | bc2-cli stockmp::generate / pyx | author, pipeline, validate; tests 4 | PR1b-2 | generate and the snapper in Rust (O5); hand-written config shapes still compared against it |
 | `bfbc2-stockmp-ai/dbxbin.py` | 338 | library | twin | bc2_formats::dbx edit | stockmp modules; tests 4; rust/bc2-levelwrite/tests/dbxbin_reference.py | PR1b-2 | levelwrite's real_levels test uses it as reference |
-| `bfbc2-stockmp-ai/levelmodel.py` | 233 | library | twin | bc2_stockmp (factions, model) | author, pipeline, stockmplib; tests 3 | PR1b-2 | the level model in Rust (E4a) |
+| `bfbc2-stockmp-ai/levelmodel.py` | 234 | library | twin | bc2_stockmp (factions, model) | author, pipeline, stockmplib; tests 3 | PR1b-2 | the level model in Rust (E4a) |
 | `bfbc2-stockmp-ai/pipeline.py` | 452 | library | twin | bc2-cli stockmp::build | stockmplib, validate; tests 8 | PR1b-2 | the build and packaging in Rust (O5) |
 | `bfbc2-stockmp-ai/stockmplib.py` | 173 | library | twin | bc2-cli stockmp; bfbc2 stockmp | tests 5 | PR1b-2 | command line retired (RT3); summary / install / pathdata_for kept for the tests only |
 | `bfbc2-stockmp-ai/validate.py` | 535 | library | twin | bc2-cli stockmp::validate; bc2_stockmp checks | tests 4 | PR1b-2 | the offline checks in Rust (O5); the Python is the reference |
@@ -414,12 +414,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `core`
 
-78 files, 20,302 lines.
+78 files, 20,328 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
 | `core/bfbc2core/__init__.py` | 25 | library | live |  | every Python tool; OPFOR | the last Python | the package; __version__ from VERSION |
-| `core/bfbc2core/envvars.py` | 180 | library | live |  | run_tests.py; tests 1 (test_envvars) | proposed: Tests in Rust | the registry of every environment variable the suite (Python and Rust) reads |
+| `core/bfbc2core/envvars.py` | 182 | library | live |  | run_tests.py; tests 1 (test_envvars) | proposed: Tests in Rust | the registry of every environment variable the suite (Python and Rust) reads |
 | `core/bfbc2core/native.py` | 566 | library | live | bc2-cli pyproc (RETIRED list mirrored) | 63 suite modules, CI workflows; tests 53; OPFOR 11 | PR1b-2 (one registry), then the last Python | finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI |
 | `core/bfbc2core/appicon.py` | 35 | library | twin | rust/app_icon.rs, bc2-editor appicon | hub (.pyw); tests 1 | proposed: with the hub | the icon lookup the Rust builds also make |
 | `core/bfbc2core/atomicio.py` | 150 | library | twin | bc2_formats' one whole-file writer (PR1a) | 17 suite modules; tests 5 | PR1b-2 | atomic whole-file writes for the Python tools |
@@ -427,7 +427,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `core/bfbc2core/datareg.py` | 181 | library | twin | bc2-gamefs data::registry; bfbc2 data where | caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up) | the last Python | the data registry and resolver (round DA0): data_path(kind, name) |
 | `core/bfbc2core/errors.py` | 184 | library | twin | bc2-cli pyproc / pylog (errors.setup / guard emulated) | 36 suite modules; tests 5; OPFOR 2 | the last Python | the Python tools' day logs and error reports |
 | `core/bfbc2core/navtune.py` | 169 | library | twin | bc2-cli navkit apply, bc2-editor navtune | navkit.py; tests 9 | NK5 | the navtune side files; the editor and bfbc2 navkit apply have their own |
-| `core/bfbc2core/paths.py` | 139 | library | twin | bc2-cli / bc2-editor find_opfor, pyos | 23 suite modules; tests 39; OPFOR 2 (opforcore.paths) | the last Python | the Python tools' path discovery; the Rust tools each have their own (PR1b-2's bc2-gamefs) |
+| `core/bfbc2core/paths.py` | 163 | library | twin | bc2-cli / bc2-editor find_opfor, pyos | 23 suite modules; tests 39; OPFOR 2 (opforcore.paths) | the last Python | the Python tools' path discovery; the Rust tools each have their own (PR1b-2's bc2-gamefs) |
 | `core/bfbc2core/collision.py` | 96 | library | ported | bc2_scene::collision (havok_index, triangles) | detailed, ladders, levelobjects, navsample_offline, navwater_mesh, level; tests 3 | NK5 | the Python walk retired (F1a); a thin module over the core |
 | `core/bfbc2core/dbx.py` | 245 | library | ported | bc2_formats::dbx | 47 suite modules; tests 24; OPFOR 33 | PR1b-1c | read and written in Rust; Element trees for Python callers (PR1b-1 decided the one DBX document: an arena with the DbxEdit rules, merged in PR1b-2) |
 | `core/bfbc2core/dbxedit.py` | 162 | library | ported | bc2_formats::dbxedit; bfbc2 dbxedit | navkit.py, validate, dbxedit.py; tests 9; OPFOR 3 | PR1b-2 | DbxEdit's commands in process |
@@ -552,7 +552,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `spec`
 
-23 files, 8,400 lines.
+23 files, 8,424 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -578,11 +578,11 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `spec/probes/typeinfo.py` | 473 | build or dev script | stays |  | run_tests.py (quick: --check); core/tests/test_spec_probes.py (game) | stays | the executable's reflection record by record (spec/typeinfo.json, spec/engine/typeinfo/*.md tables) |
 | `spec/probes/vehicles.py` | 359 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | stays | read-only probe for spec/engine/vehicles.md |
 | `spec/probes/weapons.py` | 456 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | stays | read-only probe for spec/engine/weapons.md |
-| `spec/trace.py` | 434 | build or dev script | stays |  | run_tests.py (quick); tests 1 | proposed: Tests in Rust | the specification's traceability check |
+| `spec/trace.py` | 458 | build or dev script | stays |  | run_tests.py (quick); tests 1 | proposed: Tests in Rust | the specification's traceability check |
 
 ## `tests`
 
-30 files, 7,757 lines.
+30 files, 7,774 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -594,7 +594,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `tests/test_cli_errors.py` | 74 | test | test |  | run_tests.py | Tests in Rust | Every command-line tool's error handling (no game data): each is run with input that must fail - a file tha... |
 | `tests/test_converter_edges.py` | 84 | test | test |  | run_tests.py | Tests in Rust | Edge cases of the converters and readers, without game data (quick tier). |
 | `tests/test_converter_units.py` | 321 | test | test |  | run_tests.py | Tests in Rust | Unit tests of the converters' Stage 3 fixes, without game data (quick tier): - havokport: a model group's s... |
-| `tests/test_decomp_tools.py` | 129 | test | test |  | run_tests.py | Tests in Rust | The decompiled database's tools (tools/decomp) on synthetic input only: the name extraction from spec-style... |
+| `tests/test_decomp_tools.py` | 146 | test | test |  | run_tests.py | Tests in Rust | The decompiled database's tools (tools/decomp) on synthetic input only: the name extraction from spec-style... |
 | `tests/test_deep_scan_fixes.py` | 250 | test | test |  | run_tests.py | Tests in Rust | Regression tests for the suite deep scan of 2026-11-15 (no game data): - C1 stock-MP install --apply is one... |
 | `tests/test_e3o_native.py` | 652 | test | test |  | run_tests.py | Tests in Rust | Round E3o (rust/BENCHMARKS.md, "E3o"): each faster path against the code it replaced, compared exactly (eve... |
 | `tests/test_editor.py` | 89 | test | test |  | run_tests.py | Tests in Rust | The map editor's headless proof (rust\bc2-editor, rounds G1 and E2; rust\bc2-levelwrite): their tests, with... |
@@ -619,12 +619,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `tools`
 
-5 files, 812 lines.
+5 files, 836 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
 | `tools/decomp/build_index.py` | 132 | build or dev script | stays |  | tools/decomp/run_dc.py | stays | the private decompiled database's SQLite index (round DC0) |
-| `tools/decomp/decomp.py` | 179 | tool entry point | stays |  | later rounds (GM1, UI0, RCX0) | stays | lookup in the private decompiled database of BFBC2Game.exe by address, name, string, caller or rule |
-| `tools/decomp/extract_names.py` | 278 | build or dev script | stays |  | tools/decomp/run_dc.py | stays | the named exe addresses of the spec and Project OPFOR's notes, for Ghidra |
+| `tools/decomp/decomp.py` | 182 | tool entry point | stays |  | later rounds (GM1, UI0, RCX0) | stays | lookup in the private decompiled database of BFBC2Game.exe by address, name, string, caller or rule |
+| `tools/decomp/extract_names.py` | 285 | build or dev script | stays |  | tools/decomp/run_dc.py | stays | the named exe addresses of the spec and Project OPFOR's notes, for Ghidra |
 | `tools/decomp/gen_types.py` | 109 | build or dev script | stays |  | tools/decomp/run_dc.py | stays | spec/typeinfo.json as a Ghidra type plan |
-| `tools/decomp/run_dc.py` | 114 | build or dev script | stays |  | by hand | stays | builds the private decompiled database with Ghidra headless |
+| `tools/decomp/run_dc.py` | 128 | build or dev script | stays |  | by hand | stays | builds the private decompiled database with Ghidra headless |

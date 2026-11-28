@@ -966,7 +966,7 @@
    "embedded_by": [],
    "folder": "bfbc2-automated-map-and-bot-test-harness",
    "kind": "library",
-   "lines": 115,
+   "lines": 116,
    "note": "a level's AI-readiness checks from files",
    "path": "bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py",
    "retiring": "PR1b-2",
@@ -1052,7 +1052,7 @@
    "embedded_by": [],
    "folder": "bfbc2-bf1943-import",
    "kind": "library",
-   "lines": 2058,
+   "lines": 2059,
    "note": "the partition port is Rust (E4d); port_python kept as reference and fallback",
    "path": "bfbc2-bf1943-import/dbxport.py",
    "retiring": "PR1b-1c",
@@ -1088,7 +1088,7 @@
    "embedded_by": [],
    "folder": "bfbc2-bf1943-import",
    "kind": "library",
-   "lines": 306,
+   "lines": 308,
    "note": "Rust since F2b; its Python reference waits for recorded goldens (RT1)",
    "path": "bfbc2-bf1943-import/havokport.py",
    "retiring": "PR1b-1c",
@@ -1220,7 +1220,7 @@
    "embedded_by": [],
    "folder": "bfbc2-bf1943-import",
    "kind": "test",
-   "lines": 640,
+   "lines": 641,
    "note": "dbxport's rules on crafted partitions (quick tier: no game data).",
    "path": "bfbc2-bf1943-import/tests/test_dbxport_rules.py",
    "retiring": "Tests in Rust",
@@ -2326,7 +2326,7 @@
    "embedded_by": [],
    "folder": "bfbc2-navigation-studio",
    "kind": "tool entry point",
-   "lines": 270,
+   "lines": 271,
    "note": "headless JSON exports the editor's AI workspace also makes (GR2)",
    "path": "bfbc2-navigation-studio/overlay.py",
    "retiring": "PR1c",
@@ -2568,7 +2568,7 @@
    "embedded_by": [],
    "folder": "bfbc2-stockmp-ai",
    "kind": "library",
-   "lines": 347,
+   "lines": 348,
    "note": "author_native is Rust (E4a); the Python reference remains",
    "path": "bfbc2-stockmp-ai/author.py",
    "retiring": "PR1b-2",
@@ -2604,7 +2604,7 @@
    "embedded_by": [],
    "folder": "bfbc2-stockmp-ai",
    "kind": "library",
-   "lines": 233,
+   "lines": 234,
    "note": "the level model in Rust (E4a)",
    "path": "bfbc2-stockmp-ai/levelmodel.py",
    "retiring": "PR1b-2",
@@ -2796,7 +2796,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 180,
+   "lines": 182,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "proposed: Tests in Rust",
@@ -2916,7 +2916,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 139,
+   "lines": 163,
    "note": "the Python tools' path discovery; the Rust tools each have their own (PR1b-2's bc2-gamefs)",
    "path": "core/bfbc2core/paths.py",
    "retiring": "the last Python",
@@ -4380,7 +4380,7 @@
    "embedded_by": [],
    "folder": "spec",
    "kind": "build or dev script",
-   "lines": 434,
+   "lines": 458,
    "note": "the specification's traceability check",
    "path": "spec/trace.py",
    "retiring": "proposed: Tests in Rust",
@@ -4500,7 +4500,7 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
-   "lines": 129,
+   "lines": 146,
    "note": "The decompiled database's tools (tools/decomp) on synthetic input only: the name extraction from spec-style...",
    "path": "tests/test_decomp_tools.py",
    "retiring": "Tests in Rust",
@@ -4776,7 +4776,7 @@
    "embedded_by": [],
    "folder": "tools",
    "kind": "tool entry point",
-   "lines": 179,
+   "lines": 182,
    "note": "lookup in the private decompiled database of BFBC2Game.exe by address, name, string, caller or rule",
    "path": "tools/decomp/decomp.py",
    "retiring": "stays",
@@ -4788,7 +4788,7 @@
    "embedded_by": [],
    "folder": "tools",
    "kind": "build or dev script",
-   "lines": 278,
+   "lines": 285,
    "note": "the named exe addresses of the spec and Project OPFOR's notes, for Ghidra",
    "path": "tools/decomp/extract_names.py",
    "retiring": "stays",
@@ -4812,7 +4812,7 @@
    "embedded_by": [],
    "folder": "tools",
    "kind": "build or dev script",
-   "lines": 114,
+   "lines": 128,
    "note": "builds the private decompiled database with Ghidra headless",
    "path": "tools/decomp/run_dc.py",
    "retiring": "stays",
@@ -4842,7 +4842,7 @@
  "totals": {
   "all": {
    "files": 395,
-   "lines": 115521
+   "lines": 115620
   },
   "by_folder": {
    "(root)": {
@@ -4880,8 +4880,8 @@
    },
    "bfbc2-automated-map-and-bot-test-harness": {
     "files": 15,
-    "lines": 3835,
-    "live": 636,
+    "lines": 3836,
+    "live": 637,
     "partly": 743,
     "ported": 40,
     "retired-pending": 0,
@@ -4891,14 +4891,14 @@
    },
    "bfbc2-bf1943-import": {
     "files": 27,
-    "lines": 10328,
+    "lines": 10332,
     "live": 99,
     "partly": 1540,
     "ported": 196,
     "retired-pending": 0,
     "stays": 0,
-    "test": 5220,
-    "twin": 3273
+    "test": 5221,
+    "twin": 3276
    },
    "bfbc2-console-convert": {
     "files": 24,
@@ -5001,11 +5001,11 @@
    },
    "bfbc2-navigation-studio": {
     "files": 2,
-    "lines": 358,
+    "lines": 359,
     "live": 0,
     "partly": 0,
     "ported": 0,
-    "retired-pending": 270,
+    "retired-pending": 271,
     "stays": 0,
     "test": 88,
     "twin": 0
@@ -5023,25 +5023,25 @@
    },
    "bfbc2-stockmp-ai": {
     "files": 11,
-    "lines": 3481,
+    "lines": 3483,
     "live": 0,
     "partly": 0,
     "ported": 38,
     "retired-pending": 0,
     "stays": 0,
     "test": 1078,
-    "twin": 2365
+    "twin": 2367
    },
    "core": {
     "files": 78,
-    "lines": 20302,
-    "live": 771,
+    "lines": 20328,
+    "live": 773,
     "partly": 0,
     "ported": 2078,
     "retired-pending": 0,
     "stays": 0,
     "test": 15632,
-    "twin": 1821
+    "twin": 1845
    },
    "design": {
     "files": 1,
@@ -5067,34 +5067,34 @@
    },
    "spec": {
     "files": 23,
-    "lines": 8400,
+    "lines": 8424,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 8400,
+    "stays": 8424,
     "test": 0,
     "twin": 0
    },
    "tests": {
     "files": 30,
-    "lines": 7757,
+    "lines": 7774,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7757,
+    "test": 7774,
     "twin": 0
    },
    "tools": {
     "files": 5,
-    "lines": 812,
+    "lines": 836,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 812,
+    "stays": 836,
     "test": 0,
     "twin": 0
    }
@@ -5102,7 +5102,7 @@
   "by_status": {
    "live": {
     "files": 17,
-    "lines": 5092
+    "lines": 5095
    },
    "partly": {
     "files": 19,
@@ -5114,19 +5114,19 @@
    },
    "retired-pending": {
     "files": 3,
-    "lines": 310
+    "lines": 311
    },
    "stays": {
     "files": 81,
-    "lines": 17823
+    "lines": 17871
    },
    "test": {
     "files": 194,
-    "lines": 53503
+    "lines": 53521
    },
    "twin": {
     "files": 57,
-    "lines": 22007
+    "lines": 22036
    }
   }
  }
