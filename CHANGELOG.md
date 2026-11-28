@@ -28,6 +28,21 @@ landed on `main`.
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-11-27
+
+Round OR16 (the suite's remaining live and partly Python, first part): NavKit's DICE-parity measures in Rust.
+
+### Changed
+
+- `bfbc2.exe navparity run` measures in Rust: every level's row (the sector comparison, D lines and F cells, AI
+  order positions, stale reference nodes, islands, ladder ground, the directed measures) is
+  `bc2_navbuild::navparity::level_row`, and the run is saved and tabled without Python. On the 15 regression levels
+  every row is identical to the Python's, about 2.2 times as fast (`rust/BENCHMARKS.md` "OR16").
+- `navparity.run_level` (navregress, the harness, `navsample_offline`) takes its row from the core
+  (`bc2_native.navkit_parity_row`); the Python measures stay as the reference, used where the core refuses a file.
+- The path-data reader of the editor's AI workspace (`navdata::load`, `compare_cells`) moved into `bc2-navbuild`
+  (`bc2_navbuild::navdata`); the editor re-exports it, with the same answers and error texts.
+
 ## [0.36.0] - 2026-11-27
 
 Round OR10 retires Project OPFOR's Python of the console Onslaught port's stages 5 - 7: OPFOR now needs this

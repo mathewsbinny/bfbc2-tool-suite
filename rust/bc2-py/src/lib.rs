@@ -708,7 +708,7 @@ mod bc2_native {
     #[pymodule_export]
     use super::navtools::{
         DomainGraph, OrderAreas, navkit_df, navkit_diff, navkit_domain_graph, navkit_level_scan,
-        navkit_obstacle_distance, navkit_order_areas, navkit_terrain_blocks,
+        navkit_obstacle_distance, navkit_order_areas, navkit_parity_row, navkit_terrain_blocks,
     };
 
     /// The crate version, to tell builds apart.

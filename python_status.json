@@ -673,12 +673,12 @@
    ],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
-   "lines": 427,
-   "note": "Rust answers argument errors and \"no reference run\"; left: run (the measures over many levels)",
+   "lines": 444,
+   "note": "OR16: run and show are Rust, and run_level (navregress, the harness, navsample_offline) takes its row from the core - every measure, 15 of 15 regression levels identical; the Python measures stay as the reference (where the core refuses a file) and islands() for navvehicle",
    "path": "bfbc2-auto-navkit/tools/navparity.py",
-   "retiring": "NK5",
-   "rust": "bfbc2 navparity (bc2-cli navtools::navparity)",
-   "status": "partly"
+   "retiring": "PY1",
+   "rust": "bfbc2 navparity (bc2-cli navtools::navparity); bc2_navbuild::navparity (navkit_parity_row)",
+   "status": "twin"
   },
   {
    "callers": "navkit.py, navboundary, navdf, navsample_offline, navvehicle, harness; tests 9",
@@ -2839,7 +2839,7 @@
    "note": "its Python twins retired (E3o); cells and areas from the core",
    "path": "core/bfbc2core/navdata.py",
    "retiring": "NK5",
-   "rust": "bc2_navbuild parity / bc2-editor navdata",
+   "rust": "bc2_navbuild parity / navdata (OR16: moved from bc2-editor)",
    "status": "ported"
   },
   {
@@ -3951,6 +3951,18 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "benchmark or parity script",
+   "lines": 62,
+   "note": "round OR16's parity: navparity's rows from the core against the Python measures, and bfbc2.exe's saved run",
+   "path": "rust/parity_navparity_rows.py",
+   "retiring": "stays",
+   "rust": "",
+   "status": "stays"
+  },
+  {
+   "callers": "by hand",
+   "embedded_by": [],
+   "folder": "rust",
+   "kind": "benchmark or parity script",
    "lines": 114,
    "note": "NK1 parity against a pre-NK1 checkout",
    "path": "rust/parity_nk1_apply.py",
@@ -4047,7 +4059,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 922,
+   "lines": 927,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4784,8 +4796,8 @@
  ],
  "totals": {
   "all": {
-   "files": 393,
-   "lines": 115615
+   "files": 394,
+   "lines": 115699
   },
   "by_folder": {
    "(root)": {
@@ -4812,14 +4824,14 @@
    },
    "bfbc2-auto-navkit": {
     "files": 56,
-    "lines": 14860,
+    "lines": 14877,
     "live": 1873,
-    "partly": 4418,
+    "partly": 3991,
     "ported": 273,
     "retired-pending": 0,
     "stays": 0,
     "test": 5475,
-    "twin": 2821
+    "twin": 3265
    },
    "bfbc2-automated-map-and-bot-test-harness": {
     "files": 15,
@@ -4998,13 +5010,13 @@
     "twin": 0
    },
    "rust": {
-    "files": 38,
-    "lines": 7844,
+    "files": 39,
+    "lines": 7911,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7577,
+    "stays": 7644,
     "test": 267,
     "twin": 0
    },
@@ -5048,8 +5060,8 @@
     "lines": 5089
    },
    "partly": {
-    "files": 19,
-    "lines": 13587
+    "files": 18,
+    "lines": 13160
    },
    "ported": {
     "files": 23,
@@ -5060,16 +5072,16 @@
     "lines": 310
    },
    "stays": {
-    "files": 81,
-    "lines": 17779
+    "files": 82,
+    "lines": 17846
    },
    "test": {
     "files": 193,
     "lines": 53204
    },
    "twin": {
-    "files": 57,
-    "lines": 22616
+    "files": 58,
+    "lines": 23060
    }
   }
  }

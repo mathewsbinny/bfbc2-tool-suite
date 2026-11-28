@@ -6745,3 +6745,99 @@ side wrote to `game\`; OPFOR's `game\` was only read through junctions.
 - The in-process DbxEdit / FbrbTool commands still write no tool log ("OR9", "What is left").
 - **Unproven until a playtest**: nothing new in game - the bundles are the Python's byte for byte, so the levels play
   as they did with the Python stages.
+
+## OR16: the suite's remaining Python, first part - NavKit's parity measures in Rust (2026-11-27, branch `or16`)
+
+The brief: port the suite's live (17 files, 5,089 lines) and partly (19 files, 13,587 lines) Python, by value, each
+proven against its Python twin, leaving OPFOR's files (OR13, OR15), the tests ("Tests in Rust") and other rounds'
+work alone. Version 0.39.0 (no OPFOR change, so no `SUITE_REQUIRES` move). Nothing was written to OPFOR's `game\`;
+the game never launched. The only files written in OPFOR's `work\` were the proof's saved runs
+(`work\navkit\parity\or16_rs.json`, removed afterwards).
+
+### The survey
+
+| File | Lines | Status | Owner / why not here | Value |
+|---|---:|---|---|---|
+| `bfbc2-auto-navkit/tools/navparity.py` | 427 | partly | unowned (NK5 done) | **high**: every NavKit regression (15 levels), the harness, the offline sampler's comparisons; 17 suite modules import it - **ported here** |
+| `bfbc2-auto-navkit/tools/navregress.py` | 323 | live | unowned (NK5 done) | high (the regression run; builds are Rust, the run and its inputs Python); needs hours of builds to prove - OR16-rest |
+| `bfbc2-automated-map-and-bot-test-harness/` `harness.py`, `testharness/{classify, levelchecks, levelinfo, checks}.py` | 1,377 | live / partly | PR1b-2 (done), Tests in Rust for the tests | medium (the harness's run: NumPy draws, NavKit builds) - OR16-rest |
+| `bfbc2-auto-navkit/tools/navsample.py` (flood / compare, the info / compare command line) | 278 | partly | NK4 done | low (diagnostics) - OR16-rest |
+| `bfbc2-auto-navkit/tools/detailed.py` (`--score`, `build_inputs` calls) | 105 | partly | NK5 done | low - OR16-rest |
+| `bfbc2-auto-navkit/tools/navboundary.py`, `navwater.py` | 510 | live | proposed NKG1 (done) | low (diagnostics only tests call) - OR16-rest |
+| `bfbc2-auto-navkit/tools/navwater_mesh.py`, `navvehicle.py` (flood, seeds), `navsample_offline.py` (research drivers) | 2,800 | live / partly | A3, NKS-deep C-rest (prototypes and research) | low until A3 - left to those rounds |
+| `bfbc2-auto-navkit/navkit.py`, `tools/navwalk.py`, `tools/sample_all.py` | 1,753 | partly / live | the in-game sample starts the game (Python by rule); the GUI and tests call the rest | - |
+| `bfbc2-auto-navkit/tools/hpdview.py` | 95 | live | PR1c (delete) | - |
+| `bfbc2-bf1943-import/{bf1943import, dbxcatalogue, meshport, dbxparitylib}.py` | 1,639 | partly / live | OPFOR in Rust stage 2 / 4 (their callers are OPFOR's WW2 modules, OR15) | `dbxparitylib.instances` (OPFOR's qa_checks): small - OR16-rest, with OR15 |
+| `bfbc2-console-convert/{audio, texqa}.py` | 1,817 | partly | PY1 (their leftovers are the writers' references and PIL sheets) | low |
+| `bfbc2-shader-tools/{pcbuild, xdiff, xenos_exec, renderqa, shaderdb}.py` | 5,432 | live / partly | OR15's recorded exceptions (d3dcompiler, shaderview.exe windows), xenos_exec kept Python by measurement (E3f) | - |
+| `bfbc2-anim-tools/granny.py`, `bfbc2-model-tools/shapes.py` | 1,294 | partly | PY1 (the `*_reference` twins) | - |
+| `suite_paths.py`, `core/bfbc2core/{__init__, envvars, native}.py` | 824 | live | the last Python / Tests in Rust | - |
+
+### What moved
+
+| Python | Lines | now |
+|---|---:|---|
+| `navparity.run_level`'s measures: `navdiff.diff`'s totals, `navdf.compare_sectors`' figures, `navcompare.compare` (`ordercheck.order_points`, `PathData` with clip and drop, `on_area`, `nearest_group`, `main_network`, the pairwise check), `stale_nodes`, `islands`, `ladder_ground` (`navdata.load`, `compare_cells`), `runtime_components` / `_tarjan` / `runtime_islands`, the row in its key order | ~330 of the module, plus the glue of 6 others | `bc2_navbuild::navparity::level_row` (and `order_points`), bound as `bc2_native.navkit_parity_row`; `run_level` calls it and keeps the Python as the reference where the core refuses a file |
+| `navparity.py run` (targets, the row's first keys, the log line, the saved run, the table) | ~40 | `bfbc2.exe navparity run` (`bc2-cli navtools::navparity::run_levels`): no Python unless the core refuses a level |
+| the editor's `navdata::load` / `compare_cells` (the Rust port of `navdata.py`) | 500 Rust | moved to `bc2_navbuild::navdata` (`build` on a parsed file); the editor's `load` wraps it with its old error texts |
+
+`navparity.py` becomes a twin (PYTHON_STATUS.md): live 17, partly 18 (13,160 lines), twin 58.
+
+**How the row matches.** Each value is computed as the Python computes it: the same float expressions in the same
+order (`100.0 * a / b` against `a / b * 100`), Python's `round(x, n)`, `x ** 2` (`pymath::sq`), the stale test's
+float32 arithmetic (NumPy 2 / NEP 50: the Python float meets the float32 sample heights as float32), the first of
+equal nearest candidates in the reference's cell-loop order, `np.argmin`'s first minimum in `nearest_group` (searched
+in the 15 m cells around the point: only a node within 15 m can be the answer). Where the Python would raise or fold
+(an edge out of range, a value that is not finite, a mesh the core does not read, two sectors with one id), the core
+refuses and the Python runs.
+
+### Proof
+
+`rust\parity_navparity_rows.py regression_last or16_rs` on the 15 levels and candidates of OPFOR's saved
+`regression_last` run (NavKit's builds of 2026-11-27 in `work\navkit\regress`): each level's row from the core against
+the Python measures in the same process, and the rows `bfbc2.exe navparity run or16_rs <the 15 level=file pairs>`
+saved (`BFBC2_CLI_TRACE`: `navparity rust`):
+
+| Level | Python (s) | Rust (s) | Row | bfbc2.exe's row |
+|---|---:|---:|---|---|
+| sp_01 | 11.22 | 4.80 | identical | identical |
+| sp_02 | 7.26 | 3.85 | identical | identical |
+| sp_03 | 16.19 | 5.43 | identical | identical |
+| sp_04 | 12.65 | 6.86 | identical | identical |
+| sp_003_b | 15.32 | 5.42 | identical | identical |
+| sp_004_b | 2.75 | 1.13 | identical | identical |
+| sp_005 | 16.17 | 6.13 | identical | identical |
+| sp_005_b | 25.95 | 15.05 | identical | identical |
+| sp_006 | 22.87 | 11.73 | identical | identical |
+| sp_007 | 13.49 | 5.08 | identical | identical |
+| sp_008 | 3.78 | 1.41 | identical | identical |
+| sp_008_b | 2.03 | 0.73 | identical | identical |
+| sp_009 | 0.27 | 0.11 | identical | identical |
+| ons_mp_002 | 2.99 | 1.42 | identical | identical |
+| ons_mp_004 | 2.37 | 1.02 | identical | identical |
+| **15 levels** | **155.3** | **70.2** | **15 identical** | **15 identical** |
+
+Times on a PC shared with two other rounds' builds (a first run, less loaded: Python 105.1 s, Rust 45.3 s); the
+whole `bfbc2.exe navparity run` of the 15 levels took 47 - 53 s, its table the Python's. An earlier Rust row searched
+`nearest_group` over every node (as NumPy does); the 15 m cells changed no row.
+
+Checks: clippy `--all-targets -D warnings` on bc2-navbuild, bc2-py, bc2-cli and bc2-editor and on each bc2-cli tool
+group alone; cargo fmt; the crates' tests (bc2-navbuild's new `navparity` tests: Tarjan's numbering, `order_points`'
+patrol chain and duplicates, the refused Transform, `near_pairs`' first of equals); the editor's `nav_parity` tests on
+the moved reader; ruff and mypy on the changed Python; the quick tier; `spec/trace.py --check`.
+
+### What is left (OR16-rest)
+
+1. **`navregress.py`'s run in Rust** (`bfbc2.exe navregress`): the build inputs (`inputs`, the bounds, `detailed_of`,
+   `ladders_of` - mostly `bc2_navbuild::inputs` already, from NK6's level driver), `build_level` on
+   `bc2_navbuild::build`, the progress estimates and `compare`; its measures are now `level_row`. Proof: two levels'
+   builds (sp_009, sp_004_b) byte for byte and their log lines, then one full regression when a slot allows (hours).
+2. **The harness's run** (`harness.py run`, `testharness/{levelinfo, classify, levelchecks, checks}.py`): the level
+   reading (points, AI layer, load set: much of it in `bc2_harness` and the editor's `AiLayer`), the infantry-point
+   classification, the AI-readiness checks, the NumPy draws; proof on the saved harness runs.
+3. **`dbxparitylib.instances`** as a binding of `bc2-cli bf1943 dbxparity`'s flattening (moved into a library crate),
+   with OR15 (its caller is OPFOR's WW2 `qa_checks`).
+4. **The diagnostics** `navsample.py` flood / compare, `detailed.py --score`, `navboundary.py`, `navwater.py`: small,
+   run by hand; port or retire with PY1.
+5. **Speed**: the Rust row still takes 1 - 15 s on the large levels; reading the 90 MB sample file and the two
+   `navdata` builds are the likely costs (not profiled this round).

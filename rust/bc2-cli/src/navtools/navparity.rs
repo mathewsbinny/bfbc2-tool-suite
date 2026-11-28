@@ -1,7 +1,10 @@
-//! `bfbc2 navparity show <name> [<other>]`: NavKit's `tools\navparity.py`'s table of saved parity runs
-//! (`<OPFOR>\work\navkit\parity\<name>.json`). `run` measures path data (NumPy and NavKit's measures in Python around
-//! the Rust core): handed to the Python, as is a saved run whose values Python's formatting would treat in its own
-//! way (a missing or non-numeric measure, a file that is not plain JSON).
+//! `bfbc2 navparity run <name> <level>=<candidate.hpd> ... | --pattern "<path with {lv}>" [--levels ...]` and
+//! `bfbc2 navparity show <name> [<other>]`: NavKit's `tools\navparity.py` - each level's candidate path data measured
+//! against DICE's (round OR16: `bc2_navbuild::navparity::level_row`, every measure in Rust), the run saved in
+//! `<OPFOR>\work\navkit\parity\<name>.json`, and the table of saved runs. Handed to the Python: a level the core
+//! refuses (no DICE file, a converted partition or terrain that does not read, a mesh or value the Python would raise
+//! on), and a saved run whose values Python's formatting would treat in its own way (a missing or non-numeric
+//! measure, a file that is not plain JSON).
 
 #![allow(
     clippy::indexing_slicing,
@@ -20,6 +23,7 @@ use crate::pyfmt::docstring;
 use crate::pyjson::{self, Value};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
+use bc2_navbuild::pyjson::Value as NValue;
 
 const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navparity.py");
 
@@ -347,7 +351,7 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     }
     let root = find_opfor(opfor.as_deref(), "NavKitError")?;
     if args[0] != "show" {
-        return Err(Fail::Python);
+        return run_levels(py, &root, &args);
     }
     let mut runs = Vec::new();
     for n in args.iter().skip(1).take(2) {
@@ -360,5 +364,171 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     } else {
         table(py, &runs[1], Some(&runs[0]))?;
     }
+    Ok(0)
+}
+
+/// `navparity.level_xml(root, lv)`: the converted level partition (`None`: the Python raises its error).
+fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
+    let d = pyos::join(root, &["work", "levels", lv, "dist", "levels"])?;
+    let Ok(names) = pyos::listdir(&d) else {
+        return Ok(None);
+    };
+    let want = format!("{lv}.xml");
+    for f in names {
+        if f.to_lowercase() == want {
+            return Ok(Some(pyos::join2(&d, &f)?));
+        }
+    }
+    Ok(None)
+}
+
+/// `navparity.terrain_bounds(root, lv)`: (minX, minZ, maxX, maxZ) of the level's height field, or None; `Err`: a
+/// height field that does not read (the Python raises).
+fn terrain_bounds(root: &str, lv: &str) -> PyResult<Option<[f64; 4]>> {
+    let d = pyos::join(root, &["work", "levels", lv, "terrain"])?;
+    for (r, _dirs, files) in pyos::walk(&d)? {
+        for f in files {
+            if f.to_lowercase().ends_with(".heightfield-000.res") {
+                let data = pyos::read(&pyos::join2(&r, &f)?)?;
+                let hf = bc2_formats::terrain::parse(&data).map_err(|_| Fail::Python)?;
+                return Ok(Some([
+                    f64::from(hf.min[0]),
+                    f64::from(hf.min[2]),
+                    f64::from(hf.max[0]),
+                    f64::from(hf.max[2]),
+                ]));
+            }
+        }
+    }
+    Ok(None)
+}
+
+/// `navparity.run_level(root, lv, candidate, print)`: the row (`bc2_navbuild`'s JSON values) and its log line.
+fn run_level(py: &mut Py, root: &str, lv: &str, candidate: &str) -> PyResult<Vec<(String, NValue)>> {
+    use bc2_navbuild::navparity;
+    let installed = pyos::join(
+        root,
+        &[
+            "game",
+            "Output",
+            "win32",
+            "ai",
+            "levels",
+            lv,
+            "infantry",
+            "pathdata.hpd",
+        ],
+    )?;
+    let reference = super::pycommon::original_file(&installed)?.ok_or(Fail::Python)?;
+    let xml = level_xml(root, lv)?.ok_or(Fail::Python)?;
+    let t = std::time::Instant::now();
+    let clip = terrain_bounds(root, lv)?;
+    let samples = [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")]
+        .iter()
+        .map(|n| pyos::join(root, &["work", "navsample", n]))
+        .collect::<PyResult<Vec<String>>>()?
+        .into_iter()
+        .find(|p| pyos::isfile(p));
+    let samples = match samples {
+        Some(p) => Some(
+            bc2_navbuild::walk::Samples::load(std::path::Path::new(&p))
+                .map_err(|_| Fail::Python)?
+                .0,
+        ),
+        None => None,
+    };
+    let (rb, cb) = (pyos::read(&reference)?, pyos::read(candidate)?);
+    let rf = bc2_formats::hpd::parse(&rb).map_err(|_| Fail::Python)?;
+    let cf = bc2_formats::hpd::parse(&cb).map_err(|_| Fail::Python)?;
+    let points = navparity::order_points(&navparity::universal_text(&pyos::read(&xml)?)).ok_or(Fail::Python)?;
+    let measured = navparity::level_row(&navparity::LevelInputs {
+        reference: &rf,
+        candidate: &cf,
+        points: &points,
+        clip,
+        samples: samples.as_ref(),
+    })
+    .ok_or(Fail::Python)?;
+    let mut row: Vec<(String, NValue)> = vec![
+        ("level".to_owned(), NValue::Str(lv.to_owned())),
+        ("candidate".to_owned(), NValue::Str(candidate.to_owned())),
+        ("candidate_sha1".to_owned(), NValue::Str(pyos::sha1_hex(&cb))),
+        (
+            "reference_clip".to_owned(),
+            clip.map_or(NValue::Null, |c| NValue::floats(&c)),
+        ),
+    ];
+    row.extend(measured);
+    let f = |k: &str| -> PyResult<f64> {
+        row.iter()
+            .find(|(n, _)| n == k)
+            .and_then(|(_, v)| v.as_f64())
+            .ok_or(Fail::Python)
+    };
+    let w = |x: f64, width: usize, p: usize| rjust(&fixed(x, p), width);
+    let line = format!(
+        "  {} ground {} % (+{} % extra)  areas {} %  nodes {} %  connectivity {} %  AI positions {} %  ({} s)",
+        super::pycommon::ljust(lv, 9),
+        w(f("ground")?, 6, 2),
+        fixed(f("extra_ground")?, 1),
+        w(f("areas_same")?, 6, 2),
+        w(f("nodes_same")?, 6, 2),
+        w(f("connectivity")?, 6, 2),
+        w(f("ai_coverage")?, 5, 1),
+        fixed(t.elapsed().as_secs_f64(), 0)
+    );
+    py.print(&line)?;
+    Ok(row)
+}
+
+/// `navparity.py run <name> ...`.
+fn run_levels(py: &mut Py, root: &str, args: &[String]) -> PyResult<i32> {
+    let name = &args[1];
+    let at = |flag: &str| args.iter().position(|a| a == flag);
+    let targets: Vec<(String, String)> = if let Some(i) = at("--pattern") {
+        let pattern = args.get(i + 1).ok_or(Fail::Python)?;
+        let levels: Vec<String> = match at("--levels") {
+            Some(j) => args
+                .get(j + 1)
+                .ok_or(Fail::Python)?
+                .split(',')
+                .map(str::to_owned)
+                .collect(),
+            None => LEVELS.iter().map(|s| (*s).to_owned()).collect(),
+        };
+        levels
+            .into_iter()
+            .map(|lv| {
+                let p = pattern.replace("{lv}", &lv);
+                (lv, p)
+            })
+            .collect()
+    } else {
+        args.iter()
+            .skip(2)
+            .filter_map(|a| a.split_once('=').map(|(l, p)| (l.to_owned(), p.to_owned())))
+            .collect()
+    };
+    py.print(&format!("parity run '{name}': {} level(s)", targets.len()))?;
+    let mut rows = Vec::new();
+    for (lv, path) in &targets {
+        rows.push(NValue::Dict(run_level(py, root, lv, path)?));
+    }
+    let now = crate::clock::now();
+    let run = NValue::Dict(vec![
+        ("name".to_owned(), NValue::Str(name.clone())),
+        (
+            "date".to_owned(),
+            NValue::Str(format!("{} {:02}:{:02}", now.date(), now.hour, now.minute)),
+        ),
+        ("levels".to_owned(), NValue::List(rows)),
+    ]);
+    let text = bc2_navbuild::pyjson::dumps(&run, Some(1));
+    let path = save_path(root, name)?;
+    pyos::write_text_plain(&path, &text)?;
+    py.print("")?;
+    let saved = pyjson::loads(&text).ok_or(Fail::Python)?;
+    table(py, &saved, None)?;
+    py.print(&format!("\nsaved: {path}"))?;
     Ok(0)
 }

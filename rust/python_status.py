@@ -149,9 +149,12 @@ TABLE: tuple[Row, ...] = (
     R(f'{NAV}/tools/navnative.py', SHIM, 'ported', 'bc2_native (the E4e functions)',
       'levelobjects, navdf, navdiff, navdomains, navsample_offline, navvehicle, ordercheck; tests 2',
       'PR1b-2', "the switch between E4e's Rust and their Python references; goes with them (one backend registry)"),
-    R(f'{NAV}/tools/navparity.py', TOOL, 'partly', 'bfbc2 navparity (bc2-cli navtools::navparity)',
-      '17 suite modules (navregress, harness, NavKit tools); tests 5', 'NK5',
-      'Rust answers argument errors and "no reference run"; left: run (the measures over many levels)'),
+    R(f'{NAV}/tools/navparity.py', TOOL, 'twin', 'bfbc2 navparity (bc2-cli navtools::navparity); '
+      'bc2_navbuild::navparity (navkit_parity_row)',
+      '17 suite modules (navregress, harness, NavKit tools); tests 5', 'PY1',
+      'OR16: run and show are Rust, and run_level (navregress, the harness, navsample_offline) takes its row from '
+      'the core - every measure, 15 of 15 regression levels identical; the Python measures stay as the reference '
+      '(where the core refuses a file) and islands() for navvehicle'),
     R(f'{NAV}/tools/navregress.py', TOOL, 'live', 'bfbc2 navregress (arguments only)',
       'navkit.py, navboundary, navdf, navsample_offline, navvehicle, harness; tests 9', 'NK5',
       'the regression builds call navwalk.build (Rust since NK5); left: the run, its inputs and measures in Python'),
@@ -558,7 +561,7 @@ TABLE: tuple[Row, ...] = (
     R('core/bfbc2core/native.py', LIB, 'live', 'bc2-cli pyproc (RETIRED list mirrored)',
       '63 suite modules, CI workflows; tests 53; OPFOR 11', 'PR1b-2 (one registry), then the last Python',
       'finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI'),
-    R('core/bfbc2core/navdata.py', LIB, 'ported', 'bc2_navbuild parity / bc2-editor navdata',
+    R('core/bfbc2core/navdata.py', LIB, 'ported', 'bc2_navbuild parity / navdata (OR16: moved from bc2-editor)',
       'navboundary, navparity, navwater_mesh, harness, overlay; tests 11', 'NK5',
       'its Python twins retired (E3o); cells and areas from the core'),
     R('core/bfbc2core/navpath.py', LIB, 'ported', 'bc2_navbuild astar / navpath', 'harness checks; tests 6', 'PR1b-2',
@@ -687,6 +690,8 @@ TABLE: tuple[Row, ...] = (
       "checkouts pinned at bda5b8d or earlier: they need navbuild.py)"),
     R('rust/parity_nk5_build.py', BENCH, 'stays', '', 'by hand', 'stays',
       "round NK5's parity: whole regression builds, old against new (files, log lines, time and peak memory)"),
+    R('rust/parity_navparity_rows.py', BENCH, 'stays', '', 'by hand', 'stays',
+      "round OR16's parity: navparity's rows from the core against the Python measures, and bfbc2.exe's saved run"),
     R('rust/parity_menuart.py', BENCH, 'stays', '', 'by hand', 'stays',
       "round OR5's picture operations (bc2_menu::pil / modeart) against Pillow, numpy and OPFOR's retired onslaught_art"),
     R('rust/parity_menu_movies.py', BENCH, 'stays', '', 'by hand', 'stays',
