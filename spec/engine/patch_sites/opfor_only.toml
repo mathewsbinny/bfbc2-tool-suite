@@ -174,7 +174,7 @@ address = 0x009421F0
 length = 6
 kind = "detour"
 family = "era-menus"
-status = "opfor-only"
+status = "applied"
 era = "all"
 function = 0x009421F0
 function_size = 1038
@@ -187,7 +187,7 @@ purpose = "Offline Matches / Play Now's mode and map lists: adds an ONSLAUGHT re
 convention = "thiscall(ecx = the level catalogue, UiManager+0xC3F34), returns the extern value"
 preserve = "ecx; OPFOR swaps the catalogue's record vector (+0x38/+0x3C) for a copy with ONSLAUGHT records appended for the call and restores it; no relative branch in the prologue"
 callers = "1: the main menu's extern getter 0x76EC30 (call at 0x76EF40, extern multiplayerMaps)"
-gate = "always (OPFOR)"
+gate = "bfo: installed always; ONSLAUGHT records added in the BFBC2 era only (OPFOR: always)"
 rules = [
   "MOD-BRWS-1",
   "NET-SB-3",
@@ -196,15 +196,21 @@ rules = [
   "ERA-NEW-1",
   "ERA-NEW-2",
 ]
-opfor = "src/dll/server_browser.cpp:497-560, :805; absent in bfo"
+code = "crates/opfor-host/src/server_browser.rs:680"
+opfor = "src/dll/server_browser.cpp:497-560, :805"
 root_cause = "engine"
 converter_fix = "partly: the level description converters could tag WW2 / BFBC1 levels with the tag of the era's engine mod, but Onslaught records do not exist in DICE data at all"
 better_hook = "bfo already detours the only caller, MenuExternGetter 0x76EC30 (hooks.rs detour_extern_getter): handle the name 'multiplayerMaps' there by swapping catalogue+0x38/+0x3C for an era-filtered, Onslaught-extended copy around the original call - no new hook"
 needed = "yes: bfo's BF1943 era runs on engine mod 1, so the stock builder lists only VIETNAM-tagged records there and none of the PACIFIC-tagged WW2 levels; BFBC1 levels are absent everywhere; no Onslaught entries (bfo docs/engine/network-offline.md: Offline Matches uses this builder)"
 verdict = "port"
 confidence = "medium"
-issues = []
+issues = [
+  "bfo's port (SP-2) adds only the ONSLAUGHT records (one per installed maps.ini Onslaught map, the engine's record vector put back after the call), BFBC2 era only; OPFOR's Pacific War / Vietnam menu-mode placement is not ported.",
+]
 added = "2026-10-24 1b0a647 (OPFOR)"
+changed = [
+  "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the detour at the function start (BUILD_MP_MAPS / BUILD_MP_MAPS_PROLOGUE); the panel's startFindServer of an ONSLAUGHT record starts the level offline",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-build_mp_maps"
 
@@ -214,7 +220,7 @@ address = 0x0095178F
 length = 5
 kind = "call_redirect"
 family = "era-menus"
-status = "opfor-only"
+status = "applied"
 era = "all"
 function = 0x00951480
 function_size = 1153
@@ -235,14 +241,18 @@ rules = [
   "MENU-CAT-1",
   "NET-SB-1",
 ]
-opfor = "src/dll/server_browser.cpp:461-494, :801; absent in bfo"
+code = "crates/opfor-host/src/server_browser.rs:670"
+opfor = "src/dll/server_browser.cpp:461-494, :801"
 root_cause = "engine"
 converter_fix = "renaming the WW2 levels to carry a digit would remove it but breaks the DICE-name fidelity rule; keep the redirect"
 needed = "yes: bfo's config/maps.ini lists those four digitless WW2 levels and server_browser.rs fills engine browser rows for them (row_mode_text handles AIR SUPERIORITY)"
-verdict = "port"
+verdict = "keep"
 confidence = "high"
 issues = []
 added = "2026-11-12 3306751 (OPFOR)"
+changed = [
+  "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the call rel32 redirected to catalog_base_level (CATALOG_BASE_CALL / CATALOG_BASE_CALL_BYTES); verdict port to keep",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-catalog_base_call"
 
@@ -252,7 +262,7 @@ address = 0x00956C2F
 length = 5
 kind = "call_redirect"
 family = "era-menus"
-status = "opfor-only"
+status = "applied"
 era = "all"
 function = 0x00956A80
 function_size = 903
@@ -271,14 +281,18 @@ rules = [
   "NET-SB-1",
   "NET-SB-2",
 ]
-opfor = "src/dll/server_browser.cpp:420-458, :800; absent in bfo"
+code = "crates/opfor-host/src/server_browser.rs:675"
+opfor = "src/dll/server_browser.cpp:420-458, :800"
 root_cause = "data"
 converter_fix = "the WW2 description converter could give Coral Sea its own key, but that changes DICE's data and its stats mapping; keep the redirect"
 needed = "yes: bfo's maps.ini lists CORAL_SEA under Air Superiority, so in the BF1943 era every other Conquest row would blank once Coral Sea is in the catalogue"
-verdict = "port"
+verdict = "keep"
 confidence = "medium"
 issues = []
 added = "2026-11-16 6f809e1 (OPFOR)"
+changed = [
+  "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the call rel32 redirected to row_mode_name (ROW_MODE_NAME_CALL / ROW_MODE_NAME_CALL_BYTES); verdict port to keep",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-row_mode_name_call"
 
