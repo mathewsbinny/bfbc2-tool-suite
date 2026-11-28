@@ -2069,6 +2069,27 @@
 },
 {
 "category": "navai",
+"code": "BOT-MEAS1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "bot-meas1",
+"lane": "done",
+"note": "BOT0's round plan item 4: spawns routed to objectives on .hpd files (routes found, Rush advances, median length and detour, times at 3.5 / 6.3 m/s, islands, main share, walkable area, one-way traps, a DICE parity column), a stored baseline and a gate; BOT0's numbers reproduced; quick tier on a synthetic level, game tier on BOT0's levels",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navigation",
+"gate"
+],
+"title": "The bot navigation measurement gate in Rust (bfbc2 botmeasure)",
+"version": "unreleased"
+},
+{
+"category": "navai",
 "code": "BOT0",
 "contention": false,
 "date": "2026-11-28",
@@ -5264,6 +5285,29 @@
 "editor"
 ],
 "title": "Obstacle-order route rule",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-PARITY-RETAKE",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "nav-parity-retake",
+"lane": "next",
+"note": "The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are stale; re-record them from the rebuilt file and check the differences are the rebuild's. Game tier only: the quick tier is not affected.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 1,
+"h": 0.5,
+"t": 1
+},
+"tags": [
+"editor"
+],
+"title": "Re-take the editor's game-tier nav_parity answers",
 "version": ""
 },
 {

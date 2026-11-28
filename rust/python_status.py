@@ -778,6 +778,7 @@ TABLE: tuple[Row, ...] = (
     H('tests/replay.py', 'tests 14'),
     T('tests/test_appicon.py'),
     T('tests/test_asset_accuracy.py'),
+    T('tests/test_botmeasure.py'),
     T('tests/test_cli_errors.py'),
     T('tests/test_decomp_tools.py'),
     T('tests/test_patch_sites.py'),

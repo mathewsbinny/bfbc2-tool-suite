@@ -7107,3 +7107,62 @@ round and resuming, a move interrupted before and after its rename, both sides p
 fresh lock refused, a delete through a junction into a game copy that leaves the game whole, the doctor finding a
 dangerous link and a duplicate copy); `core/tests/test_datareg.py` (the resolver's rules, and the Rust
 `bfbc2 data where` equal to the Python for all 22 sets); OPFOR `test_paths_datamove`; bfo `datapath` test.
+
+## BOT-MEAS1: the bot navigation measurement gate in Rust (2026-11-28, branch `bot-meas1`)
+
+`bfbc2 botmeasure measure | run | gate | fixture` (`bc2_navbuild::botmeasure`, `spec/transforms/botmeasure.md`,
+BOTM-PTS-1 - BOTM-GATE-2): round BOT0's mesh method ported (its `gridnav.py` `mesh_measure` and `points_from_xml.py`,
+read as references, not called). The path-data reader the editor's AI workspace used moved from `bc2-editor` to
+`bc2_navbuild::navdata` (re-exported by the editor), so the gate reads a file exactly as the workspace does.
+
+**The proof** (`tests/botmeasure/bot0_plan.json` on Project OPFOR BFBC2's work folder, the October offline NavKit
+builds, the stock-MP configurations, DICE's Xbox path data): **519 of 519 figures equal** to BOT0's report over its
+26 (level, file) measures (25 distinct: BOT0 measured DICE's Valparaiso file twice) - nodes, edges, islands, large
+islands, main share, cells, walkable and main area, one-way traps and reach, and every route figure (pairs, found,
+found %, median length, detour, run / sprint / max times, the failure reasons). Point counts equal on all 21 levels.
+
+| Level | File | Routes | Median m | Against DICE |
+|---|---|---|---|---|
+| Valparaiso Rush (mp_002, 40 spawns, 10 M-COMs) | DICE `ons_mp_002` | 80/80, advances 16/16 | 127.1 | - |
+| | NavKit `regress/ons_mp_002.hpd` | 80/80, 16/16 | 128.5 | **+1.1 %** length, advances +8.4 %, walkable +2.9 % |
+| | NavKit offline `mp_002` (October) | 78/80, 16/16 | 156.8 | +23.4 % |
+| | NavKit `ons_mp_002` (October) | 68/80, 12/16 | 279.3 | +119.7 % |
+| Atacama Conquest (mp_005, 16 spawns, 3 flags) | DICE `ons_mp_005gr` | 48/48 | 480.3 | - |
+| | NavKit offline `mp_005` | **48/48** | 509.3 | **+6.0 %** length, **+31.5 %** walkable |
+| 19 stock levels (level XML points) | NavKit offline | as BOT0: mp_002sr 0/42, mp_005 102/123 (82.93 %), mp_012gr 696/784 (88.78 %) ... | | |
+
+Time: the whole plan (21 levels, 25 files, 6,913 routes) in **10 s** (release build, rayon over the routes; BOT0's
+Python took 0.6 - 5.2 s per file plus the loads). The gate against `tests/botmeasure/bot0_baseline.json` (these
+results): 25 files compared, 0 losses.
+
+**The gate's rules** (BOTM-GATE-1): a loss when routes found fall, the median length grows (unless more routes are
+found: then the median is of a larger set) or none is left, the detour grows, large islands or one-way traps grow,
+the main share or the walkable area falls - beyond the baseline's tolerance (0 points, 2 %, 0.02, 0, 1 point, 2 %,
+0). Two findings while porting: a chain of one node summed to -0.0 m in Rust (an empty `f64` sum; now 0 m from a
+fold), and a more-found set first counted as a longer median (the rule above).
+
+**The stored baseline's format** (BOTM-GATE-3, for NAV-MP1's NavKit baseline): a results file is the baseline; it
+holds a top-level `generator` and `about`, and per file an optional `build` record (`generator`, `build_seconds`,
+`peak_ram_mb`, `output_bytes`, `counts`), kept and not gated. A builder writes it directly or passes `builds` /
+`generator` in a plan. BOT0's baseline here: 27,741 bytes for 25 files (about 1.1 KB a file).
+
+### Tests
+
+- `cargo test -p bc2-navbuild` (126, 7 new in `botmeasure_tests.rs`: the level XML and configuration points, the
+  pairs, the synthetic level's figures, parity, the gate), `-p bc2-cli`: all pass. The editor's game-tier
+  `nav_parity` (the moved reader, `--ignored`) stops at its first level, `ons_mp_002` NavKit's summary: NavKit's
+  `work\navkit\regress\ons_mp_002.hpd` was rebuilt on 2026-11-27 after the Studio's answers were recorded (11,338
+  nodes now, 16,807 recorded; the gate's figures for it are BOT0's) - the input changed, not the reader, whose code
+  moved unchanged but for its error type and the one-node chain's 0 m.
+- clippy `--all-targets -D warnings` on bc2-navbuild, bc2-cli, bc2-editor: clean. cargo fmt.
+- `tests/test_botmeasure.py` (quick tier `botmeasure`: the synthetic level against `synthetic_baseline.json`, the
+  cut file failed on found %, advances and main share, a missing file failing `--require-all`, usage) and `--game`
+  (game tier `botmeasure:game`: the table above): both pass.
+- `spec/trace.py --emit` / `--check`: 1,694 rules (BOTM-* 13 new).
+
+### What is left
+
+- NAV-MP1's rebuilt stock-MP files (`_rounds\nav-mp1\out\`) were not there yet: when they are, a plan of them against
+  the October builds' baseline is the next gate run.
+- Vehicle path data, and the times against play (BOT0's live pass line: 90 % of bots at their first objective within
+  1.5x the offline time).

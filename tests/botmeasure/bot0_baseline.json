@@ -1,0 +1,992 @@
+{
+  "format": "bfbc2-botmeasure",
+  "levels": {
+    "mp_001": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 439482,
+          "edges": 62460,
+          "file": "mp_001/pathdata.hpd",
+          "islands": 69,
+          "islands_ge25": 13,
+          "main_area_m2": 273290,
+          "main_nodes_pct": 95.54,
+          "nodes": 21468,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 20510,
+          "sha1": "3cb162f4030f3f44",
+          "spawn_to_objective": {
+            "detour_median": 1.419,
+            "fail_reasons": {
+              "the points are on different islands": 4
+            },
+            "found": 264,
+            "found_pct": 98.51,
+            "len_median_m": 240.3,
+            "pairs": 268,
+            "run_s_max": 166.6,
+            "run_s_median": 68.7,
+            "sprint_s_median": 38.1
+          },
+          "walkable_area_m2": 281268
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 4,
+        "pairs": 268,
+        "source": "MP_001.xml",
+        "spawns": 67
+      }
+    },
+    "mp_001sr": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 170334,
+          "edges": 30062,
+          "file": "mp_001sr/pathdata.hpd",
+          "islands": 44,
+          "islands_ge25": 10,
+          "main_area_m2": 104231,
+          "main_nodes_pct": 93.91,
+          "nodes": 10510,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 9870,
+          "sha1": "4be7a193f0c044f8",
+          "spawn_to_objective": {
+            "detour_median": 1.603,
+            "fail_reasons": {},
+            "found": 32,
+            "found_pct": 100.0,
+            "len_median_m": 144.7,
+            "pairs": 32,
+            "run_s_max": 76.0,
+            "run_s_median": 41.3,
+            "sprint_s_median": 23.0
+          },
+          "walkable_area_m2": 109013
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 32,
+        "source": "MP_001SR.xml",
+        "spawns": 16
+      }
+    },
+    "mp_002": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 566541,
+          "edges": 63262,
+          "file": "mp_002/pathdata.hpd",
+          "islands": 100,
+          "islands_ge25": 20,
+          "main_area_m2": 331345,
+          "main_nodes_pct": 88.46,
+          "nodes": 21636,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 19139,
+          "sha1": "1605378878917b5b",
+          "spawn_to_objective": {
+            "detour_median": 1.493,
+            "fail_reasons": {
+              "the points are on different islands": 40
+            },
+            "found": 1070,
+            "found_pct": 96.4,
+            "len_median_m": 428.5,
+            "pairs": 1110,
+            "run_s_max": 371.1,
+            "run_s_median": 122.4,
+            "sprint_s_median": 68.0
+          },
+          "walkable_area_m2": 362586
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 1110,
+        "source": "MP_002.xml",
+        "spawns": 111
+      }
+    },
+    "mp_002_rush": {
+      "mesh": {
+        "dice_ons_mp_002": {
+          "cells_0p8": 441463,
+          "edges": 34284,
+          "file": "infantry/pathdata.hpd",
+          "islands": 28,
+          "islands_ge25": 6,
+          "main_area_m2": 203710,
+          "main_nodes_pct": 74.69,
+          "nodes": 9781,
+          "objective_to_next_stage": {
+            "detour_median": 1.19,
+            "fail_reasons": {},
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 227.2,
+            "pairs": 16,
+            "run_s_max": 83.9,
+            "run_s_median": 64.9,
+            "sprint_s_median": 36.1
+          },
+          "one_way_trap_nodes": 3,
+          "reach_from_main_nodes": 7298,
+          "sha1": "27787d221eba0aed",
+          "spawn_to_objective": {
+            "detour_median": 1.271,
+            "fail_reasons": {},
+            "found": 80,
+            "found_pct": 100.0,
+            "len_median_m": 127.1,
+            "pairs": 80,
+            "run_s_max": 83.4,
+            "run_s_median": 36.3,
+            "sprint_s_median": 20.2
+          },
+          "walkable_area_m2": 282536
+        },
+        "navkit_offline_mp_002": {
+          "cells_0p8": 566541,
+          "edges": 63262,
+          "file": "mp_002/pathdata.hpd",
+          "islands": 100,
+          "islands_ge25": 20,
+          "main_area_m2": 331345,
+          "main_nodes_pct": 88.46,
+          "nodes": 21636,
+          "objective_to_next_stage": {
+            "detour_median": 1.726,
+            "fail_reasons": {},
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 284.6,
+            "pairs": 16,
+            "run_s_max": 133.6,
+            "run_s_median": 81.3,
+            "sprint_s_median": 45.2
+          },
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 19139,
+          "sha1": "1605378878917b5b",
+          "spawn_to_objective": {
+            "detour_median": 1.782,
+            "fail_reasons": {
+              "the points are on different islands": 2
+            },
+            "found": 78,
+            "found_pct": 97.5,
+            "len_median_m": 156.8,
+            "pairs": 80,
+            "run_s_max": 134.4,
+            "run_s_median": 44.8,
+            "sprint_s_median": 24.9
+          },
+          "walkable_area_m2": 362586
+        },
+        "navkit_ons_mp_002": {
+          "cells_0p8": 470682,
+          "edges": 27604,
+          "file": "ons_mp_002/pathdata.hpd",
+          "islands": 134,
+          "islands_ge25": 9,
+          "main_area_m2": 197411,
+          "main_nodes_pct": 65.11,
+          "nodes": 6417,
+          "objective_to_next_stage": {
+            "detour_median": 1.766,
+            "fail_reasons": {
+              "the points are on different islands": 4
+            },
+            "found": 12,
+            "found_pct": 75.0,
+            "len_median_m": 340.4,
+            "pairs": 16,
+            "run_s_max": 162.8,
+            "run_s_median": 97.3,
+            "sprint_s_median": 54.0
+          },
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 4178,
+          "sha1": "3abb722a075ac70b",
+          "spawn_to_objective": {
+            "detour_median": 1.961,
+            "fail_reasons": {
+              "the points are on different islands": 12
+            },
+            "found": 68,
+            "found_pct": 85.0,
+            "len_median_m": 279.3,
+            "pairs": 80,
+            "run_s_max": 162.8,
+            "run_s_median": 79.8,
+            "sprint_s_median": 44.3
+          },
+          "walkable_area_m2": 301236
+        },
+        "navkit_regress_ons_mp_002": {
+          "cells_0p8": 454243,
+          "edges": 35552,
+          "file": "regress/ons_mp_002.hpd",
+          "islands": 95,
+          "islands_ge25": 9,
+          "main_area_m2": 191911,
+          "main_nodes_pct": 70.49,
+          "nodes": 11338,
+          "objective_to_next_stage": {
+            "detour_median": 1.306,
+            "fail_reasons": {},
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 246.2,
+            "pairs": 16,
+            "run_s_max": 88.1,
+            "run_s_median": 70.3,
+            "sprint_s_median": 39.1
+          },
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 7992,
+          "sha1": "322f67490cbdb70e",
+          "spawn_to_objective": {
+            "detour_median": 1.343,
+            "fail_reasons": {},
+            "found": 80,
+            "found_pct": 100.0,
+            "len_median_m": 128.5,
+            "pairs": 80,
+            "run_s_max": 88.0,
+            "run_s_median": 36.7,
+            "sprint_s_median": 20.4
+          },
+          "walkable_area_m2": 290715
+        }
+      },
+      "parity": {
+        "navkit_offline_mp_002": {
+          "advance_found_delta": 0,
+          "advance_len_median_pct": 25.3,
+          "found_delta": -2,
+          "islands_ge25_delta": 14,
+          "len_median_pct": 23.4,
+          "main_area_pct": 62.7,
+          "reference": "dice_ons_mp_002",
+          "walkable_area_pct": 28.3
+        },
+        "navkit_ons_mp_002": {
+          "advance_found_delta": -4,
+          "advance_len_median_pct": 49.8,
+          "found_delta": -12,
+          "islands_ge25_delta": 3,
+          "len_median_pct": 119.7,
+          "main_area_pct": -3.1,
+          "reference": "dice_ons_mp_002",
+          "walkable_area_pct": 6.6
+        },
+        "navkit_regress_ons_mp_002": {
+          "advance_found_delta": 0,
+          "advance_len_median_pct": 8.4,
+          "found_delta": 0,
+          "islands_ge25_delta": 3,
+          "len_median_pct": 1.1,
+          "main_area_pct": -5.8,
+          "reference": "dice_ons_mp_002",
+          "walkable_area_pct": 2.9
+        }
+      },
+      "points": {
+        "advance_pairs": 16,
+        "objectives": 10,
+        "pairs": 80,
+        "source": "config.json",
+        "spawns": 40
+      }
+    },
+    "mp_002sr": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 172159,
+          "edges": 27518,
+          "file": "mp_002sr/pathdata.hpd",
+          "islands": 42,
+          "islands_ge25": 12,
+          "main_area_m2": 71195,
+          "main_nodes_pct": 66.98,
+          "nodes": 9914,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 25,
+          "sha1": "41d92582ecb6a5b1",
+          "spawn_to_objective": {
+            "fail_reasons": {
+              "the points are on different islands": 42
+            },
+            "found": 0,
+            "found_pct": 0.0,
+            "pairs": 42
+          },
+          "walkable_area_m2": 110181
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 42,
+        "source": "MP_002SR.xml",
+        "spawns": 21
+      }
+    },
+    "mp_003": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 248652,
+          "edges": 42654,
+          "file": "mp_003/pathdata.hpd",
+          "islands": 50,
+          "islands_ge25": 12,
+          "main_area_m2": 104095,
+          "main_nodes_pct": 77.78,
+          "nodes": 16075,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 12503,
+          "sha1": "6c118dcc071b495f",
+          "spawn_to_objective": {
+            "detour_median": 1.558,
+            "fail_reasons": {
+              "the points are on different islands": 12
+            },
+            "found": 138,
+            "found_pct": 92.0,
+            "len_median_m": 264.4,
+            "pairs": 150,
+            "run_s_max": 117.9,
+            "run_s_median": 75.5,
+            "sprint_s_median": 42.0
+          },
+          "walkable_area_m2": 159137
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 150,
+        "source": "MP_003.xml",
+        "spawns": 50
+      }
+    },
+    "mp_004": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 327230,
+          "edges": 47810,
+          "file": "mp_004/pathdata.hpd",
+          "islands": 64,
+          "islands_ge25": 7,
+          "main_area_m2": 205139,
+          "main_nodes_pct": 97.0,
+          "nodes": 18173,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 17627,
+          "sha1": "ef0f7f3f3639d40e",
+          "spawn_to_objective": {
+            "detour_median": 1.634,
+            "fail_reasons": {},
+            "found": 342,
+            "found_pct": 100.0,
+            "len_median_m": 383.4,
+            "pairs": 342,
+            "run_s_max": 254.8,
+            "run_s_median": 109.5,
+            "sprint_s_median": 60.9
+          },
+          "walkable_area_m2": 209427
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 342,
+        "source": "MP_004.xml",
+        "spawns": 57
+      }
+    },
+    "mp_004sdm": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 101585,
+          "edges": 18322,
+          "file": "mp_004sdm/pathdata.hpd",
+          "islands": 26,
+          "islands_ge25": 10,
+          "main_area_m2": 62792,
+          "main_nodes_pct": 93.81,
+          "nodes": 6994,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 6561,
+          "sha1": "303da6b452631ead",
+          "spawn_to_objective": {
+            "detour_median": 1.612,
+            "fail_reasons": {
+              "the points are on different islands": 1
+            },
+            "found": 18,
+            "found_pct": 94.74,
+            "len_median_m": 93.2,
+            "pairs": 19,
+            "run_s_max": 66.4,
+            "run_s_median": 26.6,
+            "sprint_s_median": 14.8
+          },
+          "walkable_area_m2": 65014
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 19,
+        "source": "MP_004SDM.xml",
+        "spawns": 19
+      }
+    },
+    "mp_005": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 998776,
+          "edges": 108360,
+          "file": "mp_005/pathdata.hpd",
+          "islands": 88,
+          "islands_ge25": 22,
+          "main_area_m2": 631452,
+          "main_nodes_pct": 95.3,
+          "nodes": 31090,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 29628,
+          "sha1": "e0fa339b5305982f",
+          "spawn_to_objective": {
+            "detour_median": 1.266,
+            "fail_reasons": {
+              "the points are on different islands": 21
+            },
+            "found": 102,
+            "found_pct": 82.93,
+            "len_median_m": 244.0,
+            "pairs": 123,
+            "run_s_max": 197.7,
+            "run_s_median": 69.7,
+            "sprint_s_median": 38.7
+          },
+          "walkable_area_m2": 639216
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 123,
+        "source": "MP_005.xml",
+        "spawns": 41
+      }
+    },
+    "mp_005_conquest": {
+      "mesh": {
+        "dice_ons_mp_005gr": {
+          "cells_0p8": 759250,
+          "edges": 39432,
+          "file": "infantry/pathdata.hpd",
+          "islands": 16,
+          "islands_ge25": 1,
+          "main_area_m2": 485239,
+          "main_nodes_pct": 99.0,
+          "nodes": 8813,
+          "one_way_trap_nodes": 1,
+          "reach_from_main_nodes": 8721,
+          "sha1": "3ea133205858e52c",
+          "spawn_to_objective": {
+            "detour_median": 1.082,
+            "fail_reasons": {},
+            "found": 48,
+            "found_pct": 100.0,
+            "len_median_m": 480.3,
+            "pairs": 48,
+            "run_s_max": 188.1,
+            "run_s_median": 137.2,
+            "sprint_s_median": 76.2
+          },
+          "walkable_area_m2": 485920
+        },
+        "navkit_offline": {
+          "cells_0p8": 998776,
+          "edges": 108360,
+          "file": "mp_005/pathdata.hpd",
+          "islands": 88,
+          "islands_ge25": 22,
+          "main_area_m2": 631452,
+          "main_nodes_pct": 95.3,
+          "nodes": 31090,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 29628,
+          "sha1": "e0fa339b5305982f",
+          "spawn_to_objective": {
+            "detour_median": 1.152,
+            "fail_reasons": {},
+            "found": 48,
+            "found_pct": 100.0,
+            "len_median_m": 509.3,
+            "pairs": 48,
+            "run_s_max": 207.4,
+            "run_s_median": 145.5,
+            "sprint_s_median": 80.8
+          },
+          "walkable_area_m2": 639216
+        }
+      },
+      "parity": {
+        "navkit_offline": {
+          "found_delta": 0,
+          "islands_ge25_delta": 21,
+          "len_median_pct": 6.0,
+          "main_area_pct": 30.1,
+          "reference": "dice_ons_mp_005gr",
+          "walkable_area_pct": 31.5
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 48,
+        "source": "config.json",
+        "spawns": 16
+      }
+    },
+    "mp_005sr": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 278744,
+          "edges": 44684,
+          "file": "mp_005sr/pathdata.hpd",
+          "islands": 30,
+          "islands_ge25": 10,
+          "main_area_m2": 174606,
+          "main_nodes_pct": 95.52,
+          "nodes": 14143,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 13510,
+          "sha1": "124b96bcad5671e2",
+          "spawn_to_objective": {
+            "detour_median": 1.529,
+            "fail_reasons": {},
+            "found": 46,
+            "found_pct": 100.0,
+            "len_median_m": 124.3,
+            "pairs": 46,
+            "run_s_max": 94.2,
+            "run_s_median": 35.5,
+            "sprint_s_median": 19.7
+          },
+          "walkable_area_m2": 178396
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 46,
+        "source": "MP_005SR.xml",
+        "spawns": 23
+      }
+    },
+    "mp_006": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 1018764,
+          "edges": 124194,
+          "file": "mp_006/pathdata.hpd",
+          "islands": 179,
+          "islands_ge25": 25,
+          "main_area_m2": 639182,
+          "main_nodes_pct": 94.96,
+          "nodes": 38575,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 36631,
+          "sha1": "5e3326d6fb9e4867",
+          "spawn_to_objective": {
+            "detour_median": 1.543,
+            "fail_reasons": {
+              "the points are on different islands": 10
+            },
+            "found": 1030,
+            "found_pct": 99.04,
+            "len_median_m": 398.5,
+            "pairs": 1040,
+            "run_s_max": 367.4,
+            "run_s_median": 113.9,
+            "sprint_s_median": 63.3
+          },
+          "walkable_area_m2": 652008
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 1040,
+        "source": "MP_006.xml",
+        "spawns": 104
+      }
+    },
+    "mp_006cq": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 403164,
+          "edges": 59842,
+          "file": "mp_006cq/pathdata.hpd",
+          "islands": 86,
+          "islands_ge25": 11,
+          "main_area_m2": 251233,
+          "main_nodes_pct": 95.13,
+          "nodes": 19797,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 18832,
+          "sha1": "4e9a199f20f2920a",
+          "spawn_to_objective": {
+            "detour_median": 1.421,
+            "fail_reasons": {
+              "the points are on different islands": 9
+            },
+            "found": 186,
+            "found_pct": 95.38,
+            "len_median_m": 156.3,
+            "pairs": 195,
+            "run_s_max": 107.8,
+            "run_s_median": 44.6,
+            "sprint_s_median": 24.8
+          },
+          "walkable_area_m2": 258024
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 195,
+        "source": "MP_006CQ.xml",
+        "spawns": 65
+      }
+    },
+    "mp_006sdm": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 235674,
+          "edges": 36796,
+          "file": "mp_006sdm/pathdata.hpd",
+          "islands": 53,
+          "islands_ge25": 8,
+          "main_area_m2": 146954,
+          "main_nodes_pct": 95.3,
+          "nodes": 11671,
+          "sha1": "0352101d21a926a8",
+          "spawn_to_objective": {
+            "detour_median": 1.412,
+            "fail_reasons": {
+              "no route node within 15 m of the end point": 120,
+              "the points are on different islands": 1
+            },
+            "found": 29,
+            "found_pct": 19.33,
+            "len_median_m": 112.3,
+            "pairs": 150,
+            "run_s_max": 59.8,
+            "run_s_median": 32.1,
+            "sprint_s_median": 17.8
+          },
+          "walkable_area_m2": 150831
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 5,
+        "pairs": 150,
+        "source": "MP_006SDM.xml",
+        "spawns": 30
+      }
+    },
+    "mp_007": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 191083,
+          "edges": 32918,
+          "file": "mp_007/pathdata.hpd",
+          "islands": 56,
+          "islands_ge25": 14,
+          "main_area_m2": 110492,
+          "main_nodes_pct": 82.98,
+          "nodes": 11846,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 9830,
+          "sha1": "e901dc5befa94681",
+          "spawn_to_objective": {
+            "detour_median": 1.424,
+            "fail_reasons": {},
+            "found": 147,
+            "found_pct": 100.0,
+            "len_median_m": 192.9,
+            "pairs": 147,
+            "run_s_max": 141.8,
+            "run_s_median": 55.1,
+            "sprint_s_median": 30.6
+          },
+          "walkable_area_m2": 122293
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 147,
+        "source": "MP_007.xml",
+        "spawns": 49
+      }
+    },
+    "mp_007sdm": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 142018,
+          "edges": 24852,
+          "file": "mp_007sdm/pathdata.hpd",
+          "islands": 39,
+          "islands_ge25": 12,
+          "main_area_m2": 80908,
+          "main_nodes_pct": 80.28,
+          "nodes": 9017,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 7239,
+          "sha1": "1c63ba672bbc79bd",
+          "spawn_to_objective": {
+            "detour_median": 1.487,
+            "fail_reasons": {},
+            "found": 19,
+            "found_pct": 100.0,
+            "len_median_m": 115.8,
+            "pairs": 19,
+            "run_s_max": 51.3,
+            "run_s_median": 33.1,
+            "sprint_s_median": 18.4
+          },
+          "walkable_area_m2": 90891
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 1,
+        "pairs": 19,
+        "source": "MP_007SDM.xml",
+        "spawns": 19
+      }
+    },
+    "mp_008": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 321964,
+          "edges": 51108,
+          "file": "mp_008/pathdata.hpd",
+          "islands": 76,
+          "islands_ge25": 11,
+          "main_area_m2": 201692,
+          "main_nodes_pct": 90.43,
+          "nodes": 17113,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 15476,
+          "sha1": "063f832291dc4dcd",
+          "spawn_to_objective": {
+            "detour_median": 1.663,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 24
+            },
+            "found": 342,
+            "found_pct": 93.44,
+            "len_median_m": 234.5,
+            "pairs": 366,
+            "run_s_max": 228.8,
+            "run_s_median": 67.0,
+            "sprint_s_median": 37.2
+          },
+          "walkable_area_m2": 206056
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 6,
+        "pairs": 366,
+        "source": "MP_008.xml",
+        "spawns": 61
+      }
+    },
+    "mp_009cq": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 248169,
+          "edges": 38856,
+          "file": "mp_009cq/pathdata.hpd",
+          "islands": 135,
+          "islands_ge25": 22,
+          "main_area_m2": 84171,
+          "main_nodes_pct": 57.61,
+          "nodes": 14231,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8198,
+          "sha1": "3542d8677973fe87",
+          "spawn_to_objective": {
+            "detour_median": 1.433,
+            "fail_reasons": {
+              "the points are on different islands": 6
+            },
+            "found": 144,
+            "found_pct": 96.0,
+            "len_median_m": 184.4,
+            "pairs": 150,
+            "run_s_max": 91.1,
+            "run_s_median": 52.7,
+            "sprint_s_median": 29.3
+          },
+          "walkable_area_m2": 158828
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 3,
+        "pairs": 150,
+        "source": "MP_009CQ.xml",
+        "spawns": 50
+      }
+    },
+    "mp_009gr": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 529837,
+          "edges": 76804,
+          "file": "mp_009gr/pathdata.hpd",
+          "islands": 218,
+          "islands_ge25": 37,
+          "main_area_m2": 223350,
+          "main_nodes_pct": 68.45,
+          "nodes": 27576,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 18876,
+          "sha1": "3a4bf01ae8cc8979",
+          "spawn_to_objective": {
+            "detour_median": 1.487,
+            "fail_reasons": {
+              "the points are on different islands": 40
+            },
+            "found": 1360,
+            "found_pct": 97.14,
+            "len_median_m": 389.8,
+            "pairs": 1400,
+            "run_s_max": 291.5,
+            "run_s_median": 111.4,
+            "sprint_s_median": 61.9
+          },
+          "walkable_area_m2": 339095
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 10,
+        "pairs": 1400,
+        "source": "MP_009GR.xml",
+        "spawns": 140
+      }
+    },
+    "mp_012gr": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 596005,
+          "edges": 79794,
+          "file": "mp_012gr/pathdata.hpd",
+          "islands": 73,
+          "islands_ge25": 22,
+          "main_area_m2": 370114,
+          "main_nodes_pct": 95.04,
+          "nodes": 25039,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 23796,
+          "sha1": "05d80534ddd8f252",
+          "spawn_to_objective": {
+            "detour_median": 1.451,
+            "fail_reasons": {
+              "no route node within 15 m of the start point": 72,
+              "the points are on different islands": 16
+            },
+            "found": 696,
+            "found_pct": 88.78,
+            "len_median_m": 362.0,
+            "pairs": 784,
+            "run_s_max": 236.1,
+            "run_s_median": 103.4,
+            "sprint_s_median": 57.5
+          },
+          "walkable_area_m2": 381443
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 8,
+        "pairs": 784,
+        "source": "MP_012GR.xml",
+        "spawns": 98
+      }
+    },
+    "mp_012sr": {
+      "mesh": {
+        "navkit_offline": {
+          "cells_0p8": 185704,
+          "edges": 28660,
+          "file": "mp_012sr/pathdata.hpd",
+          "islands": 22,
+          "islands_ge25": 5,
+          "main_area_m2": 116755,
+          "main_nodes_pct": 96.01,
+          "nodes": 9360,
+          "one_way_trap_nodes": 0,
+          "reach_from_main_nodes": 8987,
+          "sha1": "d0a168eb05945ac5",
+          "spawn_to_objective": {
+            "detour_median": 1.674,
+            "fail_reasons": {},
+            "found": 50,
+            "found_pct": 100.0,
+            "len_median_m": 228.3,
+            "pairs": 50,
+            "run_s_max": 122.7,
+            "run_s_median": 65.2,
+            "sprint_s_median": 36.2
+          },
+          "walkable_area_m2": 118850
+        }
+      },
+      "points": {
+        "advance_pairs": 0,
+        "objectives": 2,
+        "pairs": 50,
+        "source": "MP_012SR.xml",
+        "spawns": 25
+      }
+    }
+  },
+  "rules": {
+    "cell_area_m2": 0.64,
+    "join_xz": 15.0,
+    "join_y": 4.0,
+    "large_island_nodes": 25,
+    "run_speed": 3.5,
+    "sprint_speed": 6.3
+  },
+  "tolerance": {
+    "detour_median": 0.02,
+    "found_pct": 0.0,
+    "islands_ge25": 0,
+    "len_median_pct": 2.0,
+    "main_nodes_pct": 1.0,
+    "one_way_trap_nodes": 0,
+    "walkable_area_pct": 2.0
+  },
+  "version": 1
+}

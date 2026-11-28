@@ -102,7 +102,7 @@ title = "Bots in offline MP and the BFBC2 single-player in battlefield-opfor's h
 ruled = "2026-11-28"
 by = "the user"
 source = "chat, 2026-11-28: \"let's focus on the priority order (bots + single-player first); use the bot work from BF1943 as a point of reference to start from, and measure where we could improve and how\""
-tasks = ["bot0", "dq0", "phx0", "dq5", "dq7", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs"]
+tasks = ["bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs"]
 
 [[priority]]
 rank = 2
@@ -1390,6 +1390,25 @@ tags = ["navai", "input", "editor"]
 done = "2026-11-27"
 body = "Runtime features ported, the stock-MP bots layer, a console aimer CLI, levelfix modularised, the MIT xenolith crates wired in."
 source = "bfo 911dea4"
+
+[[task]]
+id = "bot-meas1"
+code = "BOT-MEAS1"
+title = "The bot navigation measurement gate in Rust (bfbc2 botmeasure)"
+lane = "done"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "gate"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+owner = "bot-meas1"
+parent = "bot0"
+version = "unreleased"
+benchmarks = ["BOT-MEAS1"]
+spec = ["BOTM-PTS-1", "BOTM-PTS-2", "BOTM-PTS-3", "BOTM-GRF-1", "BOTM-GRF-2", "BOTM-RTE-1", "BOTM-RTE-2", "BOTM-RTE-3", "BOTM-PAR-1", "BOTM-PAR-2", "BOTM-GATE-1", "BOTM-GATE-2", "BOTM-GATE-3"]
+body = "BOT0's round plan item 4: spawns routed to objectives on .hpd files (routes found, Rush advances, median length and detour, times at 3.5 / 6.3 m/s, islands, main share, walkable area, one-way traps, a DICE parity column), a stored baseline and a gate; BOT0's numbers reproduced; quick tier on a synthetic level, game tier on BOT0's levels"
+source = "BOT0 report, round plan item 4 (2026-11-28)"
 
 [[task]]
 id = "bot0"
@@ -3454,6 +3473,19 @@ tags = ["editor"]
 raised = "2026-10-20"
 reason = "Not adopted: fired on campaign levels and its nodes were pruned"
 source = "DEVELOPMENT_NOTES section 7"
+
+[[task]]
+id = "nav-parity-retake"
+code = "NAV-PARITY-RETAKE"
+title = "Re-take the editor's game-tier nav_parity answers"
+lane = "next"
+repos = ["suite"]
+category = "navai"
+tags = ["editor"]
+raised = "2026-11-28"
+score = { d = 1, t = 1, h = 0.5 }
+body = "The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are stale; re-record them from the rebuilt file and check the differences are the rebuild's. Game tier only: the quick tier is not affected."
+source = "the coordinator, 2026-11-28 (merge train)"
 
 [[task]]
 id = "nav-regen"

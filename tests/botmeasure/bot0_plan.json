@@ -1,0 +1,209 @@
+{
+  "about": "BOT-MEAS1's proof and the game tier's gate: round BOT0's measurements again (its measurements/all/<lv>.json for 19 levels, its Valparaiso Rush and Atacama Conquest head-to-heads against DICE's path data), paths relative to Project OPFOR BFBC2's folder (--root)",
+  "tolerance": {
+    "found_pct": 0.0,
+    "len_median_pct": 2.0,
+    "detour_median": 0.02,
+    "islands_ge25": 0,
+    "main_nodes_pct": 1.0,
+    "walkable_area_pct": 2.0,
+    "one_way_trap_nodes": 0
+  },
+  "levels": [
+    {
+      "name": "mp_001",
+      "points": {
+        "level_dir": "work/levels/mp_001"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_001/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_001sr",
+      "points": {
+        "level_dir": "work/levels/mp_001sr"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_001sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_002",
+      "points": {
+        "level_dir": "work/levels/mp_002"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_002/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_002sr",
+      "points": {
+        "level_dir": "work/levels/mp_002sr"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_002sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_003",
+      "points": {
+        "level_dir": "work/levels/mp_003"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_003/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_004",
+      "points": {
+        "level_dir": "work/levels/mp_004"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_004/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_004sdm",
+      "points": {
+        "level_dir": "work/levels/mp_004sdm"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_004sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_005",
+      "points": {
+        "level_dir": "work/levels/mp_005"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_005/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_005sr",
+      "points": {
+        "level_dir": "work/levels/mp_005sr"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_005sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_006",
+      "points": {
+        "level_dir": "work/levels/mp_006"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_006/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_006cq",
+      "points": {
+        "level_dir": "work/levels/mp_006cq"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_006cq/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_006sdm",
+      "points": {
+        "level_dir": "work/levels/mp_006sdm"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_006sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_007",
+      "points": {
+        "level_dir": "work/levels/mp_007"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_007/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_007sdm",
+      "points": {
+        "level_dir": "work/levels/mp_007sdm"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_007sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_008",
+      "points": {
+        "level_dir": "work/levels/mp_008"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_008/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_009cq",
+      "points": {
+        "level_dir": "work/levels/mp_009cq"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_009cq/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_009gr",
+      "points": {
+        "level_dir": "work/levels/mp_009gr"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_009gr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_012gr",
+      "points": {
+        "level_dir": "work/levels/mp_012gr"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_012gr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_012sr",
+      "points": {
+        "level_dir": "work/levels/mp_012sr"
+      },
+      "meshes": {
+        "navkit_offline": "work/navkit_offline/mp_012sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_002_rush",
+      "points": {
+        "config": "work/stockmp/mp_002/config.json"
+      },
+      "meshes": {
+        "dice_ons_mp_002": "work/xbox_dlc/454108A800000002/ai/levels/ons_mp_002/infantry/pathdata.hpd",
+        "navkit_regress_ons_mp_002": "work/navkit/regress/ons_mp_002.hpd",
+        "navkit_offline_mp_002": "work/navkit_offline/mp_002/pathdata.hpd",
+        "navkit_ons_mp_002": "work/navkit/ons_mp_002/pathdata.hpd"
+      },
+      "reference": "dice_ons_mp_002"
+    },
+    {
+      "name": "mp_005_conquest",
+      "points": {
+        "config": "work/stockmp/mp_005/config.json"
+      },
+      "meshes": {
+        "dice_ons_mp_005gr": "work/backups/napisal_ons_2026-10-29/Output/win32/ai/levels/ons_mp_005gr/infantry/pathdata.hpd",
+        "navkit_offline": "work/navkit_offline/mp_005/pathdata.hpd"
+      },
+      "reference": "dice_ons_mp_005gr"
+    }
+  ]
+}

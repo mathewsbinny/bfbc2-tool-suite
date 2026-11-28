@@ -3022,7 +3022,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 182,
+   "lines": 187,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "PX6",
@@ -3945,7 +3945,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1400,
+   "lines": 1406,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "PX5",
@@ -4439,7 +4439,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 1011,
+   "lines": 1012,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "PX6",
@@ -4855,6 +4855,19 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
+   "lines": 117,
+   "note": "The bot navigation gate (`bfbc2 botmeasure`, round BOT-MEAS1, spec/transforms/botmeasure.md, BOTM-*).",
+   "path": "tests/test_botmeasure.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
    "lines": 74,
    "note": "Every command-line tool's error handling (no game data): each is run with input that must fail - a file tha...",
    "path": "tests/test_cli_errors.py",
@@ -5180,7 +5193,7 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
-   "lines": 210,
+   "lines": 213,
    "note": "The task registry's agent-harness commands (tasks/build.py next / stale / budget / merge --actual-h, round...",
    "path": "tests/test_tasks_harness.py",
    "retiring": "PX5",
@@ -5288,19 +5301,19 @@
  ],
  "totals": {
   "all": {
-   "files": 399,
-   "lines": 117415
+   "files": 400,
+   "lines": 117547
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1456,
+    "lines": 1462,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1400,
+    "test": 1406,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -5481,8 +5494,8 @@
    },
    "core": {
     "files": 78,
-    "lines": 20328,
-    "live": 773,
+    "lines": 20333,
+    "live": 778,
     "partly": 0,
     "ported": 2078,
     "retired-pending": 0,
@@ -5503,12 +5516,12 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7933,
+    "lines": 7934,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7666,
+    "stays": 7667,
     "test": 267,
     "twin": 0
    },
@@ -5535,14 +5548,14 @@
     "twin": 0
    },
    "tests": {
-    "files": 32,
-    "lines": 8159,
+    "files": 33,
+    "lines": 8279,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 8159,
+    "test": 8279,
     "twin": 0
    },
    "tools": {
@@ -5560,7 +5573,7 @@
   "by_status": {
    "live": {
     "files": 17,
-    "lines": 5095
+    "lines": 5100
    },
    "partly": {
     "files": 19,
@@ -5576,11 +5589,11 @@
    },
    "stays": {
     "files": 83,
-    "lines": 19265
+    "lines": 19266
    },
    "test": {
-    "files": 196,
-    "lines": 53916
+    "files": 197,
+    "lines": 54042
    },
    "twin": {
     "files": 57,
