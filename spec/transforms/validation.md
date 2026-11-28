@@ -6,7 +6,7 @@ saying what goes wrong in the game and what to do, the specification rules it re
 
 - **live in the editor** (`bc2_levelwrite::validate`, the Problems panel; `mapexport validate <project> --game
   <game>`): on the project as edited, after every change - the log's own problems, the mode, the names, the objects
-  the edits moved or made, the partition's own consistency (DbxEditGUI's Level > Check), and DICE's placement
+  the edits moved or made, the partition's own consistency (the DBX inspector's Level > Check, once DbxEditGUI's), and DICE's placement
   tendencies (section 3);
 - **by `mapexport build`** before it writes: a broken rule is a refusal whose words start with the rule's code;
 - **by `mapexport check`** on the staged level: every check line carries its rule's code;
@@ -817,7 +817,7 @@ AI-NEED-2.
 ## 3. DICE's placement tendencies (L1)
 
 Round L1 measured how DICE laid out gameplay on the 64 stock multiplayer levels of Conquest, Rush, Squad Rush and
-Squad Deathmatch (`bfbc2-map-editor/placement/L1_placement_report.md`) and proposed a rule per tendency
+Squad Deathmatch (`bfo:docs/research/suite/L1_placement_report.md`) and proposed a rule per tendency
 (`bfbc2-map-editor/placement/l1_rules.json`, an index of its own: IDs such as L1-RU-004). Round V1 checks them live
 in the editor (`bc2_levelwrite::placement`, a Rust port of `l1_measure.py`: on the 64 levels its 3,539 measurements
 the rules read are L1's to 0.1). A value outside a rule's warning band is a **warning**, one inside it but outside

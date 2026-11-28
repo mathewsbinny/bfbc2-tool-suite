@@ -10,7 +10,7 @@ again. Its inverse, **revert**, must give the game copy back byte for byte. Thre
   the WW2 install (`ww2\wake_install.py`; its game-copy side `bc2-install` since round OR1) and the map export's
   install (`mapedit\mapedit_install.py`; `bc2_install::mapedit` since round OR6);
 - the **ledger** (`bc2_gamefs::ledger` since round OR15; before it also `opforcore\ledger.py`), contributions to
-  shared files recorded per owner, which replaces whole-file backups (OPFOR's `research\PACIFIC_BOUNDARY_AUDIT.md`
+  shared files recorded per owner, which replaces whole-file backups (`bfo:docs/research/opfor/PACIFIC_BOUNDARY_AUDIT.md`
   6.2);
 - the registration order of REG-NEW-4.
 
@@ -199,7 +199,7 @@ A stage deletes its working folder under `work\` when it ends without an error (
 leaves it). A path outside `work\`, a link or junction, or a path that is or holds a backup or original is never
 deleted as scratch.
 
-[code: opfor:src/tools/onslaught/console_common.py:351-400] [test: opfor:src/tools/tests/test_scratch.py::test_drop_scratch_rules] [test: opfor:src/tools/tests/test_scratch.py::test_take_keep]
+[code: opfor:src/tools/onslaught/console_common.py:339-396] [test: opfor:src/tools/tests/test_scratch.py::test_drop_scratch_rules] [test: opfor:src/tools/tests/test_scratch.py::test_take_keep]
 
 ## 2. The map export's install
 
