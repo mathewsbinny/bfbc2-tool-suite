@@ -2686,7 +2686,7 @@
 "decided": false,
 "depends": [],
 "id": "cv1",
-"lane": "merge",
+"lane": "done",
 "note": "SHDB-MRG-2: the merger pairs every taken entry with its mesh's part names and repairs base entries left without them; finish refuses a partless mesh entry. Stage 7 needs the audit's closure (ONS_MP_004's signs: 10 entries, 56 part names). The audit reads DBX without XML and counts only entries with part names. Live check of the signs in the next approved run; XVAL-SHDR-2 to remove after it. The xenolith merge.rs mirror goes with SC1b-4.",
 "onRoadmap": true,
 "repo": "suite",
@@ -2699,7 +2699,7 @@
 "shaders"
 ],
 "title": "Shader-database merge takes the mesh-part names of every entry it takes (the road-sign crash C1, 0x98BD6E)",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "eras",
