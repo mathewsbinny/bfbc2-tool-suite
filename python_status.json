@@ -2703,7 +2703,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "tool entry point",
-   "lines": 947,
+   "lines": 963,
    "note": "the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate",
    "path": "core/bfbc2core/caches.py",
    "retiring": "PR1b-2",
@@ -2721,6 +2721,18 @@
    "retiring": "NK5",
    "rust": "bc2_scene::collision (havok_index, triangles)",
    "status": "ported"
+  },
+  {
+   "callers": "caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up)",
+   "embedded_by": [],
+   "folder": "core",
+   "kind": "library",
+   "lines": 177,
+   "note": "the data registry and resolver (round DA0): data_path(kind, name)",
+   "path": "core/bfbc2core/datareg.py",
+   "retiring": "the last Python",
+   "rust": "bc2-gamefs data::registry; bfbc2 data where",
+   "status": "twin"
   },
   {
    "callers": "47 suite modules; tests 24; OPFOR 33",
@@ -2751,7 +2763,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 177,
+   "lines": 179,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "proposed: Tests in Rust",
@@ -3279,6 +3291,18 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "test",
+   "lines": 130,
+   "note": "bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,...",
+   "path": "core/tests/test_datareg.py",
+   "retiring": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "core",
+   "kind": "test",
    "lines": 58,
    "note": "Checks the core's DBX reader (the Rust core's since round F1a, 2026-11-18; test_dbx_native.py compares it w...",
    "path": "core/tests/test_dbx.py",
@@ -3591,7 +3615,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1389,
+   "lines": 1390,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "Tests in Rust",
@@ -4047,7 +4071,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 922,
+   "lines": 926,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4784,19 +4808,19 @@
  ],
  "totals": {
   "all": {
-   "files": 393,
-   "lines": 115615
+   "files": 395,
+   "lines": 115945
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1445,
+    "lines": 1446,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1389,
+    "test": 1390,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -4976,15 +5000,15 @@
     "twin": 2365
    },
    "core": {
-    "files": 76,
-    "lines": 20439,
-    "live": 768,
+    "files": 78,
+    "lines": 20764,
+    "live": 770,
     "partly": 0,
     "ported": 1909,
     "retired-pending": 0,
     "stays": 0,
-    "test": 15332,
-    "twin": 2430
+    "test": 15462,
+    "twin": 2623
    },
    "design": {
     "files": 1,
@@ -4999,12 +5023,12 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7844,
+    "lines": 7848,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7577,
+    "stays": 7581,
     "test": 267,
     "twin": 0
    },
@@ -5045,7 +5069,7 @@
   "by_status": {
    "live": {
     "files": 17,
-    "lines": 5089
+    "lines": 5091
    },
    "partly": {
     "files": 19,
@@ -5061,15 +5085,15 @@
    },
    "stays": {
     "files": 81,
-    "lines": 17779
+    "lines": 17783
    },
    "test": {
-    "files": 193,
-    "lines": 53204
+    "files": 194,
+    "lines": 53335
    },
    "twin": {
-    "files": 57,
-    "lines": 22616
+    "files": 58,
+    "lines": 22809
    }
   }
  }

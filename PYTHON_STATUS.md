@@ -24,18 +24,18 @@ rounds NK4 and NK5.
 
 | Status | Files | Lines |
 |---|---:|---:|
-| live | 17 | 5,089 |
+| live | 17 | 5,091 |
 | partly | 19 | 13,587 |
-| twin | 57 | 22,616 |
+| twin | 58 | 22,809 |
 | ported | 23 | 3,030 |
 | retired-pending | 3 | 310 |
-| stays | 81 | 17,779 |
-| test | 193 | 53,204 |
-| **all** | **393** | **115,615** |
+| stays | 81 | 17,783 |
+| test | 194 | 53,335 |
+| **all** | **395** | **115,945** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `(root)` | 2 | 1,445 | 56 |  |  |  |  |  | 1,389 |
+| `(root)` | 2 | 1,446 | 56 |  |  |  |  |  | 1,390 |
 | `bfbc2-anim-tools` | 8 | 2,717 |  | 1,027 |  | 106 |  |  | 1,584 |
 | `bfbc2-auto-navkit` | 56 | 14,860 | 1,873 | 4,418 | 2,821 | 273 |  |  | 5,475 |
 | `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,835 | 636 | 743 | 1,108 | 40 |  |  | 1,308 |
@@ -52,9 +52,9 @@ rounds NK4 and NK5.
 | `bfbc2-navigation-studio` | 2 | 358 |  |  |  |  | 270 |  | 88 |
 | `bfbc2-shader-tools` | 18 | 11,536 | 1,657 | 3,775 | 984 | 126 |  |  | 4,994 |
 | `bfbc2-stockmp-ai` | 11 | 3,481 |  |  | 2,365 | 38 |  |  | 1,078 |
-| `core` | 76 | 20,439 | 768 |  | 2,430 | 1,909 |  |  | 15,332 |
+| `core` | 78 | 20,764 | 770 |  | 2,623 | 1,909 |  |  | 15,462 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
-| `rust` | 38 | 7,844 |  |  |  |  |  | 7,577 | 267 |
+| `rust` | 38 | 7,848 |  |  |  |  |  | 7,581 | 267 |
 | `spec` | 23 | 8,400 |  |  |  |  |  | 8,400 |  |
 | `tests` | 30 | 7,759 |  |  |  |  |  |  | 7,759 |
 | `tools` | 5 | 812 |  |  |  |  |  | 812 |  |
@@ -63,12 +63,12 @@ Lines by status in the folder table.
 
 ## `(root)`
 
-2 files, 1,445 lines.
+2 files, 1,446 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
 | `suite_paths.py` | 56 | library | live |  | every Python tool and test; OPFOR 2 | the last Python | the one sys.path bootstrap |
-| `run_tests.py` | 1389 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | Tests in Rust | the test runner: tiers, ids, scheduling |
+| `run_tests.py` | 1390 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | Tests in Rust | the test runner: tiers, ids, scheduling |
 
 ## `bfbc2-anim-tools`
 
@@ -402,16 +402,17 @@ Lines by status in the folder table.
 
 ## `core`
 
-76 files, 20,439 lines.
+78 files, 20,764 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
 | `core/bfbc2core/__init__.py` | 25 | library | live |  | every Python tool; OPFOR | the last Python | the package; __version__ from VERSION |
-| `core/bfbc2core/envvars.py` | 177 | library | live |  | run_tests.py; tests 1 (test_envvars) | proposed: Tests in Rust | the registry of every environment variable the suite (Python and Rust) reads |
+| `core/bfbc2core/envvars.py` | 179 | library | live |  | run_tests.py; tests 1 (test_envvars) | proposed: Tests in Rust | the registry of every environment variable the suite (Python and Rust) reads |
 | `core/bfbc2core/native.py` | 566 | library | live | bc2-cli pyproc (RETIRED list mirrored) | 63 suite modules, CI workflows; tests 53; OPFOR 11 | PR1b-2 (one registry), then the last Python | finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI |
 | `core/bfbc2core/appicon.py` | 35 | library | twin | rust/app_icon.rs, bc2-editor appicon | hub (.pyw); tests 1 | proposed: with the hub | the icon lookup the Rust builds also make |
 | `core/bfbc2core/atomicio.py` | 150 | library | twin | bc2_formats' one whole-file writer (PR1a) | 17 suite modules; tests 5 | PR1b-2 | atomic whole-file writes for the Python tools |
-| `core/bfbc2core/caches.py` | 947 | tool entry point | twin | bc2-cli caches / budget; bfbc2 caches | 25 suite modules; tests 3 | PR1b-2 | the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate |
+| `core/bfbc2core/caches.py` | 963 | tool entry point | twin | bc2-cli caches / budget; bfbc2 caches | 25 suite modules; tests 3 | PR1b-2 | the cache budget's twin; the command line is Rust (O3); one implementation needs PR1b-2's library crate |
+| `core/bfbc2core/datareg.py` | 177 | library | twin | bc2-gamefs data::registry; bfbc2 data where | caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up) | the last Python | the data registry and resolver (round DA0): data_path(kind, name) |
 | `core/bfbc2core/errors.py` | 184 | library | twin | bc2-cli pyproc / pylog (errors.setup / guard emulated) | 36 suite modules; tests 5; OPFOR 2 | the last Python | the Python tools' day logs and error reports |
 | `core/bfbc2core/gameledger.py` | 806 | library | twin | bc2_formats::gameledger; bfbc2 gameledger | navkit.py, texqa, stockmp pipeline / lib; tests 8; OPFOR 1 (test) | IN1 | the Python twin of the install ledger (no install_keep / restate) |
 | `core/bfbc2core/navtune.py` | 169 | library | twin | bc2-cli navkit apply, bc2-editor navtune | navkit.py; tests 9 | NK5 | the navtune side files; the editor and bfbc2 navkit apply have their own |
@@ -457,6 +458,7 @@ Lines by status in the folder table.
 | `core/tests/test_cli_o4.py` | 218 | test | test |  | run_tests.py | Tests in Rust | Round O4's command lines in Rust (rust\bc2-cli, bfbc2.exe: NavKit's driver navkit.py, the editor's prepare_... |
 | `core/tests/test_cli_o5.py` | 105 | test | test |  | run_tests.py | Tests in Rust | Round O5's command lines in Rust (rust\bc2-cli, bfbc2.exe: the shader tools' command lines - shaderdb, rend... |
 | `core/tests/test_core_edges.py` | 71 | test | test |  | run_tests.py | Tests in Rust | Edge cases of the core package, without game data (quick tier); regression tests for the round-3 audit: - t... |
+| `core/tests/test_datareg.py` | 130 | test | test |  | run_tests.py | Tests in Rust | bfbc2core.datareg on a stand-in folder tree (quick tier, no game data): the data root, the projects folder,... |
 | `core/tests/test_dbx.py` | 58 | test | test |  | run_tests.py | Tests in Rust | Checks the core's DBX reader (the Rust core's since round F1a, 2026-11-18; test_dbx_native.py compares it w... |
 | `core/tests/test_dbx_native.py` | 319 | test | test |  | run_tests.py | Tests in Rust | The DBX reader (rust/bc2-formats dbx, through the bc2_native module) against what the retired Python reader... |
 | `core/tests/test_dbx_write_native.py` | 236 | test | test |  | run_tests.py | Tests in Rust | The DBX writer (bc2_native.dbx_write, rust/bc2-formats dbx::Writer) against what the retired Python writer... |
@@ -493,7 +495,7 @@ Lines by status in the folder table.
 
 ## `rust`
 
-38 files, 7,844 lines.
+38 files, 7,848 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -532,7 +534,7 @@ Lines by status in the folder table.
 | `rust/parity_pacific_menu.py` | 462 | benchmark or parity script | stays |  | by hand | stays | round OR14's Pacific War menu edits (bc2_menu::pacific) and texts (bc2_menu::loc) against menu_install.py's Python on aptgraft.py and bc2loc.py: movies, damaged movies, the whole menu step, every language file |
 | `rust/parity_silhouette.py` | 350 | benchmark or parity script | stays |  | by hand | stays | round OR14's side silhouettes (bc2_convert::pictures::side, Pillow's polygon fill) against OPFOR's type95_icon.silhouette and Pillow: random polygons, synthetic and game meshes |
 | `rust/parity_texwrite_axes.py` | 233 | benchmark or parity script | stays |  | by hand | stays | round OR14's texwrite principal axes (bc2_convert::eigh3) against numpy.linalg.eigh, bit for bit, and the encoded blocks |
-| `rust/python_status.py` | 922 | build or dev script | stays |  | by hand; tests/test_repo.py | stays | this inventory |
+| `rust/python_status.py` | 926 | build or dev script | stays |  | by hand; tests/test_repo.py | stays | this inventory |
 | `rust/bc2-editor/tests/package_levels_check.py` | 168 | test helper or golden recorder | test |  | G3 (by hand); tests 1 | Tests in Rust | G3's independent check of Package-only levels |
 | `rust/bc2-levelwrite/tests/dbxbin_reference.py` | 99 | test helper or golden recorder | test |  | real_levels.rs | PR1b-2 | the Python reference of levelwrite's edits (stockmp's dbxbin) |
 

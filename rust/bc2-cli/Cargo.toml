@@ -21,6 +21,8 @@ bc2-install.workspace = true
 # round TG1: the terrain generator (`bfbc2 terrain generate`)
 bc2-terragen = { workspace = true, optional = true }
 serde_json.workspace = true
+# round DA0: the data tools' reports as JSON
+serde.workspace = true
 bc2-harness.workspace = true
 # the mesh index and its cache (gameindex; shared with meshview.py through bc2_native and the editor)
 bc2-convert.workspace = true

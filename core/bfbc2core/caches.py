@@ -813,7 +813,7 @@ LOGS = 'logs'
 WORK_KINDS: dict[str, str] = {
     'onslaught': 'input', 'xbox': 'input', 'xbox_dlc': 'input', 'navsample': 'input', 'mapedit': 'input',
     'levels': 'cache', 'harness': 'cache', 'navstudio': 'cache', 'testrun': 'cache', 'tools_out': 'cache',
-    'editor': 'cache', 'import': 'cache',
+    'editor': 'cache', 'import': 'cache', 'navkit_stage': 'cache',
     'ww2': 'output', 'navkit': 'output', 'navsample_offline': 'output', 'navkit_offline': 'output', 'navwater': 'output',
     'navvehicle': 'output', 'navbuild': 'output', 'stockmp': 'output', 'bf1943': 'output', 'playtest': 'output',
     'audit': 'output', 'aptgraft': 'output',
@@ -850,15 +850,33 @@ def tree_size(top: str) -> tuple[int, int]:
     return size, n
 
 
+def opfor_work(root: str) -> str:
+    """Project OPFOR's work folder: the data root's work\\opfor-bfbc2 once the data has moved there (round DA0,
+    datareg 'opfor-work'; only for the main checkout, the one the registry's legacy path names), else <root>\\work."""
+    own = os.path.join(root, 'work')
+    try:
+        from . import datareg
+    except ImportError:            # run as a script without the package: today's layout
+        return own
+    try:
+        path, how = datareg.locate('opfor-work')
+        legacy = datareg.registry().legacy(datareg.registry().sets['opfor-work'])
+    except (datareg.DataRegistryError, OSError, ValueError, KeyError):     # no data root or registry here
+        return own
+    mine = any(os.path.normcase(os.path.abspath(own)) == os.path.normcase(os.path.abspath(p)) for p in legacy)
+    return path if how == 'home' and mine else own
+
+
 def work_by_kind(opfor: str | None = None) -> list[tuple[str, str, int, int]]:
     """(folder, kind, bytes, files) of every top-level entry of Project OPFOR's work\\ (WORK_KINDS; 'unknown' when not
     listed), biggest first; [] without a project folder. A junction is listed with 0 bytes (its target is not
     counted)."""
     root = project_root(opfor)
-    if not root or not os.path.isdir(os.path.join(root, 'work')):
+    work = opfor_work(root) if root else None
+    if not work or not os.path.isdir(work):
         return []
     out = []
-    for e in os.scandir(os.path.join(root, 'work')):
+    for e in os.scandir(work):
         kind = WORK_KINDS.get(e.name, 'unknown')
         if e.is_symlink() or (hasattr(e, 'is_junction') and e.is_junction()):
             out.append((e.name, kind, 0, 0))
