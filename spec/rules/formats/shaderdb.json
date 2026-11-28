@@ -541,7 +541,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:275-306"
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:302-333"
     },
     {
      "kind": "code",
@@ -562,15 +562,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:123-201"
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:124-202"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:697-863"
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:751-917"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:918-950"
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:972-1004"
     },
     {
      "kind": "test",
@@ -595,7 +595,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:970-1012"
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:1024-1089"
     },
     {
      "kind": "code",
@@ -614,6 +614,55 @@
    "id": "SHDB-MRG-1",
    "status": "verified",
    "title": "A merge leaves out the base's programs no entry group owns",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:245-270"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:535-690"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs:1036-1073"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs::an_entry_needed_by_name_brings_its_mesh_part_names"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs::entry_mesh_is_the_longest_part_mesh_the_name_begins_with"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs::finish_refuses_a_mesh_entry_its_donor_has_no_part_names_for"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/shaderdb/merge.rs::a_base_entry_left_without_part_names_gets_them_from_a_donor"
+    },
+    {
+     "kind": "data",
+     "ref": "round CV1, 2026-11-28: base .opfor-soldiers-orig ONS_MP_004 Dx9, donor mp_012cq, need the sign's 3 entry names: the merger before CV1 gives sha256 cc13c46b... (the crashing 2026-10-30 database, CT1's oracle), after it c3fc8420... - the same 1,904 entries and 24,011 programs plus 82 part names (16 SpeedSign_40_Mesh, 66 for the base's partless house_01_10x8 entries), 0 mesh entries without part names"
+    },
+    {
+     "kind": "data",
+     "ref": "round CV1, 2026-11-28: 39 stock databases (13 levels by Dx9 / 10 / 11): 109 - 158 entries each with no part mesh, none of them named as a mesh's; every database of the game copy (stock, WW2, Vietnam, BFBC1, console ports): none but ONS_MP_002 (12), 004 (9), 005 (12), the house_01_10x8 and SpeedSign_40 entries of OPFOR's old stage 7"
+    },
+    {
+     "kind": "data",
+     "ref": "round CV1, 2026-11-28: Onslaught stage 7 rebuilt from each level's .opfor-shaders-orig: ONS_MP_004 +64 entries +432 part names, the signs 10 entries and 56 part names (SpeedSign_40 16, its Banger 12, StopSign 16, its Banger 12); ONS_MP_002 / 005 / 008 +10 / +59 / +79 entries; all 12 databases 0 mesh entries without part names, no entry or part name of the installed databases removed"
+    }
+   ],
+   "file": "spec/formats/shaderdb.md",
+   "id": "SHDB-MRG-2",
+   "status": "verified",
+   "title": "A merge takes each taken entry's mesh-part names",
    "variants": "PC, Xbox 360"
   },
   {
