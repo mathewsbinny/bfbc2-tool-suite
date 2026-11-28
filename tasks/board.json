@@ -573,7 +573,7 @@
 "decided": false,
 "depends": [],
 "id": "apt-fn2",
-"lane": "merge",
+"lane": "done",
 "note": "xenolith branch apt-fn2: word 2 of 0x8E swapped as two u16s, a synthetic-movie test and an env-gated real-data test against bfo's repaired output. Suite branch apt-fn2: no APT swapper copy exists (aptgraft already writes 2H); patch site 0x00F9CAA0 registered; rule APT-CODE-8. bfo's opfor_apt::fn2 stays as the idempotent install repair.",
 "onRoadmap": true,
 "repo": "xenolith · suite",
@@ -584,7 +584,7 @@
 },
 "tags": [],
 "title": "xenolith's AptSwapper swaps DefineFunction2's register count and flags as two u16s (FIX6 V1 at the source); patch site lf.ui.sp_f9caa0_guard registered",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "repos",
