@@ -124,8 +124,10 @@ TABLE: tuple[Row, ...] = (
     R(f'{NAV}/tools/levelobjects.py', TOOL, 'twin', 'bfbc2 levelobjects; bc2_scene::collision (navkit_level_scan)',
       'navkit.py, navregress, navsample_offline, navwalk, ladders; tests 5', 'NK5',
       'the command line and the scan are Rust; the Python walk stays as fallback where the core refuses'),
-    R(f'{NAV}/tools/navboundary.py', TOOL, 'live', '', 'tests 3', 'proposed: NKG1',
-      "a cell-by-cell boundary diagnostic against DICE's path data; no Rust measure does it"),
+    R(f'{NAV}/tools/navboundary.py', TOOL, 'twin', 'bfbc2 navboundary (bc2-cli navtools::navboundary); '
+      'bc2_navbuild::boundary', 'tests 3', 'PX4',
+      "PX1: the command line is Rust - the CSVs, summary.json and printed lines the Python's byte for byte, the "
+      "maps raster PNGs; diagnose() stays for its tests"),
     R(f'{NAV}/tools/navcompare.py', TOOL, 'twin', 'bfbc2 navcompare (bc2-cli navkit::navcompare)',
       'navkit.py, navparity; tests 3', 'NK5', 'the command line is Rust; compare() is a library of navparity'),
     R(f'{NAV}/tools/navdetail.py', LIB, 'ported', 'bc2_navbuild::detail (navkit_detail_features)',
@@ -158,9 +160,10 @@ TABLE: tuple[Row, ...] = (
     R(f'{NAV}/tools/navregress.py', TOOL, 'live', 'bfbc2 navregress (arguments only)',
       'navkit.py, navboundary, navdf, navsample_offline, navvehicle, harness; tests 9', 'NK5',
       'the regression builds call navwalk.build (Rust since NK5); left: the run, its inputs and measures in Python'),
-    R(f'{NAV}/tools/navsample.py', TOOL, 'partly', 'bc2_navbuild navsample (navkit_navsample_parse, _v3)',
-      'navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8', 'NK4',
-      'load is Rust (versions 1-3; version 3 streamed, NK4); left: flood / compare and the info / compare command line'),
+    R(f'{NAV}/tools/navsample.py', TOOL, 'twin', 'bfbc2 navsample (bc2-cli navtools::navsample); bc2_navbuild '
+      'navsample (navkit_navsample_parse, _v3), samplecheck',
+      'navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8', 'PX4',
+      'load is Rust (NK4); PX1: info / compare (reference_cells, flood) are Rust; the library stays for its callers'),
     R(f'{NAV}/tools/navsample_offline.py', TOOL, 'partly',
       'bc2_navbuild sampler / offline / hulls (navkit_offline_sample, navkit_offline_sample_level); bfbc2 navkit '
       'sample --offline', 'tests 6', 'proposed: NKS-deep C-rest',
@@ -175,10 +178,14 @@ TABLE: tuple[Row, ...] = (
       'navkit.py, navregress, navsample_offline, navislands, navvehicle, navwater_mesh, level; tests 12', 'NK5',
       "walkable, coarse and the rules are Rust (NK4); build / water_tops / outside_bounds / deep_water are thin calls "
       "of the Rust build (NK5-rest: navbuild.py's); left: score's command line"),
-    R(f'{NAV}/tools/navwater.py', TOOL, 'live', '', 'navwater_mesh; tests 1', 'proposed: NKG1',
-      "water depth against DICE's coverage (a measure); navwalk.water_tops is Rust since NK4 (bc2_navbuild::walk)"),
-    R(f'{NAV}/tools/navwater_mesh.py', TOOL, 'live', '', 'navdomains; tests 4', 'proposed: NK5 (or A3)',
-      "boats' navigation side file (prototype); its water heights through navwalk.water_tops (Rust, NK4)"),
+    R(f'{NAV}/tools/navwater.py', TOOL, 'twin', 'bfbc2 navwater (bc2-cli navtools::navwater); '
+      'bc2_navbuild::waterdepth', 'navwater_mesh; tests 1', 'PX4',
+      "PX1: water depth against DICE's coverage in Rust, its lines and JSON the Python's; the functions stay for "
+      "navwater_mesh's Python and the test"),
+    R(f'{NAV}/tools/navwater_mesh.py', TOOL, 'twin', 'bfbc2 navwater_mesh (bc2-cli navtools::navwater_mesh); '
+      'bc2_navbuild::watermesh', 'navdomains; tests 4', 'PX4 (A3 replaces the prototype)',
+      "PX1: ported as it is - the side file's values, the report and the lines the Python's (the grids' zlib "
+      "streams flate2's, the picture a raster); the module stays for navdomains and its tests"),
     R(f'{NAV}/tools/ordercheck.py', TOOL, 'twin', 'bfbc2 ordercheck (bc2-cli navkit::ordercheck)',
       'navkit.py, navcompare, navparity, harness, levelinfo, stockmp config; tests 2', 'NK5',
       'the command line is Rust; its order_points / PathData are libraries of NavKit and the harness'),

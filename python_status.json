@@ -562,11 +562,11 @@
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 317,
-   "note": "a cell-by-cell boundary diagnostic against DICE's path data; no Rust measure does it",
+   "note": "PX1: the command line is Rust - the CSVs, summary.json and printed lines the Python's byte for byte, the maps raster PNGs; diagnose() stays for its tests",
    "path": "bfbc2-auto-navkit/tools/navboundary.py",
-   "retiring": "proposed: NKG1",
-   "rust": "",
-   "status": "live"
+   "retiring": "PX4",
+   "rust": "bfbc2 navboundary (bc2-cli navtools::navboundary); bc2_navbuild::boundary",
+   "status": "twin"
   },
   {
    "callers": "navkit.py, navparity; tests 3",
@@ -698,11 +698,11 @@
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 278,
-   "note": "load is Rust (versions 1-3; version 3 streamed, NK4); left: flood / compare and the info / compare command line",
+   "note": "load is Rust (NK4); PX1: info / compare (reference_cells, flood) are Rust; the library stays for its callers",
    "path": "bfbc2-auto-navkit/tools/navsample.py",
-   "retiring": "NK4",
-   "rust": "bc2_navbuild navsample (navkit_navsample_parse, _v3)",
-   "status": "partly"
+   "retiring": "PX4",
+   "rust": "bfbc2 navsample (bc2-cli navtools::navsample); bc2_navbuild navsample (navkit_navsample_parse, _v3), samplecheck",
+   "status": "twin"
   },
   {
    "callers": "tests 6",
@@ -746,11 +746,11 @@
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 193,
-   "note": "water depth against DICE's coverage (a measure); navwalk.water_tops is Rust since NK4 (bc2_navbuild::walk)",
+   "note": "PX1: water depth against DICE's coverage in Rust, its lines and JSON the Python's; the functions stay for navwater_mesh's Python and the test",
    "path": "bfbc2-auto-navkit/tools/navwater.py",
-   "retiring": "proposed: NKG1",
-   "rust": "",
-   "status": "live"
+   "retiring": "PX4",
+   "rust": "bfbc2 navwater (bc2-cli navtools::navwater); bc2_navbuild::waterdepth",
+   "status": "twin"
   },
   {
    "callers": "navdomains; tests 4",
@@ -758,11 +758,11 @@
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 884,
-   "note": "boats' navigation side file (prototype); its water heights through navwalk.water_tops (Rust, NK4)",
+   "note": "PX1: ported as it is - the side file's values, the report and the lines the Python's (the grids' zlib streams flate2's, the picture a raster); the module stays for navdomains and its tests",
    "path": "bfbc2-auto-navkit/tools/navwater_mesh.py",
-   "retiring": "proposed: NK5 (or A3)",
-   "rust": "",
-   "status": "live"
+   "retiring": "PX4 (A3 replaces the prototype)",
+   "rust": "bfbc2 navwater_mesh (bc2-cli navtools::navwater_mesh); bc2_navbuild::watermesh",
+   "status": "twin"
   },
   {
    "callers": "navkit.py, navcompare, navparity, harness, levelinfo, stockmp config; tests 2",
@@ -2823,7 +2823,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 566,
+   "lines": 571,
    "note": "finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI",
    "path": "core/bfbc2core/native.py",
    "retiring": "PR1b-2 (one registry), then the last Python",
@@ -4059,7 +4059,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 927,
+   "lines": 934,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4797,7 +4797,7 @@
  "totals": {
   "all": {
    "files": 394,
-   "lines": 115699
+   "lines": 115711
   },
   "by_folder": {
    "(root)": {
@@ -4825,13 +4825,13 @@
    "bfbc2-auto-navkit": {
     "files": 56,
     "lines": 14877,
-    "live": 1873,
-    "partly": 3991,
+    "live": 479,
+    "partly": 3713,
     "ported": 273,
     "retired-pending": 0,
     "stays": 0,
     "test": 5475,
-    "twin": 3265
+    "twin": 4937
    },
    "bfbc2-automated-map-and-bot-test-harness": {
     "files": 15,
@@ -4989,8 +4989,8 @@
    },
    "core": {
     "files": 76,
-    "lines": 20439,
-    "live": 768,
+    "lines": 20444,
+    "live": 773,
     "partly": 0,
     "ported": 1909,
     "retired-pending": 0,
@@ -5011,12 +5011,12 @@
    },
    "rust": {
     "files": 39,
-    "lines": 7911,
+    "lines": 7918,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7644,
+    "stays": 7651,
     "test": 267,
     "twin": 0
    },
@@ -5056,12 +5056,12 @@
   },
   "by_status": {
    "live": {
-    "files": 17,
-    "lines": 5089
+    "files": 14,
+    "lines": 3700
    },
    "partly": {
-    "files": 18,
-    "lines": 13160
+    "files": 17,
+    "lines": 12882
    },
    "ported": {
     "files": 23,
@@ -5073,15 +5073,15 @@
    },
    "stays": {
     "files": 82,
-    "lines": 17846
+    "lines": 17853
    },
    "test": {
     "files": 193,
     "lines": 53204
    },
    "twin": {
-    "files": 58,
-    "lines": 23060
+    "files": 62,
+    "lines": 24732
    }
   }
  }

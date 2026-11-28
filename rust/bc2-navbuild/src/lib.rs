@@ -43,6 +43,7 @@ use thiserror::Error;
 #[cfg(feature = "graphedit")]
 pub mod apply;
 pub mod astar;
+pub mod boundary;
 pub mod build;
 pub mod detail;
 pub mod domains;
@@ -58,6 +59,7 @@ pub mod navdata;
 pub mod navparity;
 pub mod navsample;
 pub mod navtune;
+pub mod npyrandom;
 pub mod ntpath;
 pub mod offline;
 pub mod parity;
@@ -67,6 +69,7 @@ pub mod pyjson;
 pub mod pymath;
 pub mod route;
 pub mod rules;
+pub mod samplecheck;
 pub mod sampler;
 pub mod sector;
 pub mod stage;
@@ -74,6 +77,8 @@ pub mod terrain_fill;
 pub mod trace;
 pub mod vehicle;
 pub mod walk;
+pub mod waterdepth;
+pub mod watermesh;
 pub mod window;
 
 /// A fast hasher for the integer keys of the walks' maps (`FxHash`'s rotate, xor and multiply): no map whose iteration

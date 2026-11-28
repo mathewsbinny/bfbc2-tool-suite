@@ -9,8 +9,13 @@ pub(crate) mod detailed;
 mod graphstats;
 mod hpdcheck;
 mod hpdview;
+mod navboundary;
 mod navparity;
+mod navplot;
 mod navregress;
+mod navsample;
+mod navwater;
+mod navwater_mesh;
 #[allow(dead_code)]
 pub mod pycommon;
 mod sample_all;
@@ -52,6 +57,30 @@ pub const TOOLS: &[Tool] = &[
         script: "bfbc2-auto-navkit\\tools\\navregress.py",
         log: Some("navregress"),
         run: navregress::run,
+    },
+    Tool {
+        name: "navboundary",
+        script: "bfbc2-auto-navkit\\tools\\navboundary.py",
+        log: Some("navboundary"),
+        run: navboundary::run,
+    },
+    Tool {
+        name: "navsample",
+        script: "bfbc2-auto-navkit\\tools\\navsample.py",
+        log: Some("navsample"),
+        run: navsample::run,
+    },
+    Tool {
+        name: "navwater",
+        script: "bfbc2-auto-navkit\\tools\\navwater.py",
+        log: Some("navwater"),
+        run: navwater::run,
+    },
+    Tool {
+        name: "navwater_mesh",
+        script: "bfbc2-auto-navkit\\tools\\navwater_mesh.py",
+        log: Some("navwater_mesh"),
+        run: navwater_mesh::run,
     },
     Tool {
         name: "sample_all",
