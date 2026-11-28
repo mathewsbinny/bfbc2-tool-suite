@@ -37,6 +37,9 @@ issues = [
   "No SEH around the type / is-kind-of calls on a possibly dangling object (OPFOR wraps them in __try).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk"
 
@@ -73,6 +76,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_list"
 
@@ -112,6 +118,9 @@ issues = [
   "Skipped objects are silently left out of the level MD5; harmless offline only because server and client run the same skip.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ref_obj_bp"
 
@@ -150,6 +159,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ref_obj_bp2"
 
@@ -186,6 +198,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_child"
 
@@ -222,6 +237,9 @@ issues = [
   "Overlaps GET_ARRAY_18 (which already turns a null owner into an empty array); one of the two is redundant.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_sub"
 
@@ -257,6 +275,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ref_obj_fact"
 
@@ -293,6 +314,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-level_list_walk"
 
@@ -330,6 +354,9 @@ issues = [
   "EMPTY_REF_ARRAY's 8 vtable slots are all a 2-register fastcall returning 0 with no stack cleanup; a caller using any slot that takes stack arguments (element access) would unbalance the stack. Viewed callers only call slot 0 (size).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-get_array_18"
 
@@ -366,6 +393,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-world_entry_guard"
 
@@ -401,6 +431,9 @@ issues = [
   "Blanket guard on a 110-caller thunk with no logging.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-res_proxy_load"
 
@@ -437,6 +470,9 @@ issues = [
   "[ebx+0xC] itself (0x717032) is not checked.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-bp_lookup_guard"
 
@@ -474,6 +510,9 @@ issues = [
   "Leaves [this+0x10] null, which is why INGAME_COMP_UPDATE and INGAME_COMP_QUERY exist (a guard chain).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_init"
 
@@ -509,6 +548,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_init2"
 
@@ -544,6 +586,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_update"
 
@@ -579,6 +624,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_query"
 
@@ -614,6 +662,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_arr_guard"
 
@@ -651,6 +702,9 @@ issues = [
   "ebp is left 0 on the skip path (only a loop temporary; restored by the epilogue).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sound_bank_item_guard"
 
@@ -687,6 +741,9 @@ issues = [
   "Skips the selection bookkeeping ([esi+0x30] counter, entry +0xC) - benign.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sound_bank_select_guard"
 
@@ -723,6 +780,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-audio_mix_item_guard"
 
@@ -758,6 +818,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sound_node_update"
 
@@ -794,6 +857,9 @@ issues = [
   "Null path leaves [this+4] and [this+8] unset (the normal path sets them), so later users of the rotor component see uninitialised fields.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-comp_attach_null_guard"
 
@@ -831,6 +897,9 @@ issues = [
   "Redundant with diag.rs REF_READ (0x4EB4B0, same condition, logged); two hooks in one function.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-dbx_null_attr_guard"
 
@@ -866,6 +935,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_bp_entry_guard"
 
@@ -900,6 +972,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_bp_esi_guard"
 
@@ -938,6 +1013,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr_guard"
 
@@ -976,6 +1054,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr2_guard"
 
@@ -1014,6 +1095,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr3_guard"
 
@@ -1052,6 +1136,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr4_guard"
 
@@ -1088,6 +1175,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr5_guard"
 
@@ -1123,6 +1213,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_list2_null_guard"
 
@@ -1158,6 +1251,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_res_guard"
 
@@ -1193,6 +1289,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_ctor_guard"
 
@@ -1228,6 +1327,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_list3_null_guard"
 
@@ -1264,6 +1366,9 @@ issues = [
   "The exit leaks the 0xC0-byte object just allocated at 0x62A7B2 and returns with the rest of the constructor (0x62A7D5 on) not run.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_data_guard"
 
@@ -1299,6 +1404,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_init1_guard"
 
@@ -1335,6 +1443,9 @@ issues = [
   "Whether 0xF57E60 accepts a null argument was not checked.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_init2_guard"
 
@@ -1374,6 +1485,9 @@ issues = [
   "A 0.0 budget means the pass does no work: the guard silently disables that AI stage.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr6_guard"
 
@@ -1410,6 +1524,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_terr_b14_guard"
 
@@ -1445,6 +1562,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_flag_guard"
 
@@ -1483,6 +1603,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr7_guard"
 
@@ -1518,6 +1641,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_c0_guard"
 
@@ -1556,6 +1682,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr8_guard"
 
@@ -1589,6 +1718,9 @@ issues = [
   "DC0 has no containing function for 0x53E5F7 (not defined region): flagged.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_flag2_guard"
 
@@ -1628,6 +1760,9 @@ issues = [
   "A 0.0 budget means the pass does no work: the guard silently disables that AI stage.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr9_guard"
 
@@ -1668,6 +1803,9 @@ issues = [
   "A 0.0 budget means the pass does no work: the guard silently disables that AI stage.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr10_guard"
 
@@ -1708,6 +1846,9 @@ issues = [
   "A 0.0 budget means the pass does no work: the guard silently disables that AI stage.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr11_guard"
 
@@ -1743,6 +1884,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_c0_b_guard"
 
@@ -1781,6 +1925,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr12_guard"
 
@@ -1816,6 +1963,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_vec_last_guard"
 
@@ -1851,6 +2001,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent08_e0_guard"
 
@@ -1888,6 +2041,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr13_guard"
 
@@ -1924,6 +2080,9 @@ issues = [
   "Null path returns eax = [this+4]+0x18 + arg instead of a defined value; the vcall result the caller expects is missing.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent08_c4_guard"
 
@@ -1959,6 +2118,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent80_68_guard"
 
@@ -1996,6 +2158,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr14_guard"
 
@@ -2033,6 +2198,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr15_guard"
 
@@ -2070,6 +2238,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr16_guard"
 
@@ -2109,6 +2280,9 @@ issues = [
   "With no subtraction the cutoff becomes \"now\", so every remembered event expires each step (a behaviour change, not a crash).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr17_guard"
 
@@ -2143,6 +2317,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_type_idx_guard"
 
@@ -2181,6 +2358,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr18_guard"
 
@@ -2217,6 +2397,9 @@ issues = [
   "Uses a 0x1000 threshold where every other guard uses 0x10000.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_arr10_guard"
 
@@ -2253,6 +2436,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_veh_slot_guard"
 
@@ -2288,6 +2474,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_veh_slot2_guard"
 
@@ -2326,6 +2515,9 @@ issues = [
   "The null path skips the transform reset the engine's own no-soldier path does (0x594E6C-0x594EC7).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_obj20_guard"
 
@@ -2361,6 +2553,9 @@ issues = [
   "DC0 containing function is an orphan (prologue scan, no references): flagged.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_esi14_guard"
 
@@ -2396,6 +2591,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_matcpy_guard"
 
@@ -2433,6 +2631,9 @@ issues = [
   "Null-this guard on a 5-caller helper.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_getac_guard"
 
@@ -2468,6 +2669,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_arr1c_guard"
 
@@ -2503,6 +2707,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_nav_guard"
 
@@ -2539,6 +2746,9 @@ issues = [
   "DC0 containing function is an orphan: flagged.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_sub14_guard"
 
@@ -2574,6 +2784,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_ebx24_guard"
 
@@ -2612,6 +2825,9 @@ issues = [
   "Not a guard but a feature kill-switch with no log; it creates the nulls a dozen downstream guards then hide.",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_pathdata_guard"
 
@@ -2647,6 +2863,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_eb86_guard"
 
@@ -2683,6 +2902,9 @@ issues = [
   "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_ebd2_guard"
 
@@ -2720,6 +2942,9 @@ issues = [
   "[eax] = arg1+0xC is also rejected below 0x01000000, which includes valid low heap addresses.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_fda3_guard"
 
@@ -2753,6 +2978,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6b697b_guard"
 
@@ -2787,6 +3015,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b025d1_guard"
 
@@ -2821,6 +3052,9 @@ verdict = "retire"
 confidence = "high"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b025ee_guard"
 
@@ -2855,6 +3089,9 @@ verdict = "retire"
 confidence = "high"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b02651_guard"
 
@@ -2891,6 +3128,9 @@ issues = [
   "SKIP 0x00F6C112 is itself detoured (SP_ANIM_INIT1, part A), which tests only [ebx]==0; a small non-zero [ebx] (1..0xFFFF) passes this guard's skip and still faults at cmp [edx+0x5C] there. Use the same test in both.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_init0_guard"
 
@@ -2924,6 +3164,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4f800_guard"
 
@@ -2962,6 +3205,9 @@ issues = [
   "No logging: a skipped free is invisible.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_free_41b8b0_guard"
 
@@ -2995,6 +3241,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f36b80_guard"
 
@@ -3028,6 +3277,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4ef90_guard"
 
@@ -3061,6 +3313,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4efb0_guard"
 
@@ -3094,6 +3349,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f6c449_guard"
 
@@ -3126,6 +3384,9 @@ issues = [
   "DC0 defines no function at 0x00507F80: flagged.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_strbuf_7f80_guard"
 
@@ -3160,6 +3421,9 @@ issues = [
   "Silent truncation, no log.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_strbuf_7fb0_guard"
 
@@ -3195,6 +3459,9 @@ issues = [
   "Silent truncation, no log.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_strbuf_7fd0_guard"
 
@@ -3228,6 +3495,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f5cc10_guard"
 
@@ -3261,6 +3531,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f62ba1_guard"
 
@@ -3294,6 +3567,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f6b52b_guard"
 
@@ -3327,6 +3603,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f689f9_guard"
 
@@ -3360,6 +3639,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4f020_guard"
 
@@ -3393,6 +3675,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68cc4_guard"
 
@@ -3426,6 +3711,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f42eea_guard"
 
@@ -3464,6 +3752,9 @@ issues = [
   "No logging of the rejected pointer.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b2ed3_guard"
 
@@ -3499,6 +3790,9 @@ issues = [
   "The 0x20-byte entry allocated at 0x00F68D72 (edi) is leaked on the skip (xor edi,edi at SKIP).",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68d8c_guard"
 
@@ -3532,6 +3826,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68e90_guard"
 
@@ -3568,6 +3865,9 @@ issues = [
   "No logging.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_eastr_401340_guard"
 
@@ -3601,6 +3901,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68d40_guard"
 
@@ -3636,6 +3939,9 @@ issues = [
   "Long skip; depth equality at 0x00F69731 from the site is unverified.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f691cc_guard"
 
@@ -3669,6 +3975,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f5d230_guard"
 
@@ -3706,6 +4015,9 @@ issues = [
   "Calls IsBadReadPtr/IsBadWritePtr for every pointer at or above 0x60000000, which in this LAA process is ordinary heap: slow, and it swallows guard-page hits.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_free_41b7f0_guard"
 
@@ -3739,6 +4051,9 @@ verdict = "retire"
 confidence = "low"
 issues = []
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_1016679_guard"
 
@@ -3776,6 +4091,9 @@ issues = [
   "Returns an EaString with a null buffer; the engine's own empty string has a reserved buffer (0x00401280 then a terminator), so consumers that write or read [out+4] fault later.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_45ae5d_guard"
 
@@ -3813,6 +4131,9 @@ issues = [
   "No logging.",
 ]
 added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame freeze and live spawn crashes (levelfix 231/231)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_465311_guard"
 
@@ -3846,6 +4167,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_8745d6_guard"
 
@@ -3879,6 +4203,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6c9e40_guard"
 
@@ -3916,6 +4243,9 @@ issues = [
   "No logging.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b8341_guard"
 
@@ -3954,6 +4284,9 @@ issues = [
   "No logging.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_490ab0_guard"
 
@@ -3987,6 +4320,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_8be75d_guard"
 
@@ -4020,6 +4356,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6c370a_guard"
 
@@ -4053,6 +4392,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b0380d_guard"
 
@@ -4086,6 +4428,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ccc220_guard"
 
@@ -4119,6 +4464,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b040f8_guard"
 
@@ -4153,6 +4501,9 @@ issues = [
   "DC0 function boundaries here are doubtful (orphan, unaligned start 0x005AF7CD).",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_5afa4a_guard"
 
@@ -4185,6 +4536,9 @@ verdict = "retire"
 confidence = "low"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_78fa37_guard"
 
@@ -4217,6 +4571,9 @@ verdict = "retire"
 confidence = "low"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_78edc0_guard"
 
@@ -4250,6 +4607,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_af82b0_guard"
 
@@ -4285,6 +4645,9 @@ issues = [
   "The skip also skips releasing [edi+4]'s reference (a leak; [edi+4] may be valid).",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b11870_guard"
 
@@ -4318,6 +4681,9 @@ verdict = "retire"
 confidence = "high"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b11951_guard"
 
@@ -4351,6 +4717,9 @@ verdict = "retire"
 confidence = "high"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b11970_guard"
 
@@ -4383,6 +4752,9 @@ verdict = "retire"
 confidence = "low"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f2cc2d_guard"
 
@@ -4415,6 +4787,9 @@ verdict = "retire"
 confidence = "low"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_eae270_guard"
 
@@ -4451,6 +4826,9 @@ issues = [
   "Returns an EaString with a null buffer (see SP_45AE5D): consumers may fault later.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_74d885_guard"
 
@@ -4484,6 +4862,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_fa8a4e_guard"
 
@@ -4520,6 +4901,9 @@ issues = [
   "Hard-coded image ranges (vtable 0x01400000-0x01800000, code 0x00401000-0x01400000): true for this exe (.rdata 0x01405000-0x014EF10F) but rejects any object whose vtable lives outside it.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_448fb3_guard"
 
@@ -4556,6 +4940,9 @@ issues = [
   "The function adds 1 to a TLS counter at entry (0x004B85C6-0x004B85E5) and subtracts it at 0x004B86D9-0x004B86F2 before 0x004B884B; SKIP 0x004B885B jumps past the subtract, so every hit leaks +1 on this thread's load-depth counter for the rest of the session.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b869c_guard"
 
@@ -4589,6 +4976,9 @@ verdict = "keep"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_449871_guard"
 
@@ -4624,6 +5014,9 @@ issues = [
   "Stops at the first null subscriber, leaving every later subscription registered (dangling callbacks after the owner dies).",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_487bc0_guard"
 
@@ -4659,6 +5052,9 @@ issues = [
   "On a 350-caller helper, but the test is a single compare on the path that would fault anyway.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_43d5c5_guard"
 
@@ -4695,6 +5091,9 @@ issues = [
   "Calls IsBadReadPtr/IsBadWritePtr for every pointer at or above 0x60000000, which in this LAA process is ordinary heap: slow, and it swallows guard-page hits. This is a hot path.",
 ]
 added = "b69dc20 2026-11-26 Guard hkpWorld::removeEntity (0x00CB22B0) and stricmp (0x00508220) against bad pointers"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_508220_guard"
 
@@ -4728,6 +5127,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "5bc0576 2026-11-26 Keep BFBC1 SP loopback alive past ghost packet desync and guard live-sim null derefs"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6ca0b0_guard"
 
@@ -4761,6 +5163,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "5bc0576 2026-11-26 Keep BFBC1 SP loopback alive past ghost packet desync and guard live-sim null derefs"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_af8560_guard"
 
@@ -4798,6 +5203,9 @@ issues = [
   "No logging.",
 ]
 added = "9b5e489 2026-11-26 Fix SvSoldier NULL-weapon ghost bitstream desync + post-snapshot guards (268/268)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_40a3c0_guard"
 
@@ -4831,6 +5239,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "9b5e489 2026-11-26 Fix SvSoldier NULL-weapon ghost bitstream desync + post-snapshot guards (268/268)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f67ad6_guard"
 
@@ -4864,6 +5275,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "9b5e489 2026-11-26 Fix SvSoldier NULL-weapon ghost bitstream desync + post-snapshot guards (268/268)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_aec8c0_guard"
 
@@ -4901,6 +5315,9 @@ issues = [
   "No logging of the timed-out resource.",
 ]
 added = "69498fc 2026-11-26 Unblock ResourceManager spin-wait & UIIngame Flash-ready fallback so BFBC1 SP enters live gameplay (272/272)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b86b3_guard"
 
@@ -4936,6 +5353,9 @@ issues = [
   "The one caller must accept null; not verified.",
 ]
 added = "69498fc 2026-11-26 Unblock ResourceManager spin-wait & UIIngame Flash-ready fallback so BFBC1 SP enters live gameplay (272/272)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f632db_guard"
 
@@ -4969,6 +5389,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "69498fc 2026-11-26 Unblock ResourceManager spin-wait & UIIngame Flash-ready fallback so BFBC1 SP enters live gameplay (272/272)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f69b84_guard"
 
@@ -5006,6 +5429,9 @@ issues = [
   "Writes UIIngame's ready byte permanently, so a later real ready signal is indistinguishable.",
 ]
 added = "69498fc 2026-11-26 Unblock ResourceManager spin-wait & UIIngame Flash-ready fallback so BFBC1 SP enters live gameplay (272/272)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_95666e_guard"
 
@@ -5039,6 +5465,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_e6a710_guard"
 
@@ -5076,6 +5505,9 @@ issues = [
   "A valid resource rejected here is never resolved (0x00448F30 skipped).",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4495e0_guard"
 
@@ -5111,6 +5543,9 @@ issues = [
   "The engine's unguarded not-found case (esi=0 read at 0x009C4085) remains.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_9c4055_guard"
 
@@ -5146,6 +5581,9 @@ issues = [
   "SKIP 0x004493D6 runs call 0x004BCB90 (tree successor, thiscall on ecx) but the guard sets ecx=esi only on the good path; on the bad path ecx is whatever the callback at 0x00449399 left, so the successor walks a garbage pointer. With esi null there is no successor anyway.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4493a3_guard"
 
@@ -5179,6 +5617,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_list_null_guard"
 
@@ -5218,5 +5659,8 @@ issues = [
   "A skipped entry changes the level checksum; both ends run the same exe so offline play agrees.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_level_walk_guard"

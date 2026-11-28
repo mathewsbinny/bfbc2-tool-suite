@@ -39,6 +39,9 @@ issues = [
   "No fault protection around the reads (C++ used __try); a garbage owner vtable faults inside the detour.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-part_setup"
 
@@ -75,6 +78,9 @@ issues = [
   "The guard does not prevent the crash: eax=0 is pushed as the first argument of 0x5D2070, which takes [arg+0xC] and passes it to 0x459530, which reads [0xC] - the fault moves from 0x8F935D to 0x459534.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_mesh_guard"
 
@@ -108,6 +114,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_bbox_guard"
 
@@ -144,6 +153,9 @@ issues = [
   "DC0 call graph misses its two real callers (0xAF7128, 0xAF7185); the region is not defined in DC0.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_set_part_guard"
 
@@ -179,6 +191,9 @@ issues = [
   "Silent: the vehicle continues without physics and needs PHYS_QUERY / CLIENT_IMPULSE / CLIENT_PHYS_CB downstream; no log.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_create_guard"
 
@@ -215,6 +230,9 @@ issues = [
   "Blanket null-this guard on a 15-caller setter: hides every null body in every subsystem in BFBC1 mode.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_userdata_guard"
 
@@ -251,6 +269,9 @@ issues = [
   "The skip path leaks the 0xA0-byte object allocated at 0x80063F (ebp is never freed or constructed).",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_client_guard"
 
@@ -284,6 +305,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_query_guard"
 
@@ -321,6 +345,9 @@ issues = [
   "Returns a pointer into a read-only Rust static: a caller that writes through it faults with a confusing address.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_get_xform"
 
@@ -354,6 +381,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_bbox2_guard"
 
@@ -390,6 +420,9 @@ issues = [
   "Only a null this is caught; a body whose part table [this+0x88] is null still faults at 0xAA84FF.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_part_bounds"
 
@@ -426,6 +459,9 @@ issues = [
   "Checks more than the replaced bytes fault on ([ecx+0x70]); the engine reads +0x4C later, so the extra test is the real guard - fine, but undocumented.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_render_member_guard"
 
@@ -460,6 +496,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_ent_init_guard"
 
@@ -493,6 +532,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_ent_init2_guard"
 
@@ -526,6 +568,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_occluder_guard"
 
@@ -559,6 +604,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_render_member2_guard"
 
@@ -595,6 +643,9 @@ issues = [
   "Skipping to 0xB9C06D bypasses the free of the local buffer at 0xB9C051-0xB9C06C: a small leak per entity.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_mesh_guard1"
 
@@ -628,6 +679,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_mesh_guard2"
 
@@ -662,6 +716,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard1"
 
@@ -696,6 +753,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard2"
 
@@ -732,6 +792,9 @@ issues = [
   "A 0.0 radius changes LOD / culling of the mesh silently.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard3"
 
@@ -768,6 +831,9 @@ issues = [
   "The function also dereferences [[this+0x50]+0x44] (the mesh's bounds object), which the detour does not check; a mesh without it still faults at 0xB9351C.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_bbox_guard1"
 
@@ -804,6 +870,9 @@ issues = [
   "The function also dereferences [[this+0x50]+0x44] (the mesh's bounds object), which the detour does not check; a mesh without it still faults at 0xB92B0C.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_bbox_guard2"
 
@@ -839,6 +908,9 @@ issues = [
   "The fallback is IDENTITY_MAT4, whose first 16 bytes are (1,0,0,0): a null body reports a velocity of 1 along x instead of zero.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_get_vel_guard"
 
@@ -876,6 +948,9 @@ issues = [
   "Misnamed PHYS_*: this is the render-side mesh LOD path, not physics.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_slot_null_guard"
 
@@ -909,6 +984,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-ent_bbox_merge_guard"
 
@@ -944,6 +1022,9 @@ issues = [
   "eax is left unspecified on the skip path (the function's return value is not traced).",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-client_impulse_guard"
 
@@ -979,6 +1060,9 @@ issues = [
   "Misnamed (mesh LOD, not destruction).",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard4"
 
@@ -1014,6 +1098,9 @@ issues = [
   "The handle returned by 0xC44A40 is dropped on the skip path (possible leak).",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_slot_esi_guard"
 
@@ -1050,6 +1137,9 @@ issues = [
   "Only one branch is guarded: the other branch at 0x873EF0 also dereferences [ebp+8] (mov edi,[ebp+8] ... ) unchecked.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-client_phys_cb_guard"
 
@@ -1085,6 +1175,9 @@ issues = [
   "The skipped tail leaves [esi+0x50..0x58] unset.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_body_a0_guard"
 
@@ -1121,6 +1214,9 @@ issues = [
   "This guard creates the cascade: ~17 later guards (SP_PHYS_*) exist only because construction continues with +0x9C null.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_f8c_guard"
 
@@ -1155,6 +1251,9 @@ issues = [
   "The sibling factory 0xAF7100 reads the same [arg+0x2C] at 0xAF7104 unguarded.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_add_guard"
 
@@ -1189,6 +1288,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_guard"
 
@@ -1223,6 +1325,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_80_guard"
 
@@ -1257,6 +1362,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_4c_guard"
 
@@ -1293,6 +1401,9 @@ issues = [
   "Null-this guard on a 5-caller shared helper; which caller passes null is not recorded.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_10_guard"
 
@@ -1328,6 +1439,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_b_guard"
 
@@ -1362,6 +1476,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_guard"
 
@@ -1396,6 +1513,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c290_guard"
 
@@ -1430,6 +1550,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_f80_guard"
 
@@ -1464,6 +1587,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c250_guard"
 
@@ -1500,6 +1626,9 @@ issues = [
   "The skip joins the success path 0xB116C6; the engine's own null result takes the error path at 0xB11647, and the store of eax to [esp+0x30] (0xB11634) is skipped.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_c_guard"
 
@@ -1534,6 +1663,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_b_guard"
 
@@ -1568,6 +1700,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_cb24_guard"
 
@@ -1602,6 +1737,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_a0_guard"
 
@@ -1638,6 +1776,9 @@ issues = [
   "The unused trampoline holds a copied rel32 call that would land at a wrong address; harmless only while nothing calls it.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_c_guard"
 
@@ -1674,6 +1815,9 @@ issues = [
   "The range checks (0x01000000 to 0x7FFF0000 on esi and [esi]) reject valid pointers under the /LARGEADDRESSAWARE host (heap above 2 GB) and low heaps: valid bodies are silently skipped.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_bd80_guard"
 
@@ -1711,6 +1855,9 @@ issues = [
   "When esi is \"out of range\" the new body is not stored to [esi] at all: the slot keeps a stale value and the body leaks.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_bd0a_guard"
 
@@ -1747,6 +1894,9 @@ issues = [
   "Misnamed SP_*: explosion pack, not soldier physics.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_190_guard"
 
@@ -1780,6 +1930,9 @@ verdict = "retire"
 confidence = "low"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c970_guard"
 
@@ -1816,6 +1969,9 @@ issues = [
   "It tests the world (ecx), not the entity argument.",
 ]
 added = "2026-11-26 b69dc20 \"Guard hkpWorld::removeEntity (0x00CB22B0) and stricmp\" (in levelfix.rs)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_cb22b0_guard"
 
@@ -1849,5 +2005,8 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-ent_bbox_mesh_guard"

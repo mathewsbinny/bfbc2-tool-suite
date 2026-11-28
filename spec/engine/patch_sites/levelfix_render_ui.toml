@@ -38,6 +38,9 @@ issues = [
   "IsBadReadPtr on every bound view of every flush in every era; when the probe faults, the host VEH (registered first) logs it as a CRASH line.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counters - not counted: a view check (opfor_check_views) with no single reject path; a cleared view is not a data fault",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-ps_bind"
 
@@ -76,6 +79,9 @@ issues = [
   "As PS_BIND.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counters - not counted: as lf.render.ps_bind",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-vs_bind"
 
@@ -111,6 +117,9 @@ issues = [
   "Leaves [this+0] (the mesh resource normally set by 0x459530) and the +0x22..+0x24 flags uninitialised; later users test [this] for null (MESH_SET_LOD_GUARD) and fault on a garbage non-null value.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_model_init"
 
@@ -144,6 +153,9 @@ verdict = "retire"
 confidence = "high"
 issues = []
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_model_res_null"
 
@@ -183,6 +195,9 @@ issues = [
   "The record is built with a null program and zero vectors; whatever later reads the program from the record is not protected.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-render_param_guard"
 
@@ -215,6 +230,9 @@ issues = [
   "DC0 has no function at 0x9C28A9 (its start 0x9C26B0 is missing from the database): flagged.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-shader_db_lookup_guard"
 
@@ -248,6 +266,9 @@ verdict = "retire"
 confidence = "medium"
 issues = []
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-postfx_tex_size_guard"
 
@@ -283,6 +304,9 @@ issues = [
   "DICE returns 0 for a one-level mesh (count 1) without reading +0x58; the guard returns 0xFF for it when +0x58 is null, hiding a mesh the engine would draw.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_lod_select_guard"
 
@@ -318,6 +342,9 @@ issues = [
   "Also skips a table with a non-zero count and null +0x10, which DICE would walk (the meaning of +0x10 is assumed).",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-render_bucket_guard"
 
@@ -351,6 +378,9 @@ verdict = "retire"
 confidence = "high"
 issues = []
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_set_lod_guard"
 
@@ -392,6 +422,9 @@ issues = [
   "Reads the string bytes without fault protection (OPFOR used __try); a dangling EaString faults inside the detour.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counters - not counted: an extension (Onslaught / Air Superiority compare as Conquest), not a guard",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-str_eq"
 
@@ -431,6 +464,9 @@ issues = [
   "Blanket guard on a shared helper with 46 call sites.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-sp_alloc_guard"
 
@@ -462,6 +498,9 @@ issues = [
   "The brief's \"levelfix/seh.rs vectored exception handler\" is in main.rs, not seh.rs.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
+changed = [
+  "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-seh-seh"
 
@@ -495,5 +534,8 @@ issues = [
   "view_looks_live: fast path trusts any vtable in the first cached module and skips OPFOR's QueryInterface-in-module check; only one module range is kept.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace"
+changed = [
+  "2026-11-28 HK1b: hit counters - the helpers count nothing themselves: each guard counts its own reject",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-mod-opfor_is_bad_ptrs"
