@@ -3919,7 +3919,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1392,
+   "lines": 1398,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "PX5",
@@ -4413,7 +4413,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 1003,
+   "lines": 1004,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "PX6",
@@ -4806,6 +4806,19 @@
    "lines": 293,
    "note": "Pixel-level regressions for BF1943 texture, mask, emitter and shader fidelity.",
    "path": "tests/test_asset_accuracy.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
+   "lines": 117,
+   "note": "The bot navigation gate (`bfbc2 botmeasure`, round BOT-MEAS1, spec/transforms/botmeasure.md, BOTM-*).",
+   "path": "tests/test_botmeasure.py",
    "retiring": "PX5",
    "retiring_before_px": "Tests in Rust",
    "rust": "",
@@ -5223,19 +5236,19 @@
  ],
  "totals": {
   "all": {
-   "files": 394,
-   "lines": 115986
+   "files": 395,
+   "lines": 116110
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1448,
+    "lines": 1454,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1392,
+    "test": 1398,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -5438,12 +5451,12 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7925,
+    "lines": 7926,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7658,
+    "stays": 7659,
     "test": 267,
     "twin": 0
    },
@@ -5470,14 +5483,14 @@
     "twin": 0
    },
    "tests": {
-    "files": 30,
-    "lines": 7774,
+    "files": 31,
+    "lines": 7891,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7774,
+    "test": 7891,
     "twin": 0
    },
    "tools": {
@@ -5511,11 +5524,11 @@
    },
    "stays": {
     "files": 82,
-    "lines": 18559
+    "lines": 18560
    },
    "test": {
-    "files": 193,
-    "lines": 53391
+    "files": 194,
+    "lines": 53514
    },
    "twin": {
     "files": 56,

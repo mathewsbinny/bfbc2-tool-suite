@@ -261,6 +261,7 @@ How rules use it:
 | [transforms/navkit.md](transforms/navkit.md) | NavKit build, apply, install, restore |
 | [transforms/kynapse_generation.md](transforms/kynapse_generation.md) | DICE's generator as rules measured on its output, with NavKit's gap per rule |
 | [transforms/stockmp.md](transforms/stockmp.md) | the stock-map AI layer: build, checks, install, revert |
+| [transforms/botmeasure.md](transforms/botmeasure.md) | the bot navigation gate: a level's spawns routed to its objectives on path data, the figures against DICE's file and a stored baseline (BOT-MEAS1) |
 | [transforms/export.md](transforms/export.md) | map export: preconditions, closure, registration, names, the stage's check |
 | [transforms/install.md](transforms/install.md) | install and revert: the stage protocol, byte-for-byte restore, the ledger |
 | [transforms/validation.md](transforms/validation.md) | the export's rule registry: every way an exported level fails or is refused, checked live, by the build and by the stage's check; DICE's placement tendencies (L1) as warnings |

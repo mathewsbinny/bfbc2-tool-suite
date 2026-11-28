@@ -1,0 +1,217 @@
+# botmeasure: the bot navigation measurement gate
+
+`bfbc2.exe botmeasure` (its core in `rust/bc2-navbuild/src/botmeasure.rs`, the file reader `navdata.rs` beside it,
+the command line `rust/bc2-cli/src/botmeasure_cli.rs`) measures, offline, how well bots can walk a level on a
+path-data file: every spawn routed to the objectives of its stage, on Rush every stage's objectives to the next
+stage's, with the route graph's islands, area and one-way traps. A run's figures are kept as a baseline and a later
+run fails when it loses against it beyond a tolerance: the BF1943 lesson, acceptance numbers backed by measurement.
+The method is round BOT0's (2026-11-28, its scratch scripts `gridnav.py`'s `mesh_measure` and `points_from_xml.py`),
+ported, not called; BOT0's numbers come out again (BOTM-PAR-2). The ray-grid planner BOT0 approximated beside the
+meshes (its `grid` figures) is not part of the gate: the gate measures path data.
+
+Nothing here writes a game file. The routes are the path test's (the graph only; the game also smooths a route
+through the areas, which this does not do), so a time is a lower bound on a bot's.
+
+## 1. The points
+
+### BOTM-PTS-1: A level's points from its prepared level XML
+
+Status: **verified**
+
+The level partition's XML (`DbxEdit xml`'s text; in a level's work folder `work\levels\<lv>\`, the first `<lv>.xml`
+of any case under `pkg\levels\`, else under `dist\levels\`, a folder's own files before its subfolders') is read
+instance by instance; an instance counts when its first `Transform` has a position (values 13-15 of its 16) more
+than 1 mm from the origin on some axis. An `AlternateSpawnEntityData` is a spawn (no team, no stage). A
+`CapturePointEntityData` is an objective by its `Name` (its guid's first 8 characters when the name is empty) unless
+`UnableToChangeTeam` is true (a team's base). A `ReferenceObjectData` of `mpobjective/mpobjective` is an M-COM
+(`MCOM_<guid>`). When a level has M-COMs (Rush), they are its objectives and its capture points are not (on Rush
+they are the spawn bases).
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:132-204] [code: rust/bc2-navbuild/src/botmeasure.rs:264-295]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_points]
+
+### BOTM-PTS-2: A level's points from a stock-MP configuration
+
+Status: **verified**
+
+A stock-MP configuration (`work\stockmp\<lv>\config.json`, XSMP-CFG-1) gives its `spawners` (team, position,
+stage) as the spawns and its `orders` (objective, position, stage) as the objectives. A spawner or order without a
+position of three numbers, or a configuration without both lists, is refused. This is how a Rush level's stages
+reach the measure: the level XML carries none.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:219-262] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs]
+
+### BOTM-PTS-3: The routes asked for
+
+Status: **verified**
+
+Objectives are kept one per (objective, stage), the first in order (a Rush M-COM's attacker and defender orders
+are one objective). The spawn routes are every spawn to every objective of its stage, spawn after spawn, objective
+after objective; a spawn or an objective without a stage goes with every stage. The Rush advances are every staged
+objective to every objective of the next stage (stage + 1).
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:82-120] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs]
+
+## 2. The route graph
+
+### BOTM-GRF-1: The file's figures
+
+Status: **verified**
+
+A file is read as the editor's AI workspace reads it (`bc2_navbuild::navdata`: border nodes once by id, islands the
+graph's connected parts largest first, each area the island of its sector's node nearest its cells, cells the areas'
+0.8 m samples; no terrain heights). Its figures: route nodes and edges; islands, and islands of 25 nodes or more;
+the largest island's share of the nodes in per cent (two decimals); walkable cells and their area (cells x 0.64 m²,
+whole metres down); the main area (the cells whose area is on the largest island, the same way). The report names a
+file by its folder and its own name only, with the first 16 hex digits of its SHA-1.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:663-728] [code: rust/bc2-navbuild/src/navdata.rs:251-499]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+
+### BOTM-GRF-2: One-way traps
+
+Status: **verified**
+
+From the first objective's joined node (BOTM-RTE-1), the nodes reached along the edges' directions are counted
+(`reach_from_main_nodes`), and those of them from which that node cannot be reached again are one-way traps (a bot
+that walks there cannot come back). Neither figure is given when the first objective joins no node.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:613-640] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+
+## 3. The routes
+
+### BOTM-RTE-1: One route
+
+Status: **verified**
+
+Both points are joined to the route graph as the path test joins them: the node nearest horizontally among those
+within 4 m in height of the point (nodes stand 0.95 m above the ground), when it is within 15 m. On different
+islands there is no route (the islands are the graph's connected parts); else the path test's A* over the file's
+directed edges and stored costs (`navpath.route`, `bc2_navbuild::astar`) finds it, and its length is the node
+chain's 3-D length.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:560-578] [code: rust/bc2-navbuild/src/navdata.rs:499-585]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+
+### BOTM-RTE-2: A set of routes, summarised
+
+Status: **verified**
+
+Of a set of routes: how many were asked, how many found, found in per cent (two decimals); of the found, the median
+length (m, one decimal), the median detour (length over the straight distance between the two points, the distance
+at least 1 m; three decimals), the median length's time at 3.5 m/s (running) and 6.3 m/s (sprinting) and the longest
+route's time at 3.5 m/s (s, one decimal). A median of an even count is the mean of the two middle values. The
+roundings are Python's `round` (the correctly rounded decimal), as BOT0's report has them.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:540-611] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+
+### BOTM-RTE-3: Why a route was not found
+
+Status: **verified**
+
+Each route not found is counted under one reason, in this order: `no route node within 15 m of the start point`,
+`... of the end point`, `the points are on different islands`, `same island, but no route along the edges'
+directions` (one-way edges) - the path test's reasons without their numbers.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:560-578] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+
+## 4. Parity with DICE's file
+
+### BOTM-PAR-1: The parity column
+
+Status: **verified**
+
+When a level names a reference file (DICE's path data for the same world), every other file gets a column against
+it, from the reported figures: routes found and Rush advances found as differences; the median route and advance
+lengths, walkable area and main area in per cent against the reference's (one decimal, + more); large islands as a
+difference.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:728-783] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::parity_column]
+
+### BOTM-PAR-2: Round BOT0's numbers come out again
+
+Status: **verified**
+
+On Project OPFOR BFBC2's work folder (`tests/botmeasure/bot0_plan.json`), the gate gives round BOT0's mesh figures
+for its 19 levels (`measurements/all/<lv>.json`: the offline NavKit builds against the level XML's points) and its
+two head-to-heads: Valparaiso Rush (the stock-MP configuration's 40 spawns and 10 M-COM stages) with NavKit's
+regression file 80 of 80 routes at +1.1 % median length against DICE's and 16 of 16 stage advances, and Atacama
+Conquest 48 of 48 at +6.0 % length and +31.5 % walkable area. Every figure equal, the medians and times to their
+last decimal (rust/BENCHMARKS.md, "BOT-MEAS1").
+
+[test: tests/test_botmeasure.py::game] [data: 27 (level, file) measures of BOT0's 2026-11-28 report, all equal]
+
+## 5. The gate
+
+### BOTM-GATE-1: A baseline, a tolerance and the losses
+
+Status: **verified**
+
+A run's results (format `bfbc2-botmeasure`, version 1: the constants, per level its point counts and each file's
+figures, the plan's tolerance) are a baseline as they are. Against a baseline, each of its (level, file) figures
+is a loss when: routes found (or advances found) fall by more than the tolerance's percentage points; unless more
+routes are found than in the baseline (the median is then of a larger set), the median length grows by more than its
+per cent, or no route is left, or the median detour grows by more than its amount;
+large islands or one-way traps grow by more than their counts; the main island's share falls by more than its
+points; the walkable area shrinks by more than its per cent. The default tolerance: 0 points, 2 %, 0.02, 0 islands,
+1 point, 2 %, 0 traps. Any loss fails the run (exit code 1). A level whose files are not on the PC is skipped and
+not compared, unless every level is required (`--require-all`), when the skip fails the run.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:813-918] [code: rust/bc2-cli/src/botmeasure_cli.rs:307-408]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses] [test: tests/test_botmeasure.py::quick]
+
+### BOTM-GATE-2: The quick tier's synthetic level
+
+Status: **verified**
+
+`bfbc2 botmeasure fixture <folder>` writes a synthetic level: one sector of three square areas (two 40 m squares
+joined, a 10 m one apart), five route nodes with a one-way leg, a stock-MP style configuration with two Rush stages;
+and the same file with the two squares' legs cut. The quick tier measures it (3 of 7 routes, median 20 m, one trap)
+against `tests/botmeasure/synthetic_baseline.json`, which passes, and the cut file, which fails on routes found and
+the main share; no game data.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:977-1098] [test: tests/test_botmeasure.py::quick]
+
+### BOTM-GATE-3: The stored baseline's format, with build records
+
+Status: **verified**
+
+A baseline is a results file, JSON:
+
+```
+{"format": "bfbc2-botmeasure", "version": 1,
+ "about": "<free words: the round, the date>", "generator": "<the generator and version that built every file>",
+ "rules": {"join_xz": 15, "join_y": 4, "run_speed": 3.5, "sprint_speed": 6.3, "cell_area_m2": 0.64,
+           "large_island_nodes": 25},
+ "tolerance": {"found_pct": 0, "len_median_pct": 2, "detour_median": 0.02, "islands_ge25": 0,
+               "main_nodes_pct": 1, "walkable_area_pct": 2, "one_way_trap_nodes": 0},
+ "levels": {"<level>": {
+   "points": {"source", "spawns", "objectives", "pairs", "advance_pairs"},
+   "mesh": {"<label>": {"nodes", "edges", "islands", "islands_ge25", "main_nodes_pct", "cells_0p8",
+                        "walkable_area_m2", "main_area_m2",
+                        "spawn_to_objective": {"pairs", "found", "found_pct", "len_median_m", "detour_median",
+                                               "run_s_median", "sprint_s_median", "run_s_max", "fail_reasons"},
+                        "objective_to_next_stage": {...the same, Rush only},
+                        "one_way_trap_nodes", "reach_from_main_nodes", "file", "sha1",
+                        "build": {"generator", "build_seconds", "peak_ram_mb", "output_bytes",
+                                  "counts": {"<name>": n}}}},
+   "parity": {"<label>": {"reference", "found_delta", "len_median_pct", "advance_found_delta",
+                          "advance_len_median_pct", "walkable_area_pct", "main_area_pct", "islands_ge25_delta"}}}}}
+```
+
+`about`, `generator`, `tolerance`, `parity`, `objective_to_next_stage`, the trap figures and `build` (each of its
+keys too) may be left out. A builder writes the file directly, or gives `bfbc2 botmeasure run` a plan with
+top-level `about` / `generator` and per level `"builds": {label: {...}}`, which the results carry. The build
+record (generator, wall-clock seconds, peak memory in MB, the file's bytes, the builder's own counts) is kept and
+read back as written, and not gated. A baseline is a per-level summary (about 1 KB per file measured): one of every
+MP level and its files stays far below the repository's 1,000,000-byte limit for a committed file.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:360-388] [code: rust/bc2-cli/src/botmeasure_cli.rs:219-287]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::baseline_with_build_records]
+
+## Open questions
+
+- The routes are the graph's; the game's smoothing through the areas (and DICE's own follow behaviour) would shorten
+  them. A live run (BOT0's pass lines: 90 % of bots at their first objective within 1.5x the offline time) is the
+  check of these times against play.
+- The vehicle path data (`Precomputed/Vehicle`) is not measured yet.
