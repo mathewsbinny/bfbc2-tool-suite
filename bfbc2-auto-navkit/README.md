@@ -15,9 +15,11 @@ run `python navkit.py` from a command prompt.
 walkability rules, areas, tracing, route graphs) runs only in Rust since rounds E1d and R1 (2026-11-17 / 18), and
 the tools around the build (round E4e) run there with their Python as the fallback (`tools\navnative.py`,
 `BFBC2_NAVTOOLS_PYTHON=1`). `bin\bfbc2.exe navkit ...` and `bin\bfbc2.exe <tool> ...` for the tools (`hpdtool`,
-`hkpack`, `levelobjects`, `ladders`, `ordercheck`, `navcompare`, `hpdcheck`, `hpdview`, `detailed`, `navparity`,
-`navregress`, `sample_all`, `graphstats`) are the same command lines without Python (rounds O2 - O5); `navkit build`,
-`apply`, `all` and `sample`, the regression builds and the drawings still run in Python behind the binary. NavKit's
+`hkpack`, `levelobjects`, `ladders`, `ordercheck`, `navcompare`, `hpdcheck`, `detailed`, `navparity`,
+`navregress`, `navsample`, `navboundary`, `navwater`, `navwater_mesh`, `sample_all`, `graphstats`) are the same
+command lines without Python (rounds O2 - O5, NK5, PX1: the regression run and the diagnostics are Rust, their maps
+raster PNGs); the in-game sample still runs in Python behind the binary. `tools\hpdview.py` was deleted in round PX1
+(the editor's navmesh view draws a sector). NavKit's
 window runs the binary when it is built from the suite's checkout. `tools\graphstats.py` was retired in round RT1
 (2026-11-20): `bfbc2.exe graphstats` is its only form (the suite's README, "bfbc2.exe").
 
@@ -55,7 +57,6 @@ research\            specification (KYNAPSE_SPEC.md) and images (img\)
 tools\               NavKit tools (Python 3.12+, numpy / matplotlib, the suite's Rust core)
   hpdtool.py         pathdata.hpd: info / sector / roundtrip / coverage / meshtrip
   kymesh.py          per-sector runtime mesh: parse_mesh / write_mesh (byte-exact)
-  hpdview.py         render a sector to PNG (outlines, portals, graph)
   navsample.py       read in-game collision samples; compare with a pathdata.hpd
   hkpack.py          Havok 5.5 binary packfile reader (the level's *_Havok.res collision assets)
   levelobjects.py    object placements, pathfinding flags, forbidden-object triangles of a level

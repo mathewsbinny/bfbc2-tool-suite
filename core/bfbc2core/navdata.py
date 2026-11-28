@@ -174,7 +174,7 @@ def _mesh_cells(f: Any) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     got = _native().navkit_mesh_cells(_meshes(f), navdiff.GRID, navdiff.Y_OFFSET)
     if got is None:
         raise ValueError('navdata: a sector mesh the Rust core cannot read, or a boundary value that is not finite '
-                         '(kymesh.parse_mesh_reference reads the record: check it with hpdview / kymesh)')
+                         '(kymesh.parse_mesh_reference reads the record: check it with hpdtool / kymesh)')
     ij, ys, area = got
     xz = np.frombuffer(ij, '<i8').reshape(-1, 2).astype(np.float64) * GRID
     return xz, np.frombuffer(ys, '<f8').astype(np.float64), np.frombuffer(area, '<i4').astype(np.int32)
@@ -212,7 +212,7 @@ def _areas(f: Any) -> list[NavArea]:
     got = _native().navkit_navdata_areas(_meshes(f))
     if got is None:
         raise ValueError('navdata: a sector mesh the Rust core cannot read (a short record, a NaN: '
-                         'kymesh.parse_mesh_reference reads the record - check it with hpdview / kymesh)')
+                         'kymesh.parse_mesh_reference reads the record - check it with hpdtool / kymesh)')
     ints, floats, points, line_start, area_lines, portals, targets, area_portals, borders, area_borders = got
     head = np.frombuffer(ints, '<i8').reshape(-1, 5).tolist()
     vals = np.frombuffer(floats, '<f8').reshape(-1, 3).tolist()

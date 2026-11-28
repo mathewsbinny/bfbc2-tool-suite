@@ -1059,8 +1059,16 @@ pub fn build_inputs(r: &Root, lv: &str, tool: ToolRun<'_>) -> Res<Gathered> {
             sectors: set,
         });
     }
+    inp.high = Some(PathBuf::from(format!("{}_hi.bin", &s08[..s08.len() - 4])));
+    level_side_inputs(r, lv, &l, &mut inp, tool)?;
+    Ok(Gathered { inputs: inp, lines })
+}
+
+/// The inputs `navkit.build_inputs` and `navregress.build_level` both take from the level's work folder: the soldier
+/// spawns, the water, the terrain, the extent, the orders, the ladders and the triangle lists.
+fn level_side_inputs(r: &Root, lv: &str, l: &str, inp: &mut Inputs, tool: ToolRun<'_>) -> Res<()> {
     let npy = |name: &str| -> Res<Option<crate::walk::Tris>> {
-        let p = join2(&l, name)?;
+        let p = join2(l, name)?;
         if !os::isfile(&p) {
             return Err(raise(
                 "FileNotFoundError",
@@ -1069,24 +1077,23 @@ pub fn build_inputs(r: &Root, lv: &str, tool: ToolRun<'_>) -> Res<Gathered> {
         }
         build::read_tris_npy(Path::new(&p)).map_err(|_| Fail::Handoff)
     };
-    inp.high = Some(PathBuf::from(format!("{}_hi.bin", &s08[..s08.len() - 4])));
-    inp.seeds = points(&load_json(&join2(&l, "soldier_spawns.json")?)?)?;
+    inp.seeds = points(&load_json(&join2(l, "soldier_spawns.json")?)?)?;
     inp.water = level_water(&r.root, lv, tool)?;
     inp.terrain = level_terrain(&r.root, lv, tool)?.map(std::sync::Arc::new);
     inp.bounds = build_bounds(r, lv)?;
-    let op = join2(&l, "order_points.json")?;
+    let op = join2(l, "order_points.json")?;
     inp.order_points = if os::isfile(&op) {
         Some(points(&load_json(&op)?)?)
     } else {
         None
     };
-    let ao = join2(&l, "area_orders.json")?;
+    let ao = join2(l, "area_orders.json")?;
     inp.area_orders = if os::isfile(&ao) {
         Some(points(&load_json(&ao)?)?)
     } else {
-        area_orders_xml(&l, lv)?
+        area_orders_xml(l, lv)?
     };
-    let lp = join2(&l, "ladders.json")?;
+    let lp = join2(l, "ladders.json")?;
     if os::isfile(&lp) {
         let v = load_json(&lp)?;
         let list = v.as_list().ok_or(Fail::Handoff)?;
@@ -1112,7 +1119,125 @@ pub fn build_inputs(r: &Root, lv: &str, tool: ToolRun<'_>) -> Res<Gathered> {
     inp.forbid = npy("forbid_tris.npy")?;
     inp.dynamic = npy("dynamic_tris.npy")?;
     inp.stairs = npy("stair_tris.npy")?;
-    Ok(Gathered { inputs: inp, lines })
+    Ok(())
+}
+
+/// `re.search(r'name="<name>">(-?\d+)<', text)`'s number.
+fn offset_value(text: &str, name: &str) -> Option<i64> {
+    let pat = format!("name=\"{name}\">");
+    let mut from = 0;
+    while let Some(p) = text.get(from..).and_then(|t| t.find(&pat)) {
+        let s = from + p + pat.len();
+        let rest = &text[s..];
+        let sign = usize::from(rest.starts_with('-'));
+        let n = rest[sign..].bytes().take_while(u8::is_ascii_digit).count();
+        if n > 0 && rest[sign + n..].starts_with('<') {
+            return rest[..sign + n].parse().ok();
+        }
+        from = from + p + 1;
+    }
+    None
+}
+
+/// `navregress.inputs(root, lv)`: the level's in-game samples (`<lv>_navkit.bin`, else `<lv>_full.bin`, each only
+/// with its `_hi` run) and sector offsets (`navkit.json`, else the level's `SectorOffsets.xml`); the Python's
+/// `RuntimeError`s where an input is missing.
+pub fn regress_samples(r: &Root, lv: &str) -> Res<(String, i64, i64)> {
+    let l = r.level_work(lv)?;
+    let mut samples = None;
+    for name in [format!("{lv}_navkit"), format!("{lv}_full")] {
+        let p = join(&r.work, &["navsample", &format!("{name}.bin")])?;
+        if os::isfile(&p) && os::isfile(&format!("{}_hi.bin", &p[..p.len() - 4])) {
+            samples = Some(p);
+            break;
+        }
+    }
+    let Some(samples) = samples else {
+        return Err(raise(
+            "RuntimeError",
+            format!("{lv}: no in-game samples (work\\navsample\\{lv}_navkit.bin or _full.bin, with _hi)"),
+        ));
+    };
+    let settings = join(&r.work, &["navkit", lv, "navkit.json"])?;
+    let (xoff, zoff) = if os::isfile(&settings) {
+        let s = load_json(&settings)?;
+        let key = |k: &str| match s.get(k) {
+            Some(v) => int_of(Some(v)),
+            None if matches!(s, Value::Dict(_)) => Err(raise("KeyError", os::str_repr(k))),
+            None => Err(Fail::Handoff),
+        };
+        (key("xoff")?, key("zoff")?)
+    } else {
+        let so = join(
+            &l,
+            &["dist", "levels", lv, "Precomputed", "Infantry", "SectorOffsets.xml"],
+        )?;
+        if !os::isfile(&so) {
+            return Err(raise(
+                "RuntimeError",
+                format!("{lv}: no navkit.json and no SectorOffsets.xml (run navkit.py prepare {lv})"),
+            ));
+        }
+        let data = std::fs::read(&so).map_err(|e| os_error(&so, &e))?;
+        let text = std::str::from_utf8(&data).map_err(|_| Fail::Handoff)?;
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+        match (offset_value(text, "XOffset"), offset_value(text, "ZOffset")) {
+            (Some(x), Some(z)) => (x, z),
+            _ => {
+                return Err(raise(
+                    "RuntimeError",
+                    format!("{so}: no XOffset / ZOffset value (re-run navkit.py prepare {lv})"),
+                ));
+            }
+        }
+    };
+    let mut missing = Vec::new();
+    for k in ["forbid_tris.npy", "dynamic_tris.npy", "stair_tris.npy", "soldier_spawns.json"] {
+        if !os::isfile(&join2(&l, k)?) {
+            missing.push(k);
+        }
+    }
+    if !missing.is_empty() {
+        return Err(raise(
+            "RuntimeError",
+            format!("{lv}: {} missing (run navkit.py prepare {lv})", missing.join(", ")),
+        ));
+    }
+    Ok((samples, xoff, zoff))
+}
+
+/// `navregress.build_level`'s inputs: [`regress_samples`], the inputs `navkit.build_inputs` takes from the level's
+/// work folder, and the detailed-zone pass of `navregress.detailed_of` (the pitch-0.2 samples with the level's own
+/// choice of sectors, uncached and unchecked; [`DICE_DETAILED`] is off).
+pub fn regress_inputs(r: &Root, lv: &str, tool: ToolRun<'_>) -> Res<Inputs> {
+    let (samples, xoff, zoff) = regress_samples(r, lv)?;
+    let l = r.level_work(lv)?;
+    let mut inp = Inputs::new(PathBuf::from(&samples), xoff, zoff);
+    inp.high = Some(PathBuf::from(format!("{}_hi.bin", &samples[..samples.len() - 4])));
+    level_side_inputs(r, lv, &l, &mut inp, tool)?;
+    let p02 = join(&r.work, &["navsample", &format!("{lv}_navkit_p02.bin")])?;
+    if os::isfile(&p02) {
+        if DICE_DETAILED {
+            return Err(Fail::Handoff); // DICE's choice in navregress.detailed_of: not ported (off since NKG2)
+        }
+        let hi = format!("{}.bin", p02[..p02.len() - 4].replace("_p02", "_hi_p02"));
+        let common: Vec<String> = ["mp_common", "sp_common"]
+            .iter()
+            .map(|c| join(&r.work, &["navkit", "common", c]))
+            .collect::<Res<_>>()?;
+        let flag = flagged_sectors(&l, &common, xoff, zoff)?;
+        let stacked: BTreeSet<(i64, i64)> = stacked_columns(&samples, xoff, zoff)?
+            .into_iter()
+            .filter(|&(_, n)| n >= STACKED_MIN)
+            .map(|(k, _)| k)
+            .collect();
+        inp.detailed = Some(DetailedInputs {
+            samples: PathBuf::from(&p02),
+            high: os::isfile(&hi).then(|| PathBuf::from(&hi)),
+            sectors: flag.union(&stacked).copied().collect(),
+        });
+    }
+    Ok(inp)
 }
 
 /// The build's settings (`--no-detail`: no D lines or F cells).

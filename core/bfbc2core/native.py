@@ -523,7 +523,6 @@ CLI_TOOLS = {                            # bfbc2 <tool>: the Python command line
     'navcompare': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navcompare.py'),
     'graphstats': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'graphstats.py'),
     'hpdcheck': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'hpdcheck.py'),
-    'hpdview': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'hpdview.py'),
     'detailed': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'detailed.py'),
     'navparity': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navparity.py'),
     'navregress': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navregress.py'),

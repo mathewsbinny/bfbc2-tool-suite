@@ -1,5 +1,5 @@
 //! Round O4's `navtools` group: NavKit's other tool command lines (`bfbc2-auto-navkit\tools\`: graphstats, hpdcheck,
-//! hpdview, detailed, navparity, navregress, `sample_all`). Each answers as its Python command line does where the Rust
+//! detailed, navparity, navregress, `sample_all`; round PX1: navsample, navboundary, navwater, navwater_mesh). Each answers as its Python command line does where the Rust
 //! core gives Python's exact answer, and hands the command line to the Python where it does not (matplotlib's
 //! pictures, NavKit's builds and measures, the game launches of sampling).
 
@@ -8,7 +8,6 @@ use crate::pyproc::Tool;
 pub(crate) mod detailed;
 mod graphstats;
 mod hpdcheck;
-mod hpdview;
 mod navboundary;
 mod navparity;
 mod navplot;
@@ -33,12 +32,6 @@ pub const TOOLS: &[Tool] = &[
         script: "bfbc2-auto-navkit\\tools\\hpdcheck.py",
         log: None,
         run: hpdcheck::run,
-    },
-    Tool {
-        name: "hpdview",
-        script: "bfbc2-auto-navkit\\tools\\hpdview.py",
-        log: Some("hpdview"),
-        run: hpdview::run,
     },
     Tool {
         name: "detailed",

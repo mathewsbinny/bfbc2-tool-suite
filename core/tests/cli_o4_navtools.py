@@ -1,4 +1,4 @@
-r"""Round O4's navtools group: the command lines test_cli_o4.py replays for NavKit's graphstats, hpdcheck, hpdview,
+r"""Round O4's navtools group: the command lines test_cli_o4.py replays for NavKit's graphstats, hpdcheck,
 detailed, navparity, navregress and sample_all.
 
 cases(): the quick tier's (synthetic inputs made in the case folder: path data written by NavKit's reference
@@ -119,18 +119,6 @@ def graphstats_cases() -> list[Case]:
     ]
     out: list[Case] = [(f'graphstats: {n}', 'graphstats', f, a, {}, False) for n, f, a in rows]
     return with_variants(out, ['graphstats: random files', 'graphstats: a good file, then a missing one'])
-
-
-def hpdview_cases() -> list[Case]:
-    good = _clean_file(1)
-    rows: list[tuple[str, dict[str, Any], list[str]]] = [
-        ('no arguments (IndexError)', {}, []),
-        ('two arguments (IndexError)', {'a.hpd': good}, ['{d}\\a.hpd', '0']),
-        ('a missing file', {}, ['{d}\\none.hpd', '0', '{d}\\o.png']),
-        ('a picture (matplotlib: handed to the Python)', {'a.hpd': good}, ['{d}\\a.hpd', '0', '{d}\\o.png']),
-    ]
-    out: list[Case] = [(f'hpdview: {n}', 'hpdview', f, a, {}, False) for n, f, a in rows]
-    return with_variants(out, ['hpdview: a missing file'])
 
 
 # ------------------------------------------------------------------------------------------- fake OPFOR folders
@@ -276,7 +264,7 @@ def sample_all_cases() -> list[Case]:
 
 
 def cases() -> list[Case]:
-    return (hpdcheck_cases() + graphstats_cases() + hpdview_cases() + navparity_cases() + navregress_cases()
+    return (hpdcheck_cases() + graphstats_cases() + navparity_cases() + navregress_cases()
             + detailed_cases() + sample_all_cases())
 
 

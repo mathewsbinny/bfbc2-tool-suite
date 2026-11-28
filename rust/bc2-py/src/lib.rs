@@ -451,7 +451,9 @@ mod bc2_native {
     use super::fbrbtool::{fbrbtool_gunzip, fbrbtool_run, fbrbtool_run_many};
 
     #[pymodule_export]
-    use super::bf1943::{bf1943_check, bf1943_read, bf1943_reader, bf1943_restarts, bf1943_restarts_clear};
+    use super::bf1943::{
+        bf1943_check, bf1943_read, bf1943_reader, bf1943_restarts, bf1943_restarts_clear, dbxparity_instances,
+    };
 
     #[pymodule_export]
     use super::writers::{dbx_write, fbrb_pack, fbrb_pack_many, fbrb_unpack, zlib_deflate};

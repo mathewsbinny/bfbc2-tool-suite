@@ -276,9 +276,12 @@ def compare(ref, now, tol):
 
 def main(argv):
     args = argv[1:]
+    if {'--help', '-h', '/?'} & set(args):      # the usage, never a run (NAVREGRESS-HELP; bfbc2 navregress the same)
+        print(__doc__)
+        return 0
     opt = lambda k, d=None: args[args.index(k) + 1] if k in args else d
     root = navparity.opfor_root(opt('--opfor'))
-    levels = opt('--levels').split(',') if opt('--levels') else [
+    levels =opt('--levels').split(',') if opt('--levels') else [
         lv for lv in navparity.LEVELS + navparity.ONSLAUGHT if navparity.reference_of(root, lv)]
     reference = opt('--reference', 'regression')
     tol = float(opt('--tolerance', 0.05))

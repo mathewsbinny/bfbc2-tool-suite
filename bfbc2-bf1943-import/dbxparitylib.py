@@ -7,7 +7,8 @@ Round PR1b-1d retired the command line dbxparity.py: `bfbc2 dbxparity [names ...
 
   instances(data)          {GUID upper case: (type, {field path: (kind, value)})}: every instance of a partition with
                            its fields flattened (nested fields and array items included, an array's length as
-                           path#len, a reference as its GUID) - Project OPFOR's WW2 QA (qa_checks: the weather ranges)
+                           path#len, a reference as its GUID) - Project OPFOR's WW2 QA (qa_checks: the weather ranges);
+                           in the Rust core since round PX1 (bc2_convert::dbxparity)
   FAIR_POOLS, family(k), fair_pool(k), fair_catalogue(cat, exclude)
                            the fair ports' donors and class defaults (tests\test_dbxport_fair.py, rust\bench_bf1943.py)
 
@@ -23,38 +24,17 @@ if _ROOT not in sys.path:
 import suite_paths  # noqa: E402
 
 suite_paths.use('bf1943-import', 'core')
-from bfbc2core import dbx  # noqa: E402
+from typing import Any  # noqa: E402
 
 
-def flatten(e, path, out):
-    """{field path: (kind, value)} of an instance's fields; arrays / complexes nested (items by index)."""
-    kids = e.children or []
-    if e.kind == dbx.CONTAINER or e.tag in ('array', 'complex', 'instance') and kids:
-        for i, c in enumerate(kids):
-            n = c.attr('name')
-            sub = f'{path}.{n}' if n is not None else f'{path}[{i}]'
-            flatten(c, sub, out)
-        if e.tag == 'array':
-            out[path + '#len'] = ('len', str(len(kids)))
-        return
-    ref = e.attr('ref')
-    if ref is not None:
-        out[path] = ('ref', ref.split('/')[-1].lower() if ref != 'null' else 'null')
-        return
-    try:
-        out[path] = (e.kind, dbx.value(e).strip())
-    except Exception:                                               # noqa: BLE001 - an unreadable value
-        out[path] = (e.kind, '?')
-
-
-def instances(data):
-    f = dbx.parse(data)
-    out = {}
-    for inst in f.instances:
-        fields: dict[str, tuple[int | str, str]] = {}
-        flatten(inst, '', fields)
-        out[(inst.attr('guid') or '').upper()] = (inst.attr('type'), fields)
-    return out
+def instances(data: bytes) -> dict[str, tuple[str | None, dict[str, tuple[int | str, str]]]]:
+    """Every instance of a partition with its fields flattened, in the Rust core (round PX1: bc2_native.
+    dbxparity_instances, bc2_convert::dbxparity - the flattening bfbc2 dbxparity compares with): an element's kind as
+    its number, 'ref' / 'len' as text; ValueError for a partition the reader refuses. Its Python (flatten, on
+    bfbc2core.dbx's tree) was retired against it on every BFBC2 and BF1943 partition (rust/BENCHMARKS.md "PX1")."""
+    from bfbc2core import native
+    core: Any = native.require('dbxparitylib.instances (bfbc2-bf1943-import)', 'dbxparity_instances')
+    return core.dbxparity_instances(bytes(data))
 
 
 # the fair pools: BFBC2 donors of the kind the callers use (OPFOR's ww2 builds), per partition family

@@ -456,11 +456,11 @@
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 105,
-   "note": "the choice is Rust (O5); left: --score (evaluation only) and the library calls of build_inputs",
+   "note": "the command line is Rust (the choice O5, --score PX1); choose / flagged_sectors / stacked_columns stay for navkit.py's and navregress's library callers and the tests",
    "path": "bfbc2-auto-navkit/tools/detailed.py",
-   "retiring": "NK5",
-   "rust": "bfbc2 detailed (bc2-cli navtools::detailed)",
-   "status": "partly"
+   "retiring": "PX4",
+   "rust": "bfbc2 detailed (bc2-cli navtools::detailed); bc2_navbuild::inputs",
+   "status": "twin"
   },
   {
    "callers": "levelobjects, navsample_offline, collision; tests 4; OPFOR research 2",
@@ -503,18 +503,6 @@
    "retiring": "NK5",
    "rust": "bc2_formats::hpd; bfbc2 hpdtool",
    "status": "twin"
-  },
-  {
-   "callers": "none (bfbc2 hpdview checks arguments, then hands off)",
-   "embedded_by": [],
-   "folder": "bfbc2-auto-navkit",
-   "kind": "tool entry point",
-   "lines": 95,
-   "note": "matplotlib drawing of one sector; the editor's navmesh view shows the same; nothing calls it",
-   "path": "bfbc2-auto-navkit/tools/hpdview.py",
-   "retiring": "proposed: PR1c (delete)",
-   "rust": "",
-   "status": "live"
   },
   {
    "callers": "navkit.py, navdetail, hpdtool, detailed, hpdcheck; tests 10",
@@ -684,15 +672,17 @@
   },
   {
    "callers": "navkit.py, navboundary, navdf, navsample_offline, navvehicle, harness; tests 9",
-   "embedded_by": [],
+   "embedded_by": [
+    "rust/bc2-cli/src/navtools/navregress.rs"
+   ],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
-   "lines": 323,
-   "note": "the regression builds call navwalk.build (Rust since NK5); left: the run, its inputs and measures in Python",
+   "lines": 326,
+   "note": "PX1: the run is Rust (inputs, build_level, structure, the parity row, estimates, compare, the saved runs; --help answered); its functions stay for the Python callers (navkit.build_inputs, the harness) and the tests",
    "path": "bfbc2-auto-navkit/tools/navregress.py",
-   "retiring": "NK5",
-   "rust": "bfbc2 navregress (arguments only)",
-   "status": "live"
+   "retiring": "PX4",
+   "rust": "bfbc2 navregress (bc2-cli navtools::navregress); bc2_navbuild::inputs (regress_inputs), build, navparity",
+   "status": "twin"
   },
   {
    "callers": "navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8",
@@ -1013,12 +1003,12 @@
    "embedded_by": [],
    "folder": "bfbc2-bf1943-import",
    "kind": "library",
-   "lines": 99,
-   "note": "the library half of the retired dbxparity.py (PR1b-1d: bfbc2 dbxparity answers alone): instances flattened field by field, the fair pools and catalogue",
+   "lines": 81,
+   "note": "PX1: instances is a thin caller of the Rust core (its Python flatten retired); left: the fair pools and catalogue (FAIR_POOLS, family, fair_pool, fair_catalogue) the fair-port test and bench_bf1943 import",
    "path": "bfbc2-bf1943-import/dbxparitylib.py",
-   "retiring": "proposed: OPFOR in Rust stage 2",
-   "rust": "bc2-cli bf1943 dbxparity (instances, the fair pools: the same rules)",
-   "status": "live"
+   "retiring": "PX2",
+   "rust": "bc2_convert::dbxparity (dbxparity_instances); bc2-cli bf1943 dbxparity (the fair pools: the same rules)",
+   "status": "partly"
   },
   {
    "callers": "effectport; tests 9; OPFOR 10",
@@ -2757,7 +2747,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 177,
+   "lines": 179,
    "note": "the registry of every environment variable the suite (Python and Rust) reads",
    "path": "core/bfbc2core/envvars.py",
    "retiring": "proposed: Tests in Rust",
@@ -2829,7 +2819,7 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "library",
-   "lines": 571,
+   "lines": 570,
    "note": "finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI",
    "path": "core/bfbc2core/native.py",
    "retiring": "PR1b-2 (one registry), then the last Python",
@@ -3069,8 +3059,8 @@
    "embedded_by": [],
    "folder": "core",
    "kind": "test helper or golden recorder",
-   "lines": 293,
-   "note": "Round O4's navtools group: the command lines test_cli_o4.py replays for NavKit's graphstats, hpdcheck, hpdv...",
+   "lines": 283,
+   "note": "Round O4's navtools group: the command lines test_cli_o4.py replays for NavKit's graphstats, hpdcheck, deta...",
    "path": "core/tests/cli_o4_navtools.py",
    "retiring": "Tests in Rust",
    "rust": "",
@@ -3905,6 +3895,18 @@
    "status": "stays"
   },
   {
+   "callers": "by hand",
+   "embedded_by": [],
+   "folder": "rust",
+   "kind": "benchmark or parity script",
+   "lines": 82,
+   "note": "round PX1's parity: the retired Python flatten of dbxparitylib.instances against bc2_native's",
+   "path": "rust/parity_dbxparity_instances.py",
+   "retiring": "stays",
+   "rust": "",
+   "status": "stays"
+  },
+  {
    "callers": "by hand; tests 2",
    "embedded_by": [],
    "folder": "rust",
@@ -3960,6 +3962,18 @@
    "lines": 62,
    "note": "round OR16's parity: navparity's rows from the core against the Python measures, and bfbc2.exe's saved run",
    "path": "rust/parity_navparity_rows.py",
+   "retiring": "stays",
+   "rust": "",
+   "status": "stays"
+  },
+  {
+   "callers": "by hand",
+   "embedded_by": [],
+   "folder": "rust",
+   "kind": "benchmark or parity script",
+   "lines": 121,
+   "note": "round PX1's parity: navregress.py's run against bfbc2.exe navregress (path data, printed lines, saved run)",
+   "path": "rust/parity_navregress.py",
    "retiring": "stays",
    "rust": "",
    "status": "stays"
@@ -4065,7 +4079,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 936,
+   "lines": 941,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4802,8 +4816,8 @@
  ],
  "totals": {
   "all": {
-   "files": 394,
-   "lines": 115713
+   "files": 395,
+   "lines": 115802
   },
   "by_folder": {
    "(root)": {
@@ -4829,15 +4843,15 @@
     "twin": 0
    },
    "bfbc2-auto-navkit": {
-    "files": 56,
-    "lines": 14877,
-    "live": 479,
-    "partly": 3713,
+    "files": 55,
+    "lines": 14785,
+    "live": 61,
+    "partly": 3608,
     "ported": 273,
     "retired-pending": 0,
     "stays": 0,
     "test": 5475,
-    "twin": 4937
+    "twin": 5368
    },
    "bfbc2-automated-map-and-bot-test-harness": {
     "files": 15,
@@ -4852,9 +4866,9 @@
    },
    "bfbc2-bf1943-import": {
     "files": 27,
-    "lines": 10328,
-    "live": 99,
-    "partly": 1540,
+    "lines": 10310,
+    "live": 0,
+    "partly": 1621,
     "ported": 196,
     "retired-pending": 0,
     "stays": 0,
@@ -4995,13 +5009,13 @@
    },
    "core": {
     "files": 76,
-    "lines": 20444,
-    "live": 773,
+    "lines": 20435,
+    "live": 774,
     "partly": 0,
     "ported": 1909,
     "retired-pending": 0,
     "stays": 0,
-    "test": 15332,
+    "test": 15322,
     "twin": 2430
    },
    "design": {
@@ -5016,13 +5030,13 @@
     "twin": 0
    },
    "rust": {
-    "files": 39,
-    "lines": 7920,
+    "files": 41,
+    "lines": 8128,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7653,
+    "stays": 7861,
     "test": 267,
     "twin": 0
    },
@@ -5062,12 +5076,12 @@
   },
   "by_status": {
    "live": {
-    "files": 11,
-    "lines": 3064
+    "files": 8,
+    "lines": 2548
    },
    "partly": {
     "files": 14,
-    "lines": 12139
+    "lines": 12115
    },
    "ported": {
     "files": 23,
@@ -5078,16 +5092,16 @@
     "lines": 310
    },
    "stays": {
-    "files": 82,
-    "lines": 17855
+    "files": 84,
+    "lines": 18063
    },
    "test": {
     "files": 193,
-    "lines": 53204
+    "lines": 53194
    },
    "twin": {
-    "files": 68,
-    "lines": 26111
+    "files": 70,
+    "lines": 26542
    }
   }
  }
