@@ -390,6 +390,16 @@ def rust_module(sites: list[dict[str, Any]]) -> str:
             out.append(f'    Site {{ id: "{s["id"]}", address: 0x{a:08X}, original: &[{bs}], '
                        f'function: 0x{int(s.get("function", 0)):08X} }},')
     out.append('];')
+    # round HK1c: the applied exe sites whose bytes are only described (`original_note`), so the host's test knows
+    # every address it may patch even where it cannot compare bytes
+    out += ['', '/// Applied exe sites with no `original` bytes in the table (their bytes are described in words).',
+            'pub const OTHER_APPLIED: &[(&str, usize)] = &[']
+    for s in sorted(sites, key=lambda s: (addresses(s) or [0])[0]):
+        if s.get('status') != 'applied' or 'original' in s or s.get('kind') == 'iat':
+            continue
+        for a in addresses(s):
+            out.append(f'    ("{s["id"]}", 0x{a:08X}),')
+    out.append('];')
     return '\n'.join(out) + '\n'
 
 

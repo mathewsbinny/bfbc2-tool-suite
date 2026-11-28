@@ -185,6 +185,9 @@ def test_rust_module() -> None:
     assert 'Site { id: "lf.test.a", address: 0x00401000, original: &[0x83, 0xEC, 0x24, 0xC6, 0x04, 0x24], ' \
            'function: 0x00401000 },' in out, out
     assert out.count('lf.test.m') == 2 and 'lf.test.x' not in out, out
+    # HK1c: an applied site described only in words is listed by address
+    out2 = ps.rust_module([rec(id='lf.test.n', original=None, original_note='push imm at +18')])
+    assert '("lf.test.n", 0x00401000),' in out2 and 'Site { id: "lf.test.n"' not in out2, out2
 
 
 def main() -> int:
