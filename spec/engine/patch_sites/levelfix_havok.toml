@@ -27,7 +27,7 @@ rules = [
   "MOD-FIX-1",
   "ONS-PORT-4",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1464"
+code = "crates/opfor-host/src/levelfix/havok.rs:1610"
 opfor = "levelfix.cpp:32 PartSetupDetour: same hook; differs (C++ skips only when the lookup returns 0, SEH-guarded, logs; Rust also requires [part+0x50] and checks the vtable)"
 root_cause = "data"
 converter_fix = "ONS-PORT-4: build console levels on the Linux server level (bfbc2-tool-suite rust/bc2-install/src/onslaught/linux.rs); add a suite check that every static-group member index resolves to a physics part"
@@ -67,7 +67,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1481"
+code = "crates/opfor-host/src/levelfix/havok.rs:1627"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -107,7 +107,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1492"
+code = "crates/opfor-host/src/levelfix/havok.rs:1638"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -143,7 +143,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1503"
+code = "crates/opfor-host/src/levelfix/havok.rs:1649"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -182,7 +182,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1514"
+code = "crates/opfor-host/src/levelfix/havok.rs:1660"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -220,7 +220,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1525"
+code = "crates/opfor-host/src/levelfix/havok.rs:1671"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -259,7 +259,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1536"
+code = "crates/opfor-host/src/levelfix/havok.rs:1682"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -298,7 +298,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1547"
+code = "crates/opfor-host/src/levelfix/havok.rs:1693"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -334,7 +334,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1558"
+code = "crates/opfor-host/src/levelfix/havok.rs:1704"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -374,7 +374,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1569"
+code = "crates/opfor-host/src/levelfix/havok.rs:1715"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -410,7 +410,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1580"
+code = "crates/opfor-host/src/levelfix/havok.rs:1726"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -450,7 +450,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1595"
+code = "crates/opfor-host/src/levelfix/havok.rs:1741"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -488,7 +488,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1606"
+code = "crates/opfor-host/src/levelfix/havok.rs:1752"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -525,7 +525,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1617"
+code = "crates/opfor-host/src/levelfix/havok.rs:1763"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -561,7 +561,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1628"
+code = "crates/opfor-host/src/levelfix/havok.rs:1774"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
@@ -597,7 +597,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1639"
+code = "crates/opfor-host/src/levelfix/havok.rs:1785"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -633,7 +633,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1650"
+code = "crates/opfor-host/src/levelfix/havok.rs:1796"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -672,7 +672,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1661"
+code = "crates/opfor-host/src/levelfix/havok.rs:1807"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -708,7 +708,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1672"
+code = "crates/opfor-host/src/levelfix/havok.rs:1818"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -745,7 +745,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1683"
+code = "crates/opfor-host/src/levelfix/havok.rs:1829"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -782,7 +782,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1694"
+code = "crates/opfor-host/src/levelfix/havok.rs:1840"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
@@ -821,7 +821,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1705"
+code = "crates/opfor-host/src/levelfix/havok.rs:1851"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -860,7 +860,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1716"
+code = "crates/opfor-host/src/levelfix/havok.rs:1862"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -899,7 +899,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1727"
+code = "crates/opfor-host/src/levelfix/havok.rs:1873"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -937,7 +937,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1738"
+code = "crates/opfor-host/src/levelfix/havok.rs:1884"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
@@ -978,7 +978,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1749"
+code = "crates/opfor-host/src/levelfix/havok.rs:1895"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"
@@ -1014,7 +1014,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1760"
+code = "crates/opfor-host/src/levelfix/havok.rs:1906"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -1052,7 +1052,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1771"
+code = "crates/opfor-host/src/levelfix/havok.rs:1917"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
@@ -1090,7 +1090,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1782"
+code = "crates/opfor-host/src/levelfix/havok.rs:1928"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "mesh set resolution: bfbc2-tool-suite rust/bc2-install/src/levelbuild/closure.rs (RNDR-DRAW-7 closure: every partition a mesh set names, its LOD settings included, must be in a bundle the level loads) run on BFBC1 output; xenolith bundle_port MeshSet / bfbc1 upgrade_mesh_header for skipped meshes"
@@ -1128,7 +1128,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1793"
+code = "crates/opfor-host/src/levelfix/havok.rs:1939"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -1167,7 +1167,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1804"
+code = "crates/opfor-host/src/levelfix/havok.rs:1950"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -1205,7 +1205,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1815"
+code = "crates/opfor-host/src/levelfix/havok.rs:1961"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1241,7 +1241,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "LOAD-MG-1",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1826"
+code = "crates/opfor-host/src/levelfix/havok.rs:1972"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs:247-259 (LEVEL-MG-3 check) and rust/bc2-install/src/levelbuild/gates.rs run on BFBC1 output; xenolith bfbc1 dbx.rs dangling-ref clearing is the likely source"
@@ -1281,7 +1281,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1837"
+code = "crates/opfor-host/src/levelfix/havok.rs:1983"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1318,7 +1318,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1848"
+code = "crates/opfor-host/src/levelfix/havok.rs:1994"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1355,7 +1355,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1859"
+code = "crates/opfor-host/src/levelfix/havok.rs:2005"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1392,7 +1392,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1870"
+code = "crates/opfor-host/src/levelfix/havok.rs:2016"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1432,7 +1432,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "SOLD-PHYS-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1881"
+code = "crates/opfor-host/src/levelfix/havok.rs:2027"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1469,7 +1469,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1892"
+code = "crates/opfor-host/src/levelfix/havok.rs:2038"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1506,7 +1506,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1903"
+code = "crates/opfor-host/src/levelfix/havok.rs:2049"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1543,7 +1543,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1914"
+code = "crates/opfor-host/src/levelfix/havok.rs:2060"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1580,7 +1580,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1925"
+code = "crates/opfor-host/src/levelfix/havok.rs:2071"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1617,7 +1617,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1936"
+code = "crates/opfor-host/src/levelfix/havok.rs:2082"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1656,7 +1656,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1947"
+code = "crates/opfor-host/src/levelfix/havok.rs:2093"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1693,7 +1693,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1958"
+code = "crates/opfor-host/src/levelfix/havok.rs:2104"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1730,7 +1730,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1969"
+code = "crates/opfor-host/src/levelfix/havok.rs:2115"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1767,7 +1767,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1980"
+code = "crates/opfor-host/src/levelfix/havok.rs:2126"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "SoldierEntityData.CharacterPhysics of the converted BFBC1 soldiers is null or incomplete: xenolith engines/frostbite/src/bfbc1/dbx.rs must map BFBC1 soldier physics to a CharacterPhysicsData with Poses and all nine States (SOLD-PHYS-1/2), or point it at BFBC2's Objects/Soldiers/Common/DefaultSoldierPhysics; add a suite check that every SoldierEntityData.CharacterPhysics resolves"
@@ -1806,7 +1806,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:1991"
+code = "crates/opfor-host/src/levelfix/havok.rs:2137"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -1846,7 +1846,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:2002"
+code = "crates/opfor-host/src/levelfix/havok.rs:2148"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -1887,7 +1887,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:2013"
+code = "crates/opfor-host/src/levelfix/havok.rs:2159"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/havok.rs (port_havok_461_to_550_pc) and middleware/havok port: 5 of 226 BFBC1 packfiles fail and bundle_port.rs passes them through unconverted (EntryStatus::Skipped); make a failed port fatal or replace the asset with a BFBC2 donor, and gate the BFBC1 install on it"
@@ -1926,7 +1926,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:2024"
+code = "crates/opfor-host/src/levelfix/havok.rs:2170"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "unknown"
 better_hook = "guard at the caller 0x631960"
@@ -1962,7 +1962,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:2035"
+code = "crates/opfor-host/src/levelfix/havok.rs:2181"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "unknown"
 better_hook = "guard the specific caller (0xB0F5B3 / the character tear-down) on a precise condition"
@@ -2001,7 +2001,7 @@ gate = "era: bfbc1 (install(mode) returns after PART_SETUP unless the initial mo
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/havok.rs:2046"
+code = "crates/opfor-host/src/levelfix/havok.rs:2192"
 opfor = "absent (no OPFOR C++ equivalent; OPFOR C++ has no BFBC1 mode)"
 root_cause = "data"
 converter_fix = "xenolith engines/frostbite/src/bfbc1/dbx.rs (DbxSchemaRules::bfbc1_to_fb15, clear_dangling_refs) leaves null mesh / physics references; resolve them (or donor-substitute), then run the suite gates on BFBC1 output: bfbc2-tool-suite rust/bc2-formats/src/dbxedit/check.rs (LEVEL-MG-3) and rust/bc2-install/src/levelbuild/closure.rs (every partition a mesh set names is in a loaded bundle)"

@@ -25,7 +25,7 @@ rules = [
   "MOD-HOST-1",
   "NET-SES-3",
 ]
-code = "crates/opfor-host/src/hooks.rs:438"
+code = "crates/opfor-host/src/hooks.rs:475"
 opfor = "src/dll/patches.cpp:42-72 PatchLocalTransport: same stub byte for byte; OPFOR gates it on the ini key"
 root_cause = "engine"
 verdict = "keep"
@@ -61,7 +61,7 @@ gate = "always (OPFOR: ini [patches] offline_scoring=1)"
 rules = [
   "MOD-PATCH-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:538"
+code = "crates/opfor-host/src/hooks.rs:65"
 opfor = "src/dll/patches.cpp:123-135 PatchOfflineScoring: same bytes, ini-gated"
 root_cause = "engine"
 better_hook = "one patch at the count 0x53F430's callers is what it is; an alternative is answering the count with clients + bots, but that changes other readers"
@@ -144,7 +144,7 @@ rules = [
   "MOD-BRWS-1",
   "NET-SES-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:587"
+code = "crates/opfor-host/src/hooks.rs:625"
 opfor = "src/dll/server_browser.cpp / profile.cpp: same dispatcher"
 root_cause = "n/a"
 better_hook = "XBM0 / MC0: the menu callback 0xFA5380 (pointer 0x1BEAAF8) sees every movie's commands before the screens; the per-era command table should move there, keeping this detour only for main-menu cases"
@@ -333,7 +333,7 @@ rules = [
   "NET-SES-1",
   "SET-BIN-1",
 ]
-code = "crates/opfor-host/src/start_queue.rs:202"
+code = "crates/opfor-host/src/start_queue.rs:199"
 opfor = "src/dll/opfor.cpp:249-292 NoteQueuedStarts + dev trigger: same, but OPFOR also applies the per-level licence decision here"
 root_cause = "n/a"
 verdict = "keep"
@@ -526,7 +526,7 @@ gate = "always"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:676"
+code = "crates/opfor-host/src/hooks.rs:679"
 opfor = "n/a (OPFOR runs in the real exe, which has its own TLS)"
 root_cause = "n/a"
 verdict = "keep"
@@ -553,7 +553,7 @@ gate = "always"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/pe_loader.rs:61"
+code = "crates/opfor-host/src/pe_loader.rs:2"
 opfor = "n/a"
 root_cause = "n/a"
 verdict = "keep"

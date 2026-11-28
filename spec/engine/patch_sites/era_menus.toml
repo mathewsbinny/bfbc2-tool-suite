@@ -26,7 +26,7 @@ rules = [
   "ERA-LIC-1",
   "ERA-NAT-4",
 ]
-code = "crates/opfor-host/src/hooks.rs:487"
+code = "crates/opfor-host/src/hooks.rs:524"
 opfor = "src/dll/patches.cpp:99-110 PatchVietnamOffline: same bytes, behind [patches] vietnam"
 root_cause = "engine"
 better_hook = "GM2's gate cave (ERA-NAT-4) at 0x75FCC0+15: eras 2 and 3 always pass, era 1 (Vietnam) passes only with the opt-in flag"
@@ -65,7 +65,7 @@ rules = [
   "ERA-LIC-2",
   "ERA-NAT-5",
 ]
-code = "crates/opfor-host/src/hooks.rs:488"
+code = "crates/opfor-host/src/hooks.rs:525"
 opfor = "src/dll/patches.cpp:99-110: same bytes, behind [patches] vietnam"
 root_cause = "engine"
 better_hook = "an era-aware branch (GM2 / ERA-N tables): skip the event for eras 2 and 3 (their own value), keep DICE's test for era 1 unless the Vietnam opt-in is set; or drop the event in the 0x929A70 event filter by era"
@@ -105,7 +105,7 @@ rules = [
   "MENU-HUD-5",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:502"
+code = "crates/opfor-host/src/hooks.rs:540"
 opfor = "src/dll/gamemode.cpp (label buffer, MOD-MODE-1): same idea"
 root_cause = "engine"
 better_hook = "GM2's push thunk that pushes DICE's own pointers for era 1 (eras.md:180-185); today the host copy is equivalent for era 1"
@@ -146,7 +146,7 @@ rules = [
   "MENU-RT-8",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:516"
+code = "crates/opfor-host/src/hooks.rs:467"
 opfor = "src/dll/gamemode.cpp: hooks the same setter but tells the menu's call (return address 0x77D87F) from a replay; the host does not"
 root_cause = "engine"
 verdict = "fix"
@@ -189,7 +189,7 @@ rules = [
   "MENU-EVT-3",
   "MOD-PERS-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:525"
+code = "crates/opfor-host/src/hooks.rs:563"
 opfor = "src/dll/gamemode.cpp and stats_screens.cpp: same getter"
 root_cause = "engine"
 better_hook = "keep it as the screen-level part of XBM0's value registry, and add the generic getter 0x95A1B0 and the HUD getter 0x777B30 (missing_hooks)"
@@ -232,7 +232,7 @@ rules = [
   "GAME-MODE-6",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:554"
+code = "crates/opfor-host/src/hooks.rs:588"
 opfor = "src/dll/gamemode.cpp: parses the level string and maps the era tags (PACIFIC -> 1); the host differs"
 root_cause = "n/a"
 verdict = "fix"
@@ -272,7 +272,7 @@ rules = [
   "ERA-RES-1",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/hooks.rs:561"
+code = "crates/opfor-host/src/hooks.rs:598"
 opfor = "src/dll/gamemode.cpp: same push, marker file gated"
 root_cause = "engine"
 converter_fix = "an era bundle could carry its own nam_menuConfig instance under DICE's name, which removes the patch (XBM5 per-era bundles)"
@@ -302,7 +302,7 @@ gate = "console eras (BF1943, BFBC1)"
 rules = [
   "MENU-RT-8",
 ]
-code = "crates/opfor-host/src/intro_watchdog.rs:168"
+code = "crates/opfor-host/src/intro_watchdog.rs:156"
 opfor = "absent"
 root_cause = "data"
 converter_fix = "the console menu staging (XBM5 / XBM6) should give the root an intro list whose movies exist on PC"
@@ -341,7 +341,7 @@ rules = [
   "MENU-EVT-1",
   "MENU-RT-7",
 ]
-code = "crates/opfor-host/src/era_ui.rs:306"
+code = "crates/opfor-host/src/era_ui.rs:307"
 opfor = "absent"
 root_cause = "engine"
 converter_fix = "MC0: rename / remove at conversion (clearDeathMessages etc.) where the movie can be rewritten"
@@ -486,7 +486,7 @@ gate = "era: bf1943 (pacific_active), every level of the session (OPFOR: [debug]
 rules = [
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/pacific.rs:348"
+code = "crates/opfor-host/src/pacific.rs:338"
 opfor = "src/dll/gamemode.cpp: same skip, ini-gated"
 root_cause = "data"
 converter_fix = "the WW2 level converter should emit a proper combat-area overlay (or none in the minimap description); then retire"
@@ -521,7 +521,7 @@ gate = "era: bf1943 (OPFOR: [debug] map_ocean=1)"
 rules = [
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/pacific.rs:381"
+code = "crates/opfor-host/src/pacific.rs:373"
 opfor = "src/dll/gamemode.cpp: same"
 root_cause = "data"
 converter_fix = "the WW2 converter could give the Wake minimap texture / UI material that already carries the ocean look; then retire"
@@ -593,7 +593,7 @@ rules = [
   "MOD-CNT-1",
   "MOD-MODE-1",
 ]
-code = "crates/opfor-host/src/pacific.rs:428"
+code = "crates/opfor-host/src/pacific.rs:411"
 opfor = "src/dll/gamemode.cpp: same slot"
 root_cause = "data"
 converter_fix = "as play_ui_sound"

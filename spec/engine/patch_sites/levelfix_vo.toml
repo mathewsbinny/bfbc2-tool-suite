@@ -25,7 +25,7 @@ rules = [
   "LOAD-PART-4",
   "MOD-FIX-1",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4336"
+code = "crates/opfor-host/src/levelfix/vo.rs:44"
 opfor = "src/dll/levelfix.cpp:378-433 VoWalkDetour: same address, same prologue, same test; OPFOR also logs and wraps in __try - differs"
 root_cause = "data"
 converter_fix = "the WW2 / Onslaught installers: every kit blueprint must carry its Object (LOAD-PART-4)"
@@ -65,7 +65,7 @@ gate = "era: bf1943+bfbc1 (installed once at host start from the initial mode, b
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4349"
+code = "crates/opfor-host/src/levelfix/vo.rs:4667"
 opfor = "absent"
 root_cause = "data"
 converter_fix = "BF1943 / BFBC1 kit converters: no null object references in kit lists"
@@ -107,7 +107,7 @@ rules = [
   "NET-VER-4",
   "REF-RES-5",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4363"
+code = "crates/opfor-host/src/levelfix/vo.rs:4681"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: every ReferenceObjectData must resolve its blueprint (REF-RES-5)"
@@ -149,7 +149,7 @@ rules = [
   "LOAD-CSUM-1",
   "REF-RES-5",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4374"
+code = "crates/opfor-host/src/levelfix/vo.rs:4692"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: blueprint references must resolve"
@@ -188,7 +188,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4385"
+code = "crates/opfor-host/src/levelfix/vo.rs:4703"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter: fill the +0xD8 reference (identify the field from type 0x1BFF46C)"
@@ -226,7 +226,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4396"
+code = "crates/opfor-host/src/levelfix/vo.rs:4714"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter: no null list items"
@@ -265,7 +265,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4407"
+code = "crates/opfor-host/src/levelfix/vo.rs:4725"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: resolve blueprints"
@@ -303,7 +303,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4418"
+code = "crates/opfor-host/src/levelfix/vo.rs:4736"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: forest / middlegrowth entity data"
@@ -342,7 +342,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4429"
+code = "crates/opfor-host/src/levelfix/vo.rs:4747"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "the converter fix for whichever caller hits it (log the return address to find it)"
@@ -383,7 +383,7 @@ rules = [
   "GMD-SW-1",
   "GMD-SW-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4440"
+code = "crates/opfor-host/src/levelfix/vo.rs:4758"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter: auto-team entity data (GMD-SW rules cite this function)"
@@ -421,7 +421,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "ERA-MOD-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4451"
+code = "crates/opfor-host/src/levelfix/vo.rs:4769"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "unknown"
 better_hook = "the caller that passes the null pointer (find it by logging the return address), or the resource-load function 0x4594F0 path if it is a missing asset name"
@@ -459,7 +459,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4462"
+code = "crates/opfor-host/src/levelfix/vo.rs:4780"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter: vehicle spawn data"
@@ -498,7 +498,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4473"
+code = "crates/opfor-host/src/levelfix/vo.rs:4791"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 vehicle converter: component data references"
@@ -538,7 +538,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4488"
+code = "crates/opfor-host/src/levelfix/vo.rs:4806"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 vehicle converter"
@@ -576,7 +576,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4503"
+code = "crates/opfor-host/src/levelfix/vo.rs:4821"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 vehicle converter"
@@ -614,7 +614,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4518"
+code = "crates/opfor-host/src/levelfix/vo.rs:4836"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 vehicle converter"
@@ -652,7 +652,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4529"
+code = "crates/opfor-host/src/levelfix/vo.rs:4847"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter: no null array items"
@@ -690,7 +690,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "SND-NULL-1",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4540"
+code = "crates/opfor-host/src/levelfix/vo.rs:4858"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install / bundle pipeline: every wave a loaded sound names must resolve (SND-NULL-1, PREC-ORD-1)"
@@ -730,7 +730,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "SND-NULL-1",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4551"
+code = "crates/opfor-host/src/levelfix/vo.rs:4869"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "as SOUND_BANK_ITEM_GUARD"
@@ -769,7 +769,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4562"
+code = "crates/opfor-host/src/levelfix/vo.rs:4880"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: weather / sky data"
@@ -808,7 +808,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4573"
+code = "crates/opfor-host/src/levelfix/vo.rs:4891"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 sound conversion"
@@ -846,7 +846,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4584"
+code = "crates/opfor-host/src/levelfix/vo.rs:4902"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 vehicle converter: rotor component data"
@@ -886,7 +886,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "LOAD-PART-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4595"
+code = "crates/opfor-host/src/levelfix/vo.rs:4913"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "console DBX converters: write the ref value (LOAD-PART-2)"
@@ -925,7 +925,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4606"
+code = "crates/opfor-host/src/levelfix/vo.rs:4924"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter"
@@ -963,7 +963,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4617"
+code = "crates/opfor-host/src/levelfix/vo.rs:4935"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "engine"
 verdict = "keep"
@@ -1002,7 +1002,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4628"
+code = "crates/opfor-host/src/levelfix/vo.rs:4946"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1043,7 +1043,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4639"
+code = "crates/opfor-host/src/levelfix/vo.rs:4957"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1084,7 +1084,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4650"
+code = "crates/opfor-host/src/levelfix/vo.rs:4968"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1125,7 +1125,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4661"
+code = "crates/opfor-host/src/levelfix/vo.rs:4979"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1164,7 +1164,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "BOT-RT-3",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4672"
+code = "crates/opfor-host/src/levelfix/vo.rs:4990"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -1203,7 +1203,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4683"
+code = "crates/opfor-host/src/levelfix/vo.rs:5001"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter"
@@ -1241,7 +1241,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4694"
+code = "crates/opfor-host/src/levelfix/vo.rs:5012"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 animation / cutscene conversion"
@@ -1279,7 +1279,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4705"
+code = "crates/opfor-host/src/levelfix/vo.rs:5023"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 animation / cutscene conversion"
@@ -1317,7 +1317,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4716"
+code = "crates/opfor-host/src/levelfix/vo.rs:5034"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter"
@@ -1355,7 +1355,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4727"
+code = "crates/opfor-host/src/levelfix/vo.rs:5045"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 cutscene / animation conversion"
@@ -1394,7 +1394,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4738"
+code = "crates/opfor-host/src/levelfix/vo.rs:5056"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 animation conversion"
@@ -1432,7 +1432,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4749"
+code = "crates/opfor-host/src/levelfix/vo.rs:5067"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 animation conversion"
@@ -1473,7 +1473,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4760"
+code = "crates/opfor-host/src/levelfix/vo.rs:5078"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1513,7 +1513,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4771"
+code = "crates/opfor-host/src/levelfix/vo.rs:5089"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: forest / middlegrowth data"
@@ -1552,7 +1552,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4782"
+code = "crates/opfor-host/src/levelfix/vo.rs:5100"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: forest entity data"
@@ -1592,7 +1592,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4793"
+code = "crates/opfor-host/src/levelfix/vo.rs:5111"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1631,7 +1631,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4804"
+code = "crates/opfor-host/src/levelfix/vo.rs:5122"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 forest data"
@@ -1671,7 +1671,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4815"
+code = "crates/opfor-host/src/levelfix/vo.rs:5133"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1707,7 +1707,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4826"
+code = "crates/opfor-host/src/levelfix/vo.rs:5144"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 forest / middlegrowth data"
@@ -1748,7 +1748,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4837"
+code = "crates/opfor-host/src/levelfix/vo.rs:5155"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1791,7 +1791,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4848"
+code = "crates/opfor-host/src/levelfix/vo.rs:5166"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1834,7 +1834,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4859"
+code = "crates/opfor-host/src/levelfix/vo.rs:5177"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1874,7 +1874,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4870"
+code = "crates/opfor-host/src/levelfix/vo.rs:5188"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 forest / middlegrowth data"
@@ -1914,7 +1914,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4881"
+code = "crates/opfor-host/src/levelfix/vo.rs:5199"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -1953,7 +1953,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4892"
+code = "crates/opfor-host/src/levelfix/vo.rs:5210"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter: static model group data"
@@ -1991,7 +1991,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4903"
+code = "crates/opfor-host/src/levelfix/vo.rs:5221"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter"
@@ -2030,7 +2030,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "BOT-RT-3",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4914"
+code = "crates/opfor-host/src/levelfix/vo.rs:5232"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2069,7 +2069,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4925"
+code = "crates/opfor-host/src/levelfix/vo.rs:5243"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter"
@@ -2108,7 +2108,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4936"
+code = "crates/opfor-host/src/levelfix/vo.rs:5254"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level converter"
@@ -2147,7 +2147,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "BOT-RT-3",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4947"
+code = "crates/opfor-host/src/levelfix/vo.rs:5265"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2187,7 +2187,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "BOT-RT-3",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4958"
+code = "crates/opfor-host/src/levelfix/vo.rs:2034"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2226,7 +2226,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "BOT-RT-3",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4969"
+code = "crates/opfor-host/src/levelfix/vo.rs:5287"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2269,7 +2269,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4980"
+code = "crates/opfor-host/src/levelfix/vo.rs:5298"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -2309,7 +2309,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:4991"
+code = "crates/opfor-host/src/levelfix/vo.rs:5309"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "unknown"
 verdict = "keep"
@@ -2348,7 +2348,7 @@ rules = [
   "BOT-RT-3",
   "BOT-RT-4",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5002"
+code = "crates/opfor-host/src/levelfix/vo.rs:5320"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 install pipeline: ship a complete PC `AI/Settings` (and `AI/Difficulty`, `AI/Behaviours` ...) whose references resolve, e.g. reuse BFBC2 PC sp_common AI partitions; then retire every SP_AI_MGR guard"
@@ -2387,7 +2387,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5013"
+code = "crates/opfor-host/src/levelfix/vo.rs:5331"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 converter for the owner (identify from 0x6BD350's caller ServerSoldierEntity 0x6C0EB0)"
@@ -2426,7 +2426,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5024"
+code = "crates/opfor-host/src/levelfix/vo.rs:5342"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit converter"
@@ -2465,7 +2465,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5035"
+code = "crates/opfor-host/src/levelfix/vo.rs:5353"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit / vehicle converter"
@@ -2505,7 +2505,7 @@ rules = [
   "BOT-CTL-6",
   "BOT-RT-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5046"
+code = "crates/opfor-host/src/levelfix/vo.rs:5364"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 soldier / kit converter"
@@ -2544,7 +2544,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5057"
+code = "crates/opfor-host/src/levelfix/vo.rs:5375"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "unknown"
 verdict = "retire"
@@ -2582,7 +2582,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5068"
+code = "crates/opfor-host/src/levelfix/vo.rs:5386"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "downstream of the AI / path-data gaps"
@@ -2620,7 +2620,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5079"
+code = "crates/opfor-host/src/levelfix/vo.rs:5397"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2660,7 +2660,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5090"
+code = "crates/opfor-host/src/levelfix/vo.rs:5408"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "downstream of the AI / path-data gaps"
@@ -2698,7 +2698,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5101"
+code = "crates/opfor-host/src/levelfix/vo.rs:5419"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2736,7 +2736,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5112"
+code = "crates/opfor-host/src/levelfix/vo.rs:5430"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 soldier / kit converter"
@@ -2775,7 +2775,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5123"
+code = "crates/opfor-host/src/levelfix/vo.rs:5441"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2815,7 +2815,7 @@ rules = [
   "AI-START-1",
   "HPD-NODE-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5134"
+code = "crates/opfor-host/src/levelfix/vo.rs:5452"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "suite AI toolkit / NavKit: rebuild BFBC1 levels' path data in the BFBC2 PC .hpd format (HPD rules), drop SP_AI_PATHDATA_GUARD, then retire this guard"
@@ -2854,7 +2854,7 @@ gate = "era: bfbc1 (installed once at host start from the initial mode, before t
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5145"
+code = "crates/opfor-host/src/levelfix/vo.rs:5463"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "downstream of the AI / path-data gaps"
@@ -2893,7 +2893,7 @@ rules = [
   "BOT-GS-2",
   "BOT-RT-3",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5156"
+code = "crates/opfor-host/src/levelfix/vo.rs:5474"
 opfor = "absent (OPFOR C++ has no BFBC1 port; src/dll has no hook at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 soldier converter"
@@ -2931,7 +2931,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5167"
+code = "crates/opfor-host/src/levelfix/vo.rs:5485"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 audio conversion: no emitter without its data object"
@@ -2973,7 +2973,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5178"
+code = "crates/opfor-host/src/levelfix/vo.rs:5496"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit and weapon conversion (5 kits onto BFBC2's 4): every soldier's weapon slot table needs a weapon in slot 0"
@@ -3009,7 +3009,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5189"
+code = "crates/opfor-host/src/levelfix/vo.rs:5507"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -3046,7 +3046,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5200"
+code = "crates/opfor-host/src/levelfix/vo.rs:5518"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -3083,7 +3083,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5211"
+code = "crates/opfor-host/src/levelfix/vo.rs:5529"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -3120,7 +3120,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5222"
+code = "crates/opfor-host/src/levelfix/vo.rs:5540"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3159,7 +3159,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5233"
+code = "crates/opfor-host/src/levelfix/vo.rs:5551"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3195,7 +3195,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5244"
+code = "crates/opfor-host/src/levelfix/vo.rs:5562"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "Log the return address once per distinct caller with the guard in place, then guard that caller (or fix its data) and drop the global check."
@@ -3237,7 +3237,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5255"
+code = "crates/opfor-host/src/levelfix/vo.rs:5573"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3273,7 +3273,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5266"
+code = "crates/opfor-host/src/levelfix/vo.rs:5584"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3309,7 +3309,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5277"
+code = "crates/opfor-host/src/levelfix/vo.rs:5595"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3345,7 +3345,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5288"
+code = "crates/opfor-host/src/levelfix/vo.rs:5606"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3378,7 +3378,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5299"
+code = "crates/opfor-host/src/levelfix/vo.rs:5617"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "engine"
 verdict = "keep"
@@ -3416,7 +3416,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5310"
+code = "crates/opfor-host/src/levelfix/vo.rs:5628"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "engine"
 verdict = "keep"
@@ -3453,7 +3453,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5321"
+code = "crates/opfor-host/src/levelfix/vo.rs:5639"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "engine"
 verdict = "keep"
@@ -3491,7 +3491,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5332"
+code = "crates/opfor-host/src/levelfix/vo.rs:5650"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3527,7 +3527,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5343"
+code = "crates/opfor-host/src/levelfix/vo.rs:5661"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3563,7 +3563,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5354"
+code = "crates/opfor-host/src/levelfix/vo.rs:5672"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3599,7 +3599,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5365"
+code = "crates/opfor-host/src/levelfix/vo.rs:5683"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3635,7 +3635,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5376"
+code = "crates/opfor-host/src/levelfix/vo.rs:5694"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3671,7 +3671,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5387"
+code = "crates/opfor-host/src/levelfix/vo.rs:5705"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3707,7 +3707,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5398"
+code = "crates/opfor-host/src/levelfix/vo.rs:5716"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3743,7 +3743,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5409"
+code = "crates/opfor-host/src/levelfix/vo.rs:5727"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 converter_fix = "identify the BFBC1 resource name / reference that reaches the resource manager bad (log the caller once); likely a converted field typed as a pointer or a reference to one of the 3 classes BFBC2Game.exe lacks"
@@ -3785,7 +3785,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5420"
+code = "crates/opfor-host/src/levelfix/vo.rs:5738"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3823,7 +3823,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5431"
+code = "crates/opfor-host/src/levelfix/vo.rs:5749"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3859,7 +3859,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5442"
+code = "crates/opfor-host/src/levelfix/vo.rs:5760"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "Log the return address on a hit and guard the caller."
@@ -3898,7 +3898,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5453"
+code = "crates/opfor-host/src/levelfix/vo.rs:5771"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3934,7 +3934,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5464"
+code = "crates/opfor-host/src/levelfix/vo.rs:5782"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -3972,7 +3972,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5475"
+code = "crates/opfor-host/src/levelfix/vo.rs:5793"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -4008,7 +4008,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5486"
+code = "crates/opfor-host/src/levelfix/vo.rs:5804"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "As SP_FREE_41B8B0: log callers, guard the one at fault."
@@ -4049,7 +4049,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5497"
+code = "crates/opfor-host/src/levelfix/vo.rs:5815"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 audio conversion (missing referenced objects)"
@@ -4085,7 +4085,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5508"
+code = "crates/opfor-host/src/levelfix/vo.rs:5826"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "Log the return address and guard the caller."
@@ -4126,7 +4126,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5519"
+code = "crates/opfor-host/src/levelfix/vo.rs:5837"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 verdict = "fix"
@@ -4167,7 +4167,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5530"
+code = "crates/opfor-host/src/levelfix/vo.rs:5848"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 entity data conversion (missing referenced data)"
@@ -4203,7 +4203,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5541"
+code = "crates/opfor-host/src/levelfix/vo.rs:5859"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit and weapon conversion (5 kits onto BFBC2's 4): every soldier's weapon slot table needs a weapon in slot 0"
@@ -4239,7 +4239,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5552"
+code = "crates/opfor-host/src/levelfix/vo.rs:5870"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 converter_fix = "identify the BFBC1 resource name / reference that reaches the resource manager bad (log the caller once); likely a converted field typed as a pointer or a reference to one of the 3 classes BFBC2Game.exe lacks"
@@ -4280,7 +4280,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5563"
+code = "crates/opfor-host/src/levelfix/vo.rs:5881"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 converter_fix = "identify the BFBC1 resource name / reference that reaches the resource manager bad (log the caller once); likely a converted field typed as a pointer or a reference to one of the 3 classes BFBC2Game.exe lacks"
@@ -4322,7 +4322,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5574"
+code = "crates/opfor-host/src/levelfix/vo.rs:5892"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit and weapon conversion (5 kits onto BFBC2's 4): every soldier's weapon slot table needs a weapon in slot 0"
@@ -4358,7 +4358,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5585"
+code = "crates/opfor-host/src/levelfix/vo.rs:5903"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit and weapon conversion (5 kits onto BFBC2's 4): every soldier's weapon slot table needs a weapon in slot 0"
@@ -4394,7 +4394,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5596"
+code = "crates/opfor-host/src/levelfix/vo.rs:5914"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4430,7 +4430,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5607"
+code = "crates/opfor-host/src/levelfix/vo.rs:5925"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4466,7 +4466,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5618"
+code = "crates/opfor-host/src/levelfix/vo.rs:5936"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4502,7 +4502,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5629"
+code = "crates/opfor-host/src/levelfix/vo.rs:5947"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 verdict = "keep"
@@ -4539,7 +4539,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5640"
+code = "crates/opfor-host/src/levelfix/vo.rs:5958"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 verdict = "retire"
@@ -4574,7 +4574,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5651"
+code = "crates/opfor-host/src/levelfix/vo.rs:5969"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 verdict = "retire"
@@ -4609,7 +4609,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5662"
+code = "crates/opfor-host/src/levelfix/vo.rs:5980"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4645,7 +4645,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5673"
+code = "crates/opfor-host/src/levelfix/vo.rs:5991"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4683,7 +4683,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5684"
+code = "crates/opfor-host/src/levelfix/vo.rs:6002"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4719,7 +4719,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5695"
+code = "crates/opfor-host/src/levelfix/vo.rs:6013"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -4755,7 +4755,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5706"
+code = "crates/opfor-host/src/levelfix/vo.rs:6024"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 verdict = "retire"
@@ -4790,7 +4790,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5717"
+code = "crates/opfor-host/src/levelfix/vo.rs:6035"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 verdict = "retire"
@@ -4826,7 +4826,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5728"
+code = "crates/opfor-host/src/levelfix/vo.rs:6046"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 HUD SWF / APT port: send BFBC2's ready fscommand and supply the HUD config assets (nam_hudConfig etc., an open defect in docs/eras/bfbc1.md)"
@@ -4864,7 +4864,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5739"
+code = "crates/opfor-host/src/levelfix/vo.rs:6057"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 HUD SWF / APT port: send BFBC2's ready fscommand and supply the HUD config assets (nam_hudConfig etc., an open defect in docs/eras/bfbc1.md)"
@@ -4900,7 +4900,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5750"
+code = "crates/opfor-host/src/levelfix/vo.rs:6068"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 converter_fix = "identify the BFBC1 resource name / reference that reaches the resource manager bad (log the caller once); likely a converted field typed as a pointer or a reference to one of the 3 classes BFBC2Game.exe lacks"
@@ -4940,7 +4940,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5761"
+code = "crates/opfor-host/src/levelfix/vo.rs:6079"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "missing BFBC1 resources / names (see bundle and router defects in docs/eras/bfbc1.md)"
@@ -4980,7 +4980,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5772"
+code = "crates/opfor-host/src/levelfix/vo.rs:6090"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "missing BFBC1 resources"
@@ -5016,7 +5016,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5783"
+code = "crates/opfor-host/src/levelfix/vo.rs:6101"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "Skip to 0x00487C55 (successor computation) so the walk continues."
@@ -5055,7 +5055,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5794"
+code = "crates/opfor-host/src/levelfix/vo.rs:6112"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "missing BFBC1 resources"
@@ -5093,7 +5093,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5805"
+code = "crates/opfor-host/src/levelfix/vo.rs:6123"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "Log the caller once and guard it."
@@ -5133,7 +5133,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5816"
+code = "crates/opfor-host/src/levelfix/vo.rs:6134"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 kit and weapon conversion (5 kits onto BFBC2's 4): every soldier's weapon slot table needs a weapon in slot 0"
@@ -5169,7 +5169,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5827"
+code = "crates/opfor-host/src/levelfix/vo.rs:6145"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -5205,7 +5205,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5838"
+code = "crates/opfor-host/src/levelfix/vo.rs:6156"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "find the structure (log the caller) and fix its conversion"
@@ -5246,7 +5246,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5849"
+code = "crates/opfor-host/src/levelfix/vo.rs:6167"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -5282,7 +5282,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5860"
+code = "crates/opfor-host/src/levelfix/vo.rs:6178"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
@@ -5318,7 +5318,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5871"
+code = "crates/opfor-host/src/levelfix/vo.rs:6189"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "missing BFBC1 resources"
@@ -5359,7 +5359,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5882"
+code = "crates/opfor-host/src/levelfix/vo.rs:6200"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -5397,7 +5397,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5893"
+code = "crates/opfor-host/src/levelfix/vo.rs:6211"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 ANT animation conversion (xenolith -> suite): every animation asset the soldier / vehicle anim controllers reference must be emitted or remapped to a BFBC2 asset; refuse the build on an unresolved anim reference, then retire the anim guard chain"
@@ -5433,7 +5433,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5904"
+code = "crates/opfor-host/src/levelfix/vo.rs:6222"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 HUD SWF / APT port: send BFBC2's ready fscommand and supply the HUD config assets (nam_hudConfig etc., an open defect in docs/eras/bfbc1.md)"
@@ -5473,7 +5473,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5915"
+code = "crates/opfor-host/src/levelfix/vo.rs:6233"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 SP AI data conversion"
@@ -5509,7 +5509,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5926"
+code = "crates/opfor-host/src/levelfix/vo.rs:6244"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 converter_fix = "identify the BFBC1 resource name / reference that reaches the resource manager bad (log the caller once); likely a converted field typed as a pointer or a reference to one of the 3 classes BFBC2Game.exe lacks"
@@ -5550,7 +5550,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5937"
+code = "crates/opfor-host/src/levelfix/vo.rs:6255"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 verdict = "keep"
@@ -5588,7 +5588,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5948"
+code = "crates/opfor-host/src/levelfix/vo.rs:6266"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "unknown"
 better_hook = "Jump to 0x004493E2 (loop exit, which unlocks via 0x00508EA0)."
@@ -5627,7 +5627,7 @@ gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; a
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5959"
+code = "crates/opfor-host/src/levelfix/vo.rs:6277"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "BFBC1 level / entity list conversion: no null list entries"
@@ -5667,7 +5667,7 @@ rules = [
   "LOAD-CSUM-2",
   "REF-DEL-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:5970"
+code = "crates/opfor-host/src/levelfix/vo.rs:6288"
 opfor = "absent (no OPFOR C++ guard at this address)"
 root_cause = "data"
 converter_fix = "Run DbxEdit check (LEVEL-OBJ-2, rust/bc2-formats/src/dbxedit/check.rs:317-343) on every converted BFBC1 level and fix the converter until it passes"

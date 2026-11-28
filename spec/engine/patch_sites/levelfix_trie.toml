@@ -62,7 +62,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1270"
+code = "crates/opfor-host/src/levelfix/trie.rs:139"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -101,7 +101,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1281"
+code = "crates/opfor-host/src/levelfix/trie.rs:1228"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -142,7 +142,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1292"
+code = "crates/opfor-host/src/levelfix/trie.rs:1239"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -182,7 +182,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1303"
+code = "crates/opfor-host/src/levelfix/trie.rs:1250"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -222,7 +222,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1314"
+code = "crates/opfor-host/src/levelfix/trie.rs:1261"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -261,7 +261,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1325"
+code = "crates/opfor-host/src/levelfix/trie.rs:1272"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -300,7 +300,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1336"
+code = "crates/opfor-host/src/levelfix/trie.rs:1283"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -336,7 +336,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1347"
+code = "crates/opfor-host/src/levelfix/trie.rs:1294"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -375,7 +375,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1358"
+code = "crates/opfor-host/src/levelfix/trie.rs:1305"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "engine"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -417,7 +417,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1373"
+code = "crates/opfor-host/src/levelfix/trie.rs:1320"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -458,7 +458,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1384"
+code = "crates/opfor-host/src/levelfix/trie.rs:1331"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -497,7 +497,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1395"
+code = "crates/opfor-host/src/levelfix/trie.rs:1342"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -536,7 +536,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1406"
+code = "crates/opfor-host/src/levelfix/trie.rs:1353"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -574,7 +574,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1417"
+code = "crates/opfor-host/src/levelfix/trie.rs:1364"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -653,7 +653,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1439"
+code = "crates/opfor-host/src/levelfix/trie.rs:1375"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "engine"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -693,7 +693,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1450"
+code = "crates/opfor-host/src/levelfix/trie.rs:1386"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -731,7 +731,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1461"
+code = "crates/opfor-host/src/levelfix/trie.rs:1397"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -769,7 +769,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1472"
+code = "crates/opfor-host/src/levelfix/trie.rs:1408"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -808,7 +808,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1483"
+code = "crates/opfor-host/src/levelfix/trie.rs:1419"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
@@ -851,7 +851,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1494"
+code = "crates/opfor-host/src/levelfix/trie.rs:1430"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / install: reference the PC (Dx9/10/11) databases from every BFBC1 level so the shader-database objects exist"
@@ -889,7 +889,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1505"
+code = "crates/opfor-host/src/levelfix/trie.rs:1441"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / install: reference the PC (Dx9/10/11) databases from every BFBC1 level so the shader-database objects exist"
@@ -927,7 +927,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1516"
+code = "crates/opfor-host/src/levelfix/trie.rs:1452"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / install: reference the PC (Dx9/10/11) databases from every BFBC1 level so the shader-database objects exist"
@@ -1002,7 +1002,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1538"
+code = "crates/opfor-host/src/levelfix/trie.rs:1463"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / install: reference the PC (Dx9/10/11) databases from every BFBC1 level so the shader-database objects exist"
@@ -1042,7 +1042,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1549"
+code = "crates/opfor-host/src/levelfix/trie.rs:1474"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / install: reference the PC (Dx9/10/11) databases from every BFBC1 level so the shader-database objects exist"
@@ -1082,7 +1082,7 @@ gate = "era: bf1943+bfbc1 (trie::install returns unless the start mode is a cons
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/trie.rs:1560"
+code = "crates/opfor-host/src/levelfix/trie.rs:1485"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"

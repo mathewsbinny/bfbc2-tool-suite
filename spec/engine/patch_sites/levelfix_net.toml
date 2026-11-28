@@ -23,7 +23,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:931"
+code = "crates/opfor-host/src/levelfix/net.rs:972"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve every ReferenceObjectData.Blueprint or drop the object (REF-RES rules); a check that no converted ReferenceObjectData has a null Blueprint"
@@ -61,7 +61,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:942"
+code = "crates/opfor-host/src/levelfix/net.rs:983"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -99,7 +99,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:953"
+code = "crates/opfor-host/src/levelfix/net.rs:994"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -137,7 +137,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:964"
+code = "crates/opfor-host/src/levelfix/net.rs:1005"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -176,7 +176,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:975"
+code = "crates/opfor-host/src/levelfix/net.rs:1016"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -214,7 +214,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:986"
+code = "crates/opfor-host/src/levelfix/net.rs:1027"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -250,7 +250,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:997"
+code = "crates/opfor-host/src/levelfix/net.rs:1038"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -288,7 +288,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1008"
+code = "crates/opfor-host/src/levelfix/net.rs:1049"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -326,7 +326,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "SCR-EVT-3",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1019"
+code = "crates/opfor-host/src/levelfix/net.rs:1060"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): map or drop data classes that have no BFBC2 server factory (SCR-EVT-3 list), reported at conversion time"
@@ -364,7 +364,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1030"
+code = "crates/opfor-host/src/levelfix/net.rs:1071"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -400,7 +400,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1041"
+code = "crates/opfor-host/src/levelfix/net.rs:1082"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -438,7 +438,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1052"
+code = "crates/opfor-host/src/levelfix/net.rs:1093"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -474,7 +474,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1063"
+code = "crates/opfor-host/src/levelfix/net.rs:1104"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -510,7 +510,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1074"
+code = "crates/opfor-host/src/levelfix/net.rs:1115"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -546,7 +546,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1085"
+code = "crates/opfor-host/src/levelfix/net.rs:1126"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -584,7 +584,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1096"
+code = "crates/opfor-host/src/levelfix/net.rs:1137"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -622,7 +622,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1107"
+code = "crates/opfor-host/src/levelfix/net.rs:1148"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -658,7 +658,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1118"
+code = "crates/opfor-host/src/levelfix/net.rs:1159"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -694,7 +694,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1129"
+code = "crates/opfor-host/src/levelfix/net.rs:1170"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -732,7 +732,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1140"
+code = "crates/opfor-host/src/levelfix/net.rs:1181"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -768,7 +768,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1151"
+code = "crates/opfor-host/src/levelfix/net.rs:1192"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -804,7 +804,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1162"
+code = "crates/opfor-host/src/levelfix/net.rs:1203"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -840,7 +840,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1173"
+code = "crates/opfor-host/src/levelfix/net.rs:1214"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -876,7 +876,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1184"
+code = "crates/opfor-host/src/levelfix/net.rs:1225"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -912,7 +912,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1195"
+code = "crates/opfor-host/src/levelfix/net.rs:1236"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -948,7 +948,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1206"
+code = "crates/opfor-host/src/levelfix/net.rs:1247"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"
@@ -984,7 +984,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1217"
+code = "crates/opfor-host/src/levelfix/net.rs:1258"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every spawner's referenced blueprint must resolve; drop or remap spawners whose template is console-only"
@@ -1022,7 +1022,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1228"
+code = "crates/opfor-host/src/levelfix/net.rs:1269"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every soldier kit must create a slot-0 entry (cf. the Wake kit fix at 0x5DEB30)"
@@ -1060,7 +1060,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1239"
+code = "crates/opfor-host/src/levelfix/net.rs:1280"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "As SP_69F302_GUARD."
@@ -1098,7 +1098,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1250"
+code = "crates/opfor-host/src/levelfix/net.rs:1291"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "fix the writer/reader asymmetry (verify the 69F guards' bit counts; keep client guards out of ghost read paths); no converter fix by itself"
@@ -1177,7 +1177,7 @@ gate = "era: bfbc1 (net::install returns unless the start mode is Bfbc1; mode fi
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/net.rs:1271"
+code = "crates/opfor-host/src/levelfix/net.rs:1301"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): resolve or drop every reference field the PC component reads; add a parity check that flags converted component/entity data whose reference fields are null where DICE's BFBC2 instances of the same class are never null"

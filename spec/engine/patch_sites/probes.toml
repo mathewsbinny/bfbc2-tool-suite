@@ -241,7 +241,7 @@ rules = [
   "MOD-DEV-1",
   "AI-START-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:579"
+code = "crates/opfor-host/src/ai_runtime.rs:580"
 opfor = "src/dll/forceai.cpp: same (observer)"
 root_cause = "data"
 converter_fix = "as has_ai_test"
@@ -339,7 +339,7 @@ gate = "ini [dev] unit_counters_dump (off in a play install)"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:615"
 opfor = "src/dll/unitcounters.cpp (observer of probes 0x0107FE80): same address, same pathfinder register (ecx)"
 root_cause = "n/a"
 better_hook = "the pathfinder objects' own state (+0x110 failure code, +0x3BA result, +0x10C) could be sampled per interval from the Kynapse manager [0x1894718]+0x10 instead of nine mid-function hooks"
@@ -374,7 +374,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:616"
 opfor = "unitcounters.cpp + probes.cpp 0x010B1C07: same"
 root_cause = "n/a"
 better_hook = "the result is stored in [esi+3BAh] / [esi+3BCh] by the next instructions - readable from the pathfinder object"
@@ -408,7 +408,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:617"
 opfor = "probes.cpp / unitcounters.cpp: same"
 root_cause = "n/a"
 verdict = "keep"
@@ -441,7 +441,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:618"
 opfor = "same"
 root_cause = "n/a"
 verdict = "keep"
@@ -474,7 +474,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:619"
 opfor = "same"
 root_cause = "n/a"
 verdict = "keep"
@@ -507,7 +507,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:620"
 opfor = "same"
 root_cause = "n/a"
 verdict = "keep"
@@ -542,7 +542,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:621"
 opfor = "same"
 root_cause = "n/a"
 verdict = "keep"
@@ -575,7 +575,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:622"
 opfor = "same"
 root_cause = "n/a"
 verdict = "keep"
@@ -608,7 +608,7 @@ gate = "ini [dev] unit_counters_dump"
 rules = [
   "MOD-DEV-1",
 ]
-code = "crates/opfor-host/src/ai_runtime.rs:626"
+code = "crates/opfor-host/src/ai_runtime.rs:623"
 opfor = "same"
 root_cause = "n/a"
 verdict = "keep"
@@ -643,7 +643,7 @@ rules = [
   "AI-CRASH-1",
   "ONS-CAP-2",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:426"
+code = "crates/opfor-host/src/levelfix/diag.rs:424"
 opfor = "src/dll/levelfix.cpp SphereQueryDetour: same (also logs 200 always)"
 root_cause = "data"
 converter_fix = "the console level converter's cull-tree rebuild (CULL-SLOT-3) - once every shipped level's cull tree is rebuilt, the swallow can go"
@@ -683,7 +683,7 @@ rules = [
   "LOAD-PART-2",
   "XCONS-STG-2",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:427"
+code = "crates/opfor-host/src/levelfix/diag.rs:425"
 opfor = "src/dll/levelfix.cpp RefReadDetour: same"
 root_cause = "data"
 converter_fix = "the console-to-PC level converter must give such seats PC input or emit ref=\"null\"; then retire"
@@ -721,7 +721,7 @@ rules = [
   "LOAD-PART-3",
   "XCONS-STG-2",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:428"
+code = "crates/opfor-host/src/levelfix/diag.rs:426"
 opfor = "src/dll/levelfix.cpp AssetUserDetour: same"
 root_cause = "data"
 converter_fix = "the level builder's bundle-completeness check (every referenced asset resolves)"
@@ -759,7 +759,7 @@ rules = [
   "MOD-FIX-1",
   "LOAD-PART-1",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:429"
+code = "crates/opfor-host/src/levelfix/diag.rs:427"
 opfor = "src/dll/levelfix.cpp PartitionLoadDetour: same"
 root_cause = "data"
 converter_fix = "bc2-install level build keeps streamed waves out of level bundles (SND-STRM-1)"
@@ -794,7 +794,7 @@ gate = "always"
 rules = [
   "MOD-FIX-1",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:430"
+code = "crates/opfor-host/src/levelfix/diag.rs:428"
 opfor = "src/dll/levelfix.cpp KitLookupDetour: same (return-address test)"
 root_cause = "data"
 converter_fix = "the WW2 kits / wake_level spawn-list conversion should not emit empty kit slots; then retire"
@@ -830,7 +830,7 @@ gate = "always"
 rules = [
   "MOD-FIX-1",
 ]
-code = "crates/opfor-host/src/levelfix/diag.rs:431"
+code = "crates/opfor-host/src/levelfix/diag.rs:429"
 opfor = "src/dll/levelfix.cpp TeamKitDetour: same"
 root_cause = "data"
 converter_fix = "the WW2 soldier / kit conversion registering each kit's soldier"

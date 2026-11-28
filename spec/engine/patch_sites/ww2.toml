@@ -26,7 +26,7 @@ rules = [
   "MOD-CNT-1",
   "SET-GS-4",
 ]
-code = "crates/opfor-host/src/bf1943.rs:602"
+code = "crates/opfor-host/src/bf1943.rs:645"
 opfor = "src/dll/inputframe.cpp (same address, same bytes, same rel32 construction) + horn.cpp / gear.cpp / boatrelease.cpp handlers: same behaviour, differs in robustness and configuration (see issues)"
 root_cause = "engine"
 verdict = "fix"
@@ -103,7 +103,7 @@ gate = "always installed; records only when Pacific War is active and the trigge
 rules = [
   "MOD-WW2-1",
 ]
-code = "crates/opfor-host/src/bf1943.rs:626"
+code = "crates/opfor-host/src/bf1943.rs:670"
 opfor = "src/dll/repair.cpp: same address, bytes, hash rule and 8-entry allowed list; differs: ours additionally requires is_pacific_active, no log lines, no [gamemode] repair_stations switch"
 root_cause = "engine"
 better_hook = "vtable slot 0x14285F0 (the only reference to 0x729C90): a slot write with a 'holds 0x729C90' check would avoid the trampoline; equivalent in effect"
@@ -143,7 +143,7 @@ rules = [
   "MOD-WW2-1",
   "MOD-CNT-1",
 ]
-code = "crates/opfor-host/src/bf1943.rs:624"
+code = "crates/opfor-host/src/bf1943.rs:667"
 opfor = "src/dll/repair.cpp AreaTestThunk: same stack offsets and argument order; ours loads the target with mov eax + call eax instead of a direct call - equivalent"
 root_cause = "engine"
 verdict = "keep"
@@ -183,7 +183,7 @@ rules = [
   "BOT-CTL-5",
   "BOT-RT-2",
 ]
-code = "crates/opfor-host/src/bf1943.rs:672"
+code = "crates/opfor-host/src/bf1943.rs:716"
 opfor = "src/dll/gear.cpp: same address, bytes, cast arguments (start 3 m below, radius 0.05, length 1600, 0.5 s freshness); differs: OPFOR guards the cast with __try and logs a fault / missing helper once, and falls back to a probe observer when [debug] probes holds the address (bfo has no generic probe table, so no conflict today)"
 root_cause = "engine"
 verdict = "fix"
@@ -252,7 +252,7 @@ gate = "always (every era; the classes are inert unless a level names them)"
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/airraid.rs:921"
+code = "crates/opfor-host/src/airraid.rs:932"
 opfor = "OPFOR branch ww2/air-raid (not merged to OPFOR main) src/dll/airraid.cpp InstallAirRaidEarly: same address, bytes, class records, offsets, vtable copies and the 0x711460 / 0x723E80 slot pre-check; the projectile lifecycle (update / spawn / release listener) is a line-for-line port of airraid_rules Step"
 root_cause = "engine"
 verdict = "keep"
@@ -288,7 +288,7 @@ gate = "always installed; overrides only on Pacific War for HUD types 6 (bombers
 rules = [
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/airraid.rs:933"
+code = "crates/opfor-host/src/airraid.rs:944"
 opfor = "OPFOR branch ww2/air-raid airraid.cpp MinimapSelectorDetour: same (address, bytes, team-test argument order, icon arithmetic, a3/a4 for type 6)"
 root_cause = "engine"
 verdict = "keep"

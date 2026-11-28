@@ -25,7 +25,7 @@ rules = [
   "MOD-FIX-1",
   "RNDR-CRASH-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:308"
+code = "crates/opfor-host/src/levelfix/render.rs:329"
 opfor = "levelfix.cpp PsBindEntry / VsBindEntry + CheckViews (kPsBind 0x9BC68E / kVsBind 0x9BC661): same hook; differs (OPFOR logs each distinct draw with program guid, empty slots and the texture names, srvcheck_rules.h; checks QueryInterface lies in the same d3d module; SEH instead of IsBadReadPtr)"
 root_cause = "data"
 converter_fix = "WW2 / console shader DB staging (wake_install / the suite's bc2_install shader-DB step): check every program's texture records against the level's and the common bundles' textures, using program_lookup.py's guid map; fix or re-point the entries"
@@ -68,7 +68,7 @@ rules = [
   "MOD-FIX-1",
   "RNDR-CRASH-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:318"
+code = "crates/opfor-host/src/levelfix/render.rs:339"
 opfor = "levelfix.cpp PsBindEntry / VsBindEntry + CheckViews (kPsBind 0x9BC68E / kVsBind 0x9BC661): same hook; differs (OPFOR logs each distinct draw with program guid, empty slots and the texture names, srvcheck_rules.h; checks QueryInterface lies in the same d3d module; SEH instead of IsBadReadPtr)"
 root_cause = "data"
 converter_fix = "WW2 / console shader DB staging (wake_install / the suite's bc2_install shader-DB step): check every program's texture records against the level's and the common bundles' textures, using program_lookup.py's guid map; fix or re-point the entries"
@@ -107,7 +107,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:331"
+code = "crates/opfor-host/src/levelfix/render.rs:352"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every StaticModelEntityData.Mesh resolves (or the entity is dropped)"
@@ -145,7 +145,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:342"
+code = "crates/opfor-host/src/levelfix/render.rs:363"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every converted MeshAsset's mesh resource is staged in a bundle the level loads"
@@ -184,7 +184,7 @@ rules = [
   "SHDB-LVL-1",
   "SHDB-LVL-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:353"
+code = "crates/opfor-host/src/levelfix/render.rs:374"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): give every mesh part a program for its own layout and its instanced layout (SHDB-LVL-2), as wake_install does for WW2"
@@ -220,7 +220,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:364"
+code = "crates/opfor-host/src/levelfix/render.rs:385"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): stage PC databases for every BFBC1 level"
@@ -258,7 +258,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:375"
+code = "crates/opfor-host/src/levelfix/render.rs:396"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): stage the textures the level's post-process data names"
@@ -294,7 +294,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "RNDR-DRAW-7",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:386"
+code = "crates/opfor-host/src/levelfix/render.rs:407"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion): every mesh set's LodSettings partition is in a bundle the level loads (or re-pointed to DefaultMeshLodSettings)"
@@ -332,7 +332,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:397"
+code = "crates/opfor-host/src/levelfix/render.rs:418"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion)"
@@ -370,7 +370,7 @@ gate = "era: bfbc1 (render::install: after PS/VS_BIND, returns unless the start 
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/render.rs:408"
+code = "crates/opfor-host/src/levelfix/render.rs:429"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "As MESH_MODEL_INIT"
@@ -412,7 +412,7 @@ rules = [
   "ONS-MODE-1",
   "ONS-MODE-3",
 ]
-code = "crates/opfor-host/src/levelfix/ui.rs:84"
+code = "crates/opfor-host/src/levelfix/ui.rs:95"
 opfor = "levelfix.cpp StrEqDetour (kStrEq 0x4304D0): same hook; differs (OPFOR gates on the literal and uses __try)"
 root_cause = "n/a"
 verdict = "keep"
@@ -450,7 +450,7 @@ gate = "era: bfbc1"
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/ui.rs:100"
+code = "crates/opfor-host/src/levelfix/ui.rs:111"
 opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
 root_cause = "data"
 converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI toolchain, DBX conversion) / shader DB staging: no big-endian or Xbox database typed as a PC one; resource and shader names within DICE's lengths; then prove with a build where these guards count zero hits"
