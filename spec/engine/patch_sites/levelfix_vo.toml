@@ -2234,12 +2234,13 @@ better_hook = "remove the cause (SP_AI_PATHDATA_GUARD) or gate the Kynapse world
 verdict = "fix"
 confidence = "medium"
 issues = [
-  "Null path returns with eax holding whatever the caller left (the original returns a vcall result); it should zero eax (xor eax,eax before ret 4).",
-  "Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
+  "Resolved (HK1): Null path returns with eax holding whatever the caller left (the original returns a vcall result); it should zero eax (xor eax,eax before ret 4).",
+  "Resolved (HK1): Silent: no log or hit counter, so the data defect it hides is invisible (OPFOR's VO walk guard logs).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; BFBC1 SP port)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the null path returns eax = 0 (xor eax, eax before ret 4) and is counted",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr16_guard"
@@ -2938,13 +2939,14 @@ better_hook = "Test arg1 ([ebp+8], or [eax]-0xC) < 0x10000 at the same site."
 verdict = "fix"
 confidence = "high"
 issues = [
-  "eax is always a stack address (the local filled by 0x013F24F0), so `cmp eax, 0x01000000; jb` takes the fallback on any thread whose stack lies below 16 MB (the main thread usually does): [esi+0xC6] and [esi+0x98] are zeroed for every emitter, not only broken ones.",
-  "[eax] = arg1+0xC is also rejected below 0x01000000, which includes valid low heap addresses.",
+  "Resolved (HK1): eax is always a stack address (the local filled by 0x013F24F0), so `cmp eax, 0x01000000; jb` takes the fallback on any thread whose stack lies below 16 MB (the main thread usually does): [esi+0xC6] and [esi+0x98] are zeroed for every emitter, not only broken ones.",
+  "Resolved (HK1): [eax] = arg1+0xC is also rejected below 0x01000000, which includes valid low heap addresses.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
+  "2026-11-28 HK1b: the out pointer (a stack local) is no longer tested; the value it holds is checked by the large-address-aware rule and the readable check",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_fda3_guard"
@@ -4905,12 +4907,13 @@ converter_fix = "identify the BFBC1 resource name / reference that reaches the r
 verdict = "fix"
 confidence = "medium"
 issues = [
-  "EXIT skips `or byte [esi+0x25], 0x10` at 0x00449001, which every engine failure path sets: the resource is never marked resolved and is retried on every call.",
-  "Hard-coded image ranges (vtable 0x01400000-0x01800000, code 0x00401000-0x01400000): true for this exe (.rdata 0x01405000-0x014EF10F) but rejects any object whose vtable lives outside it.",
+  "Resolved (HK1): EXIT skips `or byte [esi+0x25], 0x10` at 0x00449001, which every engine failure path sets: the resource is never marked resolved and is retried on every call.",
+  "Resolved (HK1): Hard-coded image ranges (vtable 0x01400000-0x01800000, code 0x00401000-0x01400000): true for this exe (.rdata 0x01405000-0x014EF10F) but rejects any object whose vtable lives outside it.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: a resource with a bad vtable leaves through the engine's failure label 0x449001 (marked resolved, not retried); no resource leaves past it (0x449005); the image ranges are gone: the resource and its vtable are checked by the large-address-aware rule and the readable check",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_448fb3_guard"
@@ -4945,11 +4948,12 @@ better_hook = "Same site, but run the decrement (TlsSetValue(idx, TlsGetValue(id
 verdict = "fix"
 confidence = "high"
 issues = [
-  "The function adds 1 to a TLS counter at entry (0x004B85C6-0x004B85E5) and subtracts it at 0x004B86D9-0x004B86F2 before 0x004B884B; SKIP 0x004B885B jumps past the subtract, so every hit leaks +1 on this thread's load-depth counter for the rest of the session.",
+  "Resolved (HK1): The function adds 1 to a TLS counter at entry (0x004B85C6-0x004B85E5) and subtracts it at 0x004B86D9-0x004B86F2 before 0x004B884B; SKIP 0x004B885B jumps past the subtract, so every hit leaks +1 on this thread's load-depth counter for the rest of the session.",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the reject path undoes the thread's load depth (TlsGetValue / TlsSetValue on [0x154C474], as 0x4B86D9 - 0x4B86F2 does) before it leaves through 0x4B885B",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b869c_guard"
@@ -5019,11 +5023,12 @@ better_hook = "Skip to 0x00487C55 (successor computation) so the walk continues.
 verdict = "fix"
 confidence = "medium"
 issues = [
-  "Stops at the first null subscriber, leaving every later subscription registered (dangling callbacks after the owner dies).",
+  "Resolved (HK1): Stops at the first null subscriber, leaving every later subscription registered (dangling callbacks after the owner dies).",
 ]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: a null subscriber is passed over: the walk goes on at the tree successor 0x487C55 instead of ending at 0x487CA3",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_487bc0_guard"
@@ -5321,12 +5326,13 @@ better_hook = "Same site, but bound by time (seconds, not 15 ms) and only give u
 verdict = "fix"
 confidence = "high"
 issues = [
-  "Every synchronous load in BFBC1 mode now waits at most about 15-235 ms (15 x SleepEx(1)); a slow legitimate load is returned unloaded: DONE sees the bit clear and skips the 0x00448F30 resolve, so callers get an unresolved resource as if it were loaded (a plausible source of later null-deref guards).",
-  "No logging of the timed-out resource.",
+  "Resolved (HK1): Every synchronous load in BFBC1 mode now waits at most about 15-235 ms (15 x SleepEx(1)); a slow legitimate load is returned unloaded: DONE sees the bit clear and skips the 0x00448F30 resolve, so callers get an unresolved resource as if it were loaded (a plausible source of later null-deref guards).",
+  "Resolved (HK1): No logging of the timed-out resource.",
 ]
 added = "69498fc 2026-11-26 Unblock ResourceManager spin-wait & UIIngame Flash-ready fallback so BFBC1 SP enters live gameplay (272/272)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the wait is bounded at 1000 yields (0x509140 = SleepEx(1, 1)) instead of 15, and a time-out is counted",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b86b3_guard"
@@ -5589,11 +5595,12 @@ better_hook = "Jump to 0x004493E2 (loop exit, which unlocks via 0x00508EA0)."
 verdict = "fix"
 confidence = "high"
 issues = [
-  "SKIP 0x004493D6 runs call 0x004BCB90 (tree successor, thiscall on ecx) but the guard sets ecx=esi only on the good path; on the bad path ecx is whatever the callback at 0x00449399 left, so the successor walks a garbage pointer. With esi null there is no successor anyway.",
+  "Resolved (HK1): SKIP 0x004493D6 runs call 0x004BCB90 (tree successor, thiscall on ecx) but the guard sets ecx=esi only on the good path; on the bad path ecx is whatever the callback at 0x00449399 left, so the successor walks a garbage pointer. With esi null there is no successor anyway.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: a bad node ends the walk at its exit 0x4493E2 (the lock release) instead of calling the successor 0x4BCB90 with an unset ecx",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4493a3_guard"

@@ -7,7 +7,7 @@ address = 0x004BCBE7
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
 era = "console"
 function = 0x004BCBE0
 function_size = 40
@@ -35,6 +35,7 @@ issues = [
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counters - not counted (a lock or a path rebuild with no reject path, or dead code: see HK1b-5)",
+  "2026-11-28 HK1b: removed (dead: never executed) - its consts, naked entry and install block are gone; levelfix::install's expected counts are 274 (BFBC1) and 37 (BF1943)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-trie_parent_cycle"
@@ -389,6 +390,7 @@ added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS,
 changed = [
   "2026-11-28 HK1b: hit counters - not counted (a lock or a path rebuild with no reject path, or dead code: see HK1b-5)",
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
+  "2026-11-28 HK1b: vo.rs detour_node_walk, never installed, is removed",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-sp_node_walk_guard"
@@ -422,13 +424,14 @@ converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI tool
 verdict = "fix"
 confidence = "high"
 issues = [
-  "Wrong skip target: should end the loop at 0x4C3682 (relink the parent) instead of 0x4C36AC; as written the new node is never linked in and the old one stays referenced by its parent.",
-  "Accepts only 0x02000000..0x50000000: any valid node above 0x50000000 (possible once the address space fills, and anywhere in the LAA upper half) is called corrupt and the tree is damaged by the guard itself.",
+  "Resolved (HK1): Wrong skip target: should end the loop at 0x4C3682 (relink the parent) instead of 0x4C36AC; as written the new node is never linked in and the old one stays referenced by its parent.",
+  "Resolved (HK1): Accepts only 0x02000000..0x50000000: any valid node above 0x50000000 (possible once the address space fills, and anywhere in the LAA upper half) is called corrupt and the tree is damaged by the guard itself.",
 ]
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
+  "2026-11-28 HK1b: a bad child ends the child loop at 0x4C3682 (the parent relink still runs) instead of 0x4C36AC; the 0x50000000 cap is the large-address-aware PTR_END with the readable check",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-trie_unlink2_guard"
@@ -594,7 +597,7 @@ address = 0x004BCB5D
 length = 7
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
 era = "console"
 function = 0x004BCB30
 function_size = 92
@@ -623,6 +626,7 @@ added = "3f79ebe 2026-11-26 fix(bfbc1): resolve SP_01_GreenAcres post-ingame fre
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
+  "2026-11-28 HK1b: removed (dead: never executed) - its consts, naked entry and install block are gone; levelfix::install's expected counts are 274 (BFBC1) and 37 (BF1943)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-trie_key_4bcb5d_guard"
@@ -943,7 +947,7 @@ address = 0x004C8A70
 length = 10
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
 era = "console"
 function = 0x004C8A70
 function_size = 94
@@ -971,6 +975,7 @@ issues = [
 added = "a03c870 2026-11-26 fix(bfbc1): guard all 5 sibling Trie methods against null-parent this pointers"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: removed (dead: never executed) - its consts, naked entry and install block are gone; levelfix::install's expected counts are 274 (BFBC1) and 37 (BF1943)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-sp_trie_4c8a70_guard"
@@ -1004,12 +1009,13 @@ converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI tool
 verdict = "retire"
 confidence = "medium"
 issues = [
-  "The naked sp_trie_4c8ad0_guard_entry written for this site is unused; the Rust detour is installed instead.",
+  "Resolved (HK1): The naked sp_trie_4c8ad0_guard_entry written for this site is unused; the Rust detour is installed instead.",
   "Global spin lock (TRIE_INSERT_LOCK issues).",
 ]
 added = "a03c870 2026-11-26 fix(bfbc1): guard all 5 sibling Trie methods against null-parent this pointers"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the unused naked entry sp_trie_4c8ad0_guard_entry is removed (the Rust detour stays)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-sp_trie_4c8ad0_guard"
@@ -1043,12 +1049,13 @@ converter_fix = "the BFBC1 conversion pipeline (battlefield-opfor BFBC1 CLI tool
 verdict = "retire"
 confidence = "medium"
 issues = [
-  "The naked sp_trie_4c8c80_guard_entry is unused.",
+  "Resolved (HK1): The naked sp_trie_4c8c80_guard_entry is unused.",
   "Global spin lock.",
 ]
 added = "a03c870 2026-11-26 fix(bfbc1): guard all 5 sibling Trie methods against null-parent this pointers"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the unused naked entry sp_trie_4c8c80_guard_entry is removed (the Rust detour stays)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-trie.md#lf-trie-sp_trie_4c8c80_guard"

@@ -75,11 +75,12 @@ better_hook = "skip the whole iteration: jump to 0x8F936C (the loop step) when e
 verdict = "fix"
 confidence = "high"
 issues = [
-  "The guard does not prevent the crash: eax=0 is pushed as the first argument of 0x5D2070, which takes [arg+0xC] and passes it to 0x459530, which reads [0xC] - the fault moves from 0x8F935D to 0x459534.",
+  "Resolved (HK1): The guard does not prevent the crash: eax=0 is pushed as the first argument of 0x5D2070, which takes [arg+0xC] and passes it to 0x459530, which reads [0xC] - the fault moves from 0x8F935D to 0x459534.",
 ]
 added = "2026-11-26 68d3323 initial battlefield-opfor Rust workspace (BFBC1 SP guards; no round named)"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: a null element skips its set-up call 0x5D2070 and goes on with the next (0x8F936C) instead of passing eax = 0 into it",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_mesh_guard"

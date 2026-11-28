@@ -492,7 +492,7 @@ root_cause = "n/a"
 verdict = "fix"
 confidence = "high"
 issues = [
-  "veh_logger is registered first (AddVectoredExceptionHandler(1, ...)), so it logs first-chance faults that a frame handler would handle: every IsBadReadPtr / IsBadWritePtr probe that hits bad memory (PS/VS_BIND views, trie / pool / list guards) and any engine or driver __try fault is written as a \"CRASH\" line. OPFOR registers last (0).",
+  "Resolved (HK1): veh_logger is registered first (AddVectoredExceptionHandler(1, ...)), so it logs first-chance faults that a frame handler would handle: every IsBadReadPtr / IsBadWritePtr probe that hits bad memory (PS/VS_BIND views, trie / pool / list guards) and any engine or driver __try fault is written as a \"CRASH\" line. OPFOR registers last (0).",
   "veh_logger formats strings, allocates and appends to opfor_crash.log inside the handler: on 0xC00000FD (stack overflow) there is no stack for that, and on 0xC0000374 or a fault inside the heap with its lock held the allocation can deadlock.",
   "veh_logger reads 64 stack words and, at 0x49EA77, [edi+4] and its name pointer without fault protection: a fault inside the handler re-enters exception dispatch.",
   "seh::call resuming after a fault in an engine call abandons any engine lock taken by the unwound frames (engine C++ does not release them on SEH unwind): a later deadlock instead of a crash.",
@@ -501,6 +501,7 @@ issues = [
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: the vectored handler is registered last (just before the engine's entry) and only counts first-chance faults into atomics (no formatting, no file); the crash is reported by the top-level filter (SetUnhandledExceptionFilter; the exe's own call is routed to hook_set_unhandled_filter so the host's stays first and calls the engine's), which formats outside the vectored handler and hands the line to the logger thread (opfor_host.log and opfor_crash.log), waiting at most 1.5 s for it to be written",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-seh-seh"

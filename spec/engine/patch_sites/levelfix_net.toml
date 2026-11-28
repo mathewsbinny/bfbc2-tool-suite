@@ -1107,11 +1107,12 @@ verdict = "fix"
 confidence = "high"
 issues = [
   "Returning 1 keeps a desynced packet: every ghost after the mismatch in that packet was decoded from the wrong bits and applied to entities (wrong positions/states), silently.",
-  "Logs only the first 8 failures per process.",
+  "Resolved (HK1): Logs only the first 8 failures per process.",
 ]
 added = "5bc0576 2026-11-26 Keep BFBC1 SP loopback alive past ghost packet desync and guard live-sim null derefs"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: every failure is counted (levelfix::hits) and logged (the first 8, then each power of two, with the running count); the loopback is still kept alive on purpose (a 0 closes an offline match's only connection): the desync's fix is BFBC1's ghost data, which the counts now measure",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-sp_packet_proc"
@@ -1122,7 +1123,7 @@ address = 0x0078EDA0
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
 era = "bfbc1"
 dc0 = "none"
 original = "8B C1 8B 48 04"
@@ -1149,6 +1150,7 @@ issues = [
 added = "68d3323 2026-11-26 Initial Battlefield OPFOR Rust workspace: host, VFS, launcher, Setup.exe, and pure-Rust BFBC1/BF1943 CLI toolchain"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-11-28 HK1b: removed (dead: never executed) - its consts, naked entry and install block are gone; levelfix::install's expected counts are 274 (BFBC1) and 37 (BF1943) (BFBC1 only)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp14_guard"
