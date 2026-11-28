@@ -764,7 +764,8 @@ fn check_privacy(reg: &Registry, w: &Walk, r: &mut Report) {
     // the projects the data architecture covers (the registry's scope; the user's other projects are not read)
     let in_scope = |p: &Path| {
         reg.scope.is_empty()
-            || p.file_name().is_some_and(|n| reg.scope.iter().any(|s| s.eq_ignore_ascii_case(&n.to_string_lossy())))
+            || p.file_name()
+                .is_some_and(|n| reg.scope.iter().any(|s| s.eq_ignore_ascii_case(&n.to_string_lossy())))
     };
     public.retain(|p| in_scope(p) && !private.iter().any(|x| fsx::is_under(p, x)) && !remotes(p).is_empty());
     r.private_checked = private.len();
