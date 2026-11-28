@@ -39,7 +39,7 @@ use bc2_formats::shaderdb::query;
 use crate::dxbc;
 use crate::error::RenderError;
 use crate::files::Files;
-use crate::material::{self, Db, Draw, Prepared, RenderState, TextureFiles, sampler_states};
+use crate::material::{self, Db, Draw, Prepared, RenderState, TextureFiles};
 use crate::weather::{Fields, Weather};
 
 /// The weather renderer's sky entry.
@@ -305,10 +305,7 @@ pub fn load(
         ps: Arc::clone(&ps.code),
         vs_reflect,
         ps_reflect,
-        elements: material::vs_elements(&vs.tail)
-            .into_iter()
-            .filter(|e| e.slot == 0)
-            .collect(),
+        elements: db.elements(&vs.tail).into_iter().filter(|e| e.slot == 0).collect(),
         vertex_offset: 0,
         stride: STRIDE,
         index_count: (indices.len() / 4) as u32,
@@ -322,7 +319,7 @@ pub fn load(
         ps_window: query::block_registers(block),
         textures,
         vs_textures: Vec::new(),
-        samplers: sampler_states(db.param(ps.param)),
+        samplers: db.samplers(db.param(ps.param)),
         vs_samplers: Vec::new(),
         class: material::draw_class(state.as_ref(), &ps.code),
         state,

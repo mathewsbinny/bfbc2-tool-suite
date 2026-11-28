@@ -1,6 +1,6 @@
 [package]
 name = "bc2-render"
-description = "The map editor's game-accurate view: a level's meshes and terrain drawn with DICE's own compiled Direct3D 11 shaders, as BFBC2's Dx11 renderer draws them"
+description = "The map editor's game-accurate view: a level's meshes and terrain drawn with DICE's own compiled Direct3D 11 shaders, as BFBC2's Dx11 renderer draws them (and Dx9's shader model 3 programs on Direct3D 9Ex, round RQ-DX9)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -17,13 +17,13 @@ bc2-gamefs.workspace = true
 rayon.workspace = true
 # the renderer's errors by kind (round OP1)
 thiserror.workspace = true
+# renderqa's pictures (round RQ-DX9: qa::save_png; the parity test reads the C++ harness's picture)
+png.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows.workspace = true
 
 [dev-dependencies]
-# the parity test reads the C++ harness's (renderqa / shaderview) picture
-png.workspace = true
 # the examples and level tests place a level's objects and group members as the editor does
 bc2-scene.workspace = true
 # a generated terrain drawn over its donor level (round TG2: tests/generated_terrain.rs)

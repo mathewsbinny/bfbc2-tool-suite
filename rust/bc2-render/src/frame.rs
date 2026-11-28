@@ -336,7 +336,24 @@ pub fn placed_bones(rest: &[[f32; 4]], world: &Mat) -> Vec<[f32; 4]> {
 /// farthest first (by each part's centre), the given order among equals.
 #[must_use]
 pub fn draw_calls(instances: &[Instance], light: &Values, cam: &Camera, size: [u32; 2]) -> Vec<DrawCall> {
-    let vp = cam.view_proj();
+    draw_calls_offset(instances, light, cam, size, [0.0, 0.0])
+}
+
+/// [`draw_calls`] with the projection moved by `halves` half pixels of `size` (x right, y up; round RQ-DX9, spec
+/// RNDR-DX9-2: `d3d9::HALF_PIXEL`, half a pixel left and up, puts Direct3D 9's pixel centres on Direct3D 10's):
+/// clip x gains `w * halves.x / width`, clip y `w * halves.y / height`, in every matrix the shaders are given.
+#[must_use]
+pub fn draw_calls_offset(
+    instances: &[Instance],
+    light: &Values,
+    cam: &Camera,
+    size: [u32; 2],
+    halves: [f64; 2],
+) -> Vec<DrawCall> {
+    let mut shift = IDENTITY;
+    shift[3] = halves[0] / f64::from(size[0].max(1));
+    shift[7] = halves[1] / f64::from(size[1].max(1));
+    let vp = mul(&shift, &cam.view_proj());
     let mut base = light.clone();
     base.insert("viewProjMatrix".into(), floats(&vp));
     base.insert("viewMatrix".into(), floats(&cam.view()));
