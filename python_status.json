@@ -3919,7 +3919,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1392,
+   "lines": 1396,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "PX5",
@@ -4413,7 +4413,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 1003,
+   "lines": 1006,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "PX6",
@@ -4574,6 +4574,19 @@
    "path": "spec/probes/options.py",
    "retiring": "PX6",
    "retiring_before_px": "stays",
+   "rust": "",
+   "status": "stays"
+  },
+  {
+   "callers": "run_tests.py (quick: --check); tests/test_patch_sites.py",
+   "embedded_by": [],
+   "folder": "spec",
+   "kind": "build or dev script",
+   "lines": 452,
+   "note": "the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0)",
+   "path": "spec/probes/patch_sites.py",
+   "retiring": "PX6",
+   "retiring_before_px": "Python exit (PX)",
    "rust": "",
    "status": "stays"
   },
@@ -4998,6 +5011,19 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
+   "lines": 175,
+   "note": "The patch-site table's probe (spec/probes/patch_sites.py, round HK0) on synthetic input, and the real table...",
+   "path": "tests/test_patch_sites.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
    "lines": 357,
    "note": "The repository's own rules, checked before anything is pushed (no game data needed): - no game file types a...",
    "path": "tests/test_repo.py",
@@ -5223,19 +5249,19 @@
  ],
  "totals": {
   "all": {
-   "files": 394,
-   "lines": 115986
+   "files": 396,
+   "lines": 116620
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1448,
+    "lines": 1452,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1392,
+    "test": 1396,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -5438,23 +5464,23 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7925,
+    "lines": 7928,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7658,
+    "stays": 7661,
     "test": 267,
     "twin": 0
    },
    "spec": {
-    "files": 23,
-    "lines": 8424,
+    "files": 24,
+    "lines": 8876,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 8424,
+    "stays": 8876,
     "test": 0,
     "twin": 0
    },
@@ -5470,14 +5496,14 @@
     "twin": 0
    },
    "tests": {
-    "files": 30,
-    "lines": 7774,
+    "files": 31,
+    "lines": 7949,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7774,
+    "test": 7949,
     "twin": 0
    },
    "tools": {
@@ -5510,12 +5536,12 @@
     "lines": 311
    },
    "stays": {
-    "files": 82,
-    "lines": 18559
+    "files": 83,
+    "lines": 19014
    },
    "test": {
-    "files": 193,
-    "lines": 53391
+    "files": 194,
+    "lines": 53570
    },
    "twin": {
     "files": 56,

@@ -30,13 +30,13 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | twin | 56 | 21,840 |
 | ported | 24 | 3,199 |
 | retired-pending | 3 | 311 |
-| stays | 82 | 18,559 |
-| test | 193 | 53,391 |
-| **all** | **394** | **115,986** |
+| stays | 83 | 19,014 |
+| test | 194 | 53,570 |
+| **all** | **396** | **116,620** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `(root)` | 2 | 1,448 | 56 |  |  |  |  |  | 1,392 |
+| `(root)` | 2 | 1,452 | 56 |  |  |  |  |  | 1,396 |
 | `bfbc2-anim-tools` | 8 | 2,717 |  | 1,027 |  | 106 |  |  | 1,584 |
 | `bfbc2-auto-navkit` | 56 | 14,860 | 1,873 | 4,418 | 2,821 | 273 |  |  | 5,475 |
 | `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,836 | 637 | 743 | 1,108 | 40 |  |  | 1,308 |
@@ -55,10 +55,10 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | `bfbc2-stockmp-ai` | 11 | 3,483 |  |  | 2,367 | 38 |  |  | 1,078 |
 | `core` | 76 | 19,998 | 772 |  | 1,648 | 2,078 |  |  | 15,500 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
-| `rust` | 38 | 7,925 |  |  |  |  |  | 7,658 | 267 |
-| `spec` | 23 | 8,424 |  |  |  |  |  | 8,424 |  |
+| `rust` | 38 | 7,928 |  |  |  |  |  | 7,661 | 267 |
+| `spec` | 24 | 8,876 |  |  |  |  |  | 8,876 |  |
 | `tasks` | 1 | 651 |  |  |  |  |  | 651 |  |
-| `tests` | 30 | 7,774 |  |  |  |  |  |  | 7,774 |
+| `tests` | 31 | 7,949 |  |  |  |  |  |  | 7,949 |
 | `tools` | 5 | 836 |  |  |  |  |  | 836 |  |
 
 Lines by status in the folder table.
@@ -71,8 +71,8 @@ Lines by status in the folder table.
 | PX2 | every "partly" file finished | 15 | 10,697 |
 | PX3 | the "stays Python by decision" files reversed (the HLSL compiles, xdiff / xenos_exec, the previews, the game launches) | 5 | 3,859 |
 | PX4 | PY1: the twins retired, bc2-pyrt deleted | 56 | 21,840 |
-| PX5 | Tests in Rust, on the synthetic corpus | 193 | 53,391 |
-| PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 113 | 22,897 |
+| PX5 | Tests in Rust, on the synthetic corpus | 194 | 53,570 |
+| PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 114 | 23,352 |
 | PX7 | the baselines (retires no file) | 0 | 0 |
 
 ## Stays Python by decision (reversed by PX3)
@@ -89,12 +89,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `(root)`
 
-2 files, 1,448 lines.
+2 files, 1,452 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
 | `suite_paths.py` | 56 | library | live |  | every Python tool and test; OPFOR 2 | PX6 | the one sys.path bootstrap |
-| `run_tests.py` | 1392 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | PX5 | the test runner: tiers, ids, scheduling |
+| `run_tests.py` | 1396 | build or dev script | test | bc2 test entries run through it (tests/test_rust.py) | CI (checks.yml), hub, tests 51 | PX5 | the test runner: tiers, ids, scheduling |
 
 ## `bfbc2-anim-tools`
 
@@ -519,7 +519,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `rust`
 
-38 files, 7,925 lines.
+38 files, 7,928 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
@@ -558,13 +558,13 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `rust/parity_pacific_menu.py` | 462 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's Pacific War menu edits (bc2_menu::pacific) and texts (bc2_menu::loc) against menu_install.py's Python on aptgraft.py and bc2loc.py: movies, damaged movies, the whole menu step, every language file |
 | `rust/parity_silhouette.py` | 350 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's side silhouettes (bc2_convert::pictures::side, Pillow's polygon fill) against OPFOR's type95_icon.silhouette and Pillow: random polygons, synthetic and game meshes |
 | `rust/parity_texwrite_axes.py` | 233 | benchmark or parity script | stays |  | by hand | PX6 | round OR14's texwrite principal axes (bc2_convert::eigh3) against numpy.linalg.eigh, bit for bit, and the encoded blocks |
-| `rust/python_status.py` | 1003 | build or dev script | stays |  | by hand; tests/test_repo.py | PX6 | this inventory |
+| `rust/python_status.py` | 1006 | build or dev script | stays |  | by hand; tests/test_repo.py | PX6 | this inventory |
 | `rust/bc2-editor/tests/package_levels_check.py` | 168 | test helper or golden recorder | test |  | G3 (by hand); tests 1 | PX5 | G3's independent check of Package-only levels |
 | `rust/bc2-levelwrite/tests/dbxbin_reference.py` | 99 | test helper or golden recorder | test |  | real_levels.rs | PX5 | the Python reference of levelwrite's edits (stockmp's dbxbin) |
 
 ## `spec`
 
-23 files, 8,424 lines.
+24 files, 8,876 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
@@ -580,6 +580,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `spec/probes/menus.py` | 580 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | PX6 | read-only probe for spec/engine/menus.md (the action script of the movies, the runtime); checked in the game tier |
 | `spec/probes/modes.py` | 199 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | PX6 | read-only probe for spec/engine/bot_ai.md (mode entities: event names against the exe); checked in the game tier |
 | `spec/probes/options.py` | 318 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | PX6 | read-only probe for spec/engine/settings.md and input.md; checked in the game tier |
+| `spec/probes/patch_sites.py` | 452 | build or dev script | stays |  | run_tests.py (quick: --check); tests/test_patch_sites.py | PX6 | the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0) |
 | `spec/probes/persistence.py` | 154 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | PX6 | read-only probe for spec/engine/persistence.md (award codes against the value templates); checked in the game tier |
 | `spec/probes/registry.py` | 161 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | PX6 | read-only probe for spec/model/registration.md and bundles.md (the stock registries); checked in the game tier |
 | `spec/probes/resources.py` | 507 | build or dev script | stays |  | core/tests/test_spec_probes.py (game) | PX6 | read-only probe for the SPG4 resource and loose-file formats (occluder, soot, animtree, bink, game_folder); game tier |
@@ -602,7 +603,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `tests`
 
-30 files, 7,774 lines.
+31 files, 7,949 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
@@ -625,6 +626,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `tests/test_lint.py` | 33 | test | test |  | run_tests.py | PX5 | Lint (quick tier): ruff's checks from pyproject.toml find nothing in any of the suite's Python folders. |
 | `tests/test_locators.py` | 141 | test | test |  | run_tests.py | PX5 | Every path locator gives the same answer as in a reference checkout of the suite (game tier: needs this mac... |
 | `tests/test_native_required.py` | 422 | test | test |  | run_tests.py | PX5 | The Rust core is required for texture conversion and NavKit's grid walks (their Python retired on 2026-11-1... |
+| `tests/test_patch_sites.py` | 175 | test | test |  | run_tests.py | PX5 | The patch-site table's probe (spec/probes/patch_sites.py, round HK0) on synthetic input, and the real table... |
 | `tests/test_repo.py` | 357 | test | test |  | run_tests.py | PX5 | The repository's own rules, checked before anything is pushed (no game data needed): - no game file types a... |
 | `tests/test_review_fixes.py` | 142 | test | test |  | run_tests.py | PX5 | Regression tests for defects found in a code review (2026-10-26), no game data: - NavKit's apply (a build w... |
 | `tests/test_review_fixes2.py` | 207 | test | test |  | run_tests.py | PX5 | Regression tests for defects found in the follow-up review (2026-10-27), no game data: - the harness record... |

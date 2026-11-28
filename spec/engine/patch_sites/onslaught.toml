@@ -1,0 +1,111 @@
+# The patch-site table: onslaught (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "ons.server_browser.row_mode_text"
+address = 0x00956C61
+length = 6
+kind = "call_redirect"
+family = "onslaught"
+status = "applied"
+era = "all"
+function = 0x00956A80
+function_size = 903
+function_name = "AddServerRow"
+at_start = false
+dc0 = "confirmed"
+original_note = "53 E8 59 59 62 00 (push ebx / call 0xF7C5C0 MakeString)"
+patch = "E9 <rel32 to a stub> + 1 x 90; stub: push ebx / push edi / call row_mode_text / add esp,8 / push eax / call 0x12FBB40 / jmp 0x956C67"
+purpose = "The offline server list shows ONSLAUGHT / AIR SUPERIORITY / GOLD RUSH / CAMPAIGN instead of the catalogue's mode name for the host's own rows."
+convention = "mid-function: ebx = the row's mode text, edi = the server record (first stack arg of AddServerRow, loaded at 0x956A93); MakeString is cdecl and the caller pops later"
+preserve = "leaves one pushed argument, as the original; eax = the MakeString result; ecx / edx are scratch across the original cdecl call too. The original call's rel32 is not copied: the stub calls 0x12FBB40, the target of the thunk 0xF7C5C0 - equivalent"
+callers = "1 per DC0: WriteServerRows 0x958BF0"
+gate = "always; only rows whose record +0xE0 holds the host id OPFR"
+rules = [
+  "MOD-BRWS-1",
+  "NET-SB-2",
+]
+code = "crates/opfor-host/src/server_browser.rs:567"
+opfor = "src/dll/server_browser.cpp:429-491: same patch; OPFOR also redirects 0x956C2F (mode name) and 0x95178F (digitless level names), absent in the host"
+root_cause = "data"
+converter_fix = "give the Onslaught / Air Superiority layers their own catalogue mode names; then retire"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "OPFOR's companion redirects 0x956C2F and 0x95178F (and the 0x9421F0 maps builder) are not ported.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/onslaught.md#ons-server_browser-row_mode_text"
+
+[[site]]
+id = "ons.server_browser.engine_calls"
+address = 0x00956A80
+kind = "engine_call"
+family = "onslaught"
+status = "applied"
+era = "all"
+function = 0x00956A80
+function_size = 903
+function_name = "AddServerRow"
+at_start = true
+dc0 = "confirmed"
+original_note = "n/a"
+patch = "n/a"
+purpose = "Builds the offline server list and queues local starts the way the menus do."
+convention = "AddServerRow / WriteServerRows thiscall(ui, ptr, int; ret 8); ServerRecord ctor 0x5ECF60 / dtor 0x5ED370 thiscall ret; QueueStartRequest 0x956E10 thiscall(ui, req; ret 4); StartRequest ctor 0x75DF60 / dtor 0x75EAB0; string assign 0x4014C0 / 0x425080 (ret 4), dtor 0x401470; event acquire 0x920360, add 0x588910 / 0x588940 (ret 4), queue 0x9299B0 (ret 4), MakeBool 0xF7C600 cdecl"
+preserve = "every host function type matches the ret N found in the exe"
+callers = "host only (fill_server_list, queue_start, send_query_end)"
+gate = "server browser commands; BFBC1 quick match / host / campaign"
+rules = [
+  "MOD-BRWS-1",
+  "MOD-HOST-1",
+  "NET-SB-1",
+]
+code = "crates/opfor-host/src/server_browser.rs:265"
+opfor = "src/dll/server_browser.cpp: same calls"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "A 0xF0-byte server record and a 0x110-byte StartRequest live on the Rust stack; sizes are fixed constants, not checked against the ctor (a static assert against 0x5ECF60 / 0x75DF60 would do).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/onslaught.md#ons-server_browser-engine_calls"
+
+[[site]]
+id = "ons.onslaught_hud.mode_owner"
+address = 0x0092AB10
+kind = "engine_call"
+family = "onslaught"
+status = "applied"
+era = "all"
+function = 0x0092AB10
+function_size = 16
+function_name = "spec_UI_s_mode_owner"
+at_start = true
+dc0 = "confirmed"
+original_note = "n/a"
+patch = "n/a"
+purpose = "Detects an Onslaught match and sends coopRoundTime / coopOldBestRoundTime to the HUD once a second."
+convention = "thiscall(ecx = UI manager) -> owner (plain ret); owner +0x6C = the mode name string {begin, end}"
+preserve = "host fastcall(ui, null): matches"
+callers = "host per UI frame; events through 0x920360 / 0x588910 / 0x588940 / 0x9299B0 / 0xF7C600"
+gate = "per UI frame, only while the mode name is \"onslaught\""
+rules = [
+  "GMD-READ-1",
+  "ONS-END-1",
+  "ONS-MODE-3",
+]
+code = "crates/opfor-host/src/onslaught_hud.rs:100"
+opfor = "src/dll/onslaught_hud.cpp: same"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "The clock starts on the first UI frame that reports onslaught, which may be during loading rather than at round start.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/onslaught.md#ons-onslaught_hud-mode_owner"

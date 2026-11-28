@@ -1,0 +1,605 @@
+# The patch-site table: era menus (spec/engine/module.md MOD-SITE-1; checked by spec/probes/patch_sites.py).
+# Written by round HK0 (2026-11-27) from its audit; edited by hand since. One [[site]] per address the host or the OPFOR module changes, calls or reads.
+
+[[site]]
+id = "era.hooks.mod_switch_gate"
+address = 0x0075FCC9
+length = 2
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = false
+dc0 = "confirmed"
+original = "75 16"
+patch = "EB 23"
+purpose = "Skips the EA sign-in request 0x920C00 (posts message 0x25 when there is no online session) so the game-mod switch runs offline, for every engine mode."
+convention = "mid-function branch (flags from cmp [ui+0xC38D4],0 at 0x75FCC0)"
+preserve = "a pure branch retarget: jne 0x75FCE1 becomes jmp 0x75FCEE, the switch itself; nothing else changes"
+callers = "SetGameMod has 2 callers per DC0: the main-menu dispatcher (changeGameMod, call at 0x77D87A) and the presence-connected handler 0x94E990 (re-apply at 0x94EB3F); a third call from the UI message body 0x964E4A is in a DC0 orphan body"
+gate = "always (OPFOR: ini [patches] vietnam, default 1; spec: the user's Vietnam opt-in)"
+rules = [
+  "MOD-PATCH-1",
+  "ERA-LIC-1",
+  "ERA-NAT-4",
+]
+code = "crates/opfor-host/src/hooks.rs:524"
+opfor = "src/dll/patches.cpp:99-110 PatchVietnamOffline: same bytes, behind [patches] vietnam"
+root_cause = "engine"
+better_hook = "GM2's gate cave (ERA-NAT-4) at 0x75FCC0+15: eras 2 and 3 always pass, era 1 (Vietnam) passes only with the opt-in flag"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "Applied unconditionally: the Vietnam ruling and module.md MOD-PATCH-1 make the era-1 path an opt-in (`[patches] vietnam`); the host has no such key (XB3D0 flagged this).",
+  "BF1943 and BFBC1 ride engine mode 1, so today they need this patch to switch at all; gating it naively would break them - the gate must be era-aware (the GM2 cave).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-mod_switch_gate"
+
+[[site]]
+id = "era.hooks.nam_redeem_event"
+address = 0x0075FE35
+length = 2
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = false
+dc0 = "confirmed"
+original = "75 10"
+patch = "EB 10"
+purpose = "Stops the setter sending `showNamRedeemPopup` (0x929A70) after a switch to engine mode 1, so Vietnam, BF1943 and BFBC1 do not open the Vietnam code-redeem dialog."
+convention = "mid-function branch after cmp ebp,1 at 0x75FE32 (ebp = the new engine mode)"
+preserve = "same target (0x75FE47), only the condition goes: the showNamRedeemPopup send at 0x75FE37-0x75FE42 is never reached; registers and stack unchanged"
+callers = "as SetGameMod (above)"
+gate = "always (OPFOR: ini [patches] vietnam, default 1)"
+rules = [
+  "MOD-PATCH-1",
+  "ERA-LIC-2",
+  "ERA-NAT-5",
+]
+code = "crates/opfor-host/src/hooks.rs:525"
+opfor = "src/dll/patches.cpp:99-110: same bytes, behind [patches] vietnam"
+root_cause = "engine"
+better_hook = "an era-aware branch (GM2 / ERA-N tables): skip the event for eras 2 and 3 (their own value), keep DICE's test for era 1 unless the Vietnam opt-in is set; or drop the event in the 0x929A70 event filter by era"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "ERA-LIC-2 lists the redeem test (kept range 0x75FE32+5) among Vietnam's ownership checks that no patch may touch; this 2-byte write sits inside that kept range and is unconditional.",
+  "The XB3D0 report names hooks.rs:314-315 for this; the code is now hooks.rs:487-488 (same patches).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-nam_redeem_event"
+
+[[site]]
+id = "era.hooks.nam_label_pushes"
+address = 0x0075FDB7
+length = 10
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = false
+dc0 = "confirmed"
+original = "68 74 B2 42 01 68 6C B2 42 01"
+patch = "68 <&LABEL_BUF+8> 68 <&LABEL_BUF> (a host static 9-byte buffer holding the era's 8-char label)"
+purpose = "The gameModChange label that the menus receive for engine mode 1 becomes the active era's label (BFBC2Nam, BFBC2143, BFBC2BC1) from the mode table."
+convention = "mid-function (two pushes of end / begin for the string assign at 0x75FDC5, lea ecx,[esp+0x18] after)"
+preserve = "same instruction count and stack depth, so lea ecx,[esp+0x18] at 0x75FDC1 still points at the local string: yes"
+callers = "as SetGameMod; only the ebp == 1 path reaches it (cmp ebp,1 / jne at 0x75FDB2)"
+gate = "always (the buffer holds BFBC2Nam for Vietnam)"
+rules = [
+  "ERA-NEW-2",
+  "ERA-NAT-5",
+  "MENU-HUD-5",
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/hooks.rs:540"
+opfor = "src/dll/gamemode.cpp (label buffer, MOD-MODE-1): same idea"
+root_cause = "engine"
+better_hook = "GM2's push thunk that pushes DICE's own pointers for era 1 (eras.md:180-185); today the host copy is equivalent for era 1"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "LABEL_BUF is 9 bytes and the end pointer is fixed at +8: a label shorter than 8 characters keeps the trailing bytes (the copy always writes 8 bytes, padded by the mode table), fine today, but the length is not derived from the label.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-nam_label_pushes"
+
+[[site]]
+id = "era.hooks.set_game_mod"
+address = 0x0075FCB0
+length = 8
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x0075FCB0
+function_size = 386
+function_name = "SetGameMod"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 55 8B 6C 24 14"
+patch = "E9 <rel32 to detour_set_game_mod> + 3 x 90; trampoline = the 8 bytes + jmp 0x75FCB8"
+purpose = "Turns the requested menu code into the host's era, refreshes the label / menu-config / tips / HUD-name buffers, and passes the era's engine value (0 or 1) to the original."
+convention = "thiscall(ecx = the main-menu screen, 1 stack arg = mode, ret 4); the detour is fastcall(ecx, edx, i32), which pops 4 too: matches"
+preserve = "the prologue copy holds no relative branch, so the trampoline is safe; ecx passed through"
+callers = "2 per DC0 (main-menu dispatcher changeGameMod at 0x77D87A; presence handler 0x94E990, re-apply at 0x94EB3F) plus the UI message body 0x964E4A (DC0 orphan)"
+gate = "always"
+rules = [
+  "ERA-MOD-1",
+  "ERA-LIC-1",
+  "ERA-NEW-1",
+  "GAME-MODE-6",
+  "MENU-RT-8",
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/hooks.rs:467"
+opfor = "src/dll/gamemode.cpp: hooks the same setter but tells the menu's call (return address 0x77D87F) from a replay; the host does not"
+root_cause = "engine"
+verdict = "fix"
+confidence = "medium"
+issues = [
+  "Resolved (HK1): The argument is read as a menu code for every caller: the presence re-apply (0x94EB3F) and the UI message (0x964E4A) pass the engine value, and engine value 1 maps to Vietnam, so a re-apply during a BF1943 or BFBC1 session would switch the host to Vietnam (OPFOR checked the return address 0x77D87F).",
+  "Menu codes disagree in three places (XBM0 K5: ModeId 2/3, menu_code 3/4, hub layout), so a console menu sending changeGameMod(\"2\") selects BF1943 while its menu_code() answers 3.",
+  "The log line runs on every call, including replays (harmless).",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: the naked entry set_game_mod_entry passes the caller's return address; only the menu's changeGameMod (return 0x77D87F, OPFOR's kMenuSetterReturn) is read as a menu code; a replay (presence re-apply 0x94EB3F, UI message 0x964E4A) carries the engine mod, which keeps an era that rides it and otherwise moves the era to base 0 / 1 (hooks::setter_request); the log line names menu / replay and the caller",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-set_game_mod"
+
+[[site]]
+id = "era.hooks.menu_extern_getter"
+address = 0x0076EC30
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "console"
+function = 0x0076EC30
+function_size = 4415
+function_name = "MenuExternGetter"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC DC 00 00 00"
+patch = "E9 <rel32 to detour_extern_getter> + 1 x 90; trampoline = sub esp,0DCh + jmp 0x76EC36"
+purpose = "Answers the host's extern.opfor* values (installed eras, active era, kit count ...), the console presence value, and the offline stats screens (playerStats, unlockGrid, vehicleGrid, weaponProficiency) with values built through MakeInt / MakeArray."
+convention = "thiscall(ecx = main-menu screen, 1 stack arg = value name, ret 4), returns an APT value handle in eax; detour fastcall(ecx, edx, name) -> u32: matches"
+preserve = "no relative branch in the copy; trampoline safe"
+callers = "0 static callers per DC0 (found by orphan): main-menu vtable 0x142B4E8 slot +0x2C (0x142B514)"
+gate = "always; values only for the host's own names, isPresenceConnected for BF1943 / BFBC1, and stats_screens values when the online stats holder ui+0xC38D4 is null"
+rules = [
+  "APT-LOAD-3",
+  "GAME-AWARD-1",
+  "MENU-EVT-3",
+  "MOD-PERS-1",
+]
+code = "crates/opfor-host/src/hooks.rs:563"
+opfor = "src/dll/gamemode.cpp and stats_screens.cpp: same getter"
+root_cause = "engine"
+better_hook = "keep it as the screen-level part of XBM0's value registry, and add the generic getter 0x95A1B0 and the HUD getter 0x777B30 (missing_hooks)"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "opforActiveMode returns the ModeId discriminant, opforGameMod the menu code: two numberings for one fact (XBM0 K5).",
+  "stats_screens unlockGrid marks every item unlocked, SPECACT kits and promo weapons included (stats_screens.rs:281 comment), against the licence ruling.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-menu_extern_getter"
+
+[[site]]
+id = "era.hooks.parse_game_mod"
+address = 0x008FF330
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x008FF330
+function_size = 49
+function_name = "ParseGameMod"
+at_start = true
+dc0 = "confirmed"
+original = "56 8B 74 24 08 56"
+patch = "E9 <rel32 to detour_parse_game_mod> + 1 x 90"
+purpose = "Meant to pick the engine mod at start-up; in fact it decides the engine mod of every level load."
+convention = "cdecl(const char* level mod string) -> int; detour cdecl: matches"
+preserve = "no relative branch in the copy; trampoline safe"
+callers = "1 per DC0: spec_loading_screen 0x772DD0 (the level's era string, \"VIETNAM\" -> 1)"
+gate = "always; forces the era whenever hub_active is false, which launch.ini mode= always makes so (XBM0 K4)"
+rules = [
+  "ERA-MOD-2",
+  "ERA-MOD-3",
+  "ERA-NEW-1",
+  "ERA-NEW-2",
+  "ERA-OPF-2",
+  "GAME-MODE-6",
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/hooks.rs:588"
+opfor = "src/dll/gamemode.cpp: parses the level string and maps the era tags (PACIFIC -> 1); the host differs"
+root_cause = "n/a"
+verdict = "fix"
+confidence = "high"
+issues = [
+  "Resolved (HK1): Returns the active era's engine value for every level, ignoring the string: a BFBC2 level in a Vietnam / BF1943 / BFBC1 session loads as mode 1 (Vietnam HUD config and icon set on a BFBC2 common bundle) and a Vietnam level in a BFBC2 session as 0 (ERA-OPF-2).",
+  "Resolved (HK1): Calls sync_mode_buffers (and logs) on every level load.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+changed = [
+  "2026-11-28 HK1a: parses the level's own MatchmakingModID (the eastl::string read under levelfix::seh): BC2 0, VIETNAM 1, PACIFIC (BF1943) and BC1 / BFBC1 (BFBC1) on their base (1 today), anything else 0 (ModeId::from_level_tag, hooks::level_era); measured exception: the console eras' converted level-00 descriptions carry the donor's BC2 (15 BFBC1, 4 BF1943), so in a BF1943 / BFBC1 session a BC2 or unknown tag is read as the session's era until the conversions write BC1 / PACIFIC; the mode-1 name buffers are refilled for the level's era only when it changes; one log line per change",
+]
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-parse_game_mod"
+
+[[site]]
+id = "era.hooks.menu_config_pick"
+address = 0x0075AEA1
+length = 22
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "all"
+function = 0x0075AE80
+function_size = 275
+at_start = false
+dc0 = "confirmed"
+original_note = "8B 80 8C 8C 0C 00 83 F8 01 8B 0D A8 4C 9A 01 75 63 68 64 B1 42 01 (22 verified; 4 written at +18)"
+patch = "the push imm32 at 0x75AEB3 becomes &MENU_CONFIG_BUF (a host 32-byte static)"
+purpose = "The mode-1 main-menu configuration name (nam_menuConfig) becomes the era's: Pacific menu music for BF1943, the stock menuConfig for BFBC1."
+convention = "mid-function (mode-1 branch of the main-menu config / music pick)"
+preserve = "operand-only write: yes"
+callers = "1 per DC0: 0x75F880 (called from SetGameMod at 0x75FCFC)"
+gate = "always; only engine mode 1 reads it"
+rules = [
+  "ERA-MOD-1",
+  "ERA-RES-1",
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/hooks.rs:598"
+opfor = "src/dll/gamemode.cpp: same push, marker file gated"
+root_cause = "engine"
+converter_fix = "an era bundle could carry its own nam_menuConfig instance under DICE's name, which removes the patch (XBM5 per-era bundles)"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "OPFOR gated the Pacific music on a marker file (mainmenu-00.fbrb.opfor-pacific-music); the host always redirects, so a missing asset in an era bundle is silent.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-menu_config_pick"
+
+[[site]]
+id = "era.intro_watchdog.intro_list"
+address = 0x019A4CA8
+kind = "scanner"
+family = "era-menus"
+status = "applied"
+era = "console"
+original_note = "n/a (reads: UI +0x82CCC flag, +0x82CC8 index; screen +0x114/+0x118 list, 12-byte entries)"
+patch = "writes UI +0x82CC8 = n + 1 on a forced end (WriteProcessMemory on its own process)"
+purpose = "Detects a stalled intro list and sends skipMovie, then forces the list end."
+convention = "data reads through ReadProcessMemory; the screen pointer is MENU_SELF from the dispatcher"
+preserve = "mirrors 0x760270's end-of-list step (stop movies, index to n + 1, exitIntroState): yes"
+callers = "the engine side: 0x760270 runs every frame from the main-menu update 0x764790 (vtable 0x142B4E8 slot +0x18, this = the main-menu screen)"
+gate = "console eras (BF1943, BFBC1)"
+rules = [
+  "MENU-RT-8",
+]
+code = "crates/opfor-host/src/intro_watchdog.rs:156"
+opfor = "absent"
+root_cause = "data"
+converter_fix = "the console menu staging (XBM5 / XBM6) should give the root an intro list whose movies exist on PC"
+better_hook = "a pointer walk instead of MENU_SELF: ui = [0x19A4CA8]; screen = [ui + 0x82B24] (the main-menu screen, 0x1D50 bytes, built by 0x783560 from 0x951D30, deleted by 0x909710 which nulls the field), check [screen] == 0x142B4E8; list = eastl vector at screen + 0x114 (begin) / + 0x118 (end), entries 12 bytes (0x760310 reads entry word 0 as the movie for 0x75FE70); index = dword ui + 0x82CC8, flag = byte ui + 0x82CCC (set by the legalDone case)"
+verdict = "replace"
+confidence = "high"
+issues = [
+  "MENU_SELF can be stale or another screen; the walk above is exact and needs no capture.",
+  "When the list is unreadable the count is u32::MAX - 1, so the done test (index > count) never fires and only the Force path (which then refuses) ends it.",
+]
+added = "2026-11-27 2c46139"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-intro_watchdog-intro_list"
+
+[[site]]
+id = "era.era_ui.ingame_fscommand_dispatcher"
+address = 0x00753540
+length = 9
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "console"
+function = 0x00753540
+function_size = 123
+function_name = "UI_command_generic"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 0C 53 55 8B 6C 24 18"
+patch = "E9 <rel32 to detour_ingame_fscommand> + 4 x 90"
+purpose = "Meant to shim the console HUD's removed FSCommands (list protocol, clearDeathMessages -> clearServerMessages, setActiveAwardInRound, BF1943 legacy) and track the pause menu for the cursor."
+convention = "thiscall(ecx = screen, name, args; ret 8) - the body ignores ecx and forwards ids other than 0 and 0xF to the shared handler 0x95E680; detour fastcall(ecx, edx, name, args): matches"
+preserve = "copy ends on a boundary, no relative branch; trampoline safe"
+callers = "0 static callers per DC0; the only reference is vtable slot 0x142B240 = vtable 0x142B210 slot +0x30 (constructed at 0x75F629 / 0x764635): the loading screen (MENU-RT-7)"
+gate = "era: bf1943 + bfbc1 (installed only when the launch era is one of them)"
+rules = [
+  "MENU-EVT-1",
+  "MENU-RT-7",
+]
+code = "crates/opfor-host/src/era_ui.rs:307"
+opfor = "absent"
+root_cause = "engine"
+converter_fix = "MC0: rename / remove at conversion (clearDeathMessages etc.) where the movie can be rewritten"
+better_hook = "the HUD command handler 0x7764F0 (HUD vtable 0x142B7A0 slot +0x30 = 0x142B7D0; prologue 81 EC B4 00 00 00, thiscall ret 8; DC0 has no function there (not defined), so define it in DC0 first), or better the menu callback 0xFA5380 (pointer 0x1BEAAF8) as XBM0's one registry"
+verdict = "move"
+confidence = "high"
+issues = [
+  "Wrong handler (XBM0 K6): 0x753540 is the loading screen's; in-game HUD commands go to 0x7764F0, so none of the shims run in a match.",
+  "INGAME_MENU_OPEN (pauseGame / enterMenu) is therefore never set, so the WM_SETCURSOR cursor logic in dx_overlay never sees the pause menu.",
+  "The module doc says vtable 0x142B228 slot +0x18; the slot address 0x142B240 is right but the vtable starts at 0x142B210 (slot +0x30, the same command slot as the main menu and the HUD).",
+]
+added = "2026-11-27 0838b42"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-era_ui-ingame_fscommand_dispatcher"
+
+[[site]]
+id = "era.era_names.hud_push"
+address = 0x007584AD
+length = 5
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "console"
+function = 0x00758480
+function_size = 268
+at_start = false
+dc0 = "confirmed"
+original = "68 40 B0 42 01"
+patch = "68 <&HUD_NAME> (host 64-byte static)"
+purpose = "BFBC1 (riding engine mode 1) loads its HUD config under the stock name its content holds."
+convention = "mid-function (push of the mode-1 HUD config name before push \"/\" and the path join 0xF7A310)"
+preserve = "operand-only, verified first: yes"
+callers = "0 static callers per DC0 (vtable / indirect)"
+gate = "always; the buffer holds nam_hudConfig for Vietnam and BF1943, hudConfig for BFBC1"
+rules = [
+  "ERA-NEW-1",
+  "ERA-NEW-2",
+  "ERA-RES-1",
+]
+code = "crates/opfor-host/src/era_names.rs:72"
+opfor = "absent (CA0 leftover)"
+root_cause = "data"
+converter_fix = "the BFBC1 HUD conversion could publish its config as nam_hudConfig (or the era-name thunk of ERA-SITE-2 takes over); then retire"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-27 c85202f (CA0 leftovers)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-era_names-hud_push"
+
+[[site]]
+id = "era.era_names.icons_load"
+address = 0x00775D1F
+length = 11
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "console"
+dc0 = "none"
+original_note = "A1 7C A2 50 01 8B 0D 78 A2 50 01 (with cmp [ebp+0xC8C8C],1 at 0x775D16 verified)"
+patch = "A1 <&ICON_PTRS+4> 8B 0D <&ICON_PTRS> (the loads read host pointers to the era's icon set / data names)"
+purpose = "BFBC1 on engine mode 1 loads the minimap icon set its content holds."
+convention = "mid-function: eax = icon data name, ecx = icon set name, then push eax / push ecx / call 0xF9C9E0"
+preserve = "same lengths, same registers, same order (set in ecx, data in eax): yes"
+callers = "unknown: 0x775D16-0x775D2A is in the DC0-not defined region 0x775BFF-0x776435 (the HUD; minimap init from 0x775F47 per XB3D0)"
+gate = "always; Vietnam / BF1943 get DICE's names, BFBC1 the stock icons0 / icons_data"
+rules = [
+  "ERA-NEW-1",
+  "ERA-NEW-2",
+  "ERA-RES-1",
+  "ERA-MOD-1",
+]
+code = "crates/opfor-host/src/era_names.rs:83"
+opfor = "absent"
+root_cause = "data"
+converter_fix = "publish the BFBC1 icon set under the mode-1 names, or the ERA-SITE name thunk; then retire"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "The containing function is not defined in DC0 (region 0x775BFF-0x776435): no caller or convention proof.",
+]
+added = "2026-11-27 c85202f"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-era_names-icons_load"
+
+[[site]]
+id = "era.pacific.tips_sites"
+address = 0x00751BC9
+addresses = [0x00751BC9, 0x007776F1]
+length = 5
+kind = "byte_patch"
+family = "era-menus"
+status = "applied"
+era = "console"
+function = 0x00751BA0
+function_size = 262
+at_start = false
+dc0 = "confirmed"
+original = "B8 CC AD 42 01"
+patch = "A1 <&TIPS_NAME_PTR> (mov eax, [host pointer to the era's tips name])"
+purpose = "The death and loading screens' game tips come from the era's tips asset on engine mode 1."
+convention = "mid-function: cmp [esi+0xC8C8C],1 / mov eax,nam_tips / je / mov eax,stock_tips / push eax"
+preserve = "mov does not touch flags, so the je after it still sees the cmp: yes"
+callers = "0x751BA0 (the death screen's tips) and 0x7774A0 (loading screen tips) both have 0 static callers per DC0 (0x7774A0 found by orphan)"
+gate = "always; the pointer is DICE's nam_GameTips for Vietnam, pacific_GameTips for BF1943, stock GameTips for BFBC1"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/pacific.rs:323"
+opfor = "src/dll/gamemode.cpp: same sites, behind a marker file"
+root_cause = "data"
+converter_fix = "the WW2 and BFBC1 bundles could carry their tips as nam_GameTips (era-isolated), which retires the patch"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Unlike OPFOR there is no marker check, so an era whose tips asset is missing gets a silent empty tips path.",
+]
+code_literal = false
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-tips_sites"
+
+[[site]]
+id = "era.pacific.map_overlay_start"
+address = 0x00921CF7
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "dev"
+function = 0x00921680
+function_size = 4937
+at_start = false
+dc0 = "confirmed"
+original = "8B 0D A8 4C 9A 01"
+patch = "E9 <rel32 to a stub> + 1 x 90; stub: pushfd / pushad / save FPU (fxsave, 16-aligned) / call should_hide_map_overlay / restore / test al / popad / popfd / jmp 0x921E29 when set, else the trampoline"
+purpose = "Skips the minimap's second quad (the combat-area overlay) on Pacific levels."
+convention = "mid-function in the minimap draw (esi = minimap, edi = packet, ebx live)"
+preserve = "all registers, flags and FPU/SSE state saved; the skipped range 0x921CF7-0x921E28 is stack-balanced (every push feeds a thiscall) and 0x921E29 re-derives edi before use: yes"
+callers = "1 per DC0: 0x94F4E0"
+gate = "era: bf1943 (pacific_active), every level of the session (OPFOR: [debug] map_overlay_bypass=1)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/pacific.rs:338"
+opfor = "src/dll/gamemode.cpp: same skip, ini-gated"
+root_cause = "data"
+converter_fix = "the WW2 level converter should emit a proper combat-area overlay (or none in the minimap description); then retire"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Gated on the session era, not the level: a non-Pacific level hosted in a BF1943 session also loses its overlay.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-map_overlay_start"
+
+[[site]]
+id = "era.pacific.map_image_start"
+address = 0x00921CDB
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "dev"
+function = 0x00921680
+function_size = 4937
+at_start = false
+dc0 = "confirmed"
+original = "8B 0D A8 4C 9A 01"
+patch = "E9 <rel32 to a stub> + 1 x 90; stub saves all state, calls configure_wake_map_image(packet = edi, minimap = esi), restores, then the trampoline"
+purpose = "Binds a host-built shader state for Systems/UI/Shaders/PacificMinimap_Wake to the minimap image packet (+0xC4) for the Wake ocean."
+convention = "mid-function before the image packet's submit (push edi / push 1 / 0xF7A5A0 / 0xF7C070 / 0xFA0660)"
+preserve = "full register / flag / FPU save; argument order (edi first, esi second as cdecl) correct"
+callers = "as above"
+gate = "era: bf1943 (OPFOR: [debug] map_ocean=1)"
+rules = [
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/pacific.rs:373"
+opfor = "src/dll/gamemode.cpp: same"
+root_cause = "data"
+converter_fix = "the WW2 converter could give the Wake minimap texture / UI material that already carries the ocean look; then retire"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "The shader state is created once and cached by (renderer, manager) address and never released; after a device re-create at the same address (changeResolution) the cached state may be stale.",
+  "Looks up shader manager vtable slot 7 and renderer slot 8 by index with no type check.",
+]
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-map_image_start"
+
+[[site]]
+id = "era.pacific.play_ui_sound"
+address = 0x00F909C0
+length = 6
+kind = "detour"
+family = "era-menus"
+status = "applied"
+era = "bf1943"
+function = 0x00F909C0
+function_size = 313
+function_name = "spec_argument_to_the_sound"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 18 53 33 DB"
+patch = "E9 <rel32 to detour_play_ui_sound> + 1 x 90"
+purpose = "Swaps BFBC2's award sounds for BF1943's stings (dog tag, unlock, trophies)."
+convention = "thiscall(ecx = UI sound owner, String* name, bool music; ret 8); detour fastcall(ecx, edx, ptr, i32): matches"
+preserve = "no relative branch in the copy; the replacement String is an engine-heap string made once with 0x4014C0 and never freed (the callee only reads it)"
+callers = "4 per DC0"
+gate = "era: bf1943 (pacific_active) for non-music sounds"
+rules = [
+  "MENU-HUD-4",
+  "MENU-RT-6",
+  "MOD-MODE-1",
+  "PERS-WW2-4",
+]
+code = "crates/opfor-host/src/pacific.rs:403"
+opfor = "src/dll/gamemode.cpp: same, marker gated"
+root_cause = "data"
+converter_fix = "the WW2 award data (Pacific career) could name the stings directly; then retire"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-play_ui_sound"
+
+[[site]]
+id = "era.pacific.hud_rank_slot"
+address = 0x0142B774
+length = 4
+kind = "vtable_slot"
+family = "era-menus"
+status = "applied"
+era = "all"
+holds = 0x0073EB90
+original_note = "90 EB 73 00 (= 0x0073EB90)"
+patch = "<a 30-byte stub address>"
+purpose = "The HUD rank-up call plays BF1943's rank sting."
+convention = "vtable 0x142B764 slot 4 (vtable set at 0x782EB2 / 0x783E01); 0x73EB90 is thiscall with 6 stack args (ret 0x18), arg 4 = String* sound (read as begin / end at 0x73EC41)"
+preserve = "the stub keeps ecx, replaces [esp+0x10] (arg 4) with the sting String*, jumps through HUD_RANK_ORIG; only eax / edx clobbered at entry (scratch): yes"
+callers = "0 static callers per DC0 (orphan, reached through the vtable)"
+gate = "installed only if the PlayUiSound hook went in and the slot holds 0x73EB90 with its bytes; active on bf1943"
+rules = [
+  "MENU-HUD-4",
+  "MOD-CNT-1",
+  "MOD-MODE-1",
+]
+code = "crates/opfor-host/src/pacific.rs:411"
+opfor = "src/dll/gamemode.cpp: same slot"
+root_cause = "data"
+converter_fix = "as play_ui_sound"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
+audited = "2026-11-27 HK0"
+trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-hud_rank_slot"

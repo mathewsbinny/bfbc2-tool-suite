@@ -41,6 +41,13 @@ landed on `main`.
 
 ### Added
 
+- **The patch-site table** (round HK0; spec MOD-SITE-1 - 4, MOD-FIX-2, MOD-BFO-1): `spec/engine/patch_sites/*.toml`,
+  one record per site where battlefield-opfor's host or Project OPFOR's module changes BFBC2Game.exe build 795745
+  (471 records: address, DC0's containing function, original bytes, patch, convention, gate, owning rules, code
+  location, root cause, audit verdict, trail link). `spec/probes/patch_sites.py --check` checks the table, and with
+  the executable, DC0's index or `--bfo <checkout>` the bytes and import slots, the function boundaries and the
+  host's code locations; `--rust <file>` emits the applied sites as a Rust table. Quick tiers `spec-patch-sites`
+  and `patch-sites-tool` (`tests/test_patch_sites.py`, synthetic input).
 - An MIT-only build: `bfbc2.exe` (bc2-cli) and the Rust module (bc2-py) built with `--no-default-features` link no
   `bc2-xma`, the LGPL-2.1-or-later XMA2 decoder; in that build EA-XMA streams do not decode. The checks workflow's
   `mit-only` job proves it with `cargo tree` on every push.
