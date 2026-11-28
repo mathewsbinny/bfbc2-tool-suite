@@ -558,7 +558,9 @@
   },
   {
    "callers": "tests 3",
-   "embedded_by": [],
+   "embedded_by": [
+    "rust/bc2-cli/src/navtools/navboundary.rs"
+   ],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 317,
@@ -694,7 +696,9 @@
   },
   {
    "callers": "navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8",
-   "embedded_by": [],
+   "embedded_by": [
+    "rust/bc2-cli/src/navtools/navsample.rs"
+   ],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 278,
@@ -754,7 +758,9 @@
   },
   {
    "callers": "navdomains; tests 4",
-   "embedded_by": [],
+   "embedded_by": [
+    "rust/bc2-cli/src/navtools/navwater_mesh.rs"
+   ],
    "folder": "bfbc2-auto-navkit",
    "kind": "tool entry point",
    "lines": 884,
@@ -874,11 +880,11 @@
    "folder": "bfbc2-automated-map-and-bot-test-harness",
    "kind": "tool entry point",
    "lines": 371,
-   "note": "Rust answers everything but run (NumPy draws, NavKit builds)",
+   "note": "PX1: run is Rust too (hrun: NumPy draws by value, the tests, the level checks); the Python stays the reference a run the Rust refuses is handed to, and its tests call it",
    "path": "bfbc2-automated-map-and-bot-test-harness/harness.py",
-   "retiring": "PR1b-2, Tests in Rust",
-   "rust": "bfbc2 harness (bc2-cli harness: cli, runs)",
-   "status": "partly"
+   "retiring": "PX4",
+   "rust": "bfbc2 harness (bc2-cli harness: cli, runs, hrun)",
+   "status": "twin"
   },
   {
    "callers": "harness.py; tests 3",
@@ -888,9 +894,9 @@
    "lines": 3,
    "note": "the package of the harness's library (its modules' rows below)",
    "path": "bfbc2-automated-map-and-bot-test-harness/testharness/__init__.py",
-   "retiring": "PR1b-2",
+   "retiring": "PX4",
    "rust": "",
-   "status": "partly"
+   "status": "twin"
   },
   {
    "callers": "harness.py; tests 3",
@@ -898,11 +904,11 @@
    "folder": "bfbc2-automated-map-and-bot-test-harness",
    "kind": "library",
    "lines": 369,
-   "note": "reachability pair bits and the ground cell index in Rust; the test kinds Python",
+   "note": "PX1: every test kind in Rust (harness::checks, nprand for the seeded draws); the Python is the run hand-off and the tests' library",
    "path": "bfbc2-automated-map-and-bot-test-harness/testharness/checks.py",
-   "retiring": "PR1b-2",
-   "rust": "bc2_harness::graph (pair bits, cell index)",
-   "status": "partly"
+   "retiring": "PX4",
+   "rust": "bc2-cli harness::checks; bc2_harness::graph",
+   "status": "twin"
   },
   {
    "callers": "harness.py, checks, levelinfo; tests 2",
@@ -910,11 +916,11 @@
    "folder": "bfbc2-automated-map-and-bot-test-harness",
    "kind": "library",
    "lines": 179,
-   "note": "which level points are infantry points",
+   "note": "PX1: which level points are infantry points, in Rust",
    "path": "bfbc2-automated-map-and-bot-test-harness/testharness/classify.py",
-   "retiring": "PR1b-2",
-   "rust": "",
-   "status": "live"
+   "retiring": "PX4",
+   "rust": "bc2-cli harness::levelinfo (Ground, classes)",
+   "status": "twin"
   },
   {
    "callers": "harness.py, checks, levelchecks, runs; tests 2",
@@ -934,11 +940,11 @@
    "folder": "bfbc2-automated-map-and-bot-test-harness",
    "kind": "library",
    "lines": 115,
-   "note": "a level's AI-readiness checks from files",
+   "note": "PX1: a level's AI-readiness checks from files, in Rust",
    "path": "bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py",
-   "retiring": "PR1b-2",
-   "rust": "",
-   "status": "live"
+   "retiring": "PX4",
+   "rust": "bc2-cli harness::checks (level_checks)",
+   "status": "twin"
   },
   {
    "callers": "harness.py; tests 3",
@@ -946,11 +952,11 @@
    "folder": "bfbc2-automated-map-and-bot-test-harness",
    "kind": "library",
    "lines": 342,
-   "note": "what the harness reads about a level (points, AI layer, load set)",
+   "note": "PX1: what the harness reads about a level (points, AI layer, load set), in Rust",
    "path": "bfbc2-automated-map-and-bot-test-harness/testharness/levelinfo.py",
-   "retiring": "PR1b-2",
-   "rust": "",
-   "status": "live"
+   "retiring": "PX4",
+   "rust": "bc2-cli harness::levelinfo",
+   "status": "twin"
   },
   {
    "callers": "harness.py; tests 2",
@@ -4059,7 +4065,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 934,
+   "lines": 936,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "stays",
@@ -4797,7 +4803,7 @@
  "totals": {
   "all": {
    "files": 394,
-   "lines": 115711
+   "lines": 115713
   },
   "by_folder": {
    "(root)": {
@@ -4836,13 +4842,13 @@
    "bfbc2-automated-map-and-bot-test-harness": {
     "files": 15,
     "lines": 3835,
-    "live": 636,
-    "partly": 743,
+    "live": 0,
+    "partly": 0,
     "ported": 40,
     "retired-pending": 0,
     "stays": 0,
     "test": 1308,
-    "twin": 1108
+    "twin": 2487
    },
    "bfbc2-bf1943-import": {
     "files": 27,
@@ -5011,12 +5017,12 @@
    },
    "rust": {
     "files": 39,
-    "lines": 7918,
+    "lines": 7920,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7651,
+    "stays": 7653,
     "test": 267,
     "twin": 0
    },
@@ -5056,12 +5062,12 @@
   },
   "by_status": {
    "live": {
-    "files": 14,
-    "lines": 3700
+    "files": 11,
+    "lines": 3064
    },
    "partly": {
-    "files": 17,
-    "lines": 12882
+    "files": 14,
+    "lines": 12139
    },
    "ported": {
     "files": 23,
@@ -5073,15 +5079,15 @@
    },
    "stays": {
     "files": 82,
-    "lines": 17853
+    "lines": 17855
    },
    "test": {
     "files": 193,
     "lines": 53204
    },
    "twin": {
-    "files": 62,
-    "lines": 24732
+    "files": 68,
+    "lines": 26111
    }
   }
  }

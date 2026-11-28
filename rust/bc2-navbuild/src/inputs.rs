@@ -808,7 +808,7 @@ pub fn level_terrain(root: &str, lv: &str, tool: ToolRun<'_>) -> Res<Option<bc2_
 }
 
 /// `level.water_of(root, lv)` as `navregress.level_water` takes it: (vertices, triangles), or `None` (no water).
-fn level_water(root: &str, lv: &str, tool: ToolRun<'_>) -> Res<Option<WaterMesh>> {
+pub fn level_water(root: &str, lv: &str, tool: ToolRun<'_>) -> Res<Option<WaterMesh>> {
     let name = heightfield_of(root, lv, &mut |_| Ok(()), tool)?.to_lowercase();
     let dest = join(root, &["work", "levels", lv, "terrain"])?;
     let mut mesh = None;

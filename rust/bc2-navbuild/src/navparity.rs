@@ -198,6 +198,29 @@ fn ref_guids(body: &str) -> Vec<&str> {
 /// patrol waypoints, one per (kind, x and z to 0.1 m). `None`: left to the reference.
 #[must_use]
 pub fn order_points(x: &str) -> Option<Vec<Point>> {
+    Some(order_points_named(x)?.into_iter().map(|(k, _n, p)| (k, p)).collect())
+}
+
+/// `re.search(r'<field name="Name">([^<]*)</field>', body)`'s text, or `''`.
+fn order_name(body: &str) -> String {
+    const OPEN: &str = "<field name=\"Name\">";
+    let mut from = 0;
+    while let Some(p) = body.get(from..).and_then(|r| r.find(OPEN)) {
+        let s = from + p + OPEN.len();
+        let rest = body.get(s..).unwrap_or("");
+        let end = rest.find('<').unwrap_or(rest.len());
+        if rest.get(end..).is_some_and(|r| r.starts_with("</field>")) {
+            return rest.get(..end).unwrap_or("").to_owned();
+        }
+        from = from + p + 1;
+    }
+    String::new()
+}
+
+/// [`order_points`] with each order's `Name` (the waypoints carry their patrol order's): `ordercheck.order_points`'
+/// (kind, name, position) entries, for the harness (round PX1).
+#[must_use]
+pub fn order_points_named(x: &str) -> Option<Vec<(String, String, [f64; 3])>> {
     let mut order: Vec<String> = Vec::new();
     let mut inst: HashMap<String, (&str, &str)> = HashMap::new();
     for (typ, guid, body) in bc2_formats::xmlinst::instances(x, None)? {
@@ -207,7 +230,7 @@ pub fn order_points(x: &str) -> Option<Vec<Point>> {
         }
         inst.insert(g, (typ, body));
     }
-    let mut pts: Vec<Point> = Vec::new();
+    let mut pts: Vec<(String, String, [f64; 3])> = Vec::new();
     for g0 in &order {
         let (typ, body) = inst[g0];
         let short = typ.rsplit('.').next().unwrap_or("");
@@ -217,8 +240,9 @@ pub fn order_points(x: &str) -> Option<Vec<Point>> {
         ) {
             continue;
         }
+        let name = order_name(body);
         if let Some(p) = pos(body)? {
-            pts.push((short.replace("EntityData", ""), p));
+            pts.push((short.replace("EntityData", ""), name.clone(), p));
         }
         if short == "PatrolOrderEntityData" {
             for r in ref_guids(body) {
@@ -230,7 +254,7 @@ pub fn order_points(x: &str) -> Option<Vec<Point>> {
                     }
                     seen.insert(g.clone());
                     if let Some(q) = pos(b)? {
-                        pts.push(("PatrolWaypoint".to_owned(), q));
+                        pts.push(("PatrolWaypoint".to_owned(), name.clone(), q));
                     }
                     g = match bc2_formats::xmlinst::field_ref(b, "Next")? {
                         Some(n) if !n.is_empty() && is_guid(n) => n.to_lowercase(),
@@ -247,9 +271,9 @@ pub fn order_points(x: &str) -> Option<Vec<Point>> {
     };
     let mut seen: HashSet<(String, u64, u64)> = HashSet::new();
     let mut out = Vec::new();
-    for (k, p) in pts {
+    for (k, n, p) in pts {
         if seen.insert((k.clone(), key(p[0]), key(p[2]))) {
-            out.push((k, p));
+            out.push((k, n, p));
         }
     }
     Some(out)

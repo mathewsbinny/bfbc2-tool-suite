@@ -1,6 +1,6 @@
 //! `bfbc2 harness show|compare|list|import-log|ingame ...`: the map and bot test harness's command line
-//! (`harness.py`). `run` tests path data (NumPy's seeded draws, NavKit's measures and builds in Python) and is handed
-//! to the Python; the harness never starts the game in any command. Its stdout is line-buffered
+//! (`harness.py`). `run` (round PX1: `hrun`) tests path data offline and hands the command line to the Python only
+//! where the Python would record an error; the harness never starts the game in any command. Its stdout is line-buffered
 //! (`sys.stdout.reconfigure(line_buffering=True)`): each line leaves as it is printed.
 
 #![allow(
@@ -38,7 +38,7 @@ fn value_error(msg: impl Into<String>) -> Fail {
 }
 
 /// `opt(args, k)`.
-fn opt<'a>(args: &'a [String], k: &str) -> PyResult<Option<&'a str>> {
+pub(super) fn opt<'a>(args: &'a [String], k: &str) -> PyResult<Option<&'a str>> {
     match args.iter().position(|a| a == k) {
         None => Ok(None),
         Some(i) => args
@@ -49,7 +49,7 @@ fn opt<'a>(args: &'a [String], k: &str) -> PyResult<Option<&'a str>> {
 }
 
 /// `positional(args)`.
-fn positional(args: &[String]) -> Vec<&str> {
+pub(super) fn positional(args: &[String]) -> Vec<&str> {
     let mut out = Vec::new();
     let mut skip = false;
     for a in args {
@@ -461,7 +461,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         return Ok(0);
     };
     match cmd.as_str() {
-        "run" => Err(Fail::Python),
+        "run" => super::hrun::cmd_run(py, rest),
         "show" => cmd_show(py, rest),
         "compare" => cmd_compare(py, rest),
         "list" => cmd_list(py, rest),

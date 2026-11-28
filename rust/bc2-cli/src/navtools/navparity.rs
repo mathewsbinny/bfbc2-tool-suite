@@ -27,11 +27,7 @@ use bc2_navbuild::pyjson::Value as NValue;
 
 const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navparity.py");
 
-pub const LEVELS: [&str; 13] = [
-    "sp_01", "sp_02", "sp_03", "sp_04", "sp_003_b", "sp_004_b", "sp_005", "sp_005_b", "sp_006", "sp_007", "sp_008",
-    "sp_008_b", "sp_009",
-];
-pub const ONSLAUGHT: [&str; 2] = ["ons_mp_002", "ons_mp_004"];
+pub use crate::navshared::parityrow::{LEVELS, ONSLAUGHT};
 
 /// (key, heading, decimals: None for `'{}'`)
 const COLUMNS: [(&str, &str, Option<usize>); 23] = [
@@ -367,98 +363,10 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     Ok(0)
 }
 
-/// `navparity.level_xml(root, lv)`: the converted level partition (`None`: the Python raises its error).
-fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
-    let d = pyos::join(root, &["work", "levels", lv, "dist", "levels"])?;
-    let Ok(names) = pyos::listdir(&d) else {
-        return Ok(None);
-    };
-    let want = format!("{lv}.xml");
-    for f in names {
-        if f.to_lowercase() == want {
-            return Ok(Some(pyos::join2(&d, &f)?));
-        }
-    }
-    Ok(None)
-}
-
-/// `navparity.terrain_bounds(root, lv)`: (minX, minZ, maxX, maxZ) of the level's height field, or None; `Err`: a
-/// height field that does not read (the Python raises).
-fn terrain_bounds(root: &str, lv: &str) -> PyResult<Option<[f64; 4]>> {
-    let d = pyos::join(root, &["work", "levels", lv, "terrain"])?;
-    for (r, _dirs, files) in pyos::walk(&d)? {
-        for f in files {
-            if f.to_lowercase().ends_with(".heightfield-000.res") {
-                let data = pyos::read(&pyos::join2(&r, &f)?)?;
-                let hf = bc2_formats::terrain::parse(&data).map_err(|_| Fail::Python)?;
-                return Ok(Some([
-                    f64::from(hf.min[0]),
-                    f64::from(hf.min[2]),
-                    f64::from(hf.max[0]),
-                    f64::from(hf.max[2]),
-                ]));
-            }
-        }
-    }
-    Ok(None)
-}
-
 /// `navparity.run_level(root, lv, candidate, print)`: the row (`bc2_navbuild`'s JSON values) and its log line.
 fn run_level(py: &mut Py, root: &str, lv: &str, candidate: &str) -> PyResult<Vec<(String, NValue)>> {
-    use bc2_navbuild::navparity;
-    let installed = pyos::join(
-        root,
-        &[
-            "game",
-            "Output",
-            "win32",
-            "ai",
-            "levels",
-            lv,
-            "infantry",
-            "pathdata.hpd",
-        ],
-    )?;
-    let reference = super::pycommon::original_file(&installed)?.ok_or(Fail::Python)?;
-    let xml = level_xml(root, lv)?.ok_or(Fail::Python)?;
     let t = std::time::Instant::now();
-    let clip = terrain_bounds(root, lv)?;
-    let samples = [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")]
-        .iter()
-        .map(|n| pyos::join(root, &["work", "navsample", n]))
-        .collect::<PyResult<Vec<String>>>()?
-        .into_iter()
-        .find(|p| pyos::isfile(p));
-    let samples = match samples {
-        Some(p) => Some(
-            bc2_navbuild::walk::Samples::load(std::path::Path::new(&p))
-                .map_err(|_| Fail::Python)?
-                .0,
-        ),
-        None => None,
-    };
-    let (rb, cb) = (pyos::read(&reference)?, pyos::read(candidate)?);
-    let rf = bc2_formats::hpd::parse(&rb).map_err(|_| Fail::Python)?;
-    let cf = bc2_formats::hpd::parse(&cb).map_err(|_| Fail::Python)?;
-    let points = navparity::order_points(&navparity::universal_text(&pyos::read(&xml)?)).ok_or(Fail::Python)?;
-    let measured = navparity::level_row(&navparity::LevelInputs {
-        reference: &rf,
-        candidate: &cf,
-        points: &points,
-        clip,
-        samples: samples.as_ref(),
-    })
-    .ok_or(Fail::Python)?;
-    let mut row: Vec<(String, NValue)> = vec![
-        ("level".to_owned(), NValue::Str(lv.to_owned())),
-        ("candidate".to_owned(), NValue::Str(candidate.to_owned())),
-        ("candidate_sha1".to_owned(), NValue::Str(pyos::sha1_hex(&cb))),
-        (
-            "reference_clip".to_owned(),
-            clip.map_or(NValue::Null, |c| NValue::floats(&c)),
-        ),
-    ];
-    row.extend(measured);
+    let row = crate::navshared::parityrow::row(root, lv, candidate)?;
     let f = |k: &str| -> PyResult<f64> {
         row.iter()
             .find(|(n, _)| n == k)

@@ -24,21 +24,21 @@ rounds NK4 and NK5.
 
 | Status | Files | Lines |
 |---|---:|---:|
-| live | 14 | 3,700 |
-| partly | 17 | 12,882 |
-| twin | 62 | 24,732 |
+| live | 11 | 3,064 |
+| partly | 14 | 12,139 |
+| twin | 68 | 26,111 |
 | ported | 23 | 3,030 |
 | retired-pending | 3 | 310 |
-| stays | 82 | 17,853 |
+| stays | 82 | 17,855 |
 | test | 193 | 53,204 |
-| **all** | **394** | **115,711** |
+| **all** | **394** | **115,713** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `(root)` | 2 | 1,445 | 56 |  |  |  |  |  | 1,389 |
 | `bfbc2-anim-tools` | 8 | 2,717 |  | 1,027 |  | 106 |  |  | 1,584 |
 | `bfbc2-auto-navkit` | 56 | 14,877 | 479 | 3,713 | 4,937 | 273 |  |  | 5,475 |
-| `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,835 | 636 | 743 | 1,108 | 40 |  |  | 1,308 |
+| `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,835 |  |  | 2,487 | 40 |  |  | 1,308 |
 | `bfbc2-bf1943-import` | 27 | 10,328 | 99 | 1,540 | 3,273 | 196 |  |  | 5,220 |
 | `bfbc2-console-convert` | 24 | 6,498 |  | 1,817 | 1,209 | 36 |  |  | 3,436 |
 | `bfbc2-console-readers` | 6 | 1,805 |  |  | 835 |  |  |  | 970 |
@@ -54,7 +54,7 @@ rounds NK4 and NK5.
 | `bfbc2-stockmp-ai` | 11 | 3,481 |  |  | 2,365 | 38 |  |  | 1,078 |
 | `core` | 76 | 20,444 | 773 |  | 2,430 | 1,909 |  |  | 15,332 |
 | `design` | 1 | 53 |  |  |  |  |  | 53 |  |
-| `rust` | 39 | 7,918 |  |  |  |  |  | 7,651 | 267 |
+| `rust` | 39 | 7,920 |  |  |  |  |  | 7,653 | 267 |
 | `spec` | 23 | 8,400 |  |  |  |  |  | 8,400 |  |
 | `tests` | 30 | 7,759 |  |  |  |  |  |  | 7,759 |
 | `tools` | 5 | 812 |  |  |  |  |  | 812 |  |
@@ -105,15 +105,15 @@ Lines by status in the folder table.
 | `bfbc2-auto-navkit/tools/kymesh.py` | 320 | library | twin | bc2_navbuild / bc2_formats kymesh (kymesh_parse, write) | navkit.py, navdetail, hpdtool, detailed, hpdcheck; tests 10 | NK5 | parse_mesh_reference kept "for good" as the format reference (E3o); write_mesh_reference for refused objects |
 | `bfbc2-auto-navkit/tools/ladders.py` | 51 | tool entry point | twin | bfbc2 ladders (bc2-cli navkit::ladders); embedded | navkit.py, navregress, navwalk; tests 3 | NK5 | the command line is Rust; extract() feeds navwalk's ladder re-floods |
 | `bfbc2-auto-navkit/tools/levelobjects.py` | 221 | tool entry point | twin | bfbc2 levelobjects; bc2_scene::collision (navkit_level_scan); embedded | navkit.py, navregress, navsample_offline, navwalk, ladders; tests 5 | NK5 | the command line and the scan are Rust; the Python walk stays as fallback where the core refuses |
-| `bfbc2-auto-navkit/tools/navboundary.py` | 317 | tool entry point | twin | bfbc2 navboundary (bc2-cli navtools::navboundary); bc2_navbuild::boundary | tests 3 | PX4 | PX1: the command line is Rust - the CSVs, summary.json and printed lines the Python's byte for byte, the maps raster PNGs; diagnose() stays for its tests |
+| `bfbc2-auto-navkit/tools/navboundary.py` | 317 | tool entry point | twin | bfbc2 navboundary (bc2-cli navtools::navboundary); bc2_navbuild::boundary; embedded | tests 3 | PX4 | PX1: the command line is Rust - the CSVs, summary.json and printed lines the Python's byte for byte, the maps raster PNGs; diagnose() stays for its tests |
 | `bfbc2-auto-navkit/tools/navcompare.py` | 86 | tool entry point | twin | bfbc2 navcompare (bc2-cli navkit::navcompare); embedded | navkit.py, navparity; tests 3 | NK5 | the command line is Rust; compare() is a library of navparity |
 | `bfbc2-auto-navkit/tools/navdf.py` | 240 | tool entry point | twin | bc2_navbuild::parity (compare_sectors) | navparity, navregress; tests 1 | proposed: NKG1 | D / F parity measure; the comparison runs in Rust when built, the Python as reference |
 | `bfbc2-auto-navkit/tools/navdiff.py` | 457 | tool entry point | twin | bc2_navbuild::parity (navkit_area_cells) | navdf, navparity, navsample_offline, navvehicle, navwater, navdata; tests 7 | proposed: NKG1 | area cells in Rust (E3h); the layers' comparison and the PNGs are Python |
 | `bfbc2-auto-navkit/tools/navdomains.py` | 507 | tool entry point | twin | bc2_navbuild domains (DomainGraph) | tests 4 | proposed: A3 | cross-domain route prototype; dijkstra in Rust (E4e) with the Python as fallback; no tool calls it |
 | `bfbc2-auto-navkit/tools/navparity.py` | 444 | tool entry point | twin | bfbc2 navparity (bc2-cli navtools::navparity); bc2_navbuild::navparity (navkit_parity_row); embedded | 17 suite modules (navregress, harness, NavKit tools); tests 5 | PY1 | OR16: run and show are Rust, and run_level (navregress, the harness, navsample_offline) takes its row from the core - every measure, 15 of 15 regression levels identical; the Python measures stay as the reference (where the core refuses a file) and islands() for navvehicle |
-| `bfbc2-auto-navkit/tools/navsample.py` | 278 | tool entry point | twin | bfbc2 navsample (bc2-cli navtools::navsample); bc2_navbuild navsample (navkit_navsample_parse, _v3), samplecheck | navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8 | PX4 | load is Rust (NK4); PX1: info / compare (reference_cells, flood) are Rust; the library stays for its callers |
+| `bfbc2-auto-navkit/tools/navsample.py` | 278 | tool entry point | twin | bfbc2 navsample (bc2-cli navtools::navsample); bc2_navbuild navsample (navkit_navsample_parse, _v3), samplecheck; embedded | navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8 | PX4 | load is Rust (NK4); PX1: info / compare (reference_cells, flood) are Rust; the library stays for its callers |
 | `bfbc2-auto-navkit/tools/navwater.py` | 193 | tool entry point | twin | bfbc2 navwater (bc2-cli navtools::navwater); bc2_navbuild::waterdepth | navwater_mesh; tests 1 | PX4 | PX1: water depth against DICE's coverage in Rust, its lines and JSON the Python's; the functions stay for navwater_mesh's Python and the test |
-| `bfbc2-auto-navkit/tools/navwater_mesh.py` | 884 | tool entry point | twin | bfbc2 navwater_mesh (bc2-cli navtools::navwater_mesh); bc2_navbuild::watermesh | navdomains; tests 4 | PX4 (A3 replaces the prototype) | PX1: ported as it is - the side file's values, the report and the lines the Python's (the grids' zlib streams flate2's, the picture a raster); the module stays for navdomains and its tests |
+| `bfbc2-auto-navkit/tools/navwater_mesh.py` | 884 | tool entry point | twin | bfbc2 navwater_mesh (bc2-cli navtools::navwater_mesh); bc2_navbuild::watermesh; embedded | navdomains; tests 4 | PX4 (A3 replaces the prototype) | PX1: ported as it is - the side file's values, the report and the lines the Python's (the grids' zlib streams flate2's, the picture a raster); the module stays for navdomains and its tests |
 | `bfbc2-auto-navkit/tools/ordercheck.py` | 247 | tool entry point | twin | bfbc2 ordercheck (bc2-cli navkit::ordercheck); embedded | navkit.py, navcompare, navparity, harness, levelinfo, stockmp config; tests 2 | NK5 | the command line is Rust; its order_points / PathData are libraries of NavKit and the harness |
 | `bfbc2-auto-navkit/tools/navdetail.py` | 86 | library | ported | bc2_navbuild::detail (navkit_detail_features) | tests 1; rust/parity_nk3_detail.py (a pinned checkout) | NK5 | NK3 retired the Python rule; the build's detail pass is the Rust stage's (NK5); features() for the tests |
 | `bfbc2-auto-navkit/tools/navedits.py` | 68 | shim | ported | bc2_navbuild::walk (edit_masks, region_mask_at) | navwalk; tests 2 | NK5 | NK4: the masks are Rust (matplotlib's crossing test ported); left: regions_of parses a side file's operations |
@@ -154,15 +154,15 @@ Lines by status in the folder table.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
-| `bfbc2-automated-map-and-bot-test-harness/testharness/classify.py` | 179 | library | live |  | harness.py, checks, levelinfo; tests 2 | PR1b-2 | which level points are infantry points |
-| `bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py` | 115 | library | live |  | harness.py; tests 2 | PR1b-2 | a level's AI-readiness checks from files |
-| `bfbc2-automated-map-and-bot-test-harness/testharness/levelinfo.py` | 342 | library | live |  | harness.py; tests 3 | PR1b-2 | what the harness reads about a level (points, AI layer, load set) |
-| `bfbc2-automated-map-and-bot-test-harness/harness.py` | 371 | tool entry point | partly | bfbc2 harness (bc2-cli harness: cli, runs); embedded | tests 5 | PR1b-2, Tests in Rust | Rust answers everything but run (NumPy draws, NavKit builds) |
-| `bfbc2-automated-map-and-bot-test-harness/testharness/__init__.py` | 3 | library | partly |  | harness.py; tests 3 | PR1b-2 | the package of the harness's library (its modules' rows below) |
-| `bfbc2-automated-map-and-bot-test-harness/testharness/checks.py` | 369 | library | partly | bc2_harness::graph (pair bits, cell index) | harness.py; tests 3 | PR1b-2 | reachability pair bits and the ground cell index in Rust; the test kinds Python |
 | `bfbc2-automated-map-and-bot-test-harness/crash-reader/crashreaderlib.py` | 311 | library | twin | bc2_harness (ExeHandle, crash log); bfbc2 crashreader; embedded | exeref; tests 3; rust/bench_harness, bench_sweep | PR1b-2 | command line retired (RT3); Image keeps capstone for other executables |
 | `bfbc2-automated-map-and-bot-test-harness/crash-reader/exeref.py` | 295 | tool entry point | twin | bc2_harness::pe (ExeHandle); bfbc2 exeref; embedded | tests 4; rust/bench_harness | PR1b-2 | Rust answers BFBC2Game.exe; the Python handles other executables (capstone) and is the hand-off |
+| `bfbc2-automated-map-and-bot-test-harness/harness.py` | 371 | tool entry point | twin | bfbc2 harness (bc2-cli harness: cli, runs, hrun); embedded | tests 5 | PX4 | PX1: run is Rust too (hrun: NumPy draws by value, the tests, the level checks); the Python stays the reference a run the Rust refuses is handed to, and its tests call it |
+| `bfbc2-automated-map-and-bot-test-harness/testharness/__init__.py` | 3 | library | twin |  | harness.py; tests 3 | PX4 | the package of the harness's library (its modules' rows below) |
+| `bfbc2-automated-map-and-bot-test-harness/testharness/checks.py` | 369 | library | twin | bc2-cli harness::checks; bc2_harness::graph | harness.py; tests 3 | PX4 | PX1: every test kind in Rust (harness::checks, nprand for the seeded draws); the Python is the run hand-off and the tests' library |
+| `bfbc2-automated-map-and-bot-test-harness/testharness/classify.py` | 179 | library | twin | bc2-cli harness::levelinfo (Ground, classes) | harness.py, checks, levelinfo; tests 2 | PX4 | PX1: which level points are infantry points, in Rust |
 | `bfbc2-automated-map-and-bot-test-harness/testharness/ingame.py` | 249 | library | twin | bc2_harness (opfor.log sessions) | harness.py, checks, levelchecks, runs; tests 2 | PR1b-2 | sessions in Rust (E4f); sessions_reference kept (a faster Python algorithm, RT1) |
+| `bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py` | 115 | library | twin | bc2-cli harness::checks (level_checks) | harness.py; tests 2 | PX4 | PX1: a level's AI-readiness checks from files, in Rust |
+| `bfbc2-automated-map-and-bot-test-harness/testharness/levelinfo.py` | 342 | library | twin | bc2-cli harness::levelinfo | harness.py; tests 3 | PX4 | PX1: what the harness reads about a level (points, AI layer, load set), in Rust |
 | `bfbc2-automated-map-and-bot-test-harness/testharness/runs.py` | 253 | library | twin | bc2-cli harness::runs | harness.py; tests 2 | PR1b-2 | saved runs and their comparison; bfbc2 harness show / compare / list answer in Rust |
 | `bfbc2-automated-map-and-bot-test-harness/crash-reader/harnesscore.py` | 40 | shim | ported | bc2_harness through bc2_native | crashreaderlib, ingame, checks; tests 1 | PR1b-2 | the harness's native loader (one backend registry) |
 | `bfbc2-automated-map-and-bot-test-harness/crash-reader/tests/test_crash_native.py` | 403 | test | test |  | run_tests.py | Tests in Rust | The harness's and the crash-reader tools' Rust core (round E4f, rust\bc2-harness) against the Python refere... |
@@ -493,7 +493,7 @@ Lines by status in the folder table.
 
 ## `rust`
 
-39 files, 7,918 lines.
+39 files, 7,920 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |
 |---|---:|---|---|---|---|---|---|
@@ -533,7 +533,7 @@ Lines by status in the folder table.
 | `rust/parity_pacific_menu.py` | 462 | benchmark or parity script | stays |  | by hand | stays | round OR14's Pacific War menu edits (bc2_menu::pacific) and texts (bc2_menu::loc) against menu_install.py's Python on aptgraft.py and bc2loc.py: movies, damaged movies, the whole menu step, every language file |
 | `rust/parity_silhouette.py` | 350 | benchmark or parity script | stays |  | by hand | stays | round OR14's side silhouettes (bc2_convert::pictures::side, Pillow's polygon fill) against OPFOR's type95_icon.silhouette and Pillow: random polygons, synthetic and game meshes |
 | `rust/parity_texwrite_axes.py` | 233 | benchmark or parity script | stays |  | by hand | stays | round OR14's texwrite principal axes (bc2_convert::eigh3) against numpy.linalg.eigh, bit for bit, and the encoded blocks |
-| `rust/python_status.py` | 934 | build or dev script | stays |  | by hand; tests/test_repo.py | stays | this inventory |
+| `rust/python_status.py` | 936 | build or dev script | stays |  | by hand; tests/test_repo.py | stays | this inventory |
 | `rust/bc2-editor/tests/package_levels_check.py` | 168 | test helper or golden recorder | test |  | G3 (by hand); tests 1 | Tests in Rust | G3's independent check of Package-only levels |
 | `rust/bc2-levelwrite/tests/dbxbin_reference.py` | 99 | test helper or golden recorder | test |  | real_levels.rs | PR1b-2 | the Python reference of levelwrite's edits (stockmp's dbxbin) |
 
