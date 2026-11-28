@@ -1805,20 +1805,21 @@ source = "TK1 (2026-11-28) from _rounds/ct1/triage.json console_ui"
 [[task]]
 id = "cv1"
 code = "CV1"
-title = "Shader-database merge takes mesh-part names for entry-name needs; Onslaught stage 7 sign needs; finish refuses a mesh entry with no part name (road-sign crash C1)"
-lane = "run"
+title = "Shader-database merge takes the mesh-part names of every entry it takes (the road-sign crash C1, 0x98BD6E)"
+lane = "done"
 repos = ["suite"]
 category = "onslaught"
 tags = ["shaders"]
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 owner = "cv1 (suite)"
 parent = "ctr1"
+version = "unreleased"
 score = { d = 3, t = 3, h = 3.0 }
 needs_slot = true
-agent_state = "running"
-body = "Running (_rounds/cv1): the suite side of the ONS_MP_004 road-sign crash; the xenolith merge.rs mirror goes with SC1b-4."
-source = "TK1 (2026-11-28) from _rounds/ct1/triage.json round CV1"
+body = "SHDB-MRG-2: the merger pairs every taken entry with its mesh's part names and repairs base entries left without them; finish refuses a partless mesh entry. Stage 7 needs the audit's closure (ONS_MP_004's signs: 10 entries, 56 part names). The audit reads DBX without XML and counts only entries with part names. Live check of the signs in the next approved run; XVAL-SHDR-2 to remove after it. The xenolith merge.rs mirror goes with SC1b-4."
+source = "CT1 triage (C1 / CV1); _rounds/cv1/results.json; TK1 (2026-11-28)"
 
 [[task]]
 id = "cv10a"
