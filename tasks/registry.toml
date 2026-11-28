@@ -3420,6 +3420,7 @@ repos = ["bfo", "OPFOR"]
 category = "menus"
 tags = ["onslaught", "host"]
 raised = "2026-11-27"
+links = ["suite spec/engine/patch_sites/opfor_only.toml: opfor.era-menus.build_mp_maps (0x9421F0), catalog_base_call (0x95178F), row_mode_name_call (0x956C2F) applied since 2026-11-28 (bfo SP-2, fadd8c5); bfo's patch_sites_check PENDING_SUITE list and vendored patch_sites.rs still to follow"]
 score = { d = 3, t = 3, h = 4.8 }
 body = "OPFOR's 12 BFBC2 menu patches (B9: the BFBC2 blade shows the online login), Ad-Hoc list 0x9421F0, digitless names 0x95178F, mode-name redirect 0x956C2F, the Onslaught menu picture and loading text. Size M."
 source = "TR0; MV0 report ranked list 9, Missing (c)"

@@ -737,6 +737,8 @@ TABLE: tuple[Row, ...] = (
       'read-only probe for spec/engine/bot_ai.md (mode entities: event names against the exe); checked in the game tier'),
     R('spec/probes/options.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
       'read-only probe for spec/engine/settings.md and input.md; checked in the game tier'),
+    R('spec/probes/patch_sites.py', DEV, 'stays', '', 'run_tests.py (quick: --check); tests/test_patch_sites.py', 'Python exit (PX)',
+      "the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0)"),
     R('spec/probes/persistence.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
       'read-only probe for spec/engine/persistence.md (award codes against the value templates); checked in the game tier'),
     R('spec/probes/registry.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
@@ -778,6 +780,7 @@ TABLE: tuple[Row, ...] = (
     T('tests/test_asset_accuracy.py'),
     T('tests/test_cli_errors.py'),
     T('tests/test_decomp_tools.py'),
+    T('tests/test_patch_sites.py'),
     T('tests/test_converter_edges.py'),
     T('tests/test_converter_units.py'),
     T('tests/test_deep_scan_fixes.py'),
@@ -800,6 +803,7 @@ TABLE: tuple[Row, ...] = (
     T('tests/test_rust.py'),
     T('tests/test_rust_skip.py'),
     T('tests/test_sd1_native.py'),
+    T('tests/test_tasks_harness.py'),
     T('tests/test_types.py'),
 )
 

@@ -3919,7 +3919,7 @@
    "embedded_by": [],
    "folder": "(root)",
    "kind": "build or dev script",
-   "lines": 1392,
+   "lines": 1399,
    "note": "the test runner: tiers, ids, scheduling",
    "path": "run_tests.py",
    "retiring": "PX5",
@@ -4413,7 +4413,7 @@
    "embedded_by": [],
    "folder": "rust",
    "kind": "build or dev script",
-   "lines": 1003,
+   "lines": 1007,
    "note": "this inventory",
    "path": "rust/python_status.py",
    "retiring": "PX6",
@@ -4578,6 +4578,19 @@
    "status": "stays"
   },
   {
+   "callers": "run_tests.py (quick: --check); tests/test_patch_sites.py",
+   "embedded_by": [],
+   "folder": "spec",
+   "kind": "build or dev script",
+   "lines": 452,
+   "note": "the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0)",
+   "path": "spec/probes/patch_sites.py",
+   "retiring": "PX6",
+   "retiring_before_px": "Python exit (PX)",
+   "rust": "",
+   "status": "stays"
+  },
+  {
    "callers": "core/tests/test_spec_probes.py (game)",
    "embedded_by": [],
    "folder": "spec",
@@ -4738,7 +4751,7 @@
    "embedded_by": [],
    "folder": "tasks",
    "kind": "build or dev script",
-   "lines": 651,
+   "lines": 897,
    "note": "the task registry's generator and check: ROADMAP.md, tasks/board.json, battlefield-opfor's TASKS.md",
    "path": "tasks/build.py",
    "retiring": "PX6",
@@ -4998,6 +5011,19 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
+   "lines": 175,
+   "note": "The patch-site table's probe (spec/probes/patch_sites.py, round HK0) on synthetic input, and the real table...",
+   "path": "tests/test_patch_sites.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
    "lines": 357,
    "note": "The repository's own rules, checked before anything is pushed (no game data needed): - no game file types a...",
    "path": "tests/test_repo.py",
@@ -5128,6 +5154,19 @@
    "embedded_by": [],
    "folder": "tests",
    "kind": "test",
+   "lines": 210,
+   "note": "The task registry's agent-harness commands (tasks/build.py next / stale / budget / merge --actual-h, round...",
+   "path": "tests/test_tasks_harness.py",
+   "retiring": "PX5",
+   "retiring_before_px": "Tests in Rust",
+   "rust": "",
+   "status": "test"
+  },
+  {
+   "callers": "run_tests.py",
+   "embedded_by": [],
+   "folder": "tests",
+   "kind": "test",
    "lines": 31,
    "note": "Types (quick tier): mypy, as pyproject.toml sets it up, finds nothing in any of the suite's Python folders.",
    "path": "tests/test_types.py",
@@ -5223,19 +5262,19 @@
  ],
  "totals": {
   "all": {
-   "files": 394,
-   "lines": 115986
+   "files": 397,
+   "lines": 117080
   },
   "by_folder": {
    "(root)": {
     "files": 2,
-    "lines": 1448,
+    "lines": 1455,
     "live": 56,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 1392,
+    "test": 1399,
     "twin": 0
    },
    "bfbc2-anim-tools": {
@@ -5438,46 +5477,46 @@
    },
    "rust": {
     "files": 38,
-    "lines": 7925,
+    "lines": 7929,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 7658,
+    "stays": 7662,
     "test": 267,
     "twin": 0
    },
    "spec": {
-    "files": 23,
-    "lines": 8424,
+    "files": 24,
+    "lines": 8876,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 8424,
+    "stays": 8876,
     "test": 0,
     "twin": 0
    },
    "tasks": {
     "files": 1,
-    "lines": 651,
+    "lines": 897,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
-    "stays": 651,
+    "stays": 897,
     "test": 0,
     "twin": 0
    },
    "tests": {
-    "files": 30,
-    "lines": 7774,
+    "files": 32,
+    "lines": 8159,
     "live": 0,
     "partly": 0,
     "ported": 0,
     "retired-pending": 0,
     "stays": 0,
-    "test": 7774,
+    "test": 8159,
     "twin": 0
    },
    "tools": {
@@ -5510,12 +5549,12 @@
     "lines": 311
    },
    "stays": {
-    "files": 82,
-    "lines": 18559
+    "files": 83,
+    "lines": 19261
    },
    "test": {
-    "files": 193,
-    "lines": 53391
+    "files": 195,
+    "lines": 53783
    },
    "twin": {
     "files": 56,
