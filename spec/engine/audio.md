@@ -23,7 +23,7 @@ audio is a `_waveDataSns_<n>` entry of a streaming bundle (WAVE-SEG-2). A conver
 must say `IsStreaming` false; one that keeps true may be silent (open).
 
 [data: DICE's data: all 75 stock waves in Wake Island's bundle and all 793 waves BFBC2 and BF1943 both ship: IsStreaming true exactly when the audio is streamed; five OPFOR-converted ambiences broke it (in-memory audio, flag true)]
-[doc: bfo:docs/research/opfor/WW2_SHADER_AUDIO_AUDIT.md:150-158]
+[doc: bfo:docs/research/opfor/WW2_SHADER_AUDIO_AUDIT.md:156-164]
 
 ### SND-WAVE-2: Streamed audio is the global streaming bundles' alone
 
@@ -34,7 +34,7 @@ game streams from itself. Voice-over waves are 44-byte stubs in the commons' `vo
 `streaming_sounds-00` (DICE streams every voice-over line, EALayer3).
 
 [data: PC loop segments: 34,038 streamed stubs, all voice-over among them (WAVE-SEG-2); SP_01's Japanese chatter: stubs in mp_common's vo/<lang> bundles, data in streaming_sounds-00]
-[doc: private:opfor-research/research/WW2_LOADING_SCREENS_VO_RESEARCH_2026-11-14.md:199-200] [doc: bfo:docs/research/opfor/WW2_SHADER_AUDIO_AUDIT.md:172]
+[doc: private:opfor-research/research/WW2_LOADING_SCREENS_VO_RESEARCH_2026-11-14.md:199-200] [doc: bfo:docs/research/opfor/WW2_SHADER_AUDIO_AUDIT.md:178]
 
 ### SND-STRM-1: Streaming wave data in a level bundle crashes the load (0x49EDF4)
 
@@ -46,7 +46,7 @@ copy sources of an export or port leave the streaming bundles out. `mapexport ch
 such an entry (round QW2).
 
 [exe: BFBC2Game.exe 0x49EDF4, the loader reading streamed wave data as a partition]
-[doc: opfor:src/tools/ww2/wake_install.py:193-197] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1369]
+[doc: opfor:src/tools/ww2/wake_install.py:193-197] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1704]
 [code: rust/bc2-levelwrite/src/export.rs:2682-2687] [code: rust/bc2-levelwrite/src/export.rs:2759-2764] [test: rust/bc2-levelwrite/src/export.rs::streamed_waves_named]
 
 ### SND-OD-1: On-demand waves play only from their own bundle's partitions
@@ -87,7 +87,7 @@ this reason.
 
 [exe: BFBC2Game.exe 0xFF2AC2, client sound set-up]
 [doc: opfor:src/tools/ww2/wake_install.py:98-101] [doc: opfor:src/tools/ww2/wake_install.py:147-149]
-[code: rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1369]
+[code: rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1704]
 
 ## 3. The announcer
 
@@ -115,7 +115,7 @@ copies and `nam/` trigger sets. OPFOR's WW2 levels carry their own banks (BF1943
 `vo_en`), trigger sets and an English voice-over bundle in their own folder.
 
 [code: rust/bc2-levelwrite/src/profile.rs:68-81] [test: rust/bc2-levelwrite/tests/export_e3c.rs::each_sets_announcer]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1079-1087]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1269-1277]
 
 ### SND-VO-3: Voice-over blocks: absent sources, present targets
 
@@ -129,7 +129,7 @@ donor's blocks under its own name.
 
 [code: rust/bc2-levelwrite/src/export.rs:245-257] [test: rust/bc2-levelwrite/tests/export_e3c.rs::each_sets_announcer]
 [test: rust/bc2-levelwrite/tests/export_e3c.rs::a_ww2_export_takes_its_donors_announcer]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1096-1107]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1286-1297]
 
 ### SND-VO-4: A level's own banks shadow the commons'
 
@@ -142,7 +142,7 @@ target's versions go into the level's bundle first.
 
 [code: rust/bc2-levelwrite/src/export.rs:1795-1806] [code: rust/bc2-levelwrite/src/export.rs:2836-2847]
 [test: rust/bc2-levelwrite/tests/export_e3c.rs::a_ww2_export_takes_its_donors_announcer]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1231-1235]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1416-1420]
 
 ### SND-VO-5: Level bundles hide other modes' trigger sets
 
@@ -152,7 +152,7 @@ Every stock level's own bundle hides the trigger sets of the other modes with de
 the Conquest levels); a mode level loads only its own mode's announcer.
 
 [data: the stock multiplayer levels' own bundles: deleted markers over other modes' trigger sets among their markers; OPFOR's mp_001 holds two Squad Deathmatch trigger sets in its Package bundle]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1089-1094]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1279-1284]
 
 ## 4. Voice-over events in the executable
 
@@ -200,11 +200,37 @@ The client system raises the capture-point lines (`ETWonCapturePoint` / `ETLostC
 state, the lost line for every enemy capture), the ticket lines (from the replicated ticket counter), soldier killed,
 spotted, entering a vehicle and the attack / defend focus points. The server system raises round won / lost (when a
 ticket counter reaches 0, with the first player found on each team), avenge and saviour kills, vehicle killed,
-grenade thrown / incoming and soldier fire. In multiplayer the chatter players hear is the client set; whether a
-server raise is heard on the in-process host is open.
+grenade thrown / incoming and soldier fire. In multiplayer the chatter players hear is the client set; a server
+raise reaches the players through the speaking soldier (SND-EVT-5).
 
 [exe: BFBC2Game.exe client: capture point 0x8C7190, ticket counter 0x8E9AF0, message handler 0x800CF0, focus points 0x76E430; server: round end 0x67E3F0, kill scoring 0x86C070, message handler 0x5756A0, 0x5ACA80]
 [doc: private:opfor-research/research/WW2_VO_EVENTS_RE_2026-11-14.md:61-89]
+
+### SND-EVT-5: A server line is played through the speaking soldier's ghost
+
+Status: **observed** · Variants: PC
+
+The two systems are one base class (constructor 0x633330) with a server subclass (vtable 0x1416910, built by the
+server's level load 0x567DF0 into the server context +0x54) and a client one (vtable 0x1431578, the client's level
+load 0x829B00, client +0x30). A raise queues each matched line as a record of the players' ids (+0x154 of inflictor,
+victim and listener) and a due time (sink 0x636C80); the system's vtable slot 1 plays a due line:
+
+- **server** (0x66AD20): the speaker's player from the server's player table (server context +0x2C, +0x6C by id),
+  its soldier (player vtable +0x30), then the server soldier's line set 0x6B93C0. The soldier holds one line at a
+  time: while a line of higher priority is still playing (+0x33C, time left +0x338) the new one is refused; otherwise
+  the line's five keys go to +0x324 - +0x334, its priority and length to +0x33C / +0x338, and the soldier's ghost is
+  marked with the dirty bit 0x200 (0xC1D8D0 on +0x16C);
+- **client** (0x8C4EF0): the same through the client's players (0x7EDA60, vtable +0x34) to the client soldier
+  (0x8AE2F0), which plays it. The client soldier's ghost update (0x8BF720) calls 0x8AE2F0 with the five keys when the
+  bit 0x200 is in the update.
+
+So a server-raised line (round won / lost, avenge and saviour kills, vehicle killed, grenades, soldier fire, the AI's
+chatter) is heard by every client that has the speaking soldier's ghost: on the in-process host its own client
+included, with no separate voice-over message (SND-EVT-4's sites). A line whose speaker has no soldier (dead, not yet
+spawned) or no player is dropped (0x66AD20 returns), and a soldier speaking a line blocks lower-priority ones.
+
+[exe: BFBC2Game.exe base constructor 0x633330; server subclass vtable 0x1416910 (slot 1 0x66AD20), built in 0x567DF0 (a 0x60-byte object, stored into the server context +0x54); client vtable 0x1431578 (slot 1 0x8C4EF0), built in 0x829B00; sink 0x636C80 (player +0x154); server soldier line set 0x6B93C0 (`cmp ebp, [esi+0x33C]`, stores +0x320 - +0x334, `push 0x200; call 0xC1D8D0` at 0x6B9468); client soldier ghost 0x8BF720 (bit 0x200 -> 0x8AE2F0)]
+[doc: private:pseudo/0063.c:5458-5549] [doc: private:pseudo/008B.c:11853-12145] [doc: private:pseudo/008A.c:10458-10562]
 
 ## 5. Vehicle sounds
 
@@ -220,7 +246,7 @@ the effects, not on the vehicle. A null field is a silent vehicle (DICE's campai
 fields null).
 
 [data: DICE's stock vehicles (the M151, the Mi-24) and BF1943's: the same fields in both games; DICE's sp_01 Type 97: three null engine fields]
-[doc: bfo:docs/research/opfor/WW2_VEHICLE_SOUNDS_AUDIT_2026-11-15.md:151-157]
+[doc: bfo:docs/research/opfor/WW2_VEHICLE_SOUNDS_AUDIT_2026-11-15.md:153-159]
 
 ## Open questions
 
@@ -231,8 +257,10 @@ fields null).
   whether in-memory voice-over (OPFOR's 476 BF1943 lines as EA-XAS) plays at all: no listening test yet.
 - **Bank lookup order.** BF1943's Japanese side has the same 40 hashed line names in `vo_en` and `vo_common`; which
   bank the engine looks up first (English or Japanese speech) is unverified.
-- **Server raises on the host.** Whether the server system's lines are heard on the in-process host
-  (hostMultiplayerLocal), and whether its database loads the level's `VoiceOvers` at all.
+- **Server raises on the host.** How a server line reaches the player is settled statically (SND-EVT-5, round DQ7:
+  through the speaking soldier's ghost). Open: whether the server system's database (its +4, which the matcher walks)
+  holds the level's `VoiceOvers` (`LevelData.VoiceOvers` +0x32C; the filling is not traced; the `vo_probe` matcher count
+  answers it) and a listening test on the host.
 - **Null person conditions.** Whether a trigger whose person condition is a null reference matches every soldier or
   none.
 - **Missing registered voice-over bundles.** Every stock level's `vo/<lang>` source is absent and the game runs; what

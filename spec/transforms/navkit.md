@@ -45,7 +45,7 @@ the parity measures against DICE's own path data (coverage of the AI's order pos
 routes, structure); it exits 1 when a measure got worse beyond its tolerance or a level failed to build.
 
 [code: bfbc2-auto-navkit/tools/navregress.py:191-206] [code: bfbc2-auto-navkit/tools/navregress.py:268-270]
-[doc: bfbc2-auto-navkit/README.md:76-77]
+[doc: bfbc2-auto-navkit/README.md:81]
 
 ### XNAV-BLD-4: Walkability decides in the sample run's own precision, with no iteration order
 
@@ -265,6 +265,8 @@ DICE's detailed sectors from the offline 0.2 m samples were measured and left of
 
 - The levels where NavKit's coverage still falls short of DICE's (KYNAPSE_SPEC.md and the parity runs); the goal is
   a full content match, not byte identity, as the parity target above sets it.
-- Offline sampling (`navsample_offline.py`) is not yet a `navkit.py` step.
-- The game's own check that a level's path data matches its level (the runtime loads data built for another state of
-  the level without an error: HPD-RT-2).
+- ~~Offline sampling is not yet a `navkit.py` step~~: it is `navkit.py sample <level> --offline` on the Rust core's
+  offline sampler (`bc2_navbuild::sampler`, round NKS-deep C).
+- ~~The game's own check that a level's path data matches its level~~: there is none (KYRT-LOAD-5, round DQ5); the
+  runtime loads data built for another state of the level without an error (HPD-RT-2), so the suite's checks are the
+  only ones.

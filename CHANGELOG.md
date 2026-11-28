@@ -4,6 +4,16 @@ What changed for the suite's users, version by version. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): each version lists what was **Added**, **Changed**,
 **Fixed** and **Removed**, newest first.
 
+**Only what a user notices** (round TK0, 2026-11-28). The other records each have one home:
+- which rounds ran, when, and in which version: the task registry, `tasks/registry.toml`, and `ROADMAP.md`'s Done
+  list generated from it;
+- the measurements and proofs: `rust/BENCHMARKS.md`;
+- how the work was done: the commit messages.
+
+A round does not edit this file on its branch. Its entries are a fragment, `tasks/changes/<task id>.md`, and
+`python tasks\build.py merge <code>` adds them under **Unreleased** at the merge (`RELEASING.md`). The entries of
+versions up to 0.37.0 were written before this rule, and are kept as they were.
+
 **Versions.** The suite uses [Semantic Versioning](https://semver.org/) and is before 1.0, so a version is
 `0.MINOR.PATCH`:
 
@@ -13,10 +23,11 @@ What changed for the suite's users, version by version. The format follows
 - **PATCH** goes up for fixes only.
 - **A merge that removes something bumps MINOR at once** (round QW2, audit AU3 AR-9): a command line, a subcommand
   or option, a Python function or module another project imports (Project OPFOR's), a Rust public API, or a file
-  format or folder a tool reads or writes. The merge itself writes the new `VERSION` and turns **Unreleased** into
-  that version (`RELEASING.md`, "A merge that removes something"), so Project OPFOR's version pin
-  (`opforcore.paths.SUITE_REQUIRES`, at least one version and below the next minor) sees every breaking change.
-- 1.0 is the full suite release (`ROADMAP.md`, priority 8).
+  format or folder a tool reads or writes. The merge's `python tasks\build.py merge` writes the new `VERSION` and
+  turns **Unreleased** into that version (`RELEASING.md`, "At the merge: the version is assigned"), so Project
+  OPFOR's version pin (`opforcore.paths.SUITE_REQUIRES`, at least one version and below the next minor) sees every
+  breaking change. A branch never numbers its own version.
+- 1.0 is the full suite release (the task `Release`, the last priority group in `ROADMAP.md`).
 
 The version lives in one place, the `VERSION` file at the repository's root. `bfbc2core.__version__`,
 `bfbc2.exe --version`, `bfbc2-editor --version`, the editor's Help window and the hub's title all read it. How to
@@ -27,6 +38,28 @@ Versions 0.1.0 to 0.8.0 were assigned afterwards (round P1, 2026-11-19), from th
 landed on `main`.
 
 ## [Unreleased]
+
+### Added
+
+- An MIT-only build: `bfbc2.exe` (bc2-cli) and the Rust module (bc2-py) built with `--no-default-features` link no
+  `bc2-xma`, the LGPL-2.1-or-later XMA2 decoder; in that build EA-XMA streams do not decode. The checks workflow's
+  `mit-only` job proves it with `cargo tree` on every push.
+
+### Changed
+
+- `bc2-xma` is behind an `xma` Cargo feature (bc2-convert's, on by default in bc2-cli and bc2-py). The published
+  `bfbc2.exe` and module are built with it, so they combine the suite's MIT code with the LGPL-2.1-or-later decoder;
+  README.md ("Licence"), RELEASING.md and the native release notes say so.
+
+### Added
+
+- `tasks/build.py next`, `stale` and `budget`, and `merge <code> --actual-h X --tokens N`: the agent harness's scheduling helpers, with optional registry fields `needs_slot`, `est_h`, `actual_h`, `tokens`, `worktrees` and `agent_state`.
+
+## [0.38.0] - 2026-11-28
+
+Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's
+`bc2_native.onsport_icons*` / `onsport_audit` / `onsport_driver_*` / `onsport_aitemplate_*` / `onsport_sectoroff_*` /
+`onsport_squads_*`, so its `SUITE_REQUIRES` moves to 0.38.0 - 0.39.0. Round DOC1, merged before it unreleased, is in this version too.
 
 Round DOC1: Project OPFOR BFBC2's documents left it. The ones battlefield-opfor's knowledge base superseded (62)
 are cited there, and its decompiler-derived research (research/notes, the Ghidra probe scripts, the left-out RE
@@ -46,14 +79,26 @@ documents) is cited in the private decompilation repository:
 
 ### Added
 
-- **The data architecture** (round DA0, `docs/DATA_ARCHITECTURE.md`): one data root outside every repository (`BFBC2_DATA`, else the settings' `data_root`, else `<projects>\_data`) with seven categories (sources, extracted, work, staging, installs, private, archive), a registry of 22 data sets (`core/bfbc2core/data_registry.json`, `bfbc2-data-registry/1`) and one resolver, `data_path(kind, name)`, in Rust (`bc2_gamefs::data::registry`) and Python (`bfbc2core.datareg`). The private tier is `battlefield-decomp-work` (one folder per game), outside the data root.
-- `bfbc2 data where <kind> <name>`, `bfbc2 data doctor` (read-only: each set's place, size, budget, manifest check and users; duplicated game copies; stale scratch; junctions and the dangerous ones; privacy; orphaned worktrees and build folders; unregistered folders; a fix for each problem; `--json`, `--full`), `bfbc2 data plan` (the migration as steps with sizes, consumers and the rounds they wait for; writes the plan only) and `bfbc2 data apply <plan>` (nothing without `--yes`; guarded, journaled, resumable).
-- Verification manifests (`bfbc2-data-manifest/1`; the BF1943 extraction's manifest reads as one).
+- **The rest of the console port in Rust** (round OR13, `rust/BENCHMARKS.md` "OR13"; spec XCONS-ONS-14 - 17):
+  `bc2_install::onslaught::icons` (stage 14: the Mark V's HUD / kill-feed silhouette on round OR14's polygon fill,
+  its atlas entry and WeaponIcon frame, the checks, and the icon gate's findings over every registered level),
+  `audit` (the shader audit), `driver` (`console_port.py`'s plan: the stages a level runs, their command lines, what
+  a restart reverts, the earlier registration dropped), and the Napisal-level fixes `sectoroff` (the path data's
+  `SectorOffsets` assets), `napisal` (the campaign grunt template for DefaultSoldier AI spawners) and `squads`
+  (ONS_MP_002's combat squads). On the user's levels every work and game file identical to the retired Python's.
+
+### Fixed
+
+- **A shader merge on a base with programs no entry group owns** (spec SHDB-MRG-1): the merger leaves them out and
+  the report says how many (`base: N programs no entry group owns left out`); before, they went into the merged file
+  and its read-back check refused it. ONS_MP_004's stage 7 refused its Dx9 merge this way ("32 programs in no entry
+  group", round OR10's open question): its input held the level's Dx9 database as hand-edited on 2026-10-30 (the 40
+  km/h sign's three entries taken out after the 0x98BD6E crash, their 32 programs left). Its merge is now byte for
+  byte the user's installed database. `ShaderMerger.unowned_base_programs` tells a Python caller the count.
 
 ### Changed
 
-- `bfbc2 settings` (OR15) keeps the settings file's `data_root`: `Settings` has the field, and `game-folder` / `--clear` change only the game folder.
-- caches.py: `WORK_KINDS` has `navkit_stage` (a cache); `work_by_kind` reads OPFOR's `work\` from the data root once it has moved (`opfor_work`).
+- The shader audit names a placed part's database once (`Dx9`; it printed `DxDx9`).
 
 ## [0.37.0] - 2026-11-27
 

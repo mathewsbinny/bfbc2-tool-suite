@@ -55,11 +55,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:848-852"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1037-1041"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:655-659"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:819-823"
     }
    ],
    "file": "spec/engine/loading.md",
@@ -79,7 +79,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/plans/opfor/WW2_PORT_PLAN.md:420-422"
+     "ref": "bfo:docs/plans/opfor/WW2_PORT_PLAN.md:422-424"
     }
    ],
    "file": "spec/engine/loading.md",
@@ -92,7 +92,7 @@
    "evidence": [
     {
      "kind": "exe",
-     "ref": "BFBC2Game.exe FUN_006EFBC0; faults at 0x6EFF8A (entry) and 0x6EFCA4 (blueprint); the loop's index at [esp+18h"
+     "ref": "BFBC2Game.exe 0x6EFBC0; faults at 0x6EFF8A (entry) and 0x6EFCA4 (blueprint); the loop's index at [esp+18h"
     },
     {
      "kind": "doc",
