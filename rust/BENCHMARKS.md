@@ -7413,3 +7413,56 @@ read 1). Fixed in `d3d.rs` and `shaderview.cpp` together: `world::mp_005_world_d
 
 Times: a `render` of six Harbour meshes and 49 patches on Dx9 from the bundles, 3.5 s; the full MP_005 `apicompare`
 (six meshes and 25 patches, two APIs), about 6 s.
+
+## BOTM-PTS2: Vietnam M-COMs and BFBC1 Gold Rush crates as objectives, with their stages (2026-11-28, branch `botm-pts2`)
+
+BOTM-PTS-4 (`spec/transforms/botmeasure.md`): the level XML reader takes an M-COM as the game marks it (its events
+reach the arm / defuse interaction, or an M-COM blueprint in any case: BFBC1's `Objects/Objects/MPobjective/
+MPobjective`, Vietnam's `mp_objective_vietnam_01`) and its stage from the level's stage logic. Read from the bundles
+(`real_levels_mcom_stages`): Vietnam Rush 3 stages of 2, Vietnam Squad Rush 2 of 1, BFBC1 `*_day1` 5 of 2,
+`*_day2` 3 of 2, BFBC1's campaign levels none. On the 37 prepared BFBC2 level partitions of OPFOR's work folder the
+M-COMs are the old reader's, count for count; Valparaiso's 5 stages of 2 are its stock-MP configuration's, guid
+for guid.
+
+The spawns' stages (BOTM-PTS-4, the coordinator's decision of 2026-11-28): each base's soldier spawns follow the
+same stage counters' `Enable` / `Disable` events, so a stage's spawns route only to that stage's M-COMs. Every
+spawn of these levels is in exactly one stage; both teams' bases in every stage.
+
+Re-measured on NAV-MP1's builds (not rebuilt, the same level XML; `bfbc2 botmeasure run`, 18 levels in 6 s),
+stored as `tests/botmeasure/botmpts2_baseline.json` (BOTM-GATE-3). NAV-MP1's column: its hand-made `_mcom` entry
+(every spawn to every M-COM; its `level.xml` entries had 0-5 wrong objectives here).
+
+| level | spawns | objectives | routes found (stage spawns to stage M-COMs) | stage advances | median m | NAV-MP1 _mcom % |
+|---|---|---|---|---|---|---|
+| mp_beachhead_day1 | 70 | 10 | 138/140 (98.57 %) | 16/16 | 105.9 | - |
+| mp_beachhead_day2 | 33 | 6 | 64/66 (96.97 %) | 8/8 | 115.9 | - |
+| mp_harbour_day1 | 52 | 10 | 90/104 (86.54 %) | 12/16 | 138.1 | - |
+| mp_harbour_day2 | 42 | 6 | 82/84 (97.62 %) | 8/8 | 142.9 | - |
+| mp_ignition_day1 | 56 | 10 | 110/112 (98.21 %) | 16/16 | 160.5 | - |
+| mp_ignition_day2 | 35 | 6 | 70/70 (100.0 %) | 8/8 | 115.5 | - |
+| mp_monastery_day1 | 71 | 10 | 128/142 (90.14 %) | 12/16 | 323.5 | - |
+| mp_monastery_day2 | 47 | 6 | 90/94 (95.74 %) | 8/8 | 137.9 | - |
+| nam_mp_002r | 73 | 6 | 123/146 (84.25 %) | 6/8 | 135.4 | 83.33 |
+| nam_mp_002sr | 29 | 2 | 29/29 (100.0 %) | 1/1 | 170.2 | 100.0 |
+| nam_mp_003r | 55 | 6 | 110/110 (100.0 %) | 8/8 | 102.9 | 100.0 |
+| nam_mp_003sr | 34 | 2 | 32/34 (94.12 %) | 1/1 | 100.7 | 94.12 |
+| nam_mp_005r | 53 | 6 | 44/106 (41.51 %) | 4/8 | 99.3 | 34.59 |
+| nam_mp_005sr | 38 | 2 | 3/38 (7.89 %) | 0/1 | 37.4 | 17.11 |
+| nam_mp_006r | 62 | 6 | 96/124 (77.42 %) | 4/8 | 111.5 | 54.84 |
+| nam_mp_006sr | 36 | 2 | 11/36 (30.56 %) | 0/1 | 80.8 | 15.28 |
+| nam_mp_007r | 60 | 6 | 118/120 (98.33 %) | 8/8 | 127.9 | 98.33 |
+| nam_mp_007sr | 30 | 2 | 30/30 (100.0 %) | 1/1 | 146.2 | 100.0 |
+
+With stages the routes are the ones a bot of that stage walks (shorter: Vietnam Rush medians 99-135 m against
+120-243 m every spawn to every M-COM); nam_mp_006r rises from 55 to 77 %, nam_mp_006sr from 15 to 31 %,
+nam_mp_005r from 35 to 42 %, nam_mp_005sr falls from 17 to 8 % (3 of 38): the split levels' losses depend on which
+stage's bases lie on which side.
+MP_BEACHHEAD_DAY1 against its converted DICE file on the same points: DICE 94.29 % of the routes, 16 / 16 advances;
+NavKit 6 routes more, the median -5.9 %, the advances' median -5.1 %, walkable +0.4 %. Air spawns still count as
+failed routes (BOTM-AIR).
+
+The nam_mp_005 / 006 splits (NAV-ROWGAP): on nam_mp_006cq the two large islands (5,503 / 4,439 nodes) meet along a
+straight line at world z 14.4 (x -201 to 80) inside the detailed sectors: one 0.8 m row of cells missing on flat
+ground, no object, group member or spline along it, so not vegetation but a generator / input artifact. The
+capsule-blocked spawns sit at hut walls and `nam_wallwooden_01` fences (doors and interiors, NAV-FEAT); nam_mp_005's
+large islands lie beside the river's deep water and do not touch the main island.

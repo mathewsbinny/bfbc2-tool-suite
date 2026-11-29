@@ -124,33 +124,257 @@ fn head(s: &str, n: usize) -> String {
     s.chars().take(n).collect()
 }
 
+/// The level partition's XML patterns (`DbxEdit xml`'s text): instances, a transform, a base's lock, a name, the
+/// M-COM blueprints (any case) and one event connection (source, target, their events' names).
+fn xml_patterns() -> Option<&'static [Regex; 6]> {
+    static RES: std::sync::OnceLock<Option<[Regex; 6]>> = std::sync::OnceLock::new();
+    RES.get_or_init(|| {
+        Some([
+            Regex::new(r#"(?s)<instance guid="([^"]+)" type="([^"]+)">(.*?)</instance>"#).ok()?,
+            Regex::new(r#"<complex name="Transform">([^<]+)</complex>"#).ok()?,
+            Regex::new(r#"<field name="UnableToChangeTeam">true"#).ok()?,
+            Regex::new(r#"<field name="Name">([^<]*)</field>"#).ok()?,
+            Regex::new(r"(?i)mpobjective/mpobjective|mp_objective_vietnam/").ok()?,
+            Regex::new(concat!(
+                r#"(?s)<field ref="([^"]*)" name="Source"\s*/>\s*<field ref="([^"]*)" name="Target"\s*/>\s*"#,
+                r#"<complex name="SourceEvent">\s*<field name="Name">([^<]*)</field>.*?</complex>\s*"#,
+                r#"<complex name="TargetEvent">\s*<field name="Name">([^<]*)</field>"#
+            ))
+            .ok()?,
+        ])
+    })
+    .as_ref()
+}
+
+/// One event connection of the level partition: source and target (upper-case guids, the reference's last part),
+/// the source's and the target's event names.
+type Event<'a> = (String, String, &'a str, &'a str);
+
+/// BOTM-PTS-4: the Rush stage (0, 1, ...) of each M-COM, from the level's own stage logic (GAME-RUSH-1, GAME-RUSH-2):
+/// an M-COM's `onDestroyed` triggers its stage counters (`MultipleTriggerEntityData`, `Trigger`); a counter's
+/// `OnTrigger` enables the next stage's counter (`Enable`). The longest enable chain of fed counters is the stage
+/// order (the per-team relay counters stand alone), the first chain of that length in the events' order; an M-COM's
+/// stage is the first chain counter it feeds. An M-COM that feeds none has no stage.
+fn rush_stages(
+    events: &[Event<'_>],
+    ty: &std::collections::HashMap<String, &str>,
+    mcoms: &std::collections::HashSet<String>,
+) -> (std::collections::HashMap<String, i64>, Vec<String>) {
+    const MT: &str = "MultipleTriggerEntityData";
+    let is_mt = |g: &str| ty.get(g).is_some_and(|t| *t == MT);
+    let mut feeds: std::collections::HashMap<&str, Vec<&str>> = std::collections::HashMap::new();
+    let mut fed_order: Vec<&str> = Vec::new();
+    for (s, d, se, te) in events {
+        if mcoms.contains(s) && *se == "onDestroyed" && *te == "Trigger" && is_mt(d) {
+            if !fed_order.contains(&d.as_str()) {
+                fed_order.push(d);
+            }
+            feeds.entry(s.as_str()).or_default().push(d);
+        }
+    }
+    let mut enabled_by: std::collections::HashMap<&str, &str> = std::collections::HashMap::new();
+    let mut next: std::collections::HashMap<&str, &str> = std::collections::HashMap::new();
+    for (s, d, se, te) in events {
+        if *se == "OnTrigger"
+            && *te == "Enable"
+            && s != d
+            && fed_order.contains(&s.as_str())
+            && fed_order.contains(&d.as_str())
+            && !enabled_by.contains_key(d.as_str())
+            && !next.contains_key(s.as_str())
+        {
+            enabled_by.insert(d, s);
+            next.insert(s, d);
+        }
+    }
+    let mut chain: Vec<&str> = Vec::new();
+    for &h in fed_order.iter().filter(|t| !enabled_by.contains_key(*t)) {
+        let mut c = vec![h];
+        while let Some(&n) = c.last().and_then(|l| next.get(l)) {
+            if c.contains(&n) {
+                break;
+            }
+            c.push(n);
+        }
+        if c.len() > chain.len() {
+            chain = c;
+        }
+    }
+    let mut out = std::collections::HashMap::new();
+    #[allow(
+        clippy::iter_over_hash_type,
+        reason = "each M-COM's own stage, the same in any order"
+    )]
+    for (m, fs) in &feeds {
+        if let Some(i) = chain.iter().position(|c| fs.contains(c)) {
+            out.insert((*m).to_owned(), i64::try_from(i).unwrap_or(i64::MAX));
+        }
+    }
+    (out, chain.into_iter().map(str::to_owned).collect())
+}
+
+/// The guids an instance's array `name` lists (`<item ref=...>`, each reference's last part in upper case).
+fn array_refs(body: &str, name: &str) -> Vec<String> {
+    let open = format!("<array name=\"{name}\">");
+    let Some((_, rest)) = body.split_once(&open) else {
+        return Vec::new();
+    };
+    let inner = rest.split_once("</array>").map_or(rest, |(a, _)| a);
+    inner
+        .split("<item ref=\"")
+        .skip(1)
+        .filter_map(|s| s.split_once('"').map(|(r, _)| r))
+        .filter(|r| *r != "null")
+        .map(|r| r.rsplit('/').next().unwrap_or(r).to_ascii_uppercase())
+        .collect()
+}
+
+/// A field's first value in an instance's text (`<field name="...">value</field>`).
+fn field<'a>(body: &'a str, name: &str) -> Option<&'a str> {
+    let open = format!("<field name=\"{name}\">");
+    let (_, rest) = body.split_once(&open)?;
+    rest.split_once("</field>").map(|(v, _)| v)
+}
+
+/// BOTM-PTS-4: each alternate spawn's Rush stages and team, from the same stage logic as the M-COMs': the spawn
+/// bases (`CapturePointEntityData`) and soldier spawns (`SoldierSpawnEntityData`) start as their `Enabled` field
+/// says; stage k (k > 0) begins with stage k - 1's counter's `OnTrigger` events and then stage k's counter's
+/// `OnEnabled` events (stage 0 with its counter's `OnEnabled`), each `Enable` / `Disable` aimed at a base or a
+/// soldier spawn applied in the events' order. In a stage, a soldier spawn a base lists is in use while one of its
+/// bases is enabled and no event has disabled the spawn itself since it was last enabled; a soldier spawn no base
+/// lists is in use while it is enabled. An alternate spawn is in a stage when a soldier spawn in use lists it
+/// (`AlternativeSpawnPoints`), with that soldier spawn's `Team`. Empty when there is no stage chain.
+fn spawn_stages(
+    events: &[Event<'_>],
+    all: &[(String, &str, &str)],
+    ty: &std::collections::HashMap<String, &str>,
+    chain: &[String],
+) -> std::collections::HashMap<String, Vec<(i64, String)>> {
+    use std::collections::HashMap;
+    let mut out: HashMap<String, Vec<(i64, String)>> = HashMap::new();
+    if chain.is_empty() {
+        return out;
+    }
+    let body: HashMap<&str, &str> = all.iter().map(|(g, _, b)| (g.as_str(), *b)).collect();
+    let is = |g: &str, t: &str| ty.get(g).is_some_and(|x| *x == t);
+    let (cp, ss) = ("CapturePointEntityData", "SoldierSpawnEntityData");
+    let enabled = |g: &str| body.get(g).and_then(|b| field(b, "Enabled")) == Some("true");
+    // the bases and their soldier spawns, in the partition's order
+    let bases: Vec<&str> = all
+        .iter()
+        .filter(|(g, _, _)| is(g, cp))
+        .map(|(g, _, _)| g.as_str())
+        .collect();
+    let spawners: Vec<&str> = all
+        .iter()
+        .filter(|(g, _, _)| is(g, ss))
+        .map(|(g, _, _)| g.as_str())
+        .collect();
+    let mut listed_by: HashMap<String, Vec<&str>> = HashMap::new();
+    for &b in &bases {
+        for s in array_refs(body.get(b).copied().unwrap_or_default(), "Spawners") {
+            listed_by.entry(s).or_default().push(b);
+        }
+    }
+    let mut base_on: HashMap<&str, bool> = bases.iter().map(|&b| (b, enabled(b))).collect();
+    // a listed spawn's own state counts only once an event set it; an unlisted one's starts as its field
+    let mut own: HashMap<&str, Option<bool>> = spawners
+        .iter()
+        .map(|&s| (s, (!listed_by.contains_key(s)).then(|| enabled(s))))
+        .collect();
+    let apply = |src: &str, sev: &str, base_on: &mut HashMap<&str, bool>, own: &mut HashMap<&str, Option<bool>>| {
+        for (s, d, se, te) in events {
+            if s != src || *se != sev || !(*te == "Enable" || *te == "Disable") {
+                continue;
+            }
+            let on = *te == "Enable";
+            if let Some(v) = base_on.get_mut(d.as_str()) {
+                *v = on;
+            } else if let Some(v) = own.get_mut(d.as_str()) {
+                *v = Some(on);
+            }
+        }
+    };
+    for (k, counter) in chain.iter().enumerate() {
+        if let Some(prev) = k.checked_sub(1).and_then(|p| chain.get(p)) {
+            apply(prev, "OnTrigger", &mut base_on, &mut own);
+        }
+        apply(counter, "OnEnabled", &mut base_on, &mut own);
+        let stage = i64::try_from(k).unwrap_or(i64::MAX);
+        for &s in &spawners {
+            let own_state = own.get(s).copied().flatten();
+            let in_use = match listed_by.get(s) {
+                Some(bs) => bs.iter().any(|b| base_on.get(b).copied().unwrap_or(false)) && own_state != Some(false),
+                None => own_state == Some(true),
+            };
+            if !in_use {
+                continue;
+            }
+            let b = body.get(s).copied().unwrap_or_default();
+            let team = field(b, "Team").unwrap_or("TeamX").to_owned();
+            for a in array_refs(b, "AlternativeSpawnPoints") {
+                let e = out.entry(a).or_default();
+                if !e.iter().any(|(st, t)| *st == stage && *t == team) {
+                    e.push((stage, team.clone()));
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The partition's event connections in order (BOTM-PTS-4), each reference's last part in upper case.
+fn level_events<'a>(event: &Regex, text: &'a str) -> Vec<Event<'a>> {
+    let last_upper = |r: &str| r.rsplit('/').next().unwrap_or(r).to_ascii_uppercase();
+    event
+        .captures_iter(text)
+        .filter_map(|c| {
+            Some((
+                last_upper(c.get(1)?.as_str()),
+                last_upper(c.get(2)?.as_str()),
+                c.get(3)?.as_str(),
+                c.get(4)?.as_str(),
+            ))
+        })
+        .collect()
+}
+
 /// BOTM-PTS-1: the points of a prepared level partition's XML (`DbxEdit xml`'s text): each instance with a
 /// `Transform` away from the origin - an `AlternateSpawnEntityData` is a spawn; a `CapturePointEntityData` that can
-/// change team is an objective by its `Name`; a `ReferenceObjectData` of `mpobjective/mpobjective` is an M-COM. When
-/// the level has M-COMs (Rush), they are its objectives and the capture points (its bases) are not.
+/// change team is an objective by its `Name`; an M-COM (BOTM-PTS-4: a `ReferenceObjectData` whose events reach an
+/// arm / defuse `GameInteractionEntityData`, or of the M-COM blueprints `mpobjective/mpobjective`, any case, and
+/// Vietnam's `mp_objective_vietnam`) is an objective with its Rush stage. When the level has M-COMs (Rush), they are
+/// its objectives and the capture points (its bases) are not.
 #[must_use]
 pub fn points_from_level_xml(text: &str, source: &str) -> Points {
-    static RES: std::sync::OnceLock<Option<[Regex; 4]>> = std::sync::OnceLock::new();
-    let Some([inst, transform, locked, name]) = RES
-        .get_or_init(|| {
-            Some([
-                Regex::new(r#"(?s)<instance guid="([^"]+)" type="([^"]+)">(.*?)</instance>"#).ok()?,
-                Regex::new(r#"<complex name="Transform">([^<]+)</complex>"#).ok()?,
-                Regex::new(r#"<field name="UnableToChangeTeam">true"#).ok()?,
-                Regex::new(r#"<field name="Name">([^<]*)</field>"#).ok()?,
-            ])
-        })
-        .as_ref()
-    else {
+    let Some([inst, transform, locked, name, mcom_bp, event]) = xml_patterns() else {
         return Points::default();
     };
+    let events = level_events(event, text);
+    let all: Vec<(String, &str, &str)> = inst
+        .captures_iter(text)
+        .filter_map(|c| {
+            Some((
+                c.get(1)?.as_str().to_ascii_uppercase(),
+                c.get(2)?.as_str(),
+                c.get(3)?.as_str(),
+            ))
+        })
+        .collect();
+    let ty: std::collections::HashMap<String, &str> = all
+        .iter()
+        .map(|(g, t, _)| (g.clone(), t.rsplit('.').next().unwrap_or(t)))
+        .collect();
+    let interacts: std::collections::HashSet<&str> = events
+        .iter()
+        .filter(|(_, d, _, _)| ty.get(d).is_some_and(|t| *t == "GameInteractionEntityData"))
+        .map(|(s, _, _, _)| s.as_str())
+        .collect();
     let mut spawns = Vec::new();
     let mut orders: Vec<Objective> = Vec::new();
-    for c in inst.captures_iter(text) {
-        let (Some(guid), Some(typ), Some(body)) = (c.get(1), c.get(2), c.get(3)) else {
-            continue;
-        };
-        let (guid, typ, body) = (guid.as_str(), typ.as_str(), body.as_str());
+    let mut mcoms: Vec<(String, usize)> = Vec::new();
+    for (guid, typ, body) in &all {
+        let (typ, body) = (*typ, *body);
         let Some(t) = transform.captures(body).and_then(|t| t.get(1)) else {
             continue;
         };
@@ -164,12 +388,15 @@ pub fn points_from_level_xml(text: &str, source: &str) -> Points {
         }
         let id = head(guid, 8);
         if typ.ends_with(".AlternateSpawnEntityData") {
-            spawns.push(Spawn {
-                id,
-                team: "TeamX".into(),
-                pos,
-                stage: None,
-            });
+            spawns.push((
+                guid.clone(),
+                Spawn {
+                    id,
+                    team: "TeamX".into(),
+                    pos,
+                    stage: None,
+                },
+            ));
         } else if typ.ends_with(".CapturePointEntityData") {
             if locked.is_match(body) {
                 continue;
@@ -184,7 +411,9 @@ pub fn points_from_level_xml(text: &str, source: &str) -> Points {
                 stage: None,
                 pos,
             });
-        } else if typ.ends_with(".ReferenceObjectData") && body.contains("mpobjective/mpobjective") {
+        } else if typ.ends_with(".ReferenceObjectData") && (interacts.contains(guid.as_str()) || mcom_bp.is_match(body))
+        {
+            mcoms.push((guid.clone(), orders.len()));
             orders.push(Objective {
                 key: format!("MCOM_{id}"),
                 stage: None,
@@ -192,15 +421,52 @@ pub fn points_from_level_xml(text: &str, source: &str) -> Points {
             });
         }
     }
-    let mcoms: Vec<Objective> = orders.iter().filter(|o| o.key.starts_with("MCOM_")).cloned().collect();
     if !mcoms.is_empty() {
-        orders = mcoms;
+        let set: std::collections::HashSet<String> = mcoms.iter().map(|(g, _)| g.clone()).collect();
+        let (stage, chain) = rush_stages(&events, &ty, &set);
+        spawns = staged_spawns(spawns, &spawn_stages(&events, &all, &ty, &chain));
+        let mut staged = Vec::with_capacity(mcoms.len());
+        for (g, i) in &mcoms {
+            if let Some(o) = orders.get(*i) {
+                staged.push(Objective {
+                    stage: stage.get(g).copied(),
+                    ..o.clone()
+                });
+            }
+        }
+        orders = staged;
     }
     Points {
         source: source.to_owned(),
-        spawns,
+        spawns: spawns.into_iter().map(|(_, s)| s).collect(),
         objectives: Points::dedup(orders),
     }
+}
+
+/// BOTM-PTS-4: with a level's spawn stages, each alternate spawn once per (stage, team) it is in use for, in the
+/// partition's order; a spawn no stage uses is left out (no player spawns there in the mode). Without spawn stages the
+/// spawns as they are (no stage: BOTM-PTS-3 sends them to every objective).
+fn staged_spawns(
+    spawns: Vec<(String, Spawn)>,
+    stages: &std::collections::HashMap<String, Vec<(i64, String)>>,
+) -> Vec<(String, Spawn)> {
+    if stages.is_empty() {
+        return spawns;
+    }
+    let mut out = Vec::new();
+    for (g, s) in spawns {
+        for (stage, team) in stages.get(&g).map_or(&[][..], Vec::as_slice) {
+            out.push((
+                g.clone(),
+                Spawn {
+                    team: team.clone(),
+                    stage: Some(*stage),
+                    ..s.clone()
+                },
+            ));
+        }
+    }
+    out
 }
 
 fn pos_of(v: &serde_json::Value) -> Option<[f64; 3]> {

@@ -1489,6 +1489,23 @@ body = "Round NAV-MP1: some AlternateSpawnEntityData stand 80-110 m above the gr
 source = "NAV-MP1 diagnosis (2026-11-28)"
 
 [[task]]
+id = "botm-pts2"
+code = "BOTM-PTS2"
+title = "botmeasure: Vietnam M-COMs and BFBC1 Gold Rush crates read as objectives, with their stages (BOTM-PTS-4)"
+lane = "run"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "gate"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "botm-pts2"
+parent = "bot-meas1"
+benchmarks = ["BOTM-PTS2"]
+spec = ["BOTM-PTS-1", "BOTM-PTS-4"]
+body = "NAV-MP1 found BOTM-PTS-1 misses Vietnam's M-COMs (mp_objective_vietnam_01) and BFBC1's Gold Rush crates (DICE's Objects/Objects/MPobjective/MPobjective, upper case: the reader matched lower case only). The level XML reader now takes an M-COM as the game marks it (a placed object whose events reach the arm / defuse interaction, or an M-COM blueprint in any case) and its Rush stage from the level's own stage logic (onDestroyed -> stage counter, the counters' enable chain; GAME-RUSH-1 / 2). Rush spawns get their stages the same way (the bases and soldier spawns the stage counters enable and disable), so each stage's spawns route only to its M-COMs. Vietnam Rush and Squad Rush and BFBC1 Gold Rush re-measured on NAV-MP1's builds (tests/botmeasure/botmpts2_baseline.json); the nam_mp_005 / 006 splits looked at (results in _rounds/botm-pts2/results.json, NAV-ROWGAP)."
+source = "NAV-MP1 results (2026-11-28), the user's request"
+
+[[task]]
 id = "bots-breach"
 code = "BOTS-BREACH"
 title = "Breach links through destruction"
@@ -4525,6 +4542,19 @@ tags = ["host", "formats"]
 raised = "2026-10-23"
 reason = "Ruled out: builder port into the DLL and live Kynapse edits; breach links instead"
 source = "DEVELOPMENT_NOTES section 7"
+
+[[task]]
+id = "nav-rowgap"
+code = "NAV-ROWGAP"
+title = "NavKit: nam_mp_006 cut in two halves by one missing row of 0.8 m cells at world z 14.4 (no object there)"
+lane = "later"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "navkit", "generator"]
+raised = "2026-11-28"
+parent = "nav-mp1"
+body = "Round BOTM-PTS2 (looking at NAV-MP1's Vietnam 005 / 006 splits): on nam_mp_006cq the main island (5,503 nodes) and the second (4,439) meet along a straight east-west line at world z 14.4, x -201 to 80, in the detailed (0.2 m) sectors of sector row 5: the main island's cells end at z 13.6 and the other's start at 15.2 at the same height (flat ground, y 67-72), one 0.8 m row missing across 280 m; adjacent detailed areas of one sector on the two islands (0x205 755 / 756, 0x305 2153 / 2156, 0x405 3646 / 3647). nam_mp_006r has the other island start at the same world z 15.2. No placed object, group member (forest, middlegrowth), terrain spline or combat-area edge lies along the line (the bushes near it are scattered, not a line), so NAV-MP1's vegetation hypothesis does not hold: a generator / input artifact, not level geometry. To decide: re-sample nam_mp_006cq and look at the 0.2 m samples of rows z 14.0-14.8 (sampler: terrain collision seam or band edge) against the build (area join across the row). The capsule-blocked spawns of 005 / 006 are mostly at hut walls and nam_wallwooden_01 fences (NAV-FEAT doors / interiors); 005's large islands lie beside deep water (1.5 M under-water surfaces left out) and do not touch the main island: the river, genuine."
+source = "BOTM-PTS2 (2026-11-28), _rounds/botm-pts2/results.json"
 
 [[task]]
 id = "nav-setup1"

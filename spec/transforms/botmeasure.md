@@ -21,13 +21,13 @@ Status: **verified**
 The level partition's XML (`DbxEdit xml`'s text; in a level's work folder `work\levels\<lv>\`, the first `<lv>.xml`
 of any case under `pkg\levels\`, else under `dist\levels\`, a folder's own files before its subfolders') is read
 instance by instance; an instance counts when its first `Transform` has a position (values 13-15 of its 16) more
-than 1 mm from the origin on some axis. An `AlternateSpawnEntityData` is a spawn (no team, no stage). A
-`CapturePointEntityData` is an objective by its `Name` (its guid's first 8 characters when the name is empty) unless
-`UnableToChangeTeam` is true (a team's base). A `ReferenceObjectData` of `mpobjective/mpobjective` is an M-COM
-(`MCOM_<guid>`). When a level has M-COMs (Rush), they are its objectives and its capture points are not (on Rush
-they are the spawn bases).
+than 1 mm from the origin on some axis. An `AlternateSpawnEntityData` is a spawn (on Rush with its team and
+stages, BOTM-PTS-4). A `CapturePointEntityData` is an objective by its `Name` (its guid's first 8 characters
+when the name is empty) unless `UnableToChangeTeam` is true (a team's base). An M-COM (BOTM-PTS-4) is an objective
+`MCOM_<guid>` with its Rush stage. When a level has M-COMs (Rush), they are its objectives and its capture points
+are not (on Rush they are the spawn bases).
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:132-204] [code: rust/bc2-navbuild/src/botmeasure.rs:264-295]
+[code: rust/bc2-navbuild/src/botmeasure.rs:342-470] [code: rust/bc2-navbuild/src/botmeasure.rs:530-561]
 [test: rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_points]
 
 ### BOTM-PTS-2: A level's points from a stock-MP configuration
@@ -36,10 +36,10 @@ Status: **verified**
 
 A stock-MP configuration (`work\stockmp\<lv>\config.json`, XSMP-CFG-1) gives its `spawners` (team, position,
 stage) as the spawns and its `orders` (objective, position, stage) as the objectives. A spawner or order without a
-position of three numbers, or a configuration without both lists, is refused. This is how a Rush level's stages
-reach the measure: the level XML carries none.
+position of three numbers, or a configuration without both lists, is refused. A configuration also gives the
+spawners' stages (the level XML's spawn and M-COM stages are BOTM-PTS-4's).
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:219-262] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs]
+[code: rust/bc2-navbuild/src/botmeasure.rs:485-528] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs]
 
 ### BOTM-PTS-3: The routes asked for
 
@@ -51,6 +51,46 @@ after objective; a spawn or an objective without a stage goes with every stage. 
 objective to every objective of the next stage (stage + 1).
 
 [code: rust/bc2-navbuild/src/botmeasure.rs:82-120] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs]
+
+### BOTM-PTS-4: M-COMs and gold crates, with their stages, from the level's own logic
+
+Status: **verified**
+
+An M-COM is a placed `ReferenceObjectData` (BOTM-PTS-1's position rule) whose events reach an arm / defuse
+`GameInteractionEntityData`, or whose text names an M-COM blueprint in any case: `mpobjective/mpobjective`
+(BFBC2, lower case; BFBC1's Gold Rush crates `Objects/Objects/MPobjective/MPobjective`, DICE's own reference
+carried through the console port) or Vietnam's `mp_objective_vietnam/` (`mp_objective_vietnam_01`; its Squad Rush
+M-COMs are named `GoldCrate`, as BFBC2's are). This is the game's own marking (GAME-RUSH-1). BOTM-PTS-1's first
+reading matched only the lower-case BFBC2 reference, so Vietnam's and BFBC1's objectives were missed.
+
+Its stage comes from the level's stage logic (GAME-RUSH-1, GAME-RUSH-2), read from the partition's event
+connections: an M-COM's `onDestroyed` triggers (`Trigger`) its stage counters (`MultipleTriggerEntityData`); a
+counter's `OnTrigger` enables (`Enable`) the next stage's. The longest such enable chain of fed counters is the
+stage order (DICE's per-team relay counters, `Team1_trigger` and `teamN_basedestructionrelaytrigger`, stand alone),
+the first of that length in the events' order; the stage (0 first) is the first chain counter the M-COM feeds. An
+M-COM that feeds none has no stage (BOTM-PTS-3: it goes with every stage). Read from the bundles: Vietnam Rush 3
+stages of 2 (`Base 1 / 2 / 3 crates destroyed`), Vietnam Squad Rush 2 of 1, BFBC1 `*_day1` 5 of 2 and `*_day2` 3 of
+2, BFBC1's campaign levels none; on the stock BFBC2 levels the same M-COMs as before, and Valparaiso's 5 stages of 2
+are the stock-MP configuration's (BOTM-PTS-2) guid for guid.
+
+The spawns' stages come from the same stage counters, as the game switches its spawn bases: the bases
+(`CapturePointEntityData`) and soldier spawns (`SoldierSpawnEntityData`) start as their `Enabled` field says; stage k
+begins with stage k - 1's counter's `OnTrigger` events and then stage k's counter's `OnEnabled` events, each `Enable`
+/ `Disable` aimed at a base or a soldier spawn applied in the events' order (on every level read the events go to
+them directly; following the event glue one or two steps further changes nothing). In a stage a soldier spawn that
+a base lists (`Spawners`) is in use while one of its bases is enabled and no event has disabled the spawn itself
+since; a soldier spawn no base lists, while it is enabled. An `AlternateSpawnEntityData` is a spawn of that stage
+when a soldier spawn in use lists it (`AlternativeSpawnPoints`), with the soldier spawn's `Team`; once per (stage,
+team), and a spawn no stage uses is left out. So each stage's spawns route only to that stage's M-COMs
+(BOTM-PTS-3). Without a stage chain the spawns keep no stage. Read from the bundles: both teams' bases in every stage
+of all 18 Vietnam and BFBC1 Rush levels; `nam_mp_002r` Team1 / Team2 spawns 12 / 13 (NVA Fish Market, US drop zone),
+15 / 10 (NVA Shrine, US Fish Market), 12 / 11 (NVA Temple, US Shrine); `mp_harbour_day2` 8 / 5, 8 / 9, 5 / 7.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:127-340] [code: rust/bc2-navbuild/src/botmeasure.rs:342-470]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_mcom_stages]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_spawn_stages]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::real_levels_mcom_stages]
+[data: BOTM-PTS2 survey: 10 Vietnam Rush and Squad Rush, 15 BFBC1 and 37 prepared BFBC2 level partitions, the old and new M-COM counts and stages]
 
 ## 2. The route graph
 
@@ -65,7 +105,7 @@ the largest island's share of the nodes in per cent (two decimals); walkable cel
 whole metres down); the main area (the cells whose area is on the largest island, the same way). The report names a
 file by its folder and its own name only, with the first 16 hex digits of its SHA-1.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:663-728] [code: rust/bc2-navbuild/src/navdata.rs:251-499]
+[code: rust/bc2-navbuild/src/botmeasure.rs:929-994] [code: rust/bc2-navbuild/src/navdata.rs:251-499]
 [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
 
 ### BOTM-GRF-2: One-way traps
@@ -76,7 +116,7 @@ From the first objective's joined node (BOTM-RTE-1), the nodes reached along the
 (`reach_from_main_nodes`), and those of them from which that node cannot be reached again are one-way traps (a bot
 that walks there cannot come back). Neither figure is given when the first objective joins no node.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:613-640] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+[code: rust/bc2-navbuild/src/botmeasure.rs:879-906] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
 
 ## 3. The routes
 
@@ -90,7 +130,7 @@ islands there is no route (the islands are the graph's connected parts); else th
 directed edges and stored costs (`navpath.route`, `bc2_navbuild::astar`) finds it, and its length is the node
 chain's 3-D length.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:560-578] [code: rust/bc2-navbuild/src/navdata.rs:499-585]
+[code: rust/bc2-navbuild/src/botmeasure.rs:826-844] [code: rust/bc2-navbuild/src/navdata.rs:499-585]
 [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
 
 ### BOTM-RTE-2: A set of routes, summarised
@@ -103,7 +143,7 @@ at least 1 m; three decimals), the median length's time at 3.5 m/s (running) and
 route's time at 3.5 m/s (s, one decimal). A median of an even count is the mean of the two middle values. The
 roundings are Python's `round` (the correctly rounded decimal), as BOT0's report has them.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:540-611] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+[code: rust/bc2-navbuild/src/botmeasure.rs:806-877] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
 
 ### BOTM-RTE-3: Why a route was not found
 
@@ -113,7 +153,7 @@ Each route not found is counted under one reason, in this order: `no route node 
 `... of the end point`, `the points are on different islands`, `same island, but no route along the edges'
 directions` (one-way edges) - the path test's reasons without their numbers.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:560-578] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
+[code: rust/bc2-navbuild/src/botmeasure.rs:826-844] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures]
 
 ## 4. Parity with DICE's file
 
@@ -126,7 +166,7 @@ it, from the reported figures: routes found and Rush advances found as differenc
 lengths, walkable area and main area in per cent against the reference's (one decimal, + more); large islands as a
 difference.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:728-783] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::parity_column]
+[code: rust/bc2-navbuild/src/botmeasure.rs:994-1049] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::parity_column]
 
 ### BOTM-PAR-2: Round BOT0's numbers come out again
 
@@ -157,7 +197,7 @@ points; the walkable area shrinks by more than its per cent. The default toleran
 1 point, 2 %, 0 traps. Any loss fails the run (exit code 1). A level whose files are not on the PC is skipped and
 not compared, unless every level is required (`--require-all`), when the skip fails the run.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:813-918] [code: rust/bc2-cli/src/botmeasure_cli.rs:307-408]
+[code: rust/bc2-navbuild/src/botmeasure.rs:1079-1184] [code: rust/bc2-cli/src/botmeasure_cli.rs:307-408]
 [test: rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses] [test: tests/test_botmeasure.py::quick]
 
 ### BOTM-GATE-2: The quick tier's synthetic level
@@ -170,7 +210,7 @@ and the same file with the two squares' legs cut. The quick tier measures it (3 
 against `tests/botmeasure/synthetic_baseline.json`, which passes, and the cut file, which fails on routes found and
 the main share; no game data.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:977-1098] [test: tests/test_botmeasure.py::quick]
+[code: rust/bc2-navbuild/src/botmeasure.rs:1243-1364] [test: tests/test_botmeasure.py::quick]
 
 ### BOTM-GATE-3: The stored baseline's format, with build records
 
@@ -206,7 +246,7 @@ record (generator, wall-clock seconds, peak memory in MB, the file's bytes, the 
 read back as written, and not gated. A baseline is a per-level summary (about 1 KB per file measured): one of every
 MP level and its files stays far below the repository's 1,000,000-byte limit for a committed file.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:360-388] [code: rust/bc2-cli/src/botmeasure_cli.rs:219-287]
+[code: rust/bc2-navbuild/src/botmeasure.rs:626-654] [code: rust/bc2-cli/src/botmeasure_cli.rs:219-287]
 [test: rust/bc2-navbuild/src/botmeasure_tests.rs::baseline_with_build_records]
 
 ## Open questions
