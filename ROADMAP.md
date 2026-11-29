@@ -57,6 +57,7 @@ The groups in the order the user ranked them, each with the ruling it comes from
 
 | Round | Branch | Repositories | What | Merge after |
 |---|---|---|---|---|
+| NAV-PARITY-RETAKE |  | suite | Re-take the editor's game-tier nav_parity answers |  |
 | HK0-table | hk0 (suite) | suite | HK0's patch-site table (471 records) and its probe spec/probes/patch_sites.py |  |
 | DP1 | dp1 (suite) | suite | The data root and BF1943's extracted data out of the retired operation-rising-sun folder |  |
 | CL-JUNC | light1 (suite) | private | Remove the bfbc2-decomp-private junction |  |
@@ -69,7 +70,6 @@ The groups in the order the user ranked them, each with the ruling it comes from
 | Task | Repositories | What | After |
 |---|---|---|---|
 | ERA-TAGS | xenolith, suite, bfo | The converters write each level description's real era tag (BC1 / PACIFIC), not the donor's BC2: HK1 measured it on 15 BFBC1 and 4 BF1943 levels: their level descriptions carry the donor's BC2 tag, so the host's per-level era parser (HK1a) cannot tell the era ... | GM2 |
-| NAV-PARITY-RETAKE | suite | Re-take the editor's game-tier nav_parity answers: Part done on branch light1: the MP_005 overlay test (view_toggles mp_005_overlays_walk_and_modes) now asserts what is right for whatever path data the game copy holds ... |  |
 | CV3 | xenolith | BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed: BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed. CT1 impact: broken; when: now ... |  |
 | NRM-BC3 | suite | Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa: The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by ... |  |
 | XM4 | suite, xenolith | bc2-shader (with SM3) and bc2-xma into xenolith: After SC1-SM3. Proof: the translator's recorded answers; XMA-DEC-1. Size M. | SC1-SM3 |

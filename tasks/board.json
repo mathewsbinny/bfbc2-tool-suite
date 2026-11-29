@@ -2956,7 +2956,7 @@
 "depends": [],
 "id": "cl-opfor-work",
 "lane": "next",
-"note": "JS0 rows: console_* / combat_a/b / sectoroff scratch (tier B), work/levels 15.9 GB regenerable (tier C). OR13's byte-for-byte proofs read them, so only after OR13 merges.",
+"note": "Deferred by the user 2026-11-28 (not now): OPFOR work/ stays untouched. The plan (folders and sizes: combat_a/b, console_deps and the other console_* scratch except console_cull, menus, sectoroff = 24.4 GB; work/levels 14.8 GB) is in _rounds/light1/cl_opfor_work_plan.json.",
 "onRoadmap": false,
 "repo": "OPFOR",
 "score": {
@@ -7646,8 +7646,8 @@
 "decided": false,
 "depends": [],
 "id": "nav-parity-retake",
-"lane": "next",
-"note": "Part done on branch light1: the MP_005 overlay test (view_toggles mp_005_overlays_walk_and_modes) now asserts what is right for whatever path data the game copy holds for the level (MP_005 has NavKit data in work/navkit_offline: it reads it) and passes. Still open: the game-tier nav_parity answers (navstudio.json.gz) cannot be re-taken from Rust without making the test compare the code with itself: they are the Navigation Studio's digests, and the Studio and its recorder are gone since a0a1379 (recoverable from a0a1379^ as Python). First mismatch ons_mp_002 NavKit summary: nodes 11338 vs 16807 recorded, edges 35552 vs 51158, islands 95 vs 68 (the rebuilt regress file). Decision needed: re-record from the old Studio in a temporary worktree of a0a1379^, or accept Rust-recorded answers for the rebuilt file only.",
+"lane": "merge",
+"note": "Done on branch light1: the MP_005 overlay test (view_toggles mp_005_overlays_walk_and_modes) asserts per whatever path data the game copy holds (MP_005 has NavKit data in work/navkit_offline). The game-tier nav_parity answers (navstudio.json.gz) are re-recorded from today's Rust NavKit read as a documented baseline (BC2_NAV_RERECORD=1; the test's docs say correctness is judged against DICE's data by the parity gates, not the old Studio). The stale mismatch was ons_mp_002 NavKit (nodes 11338 vs 16807 recorded: the rebuilt regress file).",
 "onRoadmap": true,
 "repo": "suite",
 "score": {

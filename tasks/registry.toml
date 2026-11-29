@@ -1986,7 +1986,7 @@ category = "repos"
 tags = ["onslaught", "editor", "tooling"]
 raised = "2026-11-27"
 score = { d = 1, t = 1, h = 0.5 }
-body = "Deferred by the user 2026-11-28 ("not now"): OPFOR work/ stays untouched. The plan (folders and sizes: combat_a/b, console_deps and the other console_* scratch except console_cull, menus, sectoroff = 24.4 GB; work/levels 14.8 GB) is in _rounds/light1/cl_opfor_work_plan.json."
+body = "Deferred by the user 2026-11-28 (not now): OPFOR work/ stays untouched. The plan (folders and sizes: combat_a/b, console_deps and the other console_* scratch except console_cull, menus, sectoroff = 24.4 GB; work/levels 14.8 GB) is in _rounds/light1/cl_opfor_work_plan.json."
 source = "TR0; session; _rounds/js0 actions.tsv"
 
 [[task]]
