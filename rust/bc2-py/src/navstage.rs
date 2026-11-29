@@ -399,6 +399,8 @@ fn inputs_of(d: &Bound<'_, PyDict>) -> PyResult<Inputs> {
                 Some(std::sync::Arc::new(hf))
             }
         },
+
+        objects: None,
     })
 }
 
