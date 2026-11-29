@@ -1489,6 +1489,22 @@ body = "Round NAV-MP1: some AlternateSpawnEntityData stand 80-110 m above the gr
 source = "NAV-MP1 diagnosis (2026-11-28)"
 
 [[task]]
+id = "botm-mm1"
+code = "BOTM-MM1"
+title = "botmeasure: multimodal routes (carrier to objective by craft) and their gate"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navigation", "gate", "pacific"]
+raised = "2026-11-28"
+parent = "bot-meas1"
+depends = ["ww2-plan1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 2.5
+body = "Plans list side-file worlds beside the .hpd; per team carrier spawn x objective: found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %)."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
 id = "bots-breach"
 code = "BOTS-BREACH"
 title = "Breach links through destruction"
@@ -8896,6 +8912,36 @@ body = "User-approved clean-up of Nelson Bay debugging folders recorded"
 source = "OPFOR git 36bd019"
 
 [[task]]
+id = "ww2-aikits"
+code = "WW2-AIKITS"
+title = "The AI toolkit's WW2 mode: no modern kits on WW2 levels"
+lane = "hold"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 2.0
+body = "Standing ruling: the stock-MP AI layer gets a WW2 mode (WW2_US / WW2_JP kits) that refuses modern kits on WW2 levels."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
+id = "ww2-air1"
+code = "WW2-AIR1"
+title = "Air worlds in Rust: altitude floor, cruise surface, take-off lanes, parachute drops"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "navigation"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 4.0
+body = "Port of airnav1943: 16 m floor (terrain + object tops + 25 m), cruise 60 m above climbing <= 7 deg, 64 m nodes, collision-checked take-off lanes (carrier decks, airfields), climb-out / approach links, parachute drops over bases, flags and non-carrier islands, repair-pad landing targets; side file."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
 id = "ww2-ambience"
 code = "WW2-AMBIENCE"
 title = "Wake ambience"
@@ -8929,6 +8975,39 @@ tags = ["re"]
 done = "2026-10-31"
 body = "User's BF1943 copy researched: skeletons, every WW2 weapon model, animation porting tools"
 source = "OPFOR git 35c9d96, 4594aeb, 35c53ce"
+
+[[task]]
+id = "ww2-bot0"
+code = "WW2-BOT0"
+title = "WW2 bots design: water meshes, nearest capable vehicle, multimodal planner, pilots"
+lane = "done"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots", "navigation"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+parent = "ww2-nav"
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 3.0
+body = "Design + feasibility (_rounds/ww2-bot0/design.json): the runtime loads one database per PathfindingTypes entry, DICE ships infantry + vehicle worlds only, NTNone boats and no fixed-wing AI, so boats and planes get side-file worlds and direct analog input while ground vehicles use DICE's driver on a NavKit vehicle world; based on the user's BF1943 vehicle worlds and rsnav followers (ported to Rust); 14 rounds, about 47.5 agent-h, registered on hold under WW2-NAV / VEH-AI."
+source = "the user, 2026-11-28 (WW2 bots request)"
+
+[[task]]
+id = "ww2-bots1"
+code = "WW2-BOTS1"
+title = "WW2 decision layer in the host: roles, seat claims, cradle release, pilot missions and damage policy"
+lane = "hold"
+repos = ["bfo"]
+category = "navai"
+tags = ["pacific", "bots", "host"]
+raised = "2026-11-28"
+parent = "veh-ai"
+depends = ["ww2-plan1", "ww2-drive1", "ww2-flight1", "ww2-re1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 4.5
+body = "Role allocator (pilot / AA gunner / boat crew / infantry) over the BFBC2 bots core; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release; pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; offline simulator."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 
 [[task]]
 id = "ww2-charshaders"
@@ -8981,6 +9060,22 @@ body = "BF1943 sky domes; LCVP released on throttle"
 source = "OPFOR git 1c05ead"
 
 [[task]]
+id = "ww2-drive1"
+code = "WW2-DRIVE1"
+title = "Run-time vehicle followers in Rust: hybrid A*, pure pursuit, stuck recovery"
+lane = "hold"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots"]
+raised = "2026-11-28"
+parent = "veh-ai"
+depends = ["ww2-sea1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 4.0
+body = "Port of the user's rsnav_hybrid / rsnav_vehicle (16-heading lattice, per-kind primitives: car 4.5 m, boat 8 m, tanks pivot; corner speed planning; stuck recovery) with its kinematic simulator: LCVP 96/96 including cradle drops, jeep / tank 120/120; outputs as BOT-VEH-5 analog levels through AI input slot 3."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
 id = "ww2-dupes"
 code = "WW2-DUPES"
 title = "WW2 duplicates: Daihatsu, Type 95 boat, Type 100"
@@ -9001,6 +9096,38 @@ category = "pacific"
 raised = "2026-11-06"
 reason = "Dropped: type100.py builds it with its own tanks"
 source = "OPFOR git 7019aed"
+
+[[task]]
+id = "ww2-flight1"
+code = "WW2-FLIGHT1"
+title = "Run-time flight follower in Rust: take-off, patrol, strafe / bomb, bail-out, landing"
+lane = "hold"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots"]
+raised = "2026-11-28"
+parent = "veh-ai"
+depends = ["ww2-air1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 5.0
+body = "Port of rsnav_flight (65 KB C) and its point-mass simulator (374/374 runs): phases take-off, cruise, patrol, attack (guns, bomb release), bail-out over a drop point, return and land on a repair pad; outputs bank / climb / heading / speed mapped to the ported planes' seat input (WW2-RE1)."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
+id = "ww2-gnd1"
+code = "WW2-GND1"
+title = "Kynapse vehicle worlds for WW2 ground vehicles (DICE driver)"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "navkit"]
+raised = "2026-11-28"
+parent = "veh-ai"
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+needs_slot = true
+est_h = 3.0
+body = "NavKit navvehicle (Rust NK5) builds a VehicleData .hpd for Wake / Iwo / Guadalcanal with classes from the BF1943 blueprints (vehicleclasses1943: jeep r 1.5, tank r 1.8, slope, ford), plus Precomputed/Vehicle/SectorOffsets, so DICE's NTGround Car/Tank driver follows it (BOT-VEH-5); parity against groundnav1943's graphs."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 
 [[task]]
 id = "ww2-grime"
@@ -9074,6 +9201,39 @@ body = "Install no longer took DICE's campaign set piece; confirmed driving"
 source = "OPFOR git 295b7a4, a990d62"
 
 [[task]]
+id = "ww2-kyboat"
+code = "WW2-KYBOAT"
+title = "Experiment: a third Kynapse world for boats"
+lane = "hold"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots", "navkit"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["ww2-sea1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+needs_slot = true
+est_h = 2.0
+body = "The runtime builds one database per PathfindingTypes entry (0xF2EFF0 / 0xF1B980 loop the list), but no behaviour drives a boat by Kynapse (PBL is NTNone). One live check whether a boat PathfindingType plus a PBL-like NTGround behaviour makes DICE's driver use it; not the plan."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
+id = "ww2-learn1"
+code = "WW2-LEARN1"
+title = "Per-map learning for WW2 bots (landing zones, AA danger, craft stuck spots)"
+lane = "hold"
+repos = ["bfo"]
+category = "navai"
+tags = ["pacific", "bots"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["ww2-live1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 3.0
+body = "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on .hpd and side-file nodes, read as leg cost multipliers."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
 id = "ww2-licence"
 code = "WW2-LICENCE"
 title = "WW2 maps grant licence items offline"
@@ -9084,6 +9244,23 @@ tags = ["release"]
 done = "2026-11-06"
 body = "The user's ruling for WW2 maps; stock game still grants none"
 source = "OPFOR git 3522bad"
+
+[[task]]
+id = "ww2-live1"
+code = "WW2-LIVE1"
+title = "WW2 bots live block: carrier to beach by LCVP, pilots, AA"
+lane = "hold"
+repos = ["bfo"]
+category = "navai"
+tags = ["pacific", "bots", "live"]
+raised = "2026-11-28"
+parent = "veh-ai"
+depends = ["ww2-bots1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+needs_slot = true
+est_h = 3.0
+body = "Needs the user's approval. Wake: bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 
 [[task]]
 id = "ww2-m1897"
@@ -9164,6 +9341,23 @@ source = "TR0; ROADMAP On hold; memory ww2-navmesh-planning; OPFOR git 897ea6f, 
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold, rescope to bfo + the suite's NavKit WW2 mode" },
 ]
+
+[[task]]
+id = "ww2-nav1"
+code = "WW2-NAV1"
+title = "WW2 soldier worlds for bots: decks, AA platforms, PathfindingTypes and SectorOffsets"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "navkit"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["nav-mp1", "nav-joingap"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+needs_slot = true
+est_h = 3.0
+body = "Wake / Iwo Jima / Guadalcanal / Coral Sea soldier .hpd rebuilt after NAV-JOINGAP (NAV-MP1: Wake 62.5 %, Iwo 59.4 %, all failures carrier islands; Coral Sea 0 %); deck and AA-platform islands listed; Infantry (and Vehicle after WW2-GND1) PathfindingTypes + Precomputed SectorOffsets in the WW2 install; BOTM-AIR applied. Package-only levels and ww2_common collision as inputs."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 
 [[task]]
 id = "ww2-nov12-prod"
@@ -9289,6 +9483,22 @@ body = "Port plan with phases and the user's decisions; plan kept as history"
 source = "OPFOR git 8cebad3..247d16b; bfo docs/plans/opfor/WW2_PORT_PLAN.md"
 
 [[task]]
+id = "ww2-plan1"
+code = "WW2-PLAN1"
+title = "Multimodal planner in Rust: foot + land + boat + air, nearest capable vehicle, seat ledger"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "navigation"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["ww2-sea1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 4.0
+body = "navdomains (hierarchical, exact) + rsnvtrip into bc2_navbuild::domains: per-domain transition tables, availability, choice of the nearest available vehicle able to cross to the objective's island, seat-claim API (driver exclusive, passengers, gunners, AA seats), replanning on claim loss / vehicle destroyed or taken / objective change; exactness test against flat Dijkstra."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
 id = "ww2-planes"
 code = "WW2-PLANES"
 title = "Zero and Corsair ported; seats; boat release"
@@ -9325,6 +9535,21 @@ body = "Beech billboards, place names, melee by primary, game tips, menu music a
 source = "OPFOR git d735edb, 29f2b5f, 4c29f93"
 
 [[task]]
+id = "ww2-re1"
+code = "WW2-RE1"
+title = "Static RE for WW2 vehicle bots: plane input, air exit, parachute, bot cradle release"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "re"]
+raised = "2026-11-28"
+parent = "veh-ai"
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 2.5
+body = "Facts and addresses: the ported Zero / Corsair seat input mapping and bomb action; exit in the air and an AI soldier's parachute; a server-side cradle release for a bot driver (boatrelease.cpp triggers only from the local client's throttle); vehicle health +0x34 vs part health; BotBailOutDelay (+168) use; AA guns' AIData on the WW2 blueprints."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+
+[[task]]
 id = "ww2-riflegren"
 code = "WW2-RIFLEGREN"
 title = "Rifle grenades as Assault gadgets"
@@ -9346,6 +9571,22 @@ tags = ["editor"]
 done = "2026-11-13"
 body = "Zoom levels without sniper multipliers; M24-based 1p trees kept"
 source = "OPFOR git f8c60ed, d580d15"
+
+[[task]]
+id = "ww2-sea1"
+code = "WW2-SEA1"
+title = "Boat worlds in Rust: LCVP / PBL / PWC water meshes with cradle, beach and dock transfers"
+lane = "hold"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "navigation"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["nav-feat"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 5.0
+body = "Port of the user's seanav1943 (2 m sea grid, depth = water - terrain, draft 0.9, bow ramp 5.5 m, landing zones every 25 m onto the main soldier island) merged with the suite's navwater_mesh (PBL/PWC profiles, shore links, spawns) into bc2-navbuild; BFBC2 changes: water from bc2_formats::water, soldier graph = decoded .hpd, LCVP launch = cradle drop (boatrelease) not a deck lane, output in the side file (bfbc2-traversal v3 worlds/transfers or opfor-domains 2). Checks: structure, alights on islands >= 25 nodes, every carrier reaches every flag by craft (BF1943: Wake 10/10, Iwo 20/20)."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 
 [[task]]
 id = "ww2-strips"
