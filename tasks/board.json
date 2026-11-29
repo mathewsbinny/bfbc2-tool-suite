@@ -5676,6 +5676,50 @@
 "version": ""
 },
 {
+"category": "host",
+"code": "FIX7A",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"vr3"
+],
+"id": "fix7a",
+"lane": "done",
+"note": "Merged into battlefield-opfor main (not pushed) with FIX7b. Proven live: A1 JOIN GAME (Conquest + Panama Canal hosts Levels/MP_001 to the deploy screen; All maps picks a random level of the mode, in game), A2 crash exit codes (0xC0000005 where the engine's main-loop handler used to give 0), V6 BF1943 menu rows (no BUY row, no raw keys), the icon-set null groups gone (0xF9CAA0 not hit) and the hud_root part crash at 0xF90DD4 gone (new probe 0xF90CE0 registered as lf.ui.movie_part_probe). Left: BF1943 Wake still crashes at 0x0131162E (the APT runtime, 33 s after the hud_root movie loads: probe the movie's apt state at 0x1311570), the Test sticker on the BF1943 title (a designer placeholder, still visible), startQuickMatch only unit-tested after its fix, host trophies screen for the achievements row.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bfbc1",
+"pacific"
+],
+"title": "Fixes for VR3's findings, part a: offline JOIN GAME / quick match, crash exit codes, BF1943 HUD icon set and hud_root parts, BF1943 menu rows",
+"version": "unreleased"
+},
+{
+"category": "host",
+"code": "FIX7B",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"vr3"
+],
+"id": "fix7b",
+"lane": "done",
+"note": "Merged into battlefield-opfor main (not pushed) with FIX7a. Proven live: D1 (ONS_MP_002 reaches gameplay and exits 0 once opfor-vfs serves modules/onslaught/dist as Dist/win32), B1 (the userLogin + settingsLoaded handshake: BFBC1 goes title, intro credits, SP page, newSP). Not fixed: B2, every LevelData.Objects entry still reads null at run time (crash 0x547FFB in Harbour and SP_01) although console-refs-case lowers 1,474,960 references in 80 bundles; the refs-case hypothesis is refuted, the lowered references are DICE form and kept. Left: B2 root cause (inspect the partition loader 0x4AAB60 / 0x49EDF0 result live: instances created against 7577), a new hang d2 on the main thread after startPressed, the profile handshake once per era (answer every startPressed while hasProfile is unset), a deliberate BFBC1 menu-input walk, the red-tinted Onslaught vehicle in ONS_MP_002.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bfbc1",
+"onslaught"
+],
+"title": "Fixes for VR3's findings, part b: BFBC1 profile handshake, BFBC1 reference case (console-refs-case), Onslaught Dist base layer",
+"version": "unreleased"
+},
+{
 "category": "editor",
 "code": "FM1",
 "contention": false,

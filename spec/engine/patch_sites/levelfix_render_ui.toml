@@ -480,9 +480,9 @@ family = "levelfix"
 status = "applied"
 era = "console"
 function = 0x00F9C9E0
-function_size = 0
+function_size = 238
 at_start = false
-dc0 = "unconfirmed"
+dc0 = "confirmed"
 original = "8B 0C B7 8B 51 60"
 patch = "E9 <rel32 to sp_f9caa0_guard_entry> + 1 x 90"
 purpose = "The HUD icon-set load skips a null group of icons_data's Groups (counting a hit) instead of reading [group+0x60] through null at 0x00F9CAA3."
@@ -504,7 +504,42 @@ issues = [
   "A stopgap: a group the engine could not create is silently skipped, so its icons do not draw.",
 ]
 added = "FIX6 2026-11-28 (battlefield-opfor branch fix6, V3)"
-audited = "2026-11-28 APT-FN2 (registered from FIX6's results; function_size and dc0 pending a DC0 pass)"
+audited = "2026-11-28 APT-FN2 (registered from FIX6's results); merge train: function_size and dc0 from DC0"
+trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md"
+
+[[site]]
+id = "lf.ui.movie_part_probe"
+address = 0x00F90CE0
+length = 7
+kind = "probe"
+family = "levelfix"
+status = "applied"
+era = "console"
+function = 0x00F90CE0
+function_size = 428
+function_name = "spec_movie_part_lookup"
+at_start = true
+dc0 = "confirmed"
+original = "8B 44 24 04 83 EC 18"
+patch = "E9 <rel32 to detour_movie_part> + 2 x 90"
+purpose = "Diagnostic only: logs the name of each movie part the APT movie load asks for (the last line before a crash names it) and a part no loaded bundle has; the engine's own code then runs unchanged."
+convention = "stdcall(name String*, part*), ret 8; finds the movie part resource <name>.geo and stores its data at part+8, null when no loaded bundle has it; the caller compares that data with the part's header at 0x00F90DD4 (the crash FIX7a named)"
+preserve = "yes: a full-prologue detour with a trampoline to the original, same arguments and result"
+callers = "1 (0x00FA2AE0, the APT movie load)"
+gate = "era: console (BF1943 and BFBC1 ports); no ini switch"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/ui.rs:82 (address), :208 (install)"
+opfor = "absent (OPFOR C++ has no console-port probes)"
+root_cause = "data"
+converter_fix = "era-ui-input-parity (battlefield-opfor era_parity::renamed_movie_members): a movie aliased to another name (Menu/hud_root_cq -> Menu/hud_root) keeps its members' own names, so the lookup of <name>.geo found nothing; the members are renamed with the alias"
+better_hook = "none: the data fix removes the missing part; the probe stays as a diagnostic"
+verdict = "dev-only"
+confidence = "high"
+issues = []
+added = "FIX7a 2026-11-28 (battlefield-opfor branch fix7a), registered by the merge train"
+audited = "2026-11-28 merge train (registered from FIX7a's results)"
 trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md"
 
 [[site]]
