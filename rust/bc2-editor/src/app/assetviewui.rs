@@ -103,6 +103,16 @@ impl Tabs<'_> {
                             av.tab = ViewTab::Panel(panel);
                         }
                     }
+                    if av.has_apt()
+                        && ui
+                            .selectable_label(av.tab == ViewTab::Apt, "Menus & HUD (APT)")
+                            .on_hover_text(
+                                "P17 (AV-P17): the menu movie's timeline, characters, byte code, what it asks of the                                  engine, strings and platform compares",
+                            )
+                            .clicked()
+                    {
+                        av.tab = ViewTab::Apt;
+                    }
                 });
                 ui.horizontal(|ui| {
                     let r = ui.add(
@@ -157,6 +167,10 @@ impl Tabs<'_> {
     pub(super) fn asset_view_panel(&mut self, ui: &mut egui::Ui) {
         let p = self.palette;
         let m = self.metrics;
+        if self.view.asset_view.tab == ViewTab::Apt {
+            self.view.asset_view.apt.ui(ui, &p);
+            return;
+        }
         let ViewTab::Panel(panel) = self.view.asset_view.tab else {
             return;
         };

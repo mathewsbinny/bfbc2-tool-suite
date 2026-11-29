@@ -11,6 +11,9 @@
 #![allow(missing_docs, reason = "fields and functions named as the Python they port")]
 
 pub mod aptpatch;
+// round AV-P17: the exe's extern / FSCommand table (out of aptrefs) and the asset viewer's APT panel data
+pub mod apttable;
+pub mod aptview;
 pub mod common;
 pub mod error;
 pub mod graft;

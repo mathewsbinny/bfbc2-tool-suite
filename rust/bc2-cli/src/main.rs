@@ -250,6 +250,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
      assetview <asset> [--panel <p>] [--against <asset>] [--json]   the asset viewer's panels and checks (P1, P2, P13)\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
+     aptview <movie> [--compare <movie>] [--exe ...] [--json <out>]   the asset viewer's APT panel as text / JSON\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
      exeref, crashreader ...   the crash reader's tools (bfbc2-automated-map-and-bot-test-harness\\crash-reader)\n  \
      hpdtool, hkpack, convert, aimanim ...   NavKit's hpdtool / hkpack, the console converter, aim poses\n  \
@@ -403,6 +404,10 @@ fn main() -> ExitCode {
     #[cfg(feature = "menu")]
     if first == "aptpatch" {
         return menu::opfor::aptpatch_main(rest);
+    }
+    #[cfg(feature = "menu")]
+    if first == "aptview" {
+        return menu::aptview::main(rest);
     }
     #[cfg(feature = "menu")]
     if first == "menuart" {

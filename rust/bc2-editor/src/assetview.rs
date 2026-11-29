@@ -16,6 +16,8 @@ use bc2_convert::assetview::{self, AssetKind, Origin, PanelId, Report, Source, l
 
 use crate::task::Task;
 
+pub mod apt;
+
 /// The tab shown in the Asset preview.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Tab {
@@ -24,6 +26,8 @@ pub enum Tab {
     Preview,
     /// One of the viewer's panels.
     Panel(PanelId),
+    /// The Menus & HUD (APT) panel (round AV-P17): a menu movie's timeline, characters, code and engine asks.
+    Apt,
 }
 
 /// Which source a read is for.
@@ -39,6 +43,8 @@ type Read = Result<Source, String>;
 /// The viewer's state (see the module).
 #[derive(Default)]
 pub struct Viewer {
+    /// The Menus & HUD (APT) panel's state (a menu movie open).
+    pub apt: apt::AptPanel,
     /// The tab shown.
     pub tab: Tab,
     /// The asset open.
@@ -123,6 +129,22 @@ impl Viewer {
         assetview::panels_for(self.source.as_ref().map_or(AssetKind::Mesh, |s| s.kind))
     }
 
+    /// The asset open is a menu movie: the APT panel is among its tabs.
+    #[must_use]
+    pub fn has_apt(&self) -> bool {
+        self.source.as_ref().is_some_and(|s| s.kind == AssetKind::Movie)
+    }
+
+    /// The tab an asset opens on: the APT panel for a menu movie, else its first panel.
+    #[must_use]
+    pub fn first_tab(&self) -> Tab {
+        if self.has_apt() {
+            Tab::Apt
+        } else {
+            self.panels().first().map_or(Tab::Preview, |p| Tab::Panel(*p))
+        }
+    }
+
     fn start(&mut self, slot: Slot, what: &str, body: impl FnOnce() -> Read + Send + 'static) {
         self.reading.retain(|(s, _)| *s != slot);
         self.reading.push((slot, Task::spawn_value(what, body)));
@@ -185,12 +207,21 @@ impl Viewer {
 
     /// Sets the asset open (no reading: a test's, or one read elsewhere).
     pub fn set_source(&mut self, src: Source) {
+        if src.kind == AssetKind::Movie {
+            match bc2_menu::common::parse_bigf(&src.bytes, &src.name) {
+                Ok(members) => self.apt.open_members(&src.name, &members),
+                Err(e) => self.apt.error = Some(e.to_string()),
+            }
+        }
         self.source = Some(Arc::new(src));
         self.changed();
         if let Tab::Panel(p) = self.tab
             && !self.panels().contains(&p)
         {
-            self.tab = self.panels().first().map_or(Tab::Preview, |p| Tab::Panel(*p));
+            self.tab = self.first_tab();
+        }
+        if self.tab == Tab::Apt && !self.has_apt() {
+            self.tab = self.first_tab();
         }
     }
 
@@ -232,7 +263,7 @@ impl Viewer {
                             let open_panel = self.tab == Tab::Preview && self.follows.is_none();
                             self.set_source(src);
                             if open_panel {
-                                self.tab = self.panels().first().map_or(Tab::Preview, |p| Tab::Panel(*p));
+                                self.tab = self.first_tab();
                             }
                         }
                         Slot::Against => self.set_against(Some(src)),
@@ -334,5 +365,50 @@ mod tests {
         assert!(v.decoded(0).unwrap().is_ok());
         assert!(v.decoded(1).is_none());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A BIGF archive of the synthetic movie (AV-P17's fixture), as a `.res` file's bytes.
+    fn movie_bytes() -> Vec<u8> {
+        let members = bc2_menu::aptview::fixture::movie(true, false);
+        let mut index = Vec::new();
+        let mut data: Vec<u8> = Vec::new();
+        let head: usize = 16 + members.items.iter().map(|(n, _)| 8 + n.len() + 1).sum::<usize>();
+        let base = head.next_multiple_of(16);
+        for (name, bytes) in members.items.iter() {
+            index.extend(u32::try_from(base + data.len()).unwrap().to_be_bytes());
+            index.extend(u32::try_from(bytes.len()).unwrap().to_be_bytes());
+            index.extend(name.as_bytes());
+            index.push(0);
+            data.extend(bytes.iter().copied());
+        }
+        let mut b = b"BIGF".to_vec();
+        b.extend(0u32.to_be_bytes());
+        b.extend(u32::try_from(members.len()).unwrap().to_be_bytes());
+        b.extend(0u32.to_be_bytes());
+        b.extend(index);
+        b.resize(base, 0);
+        b.extend(data);
+        b
+    }
+
+    #[test]
+    fn a_menu_movie_opens_on_the_apt_panel() {
+        let mut v = Viewer::default();
+        v.set_source(Source::from_bytes("menu.res", Origin::GameCopy, movie_bytes()));
+        assert!(v.has_apt());
+        assert_eq!(v.first_tab(), Tab::Apt);
+        assert!(v.apt.error.is_none(), "{:?}", v.apt.error);
+        assert_eq!(v.apt.json()["display_list"]["frame"], 0);
+        // a texture has no APT tab
+        v.tab = Tab::Apt;
+        let pic = bc2_formats::itexture::Picture {
+            w: 8,
+            h: 8,
+            rgb: vec![[1, 2, 3]; 64],
+        };
+        let tex = bc2_formats::itexture::encode(&pic, bc2_formats::itexture::Format::Dxt1, 0, true);
+        v.set_source(Source::from_bytes("t.res", Origin::GameCopy, tex));
+        assert!(!v.has_apt());
+        assert_eq!(v.tab, Tab::Panel(PanelId::Textures));
     }
 }

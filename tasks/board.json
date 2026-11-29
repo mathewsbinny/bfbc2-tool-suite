@@ -1037,6 +1037,27 @@
 },
 {
 "category": "editor",
+"code": "AV-P17",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "av-p17",
+"lane": "merge",
+"note": "The read-only half of UI0-UI3 as an asset viewer panel: bc2_menu::aptview reads any APT movie (BFBC2 PC; BFBC1 / BF1943 / Onslaught Xbox 360, either byte order) into timelines, frame labels, items and a frame's display list, the characters with their .geo geometry, every action stream disassembled, the functions with their DefineFunction2 register count and flags (the exchanged-header check of APT-CODE-8 / FIX6 V1), the constant pools, the engine names (aptscan refs) flagged against the exe's name / id table (bc2_menu::apttable, moved out of aptrefs) and XBM34-0's census, the strings with localization keys and the platform compares, and a compare of two movies (functions, engine names, labels, strings). The editor's panel (bc2-editor src/assetview/apt: tabs, a schematic stage drawn from the movie's geometry, the hook trait for AV-CORE's framework) and bfbc2 aptview (text, --json, --compare). Spec APT-VIEW-1..3. Left: the atlas pixels for images (drawn as tinted outlines), the one-line registration in AV-CORE's framework.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"audit",
+"asset-viewer",
+"menus"
+],
+"title": "Asset viewer P17: Menus & HUD (APT) - timeline, display list, byte code, engine names, strings, compare",
+"version": ""
+},
+{
+"category": "editor",
 "code": "AV-P2",
 "contention": false,
 "date": "2026-11-28",
@@ -14227,7 +14248,7 @@
 "depends": [],
 "id": "ui0-ui3",
 "lane": "later",
-"note": "Suite half of the UI family, after the OR rounds with the xenolith migration; UI3 is MC0's option 3 back end.",
+"note": "Suite half of the UI family, after the OR rounds with the xenolith migration; UI3 is MC0's option 3 back end. The read-only part (UI2's viewer without the wgpu renderer and glyph text: the display list, frame scrubber, binding inspector, the formats' read side) is covered by AV-P17 (the asset viewer's APT panel, 2026-11-28); left here: UI0's static RE, UI1's Morph / Button formats and round trips, UI2's full renderer and per-variant previews, UI3's edit + export.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {

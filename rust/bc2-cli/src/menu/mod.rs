@@ -5,6 +5,8 @@ use crate::pyproc::Tool;
 
 mod aptcheck;
 mod aptrefs;
+// round AV-P17: the asset viewer's APT panel without a window (bc2_menu::aptview)
+pub mod aptview;
 mod bc2loc;
 // menucommon's twin: the library crate bc2-menu (round O3)
 use bc2_menu::common;

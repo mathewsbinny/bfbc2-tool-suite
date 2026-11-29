@@ -26,7 +26,7 @@ const USAGE: &str = "usage: bfbc2 assetview <asset> [--panel <p>[,<p>...]|all] [
                      [--out <file>]\n                       [--layouts <shader database>] [--against-layouts \
                      <shader database>] [--opfor <folder>]\n       bfbc2 assetview panels\n\
                      <asset>: a file, or an asset name in the game copy. Panels: geometry (P1), textures (P2), \
-                     compare (P13); P3-P12, P14-P16 are planned.\n";
+                     compare (P13), apt (P17: a menu movie, see `bfbc2 aptview`); P3-P12, P14-P16 are planned.\n";
 
 fn out(text: &str) {
     use std::io::Write as _;
@@ -166,6 +166,30 @@ fn text(src: &Source, against: Option<&Source>, reports: &[Report]) -> String {
     s
 }
 
+/// Whether `--panel` names the Menus & HUD (APT) panel (round AV-P17; P17 is not one of AUD-CV1's P1-P16).
+fn is_apt_panel(p: &str) -> bool {
+    matches!(p.trim().to_lowercase().as_str(), "apt" | "p17" | "av-p17")
+}
+
+/// `--panel apt`: the APT panel's own data, which `bfbc2 aptview` writes (a movie is a file, `bundle.fbrb:name`, ...).
+fn apt_panel(movie: &str, a: &Args) -> ExitCode {
+    let mut args = vec![movie.to_owned()];
+    if let Some(o) = &a.against {
+        args.extend(["--compare".to_owned(), o.clone()]);
+    }
+    if let Some(o) = &a.opfor {
+        args.extend(["--opfor".to_owned(), o.clone()]);
+    }
+    if a.json {
+        let to = a
+            .out
+            .as_ref()
+            .map_or_else(|| "-".to_owned(), |f| f.to_string_lossy().into_owned());
+        args.extend(["--json".to_owned(), to]);
+    }
+    crate::menu::aptview::main(&args)
+}
+
 /// `bfbc2 assetview ...`.
 pub fn main(argv: &[String]) -> ExitCode {
     if argv.first().is_some_and(|a| a == "panels") {
@@ -195,6 +219,9 @@ pub fn main(argv: &[String]) -> ExitCode {
     let Some(name) = a.asset.clone() else {
         return usage("which asset?");
     };
+    if a.panels.as_deref().is_some_and(is_apt_panel) {
+        return apt_panel(&name, &a);
+    }
     let mut game = Game {
         opfor: a.opfor.clone(),
         ix: None,
@@ -266,5 +293,7 @@ mod tests {
         assert!(parse(&["a".into(), "b".into()]).is_err());
         assert!(panels(Some("nope"), AssetKind::Mesh).is_err());
         assert_eq!(panels(Some("all"), AssetKind::Mesh).unwrap().len(), 16);
+        assert!(is_apt_panel("apt") && is_apt_panel(" AV-P17 ") && is_apt_panel("p17"));
+        assert!(!is_apt_panel("p16") && !is_apt_panel("textures"));
     }
 }

@@ -16,6 +16,8 @@ path = "src/main.rs"
 
 [dependencies]
 bc2-formats.workspace = true
+# round AV-P17: the asset viewer's APT panel reads its movies through the menu tools' library (bc2_menu::aptview)
+bc2-menu.workspace = true
 bc2-tools.workspace = true
 bc2-gamefs.workspace = true
 bc2-scene.workspace = true
