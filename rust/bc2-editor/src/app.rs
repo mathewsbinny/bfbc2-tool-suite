@@ -44,6 +44,7 @@ use crate::task::Task;
 use crate::theme::{self, Metrics, Palette, ThemeId, Tokens};
 use crate::tool::ViewTool as _;
 
+mod assetviewui;
 mod autolayoutui;
 mod create;
 mod diffui;
@@ -59,6 +60,7 @@ mod terrainui;
 mod tools;
 
 pub use crate::workspace::Workspace;
+pub use assetviewui::AssetViewShown;
 pub use create::HeightmapForm;
 pub use gameplayui::{GameplayPanel, PanelRequest};
 pub use modes::StartPage;
@@ -322,6 +324,11 @@ pub struct ViewState {
     pub preview: crate::preview::Preview,
     /// The preview's picture on screen and the Meshes mode's search.
     pub preview_shown: PreviewShown,
+    // ---- round AV-CORE
+    /// The asset viewer in the Asset preview: the asset open, compare mode, the panel tab.
+    pub asset_view: crate::assetview::Viewer,
+    /// The asset viewer's pictures on screen.
+    pub asset_view_shown: AssetViewShown,
     /// The content browser and Place Objects (rounds E2b, E4b, GR3). Round OP1: split out of `ViewState`.
     pub browser: BrowserState,
     /// The context menu and the pointer over the views. Round OP1: split out of `ViewState`.
@@ -1817,6 +1824,8 @@ impl EditorApp {
             pending: Vec::new(),
             preview: crate::preview::Preview::default(),
             preview_shown: PreviewShown::default(),
+            asset_view: crate::assetview::Viewer::default(),
+            asset_view_shown: AssetViewShown::default(),
             overlays: None,
             overlays_base: None,
             overlays_rev: None,

@@ -350,6 +350,31 @@
    "evidence": [
     {
      "kind": "code",
+     "ref": "rust/bc2-convert/src/assetview/geometry.rs:75-82"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-convert/src/assetview/geometry.rs::dices_stride_rule"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-convert/src/assetview/geometry.rs::a_padded_pc_mesh_passes_and_a_packed_one_fails_dices_rule"
+    },
+    {
+     "kind": "data",
+     "ref": "round AUD-FIX1, 2026-11-28: 190 of 190 distinct mesh layouts over 326 retail Dx9 / 10 / 11 level databases follow it (spans 8 - 64 rounded: 8, 12, 16 -> 16; 20 - 32 -> 32; 36 - 48 -> 48; 52 - 64 -> 64; 68 - 80 kept); stream 1 StreamInstancingFloat stride 48 in 98 of 98, StreamInstancingHalf 24 in 7 of 7"
+    }
+   ],
+   "file": "spec/formats/shaderdb.md",
+   "id": "SHDB-LAY-3",
+   "status": "verified",
+   "title": "DICE's PC stream-0 stride rule",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
      "ref": "rust/bc2-formats/src/shaderdb.rs:393-403"
     },
     {

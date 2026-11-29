@@ -525,7 +525,7 @@ tags = ["audit", "ref1"]
 raised = "2026-11-28"
 links = ["AE1", "AUD-CV1"]
 score = { d = 4, t = 5, h = 303.0 }
-body = "AUD-CV1's missing audit tools as panels of one asset viewer on the editor's Asset preview, beside AE1's resource workbench: geometry, textures by channel, materials, skeleton, collision, destruction, render per API, animation, sound, sky, vegetation, terrain, effects, water, UI 3D scenes, and the compare-to-ground-truth mode (P13: the Xbox source, DICE's PC twin, the stock asset a mod replaces, an imported file) with a headless batch for audit sweeps (AUD-CV2). User-facing for modders: plain labels, help per field, clear errors. 303 h over the 16 panels (AUD-CV1's estimate: core + polish per panel); AUD-CV1's grouping AV1 (P1, P2, P13), AV2 (P3-P6), AV3 (P7-P12, P14-P16)."
+body = "AUD-CV1's missing audit tools as panels of one asset viewer on the editor's Asset preview, beside AE1's resource workbench: geometry, textures by channel, materials, skeleton, collision, destruction, render per API, animation, sound, sky, vegetation, terrain, effects, water, UI 3D scenes, and the compare-to-ground-truth mode (P13: the Xbox source, DICE's PC twin, the stock asset a mod replaces, an imported file) with a headless batch for audit sweeps (AUD-CV2). User-facing for modders: plain labels, help per field, clear errors. 303 h over the 16 panels (AUD-CV1's estimate: core + polish per panel); AUD-CV1's grouping AV1 (P1, P2, P13), AV2 (P3-P6), AV3 (P7-P12, P14-P16). Round AV-CORE (2026-11-28) built the framework: asset-type dispatch, the panel tabs in the Asset preview, compare mode, `bfbc2 assetview --json`, P1 and P2 (AV-CORE)."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (relayed in the AUD-FIX1 brief)", choice = "one user-facing asset viewer in the map editor's asset browser; the audit is its main purpose, modders use it too; placed beside REF1's resource workbench (AE1)" },
@@ -634,18 +634,39 @@ body = "After CM0; scope ruled 2026-11-27: vehicles / weapons / fx / sound / ani
 source = "TR0; ROADMAP Queued AUT0 - AUT7; memory authoring-scope-ruling"
 
 [[task]]
-id = "av-p1"
-code = "AV-P1"
-title = "Asset viewer P1: Geometry & LODs"
-lane = "later"
+id = "av-core"
+code = "AV-CORE"
+title = "Asset viewer core: panel framework in the Asset preview, compare mode, bfbc2 assetview --json, P1 Geometry and P2 Textures"
+lane = "done"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+owner = "av-core"
+parent = "asset-viewer"
+version = "unreleased"
+benchmarks = ["AV-CORE"]
+spec = ["SHDB-LAY-3"]
+links = ["AUD-CV1", "AUD-FIX1", "AUD-CV2"]
+body = "bc2_convert::assetview (asset kinds from bytes, P1-P16 by kind, reports of facts / tables / checks naming AUD-CV1's checks and their spec rules, compare, the JSON document), bc2-editor's Asset preview tabs (Preview + the kind's panels, Open box, Compare with a name / file / the stock asset, texture channel views and the difference picture), bfbc2 assetview <asset> --panel <p> --json for AUD-CV2. New spec rule SHDB-LAY-3 (DICE's stream-0 stride rule). _rounds/av-core/results.json."
+source = "the coordinator's AV-CORE brief (2026-11-28)"
+
+[[task]]
+id = "av-p1"
+code = "AV-P1"
+title = "Asset viewer P1: Geometry & LODs"
+lane = "next"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+started = "2026-11-28"
 parent = "asset-viewer"
 depends = ["av-p13"]
 score = { d = 3, t = 3, h = 28.0 }
-body = "Shows: parts, LOD chain, vertex declaration + stride, topology (strip / list), bounds, index buffer; compare: part table, stride, indices, decoded streams vs the Xbox source / DICE twin / the stock asset a mod replaces. Reader: bc2-formats meshdata + meshset (needs a big-endian Xbox mesh-set reader: meshset_parse returns None on Xbox sets). Checks made visible: MESH-1, MESH-2, MESH-3, MESH-4, MESH-5, MESH-6. Gap today: Xbox big-endian mesh-set reader (meshset_parse returns None); MESH-5 stream compare not wired. 20 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1."
+body = "Shows: parts, LOD chain, vertex declaration + stride, topology (strip / list), bounds, index buffer; compare: part table, stride, indices, decoded streams vs the Xbox source / DICE twin / the stock asset a mod replaces. Reader: bc2-formats meshdata + meshset (needs a big-endian Xbox mesh-set reader: meshset_parse returns None on Xbox sets). Checks made visible: MESH-1, MESH-2, MESH-3, MESH-4, MESH-5, MESH-6. Gap today: Xbox big-endian mesh-set reader (meshset_parse returns None); MESH-5 stream compare not wired. 20 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the core: parts, counts, layouts per part, strides (part / layout / span / DICE rule SHDB-LAY-3), lists, bounds from the vertices, the LOD chain from the mesh set; checks P1-HDR / KIND / IDX / VTX / TOPO / LAYOUT / STRIDE-PART / STRIDE-DICE / FORMATS / SET / BOUNDS and compare P1-CMP-PARTS / INDEX / STRIDE / BYTES / STREAMS / SET. Left: the Xbox big-endian mesh-set reader, MESH-6 pairing, polish."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
@@ -697,14 +718,15 @@ source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-
 id = "av-p13"
 code = "AV-P13"
 title = "Asset viewer P13: Compare-to-ground-truth mode (all panels) + DBX field diff"
-lane = "later"
+lane = "next"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
+started = "2026-11-28"
 parent = "asset-viewer"
 score = { d = 3, t = 3, h = 24.0 }
-body = "Shows: pairing (Xbox source by name, DICE twin, the stock asset a mod replaces, an imported file), field diff, pass / fail per check, JSON report; headless batch (bfbc2 assetaudit) for audit sweeps. Reader: all readers above. Checks made visible: DBX-1, DBX-2. Gap today: one pairing + report mode for all panels; headless batch for sweeps. 16 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1."
+body = "Shows: pairing (Xbox source by name, DICE twin, the stock asset a mod replaces, an imported file), field diff, pass / fail per check, JSON report; headless batch (bfbc2 assetaudit) for audit sweeps. Reader: all readers above. Checks made visible: DBX-1, DBX-2. Gap today: one pairing + report mode for all panels; headless batch for sweeps. 16 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the skeleton: P13-PAIR, P13-SUMMARY (the kind panel's compare checks gathered), the side-by-side facts, the second source by name, file or the stock asset of a file's name. Left: the DBX field diff (DBX-1 / DBX-2), pairing across the ground-truth folders, the batch over many pairs."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
@@ -753,17 +775,37 @@ body = "Shows: scene graph (Gunrack, BFBC1 3D minimap): meshes, entries, glue. R
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
+id = "av-p17"
+code = "AV-P17"
+title = "Asset viewer P17: Menus & HUD (APT) - timeline, display list, byte code, engine names, strings, compare"
+lane = "done"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer", "menus"]
+raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-28"
+owner = "av-p17 (suite)"
+parent = "asset-viewer"
+version = "unreleased"
+links = ["UI0-UI3", "AV-CORE"]
+body = "The read-only half of UI0-UI3 as an asset viewer panel: bc2_menu::aptview reads any APT movie (BFBC2 PC; BFBC1 / BF1943 / Onslaught Xbox 360, either byte order) into timelines, frame labels, items and a frame's display list, the characters with their .geo geometry, every action stream disassembled, the functions with their DefineFunction2 register count and flags (the exchanged-header check of APT-CODE-8 / FIX6 V1), the constant pools, the engine names (aptscan refs) flagged against the exe's name / id table (bc2_menu::apttable, moved out of aptrefs) and XBM34-0's census, the strings with localization keys and the platform compares, and a compare of two movies (functions, engine names, labels, strings). The editor's panel (bc2-editor src/assetview/apt: tabs, a schematic stage drawn from the movie's geometry, the hook trait for AV-CORE's framework) and bfbc2 aptview (text, --json, --compare). Spec APT-VIEW-1..3. Left: the atlas pixels for images (drawn as tinted outlines), the one-line registration in AV-CORE's framework."
+source = "the coordinator's AV-P17 brief (2026-11-28; the user: start Asset Viewer work right now)"
+
+[[task]]
 id = "av-p18"
 code = "AV-P18"
 title = "Asset viewer P18: Level & bundle inspector (a built or installed level's wiring into the game copy)"
-lane = "merge"
+lane = "done"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
 started = "2026-11-28"
+done = "2026-11-28"
 owner = "av-p18 (suite)"
 parent = "asset-viewer"
+version = "unreleased"
 benchmarks = ["AV-P18"]
 spec = ["LVCHK-REG-1", "LVCHK-BND-1", "LVCHK-REF-4", "LVCHK-MENU-1", "LVCHK-SHD-2", "LVCHK-AI-5", "LVCHK-MODE-1", "LVCHK-ERA-1", "LVCHK-CMP-1"]
 score = { d = 3, t = 3, h = 16.0 }
@@ -774,15 +816,16 @@ source = "the user, 2026-11-28 (\"see if everything is wired up right when build
 id = "av-p2"
 code = "AV-P2"
 title = "Asset viewer P2: Textures by channel"
-lane = "later"
+lane = "next"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
+started = "2026-11-28"
 parent = "asset-viewer"
 depends = ["av-p13"]
 score = { d = 3, t = 3, h = 20.0 }
-body = "Shows: format, flags, mips, R / G / B / A, normal maps as the game reads them (BC3 x=alpha, y=green, z rebuilt), mip coherence, decoded diff vs source / twin / imported file. Reader: bc2-convert texcheck + texture (Xenos untile). Checks made visible: TEX-1, TEX-2, TEX-3, TEX-4, TEX-5, TEX-6, TEX-7. Gap today: pairing for BFBC1 / Onslaught sources (texqa pairs BF1943 only); per-channel normal view as the game reads it. 14 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1."
+body = "Shows: format, flags, mips, R / G / B / A, normal maps as the game reads them (BC3 x=alpha, y=green, z rebuilt), mip coherence, decoded diff vs source / twin / imported file. Reader: bc2-convert texcheck + texture (Xenos untile). Checks made visible: TEX-1, TEX-2, TEX-3, TEX-4, TEX-5, TEX-6, TEX-7. Gap today: pairing for BFBC1 / Onslaught sources (texqa pairs BF1943 only); per-channel normal view as the game reads it. 14 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the core: format with DICE usage (19 / 20 BC3), header / sizes, mips with box-filter coherence, channels R / G / B / A and the normal as the game reads it, off-unit-disk BC3 vs BC5; checks P2-HDR / FMT / NRM / MIP and compare P2-CMP-HDR / BYTES (TEX-4 reproducibility against an Xbox source through the converter) / PIXELS with the difference picture. Left: BFBC1 / Onslaught pairing by name, cube-map faces, polish."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
@@ -1850,7 +1893,7 @@ parent = "bot-meas1"
 version = "unreleased"
 benchmarks = ["BOTM-PTS2"]
 spec = ["BOTM-PTS-1", "BOTM-PTS-4"]
-body = "NAV-MP1 found BOTM-PTS-1 misses Vietnam's M-COMs (mp_objective_vietnam_01) and BFBC1's Gold Rush crates (DICE's Objects/Objects/MPobjective/MPobjective, upper case: the reader matched lower case only). The level XML reader now takes an M-COM as the game marks it (a placed object whose events reach the arm / defuse interaction, or an M-COM blueprint in any case) and its Rush stage from the level's own stage logic (onDestroyed -> stage counter, the counters' enable chain; GAME-RUSH-1 / 2). Rush spawns get their stages the same way (the bases and soldier spawns the stage counters enable and disable), so each stage's spawns route only to its M-COMs. Vietnam Rush and Squad Rush and BFBC1 Gold Rush re-measured on NAV-MP1's builds (tests/botmeasure/botmpts2_baseline.json); the nam_mp_005 / 006 splits looked at (results in _rounds/botm-pts2/results.json, NAV-ROWGAP)."
+body = "NAV-MP1 found BOTM-PTS-1 misses Vietnam's M-COMs (mp_objective_vietnam_01) and BFBC1's Gold Rush crates (DICE's Objects/Objects/MPobjective/MPobjective, upper case: the reader matched lower case only). The level XML reader now takes an M-COM as the game marks it (a placed object whose events reach the arm / defuse interaction, or an M-COM blueprint in any case) and its Rush stage from the level's own stage logic (onDestroyed -> stage counter, the counters' enable chain; GAME-RUSH-1 / 2). Rush spawns get their stages the same way (the bases and soldier spawns the stage counters enable and disable), so each stage's spawns route only to its M-COMs. Vietnam Rush and Squad Rush and BFBC1 Gold Rush re-measured on NAV-MP1's builds (tests/botmeasure/botmpts2_baseline.json); the nam_mp_005 / 006 split looked at (results in _rounds/botm-pts2/results.json): the two big islands of nam_mp_006cq (5,503 / 4,439 nodes) meet along a straight line at world z 14.4, x -201..80, one 0.8 m cell row missing over 280 m. The row is not a NavKit sampler or area-join fault: NAV-GAPS0 found the cause, a DBX XML denormal misprint that stretched two trench pieces' collision (NAV-ROWGAP fixes it in levelobjects)."
 source = "NAV-MP1 results (2026-11-28), the user's request"
 
 [[task]]
@@ -1984,12 +2027,14 @@ source = "TR0; session; BENCHMARKS DOC1; bfo docs/research/opfor/MIGRATION.md"
 id = "cl-junc"
 code = "CL-JUNC"
 title = "Remove the bfbc2-decomp-private junction"
-lane = "next"
+lane = "merge"
 repos = ["private"]
 category = "repos"
 raised = "2026-11-27"
+started = "2026-11-28"
+owner = "light1 (suite)"
 score = { d = 1, t = 1, h = 0.5 }
-body = "It points at battlefield-decomp-work/bfbc2-decomp; DOC1 moved the suite's defaults. Remove the link only (rmdir), never delete through it."
+body = "No bfbc2-decomp-private junction exists any more (none in Projects, battlefield-decomp-work holds only bfbc2-decomp and bf1943-decomp, no reparse points); the remaining mentions in the four repos are history and the suite documents. Nothing to remove. _rounds/light1/results.json."
 source = "TR0; memory decomp-private-repo; session"
 
 [[task]]
@@ -2002,7 +2047,7 @@ category = "repos"
 tags = ["onslaught", "editor", "tooling"]
 raised = "2026-11-27"
 score = { d = 1, t = 1, h = 0.5 }
-body = "JS0 rows: console_* / combat_a/b / sectoroff scratch (tier B), work/levels 15.9 GB regenerable (tier C). OR13's byte-for-byte proofs read them, so only after OR13 merges."
+body = "Deferred by the user 2026-11-28 (not now): OPFOR work/ stays untouched. The plan (folders and sizes: combat_a/b, console_deps and the other console_* scratch except console_cull, menus, sectoroff = 24.4 GB; work/levels 14.8 GB) is in _rounds/light1/cl_opfor_work_plan.json."
 source = "TR0; session; _rounds/js0 actions.tsv"
 
 [[task]]
@@ -2015,7 +2060,7 @@ category = "repos"
 tags = ["formats"]
 raised = "2026-11-27"
 score = { d = 1, t = 1, h = 0.5 }
-body = "xbm0, mc0, xb3d0, ca0, mv0 reports have KB copies; xm0's REPORT.md has no KB copy yet (copy first). Merged worktrees still present: or15, doc1, kb0, xm0, hk0, bfo-fix3, bfo-live; airraid stays (parked)."
+body = "Part done 2026-11-28 (round light1): 56 merged worktrees removed (suite 24, battlefield-opfor 21, xenolith 7, OPFOR 4), 17 rust-targets folders deleted. Left: cv2, fix6, xm3-bfo (registry shows them running), ww2b3 (7 uncommitted files in its battlefield-opfor worktree), combined-1128 (detached), and the report-copy deletions in the original body."
 source = "TR0; session; memory worktree-junction-cleanup"
 
 [[task]]
@@ -2785,13 +2830,15 @@ source = "TR0; ROADMAP Done; memory decomp-private-repo; ROADMAP Done DC0"
 id = "dc0-cite"
 code = "DC0-cite"
 title = "Fix DC0's two wrong spec citations"
-lane = "next"
+lane = "merge"
 repos = ["suite"]
 category = "docs"
 tags = ["re", "release", "formats"]
 raised = "2026-11-28"
+started = "2026-11-28"
+owner = "light1 (suite)"
 score = { d = 1, t = 1, h = 0.5 }
-body = "ERA-LIC-1 (0x652380 / 0x6524C0) and spec formats/animtree.md (0xF69140)."
+body = "ERA-LIC-1 now cites the two persistent-item checks at their function entries 0x652290 / 0x652420 (0x652380 / 0x6524C0 were mid-function), and spec/formats/animtree.md the run-time tree constructor 0xF69030 (0xF69140 was mid-function). spec/trace.py --check passes. Branch light1."
 source = "TR0; session only"
 
 [[task]]
@@ -4237,7 +4284,7 @@ category = "repos"
 tags = ["re", "tooling"]
 raised = "2026-11-27"
 score = { d = 1, t = 1, h = 0.5 }
-body = "74 rows: tier A deletes (stale cargo targets ~4 GB, merged round folders, research scratch, retired C# binaries, merged branches, pycaches); tier B/C reviews (OPFOR work scratch, navsample_offline 11.4 GB, bfo engine Output QA dumps 4.5 GB)."
+body = "Round light1 did the worktree and stale-target part (CL-ROUNDS) and found CL-JUNC already done. Not done: the other tier A rows (round scratch ca0 / mc0 / xbm0 / bfo-live, retired C# binaries, shaderview, meshview_index.pkl, ghidra logs, pycaches, merged-branch deletions) and tiers B / C."
 source = "TR0; _rounds/js0 actions.tsv"
 
 [[task]]
@@ -5010,13 +5057,13 @@ source = "DEVELOPMENT_NOTES section 7"
 id = "nav-parity-retake"
 code = "NAV-PARITY-RETAKE"
 title = "Re-take the editor's game-tier nav_parity answers"
-lane = "next"
+lane = "merge"
 repos = ["suite"]
 category = "navai"
 tags = ["editor"]
 raised = "2026-11-28"
 score = { d = 1, t = 1, h = 0.5 }
-body = "The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are stale; re-record them from the rebuilt file and check the differences are the rebuild's. Game tier only: the quick tier is not affected."
+body = "Done on branch light1: the MP_005 overlay test (view_toggles mp_005_overlays_walk_and_modes) asserts per whatever path data the game copy holds (MP_005 has NavKit data in work/navkit_offline). The game-tier nav_parity answers (navstudio.json.gz) are re-recorded from today's Rust NavKit read as a documented baseline (BC2_NAV_RERECORD=1; the test's docs say correctness is judged against DICE's data by the parity gates, not the old Studio). The stale mismatch was ons_mp_002 NavKit (nodes 11338 vs 16807 recorded: the rebuilt regress file)."
 source = "the coordinator, 2026-11-28 (merge train)"
 
 [[task]]
@@ -9305,8 +9352,9 @@ repos = ["suite"]
 category = "menus"
 tags = ["editor", "repos", "formats"]
 raised = "2026-11-27"
+links = ["AV-P17"]
 score = { d = 4, t = 5, h = 48.0 }
-body = "Suite half of the UI family, after the OR rounds with the xenolith migration; UI3 is MC0's option 3 back end."
+body = "Suite half of the UI family, after the OR rounds with the xenolith migration; UI3 is MC0's option 3 back end. The read-only part (UI2's viewer without the wgpu renderer and glyph text: the display list, frame scrubber, binding inspector, the formats' read side) is covered by AV-P17 (the asset viewer's APT panel, 2026-11-28); left here: UI0's static RE, UI1's Morph / Button formats and round trips, UI2's full renderer and per-variant previews, UI3's edit + export."
 scope = "the user, 2026-11-27: an APT menu viewer and editor (2D UI only) and the in-engine 4-blade hub. **UI0** static RE: the FSCommand callback 0xFA4930 / pointer 0x1BEAAF8, unknown command ids per screen, the HUD and generic extern getters, UIMenuNameTranslation / MenuConfigAsset aliasing, the main-menu bundle lifetime, GotoFrame2 label case, Morph and Button layouts. **UI1** formats: Morph (+ Button) in aptmodel, an aptscan rule for opcodes the PC cannot run and for the FSCommand vocabulary, byte-exact round trips of the BFBC2 Xbox, BF1943 Xbox and BFBC1 Xbox menus and their re-conversion against xenolith's output. **UI2** viewer: display-list evaluator, wgpu renderer, atlas and glyph text, frame scrubber, binding inspector, per-target / per-variant previews (a Menu tool in the editor). **UI3** edit + export: an action / binding IR compiled by graft::Builder, layout edits, per-variant data, recipes (never EA content) -> movie -> bundle -> registration. **UI4** battlefield-opfor: a callback-level FSCommand registry, extern registry, event sender; era_ui moved off the loading screen's 0x753540. **UI5** the in-engine hub (hub main_root, opforEnterMode) and splash, restart hidden first. **UI6** era switch without restart (superset registration, mutable router, era hooks always installed). **UI7** console / PC variants by input device (extern.opforDevice + event). UI0 - UI3 are suite work (after the OR rounds, with the xenolith migration); UI4 - UI7 are in the battlefield-opfor phase. Research report: the coordinator's analysis of 2026-11-27; GM0's findings for these rounds (the era and mode externs, the HUD getter's table, what an era switch reloads and what follows the level): spec engine/gamemodes.md, last section"
 source = "TR0; ROADMAP Queued UI0 - UI7; MC0 staged plan"
 
