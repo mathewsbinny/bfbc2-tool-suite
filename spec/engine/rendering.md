@@ -804,8 +804,11 @@ both make BC3 and stay pixel for pixel equal. The suite's converters and checker
   CPU-side input of the frame the same by hash in all 400 (the draws, constants, textures, samplers, buffers): not
   reproduced since, cause not settled.
 - **Dx9 fog**: whether fog and the transparency fade reach Dx9 shaders through the same constants as Dx10 / 11.
-- **Formats 19 / 20 in the converters** (RNDR-DX9-7): the console and BF1943 texture conversions, the emitter
-  atlases and `texqa` write or decode 19 / 20 as BC5; the game reads BC3 (x in alpha, y in green). Which converted
-  normal maps are BC5 data under those formats, and their fix, are a follow-up round's.
+- **Formats 19 / 20 in the converters** (RNDR-DX9-7): the game reads BC3 (x in alpha, y in green). Rounds AUD-CV1 /
+  AUD-FIX1 (2026-11-28): no converted normal map is BC5 data (all 80 installed BFBC1 / BF1943 / Onslaught ones of
+  these formats read as unit normals as BC3: the console and BF1943 conversions move the blocks with their format
+  code), and `texwrite` writes no 19 / 20 at all (its normal maps are DXT1, format 18). Still BC5 are the decoders:
+  `texcheck::decode`, `texqa` and the emitter atlas's duplicate test (`emitteratlas.rs`, which only compares cells and
+  moves blocks unchanged): task NRM-BC3.
 - **The Dx9 renderer's own choices** (RNDR-DX9-2, -3): its half-pixel handling, which shadow-map form it picks per
   adapter (form 1's flag byte: presumably ATI's Fetch4 on `DF24`), and its anisotropy (the records store none).

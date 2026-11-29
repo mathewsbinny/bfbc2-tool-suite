@@ -120,6 +120,14 @@
   {
    "evidence": [
     {
+     "kind": "exe",
+     "ref": "the Dx9 texture format map 0x9D6A30 (19, 20 -> DXT5); the Dx10 / 11 maps 0x9D7850 and 0x9D87F0 (2, 19, 20 -> BC3)"
+    },
+    {
+     "kind": "data",
+     "ref": "round AUD-CV1 NRM-BC3, 2026-11-28: DICE's PC formats 19 / 20 sampled, median texels off the unit disk 0.005 % read as BC3, 3.4 % read as BC5; every installed BFBC1 / BF1943 / Onslaught normal map of these formats (80) BC3 data"
+    },
+    {
      "kind": "code",
      "ref": "rust/bc2-convert/src/texture.rs:75-85"
     },

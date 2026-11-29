@@ -606,6 +606,30 @@
 "version": ""
 },
 {
+"category": "editor",
+"code": "ASSET-VIEWER",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [],
+"id": "asset-viewer",
+"lane": "later",
+"note": "AUD-CV1's missing audit tools as panels of one asset viewer on the editor's Asset preview, beside AE1's resource workbench: geometry, textures by channel, materials, skeleton, collision, destruction, render per API, animation, sound, sky, vegetation, terrain, effects, water, UI 3D scenes, and the compare-to-ground-truth mode (P13: the Xbox source, DICE's PC twin, the stock asset a mod replaces, an imported file) with a headless batch for audit sweeps (AUD-CV2). User-facing for modders: plain labels, help per field, clear errors. 303 h over the 16 panels (AUD-CV1's estimate: core + polish per panel); AUD-CV1's grouping AV1 (P1, P2, P13), AV2 (P3-P6), AV3 (P7-P12, P14-P16).",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 4,
+"h": 303.0,
+"t": 5
+},
+"tags": [
+"audit",
+"ref1"
+],
+"title": "The asset viewer: one audit and modding viewer in the editor's asset browser (panels P1-P16, compare mode)",
+"version": ""
+},
+{
 "category": "pacific",
 "code": "ATLAS",
 "contention": false,
@@ -649,6 +673,50 @@
 ],
 "title": "Audit: algorithm and speed improvements across the suite, editor and OPFOR",
 "version": ""
+},
+{
+"category": "tooling",
+"code": "AUD-CV2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "aud-cv2",
+"lane": "later",
+"note": "Every AUD-CV1 check on every one of the 985 tracker items (MESH / TEX / DBX first with P1, P2, P13; then the other panels' checks), renders on two build slots, results merged into the tracker as proofs.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 20.0,
+"t": 3
+},
+"tags": [
+"audit"
+],
+"title": "The full conversion audit sweep through the asset viewer's headless batch",
+"version": ""
+},
+{
+"category": "formats",
+"code": "AUD-FIX1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "aud-fix1",
+"lane": "done",
+"note": "UG-LAYOUT (xenolith): BFBC1 vertex layouts take DICE's PC stride rule and instanced layouts DICE's form. TEX-L8: the converter was already right (WW2-ORC1); bfo's Wake level is a stale install. SKIN-REMAP: proven by bone name. TEX-FMT-1 / FX-ATL-1 / TEX-PC-2 corrected (19 / 20 are BC3). AUD-CV1's proposals registered. _rounds/aud-fix1/results.json.",
+"onRoadmap": true,
+"repo": "suite · xenolith",
+"score": null,
+"tags": [
+"audit"
+],
+"title": "AUD-CV1's small fixes: undergrowth / vertex strides, Wake's L8 tails, the WW2 weapon palettes, TEX-FMT-1",
+"version": "unreleased"
 },
 {
 "category": "repos",
@@ -718,6 +786,420 @@
 "formats"
 ],
 "title": "The authoring block (logic graph, minimap, destruction, prefabs, cross-game picker, factions, strings and presets)",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p1",
+"lane": "later",
+"note": "Shows: parts, LOD chain, vertex declaration + stride, topology (strip / list), bounds, index buffer; compare: part table, stride, indices, decoded streams vs the Xbox source / DICE twin / the stock asset a mod replaces. Reader: bc2-formats meshdata + meshset (needs a big-endian Xbox mesh-set reader: meshset_parse returns None on Xbox sets). Checks made visible: MESH-1, MESH-2, MESH-3, MESH-4, MESH-5, MESH-6. Gap today: Xbox big-endian mesh-set reader (meshset_parse returns None); MESH-5 stream compare not wired. 20 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 28.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P1: Geometry & LODs",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P10",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p10",
+"lane": "later",
+"note": "Shows: side-by-side DBX field table, colour swatches, sky dome render. Reader: dbx. Checks made visible: SKY-1. Gap today: field table missing (XML diff exists). 8 h core + 4 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P10: Sky / weather fields",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P11",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p11",
+"lane": "later",
+"note": "Shows: tree mesh sets, billboard atlases, undergrowth layers, instance counts per level. Reader: meshset, terrain undergrowth, level DBX placements. Checks made visible: VEG-1. Gap today: instance counts per level missing. 14 h core + 5 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 19.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P11: Vegetation",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P12",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p12",
+"lane": "later",
+"note": "Shows: heightfield view + diff, mask tile atlas, material map, spline / quad decals. Reader: bc2-formats terrain. Checks made visible: TER-1, TER-2, DEC-1. Gap today: heightfield diff / mask atlas view missing. 18 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 24.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P12: Terrain heights / masks / decals",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P13",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "av-p13",
+"lane": "later",
+"note": "Shows: pairing (Xbox source by name, DICE twin, the stock asset a mod replaces, an imported file), field diff, pass / fail per check, JSON report; headless batch (bfbc2 assetaudit) for audit sweeps. Reader: all readers above. Checks made visible: DBX-1, DBX-2. Gap today: one pairing + report mode for all panels; headless batch for sweeps. 16 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 24.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P13: Compare-to-ground-truth mode (all panels) + DBX field diff",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P14",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p14",
+"lane": "later",
+"note": "Shows: emitter fields, emitter atlas frames. Reader: dbx + emitteratlas. Checks made visible: FX-1. Gap today: emitter atlas view missing (prove exists). 8 h core + 3 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 11.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P14: Effects",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P15",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p15",
+"lane": "later",
+"note": "Shows: water mesh, VisualWater fields. Reader: water readers. Checks made visible: WAT-1. Gap today: water view missing. 6 h core + 2 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P15: Water",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P16",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p16",
+"lane": "later",
+"note": "Shows: scene graph (Gunrack, BFBC1 3D minimap): meshes, entries, glue. Reader: scene_load + meshset. Checks made visible: UI3D-1. Gap today: scene graph view missing. 8 h core + 3 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 11.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P16: UI 3D scenes",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p2",
+"lane": "later",
+"note": "Shows: format, flags, mips, R / G / B / A, normal maps as the game reads them (BC3 x=alpha, y=green, z rebuilt), mip coherence, decoded diff vs source / twin / imported file. Reader: bc2-convert texcheck + texture (Xenos untile). Checks made visible: TEX-1, TEX-2, TEX-3, TEX-4, TEX-5, TEX-6, TEX-7. Gap today: pairing for BFBC1 / Onslaught sources (texqa pairs BF1943 only); per-channel normal view as the game reads it. 14 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 20.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P2: Textures by channel",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p3",
+"lane": "later",
+"note": "Shows: per part / per face: part material (damage), hit material (penetration, impact fx), shader entry per API. Reader: physmat / havokport material tables, shaderdb. Checks made visible: MAT-1, SHD-1. Gap today: no material overlay anywhere. 16 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 22.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P3: Material overlays",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P4",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p4",
+"lane": "later",
+"note": "Shows: bones, bind pose, weight heat map, weight sums, palette per part, bone-name remap vs the target skeleton. Reader: granny + skin_decode. Checks made visible: SKIN-1, SKIN-2. Gap today: weights / bind pose / name-remap view missing. 18 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 24.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P4: Skeleton & skin weights",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P5",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p5",
+"lane": "later",
+"note": "Shows: Havok shapes, MOPP ray probe, per-face materials; compare vs the console packfile. Reader: havok / mopp readers. Checks made visible: COL-1. Gap today: collision view missing (verify exists headless). 18 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 24.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P5: Collision",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P6",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p6",
+"lane": "later",
+"note": "Shows: health states, composite parts, destroyed meshes, MatMask. Reader: DBX + CompositeMeshSet. Checks made visible: DES-1. Gap today: destruction state viewer missing. 14 h core + 5 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 19.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P6: Destruction states",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P7",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p7",
+"lane": "later",
+"note": "Shows: renderqa views per API, apicompare SSIM / IoU, coverage per part, vs-reference view. Reader: bc2-render (RQ-DX9 Dx9 device). Checks made visible: SHD-1, SHD-2, SHD-3. Gap today: exists as renderqa (CLI); reference path for non-twin assets missing. 12 h core + 5 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 17.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P7: Shader render Dx9 / 10 / 11",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P8",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p8",
+"lane": "later",
+"note": "Shows: clips, frame counts, tracks, playback on the skeleton, curve compare; anim trees. Reader: granny_sample, aimanim, AnimTreeInfo reader (new). Checks made visible: ANI-1, ANI-2. Gap today: anim tree comparer missing; clip player missing. 20 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 26.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P8: Animation player",
+"version": ""
+},
+{
+"category": "editor",
+"code": "AV-P9",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"av-p13"
+],
+"id": "av-p9",
+"lane": "later",
+"note": "Shows: decode + play, waveform, SNR / length compare vs source, sound graph refs. Reader: bc2-xma, xas decode, wave_read. Checks made visible: SND-1, SND-2. Gap today: player missing (decode exists). 10 h core + 4 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 14.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P9: Sound player",
 "version": ""
 },
 {
@@ -1279,16 +1761,16 @@
 "code": "BC1-DICE",
 "contention": false,
 "date": "2026-11-27",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "bc1-dice",
 "lane": "bfo",
-"note": "Three-repo plan step 3 (DICE's PC bc1_* maps as oracle); conversion-depth rule.",
+"note": "Three-repo plan step 3 (DICE's PC bc1_* maps as oracle); conversion-depth rule. AUD-CV1's AUD-D1 (2026-11-28): xenolith bfbc1/dedup.rs takes a path match with DICE's PC mp_common for a content match, so 902 BFBC1 Xbox assets are not installed (objects 372 meshes, weapons 160 + 29, soldiers 42 + 108, vehicles 23 + 52, vegetation 37 + 31, decals 24 textures); of a sample 68 of 150 textures are another picture and 182 of 200 meshes other geometry. Port BFBC1's own asset (under an era path) wherever its content differs, keep DICE's copy only where identical (per asset by MESH-6 / TEX-3); the 2 AUD-D3 meshes whose DICE twin has more vertex elements (Harbour_Fence_4 / _5 lod1: 32 vs 48 bytes, not the stride rule UG-LAYOUT fixed) are the same question. 24 h (AUD-CV1).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
 "d": 4,
-"h": 16.0,
+"h": 24.0,
 "t": 4
 },
 "tags": [],
@@ -7664,7 +8146,7 @@
 "depends": [],
 "id": "nrm-bc3",
 "lane": "next",
-"note": "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps.",
+"note": "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps. AUD-CV1 / AUD-FIX1 (2026-11-28): no installed converted normal map is BC5 data (80 of 80 unit normals as BC3; the conversions move blocks with their format code) and texwrite writes no 19 / 20 (normal maps are DXT1, format 18); the spec (TEX-FMT-1, TEX-PC-2, FX-ATL-1) is corrected. What is left are the decoders: texcheck::decode, texqa and the emitter atlas's duplicate test read 19 / 20 as BC5.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -11573,12 +12055,12 @@
 ],
 "id": "scr4b",
 "lane": "later",
-"note": "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate.",
+"note": "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate. With AUD-CV1's AUD-D5 (2026-11-28): the installed Beach_grass_01 / Fern02 meshes are not BF1943's either (installed 1 part, 60 tris / 120 verts and 56 / 56; Xbox 2 parts with ZOnly, 12 / 24 and 40 / 40; no DICE retail mesh of that name matches): the UG_STANDIN step of OPFOR's wake_install replaced the geometry too. Port BF1943's own undergrowth meshes first, then translate their own entries (8 h with AUD-D5).",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
 "d": 3,
-"h": 4.0,
+"h": 8.0,
 "t": 3
 },
 "tags": [
@@ -11685,6 +12167,32 @@
 "ct1"
 ],
 "title": "SC1-rest: BF1943-only glass, part 2 + render QA",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "SCR6c",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"scr6a"
+],
+"id": "scr6c",
+"lane": "later",
+"note": "The hard-coded KEEP_DONOR list (rotor, propeller, glass: 'its look depends on engine values BFBC2 does not send') keeps BF1943-only parts on DICE donors; SCR6a / SCR6b translate the glass, this the rotor and propeller entries, with the engine values they need found and fed; the list goes when all three are translated.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"ct1",
+"audit"
+],
+"title": "SC1-rest: KEEP_DONOR's rotor and propeller entries translated (shader-100 ruling)",
 "version": ""
 },
 {
@@ -12221,6 +12729,29 @@
 ],
 "title": "Static group members editable",
 "version": "0.12.0"
+},
+{
+"category": "pacific",
+"code": "SKIN-REMAP",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "skin-remap",
+"lane": "merge",
+"note": "21 LOD meshes (K98, M18, Springfield, long knife, wrench): 133 of 133 palette slots name the same bone in BF1943's Xbox ske01 (147 bones) and BFBC2's PC ske01 (147); not a defect. _rounds/aud-fix1/skinremap.json.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 1,
+"h": 3.0,
+"t": 1
+},
+"tags": [
+"audit"
+],
+"title": "The BF1943 hand-held weapons' remapped bone palettes proven by bone name (AUD-R1)",
+"version": ""
 },
 {
 "category": "menus",
@@ -13027,6 +13558,29 @@
 "version": ""
 },
 {
+"category": "pacific",
+"code": "TEX-L8",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "tex-l8",
+"lane": "bfo",
+"note": "AUD-D4: bfo's modules/bf1943/levels/wake_island_s/level-00.fbrb is the 2026-11-16 install: 17 L8 textures with unpadded 2 x 2 / 1 x 1 levels and flag bit 1 (the converter of before WW2-ORC1, kept by a skip) and 12 Textures/Tinted bakes under the pre-2026-11-14 short names. OPFOR's current staged level (work\\ww2\\install, 2026-11-28) holds all 17 padded and equal to Guadalcanal's and Iwo Jima's, and its 35 tinted bakes equal the installed ones by name and bytes. Fix: reinstall Wake (and the other three levels' orphaned tinted bakes) from the WW2 pipeline, then bf1943-level-shaders; TEX-1 over all levels after.",
+"onRoadmap": false,
+"repo": "bfo · OPFOR",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 2
+},
+"tags": [
+"audit"
+],
+"title": "Wake reinstalled from the WW2 pipeline's current build (17 L8 tails unpadded, 8 orphaned short-name tinted bakes)",
+"version": ""
+},
+{
 "category": "terrain",
 "code": "TG-rest",
 "contention": false,
@@ -13346,6 +13900,30 @@
 ],
 "title": "Faster test tiers",
 "version": "0.10.0"
+},
+{
+"category": "bfbc1",
+"code": "UG-LAYOUT",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "ug-layout",
+"lane": "merge",
+"note": "xenolith bfbc1::build_pc_layout_body: stream-0 stride by DICE's rule (span <= 64: up to a multiple of 16; 190 of 190 DICE mesh layouts), the Xbox-only stream-2 format-0x20 element dropped, the stream table rebuilt; pc_float_instancing_body / pc_stream0_body for the StreamInstancingFloat / Standard twins; the shader build (frostbite-shaders build.rs pc_layout) now takes the mesh converter's layout instead of a copy of it. The BFBC1 meshes and the shader databases must be re-ported together (bfo port-bfbc1 then bfbc1-level-shaders): a database of the new layouts over meshes of the old strides draws garbage. The 61 missing-input-layout rows are not resolved by the layout: SC1b-1's causes D (plan.rs element map keyed by offset) and C (meshless billboards).",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 14.0,
+"t": 3
+},
+"tags": [
+"audit",
+"shaders"
+],
+"title": "BFBC1 vertex layouts in DICE's PC form: the stride rule and the instanced undergrowth layouts (AUD-D2, AUD-D3)",
+"version": ""
 },
 {
 "category": "menus",
