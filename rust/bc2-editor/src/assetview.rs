@@ -374,7 +374,7 @@ mod tests {
         let mut data: Vec<u8> = Vec::new();
         let head: usize = 16 + members.items.iter().map(|(n, _)| 8 + n.len() + 1).sum::<usize>();
         let base = head.next_multiple_of(16);
-        for (name, bytes) in members.items.iter() {
+        for (name, bytes) in &members.items {
             index.extend(u32::try_from(base + data.len()).unwrap().to_be_bytes());
             index.extend(u32::try_from(bytes.len()).unwrap().to_be_bytes());
             index.extend(name.as_bytes());
@@ -398,7 +398,7 @@ mod tests {
         assert!(v.has_apt());
         assert_eq!(v.first_tab(), Tab::Apt);
         assert!(v.apt.error.is_none(), "{:?}", v.apt.error);
-        assert_eq!(v.apt.json()["display_list"]["frame"], 0);
+        assert_eq!(v.apt.json().pointer("/display_list/frame"), Some(&serde_json::json!(0)));
         // a texture has no APT tab
         v.tab = Tab::Apt;
         let pic = bc2_formats::itexture::Picture {

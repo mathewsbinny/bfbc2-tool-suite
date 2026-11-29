@@ -340,7 +340,13 @@ fn layer_rows(c: &nav::Compare, navkit: Option<&NavData>) -> serde_json::Map<Str
 
 fn check_compare(want: &Value, new: &mut Value, rr: bool, c: &nav::Compare, navkit: Option<&NavData>) {
     let what = format!("{} against {}", want["target"], want["source"]);
-    eq!(rr, &mut new["has_ai"], serde_json::json!(c.layer.has_ai), want["has_ai"], "{what}: HasAI");
+    eq!(
+        rr,
+        &mut new["has_ai"],
+        serde_json::json!(c.layer.has_ai),
+        want["has_ai"],
+        "{what}: HasAI"
+    );
     eq!(
         rr,
         &mut new["sector_offsets"],
@@ -369,7 +375,13 @@ fn check_compare(want: &Value, new: &mut Value, rr: bool, c: &nav::Compare, navk
             ])
         })
         .collect();
-    eq!(rr, &mut new["patrols"], digest_of(&patrols), want["patrols"], "{what}: patrols");
+    eq!(
+        rr,
+        &mut new["patrols"],
+        digest_of(&patrols),
+        want["patrols"],
+        "{what}: patrols"
+    );
 }
 
 #[test]
@@ -453,11 +465,35 @@ fn navigation_as_the_studio_showed_it() {
                     w["reproduced"],
                     "{lv}: reproduced"
                 );
-                eq!(rr, &mut slot["extra"], serde_json::json!(format!("{:.3}", d.extra)), w["extra"], "{lv}: extra");
-                eq!(rr, &mut slot["ladder"], serde_json::json!(format!("{:.3}", d.ladder)), w["ladder"], "{lv}: ladder");
+                eq!(
+                    rr,
+                    &mut slot["extra"],
+                    serde_json::json!(format!("{:.3}", d.extra)),
+                    w["extra"],
+                    "{lv}: extra"
+                );
+                eq!(
+                    rr,
+                    &mut slot["ladder"],
+                    serde_json::json!(format!("{:.3}", d.ladder)),
+                    w["ladder"],
+                    "{lv}: ladder"
+                );
                 let b = |v: &[bool]| digest_of(&v.iter().map(|x| J::I(i64::from(*x))).collect::<Vec<_>>());
-                eq!(rr, &mut slot["same_navkit"], b(c), w["same_navkit"], "{lv}: NavKit's cells DICE has");
-                eq!(rr, &mut slot["same_dice"], b(r), w["same_dice"], "{lv}: DICE's cells NavKit has");
+                eq!(
+                    rr,
+                    &mut slot["same_navkit"],
+                    b(c),
+                    w["same_navkit"],
+                    "{lv}: NavKit's cells DICE has"
+                );
+                eq!(
+                    rr,
+                    &mut slot["same_dice"],
+                    b(r),
+                    w["same_dice"],
+                    "{lv}: DICE's cells NavKit has"
+                );
             }
             _ => {
                 if rr {
@@ -583,7 +619,8 @@ fn navigation_as_the_studio_showed_it() {
             .join("data")
             .join("navstudio.json.gz");
         let mut gz = flate2::write::GzEncoder::new(std::fs::File::create(&path).unwrap(), flate2::Compression::best());
-        gz.write_all(serde_json::to_string(&new_rec).unwrap().as_bytes()).unwrap();
+        gz.write_all(serde_json::to_string(&new_rec).unwrap().as_bytes())
+            .unwrap();
         gz.finish().unwrap();
         println!("re-recorded {}", path.display());
     }

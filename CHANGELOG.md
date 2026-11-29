@@ -272,9 +272,6 @@ The asset viewer's Menus & HUD (APT) panel (round AV-P17): any menu or HUD movie
 - The exe's extern / FSCommand table reader (`aptrefs`' `extern_table` / `getter_cases`) moved into the library,
   `bc2_menu::apttable`; `bfbc2 aptrefs` prints the same.
 
-### Fixed
-- Texture formats 19 / 20 (normal maps) are read as BC3 as the game creates them (x from alpha, y from the colour block's green), not BC5: `texcheck`, `texqa` (Rust and Python) and the emitter atlas's duplicate test. A real DICE PC normal map decodes inside the unit disc.
-
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's

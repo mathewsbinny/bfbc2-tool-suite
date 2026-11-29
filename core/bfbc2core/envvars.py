@@ -81,6 +81,7 @@ VARIABLES: dict[str, tuple[str, str]] = {
     'BFBC2_STOCKMP_PYTHON': ('switch', "1: stock-MP's Python instead of the Rust core"),
     'BFBC2_SHADERVIEW_SERVE': ('switch', '0: one shaderview process per job instead of shaderview -serve'),
     'BF1943_SOURCE_WHOLE': ('switch', '1: the BF1943 Source reads whole bundles (the reference of the lazy Source)'),
+    'BC2_NAV_RERECORD': ('switch', "1: the navigation parity test writes a new recorded answer file instead of comparing"),
     'BC2_GAMEVIEW_COPY': ('switch', "the editor's game-accurate view reads the frame back instead of sharing the texture"),
     'BC2_RENDER_NO_CB_OFFSETS': ('switch', "the renderer does not use Direct3D 11.1's constant buffer offsets"),
     'BC2_RENDER_UNCACHED': ('switch', "the renderer reads a level's bundles one after another without the bundle cache"),

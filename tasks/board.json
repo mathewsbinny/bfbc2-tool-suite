@@ -8400,7 +8400,7 @@
 "decided": false,
 "depends": [],
 "id": "nrm-bc3",
-"lane": "done",
+"lane": "next",
 "note": "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps. AUD-CV1 / AUD-FIX1 (2026-11-28): no installed converted normal map is BC5 data (80 of 80 unit normals as BC3; the conversions move blocks with their format code) and texwrite writes no 19 / 20 (normal maps are DXT1, format 18); the spec (TEX-FMT-1, TEX-PC-2, FX-ATL-1) is corrected. What is left are the decoders: texcheck::decode, texqa and the emitter atlas's duplicate test read 19 / 20 as BC5.",
 "onRoadmap": true,
 "repo": "suite",
@@ -8409,7 +8409,7 @@
 "shaders"
 ],
 "title": "Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa",
-"version": "unreleased"
+"version": ""
 },
 {
 "category": "tooling",
