@@ -525,7 +525,7 @@ tags = ["audit", "ref1"]
 raised = "2026-11-28"
 links = ["AE1", "AUD-CV1"]
 score = { d = 4, t = 5, h = 303.0 }
-body = "AUD-CV1's missing audit tools as panels of one asset viewer on the editor's Asset preview, beside AE1's resource workbench: geometry, textures by channel, materials, skeleton, collision, destruction, render per API, animation, sound, sky, vegetation, terrain, effects, water, UI 3D scenes, and the compare-to-ground-truth mode (P13: the Xbox source, DICE's PC twin, the stock asset a mod replaces, an imported file) with a headless batch for audit sweeps (AUD-CV2). User-facing for modders: plain labels, help per field, clear errors. 303 h over the 16 panels (AUD-CV1's estimate: core + polish per panel); AUD-CV1's grouping AV1 (P1, P2, P13), AV2 (P3-P6), AV3 (P7-P12, P14-P16)."
+body = "AUD-CV1's missing audit tools as panels of one asset viewer on the editor's Asset preview, beside AE1's resource workbench: geometry, textures by channel, materials, skeleton, collision, destruction, render per API, animation, sound, sky, vegetation, terrain, effects, water, UI 3D scenes, and the compare-to-ground-truth mode (P13: the Xbox source, DICE's PC twin, the stock asset a mod replaces, an imported file) with a headless batch for audit sweeps (AUD-CV2). User-facing for modders: plain labels, help per field, clear errors. 303 h over the 16 panels (AUD-CV1's estimate: core + polish per panel); AUD-CV1's grouping AV1 (P1, P2, P13), AV2 (P3-P6), AV3 (P7-P12, P14-P16). Round AV-CORE (2026-11-28) built the framework: asset-type dispatch, the panel tabs in the Asset preview, compare mode, `bfbc2 assetview --json`, P1 and P2 (AV-CORE)."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (relayed in the AUD-FIX1 brief)", choice = "one user-facing asset viewer in the map editor's asset browser; the audit is its main purpose, modders use it too; placed beside REF1's resource workbench (AE1)" },
@@ -634,18 +634,37 @@ body = "After CM0; scope ruled 2026-11-27: vehicles / weapons / fx / sound / ani
 source = "TR0; ROADMAP Queued AUT0 - AUT7; memory authoring-scope-ruling"
 
 [[task]]
-id = "av-p1"
-code = "AV-P1"
-title = "Asset viewer P1: Geometry & LODs"
-lane = "later"
+id = "av-core"
+code = "AV-CORE"
+title = "Asset viewer core: panel framework in the Asset preview, compare mode, bfbc2 assetview --json, P1 Geometry and P2 Textures"
+lane = "merge"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
+started = "2026-11-28"
+owner = "av-core"
+parent = "asset-viewer"
+benchmarks = ["AV-CORE"]
+spec = ["SHDB-LAY-3"]
+links = ["AUD-CV1", "AUD-FIX1", "AUD-CV2"]
+body = "bc2_convert::assetview (asset kinds from bytes, P1-P16 by kind, reports of facts / tables / checks naming AUD-CV1's checks and their spec rules, compare, the JSON document), bc2-editor's Asset preview tabs (Preview + the kind's panels, Open box, Compare with a name / file / the stock asset, texture channel views and the difference picture), bfbc2 assetview <asset> --panel <p> --json for AUD-CV2. New spec rule SHDB-LAY-3 (DICE's stream-0 stride rule). _rounds/av-core/results.json."
+source = "the coordinator's AV-CORE brief (2026-11-28)"
+
+[[task]]
+id = "av-p1"
+code = "AV-P1"
+title = "Asset viewer P1: Geometry & LODs"
+lane = "next"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+started = "2026-11-28"
 parent = "asset-viewer"
 depends = ["av-p13"]
 score = { d = 3, t = 3, h = 28.0 }
-body = "Shows: parts, LOD chain, vertex declaration + stride, topology (strip / list), bounds, index buffer; compare: part table, stride, indices, decoded streams vs the Xbox source / DICE twin / the stock asset a mod replaces. Reader: bc2-formats meshdata + meshset (needs a big-endian Xbox mesh-set reader: meshset_parse returns None on Xbox sets). Checks made visible: MESH-1, MESH-2, MESH-3, MESH-4, MESH-5, MESH-6. Gap today: Xbox big-endian mesh-set reader (meshset_parse returns None); MESH-5 stream compare not wired. 20 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1."
+body = "Shows: parts, LOD chain, vertex declaration + stride, topology (strip / list), bounds, index buffer; compare: part table, stride, indices, decoded streams vs the Xbox source / DICE twin / the stock asset a mod replaces. Reader: bc2-formats meshdata + meshset (needs a big-endian Xbox mesh-set reader: meshset_parse returns None on Xbox sets). Checks made visible: MESH-1, MESH-2, MESH-3, MESH-4, MESH-5, MESH-6. Gap today: Xbox big-endian mesh-set reader (meshset_parse returns None); MESH-5 stream compare not wired. 20 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the core: parts, counts, layouts per part, strides (part / layout / span / DICE rule SHDB-LAY-3), lists, bounds from the vertices, the LOD chain from the mesh set; checks P1-HDR / KIND / IDX / VTX / TOPO / LAYOUT / STRIDE-PART / STRIDE-DICE / FORMATS / SET / BOUNDS and compare P1-CMP-PARTS / INDEX / STRIDE / BYTES / STREAMS / SET. Left: the Xbox big-endian mesh-set reader, MESH-6 pairing, polish."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
@@ -697,14 +716,15 @@ source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-
 id = "av-p13"
 code = "AV-P13"
 title = "Asset viewer P13: Compare-to-ground-truth mode (all panels) + DBX field diff"
-lane = "later"
+lane = "next"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
+started = "2026-11-28"
 parent = "asset-viewer"
 score = { d = 3, t = 3, h = 24.0 }
-body = "Shows: pairing (Xbox source by name, DICE twin, the stock asset a mod replaces, an imported file), field diff, pass / fail per check, JSON report; headless batch (bfbc2 assetaudit) for audit sweeps. Reader: all readers above. Checks made visible: DBX-1, DBX-2. Gap today: one pairing + report mode for all panels; headless batch for sweeps. 16 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1."
+body = "Shows: pairing (Xbox source by name, DICE twin, the stock asset a mod replaces, an imported file), field diff, pass / fail per check, JSON report; headless batch (bfbc2 assetaudit) for audit sweeps. Reader: all readers above. Checks made visible: DBX-1, DBX-2. Gap today: one pairing + report mode for all panels; headless batch for sweeps. 16 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the skeleton: P13-PAIR, P13-SUMMARY (the kind panel's compare checks gathered), the side-by-side facts, the second source by name, file or the stock asset of a file's name. Left: the DBX field diff (DBX-1 / DBX-2), pairing across the ground-truth folders, the batch over many pairs."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
@@ -756,15 +776,16 @@ source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-
 id = "av-p2"
 code = "AV-P2"
 title = "Asset viewer P2: Textures by channel"
-lane = "later"
+lane = "next"
 repos = ["suite"]
 category = "editor"
 tags = ["audit", "asset-viewer"]
 raised = "2026-11-28"
+started = "2026-11-28"
 parent = "asset-viewer"
 depends = ["av-p13"]
 score = { d = 3, t = 3, h = 20.0 }
-body = "Shows: format, flags, mips, R / G / B / A, normal maps as the game reads them (BC3 x=alpha, y=green, z rebuilt), mip coherence, decoded diff vs source / twin / imported file. Reader: bc2-convert texcheck + texture (Xenos untile). Checks made visible: TEX-1, TEX-2, TEX-3, TEX-4, TEX-5, TEX-6, TEX-7. Gap today: pairing for BFBC1 / Onslaught sources (texqa pairs BF1943 only); per-channel normal view as the game reads it. 14 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1."
+body = "Shows: format, flags, mips, R / G / B / A, normal maps as the game reads them (BC3 x=alpha, y=green, z rebuilt), mip coherence, decoded diff vs source / twin / imported file. Reader: bc2-convert texcheck + texture (Xenos untile). Checks made visible: TEX-1, TEX-2, TEX-3, TEX-4, TEX-5, TEX-6, TEX-7. Gap today: pairing for BFBC1 / Onslaught sources (texqa pairs BF1943 only); per-channel normal view as the game reads it. 14 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the core: format with DICE usage (19 / 20 BC3), header / sizes, mips with box-filter coherence, channels R / G / B / A and the normal as the game reads it, off-unit-disk BC3 vs BC5; checks P2-HDR / FMT / NRM / MIP and compare P2-CMP-HDR / BYTES (TEX-4 reproducibility against an Xbox source through the converter) / PIXELS with the difference picture. Left: BFBC1 / Onslaught pairing by name, cube-map faces, polish."
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
