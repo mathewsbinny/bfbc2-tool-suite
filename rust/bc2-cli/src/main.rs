@@ -247,6 +247,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
+     aptview <movie> [--compare <movie>] [--exe ...] [--json <out>]   the asset viewer's APT panel as text / JSON\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
      exeref, crashreader ...   the crash reader's tools (bfbc2-automated-map-and-bot-test-harness\\crash-reader)\n  \
      hpdtool, hkpack, convert, aimanim ...   NavKit's hpdtool / hkpack, the console converter, aim poses\n  \
@@ -397,6 +398,10 @@ fn main() -> ExitCode {
     #[cfg(feature = "menu")]
     if first == "aptpatch" {
         return menu::opfor::aptpatch_main(rest);
+    }
+    #[cfg(feature = "menu")]
+    if first == "aptview" {
+        return menu::aptview::main(rest);
     }
     #[cfg(feature = "menu")]
     if first == "menuart" {

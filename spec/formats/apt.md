@@ -505,6 +505,49 @@ have none.
 [data: 4 of OPFOR's installed movies with dead data, their 4 pristine copies with none (aptgraft.py roundtrip, 2026-10-29)]
 [doc: bfbc2-menu-tools/aptgraft.py:103-106]
 
+## Viewing
+
+The asset viewer's Menus & HUD (APT) panel and `bfbc2 aptview` read movies with `bc2_menu::aptview` (round AV-P17).
+
+### APT-VIEW-1: Place-object flags are Flash's PlaceObject2 flags
+
+Status: **verified** · Variants: PC, Xbox 360
+
+A place-object item's flags word (APT-FRM-1, offset 4) carries Flash's PlaceObject2 bits: 0x01 move (change the
+object already at that depth), 0x02 has character, 0x04 has matrix, 0x08 has colour transform, 0x10 has ratio,
+0x20 has name, 0x40 has clip depth, 0x80 has clip actions. A frame's display list is the timeline's frames 0 to that
+frame applied in order: an item without 0x01 places a new object at its depth (replacing any there), an item with
+0x01 changes the object at its depth (its character with 0x02, its matrix and position with 0x04, its name with
+0x20), a remove-object item takes the depth off.
+
+[data: 2,841 place-object items of 4 movies (DICE's PC main_popups and main_nav, BFBC1's Xbox 360 main_root and main_nav): every item without 0x01 has 0x02 (2,046 of 2,046); every item with 0x01 names a depth already on the stage (795 of 795); 0x20 set exactly where the instance name is not 0 (1,169 of 1,169, none without); 0x80 set on every item with clip events (434 of 435 with 0x80 have events, none without 0x80)]
+[test: rust/bc2-menu/src/aptview/tests.rs::header_timeline_and_display_list] [code: rust/bc2-menu/src/aptview/read.rs:662-720]
+
+### APT-VIEW-2: A DefineFunction2 header reads exchanged when its register count exceeds its flags
+
+Status: **verified** · Variants: PC, Xbox 360
+
+Read in the movie's byte order, a DefineFunction2's register count (+8) and flags (+10, APT-CODE-4) of DICE's movies
+have the register count below the flags (2 - 14 registers; flags such as 0x29, 0x16A). A movie in which at least 90%
+of the DefineFunction2 headers read with the register count above the flags was converted with the two u16s
+exchanged (APT-CODE-8): the viewer flags each such function and warns for the movie.
+
+[data: DICE's PC main_popups 1 of 554 and main_nav 1 of 889 read the other way; BFBC1's Xbox 360 main_root 0 of 348 and main_nav 0 of 752 (aptview, 2026-11-28); FIX6's survey: every function of the 19 converted movies exchanged]
+[test: rust/bc2-menu/src/aptview/tests.rs::code_functions_and_fn2_headers] [test: rust/bc2-menu/src/aptview/tests.rs::real_pc_movie] [code: rust/bc2-menu/src/aptview/code.rs:315] [code: rust/bc2-menu/src/aptview/code.rs:355]
+
+### APT-VIEW-3: An engine name's status on the PC: the exe's name table first, then the census
+
+Status: **implemented** · Variants: PC, Xbox 360
+
+Each name a movie asks of the engine (APT-LOAD-3) is registered when BFBC2Game.exe's name -> id table holds it
+(for an extern of build 795745, "no getter case" when neither the main menu getter nor the generic getter has a case
+for its id and the census does not call it PC-native), answered by the host when XBM34-0's census says
+`host_fed` (battlefield-opfor answers it, the PC exe does not), and unbound when neither holds it (or the census says
+nothing answers it). Events are sent by the engine by name; without a census row an event not in the table is not
+judged.
+
+[code: rust/bc2-menu/src/aptview/engine.rs:199-246] [test: rust/bc2-menu/src/aptview/tests.rs::census_flags_names]
+
 ## Open questions
 
 - The `Apt Data:` version text: whether the runtime checks it, and what other versions exist (BF1943's movies).

@@ -63,6 +63,9 @@
 pub mod actions;
 pub mod app;
 pub mod appicon;
+// round AV-P17: the asset viewer's Menus & HUD (APT) panel; AV-CORE's assetview/mod.rs takes it as `pub mod apt;`
+#[path = "assetview/apt/mod.rs"]
+pub mod assetview_apt;
 pub mod autolayout;
 pub mod camera;
 pub mod catalog;

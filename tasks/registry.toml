@@ -753,6 +753,22 @@ body = "Shows: scene graph (Gunrack, BFBC1 3D minimap): meshes, entries, glue. R
 source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
 
 [[task]]
+id = "av-p17"
+code = "AV-P17"
+title = "Asset viewer P17: Menus & HUD (APT) - timeline, display list, byte code, engine names, strings, compare"
+lane = "merge"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer", "menus"]
+raised = "2026-11-28"
+started = "2026-11-28"
+owner = "av-p17 (suite)"
+parent = "asset-viewer"
+links = ["UI0-UI3", "AV-CORE"]
+body = "The read-only half of UI0-UI3 as an asset viewer panel: bc2_menu::aptview reads any APT movie (BFBC2 PC; BFBC1 / BF1943 / Onslaught Xbox 360, either byte order) into timelines, frame labels, items and a frame's display list, the characters with their .geo geometry, every action stream disassembled, the functions with their DefineFunction2 register count and flags (the exchanged-header check of APT-CODE-8 / FIX6 V1), the constant pools, the engine names (aptscan refs) flagged against the exe's name / id table (bc2_menu::apttable, moved out of aptrefs) and XBM34-0's census, the strings with localization keys and the platform compares, and a compare of two movies (functions, engine names, labels, strings). The editor's panel (bc2-editor src/assetview/apt: tabs, a schematic stage drawn from the movie's geometry, the hook trait for AV-CORE's framework) and bfbc2 aptview (text, --json, --compare). Spec APT-VIEW-1..3. Left: the atlas pixels for images (drawn as tinted outlines), the one-line registration in AV-CORE's framework."
+source = "the coordinator's AV-P17 brief (2026-11-28; the user: start Asset Viewer work right now)"
+
+[[task]]
 id = "av-p2"
 code = "AV-P2"
 title = "Asset viewer P2: Textures by channel"
@@ -9287,8 +9303,9 @@ repos = ["suite"]
 category = "menus"
 tags = ["editor", "repos", "formats"]
 raised = "2026-11-27"
+links = ["AV-P17"]
 score = { d = 4, t = 5, h = 48.0 }
-body = "Suite half of the UI family, after the OR rounds with the xenolith migration; UI3 is MC0's option 3 back end."
+body = "Suite half of the UI family, after the OR rounds with the xenolith migration; UI3 is MC0's option 3 back end. The read-only part (UI2's viewer without the wgpu renderer and glyph text: the display list, frame scrubber, binding inspector, the formats' read side) is covered by AV-P17 (the asset viewer's APT panel, 2026-11-28); left here: UI0's static RE, UI1's Morph / Button formats and round trips, UI2's full renderer and per-variant previews, UI3's edit + export."
 scope = "the user, 2026-11-27: an APT menu viewer and editor (2D UI only) and the in-engine 4-blade hub. **UI0** static RE: the FSCommand callback 0xFA4930 / pointer 0x1BEAAF8, unknown command ids per screen, the HUD and generic extern getters, UIMenuNameTranslation / MenuConfigAsset aliasing, the main-menu bundle lifetime, GotoFrame2 label case, Morph and Button layouts. **UI1** formats: Morph (+ Button) in aptmodel, an aptscan rule for opcodes the PC cannot run and for the FSCommand vocabulary, byte-exact round trips of the BFBC2 Xbox, BF1943 Xbox and BFBC1 Xbox menus and their re-conversion against xenolith's output. **UI2** viewer: display-list evaluator, wgpu renderer, atlas and glyph text, frame scrubber, binding inspector, per-target / per-variant previews (a Menu tool in the editor). **UI3** edit + export: an action / binding IR compiled by graft::Builder, layout edits, per-variant data, recipes (never EA content) -> movie -> bundle -> registration. **UI4** battlefield-opfor: a callback-level FSCommand registry, extern registry, event sender; era_ui moved off the loading screen's 0x753540. **UI5** the in-engine hub (hub main_root, opforEnterMode) and splash, restart hidden first. **UI6** era switch without restart (superset registration, mutable router, era hooks always installed). **UI7** console / PC variants by input device (extern.opforDevice + event). UI0 - UI3 are suite work (after the OR rounds, with the xenolith migration); UI4 - UI7 are in the battlefield-opfor phase. Research report: the coordinator's analysis of 2026-11-27; GM0's findings for these rounds (the era and mode externs, the HUD getter's table, what an era switch reloads and what follows the level): spec engine/gamemodes.md, last section"
 source = "TR0; ROADMAP Queued UI0 - UI7; MC0 staged plan"
 
