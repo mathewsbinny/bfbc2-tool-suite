@@ -5,11 +5,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:132-204"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:239-330"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:264-295"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:390-421"
     },
     {
      "kind": "test",
@@ -25,7 +25,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:219-262"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:345-388"
     },
     {
      "kind": "test",
@@ -57,7 +57,35 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:663-728"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:127-230"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:239-330"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_mcom_stages"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::real_levels_mcom_stages"
+    },
+    {
+     "kind": "data",
+     "ref": "BOTM-PTS2 survey: 10 Vietnam Rush and Squad Rush, 15 BFBC1 and 37 prepared BFBC2 level partitions, the old and new M-COM counts and stages"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PTS-4",
+   "status": "verified",
+   "title": "M-COMs and gold crates, with their stages, from the level's own logic"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:789-854"
     },
     {
      "kind": "code",
@@ -77,7 +105,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:613-640"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:739-766"
     },
     {
      "kind": "test",
@@ -93,7 +121,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:560-578"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:686-704"
     },
     {
      "kind": "code",
@@ -113,7 +141,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:540-611"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:666-737"
     },
     {
      "kind": "test",
@@ -129,7 +157,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:560-578"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:686-704"
     },
     {
      "kind": "test",
@@ -145,7 +173,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:728-783"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:854-909"
     },
     {
      "kind": "test",
@@ -177,7 +205,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:813-918"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:939-1044"
     },
     {
      "kind": "code",
@@ -201,7 +229,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:977-1098"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:1103-1224"
     },
     {
      "kind": "test",
@@ -217,7 +245,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:360-388"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:486-514"
     },
     {
      "kind": "code",

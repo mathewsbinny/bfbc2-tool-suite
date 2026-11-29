@@ -1,4 +1,10 @@
-#![allow(clippy::unwrap_used, clippy::indexing_slicing, clippy::float_cmp)]
+#![allow(
+    clippy::unwrap_used,
+    clippy::indexing_slicing,
+    clippy::float_cmp,
+    clippy::print_stdout,
+    clippy::panic
+)]
 
 use super::*;
 
@@ -98,6 +104,172 @@ fn level_xml_points() {
         vec!["MCOM_12345678"]
     );
     assert_eq!(p.pairs().len(), 1);
+}
+
+/// One event connection as `DbxEdit xml` writes it (`LevelData.EventConnections`).
+fn event(src: &str, dst: &str, sev: &str, tev: &str) -> String {
+    format!(
+        "<complex>\n<field ref=\"{src}\" name=\"Source\" />\n<field ref=\"{dst}\" name=\"Target\" />\n\
+         <complex name=\"SourceEvent\">\n<field name=\"Name\">{sev}</field>\n<field name=\"Id\">0</field>\n\
+         </complex>\n<complex name=\"TargetEvent\">\n<field name=\"Name\">{tev}</field>\n\
+         <field name=\"Id\">0</field>\n</complex>\n</complex>\n"
+    )
+}
+
+fn untransformed(guid: &str, typ: &str, body: &str) -> String {
+    format!("<instance guid=\"{guid}\" type=\"{typ}\">{body}</instance>\n")
+}
+
+fn staged(p: &Points) -> Vec<(&str, Option<i64>)> {
+    p.objectives.iter().map(|o| (o.key.as_str(), o.stage)).collect()
+}
+
+// spec: BOTM-PTS-4
+#[test]
+fn level_xml_mcom_stages() {
+    let vn = "<field ref=\"objects/vietnam/props/mp_objective_vietnam/mp_objective_vietnam_01/f1c5\" \
+              name=\"ReferencedObject\" />";
+    let bc1 = "<field ref=\"Objects/Objects/MPobjective/MPobjective/4356A5FC\" name=\"ReferencedObject\" />";
+    let any = "<field ref=\"objects/props/crate/crate/0001\" name=\"ReferencedObject\" />";
+    let mt = "GameSharedResources.MultipleTriggerEntityData";
+    let mut xml = [
+        instance("AAAAAAAA-1", "Game.AlternateSpawnEntityData", "", [1.0, 2.0, 3.0]),
+        instance(
+            "CCCCCCCC-1",
+            "Game.CapturePointEntityData",
+            "<field name=\"Name\">Base</field>",
+            [5.0, 0.0, 5.0],
+        ),
+        // stage 2's (listed first: the partition's order is kept), Vietnam's blueprint
+        instance("33333333-A", "Entity.ReferenceObjectData", vn, [30.0, 0.0, 0.0]),
+        // stage 0: BFBC1's blueprint in its own case, and an object that is an M-COM by its arm interaction
+        instance("11111111-A", "Entity.ReferenceObjectData", bc1, [10.0, 0.0, 0.0]),
+        instance("11111111-B", "Entity.ReferenceObjectData", any, [11.0, 0.0, 0.0]),
+        instance("22222222-A", "Entity.ReferenceObjectData", vn, [20.0, 0.0, 0.0]),
+        // an M-COM that feeds no stage counter: no stage
+        instance("44444444-A", "Entity.ReferenceObjectData", vn, [40.0, 0.0, 0.0]),
+        // a prop with no interaction and no M-COM blueprint is not an objective
+        instance("55555555-A", "Entity.ReferenceObjectData", any, [50.0, 0.0, 0.0]),
+        untransformed("A0000000-0", "GameSharedResources.GameInteractionEntityData", ""),
+        untransformed("B0000000-0", mt, "<field name=\"Name\">Base 1 crates destroyed</field>"),
+        untransformed("B0000001-0", mt, "<field name=\"Name\">Base 2 crates destroyed</field>"),
+        untransformed("B0000002-0", mt, "<field name=\"Name\">Base 3 crates destroyed</field>"),
+        // a per-team relay counter, fed by stage 0 too: a chain of one, not the stage order
+        untransformed("B00000FF-0", mt, "<field name=\"Name\">Team1_trigger</field>"),
+    ]
+    .concat();
+    for (s, d, se, te) in [
+        ("11111111-b", "a0000000-0", "onDestroyed", "Disable"),
+        ("11111111-a", "b00000ff-0", "onDestroyed", "Trigger"),
+        ("11111111-a", "b0000000-0", "onDestroyed", "Trigger"),
+        ("11111111-b", "b0000000-0", "onDestroyed", "Trigger"),
+        ("11111111-b", "b00000ff-0", "onDestroyed", "Trigger"),
+        ("22222222-a", "b0000001-0", "onDestroyed", "Trigger"),
+        ("33333333-a", "b0000002-0", "onDestroyed", "Trigger"),
+        // a damage event is not a stage feed
+        ("44444444-a", "b0000000-0", "onDamaged", "Trigger"),
+        ("b0000000-0", "b0000001-0", "OnTrigger", "Enable"),
+        ("b0000001-0", "b0000002-0", "OnTrigger", "Enable"),
+    ] {
+        xml.push_str(&event(s, d, se, te));
+    }
+    let p = points_from_level_xml(&xml, "x.xml");
+    assert_eq!(
+        staged(&p),
+        vec![
+            ("MCOM_33333333", Some(2)),
+            ("MCOM_11111111", Some(0)),
+            ("MCOM_22222222", Some(1)),
+            ("MCOM_44444444", None),
+        ],
+        "one objective per (M-COM, stage): 11111111-A and -B share their first 8 characters and stage"
+    );
+    assert_eq!(p.spawns.len(), 1);
+    // the stage advances: stage 0 -> 1, 1 -> 2 (the stageless M-COM is in no advance)
+    assert_eq!(p.advances(), vec![(1, 2), (2, 0)]);
+    // without the stage logic the M-COMs have no stage, as before
+    let bare: String = xml.split("<complex>\n<field ref=").next().unwrap().to_owned();
+    assert!(
+        staged(&points_from_level_xml(&bare, "x.xml"))
+            .iter()
+            .all(|(_, s)| s.is_none())
+    );
+}
+
+/// OPFOR's game copy (`OPFOR_GAME`, or `project-opfor-bfbc2\game` beside the suite) and battlefield-opfor's BFBC1
+/// module (`BFO_BFBC1`, or `battlefield-opfor\modules\bfbc1` beside it): the real levels' bundles.
+fn level_bundle(lv: &str) -> Option<PathBuf> {
+    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let game = std::env::var_os("OPFOR_GAME").map(PathBuf::from).or_else(|| {
+        here.ancestors()
+            .map(|a| a.join("project-opfor-bfbc2").join("game"))
+            .find(|g| g.join("Package").is_dir())
+    });
+    let bc1 = std::env::var_os("BFO_BFBC1").map(PathBuf::from).or_else(|| {
+        here.ancestors()
+            .map(|a| a.join("battlefield-opfor").join("modules").join("bfbc1"))
+            .find(|g| g.join("levels").is_dir())
+    });
+    [
+        game.map(|g| g.join("Package").join("levels")),
+        bc1.map(|b| b.join("levels")),
+    ]
+    .into_iter()
+    .flatten()
+    .map(|d| d.join(lv).join("level-00.fbrb"))
+    .find(|p| p.is_file())
+}
+
+// spec: BOTM-PTS-4
+/// Every Vietnam Rush / Squad Rush level and every converted BFBC1 Gold Rush level, read from its bundle: the M-COMs
+/// (the gold crates) per stage as the level's own stage logic has them; skipped without the game data.
+#[test]
+fn real_levels_mcom_stages() {
+    let expect: &[(&str, &[usize])] = &[
+        ("nam_mp_002r", &[2, 2, 2]),
+        ("nam_mp_003r", &[2, 2, 2]),
+        ("nam_mp_005r", &[2, 2, 2]),
+        ("nam_mp_006r", &[2, 2, 2]),
+        ("nam_mp_007r", &[2, 2, 2]),
+        ("nam_mp_002sr", &[1, 1]),
+        ("nam_mp_003sr", &[1, 1]),
+        ("nam_mp_005sr", &[1, 1]),
+        ("nam_mp_006sr", &[1, 1]),
+        ("nam_mp_007sr", &[1, 1]),
+        ("mp_beachhead_day1", &[2, 2, 2, 2, 2]),
+        ("mp_harbour_day1", &[2, 2, 2, 2, 2]),
+        ("mp_ignition_day1", &[2, 2, 2, 2, 2]),
+        ("mp_monastery_day1", &[2, 2, 2, 2, 2]),
+        ("mp_beachhead_day2", &[2, 2, 2]),
+        ("mp_harbour_day2", &[2, 2, 2]),
+        ("mp_ignition_day2", &[2, 2, 2]),
+        ("mp_monastery_day2", &[2, 2, 2]),
+        // BFBC1's campaign levels have no Gold Rush crates
+        ("sp_01_greenacres", &[]),
+    ];
+    let mut read = 0;
+    for (lv, want) in expect {
+        let Some(bundle) = level_bundle(lv) else {
+            println!("skipped {lv}: no bundle");
+            continue;
+        };
+        let name = format!("levels/{lv}.dbx");
+        let data = bc2_formats::fbrb::read_path_uncached(&bundle, &[name.as_str()]).unwrap();
+        let xml = bc2_formats::dbx::to_xml(&data[0]).unwrap();
+        let p = points_from_level_xml(&xml, lv);
+        let mut per = vec![0usize; want.len()];
+        for o in &p.objectives {
+            let s = usize::try_from(o.stage.unwrap_or_else(|| panic!("{lv}: {} has no stage", o.key))).unwrap();
+            assert!(s < want.len(), "{lv}: stage {s} of {}", o.key);
+            per[s] += 1;
+        }
+        assert_eq!(&per, want, "{lv}: M-COMs per stage");
+        if want.is_empty() {
+            assert!(p.objectives.iter().all(|o| !o.key.starts_with("MCOM_")), "{lv}");
+        }
+        read += 1;
+    }
+    println!("{read} of {} levels read", expect.len());
 }
 
 // spec: BOTM-GRF-1, BOTM-GRF-2, BOTM-RTE-1, BOTM-RTE-2, BOTM-RTE-3
