@@ -1654,7 +1654,7 @@
    "embedded_by": [],
    "folder": "bfbc2-console-convert",
    "kind": "test",
-   "lines": 316,
+   "lines": 320,
    "note": "texqa.py, the converted-texture QA (quick tier: synthetic textures, no game data).",
    "path": "bfbc2-console-convert/tests/test_texqa.py",
    "retiring": "PX5",
@@ -1732,7 +1732,7 @@
    "embedded_by": [],
    "folder": "bfbc2-console-convert",
    "kind": "tool entry point",
-   "lines": 1262,
+   "lines": 1263,
    "note": "the measures are Rust; left: DICE's copies, BF1943 sources, the PIL contact sheets, argparse errors",
    "path": "bfbc2-console-convert/texqa.py",
    "retiring": "PX2",
@@ -5302,7 +5302,7 @@
  "totals": {
   "all": {
    "files": 400,
-   "lines": 117558
+   "lines": 117563
   },
   "by_folder": {
    "(root)": {
@@ -5362,13 +5362,13 @@
    },
    "bfbc2-console-convert": {
     "files": 24,
-    "lines": 6498,
+    "lines": 6503,
     "live": 0,
-    "partly": 1817,
+    "partly": 1818,
     "ported": 36,
     "retired-pending": 0,
     "stays": 0,
-    "test": 3436,
+    "test": 3440,
     "twin": 1209
    },
    "bfbc2-console-readers": {
@@ -5577,7 +5577,7 @@
    },
    "partly": {
     "files": 19,
-    "lines": 13601
+    "lines": 13602
    },
    "ported": {
     "files": 24,
@@ -5593,7 +5593,7 @@
    },
    "test": {
     "files": 197,
-    "lines": 54042
+    "lines": 54046
    },
    "twin": {
     "files": 57,

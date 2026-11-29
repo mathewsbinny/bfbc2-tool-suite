@@ -26,13 +26,13 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | Status | Files | Lines |
 |---|---:|---:|
 | live | 17 | 5,102 |
-| partly | 19 | 13,601 |
+| partly | 19 | 13,602 |
 | twin | 57 | 22,037 |
 | ported | 24 | 3,199 |
 | retired-pending | 3 | 311 |
 | stays | 83 | 19,266 |
-| test | 197 | 54,042 |
-| **all** | **400** | **117,558** |
+| test | 197 | 54,046 |
+| **all** | **400** | **117,563** |
 
 | Folder | Files | Lines | live | partly | twin | ported | retired-pending | stays | test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ files ("OPFOR N": its files); "tests N": the suite's test files.
 | `bfbc2-auto-navkit` | 56 | 14,871 | 1,875 | 4,427 | 2,821 | 273 |  |  | 5,475 |
 | `bfbc2-automated-map-and-bot-test-harness` | 15 | 3,836 | 637 | 743 | 1,108 | 40 |  |  | 1,308 |
 | `bfbc2-bf1943-import` | 27 | 10,332 | 99 | 1,540 | 3,276 | 196 |  |  | 5,221 |
-| `bfbc2-console-convert` | 24 | 6,498 |  | 1,817 | 1,209 | 36 |  |  | 3,436 |
+| `bfbc2-console-convert` | 24 | 6,503 |  | 1,818 | 1,209 | 36 |  |  | 3,440 |
 | `bfbc2-console-readers` | 6 | 1,805 |  |  | 835 |  |  |  | 970 |
 | `bfbc2-culltree` | 4 | 1,898 |  |  | 1,051 |  |  |  | 847 |
 | `bfbc2-dbx-tools` | 1 | 22 |  |  |  |  | 22 |  |  |
@@ -68,10 +68,10 @@ Lines by status in the folder table.
 | Round | What it retires | Files | Lines |
 |---|---|---:|---:|
 | PX1 | OR16-rest: navregress, the harness's run and libraries, dbxparitylib, the NavKit diagnostics, hpdview | 12 | 3,304 |
-| PX2 | every "partly" file finished | 15 | 10,706 |
+| PX2 | every "partly" file finished | 15 | 10,707 |
 | PX3 | the "stays Python by decision" files reversed (the HLSL compiles, xdiff / xenos_exec, the previews, the game launches) | 5 | 3,859 |
 | PX4 | PY1: the twins retired, bc2-pyrt deleted | 57 | 22,037 |
-| PX5 | Tests in Rust, on the synthetic corpus | 197 | 54,042 |
+| PX5 | Tests in Rust, on the synthetic corpus | 197 | 54,046 |
 | PX6 | the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted | 114 | 23,610 |
 | PX7 | the baselines (retires no file) | 0 | 0 |
 
@@ -232,12 +232,12 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 
 ## `bfbc2-console-convert`
 
-24 files, 6,498 lines.
+24 files, 6,503 lines.
 
 | File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |
 |---|---:|---|---|---|---|---|---|
 | `bfbc2-console-convert/audio.py` | 555 | tool entry point | partly | bc2_formats::wave, bc2_convert XAS encoder; bfbc2 audio | tests 7; OPFOR 2 (wake_level, wake_vo) | PX2 | Wave / SPS reading and XAS encoding in Rust; left: one ffmpeg process per sound (XMA decode), the writers' references |
-| `bfbc2-console-convert/texqa.py` | 1262 | tool entry point | partly | bfbc2 texqa (bc2-cli texqa: the measures) | tests 9; OPFOR 1 (qa_checks) | PX2 | the measures are Rust; left: DICE's copies, BF1943 sources, the PIL contact sheets, argparse errors |
+| `bfbc2-console-convert/texqa.py` | 1263 | tool entry point | partly | bfbc2 texqa (bc2-cli texqa: the measures) | tests 9; OPFOR 1 (qa_checks) | PX2 | the measures are Rust; left: DICE's copies, BF1943 sources, the PIL contact sheets, argparse errors |
 | `bfbc2-console-convert/convert.py` | 181 | tool entry point | twin | bfbc2 convert (bc2-cli nav::convert) | tests 4; rust/bench_sweep | PX4 | the command line is Rust; the Python answers damaged input; manifest() used by tests |
 | `bfbc2-console-convert/havok.py` | 177 | library | twin | bc2_convert havok / hkclasses (convert_wrapper) | havokport, convert; tests 7; OPFOR 7 | PX4 | F2a's references kept until recorded goldens retire them |
 | `bfbc2-console-convert/mesh.py` | 368 | library | twin | bc2_formats::meshdata, bc2_convert mesh | 17 suite modules (meshport, meshview, renderqa ...); tests 9; OPFOR 18 | PX4 | Rust for parse / write / relayout; element, pair_by_kind, strip_to_list still Python for callers |
@@ -254,7 +254,7 @@ The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exce
 | `bfbc2-console-convert/tests/test_meshdata_native.py` | 282 | test | test |  | run_tests.py | PX5 | Round F0: mesh resource headers in the Rust core - MeshData (mesh.parse / write: bc2_native.mesh_parse / me... |
 | `bfbc2-console-convert/tests/test_soot.py` | 72 | test | test |  | run_tests.py | PX5 | Soot mesh conversion (soot.py) against BFBC2's own Xbox / PC twins, and on Battlefield 1943's soot meshes. |
 | `bfbc2-console-convert/tests/test_terrain.py` | 195 | test | test |  | run_tests.py | PX5 | Terrain conversion (terrain.py) against BFBC2's own Xbox / PC twins, and on Battlefield 1943's Wake Island. |
-| `bfbc2-console-convert/tests/test_texqa.py` | 316 | test | test |  | run_tests.py | PX5 | texqa.py, the converted-texture QA (quick tier: synthetic textures, no game data). |
+| `bfbc2-console-convert/tests/test_texqa.py` | 320 | test | test |  | run_tests.py | PX5 | texqa.py, the converted-texture QA (quick tier: synthetic textures, no game data). |
 | `bfbc2-console-convert/tests/test_texture.py` | 300 | test | test |  | run_tests.py | PX5 | texture.py on the game's files (game tier; skipped without them): - the layout's sizes: every console textu... |
 | `bfbc2-console-convert/tests/test_texture_helpers_native.py` | 214 | test | test |  | run_tests.py | PX5 | Round F0: texture.py's layout helpers (tiled, packed, layout: bc2_native.texture_tiled / texture_packed / t... |
 | `bfbc2-console-convert/tests/test_texture_native.py` | 193 | test | test |  | run_tests.py | PX5 | texture.convert (the Rust core: rust/bc2-convert through bc2_native) against recorded results. |

@@ -817,7 +817,7 @@
 "decided": false,
 "depends": [],
 "id": "av-core",
-"lane": "merge",
+"lane": "done",
 "note": "bc2_convert::assetview (asset kinds from bytes, P1-P16 by kind, reports of facts / tables / checks naming AUD-CV1's checks and their spec rules, compare, the JSON document), bc2-editor's Asset preview tabs (Preview + the kind's panels, Open box, Compare with a name / file / the stock asset, texture channel views and the difference picture), bfbc2 assetview <asset> --panel <p> --json for AUD-CV2. New spec rule SHDB-LAY-3 (DICE's stream-0 stride rule). _rounds/av-core/results.json.",
 "onRoadmap": true,
 "repo": "suite",
@@ -827,7 +827,7 @@
 "asset-viewer"
 ],
 "title": "Asset viewer core: panel framework in the Asset preview, compare mode, bfbc2 assetview --json, P1 Geometry and P2 Textures",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "editor",
@@ -1043,7 +1043,7 @@
 "decided": false,
 "depends": [],
 "id": "av-p17",
-"lane": "merge",
+"lane": "done",
 "note": "The read-only half of UI0-UI3 as an asset viewer panel: bc2_menu::aptview reads any APT movie (BFBC2 PC; BFBC1 / BF1943 / Onslaught Xbox 360, either byte order) into timelines, frame labels, items and a frame's display list, the characters with their .geo geometry, every action stream disassembled, the functions with their DefineFunction2 register count and flags (the exchanged-header check of APT-CODE-8 / FIX6 V1), the constant pools, the engine names (aptscan refs) flagged against the exe's name / id table (bc2_menu::apttable, moved out of aptrefs) and XBM34-0's census, the strings with localization keys and the platform compares, and a compare of two movies (functions, engine names, labels, strings). The editor's panel (bc2-editor src/assetview/apt: tabs, a schematic stage drawn from the movie's geometry, the hook trait for AV-CORE's framework) and bfbc2 aptview (text, --json, --compare). Spec APT-VIEW-1..3. Left: the atlas pixels for images (drawn as tinted outlines), the one-line registration in AV-CORE's framework.",
 "onRoadmap": true,
 "repo": "suite",
@@ -1054,7 +1054,7 @@
 "menus"
 ],
 "title": "Asset viewer P17: Menus & HUD (APT) - timeline, display list, byte code, engine names, strings, compare",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "editor",
@@ -8400,7 +8400,7 @@
 "decided": false,
 "depends": [],
 "id": "nrm-bc3",
-"lane": "next",
+"lane": "done",
 "note": "The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by RQ-DX9). Audit every converter and writer that maps or writes them, fix them, and prove the result against DICE's PC normal maps. AUD-CV1 / AUD-FIX1 (2026-11-28): no installed converted normal map is BC5 data (80 of 80 unit normals as BC3; the conversions move blocks with their format code) and texwrite writes no 19 / 20 (normal maps are DXT1, format 18); the spec (TEX-FMT-1, TEX-PC-2, FX-ATL-1) is corrected. What is left are the decoders: texcheck::decode, texqa and the emitter atlas's duplicate test read 19 / 20 as BC5.",
 "onRoadmap": true,
 "repo": "suite",
@@ -8409,7 +8409,7 @@
 "shaders"
 ],
 "title": "Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "tooling",
