@@ -772,8 +772,8 @@ Status: **verified** · Variants: PC
 Texture formats 19 and 20 (DICE's normal maps) hold DXT5 / BC3 blocks with x in alpha and y in green, and the game
 makes them BC3 on Dx10 / 11 and DXT5 on Dx9; the shaders read them `.wy` (Dx9) and `.ywxz` (Dx11). The suite read them
 as BC5 from round R5 (both render harnesses, `shaderview.cpp` and `bc2-render`), which read every x as 1: since RQ-DX9
-both make BC3 and stay pixel for pixel equal. The suite's checkers that decoded 19 / 20 as BC5
-(`texcheck`, `texqa`, the emitter atlas) read BC3 since round NRM-BC3.
+both make BC3 and stay pixel for pixel equal. The suite's converters and checkers that write or decode 19 / 20 as BC5
+(console textures, BF1943 import, `texqa`) are a follow-up (Open questions).
 
 [test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
 [test: rust/bc2-render/tests/warehouse.rs::warehouse_as_the_harness_draws_it]
@@ -807,7 +807,8 @@ both make BC3 and stay pixel for pixel equal. The suite's checkers that decoded 
 - **Formats 19 / 20 in the converters** (RNDR-DX9-7): the game reads BC3 (x in alpha, y in green). Rounds AUD-CV1 /
   AUD-FIX1 (2026-11-28): no converted normal map is BC5 data (all 80 installed BFBC1 / BF1943 / Onslaught ones of
   these formats read as unit normals as BC3: the console and BF1943 conversions move the blocks with their format
-  code), and `texwrite` writes no 19 / 20 at all (its normal maps are DXT1, format 18). The decoders (`texcheck::decode`,
-  `texqa`, the emitter atlas's duplicate test) read BC3 since round NRM-BC3 (2026-11-28).
+  code), and `texwrite` writes no 19 / 20 at all (its normal maps are DXT1, format 18). Still BC5 are the decoders:
+  `texcheck::decode`, `texqa` and the emitter atlas's duplicate test (`emitteratlas.rs`, which only compares cells and
+  moves blocks unchanged): task NRM-BC3.
 - **The Dx9 renderer's own choices** (RNDR-DX9-2, -3): its half-pixel handling, which shadow-map form it picks per
   adapter (form 1's flag byte: presumably ATI's Fetch4 on `DF24`), and its anisotropy (the records store none).

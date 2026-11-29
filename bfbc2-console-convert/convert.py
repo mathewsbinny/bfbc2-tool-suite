@@ -10,7 +10,7 @@ havok         one HavokPhysicsData resource (physics). The class layouts come fr
 verify-havok  converts every HavokPhysicsData resource that an unpacked console bundle folder and an unpacked PC
               bundle folder both have, and compares: exact, differing only in values the game never reads or
               rebuilds at load (FORMAT.md 1.3, counted by reason), or wrong. Exit code 1 if any is wrong.
-texture       one XenonTexture resource -> ITexture (DXT1 / DXT3 / DXT5 / normal maps (BC3), 2D and cube maps).
+texture       one XenonTexture resource -> ITexture (DXT1 / DXT3 / DXT5 / BC5, 2D and cube maps).
 verify-texture converts every texture both folders have (same size and format) and checks it (FORMAT.md 2.3):
               byte-identical, or the same picture re-encoded (correlation with the PC's level 0 over 0.9) with a
               mip chain no worse than the PC file's own (+3 or +25 %); different art is counted, not failed. Exit code 1

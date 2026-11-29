@@ -66,8 +66,8 @@ pub fn name_of(fmt: i128) -> Option<&'static str> {
         18 => "DXT1 normal",
         1 => "DXT3",
         2 => "DXT5",
-        19 => "BC3 normal",
-        20 => "BC3 normal (20)",
+        19 => "BC5",
+        20 => "BC5 (20)",
         3 => "DXT5A",
         10 => "L8",
         5 => "RGB565",
@@ -196,7 +196,7 @@ fn color(b: &[u8], force4: bool) -> ([[i64; 3]; 16], [i64; 16]) {
     (out, alpha)
 }
 
-/// `_alpha`: 16 values of one 8-byte DXT5 alpha half (DXT5A's value; a normal map's x).
+/// `_alpha`: 16 values of one 8-byte DXT5 alpha half (BC5's channels, DXT5A).
 fn alpha(b: &[u8]) -> [i64; 16] {
     let (a0, a1) = (i64::from(b[0]), i64::from(b[1]));
     let big = a0 > a1;
@@ -288,10 +288,9 @@ pub fn decode_level(
                         }
                     }
                     19 | 20 => {
-                        // BC3 as the game reads a normal map (round NRM-BC3): x in alpha, y in the colour block's green
-                        let (x, (rgb, _)) = (alpha(&blk[..8]), color(&blk[8..], true));
+                        let (r, g) = (alpha(&blk[..8]), alpha(&blk[8..]));
                         for k in 0..16 {
-                            px[k] = [x[k], rgb[k][1], 0, 255];
+                            px[k] = [r[k], g[k], 0, 255];
                         }
                     }
                     _ => {

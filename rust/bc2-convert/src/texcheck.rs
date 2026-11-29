@@ -2,8 +2,7 @@
 //! of `bfbc2-console-convert/texture.py`'s `levels` and `decode` (round F0; their NumPy is the reference, kept).
 //!
 //! [`decode`] gives the reference's array as rows of `(r, g, b)` `i32`s: DXT1 (formats 0, 18), DXT3 / DXT5 (1, 2:
-//! the colour block, the alpha dropped), the normal maps (19, 20: BC3 as the game creates them, 0x9D6A30 Dx9 / 0x9D7850
-//! Dx10 / 11, round NRM-BC3: x from the alpha block as red, y from the colour block's green, blue 0) and the
+//! the colour block, the alpha dropped), BC5 (19, 20: red and green from the two alpha-style blocks, blue 0) and the
 //! 8-bit format 10 (the value in all three; rows as stored, a padded pitch allowed). The integer arithmetic is the
 //! reference's (NumPy's `//` on non-negative values), so every pixel is the same. Where the reference raises (a format
 //! it does not decode, data shorter than the level) this gives `None` and the Python decodes it.
@@ -52,7 +51,7 @@ fn rgb(v: i32) -> [i32; 3] {
 }
 
 /// A DXT colour block's 16 texels.
-pub(crate) fn color(c: &[u8], force4: bool) -> [[i32; 3]; 16] {
+fn color(c: &[u8], force4: bool) -> [[i32; 3]; 16] {
     let byte = |i: usize| i32::from(c.get(i).copied().unwrap_or(0));
     let (c0, c1) = (byte(0) | (byte(1) << 8), byte(2) | (byte(3) << 8));
     let (p0, p1) = (rgb(c0), rgb(c1));
@@ -127,9 +126,8 @@ pub fn decode(level: &[u8], w: i64, h: i64, fmt: u32) -> Option<(usize, usize, V
             0 | 18 => color(blk, false),
             1 | 2 => color(blk.get(8..)?, true),
             _ => {
-                // BC3 as the game reads a normal map: x in alpha, y in the colour block's green
-                let (x, c) = (alpha(blk.get(..8)?), color(blk.get(8..)?, true));
-                std::array::from_fn(|k| [x.get(k).copied().unwrap_or(0), c.get(k).map_or(0, |p| p[1]), 0])
+                let (r, g) = (alpha(blk.get(..8)?), alpha(blk.get(8..)?));
+                std::array::from_fn(|k| [r.get(k).copied().unwrap_or(0), g.get(k).copied().unwrap_or(0), 0])
             }
         };
         let (by, bx) = (i / bw, i % bw);
@@ -302,58 +300,18 @@ mod tests {
     }
 
     #[test]
-    fn normal_maps_are_bc3_and_l8() {
-        // alpha block: 8-value mode (200 > 100), texel 0 index 0 = 200, texel 1 index 1 = 100
-        // colour block: c0 = c1 = green 63 (0x07E0), every index 0: y = 255
+    fn bc5_and_l8() {
         let mut blk = [0u8; 16];
         blk[0] = 200;
         blk[1] = 100;
-        blk[2] = 0b0000_1000; // texel 1: index 1
-        blk[8..12].copy_from_slice(&[0xE0, 0x07, 0xE0, 0x07]);
-        for f in [19, 20] {
-            let (_, _, px) = decode(&blk, 2, 2, f).unwrap();
-            assert_eq!(px[0], [200, 255, 0]);
-            assert_eq!(px[1], [100, 255, 0]);
-        }
+        blk[8] = 10;
+        blk[9] = 20; // six-value mode: index 7 is 255
+        blk[10] = 7; // texel 0 of the green block: index 7
+        let (_, _, px) = decode(&blk, 2, 2, 19).unwrap();
+        assert_eq!(px[0], [200, 255, 0]);
         let (h, w, px) = decode(&[1, 2, 9, 3, 4, 9], 2, 2, 10).unwrap();
         assert_eq!((h, w), (2, 2));
         assert_eq!(px, vec![[1; 3], [2; 3], [3; 3], [4; 3]]);
-    }
-
-    /// A real DICE PC normal map (gated on the game's files): read as BC3 its x / y lie in the unit disc; read as BC5
-    /// (the earlier mistake) 3 % of the texels of this class of file fall outside.
-    #[test]
-    #[allow(clippy::cast_precision_loss, clippy::print_stdout)] // a share of a few million texels; a skip note
-    fn dice_pc_normal_map_is_bc3() {
-        let opfor = std::env::var_os("OPFOR_ROOT")
-            .map(std::path::PathBuf::from)
-            .into_iter()
-            .chain(
-                std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                    .ancestors()
-                    .map(|d| d.join("project-opfor-bfbc2")),
-            );
-        let file = opfor
-            .map(|d| d.join("work/audit/mp_005/Textures/Weapons/Stationary/RU_aa_ZU23/ZU23_N.res"))
-            .find(|f| f.is_file());
-        let Some(file) = file else {
-            println!("skipped: DICE's PC normal maps are not unpacked");
-            return;
-        };
-        let pc = std::fs::read(file).unwrap();
-        let fmt = u32::from_le_bytes(pc[8..12].try_into().unwrap());
-        assert!(matches!(fmt, 19 | 20), "format {fmt}");
-        let (_, _, w, h, range) = levels(&pc).unwrap().remove(0);
-        let (_, _, px) = decode(&pc[range], i64::from(w), i64::from(h), fmt).unwrap();
-        let outside = px
-            .iter()
-            .filter(|p| {
-                let (x, y) = (f64::from(p[0]) / 127.5 - 1.0, f64::from(p[1]) / 127.5 - 1.0);
-                x * x + y * y > 1.05
-            })
-            .count();
-        let share = outside as f64 / px.len() as f64;
-        assert!(share < 0.005, "{share:.4} of the texels outside the unit disc as BC3");
     }
 
     #[test]

@@ -640,7 +640,7 @@ pub fn mean_colour(p: &Picture, min_alpha: u8) -> Option<[u8; 3]> {
 
 /// A PC `ITexture` (with or without its `RES` header) decoded at its first level no wider or taller than `max_w`
 /// (the smallest when all are larger), alpha kept: DXT1 (1-bit alpha), DXT3, DXT5, B8G8R8A8 and L8. `None` for a cube, a
-/// normal map (format 19 / 20, BC3 x alpha y green) or another format.
+/// normal map (BC5) or another format.
 #[must_use]
 pub fn decode_texture(data: &[u8], max_w: u32) -> Option<Picture> {
     let pc = if data.starts_with(b"RES") {
@@ -838,7 +838,7 @@ mod tests {
         assert_eq!(p.size, [4, 4]);
         assert!(p.rgba.as_chunks::<4>().0.iter().all(|t| t[3] == 0));
         assert_eq!(mean_colour(&p, 128), None);
-        // a cube, a normal map and a short file are not decoded
+        // a cube, BC5 and a short file are not decoded
         let mut cube = pc.clone();
         cube[4] = 1;
         assert!(decode_texture(&cube, 4).is_none());

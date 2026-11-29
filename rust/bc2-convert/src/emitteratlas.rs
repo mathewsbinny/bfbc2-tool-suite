@@ -18,7 +18,7 @@
 
 #![allow(clippy::many_single_char_names)]
 // the reference's names (t, c, k, q, s ...), kept to read side by side
-// Indexing here is into this module's own tables - the two channels, cells by the indices it hands out, the BC3 normal
+// Indexing here is into this module's own tables - the two channels, cells by the indices it hands out, the BC5
 // palettes (3-bit indices into eight values), the packing grid's summed-area table sized from the grid it walks -;
 // values read from the inputs go through `get`.
 #![allow(clippy::indexing_slicing)]
@@ -32,10 +32,10 @@ use bc2_formats::dbx::{self, Body, CONTAINER, DbxFile, Element, TEXT};
 
 use crate::pyfmt::{OrderedMap, round_even, round_to};
 
-/// The 8-bit format and BC3 normal.
+/// The 8-bit format and BC5.
 pub const L8: u32 = 10;
-/// BC3 normal.
-pub const NORMAL: u32 = 20;
+/// BC5.
+pub const BC5: u32 = 20;
 /// Cells on an 8-unit grid.
 pub const GRID: i64 = 8;
 /// Levels 0..K copied exactly.
@@ -57,7 +57,7 @@ pub const NM: [&str; 4] = [
 ];
 /// `ALIGN`.
 pub const ALIGN: [i64; 5] = [128, 64, 32, 16, GRID];
-/// `SAME` (BC3 normal copies counted as one image).
+/// `SAME` (BC5 copies counted as one image).
 pub const SAME: f64 = 0.995;
 /// `PASS` (the proof's bar).
 pub const PASS: f64 = 0.99;
@@ -91,7 +91,7 @@ fn fields(ch: usize) -> [&'static str; 4] {
 
 // ------------------------------------------------------------------------------------------------ textures
 
-/// One level: (h, w, depth) units, row-major (texels of format 10: depth 1; BC3 normal blocks: depth 16).
+/// One level: (h, w, depth) units, row-major (texels of format 10: depth 1; BC5 blocks: depth 16).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Level {
     /// Rows.
@@ -175,7 +175,7 @@ impl Tex {
     /// Units per texel side.
     #[must_use]
     pub fn unit(&self) -> i64 {
-        if self.fmt == NORMAL { 4 } else { 1 }
+        if self.fmt == BC5 { 4 } else { 1 }
     }
 
     fn level(&self, m: usize) -> R<&Level> {
@@ -202,9 +202,9 @@ pub fn read_tex(res: &[u8]) -> R<Tex> {
         *x = u32_at(res, 4 * i)?;
     }
     let [_ver, typ, fmt, flags, w, h, _depth, mips] = hd;
-    if (fmt != L8 && fmt != NORMAL) || typ != 0 {
+    if (fmt != L8 && fmt != BC5) || typ != 0 {
         return err(format!(
-            "an emitter atlas of format {fmt}, type {typ} (8-bit 10 or BC3 normal 20 expected)"
+            "an emitter atlas of format {fmt}, type {typ} (8-bit 10 or BC5 20 expected)"
         ));
     }
     let mut sizes = [0u32; 15];
@@ -323,8 +323,8 @@ impl Texels {
     }
 }
 
-/// `texture.decode`'s alpha block (eight values, 3-bit indices): a normal map's x.
-fn alpha_block(a: &[u8]) -> [i32; 16] {
+/// `texture.decode`'s BC5 alpha block (eight values, 3-bit indices).
+fn bc5_channel(a: &[u8]) -> [i32; 16] {
     let a0 = i32::from(a.first().copied().unwrap_or(0));
     let a1 = i32::from(a.get(1).copied().unwrap_or(0));
     let mut pal = [0i32; 8];
@@ -371,14 +371,13 @@ fn decode(t: &Tex, m: usize) -> R<Texels> {
     for by in 0..bh {
         for bx in 0..bw {
             let b = lv.unit(by, bx);
-            // BC3 as the game reads a normal map (round NRM-BC3): x in alpha, y in the colour block's green
-            let r = alpha_block(b.get(..8).unwrap_or_default());
-            let c = crate::texcheck::color(b.get(8..).unwrap_or_default(), true);
+            let r = bc5_channel(b.get(..8).unwrap_or_default());
+            let g = bc5_channel(b.get(8..).unwrap_or_default());
             for k in 0..16 {
                 let (y, x) = (by * 4 + k / 4, bx * 4 + k % 4);
                 let o = (y * fw + x) * 2;
                 if let Some(px) = img.get_mut(o..o + 2) {
-                    px.copy_from_slice(&[r[k], c[k][1]]);
+                    px.copy_from_slice(&[r[k], g[k]]);
                 }
             }
         }
@@ -1112,7 +1111,7 @@ fn atlas_levels(shorter: i64) -> usize {
 
 /// `compose(kept, tex, fmt, w, h, levels)`.
 fn compose(cells: &[Cell], kept: &[usize], tex: &[Option<Tex>], fmt: u32, w: i64, h: i64, levels: usize) -> R<Tex> {
-    let unit = if fmt == NORMAL { 4 } else { 1 };
+    let unit = if fmt == BC5 { 4 } else { 1 };
     let (uw, uh) = (fdiv(w, unit) as usize, fdiv(h, unit) as usize);
     let depth = if fmt == L8 { 1 } else { 16 };
     let mut owner = vec![-1i64; uw * uh];
@@ -1406,7 +1405,7 @@ pub fn build(emitters: &[Emitter], sources: &[(String, Source)], alpha_like: &[u
                 .ok_or(Atlas::Refused)?;
         }
         let kept = dedupe(&mut cells, &texs[ch], &ids, &mut caches[ch])?;
-        let unit = if fmt == NORMAL { 4 } else { 1 };
+        let unit = if fmt == BC5 { 4 } else { 1 };
         let mut size = None;
         let tries: Vec<(i64, i64)> = std::iter::once((lw, lh)).chain(more.iter().copied()).collect();
         for &(w, h) in &tries {
@@ -1880,10 +1879,10 @@ mod tests {
     }
 
     #[test]
-    fn alpha_blocks() {
+    fn bc5_blocks() {
         let b = [255u8, 0, 0, 0, 0, 0, 0, 0];
-        assert_eq!(alpha_block(&b)[0], 255);
+        assert_eq!(bc5_channel(&b)[0], 255);
         let six = [0u8, 255, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF];
-        assert_eq!(alpha_block(&six)[0], 255); // index 7 in 6-value mode
+        assert_eq!(bc5_channel(&six)[0], 255); // index 7 in 6-value mode
     }
 }
