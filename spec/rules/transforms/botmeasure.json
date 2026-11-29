@@ -5,11 +5,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:239-330"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:342-470"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:390-421"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:530-561"
     },
     {
      "kind": "test",
@@ -25,7 +25,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:345-388"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:485-528"
     },
     {
      "kind": "test",
@@ -57,15 +57,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:127-230"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:127-340"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:239-330"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:342-470"
     },
     {
      "kind": "test",
      "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_mcom_stages"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_spawn_stages"
     },
     {
      "kind": "test",
@@ -85,7 +89,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:789-854"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:929-994"
     },
     {
      "kind": "code",
@@ -105,7 +109,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:739-766"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:879-906"
     },
     {
      "kind": "test",
@@ -121,7 +125,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:686-704"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:826-844"
     },
     {
      "kind": "code",
@@ -141,7 +145,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:666-737"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:806-877"
     },
     {
      "kind": "test",
@@ -157,7 +161,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:686-704"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:826-844"
     },
     {
      "kind": "test",
@@ -173,7 +177,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:854-909"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:994-1049"
     },
     {
      "kind": "test",
@@ -205,7 +209,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:939-1044"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:1079-1184"
     },
     {
      "kind": "code",
@@ -229,7 +233,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:1103-1224"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:1243-1364"
     },
     {
      "kind": "test",
@@ -245,7 +249,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-navbuild/src/botmeasure.rs:486-514"
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:626-654"
     },
     {
      "kind": "code",

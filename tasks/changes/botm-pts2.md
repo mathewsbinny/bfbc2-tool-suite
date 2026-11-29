@@ -10,3 +10,6 @@
 
 - `tests/botmeasure/botmpts2_baseline.json`: Vietnam Rush / Squad Rush and BFBC1 Gold Rush measured on their
   M-COMs and crates (round BOTM-PTS2).
+- `bfbc2 botmeasure`: on Rush the level XML's spawns get their stage and team from the same stage logic (the spawn
+  bases and soldier spawns each stage's counters enable and disable), so each stage's spawns are routed only to that
+  stage's M-COMs (BOTM-PTS-4).

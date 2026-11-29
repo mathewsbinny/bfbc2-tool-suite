@@ -196,6 +196,75 @@ fn level_xml_mcom_stages() {
     );
 }
 
+// spec: BOTM-PTS-4
+#[test]
+fn level_xml_spawn_stages() {
+    let vn = "<field ref=\"objects/vietnam/props/mp_objective_vietnam/mp_objective_vietnam_01/f1c5\" \
+              name=\"ReferencedObject\" />";
+    let mt = "GameSharedResources.MultipleTriggerEntityData";
+    let cp = "GameSharedResources.CapturePointEntityData";
+    let ss = "GameSharedResources.SoldierSpawnEntityData";
+    let spawner = |team: &str, on: bool, alts: &[&str]| {
+        let items: String = alts.iter().fold(String::new(), |s, a| s + "<item ref=\"" + a + "\" />");
+        format!(
+            "<field name=\"Enabled\">{on}</field><field name=\"Team\">{team}</field>\
+             <array name=\"AlternativeSpawnPoints\">{items}</array>"
+        )
+    };
+    let base = |on: bool, sp: &str| {
+        format!("<field name=\"Enabled\">{on}</field><array name=\"Spawners\"><item ref=\"{sp}\" /></array>")
+    };
+    let mut xml = [
+        // the defenders' stage-0 base, the attackers' base of both stages, the defenders' stage-1 base
+        instance("A0000001-0", "Game.AlternateSpawnEntityData", "", [1.0, 0.0, 0.0]),
+        instance("A0000002-0", "Game.AlternateSpawnEntityData", "", [2.0, 0.0, 0.0]),
+        instance("A0000003-0", "Game.AlternateSpawnEntityData", "", [3.0, 0.0, 0.0]),
+        // a spawn no soldier spawn in use lists: left out
+        instance("A0000009-0", "Game.AlternateSpawnEntityData", "", [9.0, 0.0, 0.0]),
+        instance("11111111-A", "Entity.ReferenceObjectData", vn, [10.0, 0.0, 0.0]),
+        instance("22222222-A", "Entity.ReferenceObjectData", vn, [20.0, 0.0, 0.0]),
+        untransformed("B0000000-0", mt, ""),
+        untransformed("B0000001-0", mt, ""),
+        untransformed("C0000001-0", cp, &base(true, "d0000001-0")),
+        untransformed("C0000002-0", cp, &base(true, "d0000002-0")),
+        untransformed("C0000003-0", cp, &base(false, "d0000003-0")),
+        // the attackers' spawn of the base, disabled by its own event in stage 1
+        untransformed("D0000001-0", ss, &spawner("Team2", true, &["a0000001-0"])),
+        untransformed("D0000002-0", ss, &spawner("Team1", false, &["a0000002-0"])),
+        untransformed("D0000003-0", ss, &spawner("Team2", false, &["a0000003-0"])),
+        // a soldier spawn no base lists, enabled by its field
+        untransformed("D0000004-0", ss, &spawner("Team1", true, &["a0000002-0"])),
+    ]
+    .concat();
+    for (s, d, se, te) in [
+        ("11111111-a", "b0000000-0", "onDestroyed", "Trigger"),
+        ("22222222-a", "b0000001-0", "onDestroyed", "Trigger"),
+        ("b0000000-0", "b0000001-0", "OnTrigger", "Enable"),
+        ("b0000000-0", "c0000001-0", "OnTrigger", "Disable"),
+        ("b0000001-0", "c0000003-0", "OnEnabled", "Enable"),
+        ("b0000000-0", "d0000004-0", "OnTrigger", "Disable"),
+    ] {
+        xml.push_str(&event(s, d, se, te));
+    }
+    let p = points_from_level_xml(&xml, "x.xml");
+    let got: Vec<(&str, &str, Option<i64>)> = p
+        .spawns
+        .iter()
+        .map(|s| (s.id.as_str(), s.team.as_str(), s.stage))
+        .collect();
+    assert_eq!(
+        got,
+        vec![
+            ("A0000001", "Team2", Some(0)),
+            ("A0000002", "Team1", Some(0)),
+            ("A0000002", "Team1", Some(1)),
+            ("A0000003", "Team2", Some(1)),
+        ]
+    );
+    // each stage's spawns only to that stage's M-COM
+    assert_eq!(p.pairs(), vec![(0, 0), (1, 0), (2, 1), (3, 1)]);
+}
+
 /// OPFOR's game copy (`OPFOR_GAME`, or `project-opfor-bfbc2\game` beside the suite) and battlefield-opfor's BFBC1
 /// module (`BFO_BFBC1`, or `battlefield-opfor\modules\bfbc1` beside it): the real levels' bundles.
 fn level_bundle(lv: &str) -> Option<PathBuf> {
@@ -266,6 +335,40 @@ fn real_levels_mcom_stages() {
         assert_eq!(&per, want, "{lv}: M-COMs per stage");
         if want.is_empty() {
             assert!(p.objectives.iter().all(|o| !o.key.starts_with("MCOM_")), "{lv}");
+            assert!(
+                p.spawns.iter().all(|s| s.stage.is_none()),
+                "{lv}: no stage logic, no spawn stages"
+            );
+            read += 1;
+            continue;
+        }
+        // every stage has its own spawns of both teams (the bases its stage logic enables), and only those
+        let mut sp: Vec<BTreeMap<&str, usize>> = vec![BTreeMap::new(); want.len()];
+        for s in &p.spawns {
+            let k = usize::try_from(s.stage.unwrap_or_else(|| panic!("{lv}: spawn {} has no stage", s.id))).unwrap();
+            *sp[k].entry(s.team.as_str()).or_default() += 1;
+        }
+        println!("{lv}: spawns per stage {sp:?}");
+        assert!(
+            sp.iter().all(|m| m.len() == 2),
+            "{lv}: both teams in every stage: {sp:?}"
+        );
+        // two pinned: each base's soldier spawns' alternate spawns, as the stage logic enables the bases
+        let pinned: &[(&str, &[[usize; 2]])] = &[
+            ("nam_mp_002r", &[[12, 13], [15, 10], [12, 11]]),
+            ("mp_harbour_day2", &[[8, 5], [8, 9], [5, 7]]),
+        ];
+        if let Some((_, w)) = pinned.iter().find(|(n, _)| n == lv) {
+            let got: Vec<[usize; 2]> = sp
+                .iter()
+                .map(|m| {
+                    [
+                        m.get("Team1").copied().unwrap_or(0),
+                        m.get("Team2").copied().unwrap_or(0),
+                    ]
+                })
+                .collect();
+            assert_eq!(&got[..], *w, "{lv}: Team1 / Team2 spawns per stage");
         }
         read += 1;
     }

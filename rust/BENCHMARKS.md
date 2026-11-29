@@ -7424,35 +7424,42 @@ MPobjective`, Vietnam's `mp_objective_vietnam_01`) and its stage from the level'
 M-COMs are the old reader's, count for count; Valparaiso's 5 stages of 2 are its stock-MP configuration's, guid
 for guid.
 
+The spawns' stages (BOTM-PTS-4, the coordinator's decision of 2026-11-28): each base's soldier spawns follow the
+same stage counters' `Enable` / `Disable` events, so a stage's spawns route only to that stage's M-COMs. Every
+spawn of these levels is in exactly one stage; both teams' bases in every stage.
+
 Re-measured on NAV-MP1's builds (not rebuilt, the same level XML; `bfbc2 botmeasure run`, 18 levels in 6 s),
-stored as `tests/botmeasure/botmpts2_baseline.json` (BOTM-GATE-3). NAV-MP1's columns: its baseline's `level.xml`
-entry (objectives as BOTM-PTS-1 read them then) and its hand-made `_mcom` entry.
+stored as `tests/botmeasure/botmpts2_baseline.json` (BOTM-GATE-3). NAV-MP1's column: its hand-made `_mcom` entry
+(every spawn to every M-COM; its `level.xml` entries had 0-5 wrong objectives here).
 
-| level | objectives | routes found | stage advances | median m | NAV-MP1 level.xml | NAV-MP1 _mcom % |
+| level | spawns | objectives | routes found (stage spawns to stage M-COMs) | stage advances | median m | NAV-MP1 _mcom % |
 |---|---|---|---|---|---|---|
-| mp_beachhead_day1 | 10 | 690/700 (98.57 %) | 16/16 | 362.7 | 0 obj, - % | - |
-| mp_beachhead_day2 | 6 | 192/198 (96.97 %) | 8/8 | 216.0 | 1 obj, 96.97 % | - |
-| mp_harbour_day1 | 10 | 378/430 (87.91 %) | 12/16 | 387.9 | 0 obj, - % | - |
-| mp_harbour_day2 | 6 | 246/252 (97.62 %) | 8/8 | 237.6 | 2 obj, 0.0 % | - |
-| mp_ignition_day1 | 10 | 500/510 (98.04 %) | 16/16 | 434.4 | 0 obj, - % | - |
-| mp_ignition_day2 | 6 | 210/210 (100.0 %) | 8/8 | 232.3 | 0 obj, - % | - |
-| mp_monastery_day1 | 10 | 513/570 (90.0 %) | 12/16 | 501.4 | 0 obj, - % | - |
-| mp_monastery_day2 | 6 | 270/282 (95.74 %) | 8/8 | 189.2 | 0 obj, - % | - |
-| nam_mp_002r | 6 | 365/438 (83.33 %) | 6/8 | 242.6 | 5 obj, 40.0 % | 83.33 |
-| nam_mp_002sr | 2 | 58/58 (100.0 %) | 1/1 | 188.9 | 2 obj, 0.0 % | 100.0 |
-| nam_mp_003r | 6 | 330/330 (100.0 %) | 8/8 | 218.2 | 0 obj, - % | 100.0 |
-| nam_mp_003sr | 2 | 64/68 (94.12 %) | 1/1 | 132.1 | 2 obj, 47.06 % | 94.12 |
-| nam_mp_005r | 6 | 110/318 (34.59 %) | 4/8 | 119.9 | 5 obj, 0.0 % | 34.59 |
-| nam_mp_005sr | 2 | 13/76 (17.11 %) | 0/1 | 40.3 | 2 obj, 0.0 % | 17.11 |
-| nam_mp_006r | 6 | 204/372 (54.84 %) | 4/8 | 150.3 | 5 obj, 25.81 % | 54.84 |
-| nam_mp_006sr | 2 | 11/72 (15.28 %) | 0/1 | 80.8 | 2 obj, 0.0 % | 15.28 |
-| nam_mp_007r | 6 | 354/360 (98.33 %) | 8/8 | 227.8 | 5 obj, 19.67 % | 98.33 |
-| nam_mp_007sr | 2 | 60/60 (100.0 %) | 1/1 | 150.4 | 2 obj, 0.0 % | 100.0 |
+| mp_beachhead_day1 | 70 | 10 | 138/140 (98.57 %) | 16/16 | 105.9 | - |
+| mp_beachhead_day2 | 33 | 6 | 64/66 (96.97 %) | 8/8 | 115.9 | - |
+| mp_harbour_day1 | 52 | 10 | 90/104 (86.54 %) | 12/16 | 138.1 | - |
+| mp_harbour_day2 | 42 | 6 | 82/84 (97.62 %) | 8/8 | 142.9 | - |
+| mp_ignition_day1 | 56 | 10 | 110/112 (98.21 %) | 16/16 | 160.5 | - |
+| mp_ignition_day2 | 35 | 6 | 70/70 (100.0 %) | 8/8 | 115.5 | - |
+| mp_monastery_day1 | 71 | 10 | 128/142 (90.14 %) | 12/16 | 323.5 | - |
+| mp_monastery_day2 | 47 | 6 | 90/94 (95.74 %) | 8/8 | 137.9 | - |
+| nam_mp_002r | 73 | 6 | 123/146 (84.25 %) | 6/8 | 135.4 | 83.33 |
+| nam_mp_002sr | 29 | 2 | 29/29 (100.0 %) | 1/1 | 170.2 | 100.0 |
+| nam_mp_003r | 55 | 6 | 110/110 (100.0 %) | 8/8 | 102.9 | 100.0 |
+| nam_mp_003sr | 34 | 2 | 32/34 (94.12 %) | 1/1 | 100.7 | 94.12 |
+| nam_mp_005r | 53 | 6 | 44/106 (41.51 %) | 4/8 | 99.3 | 34.59 |
+| nam_mp_005sr | 38 | 2 | 3/38 (7.89 %) | 0/1 | 37.4 | 17.11 |
+| nam_mp_006r | 62 | 6 | 96/124 (77.42 %) | 4/8 | 111.5 | 54.84 |
+| nam_mp_006sr | 36 | 2 | 11/36 (30.56 %) | 0/1 | 80.8 | 15.28 |
+| nam_mp_007r | 60 | 6 | 118/120 (98.33 %) | 8/8 | 127.9 | 98.33 |
+| nam_mp_007sr | 30 | 2 | 30/30 (100.0 %) | 1/1 | 146.2 | 100.0 |
 
-The spawn routes on Vietnam equal NAV-MP1's hand-made M-COM measure exactly (the spawns carry no stage, so every
-spawn goes to every M-COM either way); the stage advances are new. MP_BEACHHEAD_DAY1 against its converted DICE file
-on the same crates: DICE 94.29 % of the routes, 16 / 16 advances; NavKit 30 routes more, the median +1.5 %, the
-advances' median -5.1 %, walkable +0.4 %. Air spawns still count as failed routes (BOTM-AIR).
+With stages the routes are the ones a bot of that stage walks (shorter: Vietnam Rush medians 99-135 m against
+120-243 m every spawn to every M-COM); nam_mp_006r rises from 55 to 77 %, nam_mp_006sr from 15 to 31 %,
+nam_mp_005r from 35 to 42 %, nam_mp_005sr falls from 17 to 8 % (3 of 38): the split levels' losses depend on which
+stage's bases lie on which side.
+MP_BEACHHEAD_DAY1 against its converted DICE file on the same points: DICE 94.29 % of the routes, 16 / 16 advances;
+NavKit 6 routes more, the median -5.9 %, the advances' median -5.1 %, walkable +0.4 %. Air spawns still count as
+failed routes (BOTM-AIR).
 
 The nam_mp_005 / 006 splits (NAV-ROWGAP): on nam_mp_006cq the two large islands (5,503 / 4,439 nodes) meet along a
 straight line at world z 14.4 (x -201 to 80) inside the detailed sectors: one 0.8 m row of cells missing on flat

@@ -29,17 +29,17 @@
           "reach_from_main_nodes": 11467,
           "sha1": "c8c79a71a1232c6a",
           "spawn_to_objective": {
-            "detour_median": 1.257,
+            "detour_median": 1.433,
             "fail_reasons": {
-              "the points are on different islands": 40
+              "the points are on different islands": 8
             },
-            "found": 660,
+            "found": 132,
             "found_pct": 94.29,
-            "len_median_m": 357.3,
-            "pairs": 700,
-            "run_s_max": 315.5,
-            "run_s_median": 102.1,
-            "sprint_s_median": 56.7
+            "len_median_m": 112.5,
+            "pairs": 140,
+            "run_s_max": 131.8,
+            "run_s_median": 32.1,
+            "sprint_s_median": 17.9
           },
           "walkable_area_m2": 497964
         },
@@ -87,17 +87,17 @@
           "reach_from_main_nodes": 11607,
           "sha1": "e52176877cb41ade",
           "spawn_to_objective": {
-            "detour_median": 1.268,
+            "detour_median": 1.443,
             "fail_reasons": {
-              "the points are on different islands": 10
+              "the points are on different islands": 2
             },
-            "found": 690,
+            "found": 138,
             "found_pct": 98.57,
-            "len_median_m": 362.7,
-            "pairs": 700,
-            "run_s_max": 321.4,
-            "run_s_median": 103.6,
-            "sprint_s_median": 57.6
+            "len_median_m": 105.9,
+            "pairs": 140,
+            "run_s_max": 132.8,
+            "run_s_median": 30.2,
+            "sprint_s_median": 16.8
           },
           "walkable_area_m2": 499911
         }
@@ -106,9 +106,9 @@
         "navkit": {
           "advance_found_delta": 0,
           "advance_len_median_pct": -5.1,
-          "found_delta": 30,
+          "found_delta": 6,
           "islands_ge25_delta": -2,
-          "len_median_pct": 1.5,
+          "len_median_pct": -5.9,
           "main_area_pct": 0.6,
           "reference": "dice",
           "walkable_area_pct": 0.4
@@ -117,7 +117,7 @@
       "points": {
         "advance_pairs": 16,
         "objectives": 10,
-        "pairs": 700,
+        "pairs": 140,
         "source": "level.xml",
         "spawns": 70
       }
@@ -168,17 +168,17 @@
           "reach_from_main_nodes": 8701,
           "sha1": "4257bb1dbfcbfd1e",
           "spawn_to_objective": {
-            "detour_median": 1.47,
+            "detour_median": 1.526,
             "fail_reasons": {
-              "the points are on different islands": 6
+              "the points are on different islands": 2
             },
-            "found": 192,
+            "found": 64,
             "found_pct": 96.97,
-            "len_median_m": 216.0,
-            "pairs": 198,
-            "run_s_max": 191.3,
-            "run_s_median": 61.7,
-            "sprint_s_median": 34.3
+            "len_median_m": 115.9,
+            "pairs": 66,
+            "run_s_max": 98.1,
+            "run_s_median": 33.1,
+            "sprint_s_median": 18.4
           },
           "walkable_area_m2": 269863
         }
@@ -186,7 +186,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 198,
+        "pairs": 66,
         "source": "level.xml",
         "spawns": 33
       }
@@ -239,17 +239,17 @@
           "reach_from_main_nodes": 17343,
           "sha1": "f45b21724452f3ff",
           "spawn_to_objective": {
-            "detour_median": 1.507,
+            "detour_median": 1.69,
             "fail_reasons": {
-              "the points are on different islands": 52
+              "the points are on different islands": 14
             },
-            "found": 378,
-            "found_pct": 87.91,
-            "len_median_m": 387.9,
-            "pairs": 430,
-            "run_s_max": 229.7,
-            "run_s_median": 110.8,
-            "sprint_s_median": 61.6
+            "found": 90,
+            "found_pct": 86.54,
+            "len_median_m": 138.1,
+            "pairs": 104,
+            "run_s_max": 142.7,
+            "run_s_median": 39.5,
+            "sprint_s_median": 21.9
           },
           "walkable_area_m2": 325098
         }
@@ -257,9 +257,9 @@
       "points": {
         "advance_pairs": 16,
         "objectives": 10,
-        "pairs": 430,
+        "pairs": 104,
         "source": "level.xml",
-        "spawns": 43
+        "spawns": 52
       }
     },
     "mp_harbour_day2": {
@@ -308,17 +308,17 @@
           "reach_from_main_nodes": 7797,
           "sha1": "01e022e1d2b86916",
           "spawn_to_objective": {
-            "detour_median": 1.567,
+            "detour_median": 1.574,
             "fail_reasons": {
-              "the points are on different islands": 6
+              "the points are on different islands": 2
             },
-            "found": 246,
+            "found": 82,
             "found_pct": 97.62,
-            "len_median_m": 237.6,
-            "pairs": 252,
-            "run_s_max": 190.2,
-            "run_s_median": 67.9,
-            "sprint_s_median": 37.7
+            "len_median_m": 142.9,
+            "pairs": 84,
+            "run_s_max": 106.3,
+            "run_s_median": 40.8,
+            "sprint_s_median": 22.7
           },
           "walkable_area_m2": 196517
         }
@@ -326,7 +326,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 252,
+        "pairs": 84,
         "source": "level.xml",
         "spawns": 42
       }
@@ -377,17 +377,17 @@
           "reach_from_main_nodes": 20879,
           "sha1": "6668f79938c85698",
           "spawn_to_objective": {
-            "detour_median": 1.242,
+            "detour_median": 1.335,
             "fail_reasons": {
-              "the points are on different islands": 10
+              "the points are on different islands": 2
             },
-            "found": 500,
-            "found_pct": 98.04,
-            "len_median_m": 434.4,
-            "pairs": 510,
-            "run_s_max": 300.6,
-            "run_s_median": 124.1,
-            "sprint_s_median": 69.0
+            "found": 110,
+            "found_pct": 98.21,
+            "len_median_m": 160.5,
+            "pairs": 112,
+            "run_s_max": 150.8,
+            "run_s_median": 45.9,
+            "sprint_s_median": 25.5
           },
           "walkable_area_m2": 933434
         }
@@ -395,9 +395,9 @@
       "points": {
         "advance_pairs": 16,
         "objectives": 10,
-        "pairs": 510,
+        "pairs": 112,
         "source": "level.xml",
-        "spawns": 51
+        "spawns": 56
       }
     },
     "mp_ignition_day2": {
@@ -446,15 +446,15 @@
           "reach_from_main_nodes": 7476,
           "sha1": "65b6be2a0e78de9e",
           "spawn_to_objective": {
-            "detour_median": 1.378,
+            "detour_median": 1.498,
             "fail_reasons": {},
-            "found": 210,
+            "found": 70,
             "found_pct": 100.0,
-            "len_median_m": 232.3,
-            "pairs": 210,
-            "run_s_max": 178.3,
-            "run_s_median": 66.4,
-            "sprint_s_median": 36.9
+            "len_median_m": 115.5,
+            "pairs": 70,
+            "run_s_max": 116.6,
+            "run_s_median": 33.0,
+            "sprint_s_median": 18.3
           },
           "walkable_area_m2": 226845
         }
@@ -462,7 +462,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 210,
+        "pairs": 70,
         "source": "level.xml",
         "spawns": 35
       }
@@ -515,17 +515,17 @@
           "reach_from_main_nodes": 15422,
           "sha1": "2ad8faa7a2db4e21",
           "spawn_to_objective": {
-            "detour_median": 1.297,
+            "detour_median": 1.332,
             "fail_reasons": {
-              "the points are on different islands": 57
+              "the points are on different islands": 14
             },
-            "found": 513,
-            "found_pct": 90.0,
-            "len_median_m": 501.4,
-            "pairs": 570,
-            "run_s_max": 411.5,
-            "run_s_median": 143.3,
-            "sprint_s_median": 79.6
+            "found": 128,
+            "found_pct": 90.14,
+            "len_median_m": 323.5,
+            "pairs": 142,
+            "run_s_max": 191.0,
+            "run_s_median": 92.4,
+            "sprint_s_median": 51.3
           },
           "walkable_area_m2": 714876
         }
@@ -533,9 +533,9 @@
       "points": {
         "advance_pairs": 16,
         "objectives": 10,
-        "pairs": 570,
+        "pairs": 142,
         "source": "level.xml",
-        "spawns": 57
+        "spawns": 71
       }
     },
     "mp_monastery_day2": {
@@ -584,17 +584,17 @@
           "reach_from_main_nodes": 5596,
           "sha1": "8416597569c57633",
           "spawn_to_objective": {
-            "detour_median": 1.776,
+            "detour_median": 1.686,
             "fail_reasons": {
-              "the points are on different islands": 12
+              "the points are on different islands": 4
             },
-            "found": 270,
+            "found": 90,
             "found_pct": 95.74,
-            "len_median_m": 189.2,
-            "pairs": 282,
-            "run_s_max": 122.2,
-            "run_s_median": 54.1,
-            "sprint_s_median": 30.0
+            "len_median_m": 137.9,
+            "pairs": 94,
+            "run_s_max": 81.4,
+            "run_s_median": 39.4,
+            "sprint_s_median": 21.9
           },
           "walkable_area_m2": 137540
         }
@@ -602,7 +602,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 282,
+        "pairs": 94,
         "source": "level.xml",
         "spawns": 47
       }
@@ -655,17 +655,17 @@
           "reach_from_main_nodes": 14274,
           "sha1": "f085862902412d00",
           "spawn_to_objective": {
-            "detour_median": 1.419,
+            "detour_median": 1.41,
             "fail_reasons": {
-              "the points are on different islands": 73
+              "the points are on different islands": 23
             },
-            "found": 365,
-            "found_pct": 83.33,
-            "len_median_m": 242.6,
-            "pairs": 438,
-            "run_s_max": 179.4,
-            "run_s_median": 69.3,
-            "sprint_s_median": 38.5
+            "found": 123,
+            "found_pct": 84.25,
+            "len_median_m": 135.4,
+            "pairs": 146,
+            "run_s_max": 95.1,
+            "run_s_median": 38.7,
+            "sprint_s_median": 21.5
           },
           "walkable_area_m2": 253946
         }
@@ -673,7 +673,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 438,
+        "pairs": 146,
         "source": "level.xml",
         "spawns": 73
       }
@@ -724,15 +724,15 @@
           "reach_from_main_nodes": 11817,
           "sha1": "1c1a6878836646e9",
           "spawn_to_objective": {
-            "detour_median": 1.51,
+            "detour_median": 2.021,
             "fail_reasons": {},
-            "found": 58,
+            "found": 29,
             "found_pct": 100.0,
-            "len_median_m": 188.9,
-            "pairs": 58,
-            "run_s_max": 97.1,
-            "run_s_median": 54.0,
-            "sprint_s_median": 30.0
+            "len_median_m": 170.2,
+            "pairs": 29,
+            "run_s_max": 73.2,
+            "run_s_median": 48.6,
+            "sprint_s_median": 27.0
           },
           "walkable_area_m2": 190323
         }
@@ -740,7 +740,7 @@
       "points": {
         "advance_pairs": 1,
         "objectives": 2,
-        "pairs": 58,
+        "pairs": 29,
         "source": "level.xml",
         "spawns": 29
       }
@@ -791,15 +791,15 @@
           "reach_from_main_nodes": 8589,
           "sha1": "c9214a20c707115e",
           "spawn_to_objective": {
-            "detour_median": 1.467,
+            "detour_median": 1.364,
             "fail_reasons": {},
-            "found": 330,
+            "found": 110,
             "found_pct": 100.0,
-            "len_median_m": 218.2,
-            "pairs": 330,
-            "run_s_max": 181.9,
-            "run_s_median": 62.3,
-            "sprint_s_median": 34.6
+            "len_median_m": 102.9,
+            "pairs": 110,
+            "run_s_max": 74.2,
+            "run_s_median": 29.4,
+            "sprint_s_median": 16.3
           },
           "walkable_area_m2": 267838
         }
@@ -807,7 +807,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 330,
+        "pairs": 110,
         "source": "level.xml",
         "spawns": 55
       }
@@ -858,17 +858,17 @@
           "reach_from_main_nodes": 5897,
           "sha1": "29d1d0670b1c4695",
           "spawn_to_objective": {
-            "detour_median": 1.45,
+            "detour_median": 1.493,
             "fail_reasons": {
-              "the points are on different islands": 4
+              "the points are on different islands": 2
             },
-            "found": 64,
+            "found": 32,
             "found_pct": 94.12,
-            "len_median_m": 132.1,
-            "pairs": 68,
-            "run_s_max": 85.0,
-            "run_s_median": 37.7,
-            "sprint_s_median": 21.0
+            "len_median_m": 100.7,
+            "pairs": 34,
+            "run_s_max": 52.1,
+            "run_s_median": 28.8,
+            "sprint_s_median": 16.0
           },
           "walkable_area_m2": 142734
         }
@@ -876,7 +876,7 @@
       "points": {
         "advance_pairs": 1,
         "objectives": 2,
-        "pairs": 68,
+        "pairs": 34,
         "source": "level.xml",
         "spawns": 34
       }
@@ -929,17 +929,17 @@
           "reach_from_main_nodes": 219,
           "sha1": "9ebbd1811266d889",
           "spawn_to_objective": {
-            "detour_median": 1.335,
+            "detour_median": 1.295,
             "fail_reasons": {
-              "the points are on different islands": 208
+              "the points are on different islands": 62
             },
-            "found": 110,
-            "found_pct": 34.59,
-            "len_median_m": 119.9,
-            "pairs": 318,
-            "run_s_max": 110.3,
-            "run_s_median": 34.3,
-            "sprint_s_median": 19.0
+            "found": 44,
+            "found_pct": 41.51,
+            "len_median_m": 99.3,
+            "pairs": 106,
+            "run_s_max": 82.7,
+            "run_s_median": 28.4,
+            "sprint_s_median": 15.8
           },
           "walkable_area_m2": 121388
         }
@@ -947,7 +947,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 318,
+        "pairs": 106,
         "source": "level.xml",
         "spawns": 53
       }
@@ -995,17 +995,17 @@
           "reach_from_main_nodes": 324,
           "sha1": "87b1f3043d54691c",
           "spawn_to_objective": {
-            "detour_median": 1.302,
+            "detour_median": 0.954,
             "fail_reasons": {
-              "the points are on different islands": 63
+              "the points are on different islands": 35
             },
-            "found": 13,
-            "found_pct": 17.11,
-            "len_median_m": 40.3,
-            "pairs": 76,
-            "run_s_max": 36.0,
-            "run_s_median": 11.5,
-            "sprint_s_median": 6.4
+            "found": 3,
+            "found_pct": 7.89,
+            "len_median_m": 37.4,
+            "pairs": 38,
+            "run_s_max": 10.7,
+            "run_s_median": 10.7,
+            "sprint_s_median": 5.9
           },
           "walkable_area_m2": 76871
         }
@@ -1013,7 +1013,7 @@
       "points": {
         "advance_pairs": 1,
         "objectives": 2,
-        "pairs": 76,
+        "pairs": 38,
         "source": "level.xml",
         "spawns": 38
       }
@@ -1066,17 +1066,17 @@
           "reach_from_main_nodes": 5042,
           "sha1": "8f0928c566df7d90",
           "spawn_to_objective": {
-            "detour_median": 1.18,
+            "detour_median": 1.203,
             "fail_reasons": {
-              "the points are on different islands": 168
+              "the points are on different islands": 28
             },
-            "found": 204,
-            "found_pct": 54.84,
-            "len_median_m": 150.3,
-            "pairs": 372,
+            "found": 96,
+            "found_pct": 77.42,
+            "len_median_m": 111.5,
+            "pairs": 124,
             "run_s_max": 102.3,
-            "run_s_median": 42.9,
-            "sprint_s_median": 23.9
+            "run_s_median": 31.8,
+            "sprint_s_median": 17.7
           },
           "walkable_area_m2": 309518
         }
@@ -1084,7 +1084,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 372,
+        "pairs": 124,
         "source": "level.xml",
         "spawns": 62
       }
@@ -1134,13 +1134,13 @@
           "spawn_to_objective": {
             "detour_median": 1.391,
             "fail_reasons": {
-              "no route node within 15 m of the start point": 2,
-              "the points are on different islands": 59
+              "no route node within 15 m of the start point": 1,
+              "the points are on different islands": 24
             },
             "found": 11,
-            "found_pct": 15.28,
+            "found_pct": 30.56,
             "len_median_m": 80.8,
-            "pairs": 72,
+            "pairs": 36,
             "run_s_max": 24.5,
             "run_s_median": 23.1,
             "sprint_s_median": 12.8
@@ -1151,7 +1151,7 @@
       "points": {
         "advance_pairs": 1,
         "objectives": 2,
-        "pairs": 72,
+        "pairs": 36,
         "source": "level.xml",
         "spawns": 36
       }
@@ -1202,17 +1202,17 @@
           "reach_from_main_nodes": 8217,
           "sha1": "9742cfbbdaf82a09",
           "spawn_to_objective": {
-            "detour_median": 1.22,
+            "detour_median": 1.341,
             "fail_reasons": {
-              "no route node within 15 m of the start point": 6
+              "no route node within 15 m of the start point": 2
             },
-            "found": 354,
+            "found": 118,
             "found_pct": 98.33,
-            "len_median_m": 227.8,
-            "pairs": 360,
-            "run_s_max": 116.4,
-            "run_s_median": 65.1,
-            "sprint_s_median": 36.2
+            "len_median_m": 127.9,
+            "pairs": 120,
+            "run_s_max": 75.1,
+            "run_s_median": 36.5,
+            "sprint_s_median": 20.3
           },
           "walkable_area_m2": 235226
         }
@@ -1220,7 +1220,7 @@
       "points": {
         "advance_pairs": 8,
         "objectives": 6,
-        "pairs": 360,
+        "pairs": 120,
         "source": "level.xml",
         "spawns": 60
       }
@@ -1271,15 +1271,15 @@
           "reach_from_main_nodes": 6774,
           "sha1": "1bde81ffae5892cd",
           "spawn_to_objective": {
-            "detour_median": 1.19,
+            "detour_median": 1.247,
             "fail_reasons": {},
-            "found": 60,
+            "found": 30,
             "found_pct": 100.0,
-            "len_median_m": 150.4,
-            "pairs": 60,
-            "run_s_max": 95.7,
-            "run_s_median": 43.0,
-            "sprint_s_median": 23.9
+            "len_median_m": 146.2,
+            "pairs": 30,
+            "run_s_max": 57.2,
+            "run_s_median": 41.8,
+            "sprint_s_median": 23.2
           },
           "walkable_area_m2": 182151
         }
@@ -1287,7 +1287,7 @@
       "points": {
         "advance_pairs": 1,
         "objectives": 2,
-        "pairs": 60,
+        "pairs": 30,
         "source": "level.xml",
         "spawns": 30
       }
