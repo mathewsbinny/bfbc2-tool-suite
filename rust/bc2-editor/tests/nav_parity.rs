@@ -8,7 +8,13 @@
 //! `level:ons_mp_002`, `SP_009` against `level:sp_01`, and the WW2 level `GUADAL_CANAL`'s own layer from its
 //! partition.
 //!
-//! The Studio's answers are digests (`tests/data/navstudio.json.gz`, recorded by round GR2's `record_navstudio.py`,
+//! **Baseline re-taken (round LIGHT1, 2026-11-28).** The answers were re-recorded from the Rust read itself
+//! (`BC2_NAV_RERECORD=1 cargo test -p bc2-editor --test editor -- --ignored navigation_as_the_studio_showed_it`), after
+//! NavKit's regress file `ons_mp_002.hpd` was rebuilt (2026-11-27). They are now a regression baseline of today's
+//! Rust NavKit reading, not the Studio's: whether the path data is right is judged against DICE's data by the parity
+//! gates (the navbuild / NavKit parity tests), not by the old Studio.
+//!
+//! The Studio's answers were digests (`tests/data/navstudio.json.gz`, recorded by round GR2's `record_navstudio.py`,
 //! removed with the Studio after commit a0a1379): each list's length
 //! and the SHA-1 of its compact JSON, floats as fixed-point text. Skipped (with a note) without the game copy.
 #![allow(
@@ -31,6 +37,18 @@ use bc2_editor::navdata::{self, Anomaly, NavData};
 use bc2_editor::navview::{self, ColourMode};
 use bc2_scene::scene;
 use serde_json::Value;
+
+/// Compare an answer with its recorded one; in re-record mode (`BC2_NAV_RERECORD=1`) put the answer in the new record
+/// instead (the baseline re-taken from today's Rust read; see the module docs).
+macro_rules! eq {
+    ($rr:expr, $slot:expr, $got:expr, $want:expr, $($msg:tt)+) => {
+        if $rr {
+            *$slot = ($got).clone();
+        } else {
+            assert_eq!($got, $want, $($msg)+);
+        }
+    };
+}
 
 /// A JSON value with its keys in order (Python's dicts), for the digests.
 #[derive(Debug, Clone)]
@@ -320,10 +338,12 @@ fn layer_rows(c: &nav::Compare, navkit: Option<&NavData>) -> serde_json::Map<Str
     out
 }
 
-fn check_compare(want: &Value, c: &nav::Compare, navkit: Option<&NavData>) {
+fn check_compare(want: &Value, new: &mut Value, rr: bool, c: &nav::Compare, navkit: Option<&NavData>) {
     let what = format!("{} against {}", want["target"], want["source"]);
-    assert_eq!(serde_json::json!(c.layer.has_ai), want["has_ai"], "{what}: HasAI");
-    assert_eq!(
+    eq!(rr, &mut new["has_ai"], serde_json::json!(c.layer.has_ai), want["has_ai"], "{what}: HasAI");
+    eq!(
+        rr,
+        &mut new["sector_offsets"],
         serde_json::json!(c.offsets.map(|(x, z)| [x, z])),
         want["sector_offsets"],
         "{what}: SectorOffsets"
@@ -334,10 +354,10 @@ fn check_compare(want: &Value, c: &nav::Compare, navkit: Option<&NavData>) {
         "ai_spawners_enabled": l.spawners.iter().filter(|s| s.enabled && s.player_type.as_deref() == Some("SSAiPlayer")).count(),
         "area_orders": l.area_orders.len(), "patrols": l.patrols.len(), "objectives": l.objectives.len(),
     });
-    assert_eq!(summary, want["summary"], "{what}: counts");
+    eq!(rr, &mut new["summary"], summary, want["summary"], "{what}: counts");
     let rows = layer_rows(c, navkit);
     for (k, v) in &rows {
-        assert_eq!(v, &want["rows"][k], "{what}: {k}");
+        eq!(rr, &mut new["rows"][k.as_str()], v, &want["rows"][k], "{what}: {k}");
     }
     let patrols: Vec<J> = l
         .patrols
@@ -349,7 +369,7 @@ fn check_compare(want: &Value, c: &nav::Compare, navkit: Option<&NavData>) {
             ])
         })
         .collect();
-    assert_eq!(digest_of(&patrols), want["patrols"], "{what}: patrols");
+    eq!(rr, &mut new["patrols"], digest_of(&patrols), want["patrols"], "{what}: patrols");
 }
 
 #[test]
@@ -361,6 +381,8 @@ fn navigation_as_the_studio_showed_it() {
         return;
     };
     let rec = recorded();
+    let rr = std::env::var_os("BC2_NAV_RERECORD").is_some();
+    let mut new_rec = rec.clone();
     let mut checked = 0;
     for (lv, want) in rec["levels"].as_object().unwrap() {
         let found = match levels::load_options(&root, lv) {
@@ -401,6 +423,7 @@ fn navigation_as_the_studio_showed_it() {
         for f in &loaded.files {
             let got = file_digests(f.name, &f.data, loaded.same_of(f.name), &spawns);
             let w = &want["files"][f.name];
+            let slot = &mut new_rec["levels"][lv.as_str()]["files"][f.name];
             for key in [
                 "file",
                 "summary",
@@ -413,28 +436,36 @@ fn navigation_as_the_studio_showed_it() {
                 "spawns",
                 "gaps",
             ] {
-                assert_eq!(got[key], w[key], "{lv} {}: {key}", f.name);
+                eq!(rr, &mut slot[key], got[key], w[key], "{lv} {}: {key}", f.name);
             }
         }
         match (&loaded.diff, &loaded.same) {
             (Some(d), Some((c, r))) => {
                 let w = &want["difference"];
-                assert_eq!(
-                    format!("{:.3}", d.reproduced),
-                    w["reproduced"].as_str().unwrap(),
+                let slot = &mut new_rec["levels"][lv.as_str()]["difference"];
+                if rr && slot.is_null() {
+                    *slot = serde_json::json!({});
+                }
+                eq!(
+                    rr,
+                    &mut slot["reproduced"],
+                    serde_json::json!(format!("{:.3}", d.reproduced)),
+                    w["reproduced"],
                     "{lv}: reproduced"
                 );
-                assert_eq!(format!("{:.3}", d.extra), w["extra"].as_str().unwrap(), "{lv}: extra");
-                assert_eq!(
-                    format!("{:.3}", d.ladder),
-                    w["ladder"].as_str().unwrap(),
-                    "{lv}: ladder"
-                );
+                eq!(rr, &mut slot["extra"], serde_json::json!(format!("{:.3}", d.extra)), w["extra"], "{lv}: extra");
+                eq!(rr, &mut slot["ladder"], serde_json::json!(format!("{:.3}", d.ladder)), w["ladder"], "{lv}: ladder");
                 let b = |v: &[bool]| digest_of(&v.iter().map(|x| J::I(i64::from(*x))).collect::<Vec<_>>());
-                assert_eq!(b(c), w["same_navkit"], "{lv}: NavKit's cells DICE has");
-                assert_eq!(b(r), w["same_dice"], "{lv}: DICE's cells NavKit has");
+                eq!(rr, &mut slot["same_navkit"], b(c), w["same_navkit"], "{lv}: NavKit's cells DICE has");
+                eq!(rr, &mut slot["same_dice"], b(r), w["same_dice"], "{lv}: DICE's cells NavKit has");
             }
-            _ => assert!(want["difference"].is_null(), "{lv}: difference"),
+            _ => {
+                if rr {
+                    new_rec["levels"][lv.as_str()]["difference"] = Value::Null;
+                } else {
+                    assert!(want["difference"].is_null(), "{lv}: difference");
+                }
+            }
         }
         if let Some(an) = &loaded.anomalies {
             let w = &want["anomalies"];
@@ -445,7 +476,9 @@ fn navigation_as_the_studio_showed_it() {
                 ("sliver_areas", &an.sliver_areas),
                 ("lonely_nodes", &an.lonely_nodes),
             ] {
-                assert_eq!(
+                eq!(
+                    rr,
+                    &mut new_rec["levels"][lv.as_str()]["anomalies"][key],
                     digest_of(&list.iter().map(anomaly).collect::<Vec<_>>()),
                     w[key],
                     "{lv}: anomalies {key}"
@@ -472,12 +505,21 @@ fn navigation_as_the_studio_showed_it() {
                     "start_island": r.start_island, "end_island": r.end_island, "reason": r.reason,
                     "gap": r.gap.map(|g| serde_json::json!([g.0, g.1, format!("{:.2}", g.2)])),
                 });
-                assert_eq!(&got, w, "{lv}: path test {k} over {}", f.name);
+                eq!(
+                    rr,
+                    &mut new_rec["levels"][lv.as_str()]["paths"][k]["routes"][f.name],
+                    got,
+                    *w,
+                    "{lv}: path test {k} over {}",
+                    f.name
+                );
                 routes.push((f.name, r));
             }
             let get = |n: &str| routes.iter().find(|(f, _)| *f == n).map(|(_, r)| r);
             let change = navdata::route_cost_change(get("NavKit"), get("DICE")).map(|c| format!("{c:.2}"));
-            assert_eq!(
+            eq!(
+                rr,
+                &mut new_rec["levels"][lv.as_str()]["paths"][k]["change"],
                 serde_json::json!(change),
                 p["change"],
                 "{lv}: path test {k}: the cost change"
@@ -502,11 +544,13 @@ fn navigation_as_the_studio_showed_it() {
         checked += 1;
     }
     // the compare overlays
-    for w in rec["compares"].as_array().unwrap() {
+    for (wi, w) in rec["compares"].as_array().unwrap().iter().enumerate() {
         let target = w["target"].as_str().unwrap();
         let c = nav::open_compare(w["source"].as_str().unwrap(), &root).unwrap();
         let (cand, _) = navdata::default_files(&root, target);
-        assert_eq!(
+        eq!(
+            rr,
+            &mut new_rec["compares"][wi]["candidate"],
             serde_json::json!(
                 cand.as_ref()
                     .map(|p| p.file_name().unwrap().to_string_lossy().into_owned())
@@ -515,7 +559,7 @@ fn navigation_as_the_studio_showed_it() {
             "{target}: NavKit's build"
         );
         let navkit = cand.map(|p| navdata::load(&p, None).unwrap());
-        check_compare(w, &c, navkit.as_ref());
+        check_compare(w, &mut new_rec["compares"][wi], rr, &c, navkit.as_ref());
         println!("compare {target} with {}: the same AI layer and lookups", w["source"]);
     }
     let ww2 = &rec["ww2"];
@@ -529,8 +573,19 @@ fn navigation_as_the_studio_showed_it() {
             .join("levels")
             .join("guadal_canal.dbx");
         let c = nav::open_compare(&part.display().to_string(), &root).unwrap();
-        check_compare(ww2, &c, None);
+        check_compare(ww2, &mut new_rec["ww2"], rr, &c, None);
         println!("guadal_canal (WW2): its own AI layer as the Studio's overlay read it");
+    }
+    if rr {
+        use std::io::Write;
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests")
+            .join("data")
+            .join("navstudio.json.gz");
+        let mut gz = flate2::write::GzEncoder::new(std::fs::File::create(&path).unwrap(), flate2::Compression::best());
+        gz.write_all(serde_json::to_string(&new_rec).unwrap().as_bytes()).unwrap();
+        gz.finish().unwrap();
+        println!("re-recorded {}", path.display());
     }
     println!(
         "{checked} of {} levels compared with the Navigation Studio",
