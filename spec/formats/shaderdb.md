@@ -196,6 +196,18 @@ give Xbox 360 layouts smaller strides (0x0C) than their PC twins (0x10), and the
 
 Evidence: [code: rust/bc2-convert/src/meshconv.rs:251] [doc: bfbc2-shader-tools/FORMAT.md:345-351]
 
+### SHDB-LAY-3: DICE's PC stream-0 stride rule
+
+Status: **verified** · Variants: PC
+
+A PC mesh layout's stream-0 stride is the span of its stream-0 elements (the end of the furthest element, MESH-VTX-1's
+sizes) rounded up to a multiple of 16 bytes, at least 16, while the span is at most 64 bytes; a larger span is the
+stride as it is (68, 72, 76 and 80 seen). Instancing streams keep their own forms (stream 1: float4 x 3, stride 48;
+half4 x 3, stride 24). Xbox 360 layouts pack their vertices instead (SHDB-LAY-2), so a converted layout must take this
+rule; the asset viewer's Geometry panel checks it per part (`P1-STRIDE-DICE`).
+
+Evidence: [code: rust/bc2-convert/src/assetview/geometry.rs:75-82] [test: rust/bc2-convert/src/assetview/geometry.rs::dices_stride_rule] [test: rust/bc2-convert/src/assetview/geometry.rs::a_padded_pc_mesh_passes_and_a_packed_one_fails_dices_rule] [data: round AUD-FIX1, 2026-11-28: 190 of 190 distinct mesh layouts over 326 retail Dx9 / 10 / 11 level databases follow it (spans 8 - 64 rounded: 8, 12, 16 -> 16; 20 - 32 -> 32; 36 - 48 -> 48; 52 - 64 -> 64; 68 - 80 kept); stream 1 StreamInstancingFloat stride 48 in 98 of 98, StreamInstancingHalf 24 in 7 of 7]
+
 ### SHDB-NAME-1: Entries (section 8.1)
 
 Status: **verified** · Variants: PC, Xbox 360, BF1943

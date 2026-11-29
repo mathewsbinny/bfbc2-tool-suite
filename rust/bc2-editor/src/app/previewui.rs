@@ -180,6 +180,12 @@ impl Tabs<'_> {
             )
         });
         self.header(ui, "Asset preview", &title);
+        // round AV-CORE: the asset viewer's tabs; a panel tab draws the viewer instead of the picture
+        if !self.asset_view_tabs(ui) {
+            self.asset_view_panel(ui);
+            return;
+        }
+        let pv = &self.view.preview;
         if pv.subjects.is_empty() {
             egui::Frame::new()
                 .inner_margin(Margin::same(m.space_3 as i8))
@@ -188,7 +194,8 @@ impl Tabs<'_> {
                         RichText::new(
                             "Pick an object in Place Objects, or a mesh in the browser's Meshes mode, to see it here: \
                              its levels of detail, parts, destruction states, textures by channel, wireframe, \
-                             normals and bounds.",
+                             normals and bounds. Any other asset (a texture, a file of your own) opens in the Open \
+                             box above, in the asset viewer's panels.",
                         )
                         .color(p.ink_muted),
                     );
@@ -486,6 +493,7 @@ impl Tabs<'_> {
         let mut toggle: Option<(usize, String)> = None;
         let mut select: Option<(usize, usize)> = None;
         let mut remove: Option<usize> = None;
+        let mut inspect: Option<String> = None;
         egui::ScrollArea::vertical()
             .id_salt("preview parts")
             .auto_shrink([false, false])
@@ -551,11 +559,20 @@ impl Tabs<'_> {
                                         .color(p.ink),
                                 );
                                 for (t, ch) in &mt.textures {
-                                    ui.label(
-                                        RichText::new(format!("  {:<12} {t}", ch.name()))
-                                            .text_style(style("value"))
-                                            .color(p.ink_muted),
-                                    );
+                                    ui.horizontal(|ui| {
+                                        ui.label(
+                                            RichText::new(format!("  {:<12} {t}", ch.name()))
+                                                .text_style(style("value"))
+                                                .color(p.ink_muted),
+                                        );
+                                        if ui
+                                            .small_button("Inspect")
+                                            .on_hover_text("Open the texture in the asset viewer's Textures panel")
+                                            .clicked()
+                                        {
+                                            inspect = Some(t.clone());
+                                        }
+                                    });
                                 }
                             }
                             for n in &md.read.notes {
@@ -569,6 +586,9 @@ impl Tabs<'_> {
                     ui.add_space(m.space_2);
                 }
             });
+        if let Some(t) = inspect {
+            self.view.asset_view.open(root.clone(), &t);
+        }
         let pv = &mut self.view.preview;
         if let Some(t) = toggle
             && !pv.hidden.remove(&t)

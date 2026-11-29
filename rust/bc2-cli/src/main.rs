@@ -100,6 +100,8 @@ mod graft;
 mod harness;
 #[cfg(feature = "import")]
 mod import;
+// round AV-CORE: the asset viewer's panels without the window (`bfbc2 assetview`)
+mod assetview_cli;
 // round OR15: the users' doctor and the game-folder setting (IN1)
 mod doctor_cli;
 // round EX1: LevelDiff's command line (LevelDiff.exe retired)
@@ -246,6 +248,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      mods list|status|enable|disable|install|uninstall|verify|restore-original|migrate ...   OPFOR's mod manager\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
+     assetview <asset> [--panel <p>] [--against <asset>] [--json]   the asset viewer's panels and checks (P1, P2, P13)\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
      exeref, crashreader ...   the crash reader's tools (bfbc2-automated-map-and-bot-test-harness\\crash-reader)\n  \
@@ -385,6 +388,9 @@ fn main() -> ExitCode {
     }
     if first == "botmeasure" {
         return botmeasure_cli::main(rest);
+    }
+    if first == "assetview" {
+        return assetview_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "mods" {

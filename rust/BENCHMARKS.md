@@ -7466,3 +7466,23 @@ straight line at world z 14.4 (x -201 to 80) inside the detailed sectors: one 0.
 ground, no object, group member or spline along it, so not vegetation but a generator / input artifact. The
 capsule-blocked spawns sit at hut walls and `nam_wallwooden_01` fences (doors and interiors, NAV-FEAT); nam_mp_005's
 large islands lie beside the river's deep water and do not touch the main island.
+
+## AV-CORE: the asset viewer's P1 / P2 checks on DICE's own assets (2026-11-28, branch `av-core`)
+
+`bc2-editor` test `asset_viewer::dices_own_assets_pass_the_viewers_rules` (the game copy): 120 stock meshes spread
+over the mesh index's whole list (LOD 0, read by name with their mesh sets and every level's Dx9 layouts) and the
+first 240 textures their shaders name, through `bc2_convert::assetview` in 10.2 s (debug build, opt-level 1).
+
+| Check | DICE's answers |
+|---|---|
+| P1-HDR / KIND / IDX / VTX / TOPO / SET | 120 pass each |
+| P1-LAYOUT / STRIDE-PART / STRIDE-DICE / FORMATS | 116 pass, 4 not run (parts with no layout in any level's database) |
+| P1-BOUNDS | 116 pass (tolerance 0.2 % of the set's extent: DICE's bounds are up to a few mm off its vertices; 1 mm gave 33 warnings) |
+| P2-HDR / FMT | 240 pass |
+| P2-MIP (levels of 16 x 16 and up, worst channel PSNR >= 10 dB against the level above box-filtered) | 235 pass, 5 one level; with 4 x 4 levels and 25 dB, 71 of DICE's chains warned (DXT noise at small levels): the bar was set from DICE |
+| P2-NRM (formats 19 / 20 read as BC3, off the unit disk at x^2 + y^2 > 1.05) | 17 pass, 1 warn (`Characters/US/US_Textures/Cloth_Detail_01_Nm`: 7.75 % as BC3, 26.2 % as BC5 - a detail map made for BC3) |
+
+SHDB-LAY-3 (DICE's stream-0 stride rule) holds on every one of DICE's sampled parts with a layout (116 meshes). A
+real compare: DICE's PC `RepairPlatform_Mesh` LOD 0 against the Onslaught Xbox 360 source (`work\xbox_dlc\o2`):
+P1-CMP-PARTS / INDEX / SET pass (5 parts, the big-endian mesh set read); `mp02_cliffFace_N` (DICE PC 2048 x 2048, 12
+mips) against its Xbox source (1024 x 1024, 11 mips): the pixels at 1024 x 1024 R 35.8 / G 32.9 / B 38.2 dB (warn).

@@ -48,8 +48,11 @@
 //!   kernels compute them.
 //! - Round `OR14`: [`eigh3`] (`numpy.linalg.eigh` of a 3 x 3 matrix: LAPACK `dsyevd` through `OpenBLAS`' kernels,
 //!   step for step), the principal axes [`texwrite`] encodes with.
+//! - Round AV-CORE: [`assetview`] (the asset viewer's core: asset kinds, panels P1 / P2 / P13 and their checks,
+//!   for the map editor's asset browser and `bfbc2 assetview`).
 #![deny(unsafe_code)]
 
+pub mod assetview;
 pub mod audio;
 pub mod dbxcatalogue;
 pub mod dbxport;
