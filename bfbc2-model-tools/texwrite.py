@@ -359,7 +359,7 @@ def texture(img, kind='color', mips=True):
     return resource(fmt, 0 if normal else 1, w, h, data)
 
 
-L8, BC5 = 10, 20
+L8, NORMAL_BC3 = 10, 20
 
 
 def resource(fmt, flags, w, h, data):

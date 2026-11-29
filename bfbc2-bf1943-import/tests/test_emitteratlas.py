@@ -51,7 +51,7 @@ def bc5_atlas(rng, side):
         bw = max(w // 4, 1)
         levels.append(rng.integers(0, 256, (bw * bw * 16,), dtype=np.uint8).tobytes())
         w //= 2
-    return texwrite.resource(ea.BC5, 0, side, side, levels)
+    return texwrite.resource(ea.NORMAL, 0, side, side, levels)
 
 
 def field(name, v):
@@ -95,7 +95,7 @@ def dedupe_cases(check, rng):
     cell at the same offset."""
     n = same = drawn = 0
     for case in range(48):
-        fmt = ea.L8 if case % 2 == 0 else ea.BC5
+        fmt = ea.L8 if case % 2 == 0 else ea.NORMAL
         ch = 1 if fmt == ea.L8 else 16
         side = 96
 
@@ -111,7 +111,7 @@ def dedupe_cases(check, rng):
                 dy, dx = (int(v) * ea.GRID for v in rng.integers(-3, 4, 2))
                 img = np.roll(base, (dy, dx), axis=(0, 1)).copy()
                 img[rng.integers(0, side, 6), rng.integers(0, side, 6)] = rng.integers(0, 256, ch, dtype=np.uint8)
-                if fmt == ea.BC5 and rng.random() < 0.5:
+                if fmt == ea.NORMAL and rng.random() < 0.5:
                     img[rng.integers(0, side, 40), rng.integers(0, side, 40), rng.integers(0, ch, 40)] ^= 1
             unit = 1 if fmt == ea.L8 else 4
             texs[s] = ea.Tex(fmt, 0, side * unit, side * unit, [img, level(img)])

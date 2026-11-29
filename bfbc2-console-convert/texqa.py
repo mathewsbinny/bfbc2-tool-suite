@@ -15,16 +15,16 @@ tool's own output there before weathering it) is compared as well: an intentiona
 
 Per texture (row in texqa.json; the text report lists the flagged ones, worst first):
   levels            every level of ours and of the source decoded to RGBA (DXT1 with its 1-bit alpha, DXT3, DXT5,
-                    BC5 / DXN as red and green, 8-bit L8, RGB565, BGRA8, RGBA16F); per level PSNR (dB, the channels the
+                    BC3 normal maps (formats 19 / 20: x from alpha, y from green) as red and green, 8-bit L8, RGB565, BGRA8, RGBA16F); per level PSNR (dB, the channels the
                     formats hold), an SSIM on luminance (8 x 8 windows), the largest error, the per-channel means
   checks            dimensions and aspect; level count and sizes (each level's bytes against its format); each level
                     against its box-filtered parent (against the source's own chain where there is one); channel order
-                    (every permutation of the colour channels, BC5's two swapped) and orientation (flipped, mirrored,
+                    (every permutation of the colour channels, a normal map's x / y swapped) and orientation (flipped, mirrored,
                     rotated, transposed) against the source and against DICE's copy - a better match than as-is is a
                     swizzle or a flip; alpha present in the source and lost, or an alpha format with no alpha used;
                     the sRGB bit (flags bit 0) against the source, DICE's copy and the role; the format against DICE's
                     formats for the role (ROLE_FORMATS); normal maps: where z is (blue, DXT1 18) or that red / green
-                    are a unit-disc x / y for BC5 (z = sqrt(1 - x^2 - y^2), positive, as BFBC2's shaders rebuild it)
+                    are a unit-disc x / y for 19 / 20 (z = sqrt(1 - x^2 - y^2), positive, as BFBC2's shaders rebuild it)
   degenerate        all black, all white, all transparent, one constant colour, NaN / infinity (RGBA16F), blocks of
                     zero bytes the source does not have
   DICE's copy       identical; the known differences reported as such (FORMAT.md 2.1: DICE's PC copy twice the
@@ -81,7 +81,7 @@ TEXEL = {10: 1, 5: 2, 9: 4, 13: 8}
 # the channels a format holds (A of DXT1: only when a block uses its 1-bit alpha)
 CHANNELS = {0: 'rgb', 18: 'rgb', 1: 'rgba', 2: 'rgba', 19: 'rg', 20: 'rg', 3: 'r', 10: 'r', 5: 'rgb', 9: 'rgba',
             13: 'rgba'}
-NAMES = {0: 'DXT1', 18: 'DXT1 normal', 1: 'DXT3', 2: 'DXT5', 19: 'BC5', 20: 'BC5 (20)', 3: 'DXT5A', 10: 'L8',
+NAMES = {0: 'DXT1', 18: 'DXT1 normal', 1: 'DXT3', 2: 'DXT5', 19: 'BC3 normal', 20: 'BC3 normal (20)', 3: 'DXT5A', 10: 'L8',
          5: 'RGB565', 9: 'BGRA8', 13: 'RGBA16F'}
 # DICE's PC formats by role (format: share), measured 2026-11-09 on 1,135 stock textures (async, the *_common levels,
 # mp_005, mp_001, mp_008, nam_mp_005cq) with role() below; and the share of each role's with the sRGB bit
@@ -95,7 +95,7 @@ ROLE_TOKENS = [('normal', {'n', 'nm', 'nrm', 'normal', 'normals', 'norm', 'dxn',
                ('mask', {'m', 'a', 'ao', 'mask', 'alpha', 'occ', 'oc', 'op', 'opacity', 'sss'}),
                ('color', {'d', 'cm', 'c', 'col', 'color', 'colour', 'diffuse', 'df', 'dif', 'alb', 'albedo', 'rgb'})]
 # textures a build composes from several sources (emitteratlas.py's merged particle atlases): the source of the same
-# name is one of their inputs, not their source - no source compared, no normal-map statistics (their empty BC5
+# name is one of their inputs, not their source - no source compared, no normal-map statistics (their empty normal-map
 # blocks are zero, as DICE's are); emitteratlas.prove checks them image by image
 COMPOSITE = re.compile(r'(^|/)levels/[^/]+/emittertexture(alpha|normals)\.res$')
 PSNR_SAME = 35.0            # dB: the same picture (portparity's bar)
@@ -162,7 +162,7 @@ def _color(blk: np.ndarray, force4: bool) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _alpha(a: np.ndarray) -> np.ndarray:
-    """(n, 8) DXT5 alpha halves (also BC5's channels, DXT5A) -> (n, 16) values."""
+    """(n, 8) DXT5 alpha halves (also DXT5A's value; a normal map's x) -> (n, 16) values."""
     a0, a1 = a[:, 0].astype(np.int32), a[:, 1].astype(np.int32)
     big = a0 > a1
     pal = np.zeros((len(a), 8), np.int32)
@@ -212,8 +212,9 @@ def decode_level(data: bytes, w: int, h: int, fmt: int, pitch: int | None = None
             rgb, _ = _color(blk[:, 8:], True)
             px = np.concatenate([rgb, _alpha(blk[:, :8])[:, :, None]], 2)
         elif fmt in (19, 20):
-            r, g = _alpha(blk[:, :8]), _alpha(blk[:, 8:])
-            px = np.stack([r, g, np.zeros_like(r), np.full_like(r, 255)], 2)
+            # BC3 as the game reads a normal map (round NRM-BC3): x in alpha, y in the colour block's green
+            x, (rgb, _) = _alpha(blk[:, :8]), _color(blk[:, 8:], True)
+            px = np.stack([x, rgb[:, :, 1], np.zeros_like(x), np.full_like(x, 255)], 2)
         else:                                                         # 3: DXT5A, one channel
             v = _alpha(blk)
             px = np.stack([v, v, v, np.full_like(v, 255)], 2)
@@ -572,7 +573,7 @@ def degenerate(t: Tex) -> list[tuple[str, str]]:
 
 def normal_check(t: Tex) -> dict[str, Any]:
     """Level 0 read as a tangent-space normal map: DXT1 (18 and 0) x y z in red green blue (z the largest, positive);
-    BC5 x y in red green, z = sqrt(1 - x^2 - y^2) - the share outside the unit disc says it is not."""
+    19 / 20 (BC3: x alpha, y green) x y in red green, z = sqrt(1 - x^2 - y^2) - the share outside the unit disc says it is not."""
     a = t.level(0)
     if a is None:
         return {}

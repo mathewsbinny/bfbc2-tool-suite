@@ -1,11 +1,11 @@
 r"""texqa.py, the converted-texture QA (quick tier: synthetic textures, no game data).
 
-- decoding: a DXT1 / DXT5 / BC5 texture texwrite writes decodes back to its picture; DXT1's 1-bit alpha, DXT3's
+- decoding: a DXT1 / DXT5 / BC3 normal-map (19 / 20) texture texwrite writes decodes back to its picture; DXT1's 1-bit alpha, DXT3's
   explicit alpha, L8 with DICE's padded rows, BGRA8 and RGBA16F (NaN found);
 - the Xbox side: a PC texture tiled into the console's layout (the test's own encoder, checked against
   texture.convert) decodes to exactly the PC texture's levels, a packed mip tail included;
 - the checks: a texture equal to its source passes with no error; flipped, mirrored, channel-swapped, all black, a
-  level that is not its parent's mip, a normal map with the sRGB bit, BC5's channels swapped against DICE's copy - each
+  level that is not its parent's mip, a normal map with the sRGB bit, a normal map's x / y swapped against DICE's copy - each
   flagged, with its cause; DICE's copy twice the size with flags bit 1 is reported as DICE's known difference; a grime
   repaint (.orig beside it) is intentional;
 - inputs: loose textures recognised by their header, unpacked bundles by their manifest (on-demand wrapped entries
@@ -74,21 +74,16 @@ def to_xbox(pc: bytes) -> bytes:
     return struct.pack('>8I', ver, typ, fmt, flags, w, h, depth, mips) + struct.pack('>15I', size, *[0] * 14) + bytes(data)
 
 
-def bc5(img2: np.ndarray, flags: int = 0) -> bytes:
-    """A BC5 texture (format 20) of a two-channel picture, every level (the alpha-half encoder for each channel)."""
-    levels = []
-    a = img2.astype(np.uint8)
-    while True:
-        h, w = a.shape[:2]
-        blocks = []
-        for c in range(2):
-            ch = a[..., c:c + 1]
-            blocks.append(texwrite._alpha_blocks(texwrite._blocks(ch, 1)[:, :, 0]))
-        levels.append(np.hstack(blocks).tobytes())
-        if max(h, w) == 1:
-            break
-        a = np.clip(np.round(texqa.box(a)), 0, 255).astype(np.uint8)
-    return texwrite.resource(20, flags, img2.shape[1], img2.shape[0], levels)
+def normal_bc3(img2: np.ndarray, flags: int = 0) -> bytes:
+    """A normal map of format 20 as the game creates it (BC3: x in alpha, y in the colour block's green; round NRM-BC3)
+    from a two-channel picture: the DXT5 encoder's file with its format code changed."""
+    rgba = np.zeros(img2.shape[:2] + (4,), np.uint8)
+    rgba[..., 1] = img2[..., 1]
+    rgba[..., 3] = img2[..., 0]
+    pc = bytearray(texwrite.texture(rgba, 'dxt5'))
+    pc[8:12] = struct.pack('<I', 20)
+    pc[12:16] = struct.pack('<I', flags)
+    return bytes(pc)
 
 
 def errors_of(row: dict) -> set[str]:
@@ -118,6 +113,15 @@ def test_decode() -> None:
     check(lv8[..., 0].tolist() == [[1, 2], [3, 4]], "L8's padded rows")
     lvb, _ = texqa.decode_level(bytes([10, 20, 30, 40]), 1, 1, 9)
     check(lvb[0, 0].tolist() == [30, 20, 10, 40], 'BGRA8 read as RGBA')
+    # formats 19 / 20 are BC3 as the game makes them: x from alpha as red, y from the colour block's green (NRM-BC3)
+    yy, xx = np.mgrid[0:16, 0:16]
+    two = np.stack([xx * 16, yy * 16], -1).astype(np.uint8)
+    for fmt in (19, 20):
+        pc = bytearray(normal_bc3(two))
+        pc[8:12] = struct.pack('<I', fmt)
+        got = texqa.read_pc(bytes(pc)).level(0)
+        check(np.abs(got[..., 0].astype(int) - two[..., 0]).max() <= 4 and
+              np.abs(got[..., 1].astype(int) - two[..., 1]).max() <= 6, f'format {fmt}: x from alpha, y from green')
     half = np.array([[0.5, float('nan'), 1.0, 1.0]], '<f2').tobytes()
     lvh, f = texqa.decode_level(half, 1, 1, 13)
     t13 = texqa.Tex(13, 0, 0, 1, 1, 1, [(0, 0, lvh)], [f] if f is not None else [])
@@ -174,16 +178,16 @@ def test_checks() -> None:
     bad = texwrite.texture(np.full((16, 16, 3), [255, 128, 128], np.uint8), 'normal')
     row = texqa.analyse('objects/x/x_nm.res', bad)
     check('normal: z not in blue' in errors_of(row), 'a DXT1 normal map with z in red')
-    # BC5: swapped channels against DICE's copy
+    # a normal map: swapped channels against DICE's copy
     y, x = np.mgrid[0:64, 0:64]
     two = np.stack([128 + (x - 32) * 2, 128 + (y - 32) // 2], -1).clip(0, 255)
-    ours = bc5(two)
-    row = texqa.analyse('objects/x/x_nm.res', ours, dice_res=bc5(two[..., ::-1].copy()))
-    check('swizzle vs DICE' in errors_of(row), "BC5 red / green swapped against DICE's copy")
+    ours = normal_bc3(two)
+    row = texqa.analyse('objects/x/x_nm.res', ours, dice_res=normal_bc3(two[..., ::-1].copy()))
+    check('swizzle vs DICE' in errors_of(row), "normal x / y swapped against DICE's copy")
     row = texqa.analyse('levels/wake/emittertexturenormals.res', ours)
     check('normal' not in row, 'a merged emitter atlas (a composite): no normal-map statistics')
     row = texqa.analyse('objects/x/x_nm.res', ours, dice_res=ours)
-    check(row['dice'].get('identical') and not errors_of(row), "BC5 equal to DICE's copy")
+    check(row['dice'].get('identical') and not errors_of(row), "a normal map equal to DICE's copy")
     stock = texwrite.texture(img[::-1].copy())
     row = texqa.analyse('objects/x/x_d.res', stock, xb, dice_res=stock)
     check(not errors_of(row) and any(f['code'] == 'stock copy: orientation' and f['cause'] == 'dice' for f in row['flags']),

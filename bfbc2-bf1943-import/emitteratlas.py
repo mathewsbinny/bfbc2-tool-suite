@@ -9,7 +9,7 @@ r"""emitteratlas.py - one emitter atlas for a level whose emitters were authored
     ea.prove(result, emitters, sources)     # every emitter's image in its old and new atlas, compared
 
 Why: BFBC2 draws every particle of a level from two per-level atlases (Levels/<level>/emittertexturealpha.res, the
-8-bit format 10; emittertexturenormals.res, BC5), and each emitter document stores where its image sits in them - the
+8-bit format 10; emittertexturenormals.res, BC3 normal), and each emitter document stores where its image sits in them - the
 fields of the TextureInfo of its Emitter.UpdateTextureCoordsData (FORMAT below). DICE's pipeline wrote those fields
 per level, against that level's atlas. A level that takes its emitters from several levels (or from BF1943, whose
 level copies point into BF1943's atlases) and ships one of their atlases draws most of them from someone else's
@@ -29,7 +29,7 @@ FORMAT (measured on DICE's atlases and on the same emitters across levels whose 
 - DICE's alpha atlas: images in slots on an 8-texel grid, each sampled 3 or 6 texels inside its slot (the slot's own
   edge texels are the padding); every level the rounded 2 x 2 mean of the one above ((a+b+c+d+2)//4, exact on every
   texel of mp_005's and bc1_harvest_day_cq's 11 levels); 2048 x 2048 the largest of any level (55 of the 74 atlases),
-  levels down to a shorter side of 2. The normals: BC5 1024 x 512 (69 of 74; nam_mp_006's 1024 x 1024), 9 levels,
+  levels down to a shorter side of 2. The normals: BC3 normal 1024 x 512 (69 of 74; nam_mp_006's 1024 x 1024), 9 levels,
   empty blocks all zero.
 - Normal-map fields of origin (0, 0) and step (1, 1) (or 0, 0): no normal map - left as they are.
 
@@ -41,13 +41,13 @@ normals'):
    source stay apart even when they overlap (DICE's slots touch: joined, a whole atlas became one cell).
 2. Cells are deduplicated, largest first: one whose core lies inside a kept cell of its source is drawn from it; one
    whose core's levels 0..D appear inside a kept cell of any source at an 8-unit offset is drawn from there - exactly
-   (format 10), or correlating SAME (BC5: DICE's levels' normal atlases differ in 0.03 % of their blocks, inside
+   (format 10), or correlating SAME (BC3 normal: DICE's levels' normal atlases differ in 0.03 % of their blocks, inside
    images all levels share: one encoder's choices).
 3. Kept cells are packed (first fit on the 8-unit grid, the first of ORDERS that fits) into the size of the `like`
    atlas - DICE's largest - each where its move keeps the largest power of two of ALIGN that still fits all (the
    levels below K then equal the source's inside the image); then the next sizes (alpha 4096 x 2048 and 4096 x 4096,
    which no DICE level has; normals 1024 x 1024, nam_mp_006's).
-4. Levels 0..K are the cells' own levels copied (texels or BC5 blocks); the alpha atlas's deeper levels are the
+4. Levels 0..K are the cells' own levels copied (texels or BC3 normal blocks); the alpha atlas's deeper levels are the
    rounded means above (DICE's rule), the normals' deeper blocks each the block its centre's cell has there.
 5. The fields are re-pointed: origin + the cell's move, steps scaled by the source / merged sizes (powers of two:
    exact in float32). Frame counts and columns stay - each flipbook moves whole. Everything else in the partition is
@@ -83,7 +83,7 @@ import texture  # noqa: E402
 import texwrite  # noqa: E402
 from bfbc2core import dbx  # noqa: E402
 
-L8, BC5 = 10, 20
+L8, NORMAL = 10, 20
 GRID = 8            # cells on an 8-unit grid, widened by 8 units: levels 0..K copied exactly
 K = 3
 D = 1               # levels 0..D read only an image's own texels (DICE's inset): the same image in two atlases
@@ -102,7 +102,7 @@ class EmitterAtlasError(Exception):
 
 @dataclass
 class Tex:
-    """A PC ITexture as units per level: (h, w, 1) texels of format 10, (bh, bw, 16) blocks of BC5."""
+    """A PC ITexture as units per level: (h, w, 1) texels of format 10, (bh, bw, 16) blocks of BC3 normal."""
     fmt: int
     flags: int
     w: int
@@ -112,13 +112,13 @@ class Tex:
 
     @property
     def unit(self) -> int:
-        return 4 if self.fmt == BC5 else 1
+        return 4 if self.fmt == NORMAL else 1
 
 
 def read_tex(res: bytes) -> Tex:
     ver, typ, fmt, flags, w, h, depth, mips = struct.unpack_from('<8I', res, 0)
-    if fmt not in (L8, BC5) or typ != 0:
-        raise EmitterAtlasError(f'an emitter atlas of format {fmt}, type {typ} (8-bit 10 or BC5 20 expected)')
+    if fmt not in (L8, NORMAL) or typ != 0:
+        raise EmitterAtlasError(f'an emitter atlas of format {fmt}, type {typ} (8-bit 10 or BC3 normal 20 expected)')
     out = []
     for _s, _m, lw, lh, data in texture.levels(res):
         if fmt == L8:
@@ -135,14 +135,14 @@ def write_tex(t: Tex) -> bytes:
 
 
 def texels(t: Tex, m: int) -> np.ndarray:
-    """Level m decoded: (h, w) for format 10, (h, w, 2) for BC5 (kept: a Tex is not changed once read)."""
+    """Level m decoded: (h, w) for format 10, (h, w, 2) for BC3 normal (kept: a Tex is not changed once read)."""
     if m not in t.cache:
         lv = t.levels[m]
         if t.fmt == L8:
             t.cache[m] = lv[:, :, 0].astype(np.int32)
         else:
             lw, lh = max(t.w >> m, 1), max(t.h >> m, 1)
-            t.cache[m] = texture.decode(lv.tobytes(), lw, lh, BC5)[:, :, :2]
+            t.cache[m] = texture.decode(lv.tobytes(), lw, lh, NORMAL)[:, :, :2]
     return t.cache[m]
 
 
@@ -311,13 +311,13 @@ def core_rect(r: tuple[float, float, float, float], unit: int, uw: int, uh: int)
             min(int(np.ceil((r[2] + 2) / unit)), uw), min(int(np.ceil((r[3] + 2) / unit)), uh))
 
 
-SAME = 0.995        # BC5: DICE's levels' normal atlases differ in a few blocks of one image (0.03 % of the blocks; an
+SAME = 0.995        # BC3 normal: DICE's levels' normal atlases differ in a few blocks of one image (0.03 % of the blocks; an
                     # encoder's choice): such copies count as one image when their decoded texels correlate this well
 
 
 def same_image(a: Tex, b: Tex, m: int, ba: tuple[int, int, int, int], bb: tuple[int, int, int, int]) -> bool:
     """Level m of a over the unit box ba against b over bb: equal units (format 10), or decoded texels equal or
-    correlating SAME (BC5)."""
+    correlating SAME (BC3 normal)."""
     x, y = _box(a, m, ba), _box(b, m, bb)
     if x.shape != y.shape:
         return False
@@ -336,7 +336,7 @@ def same_image(a: Tex, b: Tex, m: int, ba: tuple[int, int, int, int], bb: tuple[
 def _probe_at(c0: np.ndarray, qw: int, qh: int) -> tuple[int, int] | None:
     """dedupe_reference's probe search over every 8 x 8 window at even offsets, at once: (py, px) of the first window
     of the largest standard deviation, in the scan's order (np.argmax: the first maximum). None when a window would
-    be cut by the core's edge (the scan then runs). Exact: a full window holds 64 (8-bit) or 1,024 (BC5 blocks) values,
+    be cut by the core's edge (the scan then runs). Exact: a full window holds 64 (8-bit) or 1,024 (BC3 normal blocks) values,
     a power of two, so numpy's mean, the deviations, their squares and every partial sum are dyadic numbers held
     exactly in a double - the same standard deviation in any summation order, the scan's and this one's."""
     if qh < GRID or qw < GRID or c0.shape[0] < qh or c0.shape[1] < qw:
@@ -544,8 +544,8 @@ def pack(kept: list[Cell], uw: int, uh: int, aligns: tuple[int, ...] = (GRID,)) 
 
 def compose(kept: list[Cell], tex: dict[str, Tex], fmt: int, w: int, h: int, levels: int) -> Tex:
     """The merged atlas: levels 0..K copied from the kept cells' sources, the deeper ones derived (format 10: the
-    rounded means; BC5: each block from the cell its centre falls in)."""
-    unit = 4 if fmt == BC5 else 1
+    rounded means; BC3 normal: each block from the cell its centre falls in)."""
+    unit = 4 if fmt == NORMAL else 1
     uw, uh = w // unit, h // unit
     depth = 1 if fmt == L8 else 16
     out: list[np.ndarray] = []
@@ -721,7 +721,7 @@ def build_reference(emitters: dict[str, tuple[bytes, str]], sources: dict[str, S
                 u.cell = next(c for c in cells if (c.source, c.x, c.y, c.w, c.h) ==
                               (u.source, u.cell.x, u.cell.y, u.cell.w, u.cell.h))
         kept = dedupe(cells, texs[ch])
-        unit = 4 if fmt == BC5 else 1
+        unit = 4 if fmt == NORMAL else 1
         for w, h in [(lw, lh)] + more:
             # with the sources' alignment kept where it fits, else on the grid alone - before a larger size
             if any(pack(kept, w // unit, h // unit, ALIGN[i:]) for i in range(len(ALIGN))):
@@ -808,7 +808,7 @@ PASS = 0.99         # a level 0..D image not equal texel for texel passes at thi
 def prove(result: Result, emitters: dict[str, tuple[bytes, str]], sources: dict[str, Source]) -> list[dict[str, Any]]:
     """Per drawn TextureInfo channel: its image read through the re-pointed fields (the partition read back, not the
     build's numbers) from the merged atlas, against the one read through the old fields from its source atlas.
-    Levels 0..D with the texel bilinear filtering reads around it: equal (format 10: always; BC5: unless deduplicated
+    Levels 0..D with the texel bilinear filtering reads around it: equal (format 10: always; BC3 normal: unless deduplicated
     onto another level's encoding of the image) or correlating PASS - this decides 'ok'. Every deeper level: the
     texels wholly inside the image, the share equal and the correlation (reported: a mip texel at the image's edge
     mixes in the neighbour, which differs by design, and DICE's atlases do the same)."""

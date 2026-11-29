@@ -30,7 +30,7 @@ HEADER = 92                    # 8 u32 (version, type, format, flags, width, hei
 CUBE = 1
 # format code (the same on both platforms) -> (bytes per block, block edge in texels, name)
 FORMATS = {0: (8, 4, 'DXT1'), 18: (8, 4, 'DXT1 (normal map)'), 1: (16, 4, 'DXT3'), 2: (16, 4, 'DXT5'),
-           19: (16, 4, 'BC5 / DXN'), 20: (16, 4, 'BC5 / DXN (20)'), 3: (8, 4, 'DXT5A (console only: decoded to PC 10)'),
+           19: (16, 4, 'BC3 normal map'), 20: (16, 4, 'BC3 normal map (20)'), 3: (8, 4, 'DXT5A (console only: decoded to PC 10)'),
            13: (8, 1, 'RGBA16F (half floats; untiled as they are)'),
            5: (2, 1, 'RGB565 (console only: decoded to PC 9, B8G8R8A8)'), 10: (1, 1, 'L8 (8-bit, one channel)'),
            9: (4, 1, 'A8R8G8B8 (big-endian ARGB words: PC 9, B8G8R8A8)')}
@@ -38,7 +38,7 @@ FORMATS = {0: (8, 4, 'DXT1'), 18: (8, 4, 'DXT1 (normal map)'), 1: (16, 4, 'DXT3'
 OTHER: dict[int, str] = {}
 
 
-DECODED = {0, 18, 1, 2, 19, 20, 10}     # the formats decode() reads (DXT1, DXT3, DXT5, BC5; L8): check() compares
+DECODED = {0, 18, 1, 2, 19, 20, 10}     # the formats decode() reads (DXT1, DXT3, DXT5, BC3 normal maps; L8): check() compares
 
 
 class ConvertError(Exception):
@@ -229,7 +229,7 @@ def convert_many(items):
 # ---------------------------------------------------------------- checking (numpy)
 
 def decode(level, w, h, fmt):
-    """One level's blocks (PC order) -> (h, w, 3) int array: DXT1 / DXT3 / DXT5 / BC5 (red, green; blue 0); and the
+    """One level's blocks (PC order) -> (h, w, 3) int array: DXT1 / DXT3 / DXT5 / the normal maps 19 / 20 (BC3: x from alpha as red, y from the colour block's green; blue 0); and the
     8-bit format 10 (the value in all three; rows as stored: DICE pads a row to 4 bytes, the converter does not). In
     the Rust core (round F0)."""
     import numpy as np

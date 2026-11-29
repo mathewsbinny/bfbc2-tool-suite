@@ -124,11 +124,11 @@ Status: **verified** · Variants: PC
 
 DXT1 (0, 18): two RGB565 end colours and 16 2-bit indices; the four-colour palette when colour 0 > colour 1, else
 three colours and transparent black. DXT3 / DXT5 (1, 2): an 8-byte alpha block then a DXT1 colour block. Formats 19
-and 20 are decoded by `texcheck` as BC5 (two DXT5-style alpha blocks, red then green), which is not how the game reads
-them (TEX-FMT-1, RNDR-DX9-7: DXT5 / BC3); task NRM-BC3 moves the suite's decoders to BC3. The DXT5 alpha block: two
+and 20 are decoded by `texcheck`, `texqa` and the emitter atlas as BC3 as the game reads them (TEX-FMT-1,
+RNDR-DX9-7): x from the alpha block, y from the colour block's green, blue 0 (round NRM-BC3). The DXT5 alpha block: two
 8-bit end values and 16 3-bit indices, eight values when end 0 > end 1, else six and 0, 255.
 
-Evidence: [code: rust/bc2-convert/src/texcheck.rs:103] [code: rust/bc2-convert/src/texture.rs:541-560] [test: rust/bc2-convert/src/texcheck.rs::dxt1_block] [test: rust/bc2-convert/src/texcheck.rs::bc5_and_l8] [test: bfbc2-console-convert/tests/test_texture_helpers_native.py::main]
+Evidence: [code: rust/bc2-convert/src/texcheck.rs:103] [code: rust/bc2-convert/src/texture.rs:541-560] [test: rust/bc2-convert/src/texcheck.rs::dxt1_block] [test: rust/bc2-convert/src/texcheck.rs::normal_maps_are_bc3_and_l8] [test: bfbc2-console-convert/tests/test_texture_helpers_native.py::main]
 
 ### TEX-PC-3: Textures the suite writes from pictures
 
