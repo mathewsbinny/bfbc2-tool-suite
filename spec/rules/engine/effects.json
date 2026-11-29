@@ -91,7 +91,7 @@
    "file": "spec/engine/effects.md",
    "id": "FX-ATL-1",
    "status": "verified",
-   "title": "Two atlases per level: L8 alpha and BC5 normals",
+   "title": "Two atlases per level: L8 alpha and format-20 normals",
    "variants": "PC"
   },
   {

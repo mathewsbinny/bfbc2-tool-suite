@@ -72,12 +72,13 @@ streak emitter are the same 11,417 bytes because the two levels' atlases place t
 
 ## 3. Emitter atlases
 
-### FX-ATL-1: Two atlases per level: L8 alpha and BC5 normals
+### FX-ATL-1: Two atlases per level: L8 alpha and format-20 normals
 
 Status: **verified** · Variants: PC
 
 Every particle of a level is drawn from two per-level textures, `Levels/<level>/emittertexturealpha.res` (format 10,
-L8) and `Levels/<level>/emittertexturenormals.res` (format 20, BC5). Alpha: 2048 x 2048 on 64 of the game copy's 83
+L8) and `Levels/<level>/emittertexturenormals.res` (format 20: DXT5 / BC3 blocks as the game reads them, TEX-FMT-1;
+called BC5 here until round AUD-FIX1). Alpha: 2048 x 2048 on 64 of the game copy's 83
 level atlases, 2048 x 1024 on 18, 1024 x 2048 on 1; normals 1024 x 512 on 74, 1024 x 1024 on 9. DICE's alpha levels
 are each the rounded 2 x 2 mean of the level above (`(a + b + c + d + 2) // 4`, exact on every texel of MP_005's and
 BC1 Harvest Day's 11 levels), down to a shorter side of 2; empty normal blocks are all zero.
