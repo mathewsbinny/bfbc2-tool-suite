@@ -566,6 +566,27 @@
 "version": ""
 },
 {
+"category": "menus",
+"code": "APT-AP1",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm9-ext"
+],
+"id": "apt-ap1",
+"lane": "bfo",
+"note": "Implement addProperty in the PC APT runtime (needed by the console movies).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"host"
+],
+"title": "addProperty in the PC APT runtime",
+"version": ""
+},
+{
 "category": "repos",
 "code": "APT-FN2",
 "contention": false,
@@ -2664,11 +2685,11 @@
 "code": "BOTM-AIR",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "botm-air",
 "lane": "later",
-"note": "Round NAV-MP1: some AlternateSpawnEntityData stand 80-110 m above the ground under them (MP_012GR 9 spawns at y 147-150 over ground at 41-44; MP_008 4 at y 257-268 over 179-186): air spawns, not ground spawns. Their routes ('no route node within 15 m of the start point': 72 and 24) are counted as path-data failures today. Proposed BOTM-PTS rule: a spawn more than 20 m above the highest walkable cell or terrain under it (within 2 m in plan), or one flagged as an air / parachute spawn in its data, is an air spawn, reported apart and left out of the ground routes. NAV-MP1's baseline records them in its about text until the rule lands.",
+"note": "Round NAV-MP1: some AlternateSpawnEntityData stand 80-110 m above the ground under them (MP_012GR 9 spawns at y 147-150 over ground at 41-44; MP_008 4 at y 257-268 over 179-186): air spawns, not ground spawns. Their routes ('no route node within 15 m of the start point': 72 and 24) are counted as path-data failures today. Proposed BOTM-PTS rule: a spawn more than 20 m above the highest walkable cell or terrain under it (within 2 m in plan), or one flagged as an air / parachute spawn in its data, is an air spawn, reported apart and left out of the ground routes. NAV-MP1's baseline records them in its about text until the rule lands. Round BOTM-AIR0 (findings.json): rules BOTM-AIR-1..5 as a measurement code task. AIR-1 air-drop spawns (parachute chain; expected mp_008 4, mp_008cq 4, mp_012gr 9, mp_sp_002gr 5); AIR-2 orphan alternate spawns (bc1_harvest_day_cq 1, coral_sea 6, mp_008cq 5); AIR-3 SDM has no ground objective (15 SDM levels, 4 team markers, 1 vehicle spawn point, 0 objectives); AIR-4 / AIR-5 per the findings file.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -3175,14 +3196,141 @@
 },
 {
 "category": "menus",
-"code": "CUI0",
+"code": "CUI-ART",
 "contention": false,
 "date": "2026-11-28",
 "decided": false,
+"depends": [
+"cui-ps"
+],
+"id": "cui-art",
+"lane": "later",
+"note": "Hub setting 'Controller button art' = Automatic (default) | Xbox | PlayStation | Keyboard/mouse, read by the host.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"input"
+],
+"title": "OPFOR Hub setting 'Controller button art' read by the host",
+"version": ""
+},
+{
+"category": "input",
+"code": "CUI-CONTROLS",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"xbm2",
+"inp0-inp6"
+],
+"id": "cui-controls",
+"lane": "later",
+"note": "The settings controls page follows the device in use: the Xbox scheme page for a pad, the PC rebind page for keyboard and mouse; both stay reachable.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"menus"
+],
+"title": "Controls page per device (Xbox scheme page / PC rebind page)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "CUI-ERA",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cui1"
+],
+"id": "cui-era",
+"lane": "later",
+"note": "The per-era extras from the CUI0 inventory (BFBC1 / BF1943 specifics).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"input"
+],
+"title": "Per-era extras of the controller look",
+"version": ""
+},
+{
+"category": "menus",
+"code": "CUI-HUD",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cui1"
+],
+"id": "cui-hud",
+"lane": "later",
+"note": "The console HUD layers from the CUI0 inventory (controller-look HUD pieces) ported.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"input"
+],
+"title": "HUD layers of the console controller look",
+"version": ""
+},
+{
+"category": "input",
+"code": "CUI-PS",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cui1"
+],
+"id": "cui-ps",
+"lane": "later",
+"note": "Detect DualShock 3 / 4 and DualSense by HID vendor id, including DS4Windows and Steam Input wrapping; pad input working; the prompts show the Ps3 art.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"menus"
+],
+"title": "PlayStation pad support: detect DualShock 3/4 and DualSense, pad input, Ps3 art",
+"version": ""
+},
+{
+"category": "input",
+"code": "CUI-PS3FIX",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"xbm3"
+],
+"id": "cui-ps3fix",
+"lane": "bfo",
+"note": "Fix prompts.rs: write 'Ps3' (not 'PS3') for PlayStation pads and refresh the art on a device change. XBM3 item S6: write 'Ps3' for PlayStation pads and 'Xenon' for keyboard/mouse in console eras until the key-cap work (UI7).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"menus"
+],
+"title": "prompts.rs writes 'PS3' instead of 'Ps3' and the art does not refresh",
+"version": ""
+},
+{
+"category": "menus",
+"code": "CUI0",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
 "depends": [],
 "id": "cui0",
 "lane": "next",
-"note": "Read-only (CT1's console-only UI items, back in scope by the 2026-11-28 console-menu ruling): the reference for every era's controller look. Tracker mapping: XBM5 (BF1943 fonts, collectibles, credits), XBM6 (BFBC1), INP0 / INP2 / INP4 / INP5, UI7 and XBM7 own the ported items (12 items, 72 h estimated); Xbox Live and EA online services stay excluded and ownership checks are never touched.",
+"note": "Read-only (CT1's console-only UI items, back in scope by the 2026-11-28 console-menu ruling): the reference for every era's controller look. Tracker mapping: XBM5 (BF1943 fonts, collectibles, credits), XBM6 (BFBC1), INP0 / INP2 / INP4 / INP5, UI7 and XBM7 own the ported items (12 items, 72 h estimated); Xbox Live and EA online services stay excluded and ownership checks are never touched. Round CUI0 produced _rounds/cui0/inventory.json; the ported items are split into CUI1-CUI3, CUI-CONTROLS, CUI-HUD, CUI-ERA, CUI-PS and CUI-ART.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -3245,6 +3393,28 @@
 "menus"
 ],
 "title": "HUD key names on device change (INP2 slice)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "CUI3",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"cui1",
+"cui2"
+],
+"id": "cui3",
+"lane": "later",
+"note": "The strings of the Xbox controller look (controls page, reconnect dialog, prompts) ported per era; after CUI1 / CUI2.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"input"
+],
+"title": "Console-look strings for the controller pages and prompts",
 "version": ""
 },
 {
@@ -6057,7 +6227,7 @@
 ],
 "id": "hk3",
 "lane": "bfo",
-"note": "userLogin / settingsLoaded senders, menu callback pointer 0x1BEAAF8, HUD getter 0x777B30, generic getter 0x95A1B0, the event filter; with XBM2 / XBM3. Size M; live run L5.",
+"note": "userLogin / settingsLoaded senders, menu callback pointer 0x1BEAAF8, HUD getter 0x777B30, generic getter 0x95A1B0, the event filter; with XBM2 / XBM3. Size M; live run L5. Build plan (XBM34-0): HK3 -> XBM2 -> LV1 -> XBM3 -> XBM4 -> XBM4b -> XBM9 extension -> APT-AP1 -> ONS-M1 -> LV4.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -6492,12 +6662,12 @@
 ],
 "id": "ls3",
 "lane": "bfo",
-"note": "fix the profile.rs:288 / hooks.rs:473 bypass of case 0x81 -> 0x76AE90; querySavedGames Begin / End, savedGames rows, mapCompletionName / mapCompletion Live steps: LT-B6: sp page shows saved games; continueSP loads the mission Offline proof: host tests on the save rows",
+"note": "fix the profile.rs:288 / hooks.rs:473 bypass of case 0x81 -> 0x76AE90; querySavedGames Begin / End, savedGames rows, mapCompletionName / mapCompletion Live steps: LT-B6: sp page shows saved games; continueSP loads the mission Offline proof: host tests on the save rows XBM6-0 trace: 3 h.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 3,
-"h": 1.5,
+"h": 3.0,
 "t": 2
 },
 "tags": [
@@ -7386,14 +7556,36 @@
 },
 {
 "category": "navai",
-"code": "NAV-JOINGAP",
+"code": "NAV-ISLANDS",
 "contention": false,
 "date": "2026-11-28",
 "decided": false,
+"depends": [
+"nav-joingap"
+],
+"id": "nav-islands",
+"lane": "later",
+"note": "Spawn / objective points on lower layers or under decks (mp_005gr (-2.4, 322.2), M-COM (176.8, 467.5)) that the plain flood joins to main; follow-up to NAV-JOINGAP.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [
+"bots",
+"navkit"
+],
+"title": "Edge / under-deck island class: follow-up investigation",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-JOINGAP",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
 "depends": [],
 "id": "nav-joingap",
 "lane": "later",
-"note": "Round NAV-MP1: a soldier spawn stands beside a small detailed (0.2 m) area of about 26-30 cells (0-1 portals) that forms its own 3-20 node route island 0.1-0.5 m from the main island at the same height, typically ground rising onto an object (y range about 2 m). The island is anchored by the spawn, so the shadow-island rule keeps it, and since round NKS-deep B (DICE's node placement, KYG-NODE-7) one of its nodes is the spawn's nearest node, so the spawn joins the island and none of its routes is found. October's builds had the same areas and islands (MP_006 area 0x403/160, 26 cells, a 3-node island) but their nearest node was a main-island node. Spots (spawn positions): MP_009GR (123.6, 67.6, -85.8), (118.3, 67.7, -81.8), (123.2, 67.6, -82.3) sector 0x705 area 87 against main area 86, (160.2, 75.7, -97.0); MP_009CQ (-30.5, 78.4, 20.5); MP_012GR (-104.0, 9.0, -265.2), (-83.6, 9.0, -259.4) detailed sector (2, 3); MP_006 (-53.7, 62.7, -48.9), (-57.7, 62.7, -48.5) sector 0x403 area 163 against 162; MP_005SR (-61.3, 62.0, 117.0) 20 nodes; MP_004SDM (-106.6, 99.2, 180.2); MP_005GR spawns (-210.0, 65.7, 92.3), (-2.4, 65.2, 322.2), (225.1, 67.9, 490.7) and an M-COM (176.8, 68.5, 467.5), where DICE's ONS_MP_005GR file joins 3 of the 4 to its main island (MP_005GR 707 of 832 routes against DICE's 760 on the same points, the length +1 %). Lost spawn routes: MP_009GR 50, MP_012GR 16, MP_006 6 (99.04 -> 97.12 %), MP_005SR 1 spawn (100 -> 95.65 %). To decide: why the area has no portal to its same-height neighbour (navboundary at the spots) and what DICE does; candidate fixes: the shadow rule lets a spawn anchor protect an island only when the spawn's own ground is on it, or the join is made across the shared boundary. DQ5 ranks node placement first for the runtime (its resolver takes the first node in list order), so the game may resolve these spawns into the islands too.",
+"note": "Round NAV-MP1: a soldier spawn stands beside a small detailed (0.2 m) area of about 26-30 cells (0-1 portals) that forms its own 3-20 node route island 0.1-0.5 m from the main island at the same height, typically ground rising onto an object (y range about 2 m). The island is anchored by the spawn, so the shadow-island rule keeps it, and since round NKS-deep B (DICE's node placement, KYG-NODE-7) one of its nodes is the spawn's nearest node, so the spawn joins the island and none of its routes is found. October's builds had the same areas and islands (MP_006 area 0x403/160, 26 cells, a 3-node island) but their nearest node was a main-island node. Spots (spawn positions): MP_009GR (123.6, 67.6, -85.8), (118.3, 67.7, -81.8), (123.2, 67.6, -82.3) sector 0x705 area 87 against main area 86, (160.2, 75.7, -97.0); MP_009CQ (-30.5, 78.4, 20.5); MP_012GR (-104.0, 9.0, -265.2), (-83.6, 9.0, -259.4) detailed sector (2, 3); MP_006 (-53.7, 62.7, -48.9), (-57.7, 62.7, -48.5) sector 0x403 area 163 against 162; MP_005SR (-61.3, 62.0, 117.0) 20 nodes; MP_004SDM (-106.6, 99.2, 180.2); MP_005GR spawns (-210.0, 65.7, 92.3), (-2.4, 65.2, 322.2), (225.1, 67.9, 490.7) and an M-COM (176.8, 68.5, 467.5), where DICE's ONS_MP_005GR file joins 3 of the 4 to its main island (MP_005GR 707 of 832 routes against DICE's 760 on the same points, the length +1 %). Lost spawn routes: MP_009GR 50, MP_012GR 16, MP_006 6 (99.04 -> 97.12 %), MP_005SR 1 spawn (100 -> 95.65 %). To decide: why the area has no portal to its same-height neighbour (navboundary at the spots) and what DICE does; candidate fixes: the shadow rule lets a spawn anchor protect an island only when the spawn's own ground is on it, or the join is made across the shared boundary. DQ5 ranks node placement first for the runtime (its resolver takes the first node in list order), so the game may resolve these spawns into the islands too. Round NAV-GAPS0 (findings.json): (1) botmeasure's join follows the runtime's rule KYRT-NODE-1 (measure like the game), raising the gate baseline (mp_005gr 707 -> 832); (2) the detailed pass is seeded DICE's way (KYG-SEED-1) and a spawn protects only the island it stands on; one regression run for the build round; the edge / under-deck island class is a follow-up investigation.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -7494,21 +7686,19 @@
 "code": "NAV-ROWGAP",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "nav-rowgap",
-"lane": "later",
-"note": "Round BOTM-PTS2 (looking at NAV-MP1's Vietnam 005 / 006 splits): on nam_mp_006cq the main island (5,503 nodes) and the second (4,439) meet along a straight east-west line at world z 14.4, x -201 to 80, in the detailed (0.2 m) sectors of sector row 5: the main island's cells end at z 13.6 and the other's start at 15.2 at the same height (flat ground, y 67-72), one 0.8 m row missing across 280 m; adjacent detailed areas of one sector on the two islands (0x205 755 / 756, 0x305 2153 / 2156, 0x405 3646 / 3647). nam_mp_006r has the other island start at the same world z 15.2. No placed object, group member (forest, middlegrowth), terrain spline or combat-area edge lies along the line (the bushes near it are scattered, not a line), so NAV-MP1's vegetation hypothesis does not hold: a generator / input artifact, not level geometry. To decide: re-sample nam_mp_006cq and look at the 0.2 m samples of rows z 14.0-14.8 (sampler: terrain collision seam or band edge) against the build (area join across the row). The capsule-blocked spawns of 005 / 006 are mostly at hut walls and nam_wallwooden_01 fences (NAV-FEAT doors / interiors); 005's large islands lie beside deep water (1.5 M under-water surfaces left out) and do not touch the main island: the river, genuine.",
+"lane": "next",
+"note": "Root cause of nam_mp_006's map-wide straight gaps: positive denormal singles in StaticModelGroupEntity transforms misprinted by the XML. Fix: levelobjects (Python and the Rust port, rust/bc2-cli/src/navkit/levelobjects.rs) reads each Transform / Transforms value from the partition's .dbx (f32 from the 4 big-endian bytes). Run scripts/bad_instances.py on every level after prepare (also mp_006, mp_007, sp_003_b, sp_006, sp_007). Proofs: unit test on 0x003BDCD2; bad_instances finds no rotation / scale entry above 1.5; nam_mp_006cq routes 82 -> about 165 of 171.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
 "tags": [
 "bots",
-"navigation",
-"navkit",
-"generator"
+"navkit"
 ],
-"title": "NavKit: nam_mp_006 cut in two halves by one missing row of 0.8 m cells at world z 14.4 (no object there)",
+"title": "levelobjects reads placement transforms from the binary .dbx (the DBX denormal trap)",
 "version": ""
 },
 {
@@ -8390,6 +8580,48 @@
 "formats"
 ],
 "title": "Napisal's Onslaught levels imported",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-M1",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"apt-ap1"
+],
+"id": "ons-m1",
+"lane": "bfo",
+"note": "Onslaught front end, first half: DICE's PC menus with a host-fed Onslaught page.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"menus"
+],
+"title": "Onslaught front end now: DICE PC menus plus a host-fed Onslaught page",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-M2",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"ons-m1"
+],
+"id": "ons-m2",
+"lane": "later",
+"note": "The original Xbox Onslaught front end with the host answering startPeerHostedGame, done with the faithful Onslaught port; hours a placeholder.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"menus"
+],
+"title": "Original Xbox Onslaught front end, host answering startPeerHostedGame",
 "version": ""
 },
 {
@@ -11487,6 +11719,23 @@
 "version": ""
 },
 {
+"category": "repos",
+"code": "REG2",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "reg2",
+"lane": "done",
+"note": "Registry only: tasks and decisions from CUI0, XBM6-0, XBM34-0, BOTM-AIR0, NAP-AI0 and NAV-GAPS0.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "Registry update from the research rounds of 2026-11-28",
+"version": "unreleased"
+},
+{
 "category": "release",
 "code": "Release",
 "contention": false,
@@ -14052,7 +14301,7 @@
 "depends": [],
 "id": "veh-ai",
 "lane": "later",
-"note": "Part of the original project outline; partly in AIS-rest2 (a seated driver) and NKG-rest (vehicle D / F); no round of its own. BF1943 port gap G2 (from BFBC-G)",
+"note": "Part of the original project outline; partly in AIS-rest2 (a seated driver) and NKG-rest (vehicle D / F); no round of its own. BF1943 port gap G2 (from BFBC-G) BOTM-AIR0: helicopter bots for BFBC2 / Vietnam need DICE's InvalidForAI / Forbidden driver-seat flags cleared (AH60, AH64, Mi28, Huey), HasFlyingAI per level and a generated AerialHeightmap per level.",
 "onRoadmap": true,
 "repo": "OPFOR · bfo · suite",
 "score": {
@@ -14062,6 +14311,25 @@
 },
 "tags": [],
 "title": "Vehicle AI (bots driving, flying, seated)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "VEH-AI-HELI",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "veh-ai-heli",
+"lane": "later",
+"note": "Clear DICE's InvalidForAI / Forbidden driver-seat flags, set HasFlyingAI per level and generate an AerialHeightmap per level; after the BFBC2 bots core. Hours a placeholder.",
+"onRoadmap": true,
+"repo": "OPFOR · bfo · suite",
+"score": null,
+"tags": [
+"bots"
+],
+"title": "Helicopter bots for BFBC2 and Vietnam",
 "version": ""
 },
 {
@@ -15903,19 +16171,19 @@
 "code": "XBM3",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
+"decided": true,
 "depends": [
 "lv1",
 "xbm2"
 ],
 "id": "xbm3",
 "lane": "bfo",
-"note": "profile handshake answered once (hasProfile 1, the auto-save notice once), savingStart / savingStop around saves, settings / saves / stats in the era's own Documents folder, memCardResponse / storage acknowledged; the achievements blade's trophies overlay (kept) Live steps: L-XBM3: settings change survives a restart in each console era; LX-B9 achievements overlay opens Offline proof: host tests: per-era paths, first-use copy, atomic writes",
+"note": "profile handshake answered once (hasProfile 1, the auto-save notice once), savingStart / savingStop around saves, settings / saves / stats in the era's own Documents folder, memCardResponse / storage acknowledged; the achievements blade's trophies overlay (kept) Live steps: L-XBM3: settings change survives a restart in each console era; LX-B9 achievements overlay opens Offline proof: host tests: per-era paths, first-use copy, atomic writes XBM34-0: 5 h.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 3,
-"h": 2.5,
+"h": 5.0,
 "t": 2
 },
 "tags": [
@@ -15936,12 +16204,12 @@
 ],
 "id": "xbm4",
 "lane": "bfo",
-"note": "first LS0's remaining static items (0x5B / 0x5C call semantics, 0.3 h); setArray* / refreshArray / setArraySelection / popupRequest answered synchronously with activeArrayReady; on the PC list registry 0x919120 where it fits, else MakeArray 0xF7C610; every array the HUD reads answered; RC oracles for row shapes Live steps: L-XBM4: BFBC1 mapList and serverList pages fill; no EventManager hang Offline proof: host tests against DICE's own debug rows (main_nav 0x1B39C ...) as fixtures",
+"note": "first LS0's remaining static items (0x5B / 0x5C call semantics, 0.3 h); setArray* / refreshArray / setArraySelection / popupRequest answered synchronously with activeArrayReady; on the PC list registry 0x919120 where it fits, else MakeArray 0xF7C610; every array the HUD reads answered; RC oracles for row shapes Live steps: L-XBM4: BFBC1 mapList and serverList pages fill; no EventManager hang Offline proof: host tests against DICE's own debug rows (main_nav 0x1B39C ...) as fixtures XBM34-0: 5 h.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 4,
-"h": 3.0,
+"h": 5.0,
 "t": 3
 },
 "tags": [
@@ -15953,10 +16221,32 @@
 },
 {
 "category": "menus",
-"code": "XBM5",
+"code": "XBM4B",
 "contention": false,
 "date": "2026-11-28",
 "decided": false,
+"depends": [
+"xbm4"
+],
+"id": "xbm4b",
+"lane": "bfo",
+"note": "The start routes (XBM34-0 build plan) after XBM4; hours a placeholder until scoped.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"pacific",
+"bfbc1"
+],
+"title": "Start routes of the console list pages",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM5",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
 "depends": [
 "fix5",
 "hub0-hub5",
@@ -15998,12 +16288,12 @@
 ],
 "id": "xbm6",
 "lane": "bfo",
-"note": "menu/main/mainmenu_bc1 from the pristine Xbox bundle (movies through the XBM1 pass, no mouse code, the NaN loop guards), the name thunks, registration, the campaign flow (newSP / continueSP / querySavedGames), the Gunrack shell for GRK1-GRK3 Live steps: L2: BFBC1 root into sp and mp; a mission starts from New Game Offline proof: every movie gate-clean; no mouse injection; manifest checksums",
+"note": "menu/main/mainmenu_bc1 from the pristine Xbox bundle (movies through the XBM1 pass, no mouse code, the NaN loop guards), the name thunks, registration, the campaign flow (newSP / continueSP / querySavedGames), the Gunrack shell for GRK1-GRK3 Live steps: L2: BFBC1 root into sp and mp; a mission starts from New Game Offline proof: every movie gate-clean; no mouse injection; manifest checksums XBM6-0 trace: core 5 h; the cutscenes, persistence, briefing movies and the live run are separate tasks.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 3,
-"h": 3.0,
+"h": 5.0,
 "t": 3
 },
 "tags": [
@@ -16011,6 +16301,92 @@
 "pacific"
 ],
 "title": "BFBC1's bundle: re-staged from pristine, the campaign flow",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM6-BRIEF",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"xbm6",
+"xbm9"
+],
+"id": "xbm6-brief",
+"lane": "bfo",
+"note": "Mission briefing movies played through a level-load hook; credits done together with XBM9.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bfbc1"
+],
+"title": "Mission briefing movies via a level-load hook, and credits",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM6-CUT",
+"contention": false,
+"date": "2026-11-28",
+"decided": true,
+"depends": [
+"xbm6"
+],
+"id": "xbm6-cut",
+"lane": "bfo",
+"note": "BFBC1's cutscene async bundles staged under DICE's PC names, faithful.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bfbc1"
+],
+"title": "BFBC1 cutscene async bundles staged under DICE's PC names",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM6-LIVE",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm6"
+],
+"id": "xbm6-live",
+"lane": "bfo",
+"note": "One live run covering the BFBC1 front end (user-approved run needed).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bfbc1"
+],
+"title": "XBM6 live run",
+"version": ""
+},
+{
+"category": "persistence",
+"code": "XBM6-STATS",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm6",
+"xbm3"
+],
+"id": "xbm6-stats",
+"lane": "bfo",
+"note": "Persistence and per-era stats for the BFBC1 console front end.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bfbc1"
+],
+"title": "BFBC1 persistence and per-era stats",
 "version": ""
 },
 {
@@ -16093,6 +16469,29 @@
 "pacific"
 ],
 "title": "(new, both eras) menu and HUD data classes converted at port time",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM9-EXT",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [
+"xbm9",
+"xbm4b"
+],
+"id": "xbm9-ext",
+"lane": "bfo",
+"note": "The XBM9 data-class extension found by the XBM34-0 trace.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"pacific",
+"bfbc1"
+],
+"title": "XBM9 extension from the XBM34-0 trace",
 "version": ""
 },
 {

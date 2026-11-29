@@ -217,6 +217,10 @@ Round WW2-BOT0: the design for bots on the WW2 (Pacific War) levels, with no cod
   the tasks.
 - Registry: WW2-CRADLE1 is a defect: a bot driver cannot release a landing craft from its carrier cradle.
 
+### Changed
+
+- The task registry carries the research rounds of 2026-11-28 (CUI0, XBM6-0, XBM34-0, BOTM-AIR0, NAP-AI0, NAV-GAPS0): new tasks (CUI3, CUI-CONTROLS, CUI-HUD, CUI-ERA, CUI-PS, CUI-ART, CUI-PS3FIX, XBM6-CUT, XBM6-STATS, XBM6-BRIEF, XBM6-LIVE, XBM4B, XBM9-EXT, APT-AP1, ONS-M1, ONS-M2, VEH-AI-HELI, WW2-AIR, WW2-FLIGHT1, NAV-ROWGAP, NAV-ISLANDS), updated tasks (CUI0, XBM3-XBM6, LS3, HK3, BOTM-AIR, NAV-JOINGAP, VEH-AI) and the user decisions; no code.
+
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's
