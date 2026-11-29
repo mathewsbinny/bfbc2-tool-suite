@@ -257,7 +257,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texcheck.rs::bc5_and_l8"
+     "ref": "rust/bc2-convert/src/texcheck.rs::normal_maps_are_bc3_and_l8"
     },
     {
      "kind": "test",
