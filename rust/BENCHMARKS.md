@@ -7466,3 +7466,26 @@ straight line at world z 14.4 (x -201 to 80) inside the detailed sectors: one 0.
 ground, no object, group member or spline along it, so not vegetation but a generator / input artifact. The
 capsule-blocked spawns sit at hut walls and `nam_wallwooden_01` fences (doors and interiors, NAV-FEAT); nam_mp_005's
 large islands lie beside the river's deep water and do not touch the main island.
+
+## AV-P18: the Level & bundle inspector on the game copy (2026-11-28, branch `av-p18`)
+
+`bfbc2 levelcheck --all` (a debug build: the workspace's dev profile, opt-level 1) over OPFOR's game copy: 84 levels
+in 5 min 50 s, about 4 s a level (MP_001 1.9 s, BFBC2's Oasis remake 3.1 s, the map export's Operation Aurora stage
+laid over the copy 5.9 s, ONS_MP_004 6.5 s, battlefield-opfor's BFBC1 MP_BEACHHEAD_DAY1 through its module 7.4 s;
+`levelcheck_real::av_p18_stock_opfor_and_bfbc1_levels`). Each level: its bundles' headers, its own bundles
+decompressed and every partition parsed, the partitions it names read from the bundles it loads (one pass per
+bundle); `--deep` (the shader reach) not run.
+
+| Levels | Count | Crash | Broken | Warning |
+|---|---|---|---|---|
+| DICE's (in DICE's own registry, `package.mft.opfor-orig`: BFBC2, its DLC, Vietnam, campaign) | 74 | 0 | 0 (1 before the path-data rule judged the infantry file only: SP_008's vehicle file covers its roads) | 0 |
+| OPFOR's WW2 ports (Wake Island, Iwo Jima, Guadalcanal, Coral Sea) | 4 | 0 | 0 | 1 each (editor-only partitions named, as DICE's) |
+| OPFOR's console Onslaught ports | 5 | 9 (ONS_MP_002 / 004 / 005: the house_01_10x8 Dx9 / 10 / 11 entries without part names, CV1's SHDB-MRG-2 crash still installed) | 13 (HasFlyingAI without an aerial height map, InputCurveData, a dangling voice-over GUID) | 14 |
+| OPFOR_ONS_MP_004 (a folder nothing registers) | 1 | 0 | 7 (not loadable: no blocks, no description, no shader databases) | 3 |
+
+Calibrated on DICE's data before the counts above: a base level's bundle carries its mode variants' partitions
+(MP_001's holds MP_001SR's and MP_001SDM's sub-files), so another level's partitions are that level's, and only the
+level partition's own references to another level's physics / material grid count (LOAD-PART-5); a level bundle
+also carries other levels' shader databases (MP_001's Package bundle holds MP_012GR's), so only
+`levels/<lv>/shaders/` counts; the startup bundle is read apart from the level's stack (a deleted marker in Wake's
+level bundle hid `GameModes/Conquest`).

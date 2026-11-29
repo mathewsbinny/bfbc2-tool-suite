@@ -84,6 +84,7 @@ pub mod headless;
 pub mod heightmap;
 pub mod help;
 pub mod inspect;
+pub mod levelcheck_view;
 pub mod levels;
 pub mod math;
 pub mod memberedit;

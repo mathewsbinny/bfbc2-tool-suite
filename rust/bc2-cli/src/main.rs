@@ -24,6 +24,8 @@
 //! bfbc2 shaderdb|renderqa|xdiff ...          round O5: the shader tools
 //! bfbc2 botmeasure measure|run|gate|fixture ...
 //!                                             round BOT-MEAS1: the bot navigation measurement gate
+//! bfbc2 levelcheck <level> [--stage ..] [--server ..] [--compare ..] [--deep] [--json] | --all
+//!                                             round AV-P18: a built level's wiring into the game copy
 //! bfbc2 --source-hash                        the Rust sources' fingerprint it was built from (bfbc2core.native)
 //! bfbc2 --version                            the suite's version (the VERSION file at the repository's root)
 //! ```
@@ -65,6 +67,9 @@ mod audio;
 mod bf1943;
 // round BOT-MEAS1: the bot navigation measurement gate (`bfbc2 botmeasure`)
 mod botmeasure_cli;
+// round AV-P18: the Level & bundle inspector (`bfbc2 levelcheck`)
+#[cfg(feature = "levelcheck")]
+mod levelcheck_cli;
 // round O5: BF1943's bundles as bf1943import.Source opens them (the importer's command line, texqa's sources)
 #[cfg(any(feature = "import", feature = "texqa", feature = "bf1943"))]
 #[allow(dead_code)]
@@ -246,6 +251,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      mods list|status|enable|disable|install|uninstall|verify|restore-original|migrate ...   OPFOR's mod manager\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
+     levelcheck <level> [--stage|--server|--compare|--deep|--json] | --all   a built level's wiring into the game copy\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
      exeref, crashreader ...   the crash reader's tools (bfbc2-automated-map-and-bot-test-harness\\crash-reader)\n  \
@@ -385,6 +391,10 @@ fn main() -> ExitCode {
     }
     if first == "botmeasure" {
         return botmeasure_cli::main(rest);
+    }
+    #[cfg(feature = "levelcheck")]
+    if first == "levelcheck" {
+        return levelcheck_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "mods" {

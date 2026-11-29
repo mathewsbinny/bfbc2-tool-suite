@@ -31,6 +31,7 @@ mod gameplay_tools;
 mod gameplay_xf1;
 mod install_mapedit;
 mod journal_kill;
+mod levelcheck_real;
 mod model_group_members;
 mod new_terrain;
 mod project_versions;

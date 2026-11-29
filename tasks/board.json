@@ -1017,6 +1017,30 @@
 },
 {
 "category": "editor",
+"code": "AV-P18",
+"contention": false,
+"date": "2026-11-28",
+"decided": false,
+"depends": [],
+"id": "av-p18",
+"lane": "merge",
+"note": "A mode of the Asset Viewer: bc2_levelwrite::levelcheck reads a built or installed level (ours or DICE's, any era; or a map export's plan / stage folder laid over the copy as its install would leave it) and reports its registration (package.mft, bundleManifest, the server copy, LevelListQuery, the description and its GameMode, the pictures, maps.ini, the install ledger), every bundle it has and loads (entries, partitions, types, sizes; partitions that do not parse, streamed waves, another level's sub-files), every LevelData.Objects item, local, cross-partition and GUID reference and placement blueprint, the classes the PC exe lacks (spec/typeinfo.json), the shader databases (SHDB-MRG-2; reach coverage with --deep), PathfindingTypes / pathdata.hpd / SectorOffsets and whether the path data is this map's, HasAI / HasFlyingAI / AerialHeightmap, the mode layer, minimap and sound; each finding crash / broken / warning / info with what, where, fix, spec rules and the OPFOR host patch sites that guard it for the era. Compare mode: two levels' wiring side by side. The editor view is self-contained (bc2-editor levelcheck_view: LevelCheckView::handles / ui for AV-CORE's dispatch); bfbc2 levelcheck [--json] gives the same report for Setup's validate step and CI. Spec: spec/transforms/levelcheck.md (LVCHK-*).",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 16.0,
+"t": 3
+},
+"tags": [
+"audit",
+"asset-viewer"
+],
+"title": "Asset viewer P18: Level & bundle inspector (a built or installed level's wiring into the game copy)",
+"version": ""
+},
+{
+"category": "editor",
 "code": "AV-P2",
 "contention": false,
 "date": "2026-11-28",

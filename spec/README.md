@@ -265,6 +265,7 @@ How rules use it:
 | [transforms/export.md](transforms/export.md) | map export: preconditions, closure, registration, names, the stage's check |
 | [transforms/install.md](transforms/install.md) | install and revert: the stage protocol, byte-for-byte restore, the ledger |
 | [transforms/validation.md](transforms/validation.md) | the export's rule registry: every way an exported level fails or is refused, checked live, by the build and by the stage's check; DICE's placement tendencies (L1) as warnings |
+| [transforms/levelcheck.md](transforms/levelcheck.md) | the Level & bundle inspector: a built or installed level's wiring into the game copy (registration, bundles, references, menus, shaders, path data, mode layer, era classes), crash / broken / warning / info, and the compare view |
 | [transforms/projectlog.md](transforms/projectlog.md) | the editor's project log: undo / redo, GUIDs, apply |
 | [transforms/terrain_edit.md](transforms/terrain_edit.md) | what a terrain sculpt, paint or new terrain must write, and what the game computes (SPG2, for E5 / E7) |
 | [transforms/terrain_gen.md](transforms/terrain_gen.md) | a generated terrain end to end: what a valid terrain is, DICE's biomes and reusable assets, DICE's terrain shapes and playable areas in numbers, the generator's design, the proof plan and rounds TG1 - TG5 (TG0) |

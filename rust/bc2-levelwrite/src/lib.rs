@@ -40,6 +40,7 @@ pub mod gameplay;
 pub mod groupexport;
 pub mod installpatch;
 pub mod journal;
+pub mod levelcheck;
 pub mod members;
 pub mod modelayer;
 pub mod mpconvert;
