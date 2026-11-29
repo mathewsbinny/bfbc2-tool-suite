@@ -13801,7 +13801,7 @@
 "decided": false,
 "depends": [],
 "id": "ww2-bot0",
-"lane": "done",
+"lane": "merge",
 "note": "Design + feasibility (_rounds/ww2-bot0/design.json): the runtime loads one database per PathfindingTypes entry, DICE ships infantry + vehicle worlds only, NTNone boats and no fixed-wing AI, so boats and planes get side-file worlds and direct analog input while ground vehicles use DICE's driver on a NavKit vehicle world; based on the user's BF1943 vehicle worlds and rsnav followers (ported to Rust); 14 rounds, about 47.5 agent-h, registered on hold under WW2-NAV / VEH-AI.",
 "onRoadmap": true,
 "repo": "suite · bfo",
