@@ -358,7 +358,7 @@ content offline is fine for owners):
   gate the level: the level-list extern 0x951910 filters levels by licence (0x951A83) and rank; no reader of
   `KickIfLicenseMissing` was found by its offsets (inferred: the server's join path, online).
 - **Licence items.** `Unlocks::applyLicenses` (0x8527D0, two token tests) unlocks items whose `Licenses` /
-  `AdditionalLicenses` the player holds (PERS-LIC-1); the persistent-weapon checks 0x652380 / 0x6524C0 test the same
+  `AdditionalLicenses` the player holds (PERS-LIC-1); the persistent-weapon checks 0x652290 / 0x652420 test the same
   tokens. Offline nobody holds a licence; OPFOR grants the `nam` items on Vietnam levels (PERS-OPF-2).
 - **Entitlements.** `Persistence/MP_Template`'s `EntitlementAsset` has five `EntitlementQuery`s (groups
   `BFBC2%PLATFORM%`, `AddsVetRank`, `BattlefieldBadCompany2` with tag `BFBC2:COMMON:GAMESTOP`, `BFBC2PC` with

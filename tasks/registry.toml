@@ -1966,12 +1966,14 @@ source = "TR0; session; BENCHMARKS DOC1; bfo docs/research/opfor/MIGRATION.md"
 id = "cl-junc"
 code = "CL-JUNC"
 title = "Remove the bfbc2-decomp-private junction"
-lane = "next"
+lane = "merge"
 repos = ["private"]
 category = "repos"
 raised = "2026-11-27"
+started = "2026-11-28"
+owner = "light1 (suite)"
 score = { d = 1, t = 1, h = 0.5 }
-body = "It points at battlefield-decomp-work/bfbc2-decomp; DOC1 moved the suite's defaults. Remove the link only (rmdir), never delete through it."
+body = "No bfbc2-decomp-private junction exists any more (none in Projects, battlefield-decomp-work holds only bfbc2-decomp and bf1943-decomp, no reparse points); the remaining mentions in the four repos are history and the suite documents. Nothing to remove. _rounds/light1/results.json."
 source = "TR0; memory decomp-private-repo; session"
 
 [[task]]
@@ -1997,7 +1999,7 @@ category = "repos"
 tags = ["formats"]
 raised = "2026-11-27"
 score = { d = 1, t = 1, h = 0.5 }
-body = "xbm0, mc0, xb3d0, ca0, mv0 reports have KB copies; xm0's REPORT.md has no KB copy yet (copy first). Merged worktrees still present: or15, doc1, kb0, xm0, hk0, bfo-fix3, bfo-live; airraid stays (parked)."
+body = "Part done 2026-11-28 (round light1): 56 merged worktrees removed (suite 24, battlefield-opfor 21, xenolith 7, OPFOR 4), 17 rust-targets folders deleted. Left: cv2, fix6, xm3-bfo (registry shows them running), ww2b3 (7 uncommitted files in its battlefield-opfor worktree), combined-1128 (detached), and the report-copy deletions in the original body."
 source = "TR0; session; memory worktree-junction-cleanup"
 
 [[task]]
@@ -2767,13 +2769,15 @@ source = "TR0; ROADMAP Done; memory decomp-private-repo; ROADMAP Done DC0"
 id = "dc0-cite"
 code = "DC0-cite"
 title = "Fix DC0's two wrong spec citations"
-lane = "next"
+lane = "merge"
 repos = ["suite"]
 category = "docs"
 tags = ["re", "release", "formats"]
 raised = "2026-11-28"
+started = "2026-11-28"
+owner = "light1 (suite)"
 score = { d = 1, t = 1, h = 0.5 }
-body = "ERA-LIC-1 (0x652380 / 0x6524C0) and spec formats/animtree.md (0xF69140)."
+body = "ERA-LIC-1 now cites the two persistent-item checks at their function entries 0x652290 / 0x652420 (0x652380 / 0x6524C0 were mid-function), and spec/formats/animtree.md the run-time tree constructor 0xF69030 (0xF69140 was mid-function). spec/trace.py --check passes. Branch light1."
 source = "TR0; session only"
 
 [[task]]
@@ -4219,7 +4223,7 @@ category = "repos"
 tags = ["re", "tooling"]
 raised = "2026-11-27"
 score = { d = 1, t = 1, h = 0.5 }
-body = "74 rows: tier A deletes (stale cargo targets ~4 GB, merged round folders, research scratch, retired C# binaries, merged branches, pycaches); tier B/C reviews (OPFOR work scratch, navsample_offline 11.4 GB, bfo engine Output QA dumps 4.5 GB)."
+body = "Round light1 did the worktree and stale-target part (CL-ROUNDS) and found CL-JUNC already done. Not done: the other tier A rows (round scratch ca0 / mc0 / xbm0 / bfo-live, retired C# binaries, shaderview, meshview_index.pkl, ghidra logs, pycaches, merged-branch deletions) and tiers B / C."
 source = "TR0; _rounds/js0 actions.tsv"
 
 [[task]]
@@ -4998,7 +5002,7 @@ category = "navai"
 tags = ["editor"]
 raised = "2026-11-28"
 score = { d = 1, t = 1, h = 0.5 }
-body = "The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are stale; re-record them from the rebuilt file and check the differences are the rebuild's. Game tier only: the quick tier is not affected."
+body = "Part done on branch light1: the MP_005 overlay test (view_toggles mp_005_overlays_walk_and_modes) now asserts what is right for whatever path data the game copy holds for the level (MP_005 has NavKit data in work/navkit_offline: it reads it) and passes. Still open: the game-tier nav_parity answers (navstudio.json.gz) cannot be re-taken from Rust without making the test compare the code with itself: they are the Navigation Studio's digests, and the Studio and its recorder are gone since a0a1379 (recoverable from a0a1379^ as Python). First mismatch ons_mp_002 NavKit summary: nodes 11338 vs 16807 recorded, edges 35552 vs 51158, islands 95 vs 68 (the rebuilt regress file). Decision needed: re-record from the old Studio in a temporary worktree of a0a1379^, or accept Rust-recorded answers for the rebuilt file only."
 source = "the coordinator, 2026-11-28 (merge train)"
 
 [[task]]

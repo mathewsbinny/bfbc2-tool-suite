@@ -59,6 +59,8 @@ The groups in the order the user ranked them, each with the ruling it comes from
 |---|---|---|---|---|
 | HK0-table | hk0 (suite) | suite | HK0's patch-site table (471 records) and its probe spec/probes/patch_sites.py |  |
 | DP1 | dp1 (suite) | suite | The data root and BF1943's extracted data out of the retired operation-rising-sun folder |  |
+| CL-JUNC | light1 (suite) | private | Remove the bfbc2-decomp-private junction |  |
+| DC0-cite | light1 (suite) | suite | Fix DC0's two wrong spec citations |  |
 | SKIN-REMAP |  | suite | The BF1943 hand-held weapons' remapped bone palettes proven by bone name (AUD-R1) |  |
 | UG-LAYOUT | aud-fix1 (xenolith) | xenolith | BFBC1 vertex layouts in DICE's PC form: the stride rule and the instanced undergrowth layouts (AUD-D2, AUD-D3) |  |
 
@@ -67,7 +69,7 @@ The groups in the order the user ranked them, each with the ruling it comes from
 | Task | Repositories | What | After |
 |---|---|---|---|
 | ERA-TAGS | xenolith, suite, bfo | The converters write each level description's real era tag (BC1 / PACIFIC), not the donor's BC2: HK1 measured it on 15 BFBC1 and 4 BF1943 levels: their level descriptions carry the donor's BC2 tag, so the host's per-level era parser (HK1a) cannot tell the era ... | GM2 |
-| NAV-PARITY-RETAKE | suite | Re-take the editor's game-tier nav_parity answers: The editor's game-tier nav_parity test compares against recorded answers taken before NavKit's regress file ons_mp_002.hpd was rebuilt (2026-11-27), so they are ... |  |
+| NAV-PARITY-RETAKE | suite | Re-take the editor's game-tier nav_parity answers: Part done on branch light1: the MP_005 overlay test (view_toggles mp_005_overlays_walk_and_modes) now asserts what is right for whatever path data the game copy holds ... |  |
 | CV3 | xenolith | BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed: BF1943 occluders + irradiance through xenolith's existing converters, MESH_FLAGS re-enabled; hut children source search closed. CT1 impact: broken; when: now ... |  |
 | NRM-BC3 | suite | Texture formats 19 / 20 are BC3, not BC5: every converter, writer and texqa: The suite's converters and texqa still treat texture formats 19 and 20 as BC5, but the game creates them as BC3 (0x9D7850 on Dx10 / 11, 0x9D6A30 on Dx9; found by ... |  |
 | XM4 | suite, xenolith | bc2-shader (with SM3) and bc2-xma into xenolith: After SC1-SM3. Proof: the translator's recorded answers; XMA-DEC-1. Size M. | SC1-SM3 |
@@ -91,14 +93,13 @@ The groups in the order the user ranked them, each with the ruling it comes from
 | PX5 | suite | The Python exit, part 5: tests in Rust with the synthetic corpus: Duplicate of the ROADMAP's 'Tests in Rust' row (merged here): 193 test files (53,204 lines), corpus generated from the spec so CI runs without the game. |  |
 | PX6 | suite, OPFOR | The Python exit, part 6: the plumbing, then every .py deleted: suite_paths, bfbc2core, bc2-py / maturin, run_tests.py, the stays scripts as Rust benches; OPFOR's callers switched to bfbc2.exe; test_repo refuses new .py. |  |
 | PX7 | suite | The baselines: functionality, performance, accuracy / parity; bfbc2 baseline: Feature matrix with golden runs, idle-PC timings and peak memory, the WW2 / Onslaught oracles and NavKit's DICE rows; run in CI where no game data is needed. |  |
-| CL-ROUNDS | all | Delete the round report copies and merged worktrees under _rounds: xbm0, mc0, xb3d0, ca0, mv0 reports have KB copies; xm0's REPORT.md has no KB copy yet (copy first). Merged worktrees still present: or15, doc1, kb0, xm0, hk0 ... |  |
-| JS0-actions | all | JS0's clean-up actions: 74 rows: tier A deletes (stale cargo targets ~4 GB, merged round folders, research scratch, retired C# binaries, merged branches, pycaches); tier B/C reviews (OPFOR ... |  |
+| CL-ROUNDS | all | Delete the round report copies and merged worktrees under _rounds: Part done 2026-11-28 (round light1): 56 merged worktrees removed (suite 24, battlefield-opfor 21, xenolith 7, OPFOR 4), 17 rust-targets folders deleted. Left: cv2 ... |  |
+| JS0-actions | all | JS0's clean-up actions: Round light1 did the worktree and stale-target part (CL-ROUNDS) and found CL-JUNC already done. Not done: the other tier A rows (round scratch ca0 / mc0 / xbm0 / ... |  |
 | CLI-RENAME | suite, OPFOR, bfo, xenolith | The suite's CLI binary bfbc2.exe renamed to bc2tools.exe, with a forwarding bfbc2.exe shim for one release: User ruling 2026-11-28, part of the PR1c naming work. Scope: the binary name in bc2-cli and every reference to it in the suite (docs, run_tests, CI workflows ... |  |
 | CV4 | xenolith | Coverage counts hash-identical DICE twins as native (xenolith coverage.rs) and the tracker reads the same rule; drop the two sourceless boat rows: Coverage counts hash-identical DICE twins as native (xenolith coverage.rs) and the tracker reads the same rule; drop the two sourceless boat rows. CT1 impact ... |  |
 | CV5a | xenolith | BFBC1 dedup content proof: every removed vehicle/weapon partition field-compared with PC mp_common (BC1-DICE): BFBC1 dedup content proof: every removed vehicle/weapon partition field-compared with PC mp_common (BC1-DICE). CT1 impact: unverified; when: now; 3 tracker items ... |  |
 | CV5b | xenolith | BFBC1 animation-tree oracle on a BFBC2 Xbox tree whose PC twin DICE ships: BFBC1 animation-tree oracle on a BFBC2 Xbox tree whose PC twin DICE ships. CT1 impact: unverified; when: now; 1 tracker items; groups: bc1-animtree-oracle. |  |
 | CV5c | xenolith | BFBC1 Havok sanity guard: record which 5 of 226 hit it, decode, fix the converter: BFBC1 Havok sanity guard: record which 5 of 226 hit it, decode, fix the converter. CT1 impact: broken; when: now; 1 tracker items; groups: bc1-havok-guard. |  |
-| DC0-cite | suite | Fix DC0's two wrong spec citations: ERA-LIC-1 (0x652380 / 0x6524C0) and spec formats/animtree.md (0xF69140). |  |
 | DL1 | suite, bfo, xenolith | The GUIs brought in line with the design tokens: xenolith's apps/xenolith/src/theme.rs reads only 19 colour tokens, uses egui's default fonts instead of Plex, and its token mapping breaks the rules (inputs on ... |  |
 | NAV-ROWGAP | suite | levelobjects reads placement transforms from the binary .dbx (the DBX denormal trap): Root cause of nam_mp_006's map-wide straight gaps: positive denormal singles in StaticModelGroupEntity transforms misprinted by the XML. Fix: levelobjects (Python and ... |  |
 | SCR1 | xenolith | SC1-rest: full compiler messages in the logs + causes.py buckets on the first error (fixes the unproven X4008 rows): SC1-rest: full compiler messages in the logs + causes.py buckets on the first error (fixes the unproven X4008 rows). CT1 impact: donor; when: inside SC1 or right ... |  |
