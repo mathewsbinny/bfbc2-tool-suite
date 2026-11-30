@@ -41,5 +41,5 @@ pub mod pytext;
 pub mod rebuild;
 pub mod run;
 pub mod staged;
-pub mod stages;
+pub use xenolith_ledger::stages;
 pub mod text;
