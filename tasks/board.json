@@ -12835,7 +12835,7 @@
 "category": "release",
 "code": "SETUP-G1",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "setup-g2",
@@ -12843,7 +12843,7 @@
 "setup-p0"
 ],
 "id": "setup-g1",
-"lane": "next",
+"lane": "done",
 "note": "the step graph runner with per-step input-hash cache, the ledger (repair / uninstall / per-era opt-out), `opfor-cli install` headless mode; Setup calls it",
 "onRoadmap": false,
 "repo": "bfo",
@@ -12881,13 +12881,13 @@
 "category": "release",
 "code": "SETUP-G3",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "setup-g2"
 ],
 "id": "setup-g3",
-"lane": "next",
+"lane": "done",
 "note": "Also covers CT1's CV9 (the BFBC1 Oasis name, with a test). fold bfbc1-menu-fix (loop guard), rename-xenon-atlases, bfbc1-fonts-merge, native-menu placement and the ww2-common base into the steps; B36 (Oasis = MP_Ignition_Day1); SectorOffsets for every BFBC1 level with an HPD",
 "onRoadmap": false,
 "repo": "bfo",

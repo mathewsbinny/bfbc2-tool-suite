@@ -8427,10 +8427,12 @@ source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 id = "setup-g1"
 code = "SETUP-G1"
 title = "Setup: the step-graph runner, the ledger (repair / uninstall / opt-out) and headless `opfor-cli install`"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "release"
 raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-30"
 parent = "setup-aud0"
 depends = ["setup-g2", "setup-g3", "setup-p0"]
 score = { d = 4, t = 3, h = 3.5 }
@@ -8456,10 +8458,12 @@ source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 id = "setup-g3"
 code = "SETUP-G3"
 title = "Setup: fold the loose fix-up commands into the steps; B36 (Oasis = MP_Ignition_Day1); SectorOffsets for every BFBC1 level"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "release"
 raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-30"
 parent = "setup-aud0"
 depends = ["setup-g2"]
 aliases = ["CV9"]
