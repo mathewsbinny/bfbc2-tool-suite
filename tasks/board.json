@@ -4152,7 +4152,7 @@
 "category": "repos",
 "code": "DA0-apply",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "da0",
@@ -4162,7 +4162,7 @@
 "sc1"
 ],
 "id": "da0-apply",
-"lane": "next",
+"lane": "done",
 "note": "155-step plan: 102 GB moved by renames, 25.9 GB stale scratch deleted, about 12 GB of game copies hard-linked to retail, 92 dangerous junctions removed (links only); waits for OR13, PX1, DP1 and SC1 (bfo-fix3 done).",
 "onRoadmap": true,
 "repo": "all",
@@ -16965,13 +16965,13 @@
 "category": "repos",
 "code": "XM3D",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "xm3"
 ],
 "id": "xm3d",
-"lane": "bfo",
+"lane": "done",
 "note": "The installed modules/bfbc1 and cache bundles were written by xenolith's old writers (corruption.json: the 8 MP descriptions' [00 00] scalars, build_overlay zipped, SectorOffsets as texts, a duplicated shaders entry). Re-run the BFBC1 port and install with xenolith.exe and opfor-cli built from XM3, then compare with the round-trip test (frostbite-core tests/bundle_roundtrip.rs) and a live run the user approves.",
 "onRoadmap": false,
 "repo": "bfo",
