@@ -9,6 +9,7 @@ publish.workspace = true
 repository.workspace = true
 
 [dependencies]
+frostbite-core.workspace = true
 thiserror.workspace = true
 rayon.workspace = true
 flate2.workspace = true
