@@ -109,6 +109,84 @@ pub fn field_ref(body: &str, name: &str) -> PyResult<Option<String>> {
     Ok(None)
 }
 
+/// Decode a binary `.dbx` `NUMBERS` payload of 4-byte big-endian singles (`f32` -> `f64`).
+///
+/// NAV-ROWGAP: reading placement `Transform` / `Transforms` directly from the binary `.dbx`
+/// avoids the DBX XML denormal trap (e.g. `0x003BDCD2` misprinted as a large float in XML).
+pub fn f32s_from_dbx_raw(raw: &[u8]) -> Option<Vec<f64>> {
+    let (size, vals) = bc2_formats::dbx::numbers(raw).ok()?;
+    if size != 4 {
+        return None;
+    }
+    let mut out = Vec::with_capacity(vals.len());
+    for chunk in vals {
+        let bytes: [u8; 4] = chunk.try_into().ok()?;
+        out.push(f64::from(f32::from_be_bytes(bytes)));
+    }
+    Some(out)
+}
+
+fn dbx_sibling(xml_path: &str) -> Option<std::path::PathBuf> {
+    let p = std::path::Path::new(xml_path);
+    if p.extension().is_some_and(|e| e.eq_ignore_ascii_case("xml")) {
+        let cand = p.with_extension("dbx");
+        if cand.is_file() {
+            return Some(cand);
+        }
+    }
+    None
+}
+
+/// Read every instance's `Transform` (by lower-case `guid`) directly from the sibling `.dbx` (NAV-ROWGAP).
+fn dbx_transforms_by_guid(xml_path: &str) -> HashMap<String, Vec<f64>> {
+    let mut out = HashMap::new();
+    let Some(dp) = dbx_sibling(xml_path) else {
+        return out;
+    };
+    let Ok(bytes) = std::fs::read(&dp) else {
+        return out;
+    };
+    let Ok(tree) = bc2_formats::dbx::parse_tree(&bytes) else {
+        return out;
+    };
+    for root in tree.roots() {
+        for inst in root.children() {
+            if inst.tag() != "instance" {
+                continue;
+            }
+            let Some(guid) = inst.attr("guid") else {
+                continue;
+            };
+            for ch in inst.children() {
+                if ch.kind() == bc2_formats::dbx::NUMBERS && ch.attr("name") == Some("Transform") {
+                    if let Some(vals) = f32s_from_dbx_raw(ch.raw()) {
+                        out.insert(guid.to_ascii_lowercase(), vals);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Read `Transforms` array directly from a `*_HavokAsset.dbx` sibling (NAV-ROWGAP).
+fn dbx_group_transforms(xml_path: &str) -> Option<Vec<f64>> {
+    let dp = dbx_sibling(xml_path)?;
+    let bytes = std::fs::read(&dp).ok()?;
+    let tree = bc2_formats::dbx::parse_tree(&bytes).ok()?;
+    for root in tree.roots() {
+        for inst in root.children() {
+            for ch in inst.children() {
+                if ch.kind() == bc2_formats::dbx::NUMBERS && ch.attr("name") == Some("Transforms") {
+                    return f32s_from_dbx_raw(ch.raw());
+                }
+            }
+        }
+    }
+    None
+}
+
 /// `re.search(r'<complex name="Transform">([^<]*)</complex>', body)`'s values.
 pub fn transform(body: &str) -> PyResult<Option<Vec<f64>>> {
     const OPEN: &str = "<complex name=\"Transform\">";
@@ -329,10 +407,15 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
         }
     }
     let flag = |bp: &str| flag_at.get(bp).and_then(|&i| flags.get(i)).map(|x| x.1.clone());
-    let x = read_text_replace(&join(level_dir, &["dist", "levels", &format!("{level}.xml")])?)?;
+    let level_xml_path = join(level_dir, &["dist", "levels", &format!("{level}.xml")])?;
+    let x = read_text_replace(&level_xml_path)?;
+    let dbx_tr = dbx_transforms_by_guid(&level_xml_path);
     let mut objs = Vec::new();
-    for (_t, _g, body) in instances(&x, Some("Entity.ReferenceObjectData"))? {
-        let t = transform(body)?;
+    for (_t, g, body) in instances(&x, Some("Entity.ReferenceObjectData"))? {
+        let t = match dbx_tr.get(&g.to_ascii_lowercase()) {
+            Some(v) => Some(v.clone()),
+            None => transform(body)?,
+        };
         let r = field_ref(body, "ReferencedObject")?;
         if let (Some(m), Some(r)) = (t, r) {
             let bp = r.rsplit_once('/').map_or(r.as_str(), |x| x.0).to_lowercase();
@@ -349,10 +432,18 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
     let item = re(r#"<item ref="([^"]*)" />"#)?;
     for f in pyos::glob(&join(level_dir, &["dist", "levels", level, "*_HavokAsset.xml"])?)? {
         let text = read_text_utf8(&f)?;
-        let Some(trm) = trans.captures(&text) else {
-            continue;
+        let tr_floats: Vec<f64> = if let Some(v) = dbx_group_transforms(&f) {
+            v
+        } else {
+            let Some(trm) = trans.captures(&text) else {
+                continue;
+            };
+            trm.get(1)
+                .map_or("", |m| m.as_str())
+                .split('/')
+                .map(super::py_float)
+                .collect::<PyResult<Vec<f64>>>()?
         };
-        let tr: Vec<&str> = trm.get(1).map_or("", |m| m.as_str()).split('/').collect();
         let Some((_, after)) = text.split_once("<array name=\"Assets\">") else {
             return Err(Fail::Err(PyErr::new("IndexError", "list index out of range")));
         };
@@ -361,12 +452,10 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
             let a = c.get(1).map_or("", |m| m.as_str());
             let low = a.rsplit_once('/').map_or(a, |x| x.0).to_lowercase();
             let bp = low.strip_suffix("_havok").unwrap_or(&low).to_owned();
-            let m = tr
-                .get((i * 16).min(tr.len())..((i + 1) * 16).min(tr.len()))
+            let m = tr_floats
+                .get((i * 16).min(tr_floats.len())..((i + 1) * 16).min(tr_floats.len()))
                 .unwrap_or_default()
-                .iter()
-                .map(|v| super::py_float(v))
-                .collect::<PyResult<Vec<f64>>>()?;
+                .to_vec();
             groups.push(Obj {
                 group: Some(pyos::basename(&f)?),
                 flags: flag(&bp),
@@ -376,8 +465,12 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
         }
     }
     let mut spawns: Vec<Vec<f64>> = Vec::new();
-    for (_t, _g, body) in instances(&x, Some(".SoldierSpawnEntityData"))? {
-        if let Some(v) = transform(body)?
+    for (_t, g, body) in instances(&x, Some(".SoldierSpawnEntityData"))? {
+        let t = match dbx_tr.get(&g.to_ascii_lowercase()) {
+            Some(v) => Some(v.clone()),
+            None => transform(body)?,
+        };
+        if let Some(v) = t
             && far(&v)
         {
             spawns.push(v.get(12..15.min(v.len())).unwrap_or_default().to_vec());
@@ -515,4 +608,63 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         return Ok(1);
     }
     main(py, &args[0], &args[1], &args[2..])
+}
+
+#[cfg(test)]
+#[allow(clippy::expect_used)]
+mod tests {
+    use super::*;
+    use bc2_formats::dbx::{self, DbxFile, Element};
+
+    /// NAV-ROWGAP proof: positive denormal single `0x003BDCD2` in a binary `.dbx` `Transforms`
+    /// array decodes to its exact subnormal `f32` (~5.5e-39), never a misprinted > 1.5 rotation/scale.
+    #[test]
+    fn binary_dbx_decodes_positive_denormal_0x003bdcd2() {
+        let mut f = DbxFile::default();
+        let mut raw_vals = Vec::with_capacity(64);
+        let mat: [u32; 16] = [
+            1.0f32.to_bits(),
+            0x003B_DCD2,
+            0,
+            0,
+            0,
+            1.0f32.to_bits(),
+            0,
+            0,
+            0,
+            0,
+            1.0f32.to_bits(),
+            0,
+            10.0f32.to_bits(),
+            20.0f32.to_bits(),
+            30.0f32.to_bits(),
+            1.0f32.to_bits(),
+        ];
+        for bits in mat {
+            raw_vals.extend_from_slice(&bits.to_be_bytes());
+        }
+        let tr = Element::numbers(&mut f, "array", &[("name", "Transforms")], 4, &raw_vals);
+        let inst = Element::container(&mut f, "instance", &[("guid", "AA")], vec![tr]);
+        let part = Element::container(&mut f, "partition", &[], vec![inst]);
+        f.roots.push(part);
+        let bytes = dbx::write(&f).expect("write dbx");
+
+        let dir = std::env::temp_dir().join(format!("bc2-nav-rowgap-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let xml_path = dir.join("group_HavokAsset.xml");
+        let dbx_path = dir.join("group_HavokAsset.dbx");
+        std::fs::write(&dbx_path, &bytes).expect("write .dbx");
+
+        let got = dbx_group_transforms(&xml_path.to_string_lossy()).expect("read .dbx transforms");
+        assert_eq!(got.len(), 16);
+        assert_eq!(got[0], 1.0);
+        assert_eq!(got[1], f64::from(f32::from_bits(0x003B_DCD2)));
+        assert!(
+            got[1] > 0.0 && got[1] < 1e-30,
+            "denormal must stay subnormal, got {}",
+            got[1]
+        );
+        assert_eq!(got[12], 10.0);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
