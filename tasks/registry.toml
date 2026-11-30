@@ -4574,11 +4574,12 @@ source = "TR0; XB3D0 report D; memory console-menu-offline-ruling"
 id = "lv1"
 code = "LV1"
 title = "Host answers and command remaps for sign-in and presence (B28)"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific"]
 raised = "2026-11-28"
+done = "2026-11-30"
 parent = "lv0-lv4"
 depends = ["xbm2"]
 score = { d = 3, t = 2, h = 2.0 }
@@ -10774,11 +10775,12 @@ source = "TR0; ROADMAP Queued XBM1 - XBM7; KB plans/bfo-phase.md"
 id = "xbm2"
 code = "XBM2"
 title = "(= UI4) one command registry, one value registry, one event sender; era_ui off 0x753540"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific"]
 raised = "2026-11-28"
+done = "2026-11-30"
 parent = "xbm1-xbm7"
 depends = ["hk3", "xbm1"]
 score = { d = 4, t = 3, h = 3.5 }
@@ -10789,11 +10791,12 @@ source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 id = "xbm3"
 code = "XBM3"
 title = "The console services that keep state, per era"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific"]
 raised = "2026-11-28"
+done = "2026-11-30"
 parent = "xbm1-xbm7"
 depends = ["lv1", "xbm2"]
 score = { d = 3, t = 2, h = 5.0 }
