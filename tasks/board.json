@@ -16385,7 +16385,7 @@
 "category": "menus",
 "code": "XBM6",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "fix5",
@@ -16396,7 +16396,7 @@
 "xbm9"
 ],
 "id": "xbm6",
-"lane": "bfo",
+"lane": "done",
 "note": "menu/main/mainmenu_bc1 from the pristine Xbox bundle (movies through the XBM1 pass, no mouse code, the NaN loop guards), the name thunks, registration, the campaign flow (newSP / continueSP / querySavedGames), the Gunrack shell for GRK1-GRK3 Live steps: L2: BFBC1 root into sp and mp; a mission starts from New Game Offline proof: every movie gate-clean; no mouse injection; manifest checksums XBM6-0 trace: core 5 h; the cutscenes, persistence, briefing movies and the live run are separate tasks.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16459,13 +16459,13 @@
 "category": "menus",
 "code": "XBM6-LIVE",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "xbm6"
 ],
 "id": "xbm6-live",
-"lane": "bfo",
+"lane": "done",
 "note": "One live run covering the BFBC1 front end (user-approved run needed).",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16502,14 +16502,14 @@
 "category": "menus",
 "code": "XBM7",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "xbm2",
 "xbm5"
 ],
 "id": "xbm7",
-"lane": "bfo",
+"lane": "done",
 "note": "host translation of mouse and keys to pad events through 0xF82020 (A 0x12E, B 0x12F, D-pad 0x0E / 0x0F / 0x01 / 0x02), hover from the live display tree (MENU-RT-5); replaces the injected mouse listener Live steps: L-XBM7: every BF1943 / BFBC1 page reachable by keyboard and by mouse Offline proof: host tests of the key map; no movie bytes",
 "onRoadmap": false,
 "repo": "bfo",
