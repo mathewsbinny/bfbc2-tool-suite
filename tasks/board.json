@@ -6689,13 +6689,13 @@
 "category": "menus",
 "code": "LOC1",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "xbm9"
 ],
 "id": "loc1",
-"lane": "bfo",
+"lane": "done",
 "note": "find BF1943's LANGUAGE_*_NORMAL.BIN, list the keys the BF1943 movies use, append the missing ones to the era localisation (MENU-ED-10) Live steps: LX-B6 (with XBM5's fonts): no missing-key text on BF1943 pages New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: every key the movies use resolves (report)",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16354,7 +16354,7 @@
 "category": "menus",
 "code": "XBM5",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": true,
 "depends": [
 "fix5",
@@ -16365,7 +16365,7 @@
 "xbm9"
 ],
 "id": "xbm5",
-"lane": "bfo",
+"lane": "done",
 "note": "menu/main/mainmenu_bf1943 built from the pristine Xbox bundle (movies through the XBM1 pass, Xbox textures to ITexture, XMA to EA-XAS), the name thunks at the two UI +0xC3F20 sites 0x9294E0 / 0x9098B0, registration (bundleManifest + package.mft), fonts, the music / Coral Sea mappings, the hybrid's BFBC2 main_root / main_popups gone (first-wins conflict); the re-skin kept as a fallback Live steps: L5: the renamed bundle loads with no checksum fault; L6 / LX-B5: Coral Sea starts from its button; LX-B6: fonts render Offline proof: the staged bundle: every movie gate-clean, its texture / sound entries converted (counts), manifest checksums Decision needed: BF1943 ranks 26-50: reuse R025, author new insignia, or cap the display at 25 (PointSystemParams has 50, 25 insignia ship)",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16557,14 +16557,14 @@
 "category": "menus",
 "code": "XBM9",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "gm3",
 "xbm1"
 ],
 "id": "xbm9",
-"lane": "bfo",
+"lane": "done",
 "note": "first a static read of how the PC DBX reader treats unknown members; then the converter maps MenuConfigAsset (BF1943: empty IntroMovies, BackgroundMusic, AwardGrid; BFBC1: credits into CreditsData, music; Gunrack / LevelMovies / Tutorial fields to a host side table or dropped), HudConfigAsset, UIHudConfig, UINametag to the PC members; BFBC1's StaticText swap moved into the byte-order converter; the BFBC2 page movies dropped from the BFBC1 bundle; icons_data handed to MMAP1 Live steps: LX-B1: BF1943 exitIntroState arrives with no watchdog; LT-B4 / LX-B7: the converted configs load without a partition fault New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: converter output checked against the census and the PC schema (suite dbx tools); BF1943 menuConfig intro list empty",
 "onRoadmap": false,
 "repo": "bfo",
