@@ -11223,10 +11223,12 @@ source = "TR0; _rounds/xm0 REPORT"
 id = "xm5"
 code = "XM5"
 title = "A ledger, atomic writes and stages in xenolith, adopted by bfo's Setup"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "repos"
 raised = "2026-11-28"
+started = "2026-11-28"
+done = "2026-11-29"
 parent = "xm5-xm8"
 depends = ["xm3"]
 score = { d = 4, t = 4, h = 6.0 }

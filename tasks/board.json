@@ -17017,13 +17017,13 @@
 "category": "repos",
 "code": "XM5",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-29",
 "decided": false,
 "depends": [
 "xm3"
 ],
 "id": "xm5",
-"lane": "next",
+"lane": "done",
 "note": "XM5 of the XM5-XM8 family (split out 2026-11-28): the suite's ledger, atomic writes and stage runner become xenolith's, bfo adopts them (SETUP-G1's ledger builds on it).",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
