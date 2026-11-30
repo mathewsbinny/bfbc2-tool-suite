@@ -41,6 +41,10 @@ repository = "https://github.com/mathewsbinny/bfbc2-tool-suite"
 # Exact versions: a format reader's output must not change under a dependency update nobody chose.
 [workspace.dependencies]
 frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
+x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
+x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
+x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
+x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1", default-features = false }
 x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
 x360-xma = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
 bc2-formats = { path = "bc2-formats" }
