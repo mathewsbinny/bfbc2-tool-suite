@@ -16306,13 +16306,13 @@
 "category": "menus",
 "code": "XBM4",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "xbm2"
 ],
 "id": "xbm4",
-"lane": "bfo",
+"lane": "done",
 "note": "first LS0's remaining static items (0x5B / 0x5C call semantics, 0.3 h); setArray* / refreshArray / setArraySelection / popupRequest answered synchronously with activeArrayReady; on the PC list registry 0x919120 where it fits, else MakeArray 0xF7C610; every array the HUD reads answered; RC oracles for row shapes Live steps: L-XBM4: BFBC1 mapList and serverList pages fill; no EventManager hang Offline proof: host tests against DICE's own debug rows (main_nav 0x1B39C ...) as fixtures XBM34-0: 5 h.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16332,13 +16332,13 @@
 "category": "menus",
 "code": "XBM4B",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "xbm4"
 ],
 "id": "xbm4b",
-"lane": "bfo",
+"lane": "done",
 "note": "The start routes (XBM34-0 build plan) after XBM4; hours a placeholder until scoped.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16529,7 +16529,7 @@
 "category": "menus",
 "code": "XBM8",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-30",
 "decided": false,
 "depends": [
 "gm3",
@@ -16537,7 +16537,7 @@
 "xbm2"
 ],
 "id": "xbm8",
-"lane": "bfo",
+"lane": "done",
 "note": "HUD getter detour 0x777B30 (prologue 55 8B EC 83 E4 F0) and an event translator at the drain 0x918E50 (51 53 8B D9 89 5C 24 04) / senders 0x929A70 / 0x9299B0: kill feed (deathServer / deathLocal -> deathMessage + rows, clearDeathMessages), score events, top5Scores / topSquadScores / localScores / mySquadScores, damageLevels, vehWpns, rplWpns, actionState, autoinject, ammo crate, getGold, lmsShow, uMisUpdate / uMisFind, multiplayerMaps in the HUD, uAward reshape, popupRankup / hitA / infAmmo / vdd answers; the HUD setter guard at slot 0x142B7C8 for single-value minimapSize (case 0x61) Live steps: LT-B3 / LX-B3: kill feed and score events in a BFBC1 MP and a BF1943 Conquest round; LX-B4: scoreboard fills; LT-B2: igm_sp map screen open with no crash; LT-B7: rank-up popup with no crash New (XBM-T0): proposed by both halves, merged to one round covering both eras. Offline proof: host tests: each translated row against the movies' row schemas (decoded from hud_root / hud_root_cq); patch_sites_check",
 "onRoadmap": false,
 "repo": "bfo",
