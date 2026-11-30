@@ -41,6 +41,8 @@ repository = "https://github.com/mathewsbinny/bfbc2-tool-suite"
 # Exact versions: a format reader's output must not change under a dependency update nobody chose.
 [workspace.dependencies]
 frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
+x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
+x360-xma = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.1.1" }
 bc2-formats = { path = "bc2-formats" }
 bc2-scene = { path = "bc2-scene" }
 # without its xma feature (the LGPL decoder): bc2-cli and bc2-py ask for it (round XM2)

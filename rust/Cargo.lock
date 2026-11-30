@@ -665,7 +665,7 @@ version = "0.1.0"
 dependencies = [
  "proptest",
  "rayon",
- "thiserror 2.0.21",
+ "x360-xenos-shader",
 ]
 
 [[package]]
@@ -702,7 +702,7 @@ dependencies = [
 name = "bc2-xma"
 version = "0.1.0"
 dependencies = [
- "thiserror 2.0.21",
+ "x360-xma",
 ]
 
 [[package]]
@@ -4311,6 +4311,23 @@ name = "x11rb-protocol"
 version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ea6fc2961e4ef194dcbfe56bb845534d0dc8098940c7e5c012a258bfec6701bd"
+
+[[package]]
+name = "x360-xenos-shader"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.1.1#1cb1fa4747a1908f52de18dd9e9efcbfb07f7d6a"
+dependencies = [
+ "rayon",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "x360-xma"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.1.1#1cb1fa4747a1908f52de18dd9e9efcbfb07f7d6a"
+dependencies = [
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "xcursor"

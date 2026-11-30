@@ -1,6 +1,6 @@
 [package]
 name = "bc2-xma"
-description = "An XMA2 decoder: FFmpeg's WMA Pro / XMA2 decoder (libavcodec/wmaprodec.c) ported to Rust"
+description = "An XMA2 decoder: re-exports xenolith's x360-xma (FFmpeg libavcodec/wmaprodec.c port, round XM4)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,7 @@ publish.workspace = true
 repository.workspace = true
 
 [dependencies]
-thiserror.workspace = true
+x360-xma.workspace = true
 
 [lints]
 workspace = true
