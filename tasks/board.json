@@ -16940,13 +16940,13 @@
 "category": "repos",
 "code": "XM3C",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-11-29",
 "decided": false,
 "depends": [
 "xm3"
 ],
 "id": "xm3c",
-"lane": "next",
+"lane": "done",
 "note": "Diff each copy against bc2-formats, keep the suite's code, delete xenolith's, one family per commit; the APT BE-to-LE movie converter (apt::convert_bigf_be_to_le) checked against aptmodel's little-endian write on the BFBC1 / BF1943 menu movies before it is replaced.",
 "onRoadmap": true,
 "repo": "suite · xenolith",
