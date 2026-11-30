@@ -1,4 +1,4 @@
-r"""The parity tools' reports on the user's files (game tier; skipped without the Rising Sun workspace, the game copy
+r"""The parity tools' reports on the user's files (game tier; skipped without BF1943 in the data root, the game copy
 or bfbc2.exe): `bfbc2 dbxparity` (the field-by-field comparison and `--predict`) and `bfbc2 portparity`, run in an
 empty folder, must write the reports, the enum and model JSON and the console lines whose SHA-256 the retired Python
 command lines gave (dbxparity.py / portparity.py at 0434c22, recorded in parity_reports_golden.json on 2026-11-22;

@@ -172,7 +172,7 @@ def corpus(root: str, suite: str) -> tuple[list[tuple[str, str, str, int | None]
             if e.type.endswith('ShaderDatabase') and not e.deleted:
                 m = re.match(r'dx(\d+)', e.type.lower())
                 items.append(('bundle', b, e.name, int(m.group(1)) if m else None))
-    xenon = paths.sibling(paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon', env='BF1943_XENON', suite=suite)
+    xenon = paths.bf1943_xenon(suite)
     tool = paths.sibling(paths.BF1943_SUITE, 'bf1943-fbrb-tool', suite=suite)
     if os.path.isdir(os.path.join(xenon, 'levels')) and os.path.isfile(os.path.join(tool, 'fbrb1943.py')):
         paths.use_folder(tool)

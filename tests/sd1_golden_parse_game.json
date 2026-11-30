@@ -1,27 +1,27 @@
 {
-"../operation-rising-sun/work/extracted/dist/xenon/levels/coral_sea/reduced-level-00.fbrb:Levels/Coral_sea/Shaders/Single.res": [
+"<bf1943>/levels/coral_sea/reduced-level-00.fbrb:Levels/Coral_sea/Shaders/Single.res": [
 2333734,
-"095d4a451f2c54192dee",
+"94b29c4c26b79069ecd3",
 15
 ],
-"../operation-rising-sun/work/extracted/dist/xenon/levels/guadal_canal/reduced-level-00.fbrb:Levels/Guadal_Canal/Shaders/Single.res": [
+"<bf1943>/levels/guadal_canal/reduced-level-00.fbrb:Levels/Guadal_Canal/Shaders/Single.res": [
 3871864,
-"df7c88fd0b1465a6dc22",
+"90de9126f14a9fae7f45",
 15
 ],
-"../operation-rising-sun/work/extracted/dist/xenon/levels/iwo_jima_s/reduced-level-00.fbrb:Levels/Iwo_Jima_s/Shaders/Single.res": [
+"<bf1943>/levels/iwo_jima_s/reduced-level-00.fbrb:Levels/Iwo_Jima_s/Shaders/Single.res": [
 4358425,
-"c120d268e650aad7c9f1",
+"f5d33b1be3803c3e0c8b",
 15
 ],
-"../operation-rising-sun/work/extracted/dist/xenon/levels/wake_island_s/reduced-level-00.fbrb:Levels/Wake_island_s/Shaders/Single.res": [
+"<bf1943>/levels/wake_island_s/reduced-level-00.fbrb:Levels/Wake_island_s/Shaders/Single.res": [
 4019811,
-"0e902f4ada694a8425cf",
+"21e05643d266c523a71a",
 15
 ],
-"../operation-rising-sun/work/extracted/dist/xenon/levels/wake_island_tutorial/reduced-level-00.fbrb:Levels/Wake_island_tutorial/Shaders/Single.res": [
+"<bf1943>/levels/wake_island_tutorial/reduced-level-00.fbrb:Levels/Wake_island_tutorial/Shaders/Single.res": [
 3964783,
-"2cfa6a881974b2cab49d",
+"18255408048c24a7809e",
 15
 ],
 "game/Dist/win32/async/startup-00.fbrb:Scenes/UIBackground/shaders/dx10_single.res": [

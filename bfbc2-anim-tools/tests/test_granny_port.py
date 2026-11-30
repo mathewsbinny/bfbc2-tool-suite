@@ -11,7 +11,7 @@ With --game (game tier; each part skipped when its files are not on the PC):
   console readers unpack them into OPFOR's work\xbox, that has a PC twin of the same size in the game copy: the
   converted file has the PC file's DICE table and string table byte for byte, a correct Granny CRC, and every value
   of the PC file's object tree (Granny's unused Padding members aside);
-- Battlefield 1943's (the Rising Sun workspace next to the suite): its soldier animations converted with the bone
+- Battlefield 1943's (its extracted copy in the data root): its soldier animations converted with the bone
   map onto BFBC2's soldier equal BFBC2's own copy of the same animation for at least 31 of them (DICE edited or
   re-compressed the rest for BFBC2).
 
@@ -130,11 +130,11 @@ def xbox_corpus(check, root):
 
 
 def bf1943(check, root):
-    xenon = paths.sibling(paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon', env='BF1943_XENON', suite=SUITE)
+    xenon = paths.bf1943_xenon(SUITE)
     common = os.path.join(xenon, 'levels', 'levels-common-00.fbrb')
     fb = paths.sibling(paths.BF1943_SUITE, 'bf1943-fbrb-tool', suite=SUITE)
     if not os.path.isfile(common) or not os.path.isfile(os.path.join(fb, 'fbrb1943.py')):
-        print('SKIP Battlefield 1943: no extracted copy (Rising Sun workspace) or no BF1943 bundle reader')
+        print('SKIP Battlefield 1943: no extracted copy (the data root) or no BF1943 bundle reader')
         return
     paths.use_folder(fb)
     suite_paths.use('shader-tools', 'mesh-viewer')

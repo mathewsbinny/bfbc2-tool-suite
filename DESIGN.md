@@ -160,8 +160,8 @@ the quick tier.
 - **One path finder: `core/bfbc2core/paths.py`** (architecture step M1, `ARCHITECTURE_AUDIT.md` 4.4 and 8.3). It
   finds Project OPFOR BFBC2 (`find_opfor`: the given folder, `OPFOR_ROOT`, then `project-opfor-bfbc2` inside,
   beside or above the suite), its game copy and exe, the suite's built tools (`find_tool`) and the sibling projects
-  (`sibling`: bf1943-tool-suite, operation-rising-sun, with their environment variables). It raises
-  `GameCopyNotFound` / `ToolNotFound`.
+  (`sibling`: bf1943-tool-suite), the data root (`data_root`: `BFBC2_DATA`, the settings file's `data_root`,
+  `_data` beside the suite) and BF1943's data in it (`bf1943_xenon`). It raises `GameCopyNotFound` / `ToolNotFound`.
   - The nine older locators (`navkit.find_opfor`, `menucommon.find_opfor`, `shaderdb.find_opfor`,
     `convert.default_exe`, `crashreader.find_exe`, `detailed.opfor_root`, the bf1943import ones, `pipeline.Paths` /
     `level.load`) are thin wrappers over it. Each keeps its own search order, signature, exception type and message.

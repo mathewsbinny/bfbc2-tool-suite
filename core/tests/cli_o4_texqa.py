@@ -25,7 +25,10 @@ if SUITE not in sys.path:
     sys.path.insert(0, SUITE)
 import suite_paths  # noqa: E402
 
-Case = tuple[str, str, dict[str, Any], list[str], dict[str, str], bool]
+suite_paths.use('core')
+from bfbc2core import paths  # noqa: E402
+
+Case =tuple[str, str, dict[str, Any], list[str], dict[str, str], bool]
 Call = tuple[str, str, list[str], dict[str, Any], dict[str, str], bool]
 
 ENV = {'BFBC2_TEXQA_WORKERS': '2'}
@@ -520,7 +523,7 @@ def opfor_calls(opfor: str) -> list[Call]:
         # the folders texqa finds beside the suite, named (the replay's Python runs from a copy elsewhere)
         env = dict(ENV)
         projects = os.path.dirname(SUITE)
-        xenon = os.path.join(projects, 'operation-rising-sun', 'work', 'extracted', 'dist', 'xenon')
+        xenon = paths.bf1943_xenon(SUITE, quiet=True)
         fbrb1943 = os.path.join(projects, 'bf1943-tool-suite', 'bf1943-fbrb-tool')
         if os.path.isdir(xenon):
             env['BF1943_XENON'] = xenon

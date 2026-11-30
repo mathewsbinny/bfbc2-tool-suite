@@ -11,6 +11,7 @@
 //! | [`bundles`] | the bundle cache: reads of the same bundles made cheap, in the process and on disk |
 //! | [`data`] | the data architecture: the data root, its registry and resolver, the data doctor, plan and apply |
 //! | [`budget`] | the caches' budget: every cache's folder and cap, the pruning (one implementation) |
+//! | [`dataroot`] | the data root: the one folder of the suite's data outside the repositories (`BFBC2_DATA`) |
 //! | [`points`] | restart points kept on disk by content (the BF1943 source's payloads) |
 //! | [`meshindex`] | the index of a game copy's meshes and shaders |
 //! | [`sha256`] | SHA-256 (the ledger's file identities) |
@@ -26,6 +27,7 @@ pub use xenolith_ledger::{atomic, ledger, liveness, sha256};
 pub mod budget;
 pub mod bundles;
 pub mod data;
+pub mod dataroot;
 pub mod game;
 pub mod meshindex;
 pub mod points;

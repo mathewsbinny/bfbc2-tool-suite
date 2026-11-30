@@ -7,20 +7,25 @@ its game copy, the suite's built tools and the sibling projects.
 - the game executable (find_game_exe: the exe must exist; a relative OPFOR_ROOT stays relative);
 - the built tools (the suite's build before OPFOR's tools\, else ToolNotFound);
 - siblings: present, missing, overridden by their environment variable, in either order; sys.path not grown;
+- the data root (data_root): BFBC2_DATA, the settings file's data_root (bad files count as none), <projects>\_data;
+- BF1943's data (bf1943_xenon): BF1943_XENON, <data root>\extracted\bf1943\dist\xenon, the retired
+  operation-rising-sun folder while only it exists (one notice a process);
 - relative given folders and OPFOR_ROOT made absolute; a suite reached through a junction looks beside the junction
   (paths are never resolved);
-- the module imports with nothing but core\ on sys.path, and needs only os and sys.
+- the module imports with nothing but core\ on sys.path, and needs only os, sys and json.
 
   python core\tests\test_paths.py
 """
 import ast
+import io
+import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stderr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -31,7 +36,7 @@ import suite_paths  # noqa: E402
 suite_paths.use('core')
 from bfbc2core import errors, paths  # noqa: E402
 
-ENVS = (paths.OPFOR_ENV, 'BF1943_XENON', 'BF1943_SUITE_FBRB')
+ENVS = (paths.OPFOR_ENV, 'BF1943_XENON', 'BF1943_SUITE_FBRB', 'BFBC2_DATA', 'BFBC2_SETTINGS')
 
 
 def touch(p: str, data: bytes = b'') -> str:
@@ -104,6 +109,8 @@ def main(argv: list[str]) -> int:
     cwd = os.getcwd()
     tmp = os.path.realpath(tempfile.mkdtemp(prefix='core_paths_'))
     try:
+        settings = os.path.join(tmp, 'settings', 'settings.json')
+        os.environ['BFBC2_SETTINGS'] = settings                     # never the user's own settings file
         projects = os.path.join(tmp, 'Projects')
         suite = os.path.join(projects, 'bfbc2-tool-suite')
         os.makedirs(os.path.join(suite, 'core', 'bfbc2core'))
@@ -199,14 +206,61 @@ def main(argv: list[str]) -> int:
               'find_tool: the suite\'s own build first')
 
         # --- sibling projects -----------------------------------------------------------------------------------
-        xenon = os.path.join(projects, 'operation-rising-sun', 'work', 'extracted', 'dist', 'xenon')
-        args = (paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon')
-        check(paths.sibling(*args, env='BF1943_XENON', suite=suite) == xenon and not os.path.exists(xenon),
-              'sibling: the path beside the suite even when it is missing (default_source does not check)')
-        with env(BF1943_XENON=r'X:\somewhere'):
-            check(paths.sibling(*args, env='BF1943_XENON', suite=suite) == r'X:\somewhere',
+        proj = os.path.join(projects, 'some-project', 'a', 'b')
+        check(paths.sibling('some-project', 'a', 'b', env='SOME_PROJECT_DIR', suite=suite) == proj
+              and not os.path.exists(proj), 'sibling: the path beside the suite even when it is missing')
+        with env(SOME_PROJECT_DIR=r'X:\somewhere'):
+            check(paths.sibling('some-project', 'a', 'b', env='SOME_PROJECT_DIR', suite=suite) == r'X:\somewhere',
                   'sibling: the environment variable first, as it is')
-            check(paths.sibling(*args, suite=suite) == xenon, 'sibling without env= ignores the variable')
+            check(paths.sibling('some-project', 'a', 'b', suite=suite) == proj,
+                  'sibling without env= ignores the variable')
+
+        # --- the data root: BFBC2_DATA, the settings file's data_root, <projects>\_data ----------------------------
+        default_root = os.path.join(projects, '_data')
+        check(paths.settings_file() == settings, 'settings_file: BFBC2_SETTINGS first')
+        with env(BFBC2_SETTINGS=None, APPDATA=r'X:\roaming'):
+            check(paths.settings_file() == r'X:\roaming\bfbc2-tool-suite\settings.json',
+                  'settings_file: %APPDATA%\\bfbc2-tool-suite\\settings.json')
+        with env(BFBC2_SETTINGS=None, APPDATA=None):
+            check(paths.settings_file() is None, 'settings_file: None without APPDATA')
+        check(paths.data_root(suite) == default_root and not os.path.exists(default_root),
+              'data_root: <projects>\\_data without a settings file, even when it is missing')
+        set_root = os.path.join(tmp, 'my data')
+        for label, text in (('not JSON', b'{'), ('not an object', b'[1]'),
+                            ('another format', json.dumps({'format': 'other/1', 'data_root': set_root}).encode()),
+                            ('no format', json.dumps({'data_root': set_root}).encode()),
+                            ('data_root empty', json.dumps({'format': 'bfbc2-settings/1', 'data_root': ''}).encode()),
+                            ('data_root not a string', json.dumps({'format': 'bfbc2-settings/1', 'data_root': 5}).encode()),
+                            ('only the game folder', json.dumps({'format': 'bfbc2-settings/1',
+                                                                 'game_folder': r'D:\Games\BFBC2'}).encode())):
+            touch(settings, text)
+            check(paths.data_root(suite) == default_root, f'data_root: a settings file {label} counts as no setting')
+        touch(settings, json.dumps({'format': 'bfbc2-settings/1', 'game_folder': None, 'data_root': set_root}).encode())
+        check(paths.data_root(suite) == set_root, "data_root: the settings file's data_root")
+        with env(BFBC2_DATA=r'X:\data'):
+            check(paths.data_root(suite) == r'X:\data', 'data_root: BFBC2_DATA before the settings file, as it is')
+        with env(BFBC2_DATA=''):
+            check(paths.data_root(suite) == set_root, 'data_root: an empty BFBC2_DATA counts as unset')
+        os.remove(settings)
+
+        # --- BF1943's data: BF1943_XENON, <data root>\extracted\bf1943\dist\xenon; the retired operation-rising-sun
+        # folder only while it alone exists (round DP1's transition), with one notice a process
+        xenon = os.path.join(default_root, 'extracted', 'bf1943', 'dist', 'xenon')
+
+        def quiet_xenon(**kw: bool) -> tuple[str, str]:
+            buf = io.StringIO()
+            with redirect_stderr(buf):
+                got = paths.bf1943_xenon(suite, **kw)
+            return got, buf.getvalue()
+        check(quiet_xenon() == (xenon, ''), 'bf1943_xenon: in the data root even when it is missing',
+              repr(quiet_xenon()))
+        with env(BF1943_XENON=r'X:\somewhere'):
+            check(paths.bf1943_xenon(suite) == r'X:\somewhere', 'bf1943_xenon: BF1943_XENON first, as it is')
+        with env(BFBC2_DATA=r'X:\data'):
+            check(paths.bf1943_xenon(suite) == r'X:\data\extracted\bf1943\dist\xenon',
+                  'bf1943_xenon: under whichever data root')
+        os.makedirs(xenon)
+        check(quiet_xenon() == (xenon, ''), "bf1943_xenon: the data root's folder first once it exists")
         check(paths.find_sibling(paths.BF1943_SUITE, 'bf1943-fbrb-tool', marker='fbrb1943.py', env='BF1943_SUITE_FBRB',
                                  suite=suite) is None, 'find_sibling: None when the sibling is missing')
         fb_env = os.path.dirname(touch(os.path.join(tmp, 'fb-env', 'fbrb1943.py')))
@@ -256,7 +310,7 @@ def main(argv: list[str]) -> int:
         tree = ast.parse(open(paths.__file__, encoding='utf-8').read())
         mods = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         mods |= {n.module or '' for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
-        check(mods == {'os', 'sys'}, 'paths.py needs only os and sys', str(sorted(mods)))
+        check(mods == {'json', 'os', 'sys'}, 'paths.py needs only os, sys and json', str(sorted(mods)))
         check(same(paths.suite_root(), suite_paths.ROOT), 'suite_root() is suite_paths.ROOT')
     finally:
         os.chdir(cwd)

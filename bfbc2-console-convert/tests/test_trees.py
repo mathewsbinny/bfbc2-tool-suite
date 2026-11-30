@@ -2,7 +2,7 @@ r"""Triangle strips and tree mesh sets (mesh.strip_to_list, meshset TreeMeshSet)
 
 Quick (no game data): strip_to_list keeps a strip's winding (odd triangles reversed) and leaves out degenerate
 triangles; index_count reads a strip part's triangles + 2 indices.
-Game tier (the game, and Battlefield 1943 in the Rising Sun workspace for the last two):
+Game tier (the game, and Battlefield 1943 in the data root for the last two):
 - every one of BFBC2's PC TreeMeshSet resources reads and writes back byte-identical;
 - every Battlefield 1943 TreeMeshSet reads;
 - BF1943's palm (palmtree_01), converted: its bark top's strips (k = 5) become DICE's triangle list - the same

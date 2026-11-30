@@ -10,7 +10,7 @@ Without game data (quick tier):
 With --game (game tier; each part skipped when its files are not on the PC):
 - every AimAnimation of the game copy reads to its exact size, its rotations are unit quaternions and it writes
   back byte for byte;
-- every AimAnimation of Battlefield 1943 (the Rising Sun workspace next to the suite) reads to its exact size and
+- every AimAnimation of Battlefield 1943 (its extracted copy in the data root) reads to its exact size and
   converts onto BFBC2's soldier (bone names kept through the renumbering).
 
   python test_aimanim.py [--game]

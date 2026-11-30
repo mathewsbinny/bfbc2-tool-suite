@@ -6,7 +6,7 @@ r"""mesh.py's decode and console_layouts (game tier; each part skipped when its 
   tangents within the packing's precision (0.01), and the same UVs where the PC's are in a texture's range
   (|u|, |v| < 16; a few parts hold placeholder UVs, far out of range and different on each copy);
 - console_layouts: no name keeps a stray leading letter (every name starts with a top folder its run uses);
-- Battlefield 1943 (the Rising Sun workspace next to the suite): the Garand's and the Type 5's visible parts decode
+- Battlefield 1943 (its extracted copy in the data root): the Garand's and the Type 5's visible parts decode
   with BF1943's layouts - unit normals, UVs inside the texture, one bone per part from the part's palette.
 
   python test_mesh_decode.py
@@ -80,7 +80,7 @@ def bfbc2_xbox(check, opfor):
 
 
 def bf1943(check):
-    xenon = paths.sibling(paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon', env='BF1943_XENON', suite=SUITE)
+    xenon = paths.bf1943_xenon(SUITE)
     fb = paths.sibling(paths.BF1943_SUITE, 'bf1943-fbrb-tool', suite=SUITE)
     lvl = os.path.join(xenon, 'levels', 'guadal_canal', 'reduced-level-00.fbrb')
     if not os.path.isfile(lvl) or not os.path.isfile(os.path.join(fb, 'fbrb1943.py')):

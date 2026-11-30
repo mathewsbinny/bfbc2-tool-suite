@@ -65,17 +65,16 @@ pub struct Source {
     pub entries: HashMap<String, (usize, usize)>,
 }
 
-/// `bf1943import.default_source()`: `BF1943_XENON`, else Project Rising Sun's workspace beside the suite.
-pub fn default_source(suite: &str) -> String {
+/// `bf1943import.default_source()` (`paths.bf1943_xenon`): `BF1943_XENON`, else
+/// `<data root>\extracted\bf1943\dist\xenon` (`bc2_gamefs::dataroot`; DP1-rest retired the old fallback).
+pub fn default_source(suite: &str, _py: &mut crate::pyproc::Py) -> String {
     if let Ok(v) = std::env::var("BF1943_XENON")
         && !v.is_empty()
     {
         return v;
     }
-    bc2_pyrt::py::join(
-        &bc2_pyrt::py::dirname(suite),
-        &["operation-rising-sun", "work", "extracted", "dist", "xenon"],
-    )
+    let root = bc2_gamefs::dataroot::data_root(std::path::Path::new(suite));
+    bc2_pyrt::py::join(&root.to_string_lossy(), &bc2_gamefs::dataroot::BF1943_XENON)
 }
 
 /// `bf1943import.fbrb1943()`'s folder: beside the suite first, then `BF1943_SUITE_FBRB`; the reader's SHA-1 checked

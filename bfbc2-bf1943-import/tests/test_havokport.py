@@ -1,4 +1,4 @@
-r"""havokport.py on Battlefield 1943's physics (game tier; skipped without the Rising Sun workspace, the BF1943 suite or
+r"""havokport.py on Battlefield 1943's physics (game tier; skipped without BF1943 in the data root, the BF1943 suite or
 the game copy).
 
 - the oracle: BF1943's Kurogane physics, converted, equals BFBC2's own Kurogane object for object (62 objects paired

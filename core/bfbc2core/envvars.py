@@ -91,7 +91,10 @@ VARIABLES: dict[str, tuple[str, str]] = {
     'BFBC2_FBRBTOOL_EXE': ('paths', "an FbrbTool.exe to record answers from (the retired exe's tests)"),
     'BFBC2_SETTINGS': ('paths', "the suite's settings file (the game folder installs write into; default "
                                 "%APPDATA%\\bfbc2-tool-suite\\settings.json)"),
-    'BF1943_XENON': ('paths', "Battlefield 1943's extracted Xbox 360 data (default: beside the suite)"),
+    'BFBC2_DATA': ('paths', "the data root, the one folder of the suite's data outside the repositories (default: the "
+                            "settings file's data_root, else _data beside the suite)"),
+    'BF1943_XENON': ('paths', "Battlefield 1943's extracted Xbox 360 data (default: "
+                              "<data root>\\extracted\\bf1943\\dist\\xenon)"),
     'BF1943_SUITE_FBRB': ('paths', "the BF1943 tool suite's bundle reader folder (bf1943-fbrb-tool)"),
     'OPFOR_ROOT': ('paths', 'the Project OPFOR BFBC2 checkout (default: found beside or above the suite)'),
     'BFBC2_BFO_ROOT': ('paths', "the battlefield-opfor checkout spec/trace.py resolves `bfo:` citations in (its "

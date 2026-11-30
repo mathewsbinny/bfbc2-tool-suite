@@ -14,8 +14,9 @@ copy (nothing is shipped: the outputs stay in Project OPFOR BFBC2's work folder)
                                         each output (reads as a PC file; the same object tree as the source; the
                                         bone table renumbered onto BFBC2's soldier); exit code 1 on a failure
 
-<source>: the folder of BF1943's extracted Xbox 360 bundles (dist\xenon), default the Project Rising Sun workspace
-next to the suite (operation-rising-sun\work\extracted\dist\xenon) or BF1943_XENON. Read only.
+<source>: the folder of BF1943's extracted Xbox 360 bundles (dist\xenon), default BF1943_XENON, else
+<data root>\extracted\bf1943\dist\xenon (the data root: BFBC2_DATA, else the suite's settings, else _data next to
+the suite). Read only.
 
 What is converted (PLAN):
 - GrannyAnimation, DeltaAnimation: to little-endian (granny.to_pc). When every track is a soldier bone, DICE's
@@ -82,9 +83,10 @@ class Bf1943ImportError(Exception):
 
 
 def default_source():
-    """BF1943's extracted Xbox 360 bundles: BF1943_XENON when set (unchecked), else Project Rising Sun's workspace
-    beside the suite (operation-rising-sun\\work\\extracted\\dist\\xenon)."""
-    return paths.sibling(paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon', env='BF1943_XENON', suite=SUITE)
+    """BF1943's extracted Xbox 360 bundles: BF1943_XENON when set (unchecked), else <data root>\\extracted\\bf1943\\
+    dist\\xenon (until the data has moved, the retired operation-rising-sun\\work\\extracted\\dist\\xenon when only
+    that one exists, with a notice: paths.bf1943_xenon)."""
+    return paths.bf1943_xenon(SUITE)
 
 
 def fbrb1943():
