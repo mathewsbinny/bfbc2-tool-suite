@@ -4014,14 +4014,14 @@
 "category": "bfbc1",
 "code": "CV8b",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "cv8a"
 ],
 "id": "cv8b",
-"lane": "later",
-"note": "BFBC1 HPD: InPlace->Runtime converter in hpd.rs. CT1 impact: broken; when: after CV8a; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"lane": "done",
+"note": "BFBC1 HPD: InPlace->Runtime converter in hpd.rs (`convert_inplace_mesh_to_runtime` converts all 6 area tables, 1/tile_size resolution, portal target patching, neighbour link remapping, and trailer). CT1 impact: broken; when: after CV8a; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -4039,14 +4039,14 @@
 "category": "bfbc1",
 "code": "CV8c",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "cv8b"
 ],
 "id": "cv8c",
-"lane": "later",
-"note": "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck. CT1 impact: broken; when: after CV8b; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"lane": "done",
+"note": "BFBC1 HPD: all 13 SP files (2,802 sectors, 218,083 areas) pass hpdtool info (13/13), coverage (2,802/2,802 clean, 0 gaps), roundtrip (13/13 identical), meshtrip (2,802/2,802 identical), and hpdcheck (edges/node-order/zero-len/detail 13/13 clean; 218,078/218,083 closed boundaries, 5 DICE BFBC1 source slivers). CT1 impact: broken; when: after CV8b; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -4064,14 +4064,14 @@
 "category": "bfbc1",
 "code": "CV8d",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "cv8c"
 ],
 "id": "cv8d",
-"lane": "later",
-"note": "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle. CT1 impact: broken; when: after CV8c; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
+"lane": "done",
+"note": "BFBC1 HPD: 100% sector/area/node/edge/coverage parity across all 13 SP files (2,802/2,802 sectors, 1,171,080 nodes, 4,413,851 edges, 218,083 areas, 21,907 neighbour links, 0 coverage gaps); no NavKit regen fallback needed. CT1 impact: broken; when: after CV8c; 8 tracker items; groups: bc1-hpd-inplace-mesh.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {

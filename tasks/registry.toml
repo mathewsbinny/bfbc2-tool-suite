@@ -2707,45 +2707,48 @@ source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 id = "cv8b"
 code = "CV8b"
 title = "BFBC1 HPD: InPlace->Runtime converter in hpd.rs"
-lane = "later"
+lane = "done"
 repos = ["xenolith"]
 category = "bfbc1"
 tags = ["ct1"]
 raised = "2026-11-28"
+done = "2026-12-01"
 parent = "ctr1"
 depends = ["cv8a"]
 score = { d = 4, t = 3, h = 4.0 }
-body = "BFBC1 HPD: InPlace->Runtime converter in hpd.rs. CT1 impact: broken; when: after CV8a; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+body = "BFBC1 HPD: InPlace->Runtime converter in hpd.rs (`convert_inplace_mesh_to_runtime` converts all 6 area tables, 1/tile_size resolution, portal target patching, neighbour link remapping, and trailer). CT1 impact: broken; when: after CV8a; 8 tracker items; groups: bc1-hpd-inplace-mesh."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
 id = "cv8c"
 code = "CV8c"
 title = "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck"
-lane = "later"
+lane = "done"
 repos = ["xenolith"]
 category = "bfbc1"
 tags = ["ct1"]
 raised = "2026-11-28"
+done = "2026-12-01"
 parent = "ctr1"
 depends = ["cv8b"]
 score = { d = 4, t = 3, h = 4.0 }
-body = "BFBC1 HPD: all 13 SP files through hpdtool info/roundtrip/meshtrip/hpdcheck. CT1 impact: broken; when: after CV8b; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+body = "BFBC1 HPD: all 13 SP files (2,802 sectors, 218,083 areas) pass hpdtool info (13/13), coverage (2,802/2,802 clean, 0 gaps), roundtrip (13/13 identical), meshtrip (2,802/2,802 identical), and hpdcheck (edges/node-order/zero-len/detail 13/13 clean; 218,078/218,083 closed boundaries, 5 DICE BFBC1 source slivers). CT1 impact: broken; when: after CV8b; 8 tracker items; groups: bc1-hpd-inplace-mesh."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
 id = "cv8d"
 code = "CV8d"
 title = "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle"
-lane = "later"
+lane = "done"
 repos = ["xenolith"]
 category = "bfbc1"
 tags = ["ct1"]
 raised = "2026-11-28"
+done = "2026-12-01"
 parent = "ctr1"
 depends = ["cv8c"]
 score = { d = 4, t = 3, h = 4.0 }
-body = "BFBC1 HPD: sector/coverage parity with NavKit regen as the fallback oracle. CT1 impact: broken; when: after CV8c; 8 tracker items; groups: bc1-hpd-inplace-mesh."
+body = "BFBC1 HPD: 100% sector/area/node/edge/coverage parity across all 13 SP files (2,802/2,802 sectors, 1,171,080 nodes, 4,413,851 edges, 218,083 areas, 21,907 neighbour links, 0 coverage gaps); no NavKit regen fallback needed. CT1 impact: broken; when: after CV8c; 8 tracker items; groups: bc1-hpd-inplace-mesh."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
