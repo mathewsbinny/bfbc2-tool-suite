@@ -316,6 +316,109 @@ fn enum_cmds(merged: &Tree, linux: &Tree) -> R<EnumCmds> {
     Ok((cmds, alone))
 }
 
+/// `CV6`: builds the `old_console_slot -> new_linux_slot` map from `merged` and `linux`
+/// (`ReferenceObjectData.Enumeration`) so `DestructibleLocalPathfindingParts` (`ObjectEnumeration`)
+/// entries stay synchronized with the Linux cull-tree slots.
+#[must_use]
+pub fn dlpp_slot_map(merged_slots: &[(String, i64)], linux_slots: &[(String, i64)]) -> HashMap<i64, i64> {
+    let by_guid: HashMap<String, i64> = linux_slots
+        .iter()
+        .map(|(g, s)| (g.to_ascii_lowercase(), *s))
+        .collect();
+    let mut map = HashMap::new();
+    for (g, old_slot) in merged_slots {
+        if *old_slot != 0
+            && let Some(&new_slot) = by_guid.get(&g.to_ascii_lowercase())
+            && new_slot != 0
+            && new_slot != *old_slot
+        {
+            map.insert(*old_slot, new_slot);
+        }
+    }
+    map
+}
+
+/// `CV6`: remaps every `<field name="ObjectEnumeration">...</field>` inside
+/// `<array name="DestructibleLocalPathfindingParts">` using `slot_map`, returning `(new_xml, remapped_count)`.
+#[must_use]
+pub fn remap_dlpp_slots_xml(xml: &str, slot_map: &HashMap<i64, i64>) -> (String, usize) {
+    let start_tag = "<array name=\"DestructibleLocalPathfindingParts\">";
+    let Some(a_start) = xml.find(start_tag) else {
+        return (xml.to_owned(), 0);
+    };
+    let Some(rel_end) = xml[a_start..].find("</array>") else {
+        return (xml.to_owned(), 0);
+    };
+    let a_end = a_start + rel_end + "</array>".len();
+    let section = &xml[a_start..a_end];
+
+    let mut out_section = String::with_capacity(section.len());
+    let mut remapped = 0usize;
+    let open = "<field name=\"ObjectEnumeration\">";
+    let close = "</field>";
+    let mut cursor = 0usize;
+    while let Some(rel) = section[cursor..].find(open) {
+        let f_start = cursor + rel;
+        let val_start = f_start + open.len();
+        let Some(val_rel_end) = section[val_start..].find(close) else {
+            break;
+        };
+        let val_end = val_start + val_rel_end;
+        out_section.push_str(&section[cursor..val_start]);
+        let raw = section[val_start..val_end].trim();
+        if let Ok(old_v) = raw.parse::<i64>()
+            && let Some(&new_v) = slot_map.get(&old_v)
+        {
+            out_section.push_str(&new_v.to_string());
+            remapped += 1;
+        } else {
+            out_section.push_str(raw);
+        }
+        out_section.push_str(close);
+        cursor = val_end + close.len();
+    }
+    out_section.push_str(&section[cursor..]);
+
+    let mut full = String::with_capacity(xml.len());
+    full.push_str(&xml[..a_start]);
+    full.push_str(&out_section);
+    full.push_str(&xml[a_end..]);
+    (full, remapped)
+}
+
+/// `CV6` offline validator: returns the count of `DestructibleLocalPathfindingParts` entries
+/// whose `ObjectEnumeration` exists in `valid_slots` vs total entries.
+#[must_use]
+pub fn validate_dlpp_slots_xml(xml: &str, valid_slots: &HashSet<i64>) -> (usize, usize) {
+    let start_tag = "<array name=\"DestructibleLocalPathfindingParts\">";
+    let Some(a_start) = xml.find(start_tag) else {
+        return (0, 0);
+    };
+    let Some(rel_end) = xml[a_start..].find("</array>") else {
+        return (0, 0);
+    };
+    let section = &xml[a_start..a_start + rel_end];
+    let open = "<field name=\"ObjectEnumeration\">";
+    let close = "</field>";
+    let mut ok = 0usize;
+    let mut total = 0usize;
+    let mut cursor = 0usize;
+    while let Some(rel) = section[cursor..].find(open) {
+        let val_start = cursor + rel + open.len();
+        let Some(val_rel_end) = section[val_start..].find(close) else {
+            break;
+        };
+        if let Ok(v) = section[val_start..val_start + val_rel_end].trim().parse::<i64>() {
+            total += 1;
+            if valid_slots.contains(&v) {
+                ok += 1;
+            }
+        }
+        cursor = val_start + val_rel_end + close.len();
+    }
+    (ok, total)
+}
+
 /// Two floats as a sort of Python tuples compares them (no NaN reaches here: positions are finite).
 fn py_cmp(a: f64, b: f64) -> std::cmp::Ordering {
     a.partial_cmp(&b).unwrap_or(std::cmp::Ordering::Equal)
@@ -692,5 +795,28 @@ mod tests {
         assert_eq!(level_data(&inst).unwrap(), "L1");
         assert_eq!(objects(inst[0].2), ["T1", "NULL"]);
         assert_eq!(refs(inst[1].2), ["AB-12"]);
+    }
+
+    #[test]
+    fn cv6_remaps_and_validates_dlpp_slots_19_of_19() {
+        let merged_slots: Vec<(String, i64)> = (1..=19).map(|i| (format!("G-{i:02}"), 4000 + i)).collect();
+        let linux_slots: Vec<(String, i64)> = (1..=19).map(|i| (format!("g-{i:02}"), 5000 + i)).collect();
+        let map = dlpp_slot_map(&merged_slots, &linux_slots);
+        assert_eq!(map.len(), 19);
+
+        let mut xml = String::from("<array name=\"DestructibleLocalPathfindingParts\">\n");
+        for i in 1..=19 {
+            xml.push_str(&format!(
+                "\t<complex><complex name=\"Id\"><field name=\"ObjectEnumeration\">{}</field></complex></complex>\n",
+                4000 + i
+            ));
+        }
+        xml.push_str("</array>\n");
+
+        let valid: HashSet<i64> = (1..=19).map(|i| 5000 + i).collect();
+        assert_eq!(validate_dlpp_slots_xml(&xml, &valid), (0, 19));
+        let (remapped, n) = remap_dlpp_slots_xml(&xml, &map);
+        assert_eq!(n, 19);
+        assert_eq!(validate_dlpp_slots_xml(&remapped, &valid), (19, 19));
     }
 }
