@@ -195,15 +195,14 @@ fn areas_by_tile_and_bisected() {
 
 #[test]
 fn kynapse_tile_areas_height_span_and_four_connected() {
-    // 1. Gentle ramp: 0.3 m per step -> 5 columns span 1.2 m <= 0.75 * 1.7 (1.275 m) => 1 area;
-    //    6th column at 1.5 m exceeds 1.275 m => splits into a second area (0x011B2870).
+    // 1. Gentle single-layer ramp: Phase 1 (0x011B4050/0x011B2870) splits at 0.75 * EntityHeight, then Phase 2
+    //    (0x011B31C0) merges adjacent compatible patches with disjoint columns and no unwalkable seam back into 1 area.
     let ramp = Level::new(flat(6, 1, |i, _| (i as f64) * 0.3)).unwrap();
     let areas = ramp
         .build_areas_kynapse(0, 0, (0, 6), (0, 0), 10, 1, 1.7, Rule::Raw)
         .unwrap();
-    assert_eq!(areas.len(), 2, "ramp exceeding 0.75 * EntityHeight splits");
-    assert_eq!(areas[0].1.len(), 5);
-    assert_eq!(areas[1].1.len(), 1);
+    assert_eq!(areas.len(), 1, "Phase 2 (0x011B31C0) merges compatible ramp patches");
+    assert_eq!(areas[0].1.len(), 6);
 
     // 2. Diagonal-only touch stays separate (4-connected only, 0x011B2970).
     let diag = Level::new(flat(2, 2, |i, j| if i == j { 0.0 } else { 10.0 })).unwrap();

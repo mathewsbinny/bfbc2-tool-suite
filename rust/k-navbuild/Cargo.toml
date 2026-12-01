@@ -1,0 +1,18 @@
+[package]
+name = "k-navbuild"
+description = "End-to-end Rust reconstruction of Kynapse's CMapBuilder (0x011460F0) and Linker pipeline for BFBC2 .hpd path data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+bc2-formats.workspace = true
+bc2-navbuild.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

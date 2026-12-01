@@ -428,6 +428,7 @@ dependencies = [
  "bc2-tools",
  "embed-resource",
  "flate2",
+ "k-navbuild",
  "regex",
  "serde",
  "serde_json",
@@ -1787,6 +1788,16 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "k-navbuild"
+version = "0.1.0"
+dependencies = [
+ "bc2-formats",
+ "bc2-navbuild",
+ "rayon",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

@@ -34,6 +34,7 @@ bc2-menu.workspace = true
 bc2-scene.workspace = true
 # NavKit's apply edits (`navkit apply`) are bc2-navbuild's graphedit feature
 bc2-navbuild = { workspace = true, features = ["graphedit"] }
+k-navbuild.workspace = true
 # round O3: the archives of pruned logs (deflate and CRC-32, as zipfile writes them)
 flate2.workspace = true
 # round O3's cull group: culltree.py's model (bc2_levelwrite::culltool)

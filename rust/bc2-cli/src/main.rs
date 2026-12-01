@@ -111,6 +111,9 @@ mod assetview_cli;
 mod baseline_cli;
 // round DC1: private decompiled database tools (`bfbc2 decomp`)
 mod decomp_cli;
+// Standalone end-to-end Kynapse CMapBuilder + Linker pipeline (`bfbc2 knavbuild`)
+#[cfg(feature = "navtools")]
+mod knavbuild_cli;
 // round OR15: the users' doctor and the game-folder setting (IN1)
 mod doctor_cli;
 // round EX1: LevelDiff's command line (LevelDiff.exe retired)
@@ -413,6 +416,10 @@ fn main() -> ExitCode {
     }
     if first == "decomp" {
         return decomp_cli::main(rest);
+    }
+    #[cfg(feature = "navtools")]
+    if first == "knavbuild" {
+        return knavbuild_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "mods" {

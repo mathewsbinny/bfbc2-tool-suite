@@ -1646,10 +1646,7 @@ pub fn stage(
                     2.0 * cfg.y_offset,
                 ),
                 outline: crate::simplify::simplify_outline(
-                    &e.outline
-                        .iter()
-                        .map(|&(a, b)| (p3f(a), p3f(b)))
-                        .collect::<Vec<_>>(),
+                    &e.outline.iter().map(|&(a, b)| (p3f(a), p3f(b))).collect::<Vec<_>>(),
                     cfg.pitch,
                     2.0 * cfg.y_offset,
                 ),
@@ -1874,13 +1871,7 @@ pub fn detailed_seeds(a: &Stage, dset: &BTreeSet<(i64, i64)>, xoff: i64, zoff: i
 /// within `margin` m (2 normal pitches = 1.6 m) of any detailed sector's 4 edges, instead of every
 /// kept 0.8 m surface inside the sector (which seeded sealed 0.2 m pockets).
 #[must_use]
-pub fn detailed_perimeter_seeds(
-    a: &Stage,
-    dset: &BTreeSet<(i64, i64)>,
-    xoff: i64,
-    zoff: i64,
-    margin: f64,
-) -> Vec<P3> {
+pub fn detailed_perimeter_seeds(a: &Stage, dset: &BTreeSet<(i64, i64)>, xoff: i64, zoff: i64, margin: f64) -> Vec<P3> {
     let lv = &a.ground.level;
     let g = &a.ground.grid;
     let sec_size = 100.0;

@@ -40,9 +40,9 @@ use rayon::prelude::*;
 
 use thiserror::Error;
 
+pub mod airnav;
 #[cfg(feature = "graphedit")]
 pub mod apply;
-pub mod airnav;
 pub mod astar;
 pub mod botmeasure;
 pub mod boundary;
@@ -771,6 +771,11 @@ impl Level {
     /// # Errors
     /// [`NavError::Shape`] when `tile < 1` or `entity_height <= 0.0`.
     #[expect(clippy::too_many_arguments, reason = "matches build_areas plus entity_height")]
+    #[allow(
+        clippy::too_many_lines,
+        clippy::indexing_slicing,
+        reason = "kynapse area decomposition indexes valid layer/area indices"
+    )]
     pub fn build_areas_kynapse(
         &self,
         gi0: i64,
@@ -782,17 +787,23 @@ impl Level {
         entity_height: f64,
         rule: Rule,
     ) -> Result<Vec<Area>, NavError> {
+        struct KArea {
+            cells: Vec<Cell>,
+            y_min: f64,
+            y_max: f64,
+            above: Option<usize>,
+            below: Option<usize>,
+        }
+        type TileCols = std::collections::BTreeMap<(i64, i64), Vec<usize>>;
+
         if tile < 1 || entity_height <= 0.0 {
-            return Err(NavError::Shape(format!(
-                "tile {tile}, entity_height {entity_height}"
-            )));
+            return Err(NavError::Shape(format!("tile {tile}, entity_height {entity_height}")));
         }
         let max_span = 0.75 * entity_height;
         let min_sep = 0.9 * entity_height;
 
         // Bucket columns (i, j) -> sorted layer surface indices k (by y ascending) per tile.
-        let mut by_tile: std::collections::BTreeMap<(i64, i64), std::collections::BTreeMap<(i64, i64), Vec<usize>>> =
-            std::collections::BTreeMap::new();
+        let mut by_tile: std::collections::BTreeMap<(i64, i64), TileCols> = std::collections::BTreeMap::new();
         for j in window.0..window.1 {
             for i in window.0..window.1 {
                 let mut ks: Vec<usize> = self.surfaces(gi0 + i, gj0 + j).collect();
@@ -810,29 +821,16 @@ impl Level {
             }
         }
 
-        struct KArea {
-            cells: Vec<Cell>,
-            y_min: f64,
-            y_max: f64,
-            above: Option<usize>,
-            below: Option<usize>,
-        }
-
         let mut out = Vec::new();
         for (tkey, cols) in by_tile {
             let mut areas: Vec<KArea> = Vec::new();
-            let mut assigned: std::collections::BTreeMap<(i64, i64), Vec<usize>> =
-                std::collections::BTreeMap::new();
+            let mut assigned: std::collections::BTreeMap<(i64, i64), Vec<usize>> = std::collections::BTreeMap::new();
             let mut xs: Vec<i64> = cols.keys().map(|&(i, _)| i).collect();
             xs.sort_unstable();
             xs.dedup();
 
             for x in xs {
-                let mut queue: VecDeque<i64> = cols
-                    .keys()
-                    .filter(|&&(i, _)| i == x)
-                    .map(|&(_, j)| j)
-                    .collect();
+                let mut queue: VecDeque<i64> = cols.keys().filter(|&&(i, _)| i == x).map(|&(_, j)| j).collect();
                 while let Some(z) = queue.pop_front() {
                     if assigned.contains_key(&(x, z)) {
                         continue;
@@ -925,8 +923,139 @@ impl Level {
                     }
                 }
             }
-            for a in areas {
-                out.push((tkey, a.cells));
+            // Phase 2 (`FUN_011b31c0`, called at the end of `FUN_011b4050`): merge 4-connected compatible areas in the
+            // tile when they share no (x, z) column, respect above/below `0.9 * EntityHeight` clearance, and have no
+            // unwalkable shared side between them.
+            let n_areas = areas.len();
+            if n_areas > 1 {
+                let mut alive = vec![true; n_areas];
+                let mut parent: Vec<usize> = (0..n_areas).collect();
+                let mut area_cols: Vec<std::collections::BTreeSet<(i64, i64)>> = areas
+                    .iter()
+                    .map(|a| a.cells.iter().map(|&(x, z, _)| (x, z)).collect())
+                    .collect();
+                let mut walk_nbs: Vec<std::collections::BTreeSet<usize>> =
+                    vec![std::collections::BTreeSet::new(); n_areas];
+                let mut block_nbs: Vec<std::collections::BTreeSet<usize>> =
+                    vec![std::collections::BTreeSet::new(); n_areas];
+
+                // Build initial walkable (8-connected, matching NavKit's walkability flood) and unwalkable cardinal
+                // (`0x011B31C0` line 1966, 4-connected) area adjacency.
+                for (&(x, z), ks) in &cols {
+                    let a_ids = &assigned[&(x, z)];
+                    for (dx, dz) in [(1, 0), (0, 1), (1, 1), (1, -1)] {
+                        let nb = (x + dx, z + dz);
+                        let (Some(n_ks), Some(n_ids)) = (cols.get(&nb), assigned.get(&nb)) else {
+                            continue;
+                        };
+                        let cardinal = dx == 0 || dz == 0;
+                        for (p, &k) in ks.iter().enumerate() {
+                            let a = a_ids[p];
+                            for (q, &nk) in n_ks.iter().enumerate() {
+                                let b = n_ids[q];
+                                if a == b {
+                                    continue;
+                                }
+                                let fwd = self.neighbour(k, gi0 + x, gj0 + z, dx, dz, None, rule) == Some(nk);
+                                let rev =
+                                    self.neighbour(nk, gi0 + x + dx, gj0 + z + dz, -dx, -dz, None, rule) == Some(k);
+                                if fwd || rev {
+                                    walk_nbs[a].insert(b);
+                                    walk_nbs[b].insert(a);
+                                } else if cardinal && (self.y(k) - self.y(nk)).abs() >= 0.5 * entity_height {
+                                    // `0x011B31C0` (`this[0x596] == 0` default, line 2033): an unwalkable cardinal
+                                    // shared side only blocks merging when `|y_u - y_v| >= 0.5 * EntityHeight`.
+                                    block_nbs[a].insert(b);
+                                    block_nbs[b].insert(a);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                let find = |parent: &mut [usize], mut u: usize| -> usize {
+                    while parent[u] != u {
+                        parent[u] = parent[parent[u]];
+                        u = parent[u];
+                    }
+                    u
+                };
+
+                let mut changed = true;
+                while changed {
+                    changed = false;
+                    for a in 0..n_areas {
+                        if !alive[a] || walk_nbs[a].is_empty() {
+                            continue;
+                        }
+                        let cands: Vec<usize> = walk_nbs[a].iter().copied().collect();
+                        for b_raw in cands {
+                            let b = find(&mut parent, b_raw);
+                            if b == a || !alive[b] {
+                                continue;
+                            }
+                            if block_nbs[a].contains(&b) {
+                                continue;
+                            }
+                            // Enforce the per-column single-layer invariant (`area_cols` disjoint) rather than a
+                            // tile-wide global `above.y_min >= b.y_max + 0.9 * EntityHeight` check, so a single
+                            // 2-layer overhang/building on sloped terrain does not block merging uphill patches.
+                            let (small, large) = if area_cols[a].len() <= area_cols[b].len() {
+                                (&area_cols[a], &area_cols[b])
+                            } else {
+                                (&area_cols[b], &area_cols[a])
+                            };
+                            if small.iter().any(|c| large.contains(c)) {
+                                continue;
+                            }
+
+                            // Merge b into a.
+                            let b_cells = std::mem::take(&mut areas[b].cells);
+                            areas[a].cells.extend(b_cells);
+                            areas[a].y_min = areas[a].y_min.min(areas[b].y_min);
+                            areas[a].y_max = areas[a].y_max.max(areas[b].y_max);
+                            let b_cols = std::mem::take(&mut area_cols[b]);
+                            area_cols[a].extend(b_cols);
+
+                            let b_walk = std::mem::take(&mut walk_nbs[b]);
+                            for nb_raw in b_walk {
+                                let nb = find(&mut parent, nb_raw);
+                                if nb != a && alive[nb] {
+                                    walk_nbs[nb].remove(&b);
+                                    walk_nbs[nb].insert(a);
+                                    walk_nbs[a].insert(nb);
+                                }
+                            }
+                            walk_nbs[a].remove(&b);
+                            walk_nbs[a].remove(&a);
+
+                            let b_block = std::mem::take(&mut block_nbs[b]);
+                            for nb_raw in b_block {
+                                let nb = find(&mut parent, nb_raw);
+                                if nb != a && alive[nb] {
+                                    block_nbs[nb].remove(&b);
+                                    block_nbs[nb].insert(a);
+                                    block_nbs[a].insert(nb);
+                                }
+                            }
+                            block_nbs[a].remove(&b);
+                            block_nbs[a].remove(&a);
+
+                            alive[b] = false;
+                            parent[b] = a;
+                            changed = true;
+                        }
+                    }
+                }
+                for (i, a) in areas.into_iter().enumerate() {
+                    if alive[i] && !a.cells.is_empty() {
+                        out.push((tkey, a.cells));
+                    }
+                }
+            } else {
+                for a in areas {
+                    out.push((tkey, a.cells));
+                }
             }
         }
         Ok(out)
