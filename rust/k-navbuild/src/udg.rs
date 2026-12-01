@@ -106,7 +106,10 @@ pub const fn corner_mask_cleanup(mut mask: u8) -> u8 {
 /// Build Stage 1's per-sector UDG from `level` within `window`, tiled by `(start, tile, tiles)`, computing
 /// 8-bit reachability masks, applying `0x0114FE50` corner mask cleanup, and linking cardinal `nb4` pointers.
 #[must_use]
-#[expect(clippy::too_many_arguments, reason = "matches sector grid window + tiling parameters")]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "matches sector grid window + tiling parameters"
+)]
 pub fn build_udg(
     level: &Level,
     gi0: i64,

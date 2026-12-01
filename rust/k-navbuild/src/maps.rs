@@ -144,7 +144,12 @@ fn chain_and_simplify_outlines(
     }
     let world_segs: Vec<(Vec3, Vec3)> = segs
         .into_iter()
-        .map(|(u, v, y0, y1)| (half_to_world(u, y0, grid, gi0, gj0), half_to_world(v, y1, grid, gi0, gj0)))
+        .map(|(u, v, y0, y1)| {
+            (
+                half_to_world(u, y0, grid, gi0, gj0),
+                half_to_world(v, y1, grid, gi0, gj0),
+            )
+        })
         .collect();
     if over_simplify {
         return simplify::simplify_outline(&world_segs, grid.pitch, entity_height);
@@ -169,22 +174,14 @@ fn merge_collinear_runs<K: Ord + Copy>(segs: Vec<PortalSeg<K>>) -> Vec<PortalRun
             by_start.entry(u).or_default().push((v, y, cell));
             has_prev.insert(v);
         }
-        let mut starts: Vec<HalfPt> = by_start
-            .keys()
-            .filter(|p| !has_prev.contains(p))
-            .copied()
-            .collect();
+        let mut starts: Vec<HalfPt> = by_start.keys().filter(|p| !has_prev.contains(p)).copied().collect();
         starts.extend(by_start.keys().copied());
 
         for start in starts {
             loop {
-                let first = by_start.get_mut(&start).and_then(|v| {
-                    if v.is_empty() {
-                        None
-                    } else {
-                        Some(v.remove(0))
-                    }
-                });
+                let first = by_start
+                    .get_mut(&start)
+                    .and_then(|v| if v.is_empty() { None } else { Some(v.remove(0)) });
                 let Some((mut end, y0, cell0)) = first else {
                     break;
                 };
@@ -274,9 +271,7 @@ pub fn build_sector_mesh(
                 }
             }
             let corner_y = |pt: HalfPt, fallback: f64| -> f64 {
-                corner_y_sum
-                    .get(&pt)
-                    .map_or(fallback, |&(sum, cnt)| sum / cnt as f64)
+                corner_y_sum.get(&pt).map_or(fallback, |&(sum, cnt)| sum / cnt as f64)
             };
 
             let mut outline_segs: Vec<(HalfPt, HalfPt, f64, f64)> = Vec::new();
@@ -304,8 +299,9 @@ pub fn build_sector_mesh(
                                 half_to_world(v, corner_y(v, y), grid, gi0, gj0),
                             ));
                         }
-                        // Track steepest interior slope for `F` detail cells (`0x011B14C0`, non-terrain ramps/stairs).
-                        if !level.terrain(k) && dy.abs() > 0.35 * grid.pitch {
+                        // Track steepest interior step for `F` detail cells (`0x011B14C0`): normal-pitch sectors only
+                        // (matching DICE's `detail_in_detailed = false`), non-terrain real stair/step drops (0.25..0.65 m).
+                        if grid.pitch > 0.4 && !level.terrain(k) && dy.abs() >= 0.25 && dy.abs() <= 0.65 {
                             let mag = dy.abs();
                             if steep_dir.is_none_or(|(_, _, best)| mag > best) {
                                 let sign = if dy < 0.0 { 1.0 } else { -1.0 };
@@ -332,10 +328,34 @@ pub fn build_sector_mesh(
                     }
                 }
                 if let Some((sdx, sdz, _)) = steep_dir {
-                    let c0 = half_to_world((2 * x - 1, 2 * z - 1), corner_y((2 * x - 1, 2 * z - 1), y), grid, gi0, gj0);
-                    let c1 = half_to_world((2 * x + 1, 2 * z - 1), corner_y((2 * x + 1, 2 * z - 1), y), grid, gi0, gj0);
-                    let c2 = half_to_world((2 * x + 1, 2 * z + 1), corner_y((2 * x + 1, 2 * z + 1), y), grid, gi0, gj0);
-                    let c3 = half_to_world((2 * x - 1, 2 * z + 1), corner_y((2 * x - 1, 2 * z + 1), y), grid, gi0, gj0);
+                    let c0 = half_to_world(
+                        (2 * x - 1, 2 * z - 1),
+                        corner_y((2 * x - 1, 2 * z - 1), y),
+                        grid,
+                        gi0,
+                        gj0,
+                    );
+                    let c1 = half_to_world(
+                        (2 * x + 1, 2 * z - 1),
+                        corner_y((2 * x + 1, 2 * z - 1), y),
+                        grid,
+                        gi0,
+                        gj0,
+                    );
+                    let c2 = half_to_world(
+                        (2 * x + 1, 2 * z + 1),
+                        corner_y((2 * x + 1, 2 * z + 1), y),
+                        grid,
+                        gi0,
+                        gj0,
+                    );
+                    let c3 = half_to_world(
+                        (2 * x - 1, 2 * z + 1),
+                        corner_y((2 * x - 1, 2 * z + 1), y),
+                        grid,
+                        gi0,
+                        gj0,
+                    );
                     f_cells.push(MeshCell {
                         direction: [sdx as f32, 0.0, sdz as f32],
                         points: vec![c0, c1, c2, c3, c0],
@@ -416,14 +436,8 @@ pub fn build_sector_mesh(
                     chains
                 }
             };
-            let outline = chain_and_simplify_outlines(
-                outline_segs,
-                grid,
-                gi0,
-                gj0,
-                cfg.entity_height,
-                cfg.over_simplify,
-            );
+            let outline =
+                chain_and_simplify_outlines(outline_segs, grid, gi0, gj0, cfg.entity_height, cfg.over_simplify);
             let layer = per_tile_layer.entry(a.tile).or_insert(0);
             let layer_id = *layer;
             *layer += 1;

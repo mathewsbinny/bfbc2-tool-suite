@@ -49,14 +49,7 @@ fn uf_find(parent: &mut [usize], mut u: usize) -> usize {
     clippy::too_many_lines,
     reason = "faithfully mirrors 0x011B4050 Phase 1 and 0x011B31C0 Phase 2 in sequence"
 )]
-fn partition_tile(
-    tile: &UdgTile,
-    level: &Level,
-    gi0: i64,
-    gj0: i64,
-    cfg: &KynapseConfig,
-    rule: Rule,
-) -> Vec<KaimMap> {
+fn partition_tile(tile: &UdgTile, level: &Level, gi0: i64, gj0: i64, cfg: &KynapseConfig, rule: Rule) -> Vec<KaimMap> {
     let max_span = 0.75 * cfg.entity_height;
     let min_sep = 0.9 * cfg.entity_height;
     let seam_dy = 0.5 * cfg.entity_height;
@@ -70,12 +63,7 @@ fn partition_tile(
 
     // Phase 1 (`0x011B4050` + `0x011B2970` + `0x011B2870`): 4-connected scan over columns `(x, z)`.
     for x in xs {
-        let mut queue: VecDeque<i64> = tile
-            .columns
-            .keys()
-            .filter(|&&(i, _)| i == x)
-            .map(|&(_, j)| j)
-            .collect();
+        let mut queue: VecDeque<i64> = tile.columns.keys().filter(|&&(i, _)| i == x).map(|&(_, j)| j).collect();
         while let Some(z) = queue.pop_front() {
             if assigned.contains_key(&(x, z)) {
                 continue;
@@ -223,9 +211,8 @@ fn partition_tile(
                         continue;
                     }
                     let fwd = level.neighbour(v.surface, gi0 + x, gj0 + z, dx, dz, None, rule) == Some(nv.surface);
-                    let rev =
-                        level.neighbour(nv.surface, gi0 + x + dx, gj0 + z + dz, -dx, -dz, None, rule)
-                            == Some(v.surface);
+                    let rev = level.neighbour(nv.surface, gi0 + x + dx, gj0 + z + dz, -dx, -dz, None, rule)
+                        == Some(v.surface);
                     // Enforce `0x0114FE50` cleaned diagonal mask on diagonal steps.
                     let diag_ok = if cardinal {
                         true
@@ -277,9 +264,7 @@ fn partition_tile(
             if !alive.get(a).copied().unwrap_or(false) {
                 continue;
             }
-            let cands: Vec<usize> = walk_nbs
-                .get(a)
-                .map_or_default(|s| s.iter().copied().collect());
+            let cands: Vec<usize> = walk_nbs.get(a).map_or_default(|s| s.iter().copied().collect());
             for b_raw in cands {
                 let b = uf_find(&mut parent, b_raw);
                 if b == a || !alive.get(b).copied().unwrap_or(false) {

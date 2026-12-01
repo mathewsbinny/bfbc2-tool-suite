@@ -119,17 +119,24 @@ fn nearest_surface_at(level: &Level, grid: &GridInfo, pos: [f64; 3], y_offset: f
     best.map(|(k, _)| (gi, gj, k))
 }
 
-/// Straight-line walkability check with optional `EdgeRadius` midpoint clearance (`0x01351F80`) on detailed grids.
+/// Straight-line walkability check: uses `Rule::Slope` on open ground, and allows `Rule::Terrain` on short
+/// edges (`<= 4.5 m`) so steep staircases and stepped building doorways stay connected.
 fn edge_walkable(
     level: &Level,
     a: (i64, i64, usize),
     b: (i64, i64, usize),
+    dist: f64,
     empty_blocked: &HashSet<(usize, usize)>,
     check_radius: bool,
 ) -> bool {
-    if !level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, Rule::Slope)
-        || !level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, Rule::Slope)
-    {
+    let slope_ok = level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, Rule::Slope)
+        && level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, Rule::Slope);
+    if !slope_ok {
+        if dist <= 4.5 {
+            let terrain_ok = level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, Rule::Terrain)
+                && level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, Rule::Terrain);
+            return terrain_ok;
+        }
         return false;
     }
     if check_radius {
@@ -189,31 +196,27 @@ pub fn build_sector_graph(
     let mut prop_grid: BTreeMap<(i64, i64), Vec<usize>> = BTreeMap::new();
     let cell_key = |x: f64, z: f64, step: f64| -> (i64, i64) { ((x / step).floor() as i64, (z / step).floor() as i64) };
 
-    let has_nearby = |pg: &BTreeMap<(i64, i64), Vec<usize>>,
-                      ns: &[RouteNode],
-                      pos: [f64; 3],
-                      r_xz: f64,
-                      r_y: f64|
-     -> bool {
-        let (cx, cz) = cell_key(pos[0], pos[2], prop_cell);
-        let r2 = r_xz * r_xz;
-        for dx in -1..=1 {
-            for dz in -1..=1 {
-                if let Some(bucket) = pg.get(&(cx + dx, cz + dz)) {
-                    for &idx in bucket {
-                        if let Some(n) = ns.get(idx) {
-                            let ddx = n.pos[0] - pos[0];
-                            let ddz = n.pos[2] - pos[2];
-                            if ddx * ddx + ddz * ddz < r2 && (n.pos[1] - pos[1]).abs() < r_y {
-                                return true;
+    let has_nearby =
+        |pg: &BTreeMap<(i64, i64), Vec<usize>>, ns: &[RouteNode], pos: [f64; 3], r_xz: f64, r_y: f64| -> bool {
+            let (cx, cz) = cell_key(pos[0], pos[2], prop_cell);
+            let r2 = r_xz * r_xz;
+            for dx in -1..=1 {
+                for dz in -1..=1 {
+                    if let Some(bucket) = pg.get(&(cx + dx, cz + dz)) {
+                        for &idx in bucket {
+                            if let Some(n) = ns.get(idx) {
+                                let ddx = n.pos[0] - pos[0];
+                                let ddz = n.pos[2] - pos[2];
+                                if ddx * ddx + ddz * ddz < r2 && (n.pos[1] - pos[1]).abs() < r_y {
+                                    return true;
+                                }
                             }
                         }
                     }
                 }
             }
-        }
-        false
-    };
+            false
+        };
 
     let push_node = |nodes: &mut Vec<RouteNode>,
                      node_cells: &mut Vec<(i64, i64, usize)>,
@@ -237,14 +240,14 @@ pub fn build_sector_graph(
         idx
     };
 
-    // 1. Border portal seeds (locked, global bit-31 IDs shared across adjacent sectors).
+    // 1. Border portal seeds (locked, global bit-31 IDs shared across adjacent sectors, spaced >= 1.0 m).
     let mut bfs_seeds: VecDeque<(i64, i64, usize)> = VecDeque::new();
     for bs in &smap.border_seeds {
         let bid = border_node_id(bs.pos);
         if !seen_border_ids.insert(bid) {
             continue;
         }
-        if has_nearby(&prop_grid, &nodes, bs.pos, 0.5, 0.8) {
+        if has_nearby(&prop_grid, &nodes, bs.pos, cfg.dist_density_min, 0.9) {
             continue;
         }
         let gcell = (gi0 + bs.cell.0, gj0 + bs.cell.1, bs.cell.2);
@@ -262,22 +265,79 @@ pub fn build_sector_graph(
         bfs_seeds.push_back(gcell);
     }
 
-    // 2. Anchor & AI order seeds inside this sector (locked so RGG collapse preserves them).
+    // 1b. Internal portal midpoint seeds (width <= 6.0 m: doorways, stairs, chokepoints).
+    for ma in &smap.mesh.areas {
+        for p in &ma.portals {
+            let p0 = [f64::from(p.p0[0]), f64::from(p.p0[1]), f64::from(p.p0[2])];
+            let p1 = [f64::from(p.p1[0]), f64::from(p.p1[1]), f64::from(p.p1[2])];
+            if dist3(p0, p1) > 6.0 {
+                continue;
+            }
+            let mid = [
+                f64::midpoint(p0[0], p1[0]),
+                f64::midpoint(p0[1], p1[1]),
+                f64::midpoint(p0[2], p1[2]),
+            ];
+            if has_nearby(&prop_grid, &nodes, mid, 1.2, 1.0) {
+                continue;
+            }
+            if let Some((gi, gj, k)) = nearest_surface_at(level, grid, mid, y_off) {
+                let pos = [
+                    grid.min_x + gi as f64 * grid.pitch,
+                    level.y(k) + y_off,
+                    grid.min_z + gj as f64 * grid.pitch,
+                ];
+                let id = *next_id;
+                *next_id = next_id.wrapping_add(1).max(1);
+                push_node(
+                    &mut nodes,
+                    &mut node_cells,
+                    &mut locked,
+                    &mut terrain_ids,
+                    &mut prop_grid,
+                    id,
+                    pos,
+                    (gi, gj, k),
+                    false,
+                );
+                bfs_seeds.push_back((gi, gj, k));
+            }
+        }
+    }
+
+    // 2. Anchor & AI order seeds inside this sector (search +-1.5 m XZ so cover-adjacent orders snap cleanly).
+    let snap_r = (1.5 / grid.pitch).ceil() as i64;
     let mut snap_seed = |pt: [f64; 3], is_order: bool| {
-        if pt[0] < ox - 1.0 || pt[0] > ox + cfg.sector_size + 1.0 || pt[2] < oz - 1.0 || pt[2] > oz + cfg.sector_size + 1.0
+        if pt[0] < ox - 1.5
+            || pt[0] > ox + cfg.sector_size + 1.5
+            || pt[2] < oz - 1.5
+            || pt[2] > oz + cfg.sector_size + 1.5
         {
             return;
         }
-        let gi = ((pt[0] - grid.min_x) / grid.pitch).round() as i64;
-        let gj = ((pt[2] - grid.min_z) / grid.pitch).round() as i64;
-        let mut best: Option<(usize, f64)> = None;
-        for k in level.surfaces(gi, gj) {
-            let dy = (level.y(k) - pt[1]).abs();
-            if dy <= 1.5 && best.is_none_or(|(_, bd)| dy < bd) {
-                best = Some((k, dy));
+        let center_x = ((pt[0] - grid.min_x) / grid.pitch).round() as i64;
+        let center_z = ((pt[2] - grid.min_z) / grid.pitch).round() as i64;
+        let mut best: Option<(i64, i64, usize, f64)> = None;
+        for dgi in -snap_r..=snap_r {
+            for dgj in -snap_r..=snap_r {
+                let gi = center_x + dgi;
+                let gj = center_z + dgj;
+                let dxz = ((dgi * dgi + dgj * dgj) as f64).sqrt() * grid.pitch;
+                if dxz > 1.5 {
+                    continue;
+                }
+                for k in level.surfaces(gi, gj) {
+                    let dy = (level.y(k) - pt[1]).abs();
+                    if dy <= 2.0 {
+                        let score = dxz + dy;
+                        if best.is_none_or(|(_, _, _, bd)| score < bd) {
+                            best = Some((gi, gj, k, score));
+                        }
+                    }
+                }
             }
         }
-        if let Some((k, _)) = best {
+        if let Some((gi, gj, k, _)) = best {
             let pos = [
                 grid.min_x + gi as f64 * grid.pitch,
                 level.y(k) + y_off,
@@ -311,19 +371,12 @@ pub fn build_sector_graph(
         snap_seed(anc, false);
     }
 
-    // 3. Seed-outward BFS propagation (`0x0115D520`) in 8 probe directions at `DistPropagation` steps.
-    let step_cells = (cfg.dist_propagation / grid.pitch).round().max(1.0) as i64;
+    // 3. Seed-outward BFS propagation (`0x0115D520`) in 8 probe directions at `DistPropagation` (2.0 m) steps
+    //    so narrow corridors, doorways, and stairs are densely captured before `0x0115B3C0` collapse.
+    let prop_step = cfg.dist_propagation.max(0.5);
+    let step_cells = (prop_step / grid.pitch).round().max(1.0) as i64;
     let empty_blocked: HashSet<(usize, usize)> = HashSet::new();
-    let probe_dirs: [(i64, i64); 8] = [
-        (1, 0),
-        (-1, 0),
-        (0, 1),
-        (0, -1),
-        (1, 1),
-        (-1, 1),
-        (1, -1),
-        (-1, -1),
-    ];
+    let probe_dirs: [(i64, i64); 8] = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)];
     let mut visited_prop: HashSet<(i64, i64)> = HashSet::new();
     let limit_x = gi0 + (cfg.sector_size / grid.pitch).round() as i64 + 1;
     let limit_z = gj0 + (cfg.sector_size / grid.pitch).round() as i64 + 1;
@@ -358,7 +411,7 @@ pub fn build_sector_graph(
                 level.y(nk) + y_off,
                 grid.min_z + ngj as f64 * grid.pitch,
             ];
-            if !has_nearby(&prop_grid, &nodes, pos, cfg.dist_propagation, 1.2) {
+            if !has_nearby(&prop_grid, &nodes, pos, prop_step, 1.2) {
                 let id = *next_id;
                 *next_id = next_id.wrapping_add(1).max(1);
                 push_node(
@@ -377,7 +430,7 @@ pub fn build_sector_graph(
         }
     }
 
-    // Coverage fill: any remaining area cell farther than `DistPropagation` from existing nodes gets seeded.
+    // Coverage fill: any remaining area cell farther than `DistDensityMax` (4.0 m) from existing nodes gets seeded.
     for area in &smap.areas {
         for &(x, z, k) in &area.cells {
             let gi = gi0 + x;
@@ -387,7 +440,7 @@ pub fn build_sector_graph(
                 level.y(k) + y_off,
                 grid.min_z + gj as f64 * grid.pitch,
             ];
-            if !has_nearby(&prop_grid, &nodes, pos, cfg.dist_propagation, 1.2) {
+            if !has_nearby(&prop_grid, &nodes, pos, prop_step, 1.2) {
                 let id = *next_id;
                 *next_id = next_id.wrapping_add(1).max(1);
                 push_node(
@@ -446,11 +499,50 @@ pub fn build_sector_graph(
                     let Some(&cb) = node_cells.get(b) else {
                         continue;
                     };
-                    if edge_walkable(level, ca, cb, &empty_blocked, false) {
+                    if edge_walkable(level, ca, cb, d, &empty_blocked, false) {
                         cand_edges.push((d, a, b));
                     }
                 }
             }
+        }
+    }
+
+    // Ensure locked anchor / AI order nodes with 0 dense edges still connect to their nearest walkable neighbour
+    // within 3.0 m (handles cover-adjacent order positions tucked against walls).
+    let mut has_edge = vec![false; nodes.len()];
+    for &(_, a, b) in &cand_edges {
+        if let Some(slot) = has_edge.get_mut(a) {
+            *slot = true;
+        }
+        if let Some(slot) = has_edge.get_mut(b) {
+            *slot = true;
+        }
+    }
+    for (a, na) in nodes.iter().enumerate() {
+        if !locked.get(a).copied().unwrap_or(false) || has_edge.get(a).copied().unwrap_or(false) {
+            continue;
+        }
+        let (cx, cz) = cell_key(na.pos[0], na.pos[2], edge_cell);
+        let mut best: Option<(usize, f64)> = None;
+        for dx in -1..=1 {
+            for dz in -1..=1 {
+                if let Some(bucket) = edge_grid.get(&(cx + dx, cz + dz)) {
+                    for &b in bucket {
+                        if b == a {
+                            continue;
+                        }
+                        if let Some(nb) = nodes.get(b) {
+                            let d = dist3(na.pos, nb.pos);
+                            if d > 1e-3 && d <= 3.0 && (na.pos[1] - nb.pos[1]).abs() <= 1.8 && best.is_none_or(|(_, bd)| d < bd) {
+                                best = Some((b, d));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if let Some((b, d)) = best {
+            cand_edges.push((d, a.min(b), a.max(b)));
         }
     }
 
@@ -472,9 +564,9 @@ pub fn build_sector_graph(
         }
 
         let stages: [(u8, f64, usize, bool); 3] = [
-            (0, 2.5, 4, false),
-            (1, cfg.dist_density_max.min(4.0), 6, true),
-            (2, (cfg.dist_edge_max * 0.6).max(cfg.dist_density_max), 6, false),
+            (0, 3.0, 4, false),
+            (1, cfg.dist_density_max.max(4.5), 6, true),
+            (2, (cfg.dist_edge_max * 0.6).max(cfg.dist_density_max), 8, false),
         ];
 
         for (state, limit, max_passes, use_lock_and_reroute) in stages {
@@ -586,7 +678,16 @@ pub fn build_sector_graph(
                             ok = false;
                             break;
                         }
-                        if d_mw <= max_d && edge_walkable(level, (gim, gjm, km), cw, &empty_blocked, check_radius) {
+                        if d_mw <= max_d
+                            && edge_walkable(
+                                level,
+                                (gim, gjm, km),
+                                cw,
+                                d_mw,
+                                &empty_blocked,
+                                state < 2 && check_radius,
+                            )
+                        {
                             keep_nbs.push(w);
                         } else if use_lock_and_reroute {
                             // State 1 rerouting: check if `w` can route to another neighbour of `a`/`b` within `max_d`.
@@ -599,7 +700,7 @@ pub fn build_sector_graph(
                                     let d_alt = dist3(nw.pos, nalt.pos);
                                     if d_alt > 1e-3
                                         && d_alt <= max_d
-                                        && edge_walkable(level, cw, calt, &empty_blocked, false)
+                                        && edge_walkable(level, cw, calt, d_alt, &empty_blocked, false)
                                     {
                                         found_alt = Some(alt);
                                         break;

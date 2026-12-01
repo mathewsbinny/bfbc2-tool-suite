@@ -40,7 +40,10 @@ pub use crate::udg::{UdgSector, UdgTile, UdgVertex};
 /// Run Stages 1–3 (`udg::build_udg` -> `areas::partition_sector` -> `maps::enforce_midline_cuts`) on a single
 /// sector of `level`.
 #[must_use]
-#[expect(clippy::too_many_arguments, reason = "matches sector grid window + tiling + config parameters")]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "matches sector grid window + tiling + config parameters"
+)]
 pub fn build_sector_maps(
     level: &Level,
     gi0: i64,
@@ -111,7 +114,16 @@ fn run_resolution_pass(
                 if sx == min_sector.0 { 0 } else { -1 },
                 if sy == min_sector.1 { 0 } else { -1 },
             );
-            let udg = udg::build_udg(level, gi0, gj0, window, start, tile_cells, tiles_per_axis, Rule::Terrain);
+            let udg = udg::build_udg(
+                level,
+                gi0,
+                gj0,
+                window,
+                start,
+                tile_cells,
+                tiles_per_axis,
+                Rule::Terrain,
+            );
             let raw_areas = areas::partition_sector(&udg, level, cfg, Rule::Terrain);
             maps::build_sector_mesh(
                 sid,
@@ -164,7 +176,10 @@ fn wire_merged_mesh_links(smaps: &mut [SectorMaps]) {
                 let oli = ((wx - other.origin_world.0) / other.pitch).round() as i64;
                 let olj = ((wz - other.origin_world.1) / other.pitch).round() as i64;
                 for (a_idx, a) in other.areas.iter().enumerate() {
-                    if a.cells.iter().any(|&(cx, cz, _)| (cx - oli).abs() <= 1 && (cz - olj).abs() <= 1) {
+                    if a.cells
+                        .iter()
+                        .any(|&(cx, cz, _)| (cx - oli).abs() <= 1 && (cz - olj).abs() <= 1)
+                    {
                         let ma = other.mesh.areas.get(a_idx)?;
                         return Some([ma.ids[1], ma.ids[2], ma.ids[3]]);
                     }
@@ -201,6 +216,16 @@ fn walk_samples(
         bounds: inp.bounds,
         terrain_fill: None,
     };
+    let mut seeds = inp.seeds.clone();
+    let mut unseeds = Vec::new();
+    let soldiers = inp.seeds.clone();
+    if let Some(e) = &inp.edits {
+        seeds.extend(e.seeds.iter().copied());
+        unseeds.clone_from(&e.unseeds);
+    }
+    let orders = inp.order_points.clone().unwrap_or_default();
+    let mut anchors = seeds.clone();
+    anchors.extend_from_slice(&orders);
     let wi = WalkInputs {
         forbid: inp.forbid.clone(),
         dynamic: inp.dynamic.clone(),
@@ -214,16 +239,13 @@ fn walk_samples(
         stairs: true,
         raised_bars: false,
         forbid_tol: 0.08,
-        extra_seeds: inp.seeds.clone(),
+        extra_seeds: seeds,
         force_walkable: None,
         force_unwalkable: None,
-        unseeds: Vec::new(),
-        soldier_points: Vec::new(),
+        unseeds,
+        soldier_points: soldiers,
         ladders: inp.ladders.clone().unwrap_or_default(),
-        anchors: build::anchors(inp)
-            .into_iter()
-            .map(|p| (p[0], p[1], p[2]))
-            .collect(),
+        anchors,
         objective_points: inp.area_orders.clone().unwrap_or_default(),
         ladder_all_ground: false,
         capture: false,
@@ -241,9 +263,7 @@ fn walk_samples(
         pitch: s.pitch,
     };
     let link_step = if pitch <= 0.3 { 0.3 } else { 0.6 };
-    let level = walked
-        .level
-        .with_keep_terrain(walked.keep, terrain, pitch, link_step)?;
+    let level = walked.level.with_keep_terrain(walked.keep, terrain, pitch, link_step)?;
     Ok((level, grid))
 }
 
@@ -291,16 +311,8 @@ pub fn build_level(
         .as_ref()
         .map_or_default(|d| d.sectors.iter().copied().collect());
 
-    let normal_secs: Vec<(i64, i64)> = all_secs
-        .iter()
-        .copied()
-        .filter(|xy| !det_xy.contains(xy))
-        .collect();
-    let det_secs: Vec<(i64, i64)> = all_secs
-        .iter()
-        .copied()
-        .filter(|xy| det_xy.contains(xy))
-        .collect();
+    let normal_secs: Vec<(i64, i64)> = all_secs.iter().copied().filter(|xy| !det_xy.contains(xy)).collect();
+    let det_secs: Vec<(i64, i64)> = all_secs.iter().copied().filter(|xy| det_xy.contains(xy)).collect();
 
     log.line(&format!(
         "k-navbuild stages 1-4 (pitch 0.8): {} normal sector(s)",
@@ -319,7 +331,9 @@ pub fn build_level(
         1,
     );
 
-    // Detailed-pitch (0.2 m) pass when detailed samples are provided.
+    // Detailed-pitch (0.2 m) pass when detailed samples are provided; any detailed sector that yields 0 areas
+    // at pitch 0.2 falls back to the normal pitch 0.8 pass (matching `bc2-navbuild`).
+    let mut det_walked: Option<(Level, GridInfo)> = None;
     if let Some(det) = &inp.detailed
         && !det_secs.is_empty()
     {
@@ -341,8 +355,36 @@ pub fn build_level(
             &order_pts,
             500_000_000,
         );
-        smaps.extend(det_maps);
-        rggs.extend(det_rggs);
+        let mut fallback_secs = Vec::new();
+        for (sm, rg) in det_maps.into_iter().zip(det_rggs) {
+            if sm.mesh.areas.is_empty() {
+                fallback_secs.push(sm.sector_xy);
+            } else {
+                smaps.push(sm);
+                rggs.push(rg);
+            }
+        }
+        if !fallback_secs.is_empty() {
+            log.line(&format!(
+                "k-navbuild: {} empty detailed sector(s) kept at normal pitch 0.8",
+                fallback_secs.len()
+            ));
+            let (fb_maps, fb_rggs) = run_resolution_pass(
+                &level_n,
+                &grid_n,
+                &fallback_secs,
+                min_sector,
+                inp.xoff,
+                inp.zoff,
+                cfg,
+                &anchors,
+                &order_pts,
+                900_000_000,
+            );
+            smaps.extend(fb_maps);
+            rggs.extend(fb_rggs);
+        }
+        det_walked = Some((level_d, grid_d));
     }
 
     // Sort merged sectors deterministically by `sid`.
@@ -364,8 +406,14 @@ pub fn build_level(
     wire_merged_mesh_links(&mut smaps);
 
     let total_areas: usize = smaps.iter().map(|s| s.mesh.areas.len()).sum();
-    let total_d: usize = smaps.iter().map(|s| s.mesh.areas.iter().map(|a| a.d_lines.len()).sum::<usize>()).sum();
-    let total_f: usize = smaps.iter().map(|s| s.mesh.areas.iter().map(|a| a.cells.len()).sum::<usize>()).sum();
+    let total_d: usize = smaps
+        .iter()
+        .map(|s| s.mesh.areas.iter().map(|a| a.d_lines.len()).sum::<usize>())
+        .sum();
+    let total_f: usize = smaps
+        .iter()
+        .map(|s| s.mesh.areas.iter().map(|a| a.cells.len()).sum::<usize>())
+        .sum();
     log.line(&format!(
         "k-navbuild merged: {} sectors, {} areas ({} D lines, {} F cells)",
         smaps.len(),
@@ -378,15 +426,14 @@ pub fn build_level(
         && !ladders.is_empty()
     {
         let linked = rgg::link_ladders(&mut graphs, ladders, 0.5 * cfg.entity_height);
-        log.line(&format!(
-            "k-navbuild ladders: {} of {} linked",
-            linked,
-            ladders.len()
-        ));
+        log.line(&format!("k-navbuild ladders: {} of {} linked", linked, ladders.len()));
     }
 
     if cfg.linker_stitch {
-        let stitched = rgg::linker_stitch_overlap(&mut graphs, &level_n, &grid_n, cfg, 2.5);
+        let mut stitched = rgg::linker_stitch_overlap(&mut graphs, &level_n, &grid_n, cfg, 2.5);
+        if let Some((level_d, grid_d)) = &det_walked {
+            stitched += rgg::linker_stitch_overlap(&mut graphs, level_d, grid_d, cfg, 2.5);
+        }
         log.line(&format!(
             "k-navbuild linker: {stitched} walkable cross-sector edges stitched"
         ));
