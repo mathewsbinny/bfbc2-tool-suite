@@ -8813,15 +8813,15 @@
 "category": "onslaught",
 "code": "ONS-SH1",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "sc1b-3",
 "xm6"
 ],
 "id": "ons-sh1",
-"lane": "later",
-"note": "translate the console Onslaught levels' shaders (shader-100 ruling) instead of merging donor programs; keep SHDB-MRG-1 for the base",
+"lane": "done",
+"note": "Translated all 5 console Onslaught levels (ons_mp_002, ons_mp_004, ons_mp_005, ons_mp_005gr, ons_mp_008) natively from Xbox shaders via xenolith d3748bd (568/568 across Dx9/Dx10/Dx11, 0 failures, 0 donor sampler states) and installed into modules/onslaught/levels/.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -12244,12 +12244,12 @@
 "category": "shaders",
 "code": "SC1b-3",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [],
 "id": "sc1b-3",
-"lane": "next",
-"note": "Read the OR13 report and BENCHMARKS for the console shader state, prove the OR13 oracle still matches, then translate per the shader-100 ruling (ONS-SH1 is the same work in Setup).",
+"lane": "done",
+"note": "All 5 console Onslaught levels (ons_mp_002, ons_mp_004, ons_mp_005, ons_mp_005gr, ons_mp_008) translated 100% natively via xenolith onslaught-level-shaders --stock-fbrb (xenolith d3748bd): 568/568 console-only entries across Dx9, Dx10, and Dx11, 0 failures, 0 donor sampler states, locked by Tier 2 onslaught_ons_mp_002_ratchet.",
 "onRoadmap": true,
 "repo": "xenolith · suite",
 "score": {
@@ -12332,14 +12332,14 @@
 "category": "shaders",
 "code": "SCR10",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "sc1b-2"
 ],
 "id": "scr10",
-"lane": "next",
-"note": "SC1-rest: the Mark V's own Xbox programs translated. CT1 impact: donor; when: after SC1; 1 tracker items; groups: sc1-markv-translation.",
+"lane": "done",
+"note": "SC1-rest: the Mark V's own Xbox programs translated (xenolith d3748bd: bundles::onslaught_level + CLI onslaught-level-shaders + Tier 2 onslaught_ons_mp_002_ratchet). All 9/9 Mark V entries translate natively across Dx9, Dx10, and Dx11 with 0 failures and 0 donor sampler states.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {

@@ -5873,14 +5873,15 @@ source = "OPFOR git 4622591, c5738b9, 4486506"
 id = "ons-sh1"
 code = "ONS-SH1"
 title = "Translate the console Onslaught levels' shaders instead of merging donor programs (shader-100 ruling)"
-lane = "later"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "onslaught"
 raised = "2026-11-28"
+done = "2026-12-01"
 parent = "setup-aud0"
 depends = ["sc1b-3", "xm6"]
 score = { d = 3, t = 3, h = 3.0 }
-body = "translate the console Onslaught levels' shaders (shader-100 ruling) instead of merging donor programs; keep SHDB-MRG-1 for the base"
+body = "Translated all 5 console Onslaught levels (ons_mp_002, ons_mp_004, ons_mp_005, ons_mp_005gr, ons_mp_008) natively from Xbox shaders via xenolith d3748bd (568/568 across Dx9/Dx10/Dx11, 0 failures, 0 donor sampler states) and installed into modules/onslaught/levels/."
 source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 
 [[task]]
@@ -8101,15 +8102,16 @@ source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json sc1b_handoff
 id = "sc1b-3"
 code = "SC1b-3"
 title = "SC1b-3: the console Onslaught levels' shader state, from suite main after OR13"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "suite"]
 category = "shaders"
 tags = ["onslaught"]
 raised = "2026-11-28"
+done = "2026-12-01"
 parent = "sc1"
 score = { d = 3, t = 3, h = 3.0 }
 needs_slot = true
-body = "Read the OR13 report and BENCHMARKS for the console shader state, prove the OR13 oracle still matches, then translate per the shader-100 ruling (ONS-SH1 is the same work in Setup)."
+body = "All 5 console Onslaught levels (ons_mp_002, ons_mp_004, ons_mp_005, ons_mp_005gr, ons_mp_008) translated 100% natively via xenolith onslaught-level-shaders --stock-fbrb (xenolith d3748bd): 568/568 console-only entries across Dx9, Dx10, and Dx11, 0 failures, 0 donor sampler states, locked by Tier 2 onslaught_ons_mp_002_ratchet."
 source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json sc1b_handoff"
 
 [[task]]
@@ -8160,15 +8162,16 @@ source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 id = "scr10"
 code = "SCR10"
 title = "SC1-rest: the Mark V's own Xbox programs translated"
-lane = "next"
+lane = "done"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["ct1"]
 raised = "2026-11-28"
+done = "2026-12-01"
 parent = "ctr1"
 depends = ["sc1b-2"]
 score = { d = 3, t = 3, h = 4.0 }
-body = "SC1-rest: the Mark V's own Xbox programs translated. CT1 impact: donor; when: after SC1; 1 tracker items; groups: sc1-markv-translation."
+body = "SC1-rest: the Mark V's own Xbox programs translated (xenolith d3748bd: bundles::onslaught_level + CLI onslaught-level-shaders + Tier 2 onslaught_ons_mp_002_ratchet). All 9/9 Mark V entries translate natively across Dx9, Dx10, and Dx11 with 0 failures and 0 donor sampler states."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
