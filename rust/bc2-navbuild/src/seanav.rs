@@ -255,11 +255,7 @@ pub fn build_boat_transfers(
 /// Carrier-to-objective trip check: counts how many `(start_island, objective_island)` pairs are
 /// connected by at least one `Board`/`CradleDrop` -> same `boat_region` -> `Alight*` transfer.
 #[must_use]
-pub fn trip_check(
-    transfers: &[BoatTransfer],
-    start_islands: &[usize],
-    objective_islands: &[usize],
-) -> (usize, usize) {
+pub fn trip_check(transfers: &[BoatTransfer], start_islands: &[usize], objective_islands: &[usize]) -> (usize, usize) {
     let mut board_regions: BTreeMap<usize, HashSet<usize>> = BTreeMap::new();
     let mut alight_regions: BTreeMap<usize, HashSet<usize>> = BTreeMap::new();
     for t in transfers {
@@ -344,6 +340,7 @@ impl SeaWorldV3 {
 }
 
 #[cfg(test)]
+#[allow(clippy::expect_used, clippy::indexing_slicing, reason = "unit test")]
 mod tests {
     use std::path::PathBuf;
 
@@ -421,7 +418,10 @@ mod tests {
     #[test]
     fn boat_specs_cover_lcvp_pbl_pwc() {
         let lcvp = BoatSpec::by_name("lcvp").expect("lcvp");
-        assert_eq!((lcvp.radius_m, lcvp.draft_m, lcvp.bow_offset_m, lcvp.turn_radius_m), (2.5, 0.9, 5.5, 8.0));
+        assert_eq!(
+            (lcvp.radius_m, lcvp.draft_m, lcvp.bow_offset_m, lcvp.turn_radius_m),
+            (2.5, 0.9, 5.5, 8.0)
+        );
         assert!(BoatSpec::by_name("pbl").is_some());
         assert!(BoatSpec::by_name("pwc").is_some());
         assert!(BoatSpec::by_name("unknown").is_none());
@@ -431,17 +431,52 @@ mod tests {
     fn cradle_drop_beach_spacing_trip_check_and_v3_roundtrip() {
         let nav = synthetic_carrier_and_beach();
         let sea_nodes = vec![
-            SeaNode { pos: [5.0, 0.0, 0.0], clearance_m: 12.0, region: 0 },
-            SeaNode { pos: [105.0, 0.0, 0.0], clearance_m: 8.0, region: 0 },
-            SeaNode { pos: [135.0, 0.0, 0.0], clearance_m: 8.0, region: 0 },
+            SeaNode {
+                pos: [5.0, 0.0, 0.0],
+                clearance_m: 12.0,
+                region: 0,
+            },
+            SeaNode {
+                pos: [105.0, 0.0, 0.0],
+                clearance_m: 8.0,
+                region: 0,
+            },
+            SeaNode {
+                pos: [135.0, 0.0, 0.0],
+                clearance_m: 8.0,
+                region: 0,
+            },
         ];
-        let spawners = vec![BoatSpawner { pos: [5.0, 12.0, 0.0], team_mask: 1 }];
+        let spawners = vec![BoatSpawner {
+            pos: [5.0, 12.0, 0.0],
+            team_mask: 1,
+        }];
         // Two beach points 10 m apart (< 25 m -> second deduped), one 30 m away (kept), one on 5-node micro-island (warned & rejected)
         let shores = vec![
-            ShoreCandidate { pos: [102.0, 1.0, 0.0], is_dock: false, boat_node: 1, boat_region: 0 },
-            ShoreCandidate { pos: [112.0, 1.0, 0.0], is_dock: false, boat_node: 1, boat_region: 0 },
-            ShoreCandidate { pos: [132.0, 1.0, 0.0], is_dock: false, boat_node: 2, boat_region: 0 },
-            ShoreCandidate { pos: [201.0, 1.0, 0.0], is_dock: false, boat_node: 2, boat_region: 0 },
+            ShoreCandidate {
+                pos: [102.0, 1.0, 0.0],
+                is_dock: false,
+                boat_node: 1,
+                boat_region: 0,
+            },
+            ShoreCandidate {
+                pos: [112.0, 1.0, 0.0],
+                is_dock: false,
+                boat_node: 1,
+                boat_region: 0,
+            },
+            ShoreCandidate {
+                pos: [132.0, 1.0, 0.0],
+                is_dock: false,
+                boat_node: 2,
+                boat_region: 0,
+            },
+            ShoreCandidate {
+                pos: [201.0, 1.0, 0.0],
+                is_dock: false,
+                boat_node: 2,
+                boat_region: 0,
+            },
         ];
         let rep = build_boat_transfers(&nav, &sea_nodes, &spawners, &shores, 0.0);
         assert_eq!(rep.micro_island_warnings, 1);
@@ -456,7 +491,11 @@ mod tests {
             BoatSpec::by_name("lcvp").expect("lcvp"),
             0.0,
             sea_nodes,
-            vec![SeaEdge { from: 0, to: 1, cost_m: 100.0 }],
+            vec![SeaEdge {
+                from: 0,
+                to: 1,
+                cost_m: 100.0,
+            }],
             rep.transfers,
         );
         let json = serde_json::to_string(&world).expect("serialize");

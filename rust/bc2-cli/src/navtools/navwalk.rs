@@ -3,7 +3,8 @@
 
 #![allow(
     clippy::float_cmp,
-    reason = "exact parity with navwalk.py's pitch comparison"
+    clippy::indexing_slicing,
+    reason = "exact parity with navwalk.py's pitch comparison and CLI arg parsing"
 )]
 
 use std::collections::HashMap;
@@ -17,7 +18,7 @@ use super::pycommon::fixed;
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyResult, read_file};
 
-const SOURCE: &str = r###""""NavKit: walkable surfaces from in-game collision samples, and scoring against an existing pathdata.hpd.
+const SOURCE: &str = r#""""NavKit: walkable surfaces from in-game collision samples, and scoring against an existing pathdata.hpd.
 
 Rules (research/KYNAPSE_SPEC.md section 3):
   1. a sampled surface is a candidate when the soldier capsule fits and its normal is within
@@ -31,7 +32,7 @@ Rules (research/KYNAPSE_SPEC.md section 3):
 
 Usage:
   navwalk.py score <samples.bin> <pathdata.hpd> [forbid_tris.npy] [--step 0.28] [--slope 40]
-                   scores at the 0.8 m sample grid (a 0.2 m run is subsampled)""""###;
+                   scores at the 0.8 m sample grid (a 0.2 m run is subsampled)""""#;
 const PITCH: f64 = 0.8;
 
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {

@@ -278,7 +278,7 @@ pub fn median(a: &[f64]) -> f64 {
     if n % 2 == 1 {
         s[n / 2]
     } else {
-        (s[n / 2 - 1] + s[n / 2]) / 2.0
+        f64::midpoint(s[n / 2 - 1], s[n / 2])
     }
 }
 
@@ -288,17 +288,12 @@ pub fn percentile(a: &[f64], q: f64) -> f64 {
     let s = sorted(a);
     let n = s.len() as f64;
     let qq = q / 100.0;
+    #[allow(clippy::eq_op, reason = "exact NumPy alpha - beta - 1 linear percentile formula")]
     let virt = n * qq + (1.0 + qq * (1.0 - 1.0 - 1.0)) - 1.0;
     let prev = virt.floor();
     let gamma = virt - prev;
     let last = s.len() - 1;
-    let clip = |x: f64| -> usize {
-        if x < 0.0 {
-            0
-        } else {
-            (x as usize).min(last)
-        }
-    };
+    let clip = |x: f64| -> usize { if x < 0.0 { 0 } else { (x as usize).min(last) } };
     let (a0, b0) = (s[clip(prev)], s[clip(prev + 1.0)]);
     let diff = b0 - a0;
     if gamma >= 0.5 {
@@ -329,7 +324,9 @@ mod tests {
                 &[1, 3_735_928_559],
                 20000,
                 400,
-                &[15056, 539, 3871, 3586, 19393, 8438, 15482, 75, 11252, 18160, 16951, 13072],
+                &[
+                    15056, 539, 3871, 3586, 19393, 8438, 15482, 75, 11252, 18160, 16951, 13072,
+                ],
             ),
             (
                 &[7, 1, 1],

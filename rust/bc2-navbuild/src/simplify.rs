@@ -7,6 +7,10 @@
 //! - Outline / border chains: `min_dev = -0.1 * pitch`, `max_dev = +0.1 * pitch`
 //! - Cumulative vertical deviation bounded by `±0.5 * entity_height` (`±0.95 m` for infantry)
 //! - Direction turn dot product `>= -0.5` (no >120° hairpin collapse)
+#![allow(
+    clippy::indexing_slicing,
+    reason = "outline chaining and RDP simplification index validated segment/vertex arrays"
+)]
 
 use std::collections::HashMap;
 
@@ -284,11 +288,7 @@ fn simplify_symmetric(pts: &[Vec3], tol: f64, half_h: f64) -> Vec<Vec3> {
 /// Chains and simplifies an area's intra-sector portals grouped by `target` area using Kynapse's
 /// `0x011ACE20` portal tolerance (`±0.1 * pitch`, `±0.5 * entity_height`), preserving symmetry.
 #[must_use]
-pub fn simplify_portals(
-    portals: &[(Vec3, Vec3, usize)],
-    pitch: f64,
-    entity_height: f64,
-) -> Vec<(Vec3, Vec3, usize)> {
+pub fn simplify_portals(portals: &[(Vec3, Vec3, usize)], pitch: f64, entity_height: f64) -> Vec<(Vec3, Vec3, usize)> {
     if portals.len() < 2 {
         return portals.to_vec();
     }
@@ -360,6 +360,7 @@ pub fn simplify_border_portals(
 }
 
 #[cfg(test)]
+#[allow(clippy::many_single_char_names, reason = "vertex labels a..e in unit test")]
 mod tests {
     use super::*;
 

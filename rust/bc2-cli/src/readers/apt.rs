@@ -18,7 +18,7 @@ use super::{latin1, lower};
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 
-const SOURCE: &str = r###""""apt.py - read-only reader for EA \"APT\" UI movies (Battlefield: Bad Company 2 menus), PC and Xbox 360.
+const SOURCE: &str = r#""""apt.py - read-only reader for EA \"APT\" UI movies (Battlefield: Bad Company 2 menus), PC and Xbox 360.
 
 Usage: python apt.py info  <movie>                  movie size, frames, characters by type, byte order
        python apt.py chars <movie> [type]           every character (type: shape, text, font, sprite, image, movie...)
@@ -56,7 +56,7 @@ Related formats (2026-10-24, same byte order rule):
   header with width / height at 16 / 20; PC: linear DXT5 4096 x 4096; Xbox 360: tiled, 16-bit-swapped DXT5).
 Apt converts a movie's offsets to pointers once, in place, by walking its structures when it loads it (BC2's
 runtime 0x1309880 for bytecode; the character walk and its inverse at 0x1319730) - see OPFOR's DEVELOPMENT_NOTES.md
-for the rules this sets for editing movies.""""###;
+for the rules this sets for editing movies.""""#;
 const SIG: u32 = 0x0987_6543;
 
 /// `CHAR_TYPES.get(t)`.

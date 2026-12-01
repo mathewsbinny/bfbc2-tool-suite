@@ -72,14 +72,39 @@ fn save_path(root: &str, name: &str) -> PyResult<String> {
 fn mktime(date: &str) -> PyResult<Option<f64>> {
     let b = date.as_bytes();
     let digits = |r: std::ops::Range<usize>| b.get(r.clone()).is_some_and(|s| s.iter().all(u8::is_ascii_digit));
-    if b.len() != 16 || !digits(0..4) || b[4] != b'-' || !digits(5..7) || b[7] != b'-' || !digits(8..10) || b[10] != b' '
-        || !digits(11..13) || b[13] != b':' || !digits(14..16)
+    if b.len() != 16
+        || !digits(0..4)
+        || b[4] != b'-'
+        || !digits(5..7)
+        || b[7] != b'-'
+        || !digits(8..10)
+        || b[10] != b' '
+        || !digits(11..13)
+        || b[13] != b':'
+        || !digits(14..16)
     {
         return Err(Fail::Python);
     }
     let n = |r: std::ops::Range<usize>| date[r].parse::<u16>().unwrap_or(0);
     let (y, mo, dd, h, mi) = (n(0..4), n(5..7), n(8..10), n(11..13), n(14..16));
-    let mdays = [31, if y % 4 == 0 && (y % 100 != 0 || y % 400 == 0) { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let mdays = [
+        31,
+        if y % 4 == 0 && (y % 100 != 0 || y % 400 == 0) {
+            29
+        } else {
+            28
+        },
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+    ];
     if !(1..=12).contains(&mo) || dd == 0 || dd > mdays[usize::from(mo - 1)] || h > 23 || mi > 59 {
         return Ok(None);
     }
@@ -208,12 +233,20 @@ fn num(v: &Value) -> PyResult<f64> {
 }
 
 /// `parity(root, lv, path, cache)`.
+#[allow(clippy::many_single_char_names, reason = "port of run.py parity check")]
 fn parity(root: &str, lv: &str, path: &str, cache: &str) -> PyResult<TestResult> {
     let (row, source) = parity_row(root, lv, path, cache)?;
     let Some(row) = row else {
-        return Ok(TestResult::new("skip", format!("no parity measures: {source}"), Vec::new(), Vec::new()));
+        return Ok(TestResult::new(
+            "skip",
+            format!("no parity measures: {source}"),
+            Vec::new(),
+            Vec::new(),
+        ));
     };
-    let Value::Dict(items) = &row else { return Err(Fail::Python) };
+    let Value::Dict(items) = &row else {
+        return Err(Fail::Python);
+    };
     let m: Vec<(String, Value)> = items
         .iter()
         .filter(|(k, v)| matches!(v, Value::Int(_) | Value::Float(_)) && k != "seconds")
@@ -250,7 +283,10 @@ fn parity(root: &str, lv: &str, path: &str, cache: &str) -> PyResult<TestResult>
         if let Some(rf) = reference {
             let (mut worse, mut better) = (Vec::new(), Vec::new());
             for k in PARITY_HIGHER.iter().chain(&PARITY_LOWER) {
-                let (Some(a), Some(b)) = (rf.get(k).filter(|v| **v != Value::Null), row.get(k).filter(|v| **v != Value::Null)) else {
+                let (Some(a), Some(b)) = (
+                    rf.get(k).filter(|v| **v != Value::Null),
+                    row.get(k).filter(|v| **v != Value::Null),
+                ) else {
                     continue;
                 };
                 let (x, y) = (num(a)?, num(b)?);
@@ -271,10 +307,17 @@ fn parity(root: &str, lv: &str, path: &str, cache: &str) -> PyResult<TestResult>
                     .iter()
                     .map(|(k, a, b)| format!("better than navregress's reference: {k} {a} -> {b}")),
             );
-            summ.push_str(&format!(
-                "; {} navregress's reference",
-                if worse.is_empty() { "not worse than" } else { "worse than" }
-            ));
+            let _ = std::fmt::Write::write_fmt(
+                &mut summ,
+                format_args!(
+                    "; {} navregress's reference",
+                    if worse.is_empty() {
+                        "not worse than"
+                    } else {
+                        "worse than"
+                    }
+                ),
+            );
         }
     }
     Ok(TestResult::new(status, summ, m, details))
@@ -342,7 +385,12 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
                     Vec::new(),
                 )
             } else {
-                TestResult::new("error", format!("{key} path data not found for this level"), Vec::new(), Vec::new())
+                TestResult::new(
+                    "error",
+                    format!("{key} path data not found for this level"),
+                    Vec::new(),
+                    Vec::new(),
+                )
             };
             let entry = d(vec![("tests", d(vec![("missing", r.as_dict())]))]);
             match file_entries.iter_mut().find(|(k, _)| k == key) {
@@ -435,7 +483,12 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
             let reference = if is_ref { None } else { rd.reach.clone() };
             let r = timed(|| checks::reachability(&nv, &sources, &targets, reference.as_deref(), key == "dice"))?;
             if is_ref {
-                rd.reach = r.data.iter().find(|(k, _)| k == "bits").and_then(|(_, v)| v.as_str()).map(str::to_owned);
+                rd.reach = r
+                    .data
+                    .iter()
+                    .find(|(k, _)| k == "bits")
+                    .and_then(|(_, v)| v.as_str())
+                    .map(str::to_owned);
             }
             res.push(("reachability".to_owned(), r));
         }
@@ -443,7 +496,7 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
             let r = timed(|| {
                 if is_ref {
                     let pts = checks::random_points(nav, 2 * usize_of(o.pairs)?, o.seed, lv)?;
-                    let random: Vec<Pair> = pts.chunks_exact(2).map(|c| (c[0], c[1])).collect();
+                    let random: Vec<Pair> = pts.as_chunks::<2>().0.iter().map(|c| (c[0], c[1])).collect();
                     let level = checks::level_pairs(&sources, &targets, usize_of(o.level_pairs)?, o.seed, lv)?;
                     rd.pairs = vec![("random", random), ("level", level)];
                     rd.routes = Vec::new();
@@ -476,10 +529,21 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
                     .ok_or(Fail::Python)?;
                 let on_area = |p: [f64; 3]| bc2_navbuild::measures::on_area(&areas, (p[0], p[1], p[2]), 2.5);
                 let reference = if is_ref { None } else { rd.orders.clone() };
-                Ok(checks::orders(&nv, &orders, &on_area, reference.as_deref(), key == "dice"))
+                Ok(checks::orders(
+                    &nv,
+                    &orders,
+                    &on_area,
+                    reference.as_deref(),
+                    key == "dice",
+                ))
             })?;
             if is_ref {
-                rd.orders = r.data.iter().find(|(k, _)| k == "near").and_then(|(_, v)| v.as_str()).map(str::to_owned);
+                rd.orders = r
+                    .data
+                    .iter()
+                    .find(|(k, _)| k == "near")
+                    .and_then(|(_, v)| v.as_str())
+                    .map(str::to_owned);
             }
             res.push(("orders".to_owned(), r));
         }
@@ -514,7 +578,8 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
             None => file_entries.push((key.clone(), entry)),
         }
     }
-    let (mut level, mut ingame): (Vec<(String, Value)>, Vec<(String, Value)>) = (Vec::new(), Vec::new());
+    let mut level: Vec<(String, Value)> = Vec::new();
+    let mut ingame: Vec<(String, Value)> = Vec::new();
     if has("level") {
         for (name, r) in checks::level_checks(&info) {
             if r.status == "hold" {
@@ -528,7 +593,11 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
         }
         log.push(format!("  level checks: {}", labels(&level)));
     }
-    let name = if info.name.is_empty() { lv.to_owned() } else { info.name.clone() };
+    let name = if info.name.is_empty() {
+        lv.to_owned()
+    } else {
+        info.name.clone()
+    };
     Ok(Value::Dict(vec![
         ("name".to_owned(), Value::Str(name)),
         ("notes".to_owned(), strs(&notes)),
@@ -555,7 +624,14 @@ fn suite_version(suite: &str) -> Value {
         (Some(c), Some(s)) => {
             let c = c.trim();
             d(vec![
-                ("commit", if c.is_empty() { Value::Null } else { Value::Str(c.to_owned()) }),
+                (
+                    "commit",
+                    if c.is_empty() {
+                        Value::Null
+                    } else {
+                        Value::Str(c.to_owned())
+                    },
+                ),
                 ("changed", Value::Bool(!s.trim().is_empty())),
             ])
         }
@@ -581,24 +657,27 @@ pub fn cmd_run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     pyos::makedirs(&folder)?;
     let pos = positional(args);
     let name = pos.first().copied().unwrap_or("last").to_owned();
-    let levels: Vec<String> = match opt(args, "--levels")?.filter(|l| !l.is_empty()) {
-        Some(l) => l.split(',').map(|x| x.trim().to_lowercase()).collect(),
-        None => {
-            let mut v = Vec::new();
-            for lv in parityrow::LEVELS.iter().chain(&parityrow::ONSLAUGHT) {
-                if parityrow::reference_of(&root, lv)?.is_some() {
-                    v.push((*lv).to_owned());
-                }
+    let levels: Vec<String> = if let Some(l) = opt(args, "--levels")?.filter(|l| !l.is_empty()) {
+        l.split(',').map(|x| x.trim().to_lowercase()).collect()
+    } else {
+        let mut v = Vec::new();
+        for lv in parityrow::LEVELS.iter().chain(&parityrow::ONSLAUGHT) {
+            if parityrow::reference_of(&root, lv)?.is_some() {
+                v.push((*lv).to_owned());
             }
-            v
         }
+        v
     };
     let tests: Vec<String> = opt(args, "--tests")?
         .map_or_else(|| TESTS.join(","), str::to_owned)
         .split(',')
         .map(|t| t.trim().to_owned())
         .collect();
-    let unknown: Vec<&str> = tests.iter().map(String::as_str).filter(|t| !TESTS.contains(t)).collect();
+    let unknown: Vec<&str> = tests
+        .iter()
+        .map(String::as_str)
+        .filter(|t| !TESTS.contains(t))
+        .collect();
     if !unknown.is_empty() {
         return Err(Fail::Err(PyErr::new(
             "ValueError",
@@ -709,10 +788,11 @@ pub fn cmd_run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         py.print(&line)?;
     }
     py.print(&format!("saved: {out_path}"))?;
-    let mut bad = runs::results(&run)
-        .ok_or(Fail::Python)?
-        .iter()
-        .any(|(_, _, _, r)| r.get("status").and_then(Value::as_str).is_some_and(|s| BAD.contains(&s)));
+    let mut bad = runs::results(&run).ok_or(Fail::Python)?.iter().any(|(_, _, _, r)| {
+        r.get("status")
+            .and_then(Value::as_str)
+            .is_some_and(|s| BAD.contains(&s))
+    });
     if let Some(b) = base {
         py.print("")?;
         let scale = match opt(args, "--scale")? {

@@ -212,12 +212,8 @@ impl Geo {
         self.pos.extend_from_slice(&other.pos);
         self.nrm.extend_from_slice(&other.nrm);
         self.uv.extend_from_slice(&other.uv);
-        self.tris.extend(
-            other
-                .tris
-                .iter()
-                .map(|&[a, b, c]| [a + base, b + base, c + base]),
-        );
+        self.tris
+            .extend(other.tris.iter().map(|&[a, b, c]| [a + base, b + base, c + base]));
         self.bone.extend_from_slice(&other.bone);
     }
 }
@@ -313,9 +309,7 @@ pub fn triangulate(poly: &[[f64; 2]]) -> Vec<[usize; 3]> {
     if area < 0.0 {
         idx.reverse();
     }
-    let cross2 = |o: [f64; 2], a: [f64; 2], b: [f64; 2]| {
-        (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    };
+    let cross2 = |o: [f64; 2], a: [f64; 2], b: [f64; 2]| (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
     let mut out = Vec::with_capacity(n.saturating_sub(2));
     for _ in 0..10_000 {
         if idx.len() <= 3 {
@@ -370,12 +364,9 @@ pub fn extrude<F: Fn(f64, f64) -> f64>(
     let [u0, v0, u1, v1] = side_rect;
     let [a0, b0, a1, b1] = side_box;
     let tri = triangulate(outline);
-    let place = |a: f64, b: f64, s: f64| -> V3 {
-        if axis_x { [center + s, b, a] } else { [a, b, center + s] }
-    };
-    let face_uv = |a: f64, b: f64| -> [f64; 2] {
-        [lerp(u0, u1, (a - a0) / (a1 - a0)), lerp(v0, v1, (b - b0) / (b1 - b0))]
-    };
+    let place = |a: f64, b: f64, s: f64| -> V3 { if axis_x { [center + s, b, a] } else { [a, b, center + s] } };
+    let face_uv =
+        |a: f64, b: f64| -> [f64; 2] { [lerp(u0, u1, (a - a0) / (a1 - a0)), lerp(v0, v1, (b - b0) / (b1 - b0))] };
     let nax: V3 = if axis_x { [1.0, 0.0, 0.0] } else { [0.0, 0.0, 1.0] };
     let frame_dot: f64 = if axis_x { -1.0 } else { 1.0 };
     let mut g = Geo::default();
@@ -395,7 +386,13 @@ pub fn extrude<F: Fn(f64, f64) -> f64>(
             })
             .collect();
         let bone = vec![0; pos.len()];
-        g.extend(&Geo { pos, nrm, uv, tris, bone });
+        g.extend(&Geo {
+            pos,
+            nrm,
+            uv,
+            tris,
+            bone,
+        });
     }
     let n = outline.len();
     let mut per = vec![0.0f64];
@@ -419,7 +416,11 @@ pub fn extrude<F: Fn(f64, f64) -> f64>(
             l if l != 0.0 => l,
             _ => 1.0,
         };
-        let (oa, ob) = if ccw > 0.0 { (db / ln, -da / ln) } else { (-db / ln, da / ln) };
+        let (oa, ob) = if ccw > 0.0 {
+            (db / ln, -da / ln)
+        } else {
+            (-db / ln, da / ln)
+        };
         let nv = if axis_x { [0.0, ob, oa] } else { [oa, ob, 0.0] };
         let quad = vec![
             place(pa, pb, half(pa, pb)),
@@ -471,12 +472,29 @@ mod tests {
 
     #[test]
     fn px2_lathe_triangulate_and_extrude() {
-        let cyl = lathe(&[[0.0, 1.0], [2.0, 1.0]], [0.0, 0.0], [0.0, 0.0, 1.0, 1.0], 8, 1, 0.0, false).unwrap();
+        let cyl = lathe(
+            &[[0.0, 1.0], [2.0, 1.0]],
+            [0.0, 0.0],
+            [0.0, 0.0, 1.0, 1.0],
+            8,
+            1,
+            0.0,
+            false,
+        )
+        .unwrap();
         assert_eq!(cyl.pos.len(), 18);
         assert_eq!(cyl.tris.len(), 16);
         let sq = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
         assert_eq!(triangulate(&sq).len(), 2);
-        let slab = extrude(&sq, |_, _| 0.5, [0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0], true, 0.0);
+        let slab = extrude(
+            &sq,
+            |_, _| 0.5,
+            [0.0, 0.0, 1.0, 1.0],
+            [0.0, 0.0, 1.0, 1.0],
+            [0.0, 0.0, 1.0, 1.0],
+            true,
+            0.0,
+        );
         // 2 faces (2 tris each) + 4 rim quads (2 tris each) = 12 tris
         assert_eq!(slab.tris.len(), 12);
     }

@@ -69,6 +69,11 @@ where
     }
 }
 
+#[allow(
+    clippy::too_many_lines,
+    clippy::indexing_slicing,
+    reason = "baseline self-check runner"
+)]
 fn run_checks() -> BaselineDoc {
     let t_all = Instant::now();
     let mut checks = Vec::new();
@@ -107,8 +112,8 @@ fn run_checks() -> BaselineDoc {
         let packed = fbrb::pack(&[entry], &fbrb::Layout::default()).map_err(|e| e.to_string())?;
         let dir = std::env::temp_dir().join(format!("bc2_baseline_{}.fbrb", std::process::id()));
         std::fs::write(&dir, &packed).map_err(|e| e.to_string())?;
-        let got = fbrb::read_path_uncached(&dir, &["levels/baseline/test.dbx".to_owned()])
-            .map_err(|e| e.to_string())?;
+        let got =
+            fbrb::read_path_uncached(&dir, &["levels/baseline/test.dbx".to_owned()]).map_err(|e| e.to_string())?;
         let _ = std::fs::remove_file(&dir);
         if got.first().map(Vec::as_slice) != Some(payload.as_slice()) {
             return Err("FBRB unpack payload mismatch".into());
@@ -118,7 +123,15 @@ fn run_checks() -> BaselineDoc {
 
     // 3. Functionality/Accuracy: 3D shapes (lathe, triangulate, extrude)
     checks.push(timed("shapes_geometry", "functionality", || {
-        let g = lathe(&[[0.0, 1.0], [2.0, 1.0]], [0.0, 0.0], [0.0, 0.0, 1.0, 1.0], 8, 1, 0.0, false)?;
+        let g = lathe(
+            &[[0.0, 1.0], [2.0, 1.0]],
+            [0.0, 0.0],
+            [0.0, 0.0, 1.0, 1.0],
+            8,
+            1,
+            0.0,
+            false,
+        )?;
         let poly = [[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0]];
         let tris = triangulate(&poly);
         let ext = extrude(
@@ -187,7 +200,7 @@ fn run_checks() -> BaselineDoc {
         if spawns.len() != 1 || roads.len() != 3 || kept != 15 {
             return Err(format!("spawns={}, roads={}, kept={kept}", spawns.len(), roads.len()));
         }
-        Ok(format!("spawns=1, roads=3, flooded=15/16"))
+        Ok("spawns=1, roads=3, flooded=15/16".to_string())
     }));
 
     // 5. Performance: 200x synthetic FBRB pack throughput
@@ -235,9 +248,9 @@ pub fn main(args: &[String]) -> ExitCode {
     let json_out = args.iter().any(|a| a == "--json");
     let file_path = args
         .windows(2)
-        .find(|w| w[0] == "--file")
-        .map(|w| PathBuf::from(&w[1]))
-        .unwrap_or_else(default_baseline_path);
+        .find(|w| w.first().map(String::as_str) == Some("--file"))
+        .and_then(|w| w.get(1))
+        .map_or_else(default_baseline_path, PathBuf::from);
 
     let doc = run_checks();
     let mut regressions: Vec<String> = Vec::new();
@@ -249,7 +262,10 @@ pub fn main(args: &[String]) -> ExitCode {
         match serde_json::to_string_pretty(&doc) {
             Ok(txt) => {
                 if let Err(e) = std::fs::write(&file_path, format!("{txt}\n")) {
-                    pystdio::emit("", &format!("bfbc2 baseline: failed to write {}: {e}\n", file_path.display()));
+                    pystdio::emit(
+                        "",
+                        &format!("bfbc2 baseline: failed to write {}: {e}\n", file_path.display()),
+                    );
                     return ExitCode::FAILURE;
                 }
             }
@@ -258,18 +274,17 @@ pub fn main(args: &[String]) -> ExitCode {
                 return ExitCode::FAILURE;
             }
         }
-    } else if Path::new(&file_path).is_file() {
-        if let Ok(raw) = std::fs::read_to_string(&file_path)
-            && let Ok(prev) = serde_json::from_str::<BaselineDoc>(&raw)
-        {
-            let prev_map: BTreeMap<&str, &CheckRow> = prev.checks.iter().map(|c| (c.name.as_str(), c)).collect();
-            for cur in &doc.checks {
-                if let Some(old) = prev_map.get(cur.name.as_str())
-                    && old.passed
-                    && !cur.passed
-                {
-                    regressions.push(format!("{}: PASS -> FAIL ({})", cur.name, cur.detail));
-                }
+    } else if Path::new(&file_path).is_file()
+        && let Ok(raw) = std::fs::read_to_string(&file_path)
+        && let Ok(prev) = serde_json::from_str::<BaselineDoc>(&raw)
+    {
+        let prev_map: BTreeMap<&str, &CheckRow> = prev.checks.iter().map(|c| (c.name.as_str(), c)).collect();
+        for cur in &doc.checks {
+            if let Some(old) = prev_map.get(cur.name.as_str())
+                && old.passed
+                && !cur.passed
+            {
+                regressions.push(format!("{}: PASS -> FAIL ({})", cur.name, cur.detail));
             }
         }
     }
@@ -282,7 +297,10 @@ pub fn main(args: &[String]) -> ExitCode {
         for c in &doc.checks {
             let tag = if c.passed { "PASS" } else { "FAIL" };
             pystdio::emit(
-                &format!("[{tag}] {:18} {:13} {:6.2} ms  {}\n", c.name, c.category, c.ms, c.detail),
+                &format!(
+                    "[{tag}] {:18} {:13} {:6.2} ms  {}\n",
+                    c.name, c.category, c.ms, c.detail
+                ),
                 "",
             );
         }

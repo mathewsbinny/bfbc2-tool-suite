@@ -346,6 +346,10 @@ fn level_events<'a>(event: &Regex, text: &'a str) -> Vec<Event<'a>> {
 /// Vietnam's `mp_objective_vietnam`) is an objective with its Rush stage. When the level has M-COMs (Rush), they are
 /// its objectives and the capture points (its bases) are not.
 #[must_use]
+#[allow(
+    clippy::too_many_lines,
+    reason = "level XML extraction keeps all entity filters together"
+)]
 pub fn points_from_level_xml(text: &str, source: &str) -> Points {
     let Some([inst, transform, locked, name, mcom_bp, event]) = xml_patterns() else {
         return Points::default();
@@ -462,10 +466,7 @@ pub fn points_from_level_xml(text: &str, source: &str) -> Points {
 fn classify_alternate_spawns(
     events: &[Event<'_>],
     all: &[(String, &str, &str)],
-) -> (
-    std::collections::HashSet<String>,
-    std::collections::HashSet<String>,
-) {
+) -> (std::collections::HashSet<String>, std::collections::HashSet<String>) {
     let mut adj: std::collections::HashMap<&str, Vec<(&str, &str, &str)>> = std::collections::HashMap::new();
     for (s, d, se, te) in events {
         adj.entry(s.as_str()).or_default().push((d.as_str(), *se, *te));

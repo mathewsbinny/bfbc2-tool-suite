@@ -33,7 +33,7 @@ use crate::pyfmt::{docstring, float_repr, str_repr};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 
-const SOURCE: &str = r###""""NavKit regression test: rebuilds levels with the current code and checks that no DICE-parity measure got
+const SOURCE: &str = r#""""NavKit regression test: rebuilds levels with the current code and checks that no DICE-parity measure got
 worse than a saved reference run.
 
   navregress.py [--levels sp_004_b,sp_009] [--reference <run>] [--save <run>] [--tolerance 0.05] [--opfor <folder>]
@@ -56,7 +56,7 @@ the build's stages are printed indented as they finish.
 The run is saved as \"regression_last\". After an intended improvement, make it the reference:
   navregress.py --save regression          (or: copy regression_last.json to regression.json)
 Default levels: the 13 campaign levels and the Onslaught maps with DICE path data (ONS_MP_002 / 004, when imported) -
-about 5 hours with detailed zones; --levels for a subset.""""###;
+about 5 hours with detailed zones; --levels for a subset.""""#;
 
 const HIGHER: [&str; 19] = [
     "ground",
@@ -214,6 +214,7 @@ fn estimates(r: &Root, levels: &[String], runs: &[&[(String, NValue)]]) -> Vec<f
 type Change = (String, String, String);
 
 /// `compare(ref, now, tol)`: (worse, better, count changes).
+#[allow(clippy::many_single_char_names, reason = "short comparison bindings")]
 fn compare(rf: &NValue, now: &NValue, tol: f64) -> (Vec<Change>, Vec<Change>, Vec<Change>) {
     let (mut worse, mut better, mut counts) = (Vec::new(), Vec::new(), Vec::new());
     for k in HIGHER.iter().chain(LOWER.iter()) {
@@ -598,7 +599,10 @@ mod tests {
         assert_eq!(w, vec![("ground".to_owned(), "90.0".to_owned(), "89.9".to_owned())]);
         assert_eq!(b, vec![("extra_ground".to_owned(), "5.0".to_owned(), "4.0".to_owned())]);
         // 3 == 3.0 in Python, and a measure missing on both sides is equal: only the changed count is listed
-        assert_eq!(c, vec![("sectors_candidate".to_owned(), "12".to_owned(), "13".to_owned())]);
+        assert_eq!(
+            c,
+            vec![("sectors_candidate".to_owned(), "12".to_owned(), "13".to_owned())]
+        );
     }
 
     fn run_args(args: &[&str]) -> (i32, String) {

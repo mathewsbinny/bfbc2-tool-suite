@@ -1,5 +1,11 @@
 //! Suite-wide Rust invariants and synthetic CLI tests (PX5 + PX6).
 //! Replaces `tests/test_repo.py` and verifies zero `.py` files remain in `bfbc2-tool-suite`.
+#![allow(
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::panic,
+    reason = "integration test"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -21,7 +27,17 @@ fn bfbc2_bin() -> PathBuf {
 fn zero_python_files_in_suite() {
     let root = suite_root();
     let out = Command::new("git")
-        .args(["-C", &root.to_string_lossy(), "ls-files", "--cached", "--others", "--exclude-standard", "--", "*.py", "*.pyw"])
+        .args([
+            "-C",
+            &root.to_string_lossy(),
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "--",
+            "*.py",
+            "*.pyw",
+        ])
         .output()
         .expect("git ls-files");
     assert!(out.status.success(), "git ls-files failed");
@@ -55,17 +71,17 @@ fn repo_root_has_license_and_tool_readmes() {
     ] {
         let dir = root.join(tool);
         if dir.is_dir() {
-            assert!(
-                dir.join("README.md").is_file(),
-                "{tool}/README.md missing"
-            );
+            assert!(dir.join("README.md").is_file(), "{tool}/README.md missing");
         }
     }
 }
 
 #[test]
 fn cli_version_and_baseline_pass_without_python() {
-    let ver = Command::new(bfbc2_bin()).arg("--version").output().expect("bfbc2 --version");
+    let ver = Command::new(bfbc2_bin())
+        .arg("--version")
+        .output()
+        .expect("bfbc2 --version");
     assert!(ver.status.success(), "bfbc2 --version failed");
     assert!(String::from_utf8_lossy(&ver.stdout).starts_with("bfbc2 "));
 

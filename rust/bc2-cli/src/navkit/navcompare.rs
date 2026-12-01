@@ -144,7 +144,8 @@ pub fn report(r: &Value) -> Vec<String> {
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let pos: Vec<&String> = args.iter().filter(|a| !a.starts_with("--")).collect();
     if pos.len() != 3 {
-        py.print(&pyfmt::docstring(r###""""NavKit: compare two pathdata.hpd files of a level on the positions where its AI is ordered to go.
+        py.print(&pyfmt::docstring(
+            r#""""NavKit: compare two pathdata.hpd files of a level on the positions where its AI is ordered to go.
 
 Usage: navcompare.py <level.xml> <reference.hpd> <candidate.hpd> [--json]
 
@@ -156,7 +157,8 @@ For the level's AI order and patrol positions (ordercheck.order_points) it repor
                  connects (a guide: the reference has gaps of its own)
   size           sectors, route nodes and edges per file
 
-The reference is normally the level's original (DICE) file, the candidate NavKit's build; any two files work.""""###))?;
+The reference is normally the level's original (DICE) file, the candidate NavKit's build; any two files work.""""#,
+        ))?;
         return Ok(1);
     }
     let r = compare(pos[0], pos[1], pos[2])?;

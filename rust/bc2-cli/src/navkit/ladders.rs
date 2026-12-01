@@ -95,7 +95,7 @@ pub fn extract(level_dir: &str, extra: &[String]) -> PyResult<Value> {
 /// `ladders.py <level dir> [<more blueprint folders>...]`.
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if args.is_empty() {
-        py.print(&pyfmt::docstring(r###""""NavKit: the level's ladders, for ladder links in the path data (navwalk.walkable seeds the far end of a ladder whose
+        py.print(&pyfmt::docstring(r#""""NavKit: the level's ladders, for ladder links in the path data (navwalk.walkable seeds the far end of a ladder whose
 near end is walkable; the build links a node at each end).
 
 Ladders are objects (LadderEntityData): a soldier who walks into one, facing it, climbs it - the AI too (a friendly
@@ -106,7 +106,7 @@ A ladder is found by its blueprint path (containing 'ladder', with a collision m
 objects (objects.json from levelobjects.py); its collision model in world space gives the box: foot = the box
 bottom, top = the box top.
 
-Usage: ladders.py <level dir> [<more blueprint folders>...]   writes <level dir>\\ladders.json""""###))?;
+Usage: ladders.py <level dir> [<more blueprint folders>...]   writes <level dir>\\ladders.json""""#))?;
         return Ok(1);
     }
     let lad = extract(&args[0], &args[1..])?;

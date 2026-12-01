@@ -88,7 +88,7 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let db_name = a.one("--db").unwrap_or("wake");
     let raw = load_db_bytes(py, db_name)?;
     let opened = shaderdb::open::open(&raw, Some(9), Some(true), db_name)
-        .map_err(|e| Fail::Err(PyErr::new("ShaderDbError", e.to_string())))?;
+        .map_err(|e| Fail::Err(PyErr::new("ShaderDbError", e.clone())))?;
     let db = &opened.db;
     let limit = a
         .one("--limit")

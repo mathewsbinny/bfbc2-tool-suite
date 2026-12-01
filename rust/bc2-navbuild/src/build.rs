@@ -507,7 +507,9 @@ pub fn file_bytes(
     let mut sg = sg;
     if sw.prelinker_overlap {
         let stitched = graphfile::prelinker_stitch_overlap(&mut sg, cfg.dist_edge_max, 2.5, 1.2);
-        log.line(&format!("prelinker overlap (NKM5): {stitched} cross-sector edges stitched"));
+        log.line(&format!(
+            "prelinker overlap (NKM5): {stitched} cross-sector edges stitched"
+        ));
     }
     let fs = FileSettings {
         shadow,

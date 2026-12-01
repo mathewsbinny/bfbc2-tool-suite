@@ -19,7 +19,7 @@ use crate::pyfmt::docstring;
 use crate::pyos;
 use crate::pyproc::{Py, PyResult};
 
-const SOURCE: &str = r###""""NavKit: structural checks of a pathdata.hpd - what DICE's files always satisfy and the game relies on.
+const SOURCE: &str = r#""""NavKit: structural checks of a pathdata.hpd - what DICE's files always satisfy and the game relies on.
 
   hpdcheck.py <pathdata.hpd> [...]          exit code 0 when every file passes, 1 otherwise
 
@@ -33,7 +33,7 @@ Checks, per file:
   detail features     every D line has 2+ points; every F polygon is closed (first point repeated) with a horizontal
                       unit direction (infantry files: +-x / +-z; vehicle files also diagonals) - the build's detail_features
 Every check holds on DICE's 15 files (13 campaign levels, ONS_MP_002 / 004; 2026-10-23). Not checked: the owner bit
-of border nodes (field c bit 16) - DICE's files have border nodes with no owner copy and with two or more.""""###;
+of border nodes (field c bit 16) - DICE's files have border nodes with no owner copy and with two or more.""""#;
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if args.is_empty() {
         py.print(&docstring(SOURCE))?;

@@ -321,10 +321,7 @@ fn enum_cmds(merged: &Tree, linux: &Tree) -> R<EnumCmds> {
 /// entries stay synchronized with the Linux cull-tree slots.
 #[must_use]
 pub fn dlpp_slot_map(merged_slots: &[(String, i64)], linux_slots: &[(String, i64)]) -> HashMap<i64, i64> {
-    let by_guid: HashMap<String, i64> = linux_slots
-        .iter()
-        .map(|(g, s)| (g.to_ascii_lowercase(), *s))
-        .collect();
+    let by_guid: HashMap<String, i64> = linux_slots.iter().map(|(g, s)| (g.to_ascii_lowercase(), *s)).collect();
     let mut map = HashMap::new();
     for (g, old_slot) in merged_slots {
         if *old_slot != 0

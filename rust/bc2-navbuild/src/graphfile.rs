@@ -230,12 +230,17 @@ fn bucket(v: f64, w: f64) -> i64 {
 /// anchor (a point within `anchor_xz` across and `anchor_dy` of a node's ground) and come within `xz` across and
 /// `dy` in height of a node of an island of `min_nodes` or more.
 #[must_use]
+#[allow(
+    clippy::too_many_lines,
+    reason = "shadow island pass keeps all anchor/terrain checks in one place"
+)]
 pub fn shadow_islands<S: BuildHasher>(
     graphs: &[SectorGraph],
     anchors: &[[f64; 3]],
     terrain: &HashSet<u32, S>,
     s: &Shadow,
 ) -> ShadowStats {
+    type NodeBucketEntry = ([f64; 3], u32);
     let (root, size, pos) = components(graphs);
     let mut small: HashSet<u32> = size
         .iter()
@@ -276,7 +281,7 @@ pub fn shadow_islands<S: BuildHasher>(
     // NAV-JOINGAP (part 3): an anchor protects only the island of the ground it stands on (the island of
     // its single nearest route node within anchor_xz / anchor_dy), so a spawn standing on a main island
     // does not rescue an adjacent micro-island pocket.
-    let mut node_buckets: HashMap<(i64, i64), Vec<([f64; 3], u32)>> = HashMap::new();
+    let mut node_buckets: HashMap<(i64, i64), Vec<NodeBucketEntry>> = HashMap::new();
     #[allow(
         clippy::iter_over_hash_type,
         reason = "each anchor takes the unique minimum distance across all nodes in its neighbourhood"
@@ -301,7 +306,8 @@ pub fn shadow_islands<S: BuildHasher>(
                 for &(p, r) in v {
                     if (p[1] - s.y_offset - a[1]).abs() <= s.anchor_dy {
                         let d = hypot(a[0] - p[0], a[2] - p[2]);
-                        if d <= s.anchor_xz && best.is_none_or(|b| d < b.0 || (d == b.0 && r < b.1)) {
+                        if d <= s.anchor_xz && best.is_none_or(|b| d < b.0 || (d.to_bits() == b.0.to_bits() && r < b.1))
+                        {
                             best = Some((d, r));
                         }
                     }
@@ -583,6 +589,11 @@ pub fn relocate_owner_edges(graphs: &mut [SectorGraph], layout: &Layout) -> (usi
 /// vertically, ordered shortest-first; stitches `(u, v)` when the combined graph has no existing route at most
 /// `over_connection_ratio * dist(u, v)` long (promoting both endpoints to border nodes `| 0x8000_0000` and
 /// mirroring the partner node + edge into the owning sector). Returns the count of stitched pairs.
+#[allow(
+    clippy::too_many_lines,
+    clippy::indexing_slicing,
+    reason = "prelinker overlap stitching indexes valid sector pairs and mirrors border nodes"
+)]
 pub fn prelinker_stitch_overlap(
     graphs: &mut [SectorGraph],
     dist_edge_max: f64,
@@ -597,10 +608,7 @@ pub fn prelinker_stitch_overlap(
     for g in graphs.iter() {
         for &(a, b) in &g.pairs {
             if let (Some(na), Some(nb)) = (g.nodes.get(a), g.nodes.get(b)) {
-                let d = dist3(
-                    (na.pos[0], na.pos[1], na.pos[2]),
-                    (nb.pos[0], nb.pos[1], nb.pos[2]),
-                );
+                let d = dist3((na.pos[0], na.pos[1], na.pos[2]), (nb.pos[0], nb.pos[1], nb.pos[2]));
                 let ua = na.id & 0x7FFF_FFFF;
                 let ub = nb.id & 0x7FFF_FFFF;
                 adj.entry(ua).or_default().push((ub, d));
@@ -624,9 +632,9 @@ pub fn prelinker_stitch_overlap(
             }
             for (ni, a) in graphs[i].nodes.iter().enumerate() {
                 // Node a must lie within `dist_edge_max` of sector j's 100 m square.
-                let dx_j = (oxj - a.pos[0]).max(0.0).max(a.pos[0] - (oxj + 100.0));
-                let dz_j = (ozj - a.pos[2]).max(0.0).max(a.pos[2] - (ozj + 100.0));
-                if dx_j > dist_edge_max || dz_j > dist_edge_max {
+                let dist_x = (oxj - a.pos[0]).max(0.0).max(a.pos[0] - (oxj + 100.0));
+                let dist_z = (ozj - a.pos[2]).max(0.0).max(a.pos[2] - (ozj + 100.0));
+                if dist_x > dist_edge_max || dist_z > dist_edge_max {
                     continue;
                 }
                 for (nj, b) in graphs[j].nodes.iter().enumerate() {
@@ -636,10 +644,7 @@ pub fn prelinker_stitch_overlap(
                     if (a.pos[1] - b.pos[1]).abs() > max_dy {
                         continue;
                     }
-                    let d = dist3(
-                        (a.pos[0], a.pos[1], a.pos[2]),
-                        (b.pos[0], b.pos[1], b.pos[2]),
-                    );
+                    let d = dist3((a.pos[0], a.pos[1], a.pos[2]), (b.pos[0], b.pos[1], b.pos[2]));
                     if d > 1e-4 && d <= dist_edge_max {
                         cands.push((d, i, ni, j, nj));
                     }
@@ -647,7 +652,10 @@ pub fn prelinker_stitch_overlap(
             }
         }
     }
-    cands.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| (a.1, a.2, a.3, a.4).cmp(&(b.1, b.2, b.3, b.4))));
+    cands.sort_by(|a, b| {
+        a.0.total_cmp(&b.0)
+            .then_with(|| (a.1, a.2, a.3, a.4).cmp(&(b.1, b.2, b.3, b.4)))
+    });
 
     let has_short_path = |adj: &BTreeMap<u32, Vec<(u32, f64)>>, start: u32, goal: u32, limit: f64| -> bool {
         use std::cmp::Ordering;
@@ -720,26 +728,24 @@ pub fn prelinker_stitch_overlap(
             slot.id = border_b;
         }
         // Mirror border_b into sector si and border_a into sector sj so both sectors carry the link.
-        let idx_b_in_i = match graphs[si].nodes.iter().position(|n| n.id == border_b) {
-            Some(k) => k,
-            None => {
-                graphs[si].nodes.push(RouteNode {
-                    id: border_b,
-                    pos: nb.pos,
-                });
-                graphs[si].nodes.len() - 1
-            }
+        let idx_b_in_i = if let Some(k) = graphs[si].nodes.iter().position(|n| n.id == border_b) {
+            k
+        } else {
+            graphs[si].nodes.push(RouteNode {
+                id: border_b,
+                pos: nb.pos,
+            });
+            graphs[si].nodes.len() - 1
         };
         graphs[si].pairs.push((ni, idx_b_in_i));
-        let idx_a_in_j = match graphs[sj].nodes.iter().position(|n| n.id == border_a) {
-            Some(k) => k,
-            None => {
-                graphs[sj].nodes.push(RouteNode {
-                    id: border_a,
-                    pos: na.pos,
-                });
-                graphs[sj].nodes.len() - 1
-            }
+        let idx_a_in_j = if let Some(k) = graphs[sj].nodes.iter().position(|n| n.id == border_a) {
+            k
+        } else {
+            graphs[sj].nodes.push(RouteNode {
+                id: border_a,
+                pos: na.pos,
+            });
+            graphs[sj].nodes.len() - 1
         };
         graphs[sj].pairs.push((nj, idx_a_in_j));
 
@@ -1394,8 +1400,14 @@ mod tests {
             sid: 0x0101,
             bounds: [0.0, 100.0, 0.0, 1.0, 0.0, 100.0],
             nodes: vec![
-                RouteNode { id: 1, pos: [0.0, 0.0, 0.0] },
-                RouteNode { id: 2, pos: [1.05, 0.0, 0.0] },
+                RouteNode {
+                    id: 1,
+                    pos: [0.0, 0.0, 0.0],
+                },
+                RouteNode {
+                    id: 2,
+                    pos: [1.05, 0.0, 0.0],
+                },
             ],
             pairs: vec![(0, 1)],
             origin: Some((0.0, 0.0)),
@@ -1420,8 +1432,14 @@ mod tests {
                 sid: 0x0101,
                 bounds: [0.0, 100.0, 0.0, 1.0, 0.0, 100.0],
                 nodes: vec![
-                    RouteNode { id: 10, pos: [97.0, 0.0, 50.0] },
-                    RouteNode { id: 11, pos: [90.0, 0.0, 50.0] },
+                    RouteNode {
+                        id: 10,
+                        pos: [97.0, 0.0, 50.0],
+                    },
+                    RouteNode {
+                        id: 11,
+                        pos: [90.0, 0.0, 50.0],
+                    },
                 ],
                 pairs: vec![(0, 1)],
                 origin: Some((0.0, 0.0)),
@@ -1430,8 +1448,14 @@ mod tests {
                 sid: 0x0201,
                 bounds: [100.0, 200.0, 0.0, 1.0, 0.0, 100.0],
                 nodes: vec![
-                    RouteNode { id: 20, pos: [103.0, 0.0, 50.0] },
-                    RouteNode { id: 21, pos: [110.0, 0.0, 50.0] },
+                    RouteNode {
+                        id: 20,
+                        pos: [103.0, 0.0, 50.0],
+                    },
+                    RouteNode {
+                        id: 21,
+                        pos: [110.0, 0.0, 50.0],
+                    },
                 ],
                 pairs: vec![(0, 1)],
                 origin: Some((100.0, 0.0)),

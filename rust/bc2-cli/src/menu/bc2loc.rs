@@ -21,7 +21,7 @@ use crate::pyproc::{self, Fail, Py, PyResult};
 use bc2_menu::error::MenuError;
 use bc2_menu::loc::{LocFile, PC_PREFIX, languages, load};
 
-const SOURCE: &str = r###""""bc2loc.py - the game's localized texts (Localization/bin/language_<lang>_normal.bin): look up a key, search the
+const SOURCE: &str = r#""""bc2loc.py - the game's localized texts (Localization/bin/language_<lang>_normal.bin): look up a key, search the
 texts, list the keys a menu movie uses.
 
   python bc2loc.py get <key | 0xHASH>... [--lang english]   the text of a key (its PC text \"WIN32_<key>\" first)
@@ -52,7 +52,7 @@ The file is read, decoded and written in the suite's Rust core when it is built 
 loc_histogram / LocTable, loc_write, loc_khash; the same entries, texts and bytes). Where the reference would raise,
 or a text holds a character the core leaves to it, the Python runs (khash_reference, LocFile._parse_reference,
 LocFile.decode_reference, LocFile.to_bytes_reference: the reference, kept as the fallback), so the errors stay this
-module's; BFBC2_PURE_PYTHON=1 or use_native(False) runs the Python only.""""###;
+module's; BFBC2_PURE_PYTHON=1 or use_native(False) runs the Python only.""""#;
 
 /// `movie_constants_all(root)`.
 fn movie_constants_all(root: Option<&str>) -> PyResult<BTreeSet<String>> {

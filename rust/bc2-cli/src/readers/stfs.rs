@@ -16,7 +16,7 @@ use super::{latin1, lower, makedirs_for, open_check, target};
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyResult, write_file};
 
-const SOURCE: &str = r###""""stfs.py - read-only lister/extractor for Xbox 360 content packages (STFS: LIVE / PIRS / CON).
+const SOURCE: &str = r#""""stfs.py - read-only lister/extractor for Xbox 360 content packages (STFS: LIVE / PIRS / CON).
 
 Usage: python stfs.py info <package>
        python stfs.py list <package> [filter]
@@ -36,7 +36,7 @@ Velocity reads them). File table entries are 0x40 bytes: name (0x28), flags (low
 The header, the file table and each file's bytes are read in the suite's Rust core when it is built (round F0:
 bc2_native.stfs_open / StfsReader, the same values, entries and bytes). Where the reference would raise or never
 finish, the Python reads the package (Package._open_reference, read_reference: the reference, kept as the fallback);
-BFBC2_PURE_PYTHON=1 or use_native(False) runs the Python only.""""###;
+BFBC2_PURE_PYTHON=1 or use_native(False) runs the Python only.""""#;
 
 /// `repr(bytes)` of the magic.
 fn bytes_repr(b: &[u8]) -> String {

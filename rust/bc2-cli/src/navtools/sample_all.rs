@@ -11,10 +11,28 @@ use crate::pyos;
 use crate::pyproc::{Py, PyErr, PyResult};
 
 const LEVELS: &[&str] = &[
-    "sp_01", "sp_02", "sp_03", "sp_04", "sp_003_b", "sp_004_b", "sp_005", "sp_005_b", "sp_006", "sp_007", "sp_008",
-    "sp_008_b", "sp_009", "ons_mp_002", "ons_mp_004",
+    "sp_01",
+    "sp_02",
+    "sp_03",
+    "sp_04",
+    "sp_003_b",
+    "sp_004_b",
+    "sp_005",
+    "sp_005_b",
+    "sp_006",
+    "sp_007",
+    "sp_008",
+    "sp_008_b",
+    "sp_009",
+    "ons_mp_002",
+    "ons_mp_004",
 ];
 
+#[allow(
+    clippy::too_many_lines,
+    clippy::indexing_slicing,
+    reason = "CLI argument parsing and batch driver"
+)]
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let mut opts: Vec<(&str, &str)> = Vec::new();
     for w in args.windows(2) {
@@ -56,13 +74,15 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         }
     }
     let pr = Project::new(Some(&root))?;
-    let log_path = get("--log")
-        .map(ToOwned::to_owned)
-        .unwrap_or_else(|| format!("{root}\\work\\navsample\\sample_all.log"));
+    let log_path = get("--log").map_or_else(|| format!("{root}\\work\\navsample\\sample_all.log"), ToOwned::to_owned);
     if let Some(parent) = std::path::Path::new(&log_path).parent() {
         let _ = std::fs::create_dir_all(parent);
     }
-    let mut logf = std::fs::OpenOptions::new().create(true).append(true).open(&log_path).ok();
+    let mut logf = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&log_path)
+        .ok();
     let mut emit = |py: &mut Py, msg: &str| {
         let _ = py.print(msg);
         if let Some(f) = logf.as_mut() {
@@ -73,7 +93,11 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let t0 = Instant::now();
     emit(
         py,
-        &format!("== sample_all: {} levels at pitch {pitch}: {}", order.len(), order.join(", ")),
+        &format!(
+            "== sample_all: {} levels at pitch {pitch}: {}",
+            order.len(),
+            order.join(", ")
+        ),
     );
     let mut done = Vec::new();
     let mut failed: Vec<(String, String)> = Vec::new();

@@ -18,7 +18,7 @@ use super::merge;
 use crate::pyfmt::{docstring, float_g, str_repr, thousands};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, suite_root};
 
-const SOURCE: &str = r###""""shaderdb.py - read, check, list and merge Battlefield: Bad Company 2's per-level compiled shader databases
+const SOURCE: &str = r#""""shaderdb.py - read, check, list and merge Battlefield: Bad Company 2's per-level compiled shader databases
 (Levels/<LV>/Shaders/Dx9_Single.res, Dx10_Single.res, Dx11_Single.res; FbrbTool types Dx9ShaderDatabase,
 Dx10ShaderDatabase, Dx11ShaderDatabase). The format is described in FORMAT.md beside this file.
 
@@ -61,7 +61,7 @@ Options: --dx 9|10|11 (default: from the file name, Dx9_* / Dx10_* / Dx11_*; for
 donors), --opfor <Project OPFOR BFBC2 folder> (default: OPFOR_ROOT, or project-opfor-bfbc2 next to the suite).
 
 The tool writes only the file you name and never writes into the game folder. A merged database is a new file:
-put it into a copy of the level bundle yourself (FbrbTool unpack / pack).""""###;
+put it into a copy of the level bundle yourself (FbrbTool unpack / pack).""""#;
 
 // ------------------------------------------------------------------------------------------- the parsers
 

@@ -29,18 +29,14 @@ const WRITTEN: &[&str] = &["ghidra", "pseudo", "index", "logs"];
 fn suite_root() -> PathBuf {
     if let Ok(exe) = env::current_exe() {
         for anc in exe.ancestors() {
-            if anc.join("spec").join("typeinfo.json").is_file()
-                && anc.join("tools").join("decomp").is_dir()
-            {
+            if anc.join("spec").join("typeinfo.json").is_file() && anc.join("tools").join("decomp").is_dir() {
                 return anc.to_path_buf();
             }
         }
     }
     if let Ok(cwd) = env::current_dir() {
         for anc in cwd.ancestors() {
-            if anc.join("spec").join("typeinfo.json").is_file()
-                && anc.join("tools").join("decomp").is_dir()
-            {
+            if anc.join("spec").join("typeinfo.json").is_file() && anc.join("tools").join("decomp").is_dir() {
                 return anc.to_path_buf();
             }
         }
@@ -55,9 +51,7 @@ fn sibling(suite: &Path, name: &str) -> PathBuf {
             return cand;
         }
     }
-    suite
-        .parent()
-        .map_or_else(|| PathBuf::from(name), |p| p.join(name))
+    suite.parent().map_or_else(|| PathBuf::from(name), |p| p.join(name))
 }
 
 fn default_db(suite: &Path) -> PathBuf {
@@ -73,9 +67,7 @@ fn default_db(suite: &Path) -> PathBuf {
             return cand;
         }
     }
-    suite
-        .parent()
-        .map_or_else(|| rel.clone(), |p| p.join(&rel))
+    suite.parent().map_or_else(|| rel.clone(), |p| p.join(&rel))
 }
 
 fn default_opfor(suite: &Path) -> PathBuf {
@@ -120,10 +112,7 @@ fn is_private_repo(repo: &Path, db: &Path) -> bool {
     let Ok(gi) = fs::read_to_string(gi_path) else {
         return false;
     };
-    let ignored: Vec<String> = gi
-        .lines()
-        .map(|l| l.trim().trim_matches('/').to_owned())
-        .collect();
+    let ignored: Vec<String> = gi.lines().map(|l| l.trim().trim_matches('/').to_owned()).collect();
     WRITTEN
         .iter()
         .all(|w| ignored.iter().any(|ig| ig == w || ig.ends_with(&format!("/{w}"))))
@@ -155,11 +144,8 @@ fn headless(db: &Path, heap: &str, args: &[String], log_name: &str) -> Result<i3
     let logs_dir = db.join("logs");
     fs::create_dir_all(&logs_dir).map_err(|e| format!("mkdir {}: {e}", logs_dir.display()))?;
     let log_path = logs_dir.join(log_name);
-    let log_out = File::create(&log_path)
-        .map_err(|e| format!("create {}: {e}", log_path.display()))?;
-    let log_err = log_out
-        .try_clone()
-        .map_err(|e| format!("clone log handle: {e}"))?;
+    let log_out = File::create(&log_path).map_err(|e| format!("create {}: {e}", log_path.display()))?;
+    let log_err = log_out.try_clone().map_err(|e| format!("clone log handle: {e}"))?;
 
     let mut cmd = Command::new(&bat);
     cmd.arg(db.join("ghidra"))
@@ -169,17 +155,11 @@ fn headless(db: &Path, heap: &str, args: &[String], log_name: &str) -> Result<i3
         .stdout(Stdio::from(log_out))
         .stderr(Stdio::from(log_err));
 
-    let status = cmd
-        .status()
-        .map_err(|e| format!("run {}: {e}", bat.display()))?;
+    let status = cmd.status().map_err(|e| format!("run {}: {e}", bat.display()))?;
     let code = status.code().unwrap_or(1);
     let preview: Vec<&str> = args.iter().take(3).map(String::as_str).collect();
     pystdio::emit(
-        &format!(
-            "{} ... exit {code} (log {})\n",
-            preview.join(" "),
-            log_path.display()
-        ),
+        &format!("{} ... exit {code} (log {})\n", preview.join(" "), log_path.display()),
         "",
     );
     Ok(code)
@@ -230,14 +210,12 @@ fn run_plan_cmd(suite: &Path, args: &[String]) -> Result<i32, String> {
         out: &idx.join("names.json"),
     })?;
     pystdio::emit(&format!("{msg1}\n"), "");
-    let msg2 = gen_types::run_gen_types(
-        &suite.join("spec").join("typeinfo.json"),
-        &idx.join("types_plan.json"),
-    )?;
+    let msg2 = gen_types::run_gen_types(&suite.join("spec").join("typeinfo.json"), &idx.join("types_plan.json"))?;
     pystdio::emit(&format!("{msg2}\n"), "");
     Ok(0)
 }
 
+#[allow(clippy::too_many_lines, reason = "orchestrator CLI dispatch")]
 fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
     let Some(step) = args.first().map(String::as_str) else {
         return Err(format!("missing step\n{USAGE}"));
@@ -254,8 +232,8 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
     while i < args.len() {
         match args.get(i).map(String::as_str) {
             Some("--db") => db_arg = Some(PathBuf::from(next_val(args, &mut i, "--db")?)),
-            Some("--exe") => exe_arg = next_val(args, &mut i, "--exe")?.to_owned(),
-            Some("--heap") => heap = next_val(args, &mut i, "--heap")?.to_owned(),
+            Some("--exe") => next_val(args, &mut i, "--exe")?.clone_into(&mut exe_arg),
+            Some("--heap") => next_val(args, &mut i, "--heap")?.clone_into(&mut heap),
             Some("--threads") => {
                 threads = next_val(args, &mut i, "--threads")?
                     .parse()
@@ -266,8 +244,8 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
                     .parse()
                     .map_err(|_| "invalid --timeout".to_owned())?;
             }
-            Some("--skip") => skip = next_val(args, &mut i, "--skip")?.to_owned(),
-            Some("--range") => range = next_val(args, &mut i, "--range")?.to_owned(),
+            Some("--skip") => next_val(args, &mut i, "--skip")?.clone_into(&mut skip),
+            Some("--range") => next_val(args, &mut i, "--range")?.clone_into(&mut range),
             Some(other) => return Err(format!("unknown option {other}")),
             None => break,
         }
@@ -298,8 +276,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
                 } else {
                     exe_arg.clone()
                 };
-                fs::create_dir_all(db.join("ghidra"))
-                    .map_err(|e| format!("mkdir ghidra: {e}"))?;
+                fs::create_dir_all(db.join("ghidra")).map_err(|e| format!("mkdir ghidra: {e}"))?;
                 headless(
                     &db,
                     &heap,
@@ -341,11 +318,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
                 "apply.log",
             )?,
             "discover" => {
-                let parts: Vec<String> = skip
-                    .replace("0x", "")
-                    .split('-')
-                    .map(ToOwned::to_owned)
-                    .collect();
+                let parts: Vec<String> = skip.replace("0x", "").split('-').map(ToOwned::to_owned).collect();
                 let mut hargs = vec![
                     "-process".to_owned(),
                     PROGRAM.to_owned(),
@@ -361,11 +334,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
                 headless(&db, &heap, &hargs, "discover.log")?
             }
             "confirm" => {
-                let parts: Vec<String> = skip
-                    .replace("0x", "")
-                    .split('-')
-                    .map(ToOwned::to_owned)
-                    .collect();
+                let parts: Vec<String> = skip.replace("0x", "").split('-').map(ToOwned::to_owned).collect();
                 let mut hargs = vec![
                     "-process".to_owned(),
                     PROGRAM.to_owned(),
@@ -401,11 +370,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
             )?,
             "export" | "measure" => {
                 let rng: Vec<String> = if !range.is_empty() && s == "export" {
-                    range
-                        .replace("0x", "")
-                        .split('-')
-                        .map(ToOwned::to_owned)
-                        .collect()
+                    range.replace("0x", "").split('-').map(ToOwned::to_owned).collect()
                 } else {
                     Vec::new()
                 };
@@ -419,9 +384,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
                         .and_then(|x| u32::from_str_radix(x, 16).ok())
                         .ok_or_else(|| "invalid --range end".to_owned())?;
                     if (lo & 0xFFFF) != 0 || (hi.wrapping_add(1) & 0xFFFF) != 0 {
-                        return Err(
-                            "refused: --range must start and end on 64 KiB boundaries".to_owned(),
-                        );
+                        return Err("refused: --range must start and end on 64 KiB boundaries".to_owned());
                     }
                 }
                 let t_str = if s == "export" {
@@ -520,6 +483,7 @@ fn run_query_cmd(suite: &Path, args: &[String]) -> Result<i32, String> {
     Ok(code)
 }
 
+#[allow(clippy::too_many_lines, reason = "top-level decomp subcommand dispatch")]
 pub(crate) fn main(args: &[String]) -> ExitCode {
     let suite = suite_root();
     let res = match args.first().map(String::as_str) {

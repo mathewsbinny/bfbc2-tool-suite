@@ -1,18 +1,15 @@
-# The suite's checks on every push (any branch) and pull request (round P1, RELEASING.md), on Windows:
-# the Rust module's build, cargo fmt, clippy with warnings as errors, the workspace's cargo tests, ruff, mypy, and the
-# quick tier's game-free entries (python run_tests.py quick --no-game --ci-steps: the runner has no game copy, no
-# Project OPFOR folder and no graphics card; the entries that need them are skipped and named with the reason).
+# The suite's checks on every push (any branch) and pull request, on Windows:
+# cargo fmt, clippy with warnings as errors (workspace + each bc2-cli tool group alone),
+# the workspace's cargo tests, and a release build of bfbc2.exe.
 #
-# native.yml (pushes to main) builds and publishes the prebuilt module; this workflow publishes nothing. Cargo's
-# build folder is rust\target here (CARGO_TARGET_DIR=target, relative to rust\ for both cargo and
-# bfbc2core.native.target_dir), cached by Swatinem/rust-cache with the registry (main writes the cache, branches
-# read it). Estimated: native.yml's build and cargo checks take 8-15 minutes cold; the game-free quick tier ran in
-# 220 s at -j 2 on the development PC (expect about twice that on a 4-core runner); so about 20-25 minutes cold and
-# 12-15 warm. Not yet measured on GitHub.
+# native.yml (pushes to main) builds and publishes the prebuilt bfbc2.exe; this workflow publishes nothing.
+# Cargo's build folder is rust\target here (CARGO_TARGET_DIR=target, relative to rust\), cached by
+# Swatinem/rust-cache with the registry (main writes the cache, branches read it).
 #
-# The mit-only job (round XM2) runs beside it: bfbc2.exe (bc2-cli, every tool group) and the module (bc2-py) built
-# with --no-default-features, so without the xma feature, built and linted with warnings as errors, and `cargo tree`
-# must list no bc2-xma (the LGPL-2.1-or-later decoder) among what they link; the default build must list it.
+# The mit-only job (round XM2) runs beside it: bfbc2.exe (bc2-cli, every tool group) built with
+# --no-default-features, so without the xma feature, built and linted with warnings as errors, and
+# `cargo tree` must list no bc2-xma (the LGPL-2.1-or-later decoder) among what it links; the default
+# build must list it.
 name: checks
 
 on:
@@ -34,29 +31,23 @@ jobs:
     defaults:
       run:
         shell: pwsh
+        working-directory: rust
     env:
-      PYTHONIOENCODING: utf-8
       CARGO_TERM_COLOR: never
       CARGO_INCREMENTAL: '0'
-      CARGO_TARGET_DIR: target             # rust\target (cargo runs in rust\; bfbc2core.native resolves it there too)
+      CARGO_TARGET_DIR: target             # rust\target
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
-        with:
-          python-version: '3.13'           # the development PC's Python (the module itself serves 3.12 and later)
-
       - name: Time zone the goldens were recorded in
-        # the command lines' goldens hold local times (crashreader's report, navkit status's build time, the log
-        # folder's pruning by date), recorded on the development PC; the runner's UTC moved them 5 hours
+        # some command-line tests compare local timestamps recorded in EST
         run: |
           tzutil /s "Eastern Standard Time"
           tzutil /g
 
       - name: Rust toolchain (rust/rust-toolchain.toml)
-        working-directory: rust
         run: |
           $channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
           rustup toolchain install $channel --profile minimal --component rustfmt --component clippy
@@ -70,51 +61,28 @@ jobs:
           shared-key: checks
           save-if: ${{ github.ref == 'refs/heads/main' }}   # branches read main's cache; only main writes it
 
-      - name: Python packages (requirements.txt, the development PC's versions)
-        run: python -m pip install --disable-pip-version-check -r requirements.txt
-
-      - name: Build the module and bfbc2.exe
-        run: |
-          python rust/build_native.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          bin/bfbc2.exe --version
-          python -c "import sys; sys.path.insert(0, 'core'); import bfbc2core; print('bfbc2core', bfbc2core.__version__)"
-
       - name: cargo fmt --check
-        working-directory: rust
         run: cargo fmt --all --check
 
       - name: cargo clippy -D warnings
-        working-directory: rust
         run: cargo clippy --all-targets -- -D warnings
 
       - name: bfbc2.exe's tool groups, each built alone (clippy -D warnings)
-        working-directory: rust
         # round QW2 (audit AU2 A18): the groups are meant to build alone (bc2-cli/Cargo.toml [features])
         run: |
-          foreach ($g in @('menu','crash','nav','caches','stockmp','graft','audio','bf1943','meshview','cull','navkit','navtools','harness','texqa','shader','readers','import','mods','terrain')) {
+          foreach ($g in @('menu','crash','nav','caches','stockmp','graft','audio','bf1943','meshview','cull','navkit','navtools','harness','texqa','shader','readers','import','mods','terrain','levelcheck')) {
             cargo clippy -p bc2-cli --no-default-features --features $g -- -D warnings
             if ($LASTEXITCODE) { Write-Error "the $g group does not build alone"; exit $LASTEXITCODE }
           }
 
       - name: cargo test (the workspace)
-        working-directory: rust
         run: cargo test --workspace
 
-      - name: ruff
-        run: python tests/test_lint.py
-
-      - name: mypy
-        run: python tests/test_types.py
-
-      - name: Quick tier, game-free entries
-        # each FAIL line also as an annotation: they show on the run's page without signing in to read the log
+      - name: Build bfbc2.exe (release)
         run: |
-          python run_tests.py quick --no-game --ci-steps -j 2 2>&1 | Tee-Object -Variable out
-          $code = $LASTEXITCODE
-          $out | ForEach-Object { "$_" } | Where-Object { $_ -match '^\s*FAIL' } | Select-Object -First 10 |
-            ForEach-Object { $m = $_.Trim(); if ($m.Length -gt 900) { $m = $m.Substring(0, 900) }; Write-Output "::error title=quick tier::$m" }
-          exit $code
+          cargo build --release -p bc2-cli
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./target/release/bfbc2.exe --version
 
   mit-only:
     # round XM2: the binaries without the xma feature are MIT only (README.md, "Licence")
@@ -153,24 +121,21 @@ jobs:
           $cli = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq 'bc2-cli'
           $groups = @($cli.features.default | Where-Object { $_ -ne 'xma' }) -join ','
           "groups=$groups" >> $env:GITHUB_ENV
-          foreach ($g in @(@('-p', 'bc2-cli', '--no-default-features', '--features', $groups),
-                           @('-p', 'bc2-py', '--no-default-features'))) {
-            $tree = cargo tree @g -e normal --prefix none
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            if ($tree | Where-Object { $_ -match '^bc2-xma ' }) { Write-Error "bc2-xma is linked: cargo tree $g"; exit 1 }
-            Write-Output "ok   no bc2-xma: cargo tree $g"
-          }
-          foreach ($p in 'bc2-cli', 'bc2-py') {
-            $tree = cargo tree -p $p -e normal --prefix none
-            if (-not ($tree | Where-Object { $_ -match '^bc2-xma ' })) { Write-Error "the default $p does not link bc2-xma"; exit 1 }
-            Write-Output "ok   bc2-xma linked by the default $p"
-          }
+          $g = @('-p', 'bc2-cli', '--no-default-features', '--features', $groups)
+          $tree = cargo tree @g -e normal --prefix none
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($tree | Where-Object { $_ -match '^bc2-xma ' }) { Write-Error "bc2-xma is linked: cargo tree $g"; exit 1 }
+          Write-Output "ok   no bc2-xma: cargo tree $g"
+          $tree = cargo tree -p bc2-cli -e normal --prefix none
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (-not ($tree | Where-Object { $_ -match '^bc2-xma ' })) { Write-Error "the default bc2-cli does not link bc2-xma"; exit 1 }
+          Write-Output "ok   bc2-xma linked by the default bc2-cli"
 
-      - name: Build bfbc2.exe and the module without xma
-        run: cargo build -p bc2-cli -p bc2-py --no-default-features --features "bc2-cli/$($env:groups -replace ',', ',bc2-cli/')"
+      - name: Build bfbc2.exe without xma
+        run: cargo build -p bc2-cli --no-default-features --features "$($env:groups)"
 
       - name: cargo clippy -D warnings without xma
-        run: cargo clippy -p bc2-cli -p bc2-py -p bc2-convert --no-default-features --features "bc2-cli/$($env:groups -replace ',', ',bc2-cli/')" --all-targets -- -D warnings
+        run: cargo clippy -p bc2-cli -p bc2-convert --no-default-features --features "bc2-cli/$($env:groups -replace ',', ',bc2-cli/')" --all-targets -- -D warnings
 
       - name: cargo test without xma (bc2-convert)
         run: cargo test -p bc2-convert --no-default-features

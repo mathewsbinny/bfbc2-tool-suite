@@ -1,5 +1,5 @@
 //! `testharness.levelinfo` and `testharness.classify` (round PX1): what the harness reads about a level, from files only
-//! (the game copy's bundles for the AI layer, the load set and the SectorOffsets assets; the level as NavKit prepared it
+//! (the game copy's bundles for the AI layer, the load set and the `SectorOffsets` assets; the level as NavKit prepared it
 //! for the points), and which points are infantry points. Never written: the game copy and the work folder are read
 //! (the terrain unpack `level.heightfield_of` makes once is NavKit's own, as the Python's).
 //!
@@ -86,7 +86,7 @@ pub struct Spawner {
     pub kit: Option<String>,
 }
 
-/// A SectorOffsets asset: (x, z), or absent.
+/// A `SectorOffsets` asset: (x, z), or absent.
 pub type Asset = Option<(i64, i64)>;
 
 /// `levelinfo.LevelInfo` (an asset the Python could not read hands off, so there is no `'unread'` here).
@@ -128,9 +128,12 @@ impl LevelInfo {
 
 /// Python's `str.splitlines()` of a text whose line breaks are `\r`, `\n` or `\r\n` only (anything else hands off).
 fn splitlines(t: &str) -> PyResult<Vec<&str>> {
-    if t.chars()
-        .any(|c| matches!(c, '\x0b' | '\x0c' | '\x1c' | '\x1d' | '\x1e' | '\u{85}' | '\u{2028}' | '\u{2029}'))
-    {
+    if t.chars().any(|c| {
+        matches!(
+            c,
+            '\x0b' | '\x0c' | '\x1c' | '\x1d' | '\x1e' | '\u{85}' | '\u{2028}' | '\u{2029}'
+        )
+    }) {
         return Err(Fail::Python);
     }
     let mut out = Vec::new();
@@ -284,7 +287,8 @@ fn game_level(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
     for (t, p, ok) in info.load_set.clone() {
         if ok {
             let names = real_names(&p)?;
-            info.entries.insert(p.clone(), names.iter().map(|n| n.to_lowercase()).collect());
+            info.entries
+                .insert(p.clone(), names.iter().map(|n| n.to_lowercase()).collect());
             reals.insert(p, names);
         } else {
             info.notes.push(format!("load-set bundle not on disk: {t}"));
@@ -308,20 +312,20 @@ fn game_level(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
             let data = bundle_entry(p, &real)?;
             ai_layer(info, &data)?;
             let base = real.rsplit(['/', '\\']).next().unwrap_or(&real);
-            info.name = base.get(..base.len().saturating_sub(4)).unwrap_or("").to_owned();
+            base.get(..base.len().saturating_sub(4))
+                .unwrap_or("")
+                .clone_into(&mut info.name);
             info.level_partition_sha1 = Some(pyos::sha1_hex(&data));
             found = true;
             break;
         }
     }
     if !found {
-        info.notes.push("the level partition was not found in its own bundles".to_owned());
+        info.notes
+            .push("the level partition was not found in its own bundles".to_owned());
     }
     for kind in ["Infantry", "Vehicle"] {
-        let name = format!(
-            "levels/{lv}/precomputed/{}/sectoroffsets.dbx",
-            kind.to_lowercase()
-        );
+        let name = format!("levels/{lv}/precomputed/{}/sectoroffsets.dbx", kind.to_lowercase());
         let Some(holder) = own.iter().find(|p| info.entries[*p].contains(&name)) else {
             info.assets.push((kind, None));
             continue;
@@ -437,7 +441,11 @@ fn field_refs(el: Option<&Node<'_, '_>>, name: &str) -> Vec<String> {
         return Vec::new();
     };
     c.children()
-        .filter_map(|i| i.attr("ref").filter(|r| !r.is_empty() && *r != "null").map(str::to_owned))
+        .filter_map(|i| {
+            i.attr("ref")
+                .filter(|r| !r.is_empty() && *r != "null")
+                .map(str::to_owned)
+        })
         .collect()
 }
 
@@ -473,7 +481,11 @@ fn spawn_classes(ents: &[Ent<'_, '_, '_>], lv: &str) -> PyResult<HashMap<usize, 
                 Some(r) => r.rsplit_once('/').map_or(r, |(a, _)| a).to_owned(),
                 None => String::new(),
             };
-            let what = if bp.is_empty() { "a vehicle".to_owned() } else { bp.clone() };
+            let what = if bp.is_empty() {
+                "a vehicle".to_owned()
+            } else {
+                bp.clone()
+            };
             return Ok(Some((
                 format!("vehicle: {}", vehicle_kind(&bp)),
                 format!("starts in {what}"),
@@ -519,10 +531,7 @@ fn spawn_classes(ents: &[Ent<'_, '_, '_>], lv: &str) -> PyResult<HashMap<usize, 
                 format!("its {} alternate points are tested instead", alts.len()),
             ));
         }
-        out.insert(
-            e.e.index,
-            cls.unwrap_or_else(|| (INFANTRY.to_owned(), String::new())),
-        );
+        out.insert(e.e.index, cls.unwrap_or_else(|| (INFANTRY.to_owned(), String::new())));
     }
     Ok(out)
 }
@@ -646,7 +655,8 @@ fn points(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
             ));
         }
     } else {
-        info.notes.push("no converted level XML (navkit.py prepare): orders not read".to_owned());
+        info.notes
+            .push("no converted level XML (navkit.py prepare): orders not read".to_owned());
     }
     // the Python notes an error here ("terrain not read: ..."): its message is the Python's, so it decides
     info.heightfield = bc2_navbuild::inputs::level_terrain(root, lv, &fbrbtool).map_err(|_| Fail::Python)?;
@@ -818,6 +828,7 @@ impl<'a> Ground<'a> {
         Ok(!c.is_empty() && c.iter().map(|h| (h - p[1]).abs()).fold(f64::INFINITY, f64::min) <= 2.5)
     }
 
+    #[allow(clippy::many_single_char_names, reason = "3D coordinates x, y, z and heights t, w")]
     fn classify(&self, p: [f64; 3]) -> PyResult<(String, String)> {
         let [x, y, z] = p;
         let cells = self.cells(x, z)?;
@@ -839,10 +850,7 @@ impl<'a> Ground<'a> {
             if y - top > AIR_DY {
                 return Ok((
                     "airborne".to_owned(),
-                    format!(
-                        "{:.0} m above the ground, water or path data beneath",
-                        y - top
-                    ),
+                    format!("{:.0} m above the ground, water or path data beneath", y - top),
                 ));
             }
         }
@@ -855,10 +863,10 @@ pub fn by_ground(points: &mut [Point], ground: &Ground<'_>) -> PyResult<()> {
     for p in points {
         if p.cls == OTHER_MAP_UNSURE {
             if ground.stands(p.pos)? {
-                p.cls = INFANTRY.to_owned();
+                INFANTRY.clone_into(&mut p.cls);
                 p.why = String::new();
             } else {
-                p.cls = "other map".to_owned();
+                "other map".clone_into(&mut p.cls);
                 continue;
             }
         }

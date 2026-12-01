@@ -28,7 +28,7 @@ use crate::pyfmt::{docstring, float_repr};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file};
 
-const SOURCE: &str = r###""""NavKit: cell-by-cell area boundary diagnostic against DICE's path data (normal pitch, single-layer columns).
+const SOURCE: &str = r#""""NavKit: cell-by-cell area boundary diagnostic against DICE's path data (normal pitch, single-layer columns).
 
   navboundary.py <level> [<candidate.hpd>] [--out <folder>] [--region x0,z0,x1,z1] [--opfor <folder>]
 
@@ -48,7 +48,7 @@ dataset, both ways), ground in one dataset only.
 
 Writes to --out (default OPFOR's work\\navkit\\boundary\\<level>): cells.csv, edges.csv (non-interior edges),
 portals.csv, summary.json, and maps: overview.png (whole level) and worst_sector.png (the 100 m square with the
-most missing + extra edges), or region.png for --region.""""###;
+most missing + extra edges), or region.png for --region.""""#;
 
 /// A value as Python's `str()` prints it.
 pub fn py_str(v: &Value) -> String {

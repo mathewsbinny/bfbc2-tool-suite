@@ -26,7 +26,7 @@ use crate::navshared::parityrow::level_xml;
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyResult, read_file};
 
-const SOURCE: &str = r###""""NavKit: vehicle path data - the land-vehicle `pathdata.hpd` (pathfinding type \"Vehicle\", spec 2.1 / 2.2).
+const SOURCE: &str = r#""""NavKit: vehicle path data - the land-vehicle `pathdata.hpd` (pathfinding type \"Vehicle\", spec 2.1 / 2.2).
 
 BC2 ships two Kynapse data sets per level: `ai\\levels\\<level>\\infantry\\pathdata.hpd` and `...\\vehicle\\pathdata.hpd`.
 The vehicle file has the infantry file's format exactly (header, sector table, route graph, runtime mesh - spec 4);
@@ -62,7 +62,7 @@ Usage:
 Output goes to OPFOR's work\\navvehicle\\<level>\\pathdata.hpd (never into the game folder).
 Integration into navkit.py (planned, see README \"Vehicle path data\"). The Rust stage takes the ready walkability
 grid (surfaces, keep, gradients) and the vehicle settings (vehicle_settings: overrides of the build's Rust defaults) -
-stage_on_grid.""""###;
+stage_on_grid.""""#;
 
 struct PyLog<'a>(&'a mut Py);
 
@@ -76,9 +76,7 @@ impl Log for PyLog<'_> {
 }
 
 fn opt_arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
-    args.windows(2)
-        .find(|w| w[0] == flag)
-        .map(|w| w[1].as_str())
+    args.windows(2).find(|w| w[0] == flag).map(|w| w[1].as_str())
 }
 
 fn file_offsets(data: &[u8]) -> Option<(i64, i64)> {
@@ -161,10 +159,11 @@ fn info_json(path: &str) -> PyResult<String> {
             first_vals.insert((f64::from(n0.value) * 100.0).round() as i64);
         }
     }
-    let offs = file_offsets(&data)
-        .map(|(x, z)| format!("[{x}, {z}]"))
-        .unwrap_or_else(|| "null".into());
-    let dist_edge: Vec<String> = first_vals.into_iter().map(|v| format!("{}", v as f64 / 100.0)).collect();
+    let offs = file_offsets(&data).map_or_else(|| "null".into(), |(x, z)| format!("[{x}, {z}]"));
+    let dist_edge: Vec<String> = first_vals
+        .into_iter()
+        .map(|v| format!("{}", v as f64 / 100.0))
+        .collect();
     let map_str = |m: &BTreeMap<String, usize>| -> String {
         let items: Vec<String> = m.iter().map(|(k, v)| format!("\"{k}\": {v}")).collect();
         format!("{{{}}}", items.join(", "))
@@ -206,7 +205,10 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
                 .unwrap_or(rest.len());
             rest[..end].parse().ok()
         };
-        (get_i64("xoff").ok_or(Fail::Python)?, get_i64("zoff").ok_or(Fail::Python)?)
+        (
+            get_i64("xoff").ok_or(Fail::Python)?,
+            get_i64("zoff").ok_or(Fail::Python)?,
+        )
     };
 
     let lv_dir = root.join("work").join("levels").join(&lv);
@@ -255,7 +257,9 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
         }
     }
 
-    let xml_path = level_xml(&root_str, &lv).map_err(|_| Fail::Python)?.ok_or(Fail::Python)?;
+    let xml_path = level_xml(&root_str, &lv)
+        .map_err(|_| Fail::Python)?
+        .ok_or(Fail::Python)?;
     let xml = std::fs::read_to_string(&xml_path).map_err(|_| Fail::Python)?;
     let seeds_kind: Vec<&str> = opt_arg(args, "--seeds").unwrap_or("land").split('+').collect();
     let spawns = vehicle::vehicle_spawns(&xml);

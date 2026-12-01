@@ -21,7 +21,7 @@ use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyErr, PyResult};
 use bc2_menu::error::MenuError;
 
-const SOURCE: &str = r###""""aptcheck.py - checks patched APT menu movies against the rules that crash the game's menu loader, before a build
+const SOURCE: &str = r#""""aptcheck.py - checks patched APT menu movies against the rules that crash the game's menu loader, before a build
 reaches the game.
 
   python aptcheck.py verify <original> <patched> [--patch <file.patch>] [--brief]
@@ -58,7 +58,7 @@ check   the rules above on one movie by itself (the stock movies have a few of t
 --brief leaves out the changed ranges' details. --opfor <folder> names Project OPFOR BFBC2 (default: OPFOR_ROOT, or a
 \"project-opfor-bfbc2\" folder next to the suite).
 Exit code: 0 no errors, 1 errors (or the tool could not run). Rules: OPFOR's DEVELOPMENT_NOTES.md section 3 (\"APT
-menus\", \"Menu build pipeline\"); the format: bfbc2-console-readers\\apt\\apt.py. Nothing is written into the game folder.""""###;
+menus\", \"Menu build pipeline\"); the format: bfbc2-console-readers\\apt\\apt.py. Nothing is written into the game folder.""""#;
 
 // ------------------------------------------------------------------------------------------------ analysis
 

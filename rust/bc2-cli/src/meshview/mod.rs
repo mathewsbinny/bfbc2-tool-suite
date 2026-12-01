@@ -11,7 +11,7 @@ use crate::gameindex;
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyResult, Tool};
 
-const DOC: &str = r###""""meshview.py - look at the game's models: a picture of a mesh's parts with their colour textures. To look around
+const DOC: &str = r#""""meshview.py - look at the game's models: a picture of a mesh's parts with their colour textures. To look around
 a mesh (orbit, levels of detail, parts, destruction states, textures by channel), use the map editor's asset preview.
 
   python meshview.py <mesh>... [--out <folder>] [--lod N] [--size W] [--view side|top|front] [--opfor <folder>]
@@ -26,7 +26,7 @@ How a mesh is read (the console converter's FORMAT.md sections 3-4): <mesh>_lod<
 their vertex and index ranges; each part's vertex layout is in the shader database of a level that draws the mesh
 (section 8.3: '<mesh>_lod<N>/<part>/standard' -> layout); the mesh blueprint (<mesh>.dbx) gives each surface name its
 shader, and the database entry '<mesh>/<shader>' names the shader's textures (the colour map is drawn). Positions are
-the parts' rest positions (skinned meshes: the pose they were modelled in). Nothing in the game copy is written.""""###;
+the parts' rest positions (skinned meshes: the pose they were modelled in). Nothing in the game copy is written.""""#;
 
 /// The group's tools.
 pub const TOOLS: &[Tool] = &[Tool {

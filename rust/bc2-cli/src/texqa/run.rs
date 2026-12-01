@@ -903,12 +903,12 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
             ))?;
         }
     }
-    let dice_ix = if !a.no_dice {
+    let dice_ix = if a.no_dice {
+        None
+    } else {
         crate::gameindex::find_opfor(None)
             .ok()
             .and_then(|root| crate::gameindex::load(py, &root).ok())
-    } else {
-        None
     };
     let _ = (&bf1943_src, &dice_ix);
     if a.out.is_empty() || pyos::isfile(&a.out) {
@@ -917,7 +917,9 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     if let Some(w) = &a.write_baseline
         && pyos::dirname(w)?.is_empty()
     {
-        return Err(qa_err(format!("{w}: --write-baseline needs a path with a parent folder")));
+        return Err(qa_err(format!(
+            "{w}: --write-baseline needs a path with a parent folder"
+        )));
     }
     let ran = run(py, &a, &sources)?;
     let rows = ran.rows;

@@ -546,6 +546,7 @@ impl MeshJoinIndex {
     /// Builds the portal-connected area groups and cell lookup for `nav`.
     #[must_use]
     pub fn new(nav: &NavData) -> Self {
+        type BorderSeg = (usize, [f64; 3], [f64; 3]);
         let na = nav.areas.len();
         let mut parent: Vec<usize> = (0..na).collect();
         let find = |p: &mut [usize], mut a: usize| -> usize {
@@ -578,19 +579,19 @@ impl MeshJoinIndex {
         }
         for (k, a) in nav.areas.iter().enumerate() {
             for &(_, _, target) in &a.portals {
-                if let Some(&other) = by_sec_idx.get(&(a.sector, target as usize)) {
+                if let Some(&other) = by_sec_idx.get(&(a.sector, target)) {
                     unite(&mut parent, k, other);
                 }
             }
         }
 
         // 2. Cross-sector border portals: bucket by quantized midpoint (0.25 m grid) and match endpoints within 0.25 m
-        let mut border_buckets: HashMap<(i64, i64, i64), Vec<(usize, [f64; 3], [f64; 3])>> = HashMap::new();
+        let mut border_buckets: HashMap<(i64, i64, i64), Vec<BorderSeg>> = HashMap::new();
         for (k, a) in nav.areas.iter().enumerate() {
             for &(p0, p1) in &a.borders {
-                let mx = 0.5 * (p0[0] + p1[0]);
-                let my = 0.5 * (p0[1] + p1[1]);
-                let mz = 0.5 * (p0[2] + p1[2]);
+                let mx = f64::midpoint(p0[0], p1[0]);
+                let my = f64::midpoint(p0[1], p1[1]);
+                let mz = f64::midpoint(p0[2], p1[2]);
                 let bk = (
                     (mx * 4.0).round_ties_even() as i64,
                     (my * 4.0).round_ties_even() as i64,
@@ -672,7 +673,7 @@ impl MeshJoinIndex {
                         continue;
                     }
                     let score = d_xz + d_y;
-                    if best.is_none_or(|b| score < b.0 || (score == b.0 && d_y < b.1)) {
+                    if best.is_none_or(|b| score < b.0 || (score.to_bits() == b.0.to_bits() && d_y < b.1)) {
                         best = Some((score, d_y, area_idx as usize));
                     }
                 }
@@ -685,10 +686,7 @@ impl MeshJoinIndex {
     /// falling back to [`join`] when `p` is off-mesh or has no node in its group within `JOIN_XZ`.
     #[must_use]
     pub fn join(&self, nav: &NavData, p: [f64; 3]) -> (Option<usize>, f64) {
-        if let Some(group) = self
-            .locate_area(p)
-            .and_then(|a| self.area_group.get(a).copied())
-        {
+        if let Some(group) = self.locate_area(p).and_then(|a| self.area_group.get(a).copied()) {
             let mut best = (f64::INFINITY, 0usize);
             let mut found = false;
             for (k, g) in nav.node_pos.iter().enumerate() {

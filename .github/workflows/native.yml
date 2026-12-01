@@ -1,16 +1,13 @@
-# The Rust core's prebuilt Python module (README.md, "The Rust core").
+# The prebuilt Rust CLI binary (bfbc2.exe).
 #
-# For each push to main that changes the Rust sources (and on demand), on Windows: build bc2_native.pyd with the
-# pinned toolchain (rust/rust-toolchain.toml) and maturin through rust/build_native.py, which bakes in the sources'
-# fingerprint; run the Rust checks and the Python tests that need no game data; publish the module and its SHA-256
-# as the assets of a release tagged native-<the fingerprint's first 12 hex digits>. `python rust\build_native.py
-# --download` fetches the release of its checkout's fingerprint. A fingerprint already published is not built again.
-# Only the newest release is kept: publishing one removes every older native-* release and its tag, so a checkout
-# behind main builds its module locally instead of downloading it.
+# For each push to main that changes the Rust sources (and on demand), on Windows: build bfbc2.exe
+# with the pinned toolchain (rust/rust-toolchain.toml); run cargo fmt, clippy, and tests; publish
+# bfbc2.exe and its SHA-256 as the assets of a release tagged native-<the fingerprint's first 12 hex digits>.
+# Only the newest release is kept: publishing one removes every older native-* release and its tag.
 #
-# Licensing (round XM2): both binaries are built with the default xma feature, so they link rust/bc2-xma, the
-# LGPL-2.1-or-later XMA2 decoder, beside the suite's MIT code; the release notes state it and name this repository
-# as the source (README.md, "Licence").
+# Licensing (round XM2): bfbc2.exe is built with the default xma feature, so it links rust/bc2-xma,
+# the LGPL-2.1-or-later XMA2 decoder, beside the suite's MIT code; the release notes state it and
+# name this repository as the source (README.md, "Licence").
 name: native
 
 on:
@@ -18,9 +15,7 @@ on:
     branches: [main]
     paths:
       - 'rust/**'
-      - 'core/bfbc2core/native.py'
       - 'VERSION'                          # part of the sources' fingerprint (bfbc2.exe --version reads it)
-      - 'requirements.txt'                 # the pinned Python packages the build and its tests use
       - '.github/workflows/native.yml'
   workflow_dispatch:
 
@@ -32,7 +27,7 @@ concurrency:
   cancel-in-progress: false                # a later push waits: each fingerprint is published once
 
 jobs:
-  module:
+  release-bin:
     runs-on: windows-latest
     timeout-minutes: 90
     defaults:
@@ -40,27 +35,35 @@ jobs:
         shell: pwsh
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      PYTHONIOENCODING: utf-8
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: '0'
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
-        with:
-          python-version: '3.12'           # the oldest the module serves (abi3-py312): it loads in 3.12 and later
-
       - name: Fingerprint and release tag
         id: fp
         run: |
-          $fp = (python rust/build_native.py --fingerprint).Trim()
-          if ($fp -notmatch '^[0-9a-f]{64}$') { throw "no fingerprint: $fp" }
+          $sha256 = [System.Security.Cryptography.SHA256]::Create()
+          $files = @('VERSION') + (Get-ChildItem -Path rust -Recurse -File | Where-Object {
+            $_.FullName -notmatch '\\target\\' -and ($_.Extension -in '.rs', '.toml', '.lock', '.txt', '.rc', '.ico')
+          } | Sort-Object FullName | ForEach-Object { [System.IO.Path]::GetRelativePath($PWD, $_.FullName).Replace('\', '/') })
+          $ms = New-Object System.IO.MemoryStream
+          foreach ($f in $files) {
+            if (Test-Path $f) {
+              $hdr = [System.Text.Encoding]::UTF8.GetBytes("$f`0")
+              $ms.Write($hdr, 0, $hdr.Length)
+              $bytes = [System.IO.File]::ReadAllBytes((Resolve-Path $f))
+              $ms.Write($bytes, 0, $bytes.Length)
+            }
+          }
+          $fp = ([System.BitConverter]::ToString($sha256.ComputeHash($ms.ToArray())) -replace '-', '').ToLower()
           $tag = "native-$($fp.Substring(0, 12))"
           "hash=$fp" >> $env:GITHUB_OUTPUT
           "tag=$tag" >> $env:GITHUB_OUTPUT
           gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' > assets.txt 2>$null
-          $published = (Test-Path assets.txt) -and ((Get-Content assets.txt) -contains 'bc2_native.pyd') -and
-                       ((Get-Content assets.txt) -contains 'bfbc2.exe')
+          $published = (Test-Path assets.txt) -and ((Get-Content assets.txt) -contains 'bfbc2.exe')
           "published=$($published.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           Write-Output "sources $fp -> $tag (published already: $published)"
           $global:LASTEXITCODE = 0
@@ -74,35 +77,32 @@ jobs:
           cargo --version
           rustc --version
 
-      - name: Python packages
+      - name: Cargo cache (registry and rust\target)
         if: steps.fp.outputs.published != 'true'
-        run: python -m pip install --disable-pip-version-check -r requirements.txt   # pinned (round QW1)
-
-      - name: Build the module
-        if: steps.fp.outputs.published != 'true'
-        env:
-          CARGO_TERM_COLOR: never
-        run: |
-          python rust/build_native.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Get-Content core/bfbc2core/bc2_native.json -TotalCount 3
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2.9.3
+        with:
+          workspaces: rust -> target
+          shared-key: native
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Rust checks (fmt, clippy, tests)
         if: steps.fp.outputs.published != 'true'
+        working-directory: rust
         run: |
-          python tests/test_rust.py
+          cargo fmt --all --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo clippy --all-targets -- -D warnings
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo test --workspace
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-      - name: Python tests without game data
+      - name: Build bfbc2.exe (release)
         if: steps.fp.outputs.published != 'true'
+        working-directory: rust
         run: |
-          foreach ($t in 'tests/test_native_required.py', 'bfbc2-console-convert/tests/test_texture_native.py',
-                         'bfbc2-auto-navkit/tests/test_navbuild_native.py',
-                         'bfbc2-auto-navkit/tests/test_detail_features.py') {
-            Write-Output "== $t"
-            python $t
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          }
+          cargo build --release -p bc2-cli
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./target/release/bfbc2.exe --version
 
       - name: Publish the release
         if: steps.fp.outputs.published != 'true'
@@ -111,35 +111,24 @@ jobs:
           HASH: ${{ steps.fp.outputs.hash }}
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item core/bfbc2core/bc2_native.pyd dist/bc2_native.pyd
-          $sha = (Get-FileHash -Algorithm SHA256 dist/bc2_native.pyd).Hash.ToLower()
-          [IO.File]::WriteAllText("$PWD/dist/bc2_native.pyd.sha256", "$sha  bc2_native.pyd`n")
-          Copy-Item core/bfbc2core/bc2_native.json dist/bc2_native.json
-          # round RT1: the command-line binary too (the command lines whose Python was retired have only it)
-          Copy-Item bin/bfbc2.exe dist/bfbc2.exe
+          Copy-Item rust/target/release/bfbc2.exe dist/bfbc2.exe
           $exe_sha = (Get-FileHash -Algorithm SHA256 dist/bfbc2.exe).Hash.ToLower()
           [IO.File]::WriteAllText("$PWD/dist/bfbc2.exe.sha256", "$exe_sha  bfbc2.exe`n")
-          $assets = @('dist/bc2_native.pyd', 'dist/bc2_native.pyd.sha256', 'dist/bc2_native.json',
-                      'dist/bfbc2.exe', 'dist/bfbc2.exe.sha256')
+          $assets = @('dist/bfbc2.exe', 'dist/bfbc2.exe.sha256')
           $short = $env:GITHUB_SHA.Substring(0, 7)
           $notes = @"
-          Prebuilt Rust core (``bc2_native.pyd``) and command-line binary (``bfbc2.exe``) for the BFBC2 Tool Suite.
+          Prebuilt command-line binary (``bfbc2.exe``) for the BFBC2 Tool Suite.
 
           | | |
           |---|---|
-          | Platform | Windows 64-bit, Python 3.12 or later |
+          | Platform | Windows 64-bit |
           | Built from | commit $short |
           | Source fingerprint | ``$($env:HASH.Substring(0, 12))`` |
-          | SHA-256 (module) | ``$sha`` |
           | SHA-256 (bfbc2.exe) | ``$exe_sha`` |
 
-          **Install:** run ``python rust\build_native.py --download`` from the suite folder. It downloads both
-          when your checkout's Rust sources match the fingerprint above; otherwise build them locally with
-          ``python rust\build_native.py``. See the README, "The Rust core".
-
-          **Licence:** both files combine the suite's MIT-licensed code with ``rust/bc2-xma``, an XMA2 decoder
+          **Licence:** ``bfbc2.exe`` combines the suite's MIT-licensed code with ``rust/bc2-xma``, an XMA2 decoder
           translated from FFmpeg and licensed under the GNU Lesser General Public License 2.1 or later (the
-          default ``xma`` Cargo feature). The complete source of both, the decoder's included, is this repository
+          default ``xma`` Cargo feature). The complete source, the decoder's included, is this repository
           at commit $short ($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY); ``rust/bc2-xma/LICENSE`` holds the LGPL's
           text. See the README, "Licence".
 
@@ -148,7 +137,7 @@ jobs:
           gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
           if ($LASTEXITCODE) {
             gh release create $env:TAG --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
-              --title "Rust core ($short)" --notes $notes --latest @assets
+              --title "bfbc2.exe ($short)" --notes $notes --latest @assets
           } else {
             gh release upload $env:TAG --repo $env:GITHUB_REPOSITORY --clobber @assets
           }

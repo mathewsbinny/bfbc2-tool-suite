@@ -33,6 +33,7 @@ impl Log for StdoutLog {
     }
 }
 
+#[expect(clippy::cast_precision_loss, reason = "JSON numeric stats fit comfortably in f64")]
 fn num_of(row: &[(String, NValue)], key: &str) -> f64 {
     row.iter()
         .find(|(k, _)| k == key)
@@ -54,6 +55,7 @@ fn int_of(row: &[(String, NValue)], key: &str) -> i128 {
         .unwrap_or(0)
 }
 
+#[expect(clippy::too_many_lines, reason = "CLI entry point")]
 pub fn main(args: &[String]) -> ExitCode {
     if args.is_empty() || args.iter().any(|a| matches!(a.as_str(), "--help" | "-h" | "/?")) {
         pystdio::emit(USAGE, "");
@@ -166,7 +168,11 @@ pub fn main(args: &[String]) -> ExitCode {
             bad += errs.len();
             pystdio::emit(
                 "",
-                &format!("  hpdcheck {name}: {} problem(s) - {}\n", errs.len(), errs.first().map_or("", String::as_str)),
+                &format!(
+                    "  hpdcheck {name}: {} problem(s) - {}\n",
+                    errs.len(),
+                    errs.first().map_or("", String::as_str)
+                ),
             );
         }
     }

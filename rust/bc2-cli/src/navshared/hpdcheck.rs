@@ -62,6 +62,7 @@ pub const CHECKS: [&str; 5] = [
 ];
 
 /// `check(path)`: per check of [`CHECKS`], its problem descriptions.
+#[allow(clippy::many_single_char_names, reason = "port of hpdcheck.py variable names")]
 pub fn check(path: &str) -> PyResult<Vec<Vec<String>>> {
     let data = read_file(path)?;
     let f = hpd::parse(&data).map_err(|_| Fail::Python)?;

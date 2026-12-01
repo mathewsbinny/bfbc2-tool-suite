@@ -1,5 +1,5 @@
 //! Round O4's `navtools` group: NavKit's other tool command lines (`bfbc2-auto-navkit\tools\`: graphstats, hpdcheck,
-//! detailed, navparity, navregress, `sample_all`; round PX1: navsample, navboundary, navwater, navwater_mesh). Each answers as its Python command line does where the Rust
+//! detailed, navparity, navregress, `sample_all`; round PX1: navsample, navboundary, navwater, `navwater_mesh`). Each answers as its Python command line does where the Rust
 //! core gives Python's exact answer, and hands the command line to the Python where it does not (matplotlib's
 //! pictures, NavKit's builds and measures, the game launches of sampling).
 

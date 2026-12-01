@@ -80,11 +80,7 @@ fn field_type(
     arrays: &mut BTreeMap<String, TypeEntry>,
 ) -> Result<FieldType, String> {
     if let Some(el) = ty_name.strip_suffix("[]") {
-        let is_ref = recs
-            .get(el)
-            .and_then(|v| v.get("kind"))
-            .and_then(Value::as_str)
-            == Some("class");
+        let is_ref = recs.get(el).and_then(|v| v.get("kind")).and_then(Value::as_str) == Some("class");
         let name = if is_ref {
             format!("RefArray<{el}>")
         } else {
@@ -93,21 +89,14 @@ fn field_type(
         arrays.entry(name.clone()).or_insert_with(|| TypeEntry {
             name: name.clone(),
             kind: "struct",
-            size: if is_ref {
-                REF_ARRAY_SIZE
-            } else {
-                VALUE_ARRAY_SIZE
-            },
+            size: if is_ref { REF_ARRAY_SIZE } else { VALUE_ARRAY_SIZE },
             module: None,
             members: Some(Vec::new()),
             values: None,
             parent: None,
             note: Some(format!("array of {el}")),
         });
-        return Ok(FieldType {
-            kind: "struct",
-            name,
-        });
+        return Ok(FieldType { kind: "struct", name });
     }
     if let Some(builtin) = prim_builtin(ty_name) {
         return Ok(FieldType {
@@ -124,10 +113,7 @@ fn field_type(
     let rec = recs
         .get(ty_name)
         .ok_or_else(|| format!("unknown typeinfo record {ty_name:?}"))?;
-    let kind = rec
-        .get("kind")
-        .and_then(Value::as_str)
-        .unwrap_or("value type");
+    let kind = rec.get("kind").and_then(Value::as_str).unwrap_or("value type");
     let fk = match kind {
         "enumeration" => "enum",
         "class" => "pointer",
@@ -156,6 +142,7 @@ fn visit(
     order.push(name.to_owned());
 }
 
+#[allow(clippy::too_many_lines, reason = "typeinfo planner builds full Ghidra type table")]
 pub(super) fn build_plan(records: &serde_json::Map<String, Value>) -> Result<TypePlan, String> {
     let recs: BTreeMap<String, &Value> = records.iter().map(|(k, v)| (k.clone(), v)).collect();
     let mut arrays: BTreeMap<String, TypeEntry> = BTreeMap::new();
@@ -218,10 +205,7 @@ pub(super) fn build_plan(records: &serde_json::Map<String, Value>) -> Result<Typ
     for (name, rec) in &recs {
         let kind = rec.get("kind").and_then(Value::as_str).unwrap_or("");
         let size = rec.get("size").and_then(Value::as_u64).unwrap_or(0);
-        let module = rec
-            .get("module")
-            .and_then(Value::as_str)
-            .map(ToOwned::to_owned);
+        let module = rec.get("module").and_then(Value::as_str).map(ToOwned::to_owned);
 
         if kind == "enumeration" {
             let mut vals = Vec::new();
@@ -339,10 +323,7 @@ pub(super) fn build_plan(records: &serde_json::Map<String, Value>) -> Result<Typ
         visit(name, &embeds, &mut seen, &mut order);
     }
 
-    let ordered: Vec<TypeEntry> = order
-        .into_iter()
-        .filter_map(|n| types.remove(&n))
-        .collect();
+    let ordered: Vec<TypeEntry> = order.into_iter().filter_map(|n| types.remove(&n)).collect();
     Ok(TypePlan {
         about: "Ghidra type plan from spec/typeinfo.json (bfbc2 decomp gen-types); facts only.",
         count: ordered.len(),
@@ -351,10 +332,8 @@ pub(super) fn build_plan(records: &serde_json::Map<String, Value>) -> Result<Typ
 }
 
 pub(super) fn run_gen_types(typeinfo_path: &Path, out_path: &Path) -> Result<String, String> {
-    let raw = fs::read_to_string(typeinfo_path)
-        .map_err(|e| format!("read {}: {e}", typeinfo_path.display()))?;
-    let doc: Value = serde_json::from_str(&raw)
-        .map_err(|e| format!("parse {}: {e}", typeinfo_path.display()))?;
+    let raw = fs::read_to_string(typeinfo_path).map_err(|e| format!("read {}: {e}", typeinfo_path.display()))?;
+    let doc: Value = serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", typeinfo_path.display()))?;
     let records = doc
         .get("records")
         .and_then(Value::as_object)
@@ -363,8 +342,7 @@ pub(super) fn run_gen_types(typeinfo_path: &Path, out_path: &Path) -> Result<Str
     if let Some(parent) = out_path.parent() {
         fs::create_dir_all(parent).map_err(|e| format!("mkdir {}: {e}", parent.display()))?;
     }
-    let json = serde_json::to_string_pretty(&plan)
-        .map_err(|e| format!("serialize type plan: {e}"))?;
+    let json = serde_json::to_string_pretty(&plan).map_err(|e| format!("serialize type plan: {e}"))?;
     fs::write(out_path, json).map_err(|e| format!("write {}: {e}", out_path.display()))?;
 
     let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();

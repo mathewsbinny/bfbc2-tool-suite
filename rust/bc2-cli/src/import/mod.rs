@@ -6,15 +6,15 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use bc2_convert::{granny, texture};
-use bc2_formats::{aimanim, fbrb};
 use bc2_formats::granny::Granny;
+use bc2_formats::{aimanim, fbrb};
 
 use crate::bf1943src::{Source, default_source, import_error};
 use crate::gameindex::{self, Index};
 use crate::pyfmt::docstring;
 use crate::pyproc::{Py, PyResult, Tool};
 
-const SOURCE: &str = r###""""bf1943import.py - bring Battlefield 1943 (Xbox 360) resources into Bad Company 2's PC formats, from the user's own
+const SOURCE: &str = r#""""bf1943import.py - bring Battlefield 1943 (Xbox 360) resources into Bad Company 2's PC formats, from the user's own
 copy (nothing is shipped: the outputs stay in Project OPFOR BFBC2's work folder).
 
   python bf1943import.py list [<filter>...] [--source <folder>]
@@ -49,7 +49,7 @@ Everything else is listed with the reason it is not converted yet: MeshData and 
 from a shader database), Havok physics (BF1943's Havok differs from BFBC2's), DBX partitions (another game's
 data), sounds.
 
-The game copy and the source are never written; <out> may not lie inside either.""""###;
+The game copy and the source are never written; <out> may not lie inside either.""""#;
 const SOLDIER: &str = "characters/skeletons/ske01.res";
 
 /// The group's tools.
@@ -119,7 +119,9 @@ fn target_path(out_dir: &Path, name: &str) -> PyResult<PathBuf> {
         }
     }
     if !is_inside(&p, out_dir) {
-        return Err(import_error(format!("{name}: the name leads outside the output folder")));
+        return Err(import_error(format!(
+            "{name}: the name leads outside the output folder"
+        )));
     }
     Ok(p)
 }
@@ -152,7 +154,9 @@ impl<'a> Importer<'a> {
             let root = gameindex::find_opfor(self.opfor.as_deref())?;
             self.ix = Some(gameindex::load(py, &root)?);
         }
-        Ok(self.ix.as_ref().expect("index just loaded"))
+        self.ix
+            .as_ref()
+            .ok_or_else(|| import_error("game index not loaded".to_owned()))
     }
 
     fn soldier_map(&mut self, py: &mut Py) -> PyResult<(&HashMap<u32, u32>, &HashSet<String>)> {
@@ -163,8 +167,7 @@ impl<'a> Importer<'a> {
                 .ok_or_else(|| import_error(format!("the source has no {SOLDIER} (the BF1943 soldier skeleton)")))?;
             let pc_ske = {
                 let ix = self.ensure_index(py)?;
-                read_game_entry(ix, SOLDIER)
-                    .ok_or_else(|| import_error(format!("the game copy has no {SOLDIER}")))?
+                read_game_entry(ix, SOLDIER).ok_or_else(|| import_error(format!("the game copy has no {SOLDIER}")))?
             };
             let map = granny::bone_map(&src_ske, &pc_ske)
                 .map_err(|e| import_error(format!("soldier bone map failed: {e}")))?;
@@ -174,7 +177,10 @@ impl<'a> Importer<'a> {
                 .collect();
             self.bones = Some((map, names));
         }
-        let (map, names) = self.bones.as_ref().expect("bones just loaded");
+        let (map, names) = self
+            .bones
+            .as_ref()
+            .ok_or_else(|| import_error("soldier bones not loaded".to_owned()))?;
         Ok((map, names))
     }
 
@@ -198,8 +204,7 @@ impl<'a> Importer<'a> {
                 };
                 if is_soldier {
                     let (bones, _) = self.soldier_map(py)?;
-                    let pc = granny::to_pc(&b, Some(bones))
-                        .map_err(|er| import_error(format!("{name}: {er}")))?;
+                    let pc = granny::to_pc(&b, Some(bones)).map_err(|er| import_error(format!("{name}: {er}")))?;
                     (
                         Some(pc),
                         "animation to PC; bone table renumbered onto BFBC2's soldier".to_owned(),
@@ -216,10 +221,8 @@ impl<'a> Importer<'a> {
             "AimAnimation" => {
                 let (bones, _) = self.soldier_map(py)?;
                 let a = aimanim::parse(&b, true).map_err(|er| import_error(format!("{name}: {er}")))?;
-                let ren = aimanim::renumbered(&a, |idx| {
-                    bones.get(&u32::from(idx)).and_then(|&v| u8::try_from(v).ok())
-                })
-                .map_err(|er| import_error(format!("{name}: {er}")))?;
+                let ren = aimanim::renumbered(&a, |idx| bones.get(&u32::from(idx)).and_then(|&v| u8::try_from(v).ok()))
+                    .map_err(|er| import_error(format!("{name}: {er}")))?;
                 let pc = aimanim::write(&ren).map_err(|er| import_error(format!("{name}: {er}")))?;
                 (
                     Some(pc),
@@ -247,13 +250,7 @@ impl<'a> Importer<'a> {
     }
 }
 
-fn run_import(
-    py: &mut Py,
-    source: &Source,
-    filters: &[String],
-    out_dir: &Path,
-    opfor: Option<&str>,
-) -> PyResult<i32> {
+fn run_import(py: &mut Py, source: &Source, filters: &[String], out_dir: &Path, opfor: Option<&str>) -> PyResult<i32> {
     if filters.is_empty() {
         return Err(import_error(
             "import needs at least one filter (part of a resource name)",
@@ -384,12 +381,11 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
             Ok(0)
         }
         "import" => {
-            let out_dir = match opt("--out") {
-                Some(d) => PathBuf::from(d),
-                None => {
-                    let root = gameindex::find_opfor(opt("--opfor"))?;
-                    Path::new(&root).join("work").join("bf1943").join("import")
-                }
+            let out_dir = if let Some(d) = opt("--out") {
+                PathBuf::from(d)
+            } else {
+                let root = gameindex::find_opfor(opt("--opfor"))?;
+                Path::new(&root).join("work").join("bf1943").join("import")
             };
             run_import(py, &source, &filters, &out_dir, opt("--opfor"))
         }

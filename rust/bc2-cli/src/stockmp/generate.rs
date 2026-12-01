@@ -829,6 +829,6 @@ mod tests {
             "objects/soldiers/us/assault/1111",
             "objects/soldiers/ru/assault/2222",
         );
-        assert!(check(&modern).unwrap_or_default().is_empty());
+        assert_eq!(check(&modern).unwrap_or_default(), [] as [String; 0]);
     }
 }

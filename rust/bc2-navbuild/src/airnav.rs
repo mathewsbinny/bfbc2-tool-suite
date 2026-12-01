@@ -151,13 +151,10 @@ pub fn build_cruise_surface(floor: &AltitudeGrid, cfg: &AirSettings) -> Altitude
                         (-1, 1, max_step_diag),
                         (1, 1, max_step_diag),
                     ] {
-                        let nx_i = ix as isize + dx;
-                        let nz_i = iz as isize + dz;
-                        if nx_i >= 0 && nx_i < nx as isize && nz_i >= 0 && nz_i < nz as isize {
-                            let nb = y
-                                .get(nz_i as usize * nx + nx_i as usize)
-                                .copied()
-                                .unwrap_or(0.0);
+                        let nbr_x = ix as isize + dx;
+                        let nbr_z = iz as isize + dz;
+                        if nbr_x >= 0 && nbr_x < nx as isize && nbr_z >= 0 && nbr_z < nz as isize {
+                            let nb = y.get(nbr_z as usize * nx + nbr_x as usize).copied().unwrap_or(0.0);
                             if nb - step > req {
                                 req = nb - step;
                             }
@@ -303,9 +300,9 @@ pub fn check_takeoff_lane(
     while d <= cfg.takeoff_max_m + 1e-6 {
         let px = spawn[0] + hx * d;
         let pz = spawn[2] + hz * d;
-        let blocked = obstacles.iter().any(|&[ox, oy, oz, r]| {
-            oy > spawn[1] + 2.0 && (px - ox).hypot(pz - oz) <= r + 6.0
-        });
+        let blocked = obstacles
+            .iter()
+            .any(|&[ox, oy, oz, r]| oy > spawn[1] + 2.0 && (px - ox).hypot(pz - oz) <= r + 6.0);
         if blocked {
             break;
         }
@@ -400,6 +397,7 @@ impl AirWorldV3 {
 }
 
 #[cfg(test)]
+#[allow(clippy::indexing_slicing, reason = "unit test")]
 mod tests {
     use super::*;
 
@@ -423,20 +421,22 @@ mod tests {
             }
         }
         let (nodes, edges) = build_cruise_graph(&cruise, &cfg);
-        assert!(!nodes.is_empty());
-        assert!(!edges.is_empty());
+        assert_ne!(nodes.len(), 0);
+        assert_ne!(edges.len(), 0);
     }
 
     #[test]
+    #[allow(clippy::expect_used, reason = "unit test")]
     fn takeoff_lane_checks_obstacles_and_v3_roundtrip() {
         let cfg = AirSettings::default();
         let nodes = vec![
             AirNode { pos: [0.0, 85.0, 0.0] },
-            AirNode { pos: [450.0, 85.0, 0.0] },
+            AirNode {
+                pos: [450.0, 85.0, 0.0],
+            },
         ];
         // Clear carrier deck -> full 150 m lane linked to climb node 1
-        let lane = check_takeoff_lane([0.0, 12.0, 0.0], [1.0, 0.0], 1, &[], &nodes, &cfg)
-            .expect("clear deck lane");
+        let lane = check_takeoff_lane([0.0, 12.0, 0.0], [1.0, 0.0], 1, &[], &nodes, &cfg).expect("clear deck lane");
         assert_eq!(lane.length_m, 150.0);
         assert_eq!(lane.climb_node, 1);
 
@@ -449,7 +449,11 @@ mod tests {
             "cafebabe",
             cfg,
             nodes,
-            vec![AirEdge { from: 0, to: 1, cost: 450.0 }],
+            vec![AirEdge {
+                from: 0,
+                to: 1,
+                cost: 450.0,
+            }],
             vec![lane],
             vec![AirTarget {
                 kind: "repair_pad".to_owned(),

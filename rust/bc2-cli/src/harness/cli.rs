@@ -24,7 +24,7 @@ use crate::pyjson::Value;
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error};
 
-const SOURCE: &str = r###""""BFBC2 map and bot test harness: offline tests of levels and their path data, saved per named run and compared
+const SOURCE: &str = r#""""BFBC2 map and bot test harness: offline tests of levels and their path data, saved per named run and compared
 between runs (DESIGN.md section 4.5, milestone M5; this folder's README).
 
   harness.py run [<name>] [--levels sp_004_b,sp_009] [--files dice,navkit,installed] [--navkit auto|regress|build|<path {lv}>]
@@ -55,7 +55,7 @@ Default levels: every level with DICE path data (NavKit's 13 campaign levels and
 the first run (DICE-parity of NavKit's builds, about 1-15 minutes per level, is cached); --levels for a subset.
 Saved as <OPFOR>\\work\\harness\\runs\\<name>.json (default name \"last\"); with --reference, compared with that run.
 Exit code: 0 nothing failed (and no regression), 1 a test failed, something got worse, or a run was not
-found (run --reference with an unknown run: 2).""""###;
+found (run --reference with an unknown run: 2).""""#;
 
 /// `print(text)` on the line-buffered stdout.
 fn say(py: &mut Py, text: &str) -> PyResult<()> {

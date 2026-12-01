@@ -325,6 +325,7 @@ pub fn score(s: &Samples, keep: &[bool], f: &hpd::HpdFile<'_>, tol: f64) -> Opti
         false
     };
     let (mut full, mut found, mut near) = (0usize, 0usize, 0usize);
+    #[allow(clippy::iter_over_hash_type, reason = "accumulates commutative counts only")]
     for (&c, layers) in &reference {
         for &(lo, hi, cov) in layers {
             if cov < 1.0 {

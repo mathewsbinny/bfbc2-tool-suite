@@ -484,7 +484,8 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let no_detail = args.iter().any(|a| a == "--no-detail");
     args.retain(|a| a != "--yes" && a != "--install" && a != "--no-detail");
     if args.is_empty() || matches!(args[0].as_str(), "-h" | "--help" | "help") {
-        py.print(&pyfmt::docstring(r#""""NavKit driver: one command per step, from a level name to an installed pathdata.hpd.
+        py.print(&pyfmt::docstring(
+            r#""""NavKit driver: one command per step, from a level name to an installed pathdata.hpd.
 
   python navkit.py levels                     list the game's levels (and which can be sampled)
   python navkit.py prepare SP_01              unpack + convert the level, extract its objects,
@@ -526,7 +527,8 @@ in process (bfbc2core.fbrbtool / dbxedit: the suite's Rust core, which NavKit ne
 
 Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), work\\navkit\\<level>\\
 (settings, pathdata.hpd, check report), work\\navsample\\<level>_navkit*.bin (samples, written by OPFOR's
-[dev] navsample). See QUICKSTART.md.""""#))?;
+[dev] navsample). See QUICKSTART.md.""""#,
+        ))?;
         return Ok(0);
     }
     // round NAV-FEAT: OPFOR's optional features (`off` - the DICE-parity build - unless asked for)

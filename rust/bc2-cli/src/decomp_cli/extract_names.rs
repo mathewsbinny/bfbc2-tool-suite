@@ -15,20 +15,159 @@ const PRECEDENCE: &[&str] = &["spec", "symbols", "research", "hooks", "ghidra"];
 const DEFAULT_RANGES: &[(u32, u32)] = &[(0x0040_1000, 0x01D1_2C00)];
 
 const STOP_WORDS: &[&str] = &[
-    "a", "an", "the", "its", "it", "this", "that", "these", "those", "of", "to", "in", "on", "at",
-    "by", "for", "from", "with", "and", "or", "as", "is", "are", "was", "be", "been", "calls",
-    "call", "called", "via", "then", "than", "which", "who", "when", "where", "while", "into",
-    "onto", "per", "each", "every", "one", "two", "three", "four", "first", "second", "last",
-    "next", "same", "other", "own", "their", "there", "here", "also", "only", "not", "no", "but",
-    "if", "so", "up", "down", "out", "over", "under", "after", "before", "about", "see", "e.g",
-    "eg", "i.e", "ie", "cf", "jumps", "jump", "returns", "return", "reaches", "reached", "runs",
-    "run", "sets", "set", "reads", "read", "writes", "write", "gets", "get", "takes", "take",
-    "puts", "put", "uses", "used", "use", "does", "do", "done", "has", "have", "had", "makes",
-    "make", "keeps", "keep", "test", "tests", "tested", "slot", "slots", "case", "cases",
-    "function", "functions", "code", "address", "addresses", "offset", "exe", "bfbc2game",
-    "exits", "branch", "branches", "byte", "bytes", "dword", "word", "value", "values", "field",
-    "fields", "range", "caller", "callers", "callee", "callees", "site", "sites", "instruction",
-    "instructions", "near", "inside", "within", "between", "through", "hook", "hooked", "patch",
+    "a",
+    "an",
+    "the",
+    "its",
+    "it",
+    "this",
+    "that",
+    "these",
+    "those",
+    "of",
+    "to",
+    "in",
+    "on",
+    "at",
+    "by",
+    "for",
+    "from",
+    "with",
+    "and",
+    "or",
+    "as",
+    "is",
+    "are",
+    "was",
+    "be",
+    "been",
+    "calls",
+    "call",
+    "called",
+    "via",
+    "then",
+    "than",
+    "which",
+    "who",
+    "when",
+    "where",
+    "while",
+    "into",
+    "onto",
+    "per",
+    "each",
+    "every",
+    "one",
+    "two",
+    "three",
+    "four",
+    "first",
+    "second",
+    "last",
+    "next",
+    "same",
+    "other",
+    "own",
+    "their",
+    "there",
+    "here",
+    "also",
+    "only",
+    "not",
+    "no",
+    "but",
+    "if",
+    "so",
+    "up",
+    "down",
+    "out",
+    "over",
+    "under",
+    "after",
+    "before",
+    "about",
+    "see",
+    "e.g",
+    "eg",
+    "i.e",
+    "ie",
+    "cf",
+    "jumps",
+    "jump",
+    "returns",
+    "return",
+    "reaches",
+    "reached",
+    "runs",
+    "run",
+    "sets",
+    "set",
+    "reads",
+    "read",
+    "writes",
+    "write",
+    "gets",
+    "get",
+    "takes",
+    "take",
+    "puts",
+    "put",
+    "uses",
+    "used",
+    "use",
+    "does",
+    "do",
+    "done",
+    "has",
+    "have",
+    "had",
+    "makes",
+    "make",
+    "keeps",
+    "keep",
+    "test",
+    "tests",
+    "tested",
+    "slot",
+    "slots",
+    "case",
+    "cases",
+    "function",
+    "functions",
+    "code",
+    "address",
+    "addresses",
+    "offset",
+    "exe",
+    "bfbc2game",
+    "exits",
+    "branch",
+    "branches",
+    "byte",
+    "bytes",
+    "dword",
+    "word",
+    "value",
+    "values",
+    "field",
+    "fields",
+    "range",
+    "caller",
+    "callers",
+    "callee",
+    "callees",
+    "site",
+    "sites",
+    "instruction",
+    "instructions",
+    "near",
+    "inside",
+    "within",
+    "between",
+    "through",
+    "hook",
+    "hooked",
+    "patch",
     "patched",
 ];
 
@@ -60,7 +199,9 @@ fn rx() -> Result<&'static Regexes, String> {
     let res = CACHE.get_or_init(|| {
         let mk = |pat: &str| Regex::new(pat).map_err(|e| format!("regex {pat}: {e}"));
         Ok(Regexes {
-            hex: mk(r"(?i)(?:^|[^0-9A-Za-z_])0x(?:00)?([0-9A-Fa-f]{6,8}|[0-9A-Fa-f]{2}_[0-9A-Fa-f]{4})(?:[^0-9A-Za-z_]|$)")?,
+            hex: mk(
+                r"(?i)(?:^|[^0-9A-Za-z_])0x(?:00)?([0-9A-Fa-f]{6,8}|[0-9A-Fa-f]{2}_[0-9A-Fa-f]{4})(?:[^0-9A-Za-z_]|$)",
+            )?,
             rule_head: mk(r"^#{3,4}\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+):")?,
             head: mk(r"^#{1,6}\s")?,
             qualified_after: mk(r"^[`\s)]*`?(~?[A-Za-z_][A-Za-z0-9_<>]*(?:::~?[A-Za-z_][A-Za-z0-9_<>]*)+)`?")?,
@@ -181,11 +322,7 @@ fn image_ranges(exe: Option<&Path>) -> Vec<(u32, u32)> {
             out.push((base.wrapping_add(va), base.wrapping_add(va).wrapping_add(vs)));
         }
     }
-    if out.is_empty() {
-        DEFAULT_RANGES.to_vec()
-    } else {
-        out
-    }
+    if out.is_empty() { DEFAULT_RANGES.to_vec() } else { out }
 }
 
 fn in_image(a: u32, ranges: &[(u32, u32)]) -> bool {
@@ -193,10 +330,7 @@ fn in_image(a: u32, ranges: &[(u32, u32)]) -> bool {
 }
 
 fn ident(text: &str, r: &Regexes) -> Option<String> {
-    let trimmed = text
-        .trim()
-        .trim_matches(|c| matches!(c, '`' | '*' | '"' | '\''))
-        .trim();
+    let trimmed = text.trim().trim_matches(|c| matches!(c, '`' | '*' | '"' | '\'')).trim();
     if trimmed.is_empty() {
         return None;
     }
@@ -282,12 +416,7 @@ fn name_near(line: &str, start: usize, end: usize, r: &Regexes) -> (Option<Strin
         return (Some(id), 3);
     }
     if line.trim_start().starts_with('|') && line.matches('|').count() >= 3 {
-        let cells: Vec<&str> = line
-            .trim()
-            .trim_matches('|')
-            .split('|')
-            .map(str::trim)
-            .collect();
+        let cells: Vec<&str> = line.trim().trim_matches('|').split('|').map(str::trim).collect();
         if cells.len() > 1
             && cells
                 .get(1)
@@ -396,12 +525,7 @@ fn scan_markdown(
     n
 }
 
-fn scan_symbols(
-    entries: &mut BTreeMap<u32, Vec<Cand>>,
-    path: &Path,
-    ranges: &[(u32, u32)],
-    r: &Regexes,
-) -> usize {
+fn scan_symbols(entries: &mut BTreeMap<u32, Vec<Cand>>, path: &Path, ranges: &[(u32, u32)], r: &Regexes) -> usize {
     let Ok(text) = fs::read_to_string(path) else {
         return 0;
     };
@@ -464,51 +588,49 @@ fn scan_hooks(
     path: &Path,
     rel: &str,
     ranges: &[(u32, u32)],
-    r: &Regexes,
+    rx: &Regexes,
 ) -> usize {
     let Ok(raw) = fs::read(path) else {
         return 0;
     };
     let text = String::from_utf8_lossy(&raw);
     let lines: Vec<&str> = text.lines().collect();
-    let mut n = 0usize;
+    let mut count = 0usize;
     for (idx, line) in lines.iter().enumerate() {
-        for (is_cpp, pat) in [(true, &r.const_cpp), (false, &r.const_rs)] {
-            let Some(c) = pat.captures(line) else {
+        for (is_cpp, pat) in [(true, &rx.const_cpp), (false, &rx.const_rs)] {
+            let Some(cap) = pat.captures(line) else {
                 continue;
             };
-            let (Some(m1), Some(m2)) = (c.get(1), c.get(2)) else {
+            let (Some(m1), Some(m2)) = (cap.get(1), cap.get(2)) else {
                 continue;
             };
-            let Ok(a) = u32::from_str_radix(&m2.as_str().replace('_', ""), 16) else {
+            let Ok(addr) = u32::from_str_radix(&m2.as_str().replace('_', ""), 16) else {
                 continue;
             };
-            if !in_image(a, ranges) {
+            if !in_image(addr, ranges) {
                 continue;
             }
             let raw_name = m1.as_str();
-            let nm = if raw_name.starts_with('k')
-                && raw_name.chars().nth(1).is_some_and(char::is_uppercase)
-            {
+            let nm = if raw_name.starts_with('k') && raw_name.chars().nth(1).is_some_and(char::is_uppercase) {
                 raw_name.get(1..).unwrap_or(raw_name).to_owned()
             } else {
                 title_camel(raw_name)
             };
             let mut above = Vec::new();
-            let mut j = idx;
-            while j > 0 && above.len() < 3 {
-                j -= 1;
-                if let Some(prev) = lines.get(j) {
-                    let t = prev.trim();
-                    if t.starts_with("//") {
-                        above.push(t.trim_start_matches('/').trim().to_owned());
+            let mut prev_idx = idx;
+            while prev_idx > 0 && above.len() < 3 {
+                prev_idx -= 1;
+                if let Some(prev) = lines.get(prev_idx) {
+                    let trimmed = prev.trim();
+                    if trimmed.starts_with("//") {
+                        above.push(trimmed.trim_start_matches('/').trim().to_owned());
                     } else {
                         break;
                     }
                 }
             }
             above.reverse();
-            if is_cpp && let Some(m3) = c.get(3) {
+            if is_cpp && let Some(m3) = cap.get(3) {
                 above.push(m3.as_str().trim().to_owned());
             }
             let mut ctx = above.join(" ");
@@ -517,9 +639,9 @@ fn scan_hooks(
                 ctx.truncate(cut);
             }
             if ctx.is_empty() {
-                ctx = raw_name.to_owned();
+                raw_name.clone_into(&mut ctx);
             }
-            entries.entry(a).or_default().push(Cand {
+            entries.entry(addr).or_default().push(Cand {
                 source: "hooks",
                 name: Some(nm),
                 where_: format!("{rel}:{}", idx + 1),
@@ -527,18 +649,13 @@ fn scan_hooks(
                 rule: None,
                 quality: 2,
             });
-            n += 1;
+            count += 1;
         }
     }
-    n
+    count
 }
 
-fn scan_old_ghidra(
-    entries: &mut BTreeMap<u32, Vec<Cand>>,
-    path: &Path,
-    ranges: &[(u32, u32)],
-    r: &Regexes,
-) -> usize {
+fn scan_old_ghidra(entries: &mut BTreeMap<u32, Vec<Cand>>, path: &Path, ranges: &[(u32, u32)], r: &Regexes) -> usize {
     let Ok(text) = fs::read_to_string(path) else {
         return 0;
     };
@@ -601,10 +718,7 @@ fn rank(c: &Cand) -> (u8, i32, u8) {
 }
 
 fn resolve(addr: u32, cands: &[Cand]) -> EntryOut {
-    let best = cands
-        .iter()
-        .filter(|c| c.name.is_some())
-        .max_by_key(|c| rank(c));
+    let best = cands.iter().filter(|c| c.name.is_some()).max_by_key(|c| rank(c));
     let rules: Vec<String> = cands
         .iter()
         .filter_map(|c| c.rule.clone())
@@ -678,6 +792,7 @@ pub(super) struct ExtractOpts<'a> {
     pub out: &'a Path,
 }
 
+#[allow(clippy::too_many_lines, reason = "extract-names pipeline scans all corpus sources")]
 pub(super) fn run_extract_names(opts: &ExtractOpts<'_>) -> Result<String, String> {
     let r = rx()?;
     let default_exe = opts.opfor.join("game").join("BFBC2Game.exe");
@@ -789,10 +904,7 @@ pub(super) fn run_extract_names(opts: &ExtractOpts<'_>) -> Result<String, String
         .map_or(0, |p| scan_old_ghidra(&mut entries, p, &ranges, r));
     counts.insert("ghidra", gh_n);
 
-    let rows: Vec<EntryOut> = entries
-        .iter()
-        .map(|(&addr, cands)| resolve(addr, cands))
-        .collect();
+    let rows: Vec<EntryOut> = entries.iter().map(|(&addr, cands)| resolve(addr, cands)).collect();
     let named = rows.iter().filter(|r| r.name.is_some()).count();
     let conflicts: Vec<ConflictOut> = rows
         .iter()

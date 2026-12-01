@@ -612,7 +612,8 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
 /// `levelobjects.py <level dir> <level name> [extra blueprint dirs ...]`.
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if args.len() < 2 {
-        py.print(&crate::pyfmt::docstring(r#""""NavKit: object placements and pathfinding flags of a level, from its extracted data.
+        py.print(&crate::pyfmt::docstring(
+            r#""""NavKit: object placements and pathfinding flags of a level, from its extracted data.
 
 Reads an unpacked + XML-converted level (FbrbTool unpack of Dist and Package level-00.fbrb, then
 DbxEdit xml on both folders) and writes, next to it:
@@ -628,7 +629,8 @@ DbxEdit xml on both folders) and writes, next to it:
                      for barrier arms (a forbidden object that is one thin raised bar): path data treats them as absent
 
 Usage: levelobjects.py <level dir> <level name> [extra blueprint dirs ...]
-  e.g. levelobjects.py work\\levels\\sp_01 SP_01 work\\audit\\sp_common work\\audit\\mp_common""""#))?;
+  e.g. levelobjects.py work\\levels\\sp_01 SP_01 work\\audit\\sp_common work\\audit\\mp_common""""#,
+        ))?;
         return Ok(1);
     }
     main(py, &args[0], &args[1], &args[2..])

@@ -30,7 +30,7 @@ use crate::pyfmt::{docstring, str_repr};
 use crate::pyos::join;
 use crate::pyproc::{Fail, Py, PyErr, PyResult};
 
-const SOURCE: &str = r###""""NavKit: which sectors to build as detailed zones (pitch 0.2), from the level alone - no DICE path data.
+const SOURCE: &str = r#""""NavKit: which sectors to build as detailed zones (pitch 0.2), from the level alone - no DICE path data.
 
 A sector is detailed when
   - a placed object whose blueprint sets NeedsDetailedPathfinding has its collision box within MARGIN m of the
@@ -41,7 +41,7 @@ Scored against DICE's choice on the 14 levels that have both (2026-10-21): it fi
 sectors (93 %; the flag alone 84 %) and adds 243 of about 2,500 that DICE builds at 0.8 m. The misses have neither a
 flagged object nor stacked floors and stay at 0.8 m; the additions cost sampling and build time, not quality.
 
-Usage: detailed.py <level> [--samples <0.8 m samples.bin>] [--offsets X,Z] [--score]   (--score: against DICE's file)""""###;
+Usage: detailed.py <level> [--samples <0.8 m samples.bin>] [--offsets X,Z] [--score]   (--score: against DICE's file)""""#;
 
 /// `flagged_sectors(level_dir, common, xoff, zoff)` (round NK6: `bc2_navbuild::inputs`, the level driver's).
 fn flagged_sectors(level_dir: &str, common: &[String], xoff: i64, zoff: i64) -> PyResult<BTreeSet<(i64, i64)>> {

@@ -322,10 +322,7 @@ pub fn rename_name(name: &str, prefixes: &[(String, String)]) -> String {
 
 /// Rename a parsed mesh set's LOD settings, shader set names, and shader names in place, matching
 /// `meshport.rename_meshset`. Returns `(old, new)` for every name that changed.
-pub fn rename_meshset(
-    s: &mut bc2_formats::meshdata::MeshSet,
-    prefixes: &[(String, String)],
-) -> Vec<(String, String)> {
+pub fn rename_meshset(s: &mut bc2_formats::meshdata::MeshSet, prefixes: &[(String, String)]) -> Vec<(String, String)> {
     if prefixes.is_empty() {
         return Vec::new();
     }
@@ -678,9 +675,7 @@ impl<'a> Porter<'a> {
                     }
                     Err(e) => out.notes.push(format!("{n}: not converted ({e})")),
                 }
-            } else if t == "GrannyAnimation"
-                && key.ends_with("skeletonpose.res")
-                && !key[folder.len()..].contains('/')
+            } else if t == "GrannyAnimation" && key.ends_with("skeletonpose.res") && !key[folder.len()..].contains('/')
             {
                 let rn = rename_name(&n, rename);
                 match crate::granny::to_pc(&self.data(&key)?, bones.as_ref()) {
@@ -698,10 +693,8 @@ impl<'a> Porter<'a> {
             }
         }
         let new_name = rename_name(name, rename);
-        out.lod_names = (0..out.lods.len())
-            .map(|i| format!("{new_name}_lod{i}_data"))
-            .collect();
-        out.meshset_name = new_name.clone();
+        out.lod_names = (0..out.lods.len()).map(|i| format!("{new_name}_lod{i}_data")).collect();
+        out.meshset_name.clone_from(&new_name);
         if new_name != name {
             renamed.push((name.to_owned(), new_name.clone()));
             for i in 0..out.lods.len() {

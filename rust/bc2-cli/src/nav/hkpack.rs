@@ -19,14 +19,14 @@ use super::common::{arg, head_len, py_int};
 use crate::pyfmt::{docstring, float_g_prec};
 use crate::pyproc::{Fail, Py, PyResult, read_file};
 
-const SOURCE: &str = r###""""NavKit: reader for Havok binary packfiles (32-bit, little-endian, as embedded in BC2 *_HavokAsset.res).
+const SOURCE: &str = r#""""NavKit: reader for Havok binary packfiles (32-bit, little-endian, as embedded in BC2 *_HavokAsset.res).
 
 Generic: objects are found through the packfile's virtual fixups, and their fields are decoded with the
 hkClass reflection data stored in the file's __types__ section, so no class layouts are hard-coded.
 
 Usage:
   hkpack.py classes <file>              object counts per class
-  hkpack.py dump <file> <class> [n]     decoded fields of the first n objects of a class""""###;
+  hkpack.py dump <file> <class> [n]     decoded fields of the first n objects of a class""""#;
 
 /// `short(v)`.
 fn short(v: &Value) -> String {

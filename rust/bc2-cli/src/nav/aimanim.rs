@@ -7,7 +7,7 @@ use bc2_formats::aimanim::{self, Block, Quad};
 use crate::pyfmt::{docstring, float_repr};
 use crate::pyproc::{Fail, Py, PyResult, read_file};
 
-const SOURCE: &str = r###""""Generated aim poses (AimAnimation resources, `*_generatedaimanimation.res`): read, written for the PC, bones
+const SOURCE: &str = r#""""Generated aim poses (AimAnimation resources, `*_generatedaimanimation.res`): read, written for the PC, bones
 renumbered - Battlefield 1943's (Xbox 360, big-endian) to BFBC2's.
 
 A third-person weapon's aim pose: the upper body and the weapon bones over a grid of aim directions (25 poses: 5 x 5).
@@ -32,7 +32,7 @@ All numbers 32-bit floats. Nothing else (the \"memory addresses\" the importer l
 parse, write and to_pc run in the suite's Rust core (round F3: bc2_native.aimanim_parse / aimanim_write /
 aimanim_to_pc, bc2_formats::aimanim), which they need (bfbc2core.native.NativeMissing says how to get it). Their
 Python reference was retired in round RT1 against its recorded answers (tests/f3_golden_aim.json); a file or a value
-the core does not take (cut or damaged, a NaN, a value out of range or of another type) raises AimError.""""###;
+the core does not take (cut or damaged, a NaN, a value out of range or of another type) raises AimError.""""#;
 
 /// A pose's four floats as Python prints a tuple of them.
 fn quad(q: &Quad) -> String {

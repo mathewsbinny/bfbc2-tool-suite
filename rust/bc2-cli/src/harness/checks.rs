@@ -67,10 +67,7 @@ impl TestResult {
             .map(|d| Value::Str(d.clone()))
             .collect();
         if self.details.len() > MAX_DETAILS {
-            details.push(Value::Str(format!(
-                "... and {} more",
-                self.details.len() - MAX_DETAILS
-            )));
+            details.push(Value::Str(format!("... and {} more", self.details.len() - MAX_DETAILS)));
         }
         let mut d = vec![
             ("status".to_owned(), Value::Str(self.status.clone())),
@@ -180,6 +177,7 @@ pub fn structure(problems: &[(&str, Vec<String>)]) -> TestResult {
 // ------------------------------------------------------------------------------------------------ the route graph
 
 /// A file's route graph and the indexes the tests use (`navpath._adjacency`, `checks._cell_index`, the A* graph).
+#[allow(clippy::struct_field_names, reason = "Nav wraps &'a NavData as nav")]
 pub struct Nav<'a> {
     pub nav: &'a NavData,
     start: Vec<i64>,
@@ -218,7 +216,11 @@ impl<'a> Nav<'a> {
             .map(|(k, c)| ((c[0] + 50_000) * 100_000 + (c[1] + 50_000), k))
             .collect();
         cell_keys.sort_by_key(|&(key, _)| key);
-        let ground = nav.node_pos.iter().map(|p| [p[0] - 0.0, p[1] - Y_OFFSET, p[2] - 0.0]).collect();
+        let ground = nav
+            .node_pos
+            .iter()
+            .map(|p| [p[0] - 0.0, p[1] - Y_OFFSET, p[2] - 0.0])
+            .collect();
         Ok(Self {
             nav,
             start: first.iter().map(|&v| v as i64).collect(),
@@ -301,6 +303,7 @@ impl<'a> Nav<'a> {
     }
 
     /// `navpath.route(nav, a, b)`: (found, length, cost).
+    #[allow(clippy::many_single_char_names, reason = "point labels a, b, p, q")]
     fn route(&self, a: [f64; 3], b: [f64; 3]) -> (bool, f64, f64) {
         let (Some(na), Some(nb)) = (self.join_plain(a).0, self.join_plain(b).0) else {
             return (false, 0.0, 0.0);
@@ -340,6 +343,7 @@ fn baseline_cap(status: &str, baseline: bool) -> String {
 }
 
 /// `reachability(nav, sources, targets, reference, baseline=...)`: the reference is the reference file's pair bits.
+#[allow(clippy::naive_bytecount, reason = "no bytecount crate dependency")]
 pub fn reachability(
     nav: &Nav<'_>,
     sources: &[Point],
@@ -379,8 +383,14 @@ pub fn reachability(
         m("targets_joined_pct", pctv(joined_t, t_n)),
         m("pairs", int(pairs)),
         m("pairs_reached_pct", pctv(reached, pairs)),
-        m("targets_reached_pct", pctv(t_reached.iter().filter(|x| **x).count(), t_n)),
-        m("sources_reaching_pct", pctv(s_reached.iter().filter(|x| **x).count(), s_n)),
+        m(
+            "targets_reached_pct",
+            pctv(t_reached.iter().filter(|x| **x).count(), t_n),
+        ),
+        m(
+            "sources_reaching_pct",
+            pctv(s_reached.iter().filter(|x| **x).count(), s_n),
+        ),
         m("sources_on_main_pct", pctv(on_main(&js), s_n)),
         m("targets_on_main_pct", pctv(on_main(&jt), t_n)),
         m("islands", int(nav.nav.islands.len())),
@@ -390,7 +400,11 @@ pub fn reachability(
             pctv(sizes.iter().copied().max().unwrap_or(0), nav.nav.node_pos.len()),
         ),
     ];
-    let mut teams: Vec<i64> = sources.iter().filter_map(|p| p.team).filter(|t| *t == 1 || *t == 2).collect();
+    let mut teams: Vec<i64> = sources
+        .iter()
+        .filter_map(|p| p.team)
+        .filter(|t| *t == 1 || *t == 2)
+        .collect();
     teams.sort_unstable();
     teams.dedup();
     for team in teams {
@@ -442,22 +456,22 @@ pub fn reachability(
             .collect();
         d.extend(details);
         details = d;
-        status = if !lost.is_empty() || rp < 100.0 - 5.0 {
+        let next_status = if !lost.is_empty() || rp < 100.0 - 5.0 {
             "fail"
         } else if rp < 100.0 {
             "warn"
         } else {
             "pass"
-        }
-        .to_owned();
+        };
+        next_status.clone_into(&mut status);
         parity = Some(rp);
     } else if status != "skip" {
-        status = if t_n == 0 || !t_reached.iter().all(|x| *x) {
+        let next_status = if t_n == 0 || !t_reached.iter().all(|x| *x) {
             "warn"
         } else {
             "pass"
-        }
-        .to_owned();
+        };
+        next_status.clone_into(&mut status);
     }
     let mut summ = format!(
         "{s_n} spawns -> {t_n} targets: {:.1} % of {pairs} pairs reached, {:.0} % of targets from some spawn; {} \
@@ -468,7 +482,7 @@ pub fn reachability(
         get_f(&mm, "main_island_nodes_pct")
     );
     if let Some(rp) = parity {
-        summ.push_str(&format!("; {rp:.1} % of the reference's pairs"));
+        let _ = std::fmt::Write::write_fmt(&mut summ, format_args!("; {rp:.1} % of the reference's pairs"));
     }
     Ok(TestResult::new(&baseline_cap(&status, baseline), summ, mm, details)
         .with_data(vec![m("bits", Value::Str(bits))]))
@@ -609,9 +623,9 @@ pub fn battery(name: &str, pairs: &[Pair], routes: &[Routed], ref_routes: Option
         } else {
             "pass"
         };
-        summ.push_str(&format!(", {of_ref:.1} % of the reference's"));
+        let _ = std::fmt::Write::write_fmt(&mut summ, format_args!(", {of_ref:.1} % of the reference's"));
         if let Some((med, p90)) = ratios {
-            summ.push_str(&format!(", length x{med:.2} (p90 x{p90:.2})"));
+            let _ = std::fmt::Write::write_fmt(&mut summ, format_args!(", length x{med:.2} (p90 x{p90:.2})"));
         }
     }
     TestResult::new(status, summ, mm, details).with_data(vec![
@@ -646,7 +660,12 @@ pub fn orders(
     baseline: bool,
 ) -> TestResult {
     if points.is_empty() {
-        return TestResult::new("skip", "no AI orders in the level", vec![m("orders", int(0))], Vec::new());
+        return TestResult::new(
+            "skip",
+            "no AI orders in the level",
+            vec![m("orders", int(0))],
+            Vec::new(),
+        );
     }
     let js: Vec<(Option<usize>, f64)> = points.iter().map(|p| nav.join(p.pos)).collect();
     let near: Vec<bool> = js.iter().map(|(n, _)| n.is_some()).collect();
@@ -687,7 +706,12 @@ pub fn orders(
             mm.push(m("orders_lost", int(lost.len())));
             let mut d: Vec<String> = lost
                 .iter()
-                .map(|&k| format!("a route node near it in the reference, none here: {}", points[k].label()))
+                .map(|&k| {
+                    format!(
+                        "a route node near it in the reference, none here: {}",
+                        points[k].label()
+                    )
+                })
                 .collect();
             d.extend(details);
             details = d;
@@ -774,7 +798,11 @@ pub fn offsets(implied: Option<((i64, i64), (f64, f64))>, asset: Option<(i64, i6
     if ax.min(az) < MIN_AGREEMENT {
         return TestResult::new(
             "warn",
-            format!("sector ids disagree ({} / {} of sectors give {x},{z})", pct0(ax), pct0(az)),
+            format!(
+                "sector ids disagree ({} / {} of sectors give {x},{z})",
+                pct0(ax),
+                pct0(az)
+            ),
             mm,
             Vec::new(),
         );
@@ -811,7 +839,10 @@ pub fn offsets(implied: Option<((i64, i64), (f64, f64))>, asset: Option<(i64, i6
 /// `levelchecks.INGAME`.
 const INGAME: [(&str, &str); 3] = [
     ("loads-ai-init", "the level loads, reaches the match, and AI init runs"),
-    ("offsets-read", "both SectorOffsets loads read the asset's values (no [dev] override)"),
+    (
+        "offsets-read",
+        "both SectorOffsets loads read the asset's values (no [dev] override)",
+    ),
     ("pathfinders", "pathfinders appear after spawning (OPFOR unit counters)"),
 ];
 const HOLD: &str = "ON HOLD - needs playtest: run testrun.bat <level> yourself, then harness.py import-log";
@@ -879,8 +910,14 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
         if ai.is_empty() {
             r("skip", "no AI spawners".to_owned(), Vec::new(), Vec::new())
         } else {
-            let ph: Vec<_> = ai.iter().filter(|s| s.template.as_deref() == Some(PLACEHOLDER)).collect();
-            let null: Vec<_> = ai.iter().filter(|s| s.template.as_deref().is_none_or(str::is_empty)).collect();
+            let ph: Vec<_> = ai
+                .iter()
+                .filter(|s| s.template.as_deref() == Some(PLACEHOLDER))
+                .collect();
+            let null: Vec<_> = ai
+                .iter()
+                .filter(|s| s.template.as_deref().is_none_or(str::is_empty))
+                .collect();
             let real: Vec<_> = ai
                 .iter()
                 .filter(|s| s.template.as_deref().is_some_and(|t| !t.is_empty() && t != PLACEHOLDER))
@@ -889,7 +926,10 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
                 m("real_template", int(real.len())),
                 m("placeholder_template", int(ph.len())),
                 m("null_template", int(null.len())),
-                m("real_template_pct", Value::Float(round_to(100.0 * real.len() as f64 / ai.len() as f64, 2))),
+                m(
+                    "real_template_pct",
+                    Value::Float(round_to(100.0 * real.len() as f64 / ai.len() as f64, 2)),
+                ),
             ];
             let used = most_common(real.iter().map(|s| {
                 let t = s.template.as_deref().unwrap_or("");
@@ -910,13 +950,16 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
             let mut t = format!("{} of {} AI spawners with a real template", real.len(), ai.len());
             if !used.is_empty() {
                 let u: Vec<String> = used.iter().take(4).map(|(k, v)| format!("{k} {v}")).collect();
-                t.push_str(&format!(" ({})", u.join(", ")));
+                let _ = std::fmt::Write::write_fmt(&mut t, format_args!(" ({})", u.join(", ")));
             }
             if !ph.is_empty() {
-                t.push_str(&format!("; {} on the DefaultSoldier placeholder", ph.len()));
+                let _ = std::fmt::Write::write_fmt(
+                    &mut t,
+                    format_args!("; {} on the DefaultSoldier placeholder", ph.len()),
+                );
             }
             if !null.is_empty() {
-                t.push_str(&format!("; {} null", null.len()));
+                let _ = std::fmt::Write::write_fmt(&mut t, format_args!("; {} null", null.len()));
             }
             r(status, t, mm, details)
         },
@@ -942,7 +985,13 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
                     missing.push(*t);
                     continue;
                 }
-                for rr in info.template_refs.get(*t).and_then(Option::as_ref).into_iter().flatten() {
+                for rr in info
+                    .template_refs
+                    .get(*t)
+                    .and_then(Option::as_ref)
+                    .into_iter()
+                    .flatten()
+                {
                     checked += 1;
                     if info.in_load_set(rr).is_none() {
                         chain.push(format!("{t} -> {rr}"));
@@ -956,9 +1005,17 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
                 m("chain_missing", int(chain.len())),
             ];
             let mut details: Vec<String> = missing.iter().map(|t| format!("not in the load set: {t}")).collect();
-            details.extend(chain.iter().map(|c| format!("referenced partition not in the load set: {c}")));
+            details.extend(
+                chain
+                    .iter()
+                    .map(|c| format!("referenced partition not in the load set: {c}")),
+            );
             r(
-                if missing.is_empty() && chain.is_empty() { "pass" } else { "fail" },
+                if missing.is_empty() && chain.is_empty() {
+                    "pass"
+                } else {
+                    "fail"
+                },
                 format!(
                     "{} of {} templates in the load set ({} bundles), {} of {checked} partitions they refer to",
                     tpls.len() - missing.len(),
@@ -972,7 +1029,11 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
         },
     ));
     // kits-loaded
-    let mut kits: Vec<&str> = ai.iter().filter_map(|s| s.kit.as_deref()).filter(|k| !k.is_empty()).collect();
+    let mut kits: Vec<&str> = ai
+        .iter()
+        .filter_map(|s| s.kit.as_deref())
+        .filter(|k| !k.is_empty())
+        .collect();
     kits.sort_unstable();
     kits.dedup();
     out.push((
@@ -983,7 +1044,11 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
             let missing: Vec<&str> = kits.iter().copied().filter(|k| info.in_load_set(k).is_none()).collect();
             r(
                 if missing.is_empty() { "pass" } else { "warn" },
-                format!("{} of {} AI soldier kits in the load set", kits.len() - missing.len(), kits.len()),
+                format!(
+                    "{} of {} AI soldier kits in the load set",
+                    kits.len() - missing.len(),
+                    kits.len()
+                ),
                 vec![m("kits", int(kits.len())), m("kits_missing", int(missing.len()))],
                 missing.iter().map(|k| format!("not in the load set: {k}")).collect(),
             )
@@ -1043,7 +1108,10 @@ pub fn level_checks(info: &LevelInfo) -> Vec<(String, TestResult)> {
         ),
     ));
     for (name, what) in INGAME {
-        out.push((name.to_owned(), r("hold", format!("{what} - {HOLD}"), Vec::new(), Vec::new())));
+        out.push((
+            name.to_owned(),
+            r("hold", format!("{what} - {HOLD}"), Vec::new(), Vec::new()),
+        ));
     }
     out
 }

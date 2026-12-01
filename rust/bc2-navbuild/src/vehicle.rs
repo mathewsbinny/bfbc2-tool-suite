@@ -11,6 +11,11 @@
 //! is cast to `float32`): the plane's height `(y + gx * f32(a * pitch)) + gz * f32(b * pitch)`, each product and sum
 //! rounded to `float32`; the rise `obstacle - base` in `float32`; `lo` / `hi` compared as `float32`; the distance
 //! stored as `f32(d)` of the Python float `d` it was given.
+#![allow(
+    clippy::indexing_slicing,
+    clippy::many_single_char_names,
+    reason = "grid-indexed vehicle pathfinding arrays matching navvehicle.py"
+)]
 
 use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 
@@ -74,13 +79,68 @@ const BLOCKED: u8 = 1;
 
 const SEA_WORDS: &[&str] = &["pbl", "boat", "lcrs", "pwc", "rhib", "jetski", "ship", "landingcraft"];
 const STATIC_WORDS: &[&str] = &[
-    "hmg", "gmg", "kord", "kornet", "tow", "bofors", "zu23", "zu-23", "30cal", "uav_station", "mortar", "stinger",
-    "igla", "emplacement", "m2_", "mg42", "m60_", "pkm", "aa_", "flak", "searchlight",
+    "hmg",
+    "gmg",
+    "kord",
+    "kornet",
+    "tow",
+    "bofors",
+    "zu23",
+    "zu-23",
+    "30cal",
+    "uav_station",
+    "mortar",
+    "stinger",
+    "igla",
+    "emplacement",
+    "m2_",
+    "mg42",
+    "m60_",
+    "pkm",
+    "aa_",
+    "flak",
+    "searchlight",
 ];
 const AIR_WORDS: &[&str] = &[
-    "mi24", "mi-24", "mi28", "mi-28", "ah60", "ah-60", "ah64", "ah-64", "uh60", "uh-60", "a10", "a-10", "f18", "f-18",
-    "su39", "su-39", "su25", "zero_fighter", "corsair", "uav", "heli", "ka52", "ka-52", "huey", "uh1", "uh-1", "mi8",
-    "mi-8", "mi17", "havoc", "apache", "blackhawk", "littlebird", "mh6", "ah6", "b17", "c130", "plane", "jet",
+    "mi24",
+    "mi-24",
+    "mi28",
+    "mi-28",
+    "ah60",
+    "ah-60",
+    "ah64",
+    "ah-64",
+    "uh60",
+    "uh-60",
+    "a10",
+    "a-10",
+    "f18",
+    "f-18",
+    "su39",
+    "su-39",
+    "su25",
+    "zero_fighter",
+    "corsair",
+    "uav",
+    "heli",
+    "ka52",
+    "ka-52",
+    "huey",
+    "uh1",
+    "uh-1",
+    "mi8",
+    "mi-8",
+    "mi17",
+    "havoc",
+    "apache",
+    "blackhawk",
+    "littlebird",
+    "mh6",
+    "ah6",
+    "b17",
+    "c130",
+    "plane",
+    "jet",
 ];
 
 /// `'land'`, `'air'`, `'sea'`, or `'static'` from a vehicle blueprint path (`navvehicle.vehicle_kind`).
@@ -142,8 +202,7 @@ pub fn vehicle_spawns(level_xml: &str) -> Vec<VehicleSpawn> {
         let vehicle = xmlinst::field_ref(body, "Vehicle").flatten().unwrap_or("").to_owned();
         let kind = vehicle_kind(&vehicle);
         let name = tag_text(body, "<field name=\"Name\">", "<").unwrap_or("").to_owned();
-        let enabled = tag_text(body, "<field name=\"Enabled\">", "<")
-            .map_or(true, |s| !s.eq_ignore_ascii_case("false"));
+        let enabled = tag_text(body, "<field name=\"Enabled\">", "<").is_none_or(|s| !s.eq_ignore_ascii_case("false"));
         out.push(VehicleSpawn {
             pos: [vals[12], vals[13], vals[14]],
             vehicle,
@@ -252,7 +311,11 @@ pub fn gradients_f32(s: &Samples) -> (Vec<f32>, Vec<f32>) {
 
 /// `navvehicle.resample(s, pitch)`: resample onto a regular grid at whole multiples of `pitch`.
 #[must_use]
-#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_precision_loss)]
+#[allow(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss
+)]
 pub fn resample(s: &Samples, pitch: f64) -> (Samples, Vec<usize>) {
     let x0 = (s.min_x / pitch - 1e-6).ceil() * pitch;
     let z0 = (s.min_z / pitch - 1e-6).ceil() * pitch;
@@ -335,7 +398,11 @@ pub fn candidates(m: &VehicleMeasures, slope_max: f32, clearance: f32, max_depth
 
 /// `navvehicle.seed_surfaces(s, cand, points, reach, dy)`.
 #[must_use]
-#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_precision_loss)]
+#[allow(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss
+)]
 pub fn seed_surfaces(
     s: &Samples,
     cand: &[bool],
@@ -364,7 +431,7 @@ pub fn seed_surfaces(
                     let diff = s.y[k] - p[1];
                     if cand[k] && dy.0 <= diff && diff <= dy.1 {
                         let ay = diff.abs();
-                        if best.is_none_or(|(_, bd, bay)| d < bd || (d == bd && ay < bay)) {
+                        if best.is_none_or(|(_, bd, bay)| d < bd || (d.to_bits() == bd.to_bits() && ay < bay)) {
                             best = Some((k, d, ay));
                         }
                     }
@@ -378,14 +445,19 @@ pub fn seed_surfaces(
 
 /// `navvehicle.flood(s, cand, seeds, step, gx, gz)`: 8-connected step-rule BFS over candidate surfaces.
 #[must_use]
-#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_precision_loss)]
+#[allow(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss
+)]
 pub fn flood(s: &Samples, cand: &[bool], seeds: &[usize], step: f64, gx: &[f32], gz: &[f32]) -> Vec<bool> {
+    const NBR: [(isize, isize); 8] = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)];
     let n = s.y.len();
     let mut keep = vec![false; n];
     let mut col_of = vec![0usize; n];
     for c in 0..s.nx * s.nz {
-        for k in s.start[c]..s.start[c + 1] {
-            col_of[k] = c;
+        for slot in &mut col_of[s.start[c]..s.start[c + 1]] {
+            *slot = c;
         }
     }
     let mut q: VecDeque<usize> = VecDeque::new();
@@ -395,9 +467,6 @@ pub fn flood(s: &Samples, cand: &[bool], seeds: &[usize], step: f64, gx: &[f32],
             q.push_back(k);
         }
     }
-    const NBR: [(isize, isize); 8] = [
-        (-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1),
-    ];
     while let Some(k) = q.pop_front() {
         let c = col_of[k];
         let (i, j) = ((c % s.nx) as isize, (c / s.nx) as isize);
@@ -414,7 +483,8 @@ pub fn flood(s: &Samples, cand: &[bool], seeds: &[usize], step: f64, gx: &[f32],
                 }
                 let dy = s.y[m] - s.y[k];
                 let expected = s.pitch
-                    * ((gkx + f64::from(gx[m])) * 0.5 * di as f64 + (gkz + f64::from(gz[m])) * 0.5 * dj as f64);
+                    * (f64::midpoint(gkx, f64::from(gx[m])) * di as f64
+                        + f64::midpoint(gkz, f64::from(gz[m])) * dj as f64);
                 if (dy - expected).abs() <= step {
                     keep[m] = true;
                     q.push_back(m);
@@ -532,7 +602,12 @@ pub fn flood_per_sector(
 /// `navvehicle.in_sectors(s, sectors, xoff, zoff)`.
 #[must_use]
 #[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)]
-pub fn in_sectors(s: &Samples, sectors: &HashSet<(i64, i64)>, xoff: i64, zoff: i64) -> Vec<bool> {
+pub fn in_sectors<S: std::hash::BuildHasher>(
+    s: &Samples,
+    sectors: &HashSet<(i64, i64), S>,
+    xoff: i64,
+    zoff: i64,
+) -> Vec<bool> {
     let mut out = vec![false; s.y.len()];
     for c in 0..s.nx * s.nz {
         let px = s.min_x + (c % s.nx) as f64 * s.pitch;
@@ -540,8 +615,8 @@ pub fn in_sectors(s: &Samples, sectors: &HashSet<(i64, i64)>, xoff: i64, zoff: i
         let sx = (px / 100.0).floor() as i64 - xoff;
         let sy = (pz / 100.0).floor() as i64 - zoff;
         if sectors.contains(&(sx, sy)) {
-            for k in s.start[c]..s.start[c + 1] {
-                out[k] = true;
+            for slot in &mut out[s.start[c]..s.start[c + 1]] {
+                *slot = true;
             }
         }
     }
@@ -573,18 +648,21 @@ pub fn vehicle_settings(detail: Option<bool>) -> BuildSettings {
     cfg
 }
 
+/// Water mesh `(vertices, triangles)` passed to [`vehicle_grid`].
+pub type WaterMesh<'a> = (&'a [[f64; 3]], &'a [[i64; 3]]);
+
 /// `navvehicle.vehicle_grid`: compute slope, obstacle clearance, forbid/absent/crushed masks, resample to 1 m, and
 /// compute water depth.
 ///
 /// # Errors
 /// Returns [`NavError`] if `Samples` or triangle checks fail.
-#[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments, clippy::too_many_lines, reason = "vehicle grid pipeline")]
 pub fn vehicle_grid(
     s8: &Samples,
     forbid_tris: Option<&Tris>,
     exclude_tris: Option<&Tris>,
     dynamic_tris: Option<&Tris>,
-    water: Option<(&[[f64; 3]], &[[i64; 3]])>,
+    water: Option<WaterMesh<'_>>,
 ) -> Result<(Samples, VehicleMeasures), NavError> {
     let n = s8.y.len();
     let grid = s8.grid()?;
@@ -626,12 +704,18 @@ pub fn vehicle_grid(
     let solid: Vec<bool> = (0..n).map(|k| !absent[k] && !crushed[k]).collect();
     let mut free = vec![false; n];
     if let Some(t) = dynamic_tris.filter(|t| !t.tris.is_empty()) {
-        for (a, b) in free.iter_mut().zip(crate::walk::near_objects(&grid, n, Some(t), 0.5, 2.2, 0.3)?) {
+        for (a, b) in free
+            .iter_mut()
+            .zip(crate::walk::near_objects(&grid, n, Some(t), 0.5, 2.2, 0.3)?)
+        {
             *a |= b;
         }
     }
     if let Some(t) = exclude_tris.filter(|t| !t.tris.is_empty()) {
-        for (a, b) in free.iter_mut().zip(crate::walk::near_objects(&grid, n, Some(t), 0.5, 2.2, 0.3)?) {
+        for (a, b) in free
+            .iter_mut()
+            .zip(crate::walk::near_objects(&grid, n, Some(t), 0.5, 2.2, 0.3)?)
+        {
             *a |= b;
         }
     }
@@ -944,6 +1028,7 @@ pub fn sector_offsets_xml(level: &str, layer: &str, xoff: i64, zoff: i64, part_g
 }
 
 #[cfg(test)]
+#[allow(clippy::expect_used, reason = "unit test")]
 mod tests {
     use super::*;
 

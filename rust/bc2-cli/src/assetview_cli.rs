@@ -172,6 +172,7 @@ fn is_apt_panel(p: &str) -> bool {
 }
 
 /// `--panel apt`: the APT panel's own data, which `bfbc2 aptview` writes (a movie is a file, `bundle.fbrb:name`, ...).
+#[cfg(feature = "menu")]
 fn apt_panel(movie: &str, a: &Args) -> ExitCode {
     let mut args = vec![movie.to_owned()];
     if let Some(o) = &a.against {
@@ -188,6 +189,12 @@ fn apt_panel(movie: &str, a: &Args) -> ExitCode {
         args.extend(["--json".to_owned(), to]);
     }
     crate::menu::aptview::main(&args)
+}
+
+#[cfg(not(feature = "menu"))]
+fn apt_panel(_movie: &str, _a: &Args) -> ExitCode {
+    eprintln!("bfbc2 assetview: --panel apt requires the `menu` feature");
+    ExitCode::FAILURE
 }
 
 /// `bfbc2 assetview ...`.

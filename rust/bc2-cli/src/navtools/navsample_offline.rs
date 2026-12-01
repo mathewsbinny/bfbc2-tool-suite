@@ -1,4 +1,5 @@
 //! `bfbc2 navsample_offline <compare|sample|like|validate|stage> ...`: Rust CLI over `bc2_navbuild::sampler`.
+#![allow(clippy::indexing_slicing, reason = "CLI argument parsing over validated lengths")]
 
 use bc2_navbuild::sampler::compare::{FileColumns, compare};
 
@@ -30,12 +31,9 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             if args.len() < 3 {
                 return Err(Fail::Err(PyErr::new("ValueError", "compare needs two .bin files")));
             }
-            let mut ca = FileColumns::open(&args[1])
-                .map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())))?;
-            let mut cb = FileColumns::open(&args[2])
-                .map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())))?;
-            let rows = compare(&mut ca, &mut cb, 0.25)
-                .map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())))?;
+            let mut ca = FileColumns::open(&args[1]).map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())))?;
+            let mut cb = FileColumns::open(&args[2]).map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())))?;
+            let rows = compare(&mut ca, &mut cb, 0.25).map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())))?;
             let line: Vec<String> = rows.iter().map(|(k, v)| format!("{k}={v:.4}")).collect();
             py.print(&line.join(", "))?;
             Ok(0)

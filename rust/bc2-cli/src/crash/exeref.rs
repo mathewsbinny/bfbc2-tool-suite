@@ -11,7 +11,7 @@ use super::common::{find_exe, here, hex_alt, hex_width, isfile, join, py_int, re
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyErr, PyResult};
 
-const SOURCE: &str = r###""""exeref.py - where BFBC2Game.exe uses a string or an address, with a short disassembly window around each place.
+const SOURCE: &str = r#""""exeref.py - where BFBC2Game.exe uses a string or an address, with a short disassembly window around each place.
 
   python exeref.py str <text> [--exact] [--max 20] [--dis [N]]
         the exe's C strings containing <text> (or equal to it, --exact); for each, the instructions that use its
@@ -27,7 +27,7 @@ Options: --exe <BFBC2Game.exe> (default: Project OPFOR BFBC2's game copy, as the
 
 For targeted questions (\"which code reads this setting name\", \"who calls this function\") - the suite's rule is short,
 targeted disassembly, no bulk decompiling: windows are capped and nothing is exported. Needs pefile and capstone
-(pip install pefile capstone), like the crash reader's code view. Reads the exe only.""""###;
+(pip install pefile capstone), like the crash reader's code view. Reads the exe only.""""#;
 
 /// `take`'s answer: the flag missing, present without a value, or its value.
 #[derive(Debug, Clone, PartialEq, Eq)]

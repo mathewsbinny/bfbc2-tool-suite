@@ -13,6 +13,7 @@ const MAGIC: &[u8; 4] = b"BC2D";
 const VERSION: u32 = 1;
 
 #[derive(Debug, Clone)]
+#[allow(clippy::struct_excessive_bools, reason = "mirrors functions.jsonl schema")]
 pub(super) struct FuncRow {
     pub addr: u32,
     pub end: u32,
@@ -112,24 +113,18 @@ impl<'a> Reader<'a> {
 
     fn u8(&mut self) -> Result<u8, String> {
         let b = self.take(1)?;
-        b.first()
-            .copied()
-            .ok_or_else(|| "truncated u8".to_owned())
+        b.first().copied().ok_or_else(|| "truncated u8".to_owned())
     }
 
     fn u32(&mut self) -> Result<u32, String> {
         let b = self.take(4)?;
-        let arr: [u8; 4] = b
-            .try_into()
-            .map_err(|_| "truncated u32".to_owned())?;
+        let arr: [u8; 4] = b.try_into().map_err(|_| "truncated u32".to_owned())?;
         Ok(u32::from_le_bytes(arr))
     }
 
     fn u64(&mut self) -> Result<u64, String> {
         let b = self.take(8)?;
-        let arr: [u8; 8] = b
-            .try_into()
-            .map_err(|_| "truncated u64".to_owned())?;
+        let arr: [u8; 8] = b.try_into().map_err(|_| "truncated u64".to_owned())?;
         Ok(u64::from_le_bytes(arr))
     }
 
@@ -304,21 +299,14 @@ impl DecompIndex {
             meta.insert(k, v);
         }
 
-        Ok(Self {
-            functions,
-            cites,
-            meta,
-        })
+        Ok(Self { functions, cites, meta })
     }
 }
 
 // ── Index builder (port of build_index.py) ──────────────────────────────────
 
 fn j_str(v: &Value, key: &str) -> String {
-    v.get(key)
-        .and_then(Value::as_str)
-        .unwrap_or("")
-        .to_owned()
+    v.get(key).and_then(Value::as_str).unwrap_or("").to_owned()
 }
 
 fn j_u32(v: &Value, key: &str) -> u32 {
@@ -340,6 +328,10 @@ struct Prov {
     evidence: String,
 }
 
+#[allow(
+    clippy::too_many_lines,
+    reason = "index builder merges functions, cites, and metadata"
+)]
 pub(super) fn build_index(db: &Path) -> Result<String, String> {
     let idx = db.join("index");
     let mut paths: Vec<PathBuf> = Vec::new();
@@ -354,7 +346,8 @@ pub(super) fn build_index(db: &Path) -> Result<String, String> {
             .filter(|p| {
                 p.file_name()
                     .and_then(|n| n.to_str())
-                    .is_some_and(|n| n.starts_with("functions_") && n.ends_with(".jsonl"))
+                    .is_some_and(|n| n.starts_with("functions_"))
+                    && p.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("jsonl"))
             })
             .collect();
         extra.sort();
@@ -363,10 +356,7 @@ pub(super) fn build_index(db: &Path) -> Result<String, String> {
 
     let mut rows: BTreeMap<u32, Value> = BTreeMap::new();
     for path in paths {
-        let stem = path
-            .file_stem()
-            .and_then(|s| s.to_str())
-            .unwrap_or("functions");
+        let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("functions");
         let first = stem
             .split_once('_')
             .and_then(|(_, hex)| u32::from_str_radix(hex, 16).ok())
@@ -398,13 +388,7 @@ pub(super) fn build_index(db: &Path) -> Result<String, String> {
             let ev = d
                 .get("evidence")
                 .and_then(Value::as_array)
-                .map(|arr| {
-                    arr.iter()
-                        .filter_map(Value::as_str)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                })
-                .unwrap_or_default();
+                .map_or_default(|arr| arr.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(", "));
             prov.insert(
                 addr,
                 Prov {
@@ -445,29 +429,19 @@ pub(super) fn build_index(db: &Path) -> Result<String, String> {
         let callees: Vec<u32> = d
             .get("callees")
             .and_then(Value::as_array)
-            .map(|arr| {
-                arr.iter()
-                    .filter_map(Value::as_u64)
-                    .map(|x| x as u32)
-                    .collect()
-            })
-            .unwrap_or_default();
+            .map_or_default(|arr| arr.iter().filter_map(Value::as_u64).map(|x| x as u32).collect());
         total_calls += callees.len();
 
-        let strings: Vec<(u32, String)> = d
-            .get("strings")
-            .and_then(Value::as_array)
-            .map(|arr| {
-                arr.iter()
-                    .filter_map(|item| {
-                        let pair = item.as_array()?;
-                        let a = pair.first()?.as_u64()? as u32;
-                        let s = pair.get(1)?.as_str()?.to_owned();
-                        Some((a, s))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
+        let strings: Vec<(u32, String)> = d.get("strings").and_then(Value::as_array).map_or_default(|arr| {
+            arr.iter()
+                .filter_map(|item| {
+                    let pair = item.as_array()?;
+                    let a = pair.first()?.as_u64()? as u32;
+                    let s = pair.get(1)?.as_str()?.to_owned();
+                    Some((a, s))
+                })
+                .collect()
+        });
         total_strings += strings.len();
 
         functions.push(FuncRow {
@@ -513,10 +487,8 @@ pub(super) fn build_index(db: &Path) -> Result<String, String> {
     let mut cites = Vec::new();
     let names_path = idx.join("names.json");
     if names_path.is_file() {
-        let raw = fs::read_to_string(&names_path)
-            .map_err(|e| format!("read {}: {e}", names_path.display()))?;
-        let doc: Value = serde_json::from_str(&raw)
-            .map_err(|e| format!("parse {}: {e}", names_path.display()))?;
+        let raw = fs::read_to_string(&names_path).map_err(|e| format!("read {}: {e}", names_path.display()))?;
+        let doc: Value = serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", names_path.display()))?;
         if let Some(arr) = doc.get("entries").and_then(Value::as_array) {
             for e in arr {
                 let addr = j_u32(e, "addr");
@@ -559,11 +531,7 @@ pub(super) fn build_index(db: &Path) -> Result<String, String> {
 
     let n_funcs = functions.len();
     let n_cites = cites.len();
-    let index = DecompIndex {
-        functions,
-        cites,
-        meta,
-    };
+    let index = DecompIndex { functions, cites, meta };
     let encoded = index.encode();
     let out = idx.join("decomp.bin");
     let tmp = idx.join("decomp.bin.tmp");
@@ -592,8 +560,7 @@ impl Db {
                 bin_path.display()
             ));
         }
-        let bytes = fs::read(&bin_path)
-            .map_err(|e| format!("read {}: {e}", bin_path.display()))?;
+        let bytes = fs::read(&bin_path).map_err(|e| format!("read {}: {e}", bin_path.display()))?;
         let idx = DecompIndex::decode(&bytes)?;
         Ok(Self {
             root: root.to_path_buf(),
@@ -626,19 +593,15 @@ impl Db {
                 .filter(|f| f.name == short && f.namespace == ns)
                 .collect()
         } else {
-            self.idx
-                .functions
-                .iter()
-                .filter(|f| f.name == name)
-                .collect()
+            self.idx.functions.iter().filter(|f| f.name == name).collect()
         }
     }
 
     fn resolve(&self, key: &str, out: &mut String) -> Option<&FuncRow> {
         let hex_str = key.strip_prefix("0x").or_else(|| key.strip_prefix("0X")).unwrap_or(key);
-        let is_hex = (5..=8).contains(&hex_str.len())
-            && hex_str.bytes().all(|b| b.is_ascii_hexdigit());
-        if is_hex && self.by_name(key).is_empty()
+        let is_hex = (5..=8).contains(&hex_str.len()) && hex_str.bytes().all(|b| b.is_ascii_hexdigit());
+        if is_hex
+            && self.by_name(key).is_empty()
             && let Ok(a) = u32::from_str_radix(hex_str, 16)
         {
             return self.containing(a);
@@ -735,23 +698,23 @@ impl Db {
         if !f.this_type.is_empty() {
             let _ = writeln!(out, "  this: {}", f.this_type);
         }
-        let callers = self.callers(f.addr, everything);
-        let callees = self.callees(f, everything);
-        let c_in: Vec<String> = callers.iter().take(12).map(|&c| self.label(c)).collect();
-        let c_out: Vec<String> = callees.iter().take(12).map(|&c| self.label(c)).collect();
+        let incoming = self.callers(f.addr, everything);
+        let outgoing = self.callees(f, everything);
+        let c_in: Vec<String> = incoming.iter().take(12).map(|&c| self.label(c)).collect();
+        let c_out: Vec<String> = outgoing.iter().take(12).map(|&c| self.label(c)).collect();
         let _ = writeln!(
             out,
             "  callers {}: {}{}",
-            callers.len(),
+            incoming.len(),
             c_in.join(", "),
-            if callers.len() > 12 { " ..." } else { "" }
+            if incoming.len() > 12 { " ..." } else { "" }
         );
         let _ = writeln!(
             out,
             "  callees {}: {}{}",
-            callees.len(),
+            outgoing.len(),
             c_out.join(", "),
-            if callees.len() > 12 { " ..." } else { "" }
+            if outgoing.len() > 12 { " ..." } else { "" }
         );
         let mut strs = f.strings.clone();
         strs.sort_by_key(|(sa, _)| *sa);
@@ -785,13 +748,7 @@ impl Db {
             return Ok((0, out));
         }
         if q.unconfirmed {
-            for f in self
-                .idx
-                .functions
-                .iter()
-                .filter(|f| !f.confirmed)
-                .take(q.limit)
-            {
+            for f in self.idx.functions.iter().filter(|f| !f.confirmed).take(q.limit) {
                 let _ = writeln!(out, "{:08X} {} ({} bytes, {})", f.addr, f.name, f.size, f.found);
             }
             return Ok((0, out));
@@ -803,8 +760,7 @@ impl Db {
                 .functions
                 .iter()
                 .filter(|f| {
-                    f.name.to_ascii_lowercase().contains(&low)
-                        || f.namespace.to_ascii_lowercase().contains(&low)
+                    f.name.to_ascii_lowercase().contains(&low) || f.namespace.to_ascii_lowercase().contains(&low)
                 })
                 .take(q.limit)
             {
@@ -871,6 +827,7 @@ impl Db {
     }
 }
 
+#[allow(clippy::struct_excessive_bools, reason = "CLI query flags")]
 pub(super) struct QueryOpts {
     pub key: Option<String>,
     pub info: bool,

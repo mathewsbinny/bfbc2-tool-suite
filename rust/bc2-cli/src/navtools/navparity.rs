@@ -25,7 +25,7 @@ use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 use bc2_navbuild::pyjson::Value as NValue;
 
-const SOURCE: &str = r###""""NavKit: DICE-parity report over many levels, saved per named run so runs can be compared.
+const SOURCE: &str = r#""""NavKit: DICE-parity report over many levels, saved per named run so runs can be compared.
 
   navparity.py run <name> <level>=<candidate.hpd> ... [--opfor <folder>]
   navparity.py run <name> --pattern \"<path with {lv}>\" [--levels sp_01,sp_02,...]
@@ -54,7 +54,7 @@ Each level is compared with its original (DICE) path data in OPFOR's game copy, 
   D and F        D lines and F cells (navdf.py): precision / recall of D sides and F cells, all and per pitch
                  (columns df_*)
 
-Runs are saved in OPFOR's work\\navkit\\parity\\<name>.json.""""###;
+Runs are saved in OPFOR's work\\navkit\\parity\\<name>.json.""""#;
 
 pub use crate::navshared::parityrow::LEVELS;
 

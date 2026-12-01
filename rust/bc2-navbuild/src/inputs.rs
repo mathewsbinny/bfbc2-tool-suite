@@ -1238,7 +1238,12 @@ pub fn regress_samples(r: &Root, lv: &str) -> Res<(String, i64, i64)> {
         }
     };
     let mut missing = Vec::new();
-    for k in ["forbid_tris.npy", "dynamic_tris.npy", "stair_tris.npy", "soldier_spawns.json"] {
+    for k in [
+        "forbid_tris.npy",
+        "dynamic_tris.npy",
+        "stair_tris.npy",
+        "soldier_spawns.json",
+    ] {
         if !os::isfile(&join2(&l, k)?) {
             missing.push(k);
         }

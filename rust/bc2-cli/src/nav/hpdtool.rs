@@ -16,7 +16,7 @@ use super::common::{arg, basename, dirname, hex_spaced, index, isdir, join, py_i
 use crate::pyfmt::{docstring, float_g, float_repr, round_to, str_repr};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 
-const SOURCE: &str = r###""""hpdtool.py - reader/writer for BFBC2 Kynapse navigation data (pathdata.hpd).
+const SOURCE: &str = r#""""hpdtool.py - reader/writer for BFBC2 Kynapse navigation data (pathdata.hpd).
 
 Part of BC2 NavKit (see ..\\README.md; written from ..\\research\\KYNAPSE_SPEC.md).
 
@@ -38,7 +38,7 @@ error stays this module's): write_reference is the Python, kept as the reference
 NavKit's Python build assembles; BFBC2_PURE_PYTHON=1 or use_native(False) runs it only. mesh_layout and mesh_coverage run in the Rust core
 only (round F3: bc2_native.hpd_mesh_layout / hpd_mesh_coverage, which raise the reference's ValueError and
 struct.error with its messages since round RT2); their Python was retired in round RT2 against its recorded answers
-(tests/f3_golden_hpd.json).""""###;
+(tests/f3_golden_hpd.json).""""#;
 
 fn usage(py: &mut Py) -> PyResult<i32> {
     py.print(&docstring(SOURCE))?;

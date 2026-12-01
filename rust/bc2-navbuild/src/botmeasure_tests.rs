@@ -621,10 +621,11 @@ fn mesh_join_ignores_closer_portal_less_pocket() {
 #[test]
 fn botm_air_excludes_parachute_orphans_and_sdm_markers() {
     let spawner = |alts: &[&str]| -> String {
-        let items: String = alts
-            .iter()
-            .map(|a| format!("<item ref=\"{a}\" />"))
-            .collect();
+        use std::fmt::Write as _;
+        let mut items = String::new();
+        for a in alts {
+            let _ = write!(items, "<item ref=\"{a}\" />");
+        }
         format!("<array name=\"AlternativeSpawnPoints\">{items}</array>")
     };
     let xml = [
@@ -651,11 +652,17 @@ fn botm_air_excludes_parachute_orphans_and_sdm_markers() {
 
     // Non-SDM: only ground spawn 11111111 kept; air spawn 22222222 and orphan 33333333 excluded; CP kept
     let cq = points_from_level_xml(&xml, "mp_008cq.xml");
-    assert_eq!(cq.spawns.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(), vec!["11111111"]);
+    assert_eq!(
+        cq.spawns.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(),
+        vec!["11111111"]
+    );
     assert_eq!(cq.objectives.len(), 1);
 
     // SDM (BOTM-AIR-3): same ground spawn filtering, and CapturePointEntityData markers excluded
     let sdm = points_from_level_xml(&xml, "mp_001sdm.xml");
-    assert_eq!(sdm.spawns.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(), vec!["11111111"]);
-    assert!(sdm.objectives.is_empty());
+    assert_eq!(
+        sdm.spawns.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(),
+        vec!["11111111"]
+    );
+    assert_eq!(sdm.objectives.len(), 0);
 }

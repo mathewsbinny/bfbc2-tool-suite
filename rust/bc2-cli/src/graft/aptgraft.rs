@@ -21,7 +21,7 @@ use bc2_menu::graft::{
 use crate::pyfmt::{docstring, str_repr};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, write_file};
 
-const SOURCE: &str = r###""""aptgraft.py - writes EA APT movies (Battlefield: Bad Company 2 menus and HUD, PC and Xbox 360) and grafts a
+const SOURCE: &str = r#""""aptgraft.py - writes EA APT movies (Battlefield: Bad Company 2 menus and HUD, PC and Xbox 360) and grafts a
 character with everything it uses from one movie into another.
 
   python aptgraft.py roundtrip <movie | folder>... [--pack] [--quiet]
@@ -155,7 +155,7 @@ THE ONSLAUGHT TIMER (onslaught-timer; console = Xbox 360 hudlayer_shared of Upda
               victory-screen use (setVictoryData, onsMessage, ONS_* texts, eor externs) is not taken.
   externs     the console code reads extern.coopOldBestRoundTime (not in the PC exe's name table) and
               extern.isScreenHD (no PC movie reads it); both are replaced (EXTERN_FIX), and the graft refuses any
-              other extern the PC movie does not read itself. The first one crashed the game in the first version.""""###;
+              other extern the PC movie does not read itself. The first one crashed the game in the first version.""""#;
 
 /// `AptError(msg)` as the command line raises it (the library's [`bc2_menu::error::MenuError::Apt`], as the
 /// Python's exception).

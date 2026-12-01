@@ -36,7 +36,7 @@ pub const TOOLS: &[Tool] = &[Tool {
 
 /// `culltreelib.py` (round RT3: the library of the retired `culltree.py`), whose hash keys the row cache this
 /// port shares with it (`_code_id`).
-const SOURCE: &str = r###""""culltreelib.py - Battlefield: Bad Company 2's static cull trees (World.StaticCullTreeData): read them, check
+const SOURCE: &str = r#""""culltreelib.py - Battlefield: Bad Company 2's static cull trees (World.StaticCullTreeData): read them, check
 them against the level's placed objects, and add placed objects that have no slot (slot 0: see-through and
 indestructible in game) with correctly built subtrees. The library of `bfbc2 culltree info | verify | add`.
 
@@ -47,7 +47,7 @@ object_checks, misplaced, auto_objects ...), F4's string-table reference (kept b
 bfbc2.exe shares (its key is this file's hash: rust\\bc2-cli\\src\\cull includes this file for it).
 
 The format is described in README.md (\"Static cull trees\"). The game reads the trees with the traversal at
-0x0056C4E0 in BFBC2Game.exe (build 795745); the notes there come from short targeted disassembly only.""""###;
+0x0056C4E0 in BFBC2Game.exe (build 795745); the notes there come from short targeted disassembly only.""""#;
 /// The usage `bfbc2 culltree` prints: `culltree.py`'s docstring, reworded when round RT3 retired it.
 const USAGE: &str = include_str!("culltree_usage.txt");
 

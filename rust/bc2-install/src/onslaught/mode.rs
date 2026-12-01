@@ -509,7 +509,9 @@ pub fn validate_explosive_objects(level_xml: &str, max_cull_slot: i64) -> (usize
         for ec in enum_re.captures_iter(body) {
             let v = ec[1].parse::<i64>().unwrap_or(-1);
             if !(0..=max_cull_slot).contains(&v) {
-                errors.push(format!("ExplosiveObjects {g} has out-of-bounds Enumeration {v} (max {max_cull_slot})"));
+                errors.push(format!(
+                    "ExplosiveObjects {g} has out-of-bounds Enumeration {v} (max {max_cull_slot})"
+                ));
                 slot_ok = false;
             }
         }
