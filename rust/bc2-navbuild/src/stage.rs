@@ -1613,8 +1613,22 @@ pub fn stage(
                         runtime: (MESH_NULL, MESH_NULL),
                     })
                     .collect(),
-                d_lines: d_lines.iter().map(|l| l.iter().copied().map(ptf).collect()).collect(),
-                outline: e.outline.iter().map(|&(a, b)| vec![p3f(a), p3f(b)]).collect(),
+                d_lines: crate::simplify::simplify_d_lines(
+                    &d_lines
+                        .iter()
+                        .map(|l| l.iter().copied().map(ptf).collect())
+                        .collect::<Vec<_>>(),
+                    cfg.pitch,
+                    2.0 * cfg.y_offset,
+                ),
+                outline: crate::simplify::simplify_outline(
+                    &e.outline
+                        .iter()
+                        .map(|&(a, b)| (p3f(a), p3f(b)))
+                        .collect::<Vec<_>>(),
+                    cfg.pitch,
+                    2.0 * cfg.y_offset,
+                ),
                 cells: f_cells
                     .iter()
                     .map(|c| kymesh::Cell {
@@ -1828,6 +1842,44 @@ pub fn detailed_seeds(a: &Stage, dset: &BTreeSet<(i64, i64)>, xoff: i64, zoff: i
                     g.min_z + (c / g.nx.max(1)) as f64 * g.pitch,
                 )
             })
+        })
+        .collect()
+}
+
+/// `KYG-SEED-1` / `NAV-JOINGAP` per-sector perimeter seeds for the detailed pass: kept terrain surfaces
+/// within `margin` m (2 normal pitches = 1.6 m) of any detailed sector's 4 edges, instead of every
+/// kept 0.8 m surface inside the sector (which seeded sealed 0.2 m pockets).
+#[must_use]
+pub fn detailed_perimeter_seeds(
+    a: &Stage,
+    dset: &BTreeSet<(i64, i64)>,
+    xoff: i64,
+    zoff: i64,
+    margin: f64,
+) -> Vec<P3> {
+    let lv = &a.ground.level;
+    let g = &a.ground.grid;
+    let sec_size = 100.0;
+    lv.keep()
+        .iter()
+        .enumerate()
+        .filter(|&(_, &k)| k)
+        .filter_map(|(k, _)| {
+            if !lv.terrain(k) {
+                return None;
+            }
+            let c = lv.column_of(k);
+            let sec = column_sector(g, c, xoff, zoff, g.pitch);
+            if !dset.contains(&sec) {
+                return None;
+            }
+            let x = g.min_x + (c % g.nx.max(1)) as f64 * g.pitch;
+            let z = g.min_z + (c / g.nx.max(1)) as f64 * g.pitch;
+            let sx0 = (sec.0 - xoff) as f64 * sec_size;
+            let sz0 = (sec.1 - zoff) as f64 * sec_size;
+            let dx = (x - sx0).min(sx0 + sec_size - x);
+            let dz = (z - sz0).min(sz0 + sec_size - z);
+            (dx <= margin || dz <= margin).then(|| (x, lv.y(k), z))
         })
         .collect()
 }

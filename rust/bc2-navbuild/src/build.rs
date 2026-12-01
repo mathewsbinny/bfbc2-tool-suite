@@ -188,7 +188,6 @@ fn walk_ground(
     extra.extend_from_slice(seed_points);
     let mut anchors = seeds;
     anchors.extend_from_slice(&orders);
-    anchors.extend_from_slice(seed_points);
     let wi = WalkInputs {
         forbid: inp.forbid.clone(),
         dynamic: inp.dynamic.clone(),
@@ -407,10 +406,18 @@ pub fn build_graphs(
         Some(det) => {
             let have = a.sector_set();
             let dset: BTreeSet<(i64, i64)> = det.sectors.intersection(&have).copied().collect();
-            let pts = stage::detailed_seeds(&a, &dset, inp.xoff, inp.zoff);
             let (carried, owners) = stage::carried_nodes(&a, &dset);
+            // KYG-SEED-1 / NAV-JOINGAP: seed the detailed pass from each detailed sector's perimeter terrain
+            // lines (within 1.6 m of the sector edges), soldier spawns, and the seam ground shared with
+            // neighbouring normal sectors (carried border nodes), rather than every kept 0.8 m surface.
+            let mut pts = stage::detailed_perimeter_seeds(&a, &dset, inp.xoff, inp.zoff, 1.6);
+            pts.extend(
+                carried
+                    .values()
+                    .flat_map(|v| v.iter().map(|&(_, p)| (p.0, p.1 - cfg.y_offset, p.2))),
+            );
             log.line(&format!(
-                "detailed pass: {} sectors at pitch {}, {} seed points from the normal build, {} shared nodes on \
+                "detailed pass: {} sectors at pitch {}, {} perimeter+seam seed points (KYG-SEED-1), {} shared nodes on \
                  mixed seams",
                 dset.len(),
                 py_repr(stage::DETAILED_PITCH),

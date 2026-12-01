@@ -74,6 +74,7 @@ pub mod rules;
 pub mod samplecheck;
 pub mod sampler;
 pub mod sector;
+pub mod simplify;
 pub mod stage;
 pub mod terrain_fill;
 pub mod trace;
