@@ -274,6 +274,27 @@ pub fn commons(set: ContentSet) -> &'static [&'static str] {
     }
 }
 
+/// The game copy's bundles of a content set: the set's levels' folders and its commons, in `game\Dist`,
+/// `game\Package`, and any Option B `modules\<era>\levels`; each with its folder's name and whether it is the open
+/// level's (its own or a common).
+#[must_use]
+pub fn set_bundles_for_opfor(
+    opfor: &Path,
+    set: ContentSet,
+    levels: &[String],
+    own: &str,
+) -> Vec<(PathBuf, String, bool)> {
+    let game = bc2_gamefs::game::game_dir(opfor);
+    let mut tops = vec![
+        game.join("Dist").join("win32").join("levels"),
+        game.join("Package").join("levels"),
+    ];
+    for m in bc2_gamefs::game::bfo_module_dirs(opfor) {
+        tops.push(m.join("levels"));
+    }
+    set_bundles_in(&tops, set, levels, own)
+}
+
 /// The game copy's bundles of a content set: the set's levels' folders and its commons, in `game\Dist` and
 /// `game\Package`; each with its folder's name and whether it is the open level's (its own or a common).
 #[must_use]
@@ -282,11 +303,15 @@ pub fn set_bundles(game: &Path, set: ContentSet, levels: &[String], own: &str) -
         game.join("Dist").join("win32").join("levels"),
         game.join("Package").join("levels"),
     ];
+    set_bundles_in(&tops, set, levels, own)
+}
+
+fn set_bundles_in(tops: &[PathBuf], set: ContentSet, levels: &[String], own: &str) -> Vec<(PathBuf, String, bool)> {
     let mut folders: Vec<(String, bool)> = commons(set).iter().map(|c| ((*c).to_owned(), true)).collect();
     folders.extend(levels.iter().map(|l| (l.to_lowercase(), l.eq_ignore_ascii_case(own))));
     let mut out = Vec::new();
     for (folder, mine) in folders {
-        for top in &tops {
+        for top in tops {
             let mut files: Vec<PathBuf> = entries(&top.join(&folder))
                 .into_iter()
                 .filter(|p| p.extension().is_some_and(|e| e.eq_ignore_ascii_case("fbrb")))
@@ -412,7 +437,7 @@ impl Catalogue {
             crate::task::Task::spawn_value("Reading the content browser's blueprints", move || {
                 let mut out = base_entries(&bases, &mut seen);
                 if let Some(g) = g {
-                    let bundles = set_bundles(&g.opfor.join("game"), g.set, &g.levels, &g.own);
+                    let bundles = set_bundles_for_opfor(&g.opfor, g.set, &g.levels, &g.own);
                     out.extend(bundle_entries(&bundles, &mut seen));
                 }
                 out.sort_by(|a, b| {

@@ -867,8 +867,7 @@ pub fn default_files(opfor: &Path, lv: &str) -> (Option<PathBuf>, Option<PathBuf
 /// Where the game reads a level's infantry path data.
 #[must_use]
 pub fn installed_pathdata(opfor: &Path, lv: &str) -> PathBuf {
-    opfor
-        .join("game")
+    bc2_gamefs::game::game_dir(opfor)
         .join("Output")
         .join("win32")
         .join("ai")

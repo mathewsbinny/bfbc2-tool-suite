@@ -94,18 +94,39 @@ pub enum ContentSet {
     Ww2,
 }
 
+/// Whether `lv` is a native BFBC1 Xbox 360 disc level name (or `bc1_*` alias).
+#[must_use]
+pub fn is_bfbc1_level_name(lv: &str) -> bool {
+    let low = lv.to_ascii_lowercase();
+    low.starts_with("bc1_")
+        || low.starts_with("mp_beachhead_")
+        || low.starts_with("mp_harbour_")
+        || low.starts_with("mp_ignition_")
+        || low.starts_with("mp_monastery_")
+        || matches!(
+            low.as_str(),
+            "sp_01_greenacres"
+                | "sp_02_traitor_of_zabograd"
+                | "sp_03_crossroads"
+                | "sp_05_par_for_the_course"
+                | "sp_06_hot_zone"
+                | "sp_07_pow"
+                | "sp_08_ghost_town"
+        )
+}
+
 impl ContentSet {
     /// Every set, in the start screen's order.
     pub const ALL: [Self; 4] = [Self::Bfbc2, Self::Bfbc1, Self::Vietnam, Self::Ww2];
 
     /// The set of a level from its data: the bundles it loads (`nam_common`: Vietnam, `ww2_common`: WW2, through its
-    /// profile) and, for the Bad Company 1 maps, their `bc1_` levels in `game\Package`; everything else is BFBC2.
+    /// profile) and, for the Bad Company 1 maps, `bc1_*` or native BFBC1 disc level names; everything else is BFBC2.
     #[must_use]
     pub fn of(lv: &str, profile: Profile, package: bool) -> Self {
         match profile {
             Profile::Vietnam => Self::Vietnam,
             Profile::Ww2 => Self::Ww2,
-            Profile::Bfbc2 if package && lv.to_lowercase().starts_with("bc1_") => Self::Bfbc1,
+            Profile::Bfbc2 if package && is_bfbc1_level_name(lv) => Self::Bfbc1,
             Profile::Bfbc2 => Self::Bfbc2,
         }
     }
@@ -150,7 +171,10 @@ fn lower_name(p: &Path) -> String {
 /// bundles say, is remembered for [`Profile::of`].
 #[must_use]
 pub fn list_levels(opfor: &Path) -> Vec<LevelInfo> {
-    let base = opfor.join("game").join("Dist").join("win32").join("levels");
+    let base = bc2_gamefs::game::game_dir(opfor)
+        .join("Dist")
+        .join("win32")
+        .join("levels");
     let mut out: Vec<LevelInfo> = entries(&base)
         .into_iter()
         .filter(|d| d.join("level-00.fbrb").is_file())
@@ -196,11 +220,15 @@ fn stamp_of(path: &Path) -> Option<String> {
 /// The level's terrain bundle (`terrain-00.fbrb`): Dist first, then Package.
 #[must_use]
 pub fn terrain_bundle(opfor: &Path, lv: &str) -> Option<PathBuf> {
-    let game = opfor.join("game");
-    for top in [
+    let game = bc2_gamefs::game::game_dir(opfor);
+    let mut tops = vec![
         game.join("Dist").join("win32").join("levels"),
         game.join("Package").join("levels"),
-    ] {
+    ];
+    for mdir in bc2_gamefs::game::bfo_module_dirs(opfor) {
+        tops.push(mdir.join("levels"));
+    }
+    for top in tops {
         for d in entries(&top) {
             if lower_name(&d) == lv && d.join("terrain-00.fbrb").is_file() {
                 return Some(d.join("terrain-00.fbrb"));
@@ -412,6 +440,62 @@ mod tests {
         )
         .unwrap();
         assert_eq!(terrain_unpack(&root, "sp_01").unwrap(), dest);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn bfo_option_b_lists_native_bfbc1_levels_and_classifies_them() {
+        assert_eq!(
+            ContentSet::of("mp_beachhead_day1", Profile::Bfbc2, true),
+            ContentSet::Bfbc1
+        );
+        assert_eq!(
+            ContentSet::of("mp_harbour_day1", Profile::Bfbc2, true),
+            ContentSet::Bfbc1
+        );
+        assert_eq!(
+            ContentSet::of("mp_ignition_day1", Profile::Bfbc2, true),
+            ContentSet::Bfbc1
+        );
+        assert_eq!(
+            ContentSet::of("mp_monastery_day1", Profile::Bfbc2, true),
+            ContentSet::Bfbc1
+        );
+        assert_eq!(
+            ContentSet::of("sp_01_greenacres", Profile::Bfbc2, true),
+            ContentSet::Bfbc1
+        );
+        assert_eq!(ContentSet::of("bc1_mp_001", Profile::Bfbc2, true), ContentSet::Bfbc1);
+        assert_eq!(ContentSet::of("mp_005", Profile::Bfbc2, true), ContentSet::Bfbc2);
+        assert_eq!(ContentSet::of("sp_01", Profile::Bfbc2, false), ContentSet::Bfbc2);
+
+        let root = std::env::temp_dir().join(format!("bc2_editor_bfo_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let bc1_lv = root
+            .join("modules")
+            .join("bfbc1")
+            .join("levels")
+            .join("mp_beachhead_day1");
+        fs::create_dir_all(root.join("engine").join("Dist").join("win32").join("levels")).unwrap();
+        fs::create_dir_all(&bc1_lv).unwrap();
+        fs::create_dir_all(root.join("cache")).unwrap();
+        fs::write(bc1_lv.join("level-00.fbrb"), b"x").unwrap();
+        fs::write(bc1_lv.join("terrain-00.fbrb"), b"t").unwrap();
+        fs::write(
+            root.join("cache").join("package.mft"),
+            b"Name package\n\nBundleSource game:levels/mp_beachhead_day1/level-00.fbrb\nBundleTarget package:levels/mp_beachhead_day1/level-00.fbrb\n",
+        )
+        .unwrap();
+
+        assert_eq!(find_opfor(Some(&root)).unwrap(), std::path::absolute(&root).unwrap());
+        let l = list_levels(&root);
+        assert_eq!(l.len(), 1);
+        assert_eq!(l[0].lv, "mp_beachhead_day1");
+        assert_eq!(l[0].set, ContentSet::Bfbc1);
+        assert_eq!(
+            terrain_bundle(&root, "mp_beachhead_day1"),
+            Some(bc1_lv.join("terrain-00.fbrb"))
+        );
         let _ = fs::remove_dir_all(&root);
     }
 }

@@ -60,7 +60,8 @@ pub fn apply_project(scene: &mut Scene, root: &Path, path: &Path) -> Result<Opti
     let Some(t) = p.new_terrain().filter(|t| !t.strokes_on_base) else {
         return Ok(None);
     };
-    let game = bc2_levelwrite::export::Game::open(&root.join("game")).map_err(|e| EditorError::Level(e.to_string()))?;
+    let game = bc2_levelwrite::export::Game::open(&bc2_gamefs::game::game_dir(root))
+        .map_err(|e| EditorError::Level(e.to_string()))?;
     let view = bc2_levelwrite::newterrain::view(&game, &p.base.level, t, path)
         .map_err(|e| EditorError::Level(format!("the project's new terrain: {e}")))?;
     apply(scene, &view, 2).map(Some)

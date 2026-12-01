@@ -1731,7 +1731,7 @@ impl EditorApp {
                 .opfor
                 .as_ref()
                 .ok()
-                .and_then(|r| bc2_levelwrite::export::Game::open(&r.join("game")).ok());
+                .and_then(|r| bc2_levelwrite::export::Game::open(&bc2_gamefs::game::game_dir(r)).ok());
             d.set_game(game.clone());
             if let (Some((profile, mode)), Some(g)) = (target, game.as_ref()) {
                 match bc2_levelwrite::export::choose_mode(g, &d.project, profile, &mode, None) {

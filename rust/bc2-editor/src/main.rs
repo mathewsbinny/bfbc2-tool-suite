@@ -87,7 +87,7 @@ fn parse() -> Result<Args, EditorError> {
                 .ok_or_else(|| EditorError::Input(format!("{arg} needs {what}")))
         };
         match arg.as_str() {
-            "--opfor" => a.opfor = Some(PathBuf::from(value("a folder")?)),
+            "--opfor" | "--bfo" => a.opfor = Some(PathBuf::from(value("a folder")?)),
             "--screenshot" => a.screenshot = Some(PathBuf::from(value("a file")?)),
             "--select" => a.select = Some(value("a GUID")?),
             "--demo" => a.demo = true,

@@ -100,11 +100,10 @@ pub const USED: [&str; 8] = [
     "psSeperableFilter15V",
 ];
 
-/// The startup bundle holding the PC post shaders: `game\Dist\win32\async\startup-00.fbrb` (read only).
+/// The startup bundle holding the PC post shaders: `<game_dir>\Dist\win32\async\startup-00.fbrb` (read only).
 #[must_use]
 pub fn startup_bundle(opfor: &Path) -> PathBuf {
-    opfor
-        .join("game")
+    bc2_gamefs::game::game_dir(opfor)
         .join("Dist")
         .join("win32")
         .join("async")

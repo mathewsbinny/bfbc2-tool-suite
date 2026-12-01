@@ -307,7 +307,7 @@ pub fn weather_files(
     package: bool,
 ) -> Result<(Files, weather::LevelWeather), RenderError> {
     let files = if package {
-        let stack = crate::files::package_stack(&opfor.join("game"), lv).ok_or_else(|| {
+        let stack = crate::files::package_stack_for_opfor(opfor, lv).ok_or_else(|| {
             RenderError::Data(format!(
                 "{lv}: not in the game's bundle registry (package.mft), or a bundle is missing"
             ))
@@ -401,7 +401,7 @@ impl World {
         placed: &[Placed],
         weather: Option<&str>,
     ) -> Result<Self, RenderError> {
-        let stack = crate::files::package_stack(&opfor.join("game"), lv).ok_or_else(|| {
+        let stack = crate::files::package_stack_for_opfor(opfor, lv).ok_or_else(|| {
             RenderError::Data(format!(
                 "{lv}: not in the game's bundle registry (package.mft), or a bundle is missing"
             ))

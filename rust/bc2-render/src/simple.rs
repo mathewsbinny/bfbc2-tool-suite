@@ -17,7 +17,7 @@ use bc2_formats::shaderdb::query;
 use rayon::prelude::*;
 
 use crate::error::RenderError;
-use crate::files::{Files, level_folders, package_stack};
+use crate::files::{Files, level_folders};
 use crate::material::{self, BLENDED, Db, Prepared, TESTED};
 use crate::placement::{self, Placements};
 use crate::world::{Placed, mesh_and_set};
@@ -161,7 +161,7 @@ impl Simple {
     pub fn load(opfor: &Path, lv: &str, level: &str, placed: &[Placed], package: bool) -> Result<Self, RenderError> {
         let t = Instant::now();
         let mut out = if package {
-            let stack = package_stack(&opfor.join("game"), lv)
+            let stack = crate::files::package_stack_for_opfor(opfor, lv)
                 .ok_or_else(|| RenderError::Data(format!("{lv}: not in the game's bundle registry (package.mft)")))?;
             let files = Files::bundles(&stack)?;
             let mut rounds = 0;

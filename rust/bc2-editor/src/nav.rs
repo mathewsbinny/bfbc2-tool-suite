@@ -866,7 +866,7 @@ fn traversal_of(dir: &Path, lv: &str) -> PathBuf {
 
 /// The game copy's install ledger, NavKit's owner name for a level, and the game-relative path of a game file.
 fn ledger_of(root: &Path, lv: &str, p: &Path) -> (Ledger, String, String) {
-    let game = root.join("game");
+    let game = bc2_gamefs::game::game_dir(root);
     let rel = p.strip_prefix(&game).unwrap_or(p).to_string_lossy().replace('\\', "/");
     (Ledger::new(&game), format!("navkit:{}", lv.to_lowercase()), rel)
 }

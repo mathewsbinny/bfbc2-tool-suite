@@ -253,6 +253,53 @@ impl Files {
     }
 }
 
+/// The bundles a Package level loads, from `opfor`'s registry (`cache\package.mft` on Option B
+/// battlefield-opfor, or `game\Dist\win32\package.mft`), routing `package:` through
+/// `modules\<era>\` first when present.
+#[must_use]
+pub fn package_stack_for_opfor(opfor: &Path, lv: &str) -> Option<Vec<PathBuf>> {
+    let text = fs::read(bc2_gamefs::game::package_mft(opfor)).ok()?;
+    let text = String::from_utf8_lossy(&text);
+    let mut stacks: HashMap<String, Vec<String>> = HashMap::new();
+    let mut current: Option<String> = None;
+    for line in text.lines() {
+        let line = line.trim();
+        if let Some(src) = line.strip_prefix("BundleSource ") {
+            let key = src.trim().to_lowercase();
+            stacks.entry(key.clone()).or_default();
+            current = Some(key);
+        } else if let Some(t) = line.strip_prefix("BundleTarget ") {
+            if let Some(list) = current.as_ref().and_then(|k| stacks.get_mut(k)) {
+                list.push(t.trim().to_owned());
+            }
+        } else if line.is_empty() {
+            current = None;
+        }
+    }
+    let lv = lv.to_lowercase();
+    let mut out: Vec<PathBuf> = Vec::new();
+    for kind in ["level", "terrain"] {
+        let Some(list) = stacks.get(&format!("game:levels/{lv}/{kind}-00.fbrb")) else {
+            if kind == "level" {
+                return None;
+            }
+            continue;
+        };
+        for r in list {
+            let Some(p) = bc2_gamefs::game::resolve_bundle_ref(opfor, r) else {
+                continue;
+            };
+            if !p.is_file() {
+                return None;
+            }
+            if !out.contains(&p) {
+                out.push(p);
+            }
+        }
+    }
+    Some(out)
+}
+
 /// The bundles a Package level loads, from the game's registry (`game\Dist\win32\package.mft`): its
 /// `level-00.fbrb` stack, then its `terrain-00.fbrb` stack's other bundles - each in the game's look-up order
 /// (`package:` is `game\Package`, `game:` is `game\Dist\win32`). `None` when the registry does not name the level

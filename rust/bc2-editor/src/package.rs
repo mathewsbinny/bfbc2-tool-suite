@@ -105,6 +105,14 @@ impl Registry {
         Some(Self::parse(&String::from_utf8_lossy(&data)))
     }
 
+    /// The registry for an OPFOR checkout (`cache\package.mft` on Option B battlefield-opfor,
+    /// otherwise `<game_dir>\Dist\win32\package.mft`).
+    #[must_use]
+    pub fn read_for_opfor(opfor: &Path) -> Option<Self> {
+        let data = fs::read(bc2_gamefs::game::package_mft(opfor)).ok()?;
+        Some(Self::parse(&String::from_utf8_lossy(&data)))
+    }
+
     /// The bundles a level's `<kind>-00.fbrb` loads (`kind`: `level`, `terrain`), in the game's order.
     #[must_use]
     pub fn stack(&self, lv: &str, kind: &str) -> Option<&[String]> {
@@ -196,8 +204,8 @@ pub fn profile_of_stack(lv: &str, stack: &[Bundle]) -> Profile {
 /// registered in `package.mft` with every bundle of its level stack present. Nothing at all without a registry.
 #[must_use]
 pub fn package_levels(opfor: &Path) -> Vec<PackageLevel> {
-    let game = opfor.join("game");
-    let Some(reg) = Registry::read(&game) else {
+    let game = bc2_gamefs::game::game_dir(opfor);
+    let Some(reg) = Registry::read_for_opfor(opfor) else {
         return Vec::new();
     };
     let dist: HashSet<String> = entries(&game.join("Dist").join("win32").join("levels"))
@@ -205,17 +213,25 @@ pub fn package_levels(opfor: &Path) -> Vec<PackageLevel> {
         .filter(|d| d.join("level-00.fbrb").is_file())
         .map(|d| lower_name(&d))
         .collect();
-    let mut out: Vec<PackageLevel> = entries(&game.join("Package").join("levels"))
+    let mut pkg_roots = vec![game.join("Package").join("levels")];
+    for mdir in bc2_gamefs::game::bfo_module_dirs(opfor) {
+        pkg_roots.push(mdir.join("levels"));
+    }
+    let mut seen_lv: HashSet<String> = HashSet::new();
+    let mut out: Vec<PackageLevel> = pkg_roots
         .into_iter()
+        .flat_map(|r| entries(&r))
         .filter(|d| d.join("level-00.fbrb").is_file())
         .map(|d| lower_name(&d))
-        .filter(|lv| !lv.ends_with("_common") && !lv.starts_with("opfor_") && !dist.contains(lv))
+        .filter(|lv| {
+            !lv.ends_with("_common") && !lv.starts_with("opfor_") && !dist.contains(lv) && seen_lv.insert(lv.clone())
+        })
         .filter_map(|lv| {
             let bundles = |kind: &str| -> Option<Vec<Bundle>> {
                 reg.stack(&lv, kind)?
                     .iter()
                     .map(|r| {
-                        bundle_path(&game, r).map(|path| Bundle {
+                        bc2_gamefs::game::resolve_bundle_ref(opfor, r).map(|path| Bundle {
                             reference: r.clone(),
                             path,
                         })
@@ -247,9 +263,8 @@ pub fn package_levels(opfor: &Path) -> Vec<PackageLevel> {
 #[must_use]
 pub fn find(opfor: &Path, lv: &str) -> Option<PackageLevel> {
     let lv = lv.to_lowercase();
-    // cheap first: a level of game\Dist is never one
-    let dist = opfor
-        .join("game")
+    // cheap first: a level of Dist is never one
+    let dist = bc2_gamefs::game::game_dir(opfor)
         .join("Dist")
         .join("win32")
         .join("levels")

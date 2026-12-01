@@ -127,18 +127,85 @@ pub struct OpforNotFound {
     pub looked: Vec<PathBuf>,
 }
 
-/// Project OPFOR BFBC2's folder: the first of [`opfor_candidates`] with a `game` folder, made absolute.
+/// Project OPFOR BFBC2's folder: the first of [`opfor_candidates`] with a `game` folder
+/// (or battlefield-opfor's Option B `engine\` + `modules\` layout), made absolute.
 ///
 /// # Errors
 /// None has one ([`OpforNotFound`] names them).
 pub fn find_opfor(given: Option<&str>, env: bool, beside: Beside<'_>) -> Result<PathBuf, OpforNotFound> {
     let looked = opfor_candidates(given, env, beside);
     for c in &looked {
-        if c.join("game").is_dir() {
+        if c.join("game").is_dir() || is_bfo_layout(c) {
             return Ok(std::path::absolute(c).unwrap_or_else(|_| c.clone()));
         }
     }
     Err(OpforNotFound { looked })
+}
+
+/// Whether `dir` uses battlefield-opfor's Option B layout (`engine\` + `modules\`).
+#[must_use]
+pub fn is_bfo_layout(dir: &Path) -> bool {
+    dir.join("engine").is_dir() && dir.join("modules").is_dir()
+}
+
+/// The game data root inside an OPFOR folder: `engine\` for battlefield-opfor's Option B layout
+/// (`engine\` + `modules\`), otherwise `game\` (legacy `project-opfor-bfbc2`).
+#[must_use]
+pub fn game_dir(opfor: &Path) -> PathBuf {
+    if is_bfo_layout(opfor) {
+        opfor.join("engine")
+    } else {
+        opfor.join("game")
+    }
+}
+
+/// The bundle registry (`package.mft`) for `opfor`: `cache\package.mft` on Option B
+/// battlefield-opfor when present, otherwise `<game_dir>\Dist\win32\package.mft`.
+#[must_use]
+pub fn package_mft(opfor: &Path) -> PathBuf {
+    if is_bfo_layout(opfor) {
+        let cached = opfor.join("cache").join("package.mft");
+        if cached.is_file() {
+            return cached;
+        }
+    }
+    game_dir(opfor).join("Dist").join("win32").join("package.mft")
+}
+
+/// Sorted module directories under `opfor\modules\` when `opfor` uses Option B layout.
+#[must_use]
+pub fn bfo_module_dirs(opfor: &Path) -> Vec<PathBuf> {
+    if !is_bfo_layout(opfor) {
+        return Vec::new();
+    }
+    let mut dirs: Vec<PathBuf> = std::fs::read_dir(opfor.join("modules"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect();
+    dirs.sort();
+    dirs
+}
+
+/// Resolves a `package.mft` bundle reference (`game:<rest>` or `package:<rest>`) against
+/// `opfor`, checking `modules\<era>\<rest>` first on Option B battlefield-opfor before
+/// falling back to `<game_dir>\Package\<rest>`.
+#[must_use]
+pub fn resolve_bundle_ref(opfor: &Path, reference: &str) -> Option<PathBuf> {
+    let game = game_dir(opfor);
+    if let Some(rest) = reference.strip_prefix("game:") {
+        return Some(rest.split('/').fold(game.join("Dist").join("win32"), |p, s| p.join(s)));
+    }
+    let rest = reference.strip_prefix("package:")?;
+    for mdir in bfo_module_dirs(opfor) {
+        let cand = rest.split('/').fold(mdir, |p, s| p.join(s));
+        if cand.is_file() {
+            return Some(cand);
+        }
+    }
+    Some(rest.split('/').fold(game.join("Package"), |p, s| p.join(s)))
 }
 
 #[cfg(test)]
@@ -185,5 +252,39 @@ mod tests {
         std::fs::create_dir_all(ledger::default_root(&dir)).unwrap();
         assert_eq!(find_game(&level.join("x.fbrb")), Some(dir.clone()));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn bfo_option_b_layout_resolves_engine_modules_and_cache_mft() {
+        let root = std::env::temp_dir().join(format!("bc2-gamefs-bfo-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let engine = root.join("engine");
+        let bc1_lv = root
+            .join("modules")
+            .join("bfbc1")
+            .join("levels")
+            .join("mp_beachhead_day1");
+        let cache = root.join("cache");
+        std::fs::create_dir_all(engine.join("Dist").join("win32").join("levels")).unwrap();
+        std::fs::create_dir_all(&bc1_lv).unwrap();
+        std::fs::create_dir_all(&cache).unwrap();
+        std::fs::write(bc1_lv.join("level-00.fbrb"), b"bc1").unwrap();
+        std::fs::write(cache.join("package.mft"), b"Name package\n").unwrap();
+
+        assert!(is_bfo_layout(&root));
+        assert_eq!(game_dir(&root), engine);
+        assert_eq!(package_mft(&root), cache.join("package.mft"));
+        assert_eq!(
+            resolve_bundle_ref(&root, "package:levels/mp_beachhead_day1/level-00.fbrb"),
+            Some(bc1_lv.join("level-00.fbrb"))
+        );
+        let found = find_opfor(
+            Some(root.to_str().unwrap()),
+            false,
+            Beside::Only(Path::new(r"Z:\nowhere\suite")),
+        )
+        .unwrap();
+        assert_eq!(found, std::path::absolute(&root).unwrap());
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

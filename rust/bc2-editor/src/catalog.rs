@@ -139,15 +139,21 @@ struct Record {
 
 /// The bundles read, in order: the pictures (`ondemand_awards`) and the descriptions (`startup`), Package first.
 fn bundles(opfor: &Path) -> Vec<PathBuf> {
-    let game = opfor.join("game");
+    let game = bc2_gamefs::game::game_dir(opfor);
     let pk = game.join("Package").join("async");
     let dist = game.join("Dist").join("win32").join("async");
-    vec![
+    let mut out = Vec::new();
+    for m in bc2_gamefs::game::bfo_module_dirs(opfor) {
+        out.push(m.join("async").join("ondemand_awards-00.fbrb"));
+        out.push(m.join("async").join("startup-00.fbrb"));
+    }
+    out.extend([
         pk.join("ondemand_awards-00.fbrb"),
         dist.join("ondemand_awards-00.fbrb"),
         pk.join("startup-00.fbrb"),
         dist.join("startup-00.fbrb"),
-    ]
+    ]);
+    out
 }
 
 fn stamp(p: &Path) -> Option<Stamp> {

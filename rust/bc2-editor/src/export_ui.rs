@@ -241,7 +241,7 @@ pub fn install_command(opfor: &Path, step: &str, target: &str) -> Vec<String> {
 /// game-folder`) when there is one, else Project OPFOR's game folder.
 #[must_use]
 pub fn install_game(opfor: &Path) -> PathBuf {
-    bc2_gamefs::settings::game_folder(None, Some(opfor)).map_or_else(|_| opfor.join("game"), |(g, _)| g)
+    bc2_gamefs::settings::game_folder(None, Some(opfor)).map_or_else(|_| bc2_gamefs::game::game_dir(opfor), |(g, _)| g)
 }
 
 /// One step of the map export's install, in process (round OR6: [`bc2_install::mapedit`], what OPFOR's
@@ -710,7 +710,7 @@ impl ExportWindow {
     }
 
     fn game(&self) -> Option<Game> {
-        Game::open(&self.opfor.as_ref()?.join("game")).ok()
+        Game::open(&bc2_gamefs::game::game_dir(self.opfor.as_ref()?)).ok()
     }
 
     /// Reads the content profiles on a worker.
@@ -718,7 +718,7 @@ impl ExportWindow {
         let Some(opfor) = self.opfor.clone() else { return };
         let mode = self.target_mode();
         self.scanning = Some(Task::spawn("Reading the content profiles", move || {
-            Game::open(&opfor.join("game"))
+            Game::open(&bc2_gamefs::game::game_dir(&opfor))
                 .and_then(|g| bc2_levelwrite::profile::scan(&g, &mode))
                 .map_err(|e| EditorError::Tool(e.to_string()))
         }));
@@ -738,7 +738,8 @@ impl ExportWindow {
         self.previewing = Some(Task::spawn(
             "The preview pictures",
             move || -> Result<PreviewData, EditorError> {
-                let game = Game::open(&opfor.join("game")).map_err(|e| EditorError::Tool(e.to_string()))?;
+                let game =
+                    Game::open(&bc2_gamefs::game::game_dir(&opfor)).map_err(|e| EditorError::Tool(e.to_string()))?;
                 let donor = spec.layer.donor.to_ascii_lowercase();
                 let dk = export::description_key(&game, &donor).map_err(|e| EditorError::Tool(e.to_string()))?;
                 let bk = export::description_key(&game, &base).map_err(|e| EditorError::Tool(e.to_string()))?;
@@ -784,7 +785,8 @@ impl ExportWindow {
         self.running = Some(Task::spawn(
             "The export",
             move || -> Result<Vec<String>, EditorError> {
-                let game = Game::open(&opfor.join("game")).map_err(|e| EditorError::Tool(e.to_string()))?;
+                let game_dir = bc2_gamefs::game::game_dir(&opfor);
+                let game = Game::open(&game_dir).map_err(|e| EditorError::Tool(e.to_string()))?;
                 let p = MapProject::load(&project).map_err(|e| EditorError::Tool(e.to_string()))?;
                 spec.level_id().map_err(|e| EditorError::Tool(e.to_string()))?;
                 let stage = stage_of(&opfor, &spec).ok_or(EditorError::Tool("no level id".into()))?;
@@ -802,7 +804,7 @@ impl ExportWindow {
                          below, or bfbc2 install mapedit apply {} --game {}",
                         stage.display(),
                         stage.display(),
-                        opfor.join("game").display()
+                        game_dir.display()
                     )
                 } else {
                     "A check failed: the stage is not ready to install".into()
