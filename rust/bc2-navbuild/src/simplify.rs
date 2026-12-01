@@ -261,6 +261,104 @@ pub fn simplify_d_lines(chains: &[Vec<Vec3>], pitch: f64, entity_height: f64) ->
         .collect()
 }
 
+/// Simplifies a polyline in canonical endpoint order so reversed twins (`A -> B` and `B -> A`)
+/// produce bit-identical reversed segment lists (preserving portal symmetry and boundary closure).
+fn simplify_symmetric(pts: &[Vec3], tol: f64, half_h: f64) -> Vec<Vec3> {
+    if pts.len() < 3 {
+        return pts.to_vec();
+    }
+    let reverse = match (pts.first(), pts.last()) {
+        (Some(&a), Some(&b)) => pt_key(a) > pt_key(b),
+        _ => false,
+    };
+    if reverse {
+        let mut rev: Vec<Vec3> = pts.iter().rev().copied().collect();
+        rev = simplify_polyline(&rev, -tol, tol, half_h);
+        rev.reverse();
+        rev
+    } else {
+        simplify_polyline(pts, -tol, tol, half_h)
+    }
+}
+
+/// Chains and simplifies an area's intra-sector portals grouped by `target` area using Kynapse's
+/// `0x011ACE20` portal tolerance (`±0.1 * pitch`, `±0.5 * entity_height`), preserving symmetry.
+#[must_use]
+pub fn simplify_portals(
+    portals: &[(Vec3, Vec3, usize)],
+    pitch: f64,
+    entity_height: f64,
+) -> Vec<(Vec3, Vec3, usize)> {
+    if portals.len() < 2 {
+        return portals.to_vec();
+    }
+    let mut order: Vec<usize> = Vec::new();
+    let mut by_target: HashMap<usize, Vec<(Vec3, Vec3)>> = HashMap::new();
+    for &(p0, p1, target) in portals {
+        by_target
+            .entry(target)
+            .or_insert_with(|| {
+                order.push(target);
+                Vec::new()
+            })
+            .push((p0, p1));
+    }
+    let tol = 0.1 * pitch;
+    let half_h = 0.5 * entity_height;
+    let mut out = Vec::with_capacity(portals.len());
+    for target in order {
+        let Some(segs) = by_target.get(&target) else {
+            continue;
+        };
+        for chain in chain_segments(segs) {
+            let simp = simplify_symmetric(&chain, tol, half_h);
+            for w in simp.windows(2) {
+                out.push((w[0], w[1], target));
+            }
+        }
+    }
+    out
+}
+
+/// Chains and simplifies an area's border portals grouped by direction `(dx, dz)` using Kynapse's
+/// `0x011ACE20` border-portal tolerance (`±0.1 * pitch`, `±0.5 * entity_height`), preserving symmetry.
+#[must_use]
+pub fn simplify_border_portals(
+    borders: &[(Vec3, Vec3, (i64, i64))],
+    pitch: f64,
+    entity_height: f64,
+) -> Vec<(Vec3, Vec3, (i64, i64))> {
+    if borders.len() < 2 {
+        return borders.to_vec();
+    }
+    let mut order: Vec<(i64, i64)> = Vec::new();
+    let mut by_dir: HashMap<(i64, i64), Vec<(Vec3, Vec3)>> = HashMap::new();
+    for &(p0, p1, dir) in borders {
+        by_dir
+            .entry(dir)
+            .or_insert_with(|| {
+                order.push(dir);
+                Vec::new()
+            })
+            .push((p0, p1));
+    }
+    let tol = 0.1 * pitch;
+    let half_h = 0.5 * entity_height;
+    let mut out = Vec::with_capacity(borders.len());
+    for dir in order {
+        let Some(segs) = by_dir.get(&dir) else {
+            continue;
+        };
+        for chain in chain_segments(segs) {
+            let simp = simplify_symmetric(&chain, tol, half_h);
+            for w in simp.windows(2) {
+                out.push((w[0], w[1], dir));
+            }
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -297,5 +395,17 @@ mod tests {
         assert_eq!(out.len(), 2);
         assert_eq!(out[0], [0.0, 0.0, 0.0]);
         assert_eq!(out[1], [2.0, 0.0, 0.0]);
+    }
+
+    #[test]
+    fn portal_simplification_preserves_symmetry_between_twin_areas() {
+        let p0 = [0.0, 1.0, 0.0];
+        let p1 = [1.0, 1.0, 0.03];
+        let p2 = [2.0, 1.0, 0.0];
+        let fwd = simplify_portals(&[(p0, p1, 7), (p1, p2, 7)], 0.8, 1.9);
+        let rev = simplify_portals(&[(p2, p1, 3), (p1, p0, 3)], 0.8, 1.9);
+        assert_eq!(fwd.len(), 1);
+        assert_eq!(rev.len(), 1);
+        assert_eq!((fwd[0].0, fwd[0].1), (rev[0].1, rev[0].0));
     }
 }

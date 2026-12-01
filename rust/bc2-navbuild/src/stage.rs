@@ -1594,25 +1594,33 @@ pub fn stage(
             areas.push(kymesh::Area {
                 ids: [sid, tile[0], tile[1], tile[2]],
                 values: [cfg.radius as f32, cfg.pitch as f32, hi as f32, lo as f32],
-                portals: e
-                    .portals
-                    .iter()
-                    .map(|&(p0, p1, t)| kymesh::Portal {
-                        p0: p3f(p0),
-                        p1: p3f(p1),
-                        target: t,
-                    })
-                    .collect(),
-                border_portals: e
-                    .borders
-                    .iter()
-                    .map(|b| kymesh::BorderPortal {
-                        p0: p3f(b.p0),
-                        p1: p3f(b.p1),
-                        direction: [b.dir.0 as f32, 0.0, b.dir.1 as f32],
-                        runtime: (MESH_NULL, MESH_NULL),
-                    })
-                    .collect(),
+                portals: crate::simplify::simplify_portals(
+                    &e.portals
+                        .iter()
+                        .map(|&(p0, p1, t)| (p3f(p0), p3f(p1), t))
+                        .collect::<Vec<_>>(),
+                    cfg.pitch,
+                    2.0 * cfg.y_offset,
+                )
+                .into_iter()
+                .map(|(p0, p1, target)| kymesh::Portal { p0, p1, target })
+                .collect(),
+                border_portals: crate::simplify::simplify_border_portals(
+                    &e.borders
+                        .iter()
+                        .map(|b| (p3f(b.p0), p3f(b.p1), b.dir))
+                        .collect::<Vec<_>>(),
+                    cfg.pitch,
+                    2.0 * cfg.y_offset,
+                )
+                .into_iter()
+                .map(|(p0, p1, dir)| kymesh::BorderPortal {
+                    p0,
+                    p1,
+                    direction: [dir.0 as f32, 0.0, dir.1 as f32],
+                    runtime: (MESH_NULL, MESH_NULL),
+                })
+                .collect(),
                 d_lines: crate::simplify::simplify_d_lines(
                     &d_lines
                         .iter()

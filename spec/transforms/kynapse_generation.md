@@ -1050,11 +1050,15 @@ a 1.2-spanner), which are one-way (KYG-EDGE-4, the border convention), and the r
 grown by 25 m, verified). Still open, with what the fits ruled out:
 
 - The midline cut (KYG-AREA-2): its trigger decoded (KYG-AREA-4) and its size (KYG-AREA-5, the in-place record
-  after simplification); **NKM0 decomp (`0x011ACE20`)**: when `this[0x596] == 1` (`OverSimplify`), `0x011AA3A0`
-  simplifies D/E chains (`+0x50`/`+0x60`) with tolerance `[-0.1 * Pitch, +0.8 * Pitch]` and outline/border chains
-  (`+0x30`/`+0x40`) with `[-0.1 * Pitch, +0.1 * Pitch]`; when `this[0x596] == 0`, `0x011AC9E0` simplifies with
-  `[-0.1 * Pitch, +0.8 * Pitch, 0.25 * EntityHeight, EntityRadius, Pitch]`. Next (NKM1): mirror these exact tolerances
-  in `bc2-navbuild` so NavKit's in-place record sizes match DICE's before the midline cut.
+  after simplification); **NKM0/NKM1/NKM2 (`0x011ACE20`, `0x011AA3A0`, `0x011A9D20`)**: when `this[0x596] == 1`
+  (`OverSimplify`), `0x011AA3A0` simplifies D/E chains (`+0x50`/`+0x60`) with `[-0.1 * Pitch, +0.8 * Pitch]` and
+  portals/border portals (`+0x30`/`+0x40`) with `[-0.1 * Pitch, +0.1 * Pitch]`; when `this[0x596] == 0`, `0x011AC9E0`
+  simplifies D/E and `0x011A9D20` simplifies portals with `[-0.01 * Pitch, +0.01 * Pitch, 0.25 * EntityHeight]`.
+  Implemented in `bc2-navbuild::simplify` (`simplify_outline`, `simplify_d_lines`, `simplify_portals`,
+  `simplify_border_portals`; 3/3 `navregress` PASS, `-15%` `.hpd` size). Empirical check of `midline_cut = true`
+  still over-split detailed areas (`sp_004_b` `areas 5,372 -> 9,089`, `ai_coverage 99.4 -> 93.9`) because NavKit's
+  area tiling still splits more small areas per tile than Kynapse before cutting; kept `midline_cut = false` per
+  one-way ratchet until area-merge / `0x011B2160` exact tiling parity lands.
 - Node placement (KYG-NODE-1): decoded (KYG-NODE-7, KYG-NODE-8) and its seeds (KYG-SEED-2); **NKM0 decomp
   (`kybcprelinkerstep.cpp` / `kybclinkerstep.cpp` at `0x010D60xx`–`0x010D6xxx`)**: `PreLinker` gathers the sector
   list and shared `<MapBuilder>` config, then `Linker` runs Kynapse's `Linker` world service across adjacent sectors.
