@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use bc2_formats::kymesh::{Area as MeshArea, BorderPortal, Mesh, Portal, TileItem, Vec3};
+use bc2_formats::kymesh::{Area as MeshArea, BorderPortal, Cell as MeshCell, Mesh, Portal, TileItem, Vec3};
 use bc2_navbuild::graphfile::Border;
 use bc2_navbuild::simplify;
 use bc2_navbuild::stage::GridInfo;
@@ -35,6 +35,8 @@ pub struct SectorMaps {
     pub origin_grid: (i64, i64),
     /// Sector 100 m world-space minimum corner `(ox, oz)`.
     pub origin_world: (f64, f64),
+    /// Sample pitch of this sector (0.8 normal, 0.2 detailed).
+    pub pitch: f64,
     /// Final areas (after any `0x011B4BB0` midline cuts).
     pub areas: Vec<KaimMap>,
     /// Serialized-ready `KynogonRuntimeMesh` structure.
@@ -255,9 +257,10 @@ pub fn build_sector_mesh(
         let mut per_tile_layer: BTreeMap<(i64, i64), u32> = BTreeMap::new();
 
         for (a_idx, a) in areas.iter().enumerate() {
-            // Single-layer-per-column set for this area: any shared cardinal side between two cells of the
-            // same area is ALWAYS interior (even if `level.neighbour` is one-way), guaranteeing closed boundaries.
-            let area_cols: BTreeSet<(i64, i64)> = a.cells.iter().map(|&(x, z, _)| (x, z)).collect();
+            // Single-layer-per-column map for this area: any shared cardinal side between two cells of the
+            // same area is ALWAYS interior (guaranteeing closed boundaries); if `Rule::Slope` refuses the step,
+            // it is recorded as an internal `D` detail line (`0x011B1F70`).
+            let area_col_surf: BTreeMap<(i64, i64), usize> = a.cells.iter().map(|&(x, z, k)| ((x, z), k)).collect();
 
             // Compute a single canonical Y per half-grid corner vertex `HalfPt` within this area so every
             // outline, portal, and border-portal sharing a corner has identical 3-D `(x, y, z)` coordinates.
@@ -277,16 +280,38 @@ pub fn build_sector_mesh(
             };
 
             let mut outline_segs: Vec<(HalfPt, HalfPt, f64, f64)> = Vec::new();
+            let mut d_segs: Vec<(Vec3, Vec3)> = Vec::new();
+            let mut f_cells: Vec<MeshCell> = Vec::new();
             let mut portal_segs: Vec<PortalSeg<usize>> = Vec::new();
             let mut border_segs: Vec<PortalSeg<(i64, i64)>> = Vec::new();
 
             for &(x, z, k) in &a.cells {
                 let y = level.y(k) + y_off;
+                let y_raw = level.y(k);
+                let mut steep_dir: Option<(f64, f64, f64)> = None;
                 for dir_idx in 0..4 {
                     let (u, v, (dx, dz)) = cell_side_half(x, z, dir_idx);
                     let nx = x + dx;
                     let nz = z + dz;
-                    if area_cols.contains(&(nx, nz)) {
+                    if let Some(&nk_same) = area_col_surf.get(&(nx, nz)) {
+                        // Interior side: if `Rule::Slope` rejects the step, emit a `D` detail line (`0x011B1F70`).
+                        let dy = level.y(nk_same) - y_raw;
+                        if level.neighbour(k, gi0 + x, gj0 + z, dx, dz, None, Rule::Slope) != Some(nk_same)
+                            && dy.abs() >= 0.15
+                        {
+                            d_segs.push((
+                                half_to_world(u, corner_y(u, y), grid, gi0, gj0),
+                                half_to_world(v, corner_y(v, y), grid, gi0, gj0),
+                            ));
+                        }
+                        // Track steepest interior slope for `F` detail cells (`0x011B14C0`, non-terrain ramps/stairs).
+                        if !level.terrain(k) && dy.abs() > 0.35 * grid.pitch {
+                            let mag = dy.abs();
+                            if steep_dir.is_none_or(|(_, _, best)| mag > best) {
+                                let sign = if dy < 0.0 { 1.0 } else { -1.0 };
+                                steep_dir = Some((dx as f64 * sign, dz as f64 * sign, mag));
+                            }
+                        }
                         continue;
                     }
                     let nk = level.neighbour(k, gi0 + x, gj0 + z, dx, dz, None, rule);
@@ -306,18 +331,40 @@ pub fn build_sector_mesh(
                         outline_segs.push((u, v, corner_y(u, y), corner_y(v, y)));
                     }
                 }
+                if let Some((sdx, sdz, _)) = steep_dir {
+                    let c0 = half_to_world((2 * x - 1, 2 * z - 1), corner_y((2 * x - 1, 2 * z - 1), y), grid, gi0, gj0);
+                    let c1 = half_to_world((2 * x + 1, 2 * z - 1), corner_y((2 * x + 1, 2 * z - 1), y), grid, gi0, gj0);
+                    let c2 = half_to_world((2 * x + 1, 2 * z + 1), corner_y((2 * x + 1, 2 * z + 1), y), grid, gi0, gj0);
+                    let c3 = half_to_world((2 * x - 1, 2 * z + 1), corner_y((2 * x - 1, 2 * z + 1), y), grid, gi0, gj0);
+                    f_cells.push(MeshCell {
+                        direction: [sdx as f32, 0.0, sdz as f32],
+                        points: vec![c0, c1, c2, c3, c0],
+                    });
+                }
             }
 
             let merged_portals = merge_collinear_runs(portal_segs);
-            let portals: Vec<Portal> = merged_portals
+            let raw_portals: Vec<(Vec3, Vec3, usize)> = merged_portals
                 .into_iter()
-                .map(|(target, u, v, y0, _, _)| Portal {
-                    p0: half_to_world(u, y0, grid, gi0, gj0),
-                    p1: half_to_world(v, corner_y(v, y0), grid, gi0, gj0),
-                    target,
+                .map(|(target, u, v, y0, _, _)| {
+                    (
+                        half_to_world(u, y0, grid, gi0, gj0),
+                        half_to_world(v, corner_y(v, y0), grid, gi0, gj0),
+                        target,
+                    )
                 })
                 .collect();
+            let simp_portals = if cfg.over_simplify {
+                simplify::simplify_portals(&raw_portals, grid.pitch, cfg.entity_height)
+            } else {
+                raw_portals
+            };
+            let portals: Vec<Portal> = simp_portals
+                .into_iter()
+                .map(|(p0, p1, target)| Portal { p0, p1, target })
+                .collect();
 
+            let side_cells = (cfg.sector_size / grid.pitch).round() as i64;
             let merged_borders = merge_collinear_runs(border_segs);
             let mut border_portals = Vec::with_capacity(merged_borders.len());
             for (b_idx, ((dx, dz), u, v, y0, _, cell)) in merged_borders.into_iter().enumerate() {
@@ -344,18 +391,31 @@ pub fn build_sector_mesh(
                 } else {
                     (u.1 as f64 * 0.5, u.0.min(v.0) / 2, u.0.max(v.0) / 2)
                 };
+                // `KYN-LINK-1`: border portal pieces lying past `[0, side]` link to the diagonal neighbour sector.
+                let tmid = (t0 + t1).div_euclid(2);
+                let along = if tmid < 0 { -1 } else { i64::from(tmid >= side_cells) };
                 borders.push(Border {
                     area: a_idx,
                     index: b_idx,
                     di: dx,
                     dj: dz,
-                    along: 0,
+                    along,
                     line,
                     t0,
                     t1,
                 });
             }
 
+            let d_lines = if d_segs.is_empty() {
+                Vec::new()
+            } else {
+                let chains = simplify::chain_segments(&d_segs);
+                if cfg.over_simplify {
+                    simplify::simplify_d_lines(&chains, grid.pitch, cfg.entity_height)
+                } else {
+                    chains
+                }
+            };
             let outline = chain_and_simplify_outlines(
                 outline_segs,
                 grid,
@@ -383,9 +443,9 @@ pub fn build_sector_mesh(
                 ],
                 portals,
                 border_portals,
-                d_lines: Vec::new(),
+                d_lines,
                 outline,
-                cells: Vec::new(),
+                cells: f_cells,
                 end_row: [0.0, 0.0, 0.0],
                 null_offsets: Vec::new(),
             };
@@ -437,6 +497,7 @@ pub fn build_sector_mesh(
                 sector_xy,
                 origin_grid,
                 origin_world,
+                pitch: grid.pitch,
                 areas,
                 mesh,
                 borders,
@@ -481,6 +542,7 @@ pub fn build_sector_mesh(
         sector_xy,
         origin_grid,
         origin_world,
+        pitch: grid.pitch,
         areas: Vec::new(),
         mesh: Mesh {
             version: 6,

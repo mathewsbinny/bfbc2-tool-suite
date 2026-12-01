@@ -11,6 +11,18 @@ pub const DIRS4: [(i64, i64); 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 /// Diagonal directions corresponding to bits 4..7 of `CUdgVertex+0x0C`.
 pub const DIRS_DIAG: [(i64, i64); 4] = [(1, 1), (-1, 1), (1, -1), (-1, -1)];
 
+/// Map a diagonal step `(dx, dz)` to its index `0..4` in [`DIRS_DIAG`].
+#[must_use]
+pub const fn diag_index(dx: i64, dz: i64) -> Option<usize> {
+    match (dx, dz) {
+        (1, 1) => Some(0),
+        (-1, 1) => Some(1),
+        (1, -1) => Some(2),
+        (-1, -1) => Some(3),
+        _ => None,
+    }
+}
+
 /// One walkable cell in Kynapse's per-sector Uniform Discrete Grid (`Kaim::CUdgVertex`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct UdgVertex {
@@ -22,7 +34,8 @@ pub struct UdgVertex {
     pub surface: usize,
     /// Surface height in metres.
     pub y: f64,
-    /// 8-bit reachability mask (`CUdgVertex+0x0C`: bits 0..3 cardinal, bits 4..7 diagonal).
+    /// 8-bit blocked-direction mask (`CUdgVertex+0x0C` after `0x0114FE50`: bit set = blocked, 0 = open;
+    /// bits 0..3 cardinal, bits 4..7 diagonal).
     pub mask: u8,
     /// Resolved 4-connected neighbour vertex indices (`+x`, `-x`, `+z`, `-z`).
     pub nb4: [Option<usize>; 4],
@@ -37,6 +50,16 @@ pub struct UdgTile {
     pub vertices: Vec<UdgVertex>,
     /// Columns `(x, z)` -> vertex indices inside `self.vertices`, sorted by `y` ascending.
     pub columns: BTreeMap<(i64, i64), Vec<usize>>,
+}
+
+impl UdgTile {
+    /// Whether diagonal direction `diag_idx` (`0..4` in [`DIRS_DIAG`]) is open after `0x0114FE50` cleanup.
+    #[must_use]
+    pub fn can_step_diag(&self, vid: usize, diag_idx: usize) -> bool {
+        self.vertices
+            .get(vid)
+            .is_some_and(|v| diag_idx < 4 && (v.mask & (1u8 << (diag_idx + 4))) == 0)
+    }
 }
 
 /// Stage 1 output for a single 100 m sector.
@@ -136,17 +159,18 @@ pub fn build_udg(
             columns.insert((x, z), vids);
         }
 
-        // Populate 8-bit reachability masks (`0x01151230`) and cardinal `nb4` pointers, then apply `0x0114FE50`.
+        // Populate 8-bit blocked masks (`0x01151230`: 0 = open, 1 = blocked) and cardinal `nb4` pointers,
+        // then apply `0x0114FE50` corner/diagonal mask cleanup.
         for vid in 0..vertices.len() {
             let Some(v) = vertices.get(vid).copied() else {
                 continue;
             };
-            let mut mask = 0u8;
+            let mut blocked_mask = 0xFFu8;
             let mut nb4 = [None; 4];
 
             for (dir_idx, &(dx, dz)) in DIRS4.iter().enumerate() {
                 if let Some(nk) = level.neighbour(v.surface, gi0 + v.x, gj0 + v.z, dx, dz, None, rule) {
-                    mask |= 1u8 << dir_idx;
+                    blocked_mask &= !(1u8 << dir_idx);
                     if let Some(&nvid) = surf_to_vid.get(&(v.x + dx, v.z + dz, nk))
                         && let Some(slot) = nb4.get_mut(dir_idx)
                     {
@@ -159,11 +183,11 @@ pub fn build_udg(
                     .neighbour(v.surface, gi0 + v.x, gj0 + v.z, dx, dz, None, rule)
                     .is_some()
                 {
-                    mask |= 1u8 << (dir_idx + 4);
+                    blocked_mask &= !(1u8 << (dir_idx + 4));
                 }
             }
 
-            let cleaned = corner_mask_cleanup(mask);
+            let cleaned = corner_mask_cleanup(blocked_mask);
             if let Some(slot) = vertices.get_mut(vid) {
                 slot.mask = cleaned;
                 slot.nb4 = nb4;

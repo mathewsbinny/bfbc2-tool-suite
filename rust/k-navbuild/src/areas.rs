@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use bc2_navbuild::{Cell, Level, Rule};
 
 use crate::config::KynapseConfig;
-use crate::udg::{DIRS4, UdgSector, UdgTile};
+use crate::udg::{DIRS4, UdgSector, UdgTile, diag_index};
 
 /// One partitioned local area (`Kaim::Map`) inside a tile.
 #[derive(Debug, Clone)]
@@ -226,7 +226,15 @@ fn partition_tile(
                     let rev =
                         level.neighbour(nv.surface, gi0 + x + dx, gj0 + z + dz, -dx, -dz, None, rule)
                             == Some(v.surface);
-                    if fwd || rev {
+                    // Enforce `0x0114FE50` cleaned diagonal mask on diagonal steps.
+                    let diag_ok = if cardinal {
+                        true
+                    } else {
+                        let d_fwd = diag_index(dx, dz).is_some_and(|di| tile.can_step_diag(vid, di));
+                        let d_rev = diag_index(-dx, -dz).is_some_and(|di| tile.can_step_diag(nvid, di));
+                        d_fwd || d_rev
+                    };
+                    if (fwd || rev) && diag_ok {
                         if let Some(s) = walk_nbs.get_mut(a) {
                             s.insert(b);
                         }
@@ -234,11 +242,27 @@ fn partition_tile(
                             s.insert(a);
                         }
                     } else if cardinal && (cfg.strict_area_seams || (v.y - nv.y).abs() >= seam_dy) {
-                        if let Some(s) = block_nbs.get_mut(a) {
-                            s.insert(b);
-                        }
-                        if let Some(s) = block_nbs.get_mut(b) {
-                            s.insert(a);
+                        // `0x011B31C0` (`011B.c:2035-2540` for `this[0x596] == 0`): allow merge if a 2-step
+                        // cardinal walk-around exists on either perpendicular side of the seam.
+                        let has_walkaround = !cfg.strict_area_seams && {
+                            let perp: [(i64, i64); 2] = if dx != 0 { [(0, 1), (0, -1)] } else { [(1, 0), (-1, 0)] };
+                            perp.iter().any(|&(px, pz)| {
+                                level
+                                    .neighbour(v.surface, gi0 + x, gj0 + z, px, pz, None, rule)
+                                    .and_then(|s1| level.neighbour(s1, gi0 + x + px, gj0 + z + pz, dx, dz, None, rule))
+                                    .and_then(|s2| {
+                                        level.neighbour(s2, gi0 + x + px + dx, gj0 + z + pz + dz, -px, -pz, None, rule)
+                                    })
+                                    == Some(nv.surface)
+                            })
+                        };
+                        if !has_walkaround {
+                            if let Some(s) = block_nbs.get_mut(a) {
+                                s.insert(b);
+                            }
+                            if let Some(s) = block_nbs.get_mut(b) {
+                                s.insert(a);
+                            }
                         }
                     }
                 }

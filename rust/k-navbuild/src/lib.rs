@@ -21,12 +21,12 @@ pub mod maps;
 pub mod rgg;
 pub mod udg;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
 
 use bc2_formats::kymesh;
 use bc2_navbuild::build::{self, Inputs, Report};
-use bc2_navbuild::graphfile::{self, FileSettings, Layout, SectorGraph};
+use bc2_navbuild::graphfile::{self, FileSettings, Layout, SectorGraph, Shadow};
 use bc2_navbuild::stage::{GridInfo, Log, Switches, sector_id};
 use bc2_navbuild::walk::{self, StageInputs, WalkInputs, WalkSettings};
 use bc2_navbuild::{Level, NavError, Rule};
@@ -75,7 +75,7 @@ fn active_sectors(level: &Level, grid: &GridInfo, xoff: i64, zoff: i64, sector_s
     set.into_iter().collect()
 }
 
-/// Run Stages 1–4 natively on a walked `Level` for the given `sectors`, returning `SectorMaps` and `SectorGraph`s.
+/// Run Stages 1–4 natively on a walked `Level` for the given `sectors`, returning `SectorMaps` and `SectorRgg`s.
 #[expect(
     clippy::too_many_arguments,
     reason = "native multi-sector Kynapse CMapBuilder stage runner"
@@ -84,20 +84,22 @@ fn run_resolution_pass(
     level: &Level,
     grid: &GridInfo,
     sectors: &[(i64, i64)],
+    min_sector: (i64, i64),
     xoff: i64,
     zoff: i64,
     cfg: &KynapseConfig,
     anchors: &[[f64; 3]],
+    order_pts: &[[f64; 3]],
     base_node_id: u32,
-) -> (Vec<SectorMaps>, Vec<SectorGraph>) {
+) -> (Vec<SectorMaps>, Vec<rgg::SectorRgg>) {
     let side = (cfg.sector_size / grid.pitch).round() as i64;
     let tiles_per_axis = if grid.pitch <= 0.3 { 16 } else { 4 };
     let tile_cells = (side / tiles_per_axis).max(1);
     // 1-cell overlap ring on all 4 sides of each 100 m sector so adjacent sectors meet seamlessly without cracks.
     let window = (-1, side + 1);
 
-    // Stages 1 -> 2 -> 3 in parallel across sectors.
-    let mut smaps: Vec<SectorMaps> = sectors
+    // Stages 1 -> 2 -> 3 in parallel across sectors (with Kynapse's non-edge tile origin shift `(-1, -1)`).
+    let smaps: Vec<SectorMaps> = sectors
         .par_iter()
         .map(|&(sx, sy)| {
             let sid = sector_id(sx, sy);
@@ -105,7 +107,11 @@ fn run_resolution_pass(
             let oz = (sy + zoff) as f64 * cfg.sector_size;
             let gi0 = ((ox - grid.min_x) / grid.pitch).round() as i64;
             let gj0 = ((oz - grid.min_z) / grid.pitch).round() as i64;
-            let udg = udg::build_udg(level, gi0, gj0, window, (0, 0), tile_cells, tiles_per_axis, Rule::Terrain);
+            let start = (
+                if sx == min_sector.0 { 0 } else { -1 },
+                if sy == min_sector.1 { 0 } else { -1 },
+            );
+            let udg = udg::build_udg(level, gi0, gj0, window, start, tile_cells, tiles_per_axis, Rule::Terrain);
             let raw_areas = areas::partition_sector(&udg, level, cfg, Rule::Terrain);
             maps::build_sector_mesh(
                 sid,
@@ -123,11 +129,27 @@ fn run_resolution_pass(
         })
         .collect();
 
-    // Wire cross-sector mesh neighbour links (`graphfile::sector_links`).
+    // Stage 4: native RGG per sector (deterministic unique node IDs per sector block).
+    let rggs: Vec<rgg::SectorRgg> = smaps
+        .par_iter()
+        .enumerate()
+        .map(|(idx, sm)| {
+            let mut next_id = base_node_id.wrapping_add((idx as u32).saturating_mul(200_000)).max(1);
+            rgg::build_sector_graph(sm, level, grid, cfg, anchors, order_pts, &mut next_id)
+        })
+        .collect();
+
+    (smaps, rggs)
+}
+
+/// Wire cross-sector `kymesh::NeighbourLink`s across ALL merged sectors (normal 0.8 m AND detailed 0.2 m,
+/// resolving border portals in world coordinates so mixed-resolution and diagonal `KYN-LINK-1` seams connect).
+fn wire_merged_mesh_links(smaps: &mut [SectorMaps]) {
     let mut by_xy: BTreeMap<(i64, i64), usize> = BTreeMap::new();
     for (idx, sm) in smaps.iter().enumerate() {
         by_xy.insert(sm.sector_xy, idx);
     }
+
     let links_per_sec: Vec<Vec<kymesh::NeighbourLink>> = smaps
         .iter()
         .map(|sm| {
@@ -136,12 +158,13 @@ fn run_resolution_pass(
                 let &oidx = by_xy.get(&other_xy)?;
                 let other = smaps.get(oidx)?;
                 let (li, lj) = b.inner_cell();
-                let gx = sm.origin_grid.0 + li + b.di;
-                let gz = sm.origin_grid.1 + lj + b.dj;
-                let oli = gx - other.origin_grid.0;
-                let olj = gz - other.origin_grid.1;
+                // Convert target cell across the border to world coordinates, then into `other`'s pitch grid.
+                let wx = sm.origin_world.0 + (li + b.di) as f64 * sm.pitch;
+                let wz = sm.origin_world.1 + (lj + b.dj) as f64 * sm.pitch;
+                let oli = ((wx - other.origin_world.0) / other.pitch).round() as i64;
+                let olj = ((wz - other.origin_world.1) / other.pitch).round() as i64;
                 for (a_idx, a) in other.areas.iter().enumerate() {
-                    if a.cells.iter().any(|&(cx, cz, _)| cx == oli && cz == olj) {
+                    if a.cells.iter().any(|&(cx, cz, _)| (cx - oli).abs() <= 1 && (cz - olj).abs() <= 1) {
                         let ma = other.mesh.areas.get(a_idx)?;
                         return Some([ma.ids[1], ma.ids[2], ma.ids[3]]);
                     }
@@ -150,21 +173,10 @@ fn run_resolution_pass(
             })
         })
         .collect();
+
     for (sm, links) in smaps.iter_mut().zip(links_per_sec) {
         sm.mesh.links = links;
     }
-
-    // Stage 4: native RGG per sector (deterministic unique node IDs per sector block).
-    let graphs: Vec<SectorGraph> = smaps
-        .par_iter()
-        .enumerate()
-        .map(|(idx, sm)| {
-            let mut next_id = base_node_id.wrapping_add((idx as u32).saturating_mul(200_000)).max(1);
-            rgg::build_sector_graph(sm, level, grid, cfg, anchors, &mut next_id)
-        })
-        .collect();
-
-    (smaps, graphs)
 }
 
 /// Walk a sample file into `(Level, GridInfo)` using `bc2_navbuild::walk::stage`.
@@ -254,6 +266,13 @@ pub fn build_level(
     let mut report = Report::default();
     let ws = WalkSettings::navkit(cfg.ground_slope_max);
     let anchors = build::anchors(inp);
+    let order_pts: Vec<[f64; 3]> = inp
+        .order_points
+        .iter()
+        .flatten()
+        .chain(inp.area_orders.iter().flatten())
+        .map(|p| [p.0, p.1, p.2])
+        .collect();
 
     log.line(&format!(
         "k-navbuild (native 0x011460F0): EntityHeight={}, DistEdgeMax={}, OverSimplify={}, Linker={}",
@@ -263,6 +282,10 @@ pub fn build_level(
     // Normal-pitch (0.8 m) walk + Stages 1–4.
     let (level_n, grid_n) = walk_samples(inp, &inp.samples, inp.high.as_deref(), 0.8, &ws)?;
     let all_secs = active_sectors(&level_n, &grid_n, inp.xoff, inp.zoff, cfg.sector_size);
+    let min_sector = (
+        all_secs.iter().map(|&(sx, _)| sx).min().unwrap_or(0),
+        all_secs.iter().map(|&(_, sy)| sy).min().unwrap_or(0),
+    );
     let det_xy: BTreeSet<(i64, i64)> = inp
         .detailed
         .as_ref()
@@ -283,14 +306,16 @@ pub fn build_level(
         "k-navbuild stages 1-4 (pitch 0.8): {} normal sector(s)",
         normal_secs.len()
     ));
-    let (mut smaps, mut graphs) = run_resolution_pass(
+    let (mut smaps, mut rggs) = run_resolution_pass(
         &level_n,
         &grid_n,
         &normal_secs,
+        min_sector,
         inp.xoff,
         inp.zoff,
         cfg,
         &anchors,
+        &order_pts,
         1,
     );
 
@@ -304,32 +329,61 @@ pub fn build_level(
             det_secs.len()
         ));
         let (level_d, grid_d) = walk_samples(inp, &det.samples, det.high.as_deref(), 0.2, &ws)?;
-        let (det_maps, det_graphs) = run_resolution_pass(
+        let (det_maps, det_rggs) = run_resolution_pass(
             &level_d,
             &grid_d,
             &det_secs,
+            min_sector,
             inp.xoff,
             inp.zoff,
             &det_cfg,
             &anchors,
+            &order_pts,
             500_000_000,
         );
         smaps.extend(det_maps);
-        graphs.extend(det_graphs);
+        rggs.extend(det_rggs);
     }
 
     // Sort merged sectors deterministically by `sid`.
     let mut order: Vec<usize> = (0..smaps.len()).collect();
     order.sort_by_key(|&i| smaps.get(i).map_or(0, |s| s.sid));
-    let smaps: Vec<SectorMaps> = order.iter().filter_map(|&i| smaps.get(i).cloned()).collect();
-    let mut graphs: Vec<SectorGraph> = order.iter().filter_map(|&i| graphs.get(i).cloned()).collect();
+    let mut smaps: Vec<SectorMaps> = order.iter().filter_map(|&i| smaps.get(i).cloned()).collect();
+    let mut graphs: Vec<SectorGraph> = Vec::with_capacity(order.len());
+    let mut terrain_ids: HashSet<u32> = HashSet::new();
+    let mut order_ids: HashSet<u32> = HashSet::new();
+    for &i in &order {
+        if let Some(r) = rggs.get(i) {
+            graphs.push(r.graph.clone());
+            terrain_ids.extend(r.terrain_ids.iter().copied());
+            order_ids.extend(r.order_ids.iter().copied());
+        }
+    }
+
+    // Wire cross-resolution & diagonal `KYN-LINK-1` mesh neighbour links across all merged sectors.
+    wire_merged_mesh_links(&mut smaps);
 
     let total_areas: usize = smaps.iter().map(|s| s.mesh.areas.len()).sum();
+    let total_d: usize = smaps.iter().map(|s| s.mesh.areas.iter().map(|a| a.d_lines.len()).sum::<usize>()).sum();
+    let total_f: usize = smaps.iter().map(|s| s.mesh.areas.iter().map(|a| a.cells.len()).sum::<usize>()).sum();
     log.line(&format!(
-        "k-navbuild merged: {} sectors, {} areas",
+        "k-navbuild merged: {} sectors, {} areas ({} D lines, {} F cells)",
         smaps.len(),
-        total_areas
+        total_areas,
+        total_d,
+        total_f
     ));
+
+    if let Some(ladders) = &inp.ladders
+        && !ladders.is_empty()
+    {
+        let linked = rgg::link_ladders(&mut graphs, ladders, 0.5 * cfg.entity_height);
+        log.line(&format!(
+            "k-navbuild ladders: {} of {} linked",
+            linked,
+            ladders.len()
+        ));
+    }
 
     if cfg.linker_stitch {
         let stitched = rgg::linker_stitch_overlap(&mut graphs, &level_n, &grid_n, cfg, 2.5);
@@ -345,8 +399,8 @@ pub fn build_level(
 
     let sw = Switches::default();
     let fs = FileSettings {
-        shadow: None,
-        orders: None,
+        shadow: Some((Shadow::default(), anchors, terrain_ids)),
+        orders: (!order_ids.is_empty()).then_some((order_ids, 25)),
         layout: Layout {
             sort_by_id: true,
             border_owner: true,
@@ -469,9 +523,9 @@ mod tests {
         assert_ne!(bytes.len(), 0);
 
         let mut next_id = 1;
-        let sg = rgg::build_sector_graph(&smap, &lvl, &grid, &cfg, &[], &mut next_id);
-        assert!(!sg.nodes.is_empty(), "RGG places coverage nodes");
-        assert!(!sg.pairs.is_empty(), "RGG connects walkable pairs");
+        let rgg_out = rgg::build_sector_graph(&smap, &lvl, &grid, &cfg, &[], &[], &mut next_id);
+        assert!(!rgg_out.graph.nodes.is_empty(), "RGG places coverage nodes");
+        assert!(!rgg_out.graph.pairs.is_empty(), "RGG connects walkable pairs");
     }
 
     #[test]
