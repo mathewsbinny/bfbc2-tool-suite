@@ -124,8 +124,7 @@ def stale_nodes(root, lv, reference, clip=None):
     import hpdtool
     import navsample
     import numpy as np
-    sp = next((p for p in (os.path.join(root, 'work', 'navsample', f'{lv}_navkit.bin'),
-                           os.path.join(root, 'work', 'navsample', f'{lv}_full.bin')) if os.path.isfile(p)), None)
+    sp = samples_of(root, lv)
     if sp is None:
         return set()
     s, _ = navsample.load(sp)
@@ -336,17 +335,39 @@ def runtime_islands(reference, candidate, clip=None, drop=None):
             'strong_share_reference': round(100.0 * rs / max(rw, 1), 2)}
 
 
+def samples_of(root, lv):
+    """NavKit's 0.8 m samples of the level (the stale test's), or None."""
+    return next((p for p in (os.path.join(root, 'work', 'navsample', f'{lv}_navkit.bin'),
+                             os.path.join(root, 'work', 'navsample', f'{lv}_full.bin')) if os.path.isfile(p)), None)
+
+
 def run_level(root, lv, candidate, log):
-    import hpdtool
-    with hpdtool.shared_reads():         # each file parsed once for all the measures (round E4e)
-        return _run_level(root, lv, candidate, log)
-
-
-def _run_level(root, lv, candidate, log):
+    """The level's row: every measure in the Rust core when it is in use (round OR16: bc2_native.navkit_parity_row,
+    bc2_navbuild::navparity), else - or where the core refuses a file - the Python measures (the reference)."""
     ref = need_reference(root, lv)
     xml = level_xml(root, lv)
     t = time.time()
     clip = terrain_bounds(root, lv)
+    import navnative
+    m = navnative.core('navkit_parity_row')
+    got = None
+    if m is not None:
+        got = m.navkit_parity_row(ref, candidate, xml, tuple(float(v) for v in clip) if clip else None,
+                                  samples_of(root, lv))
+    if got is None:
+        import hpdtool
+        with hpdtool.shared_reads():         # each file parsed once for all the measures (round E4e)
+            row = _run_level(root, lv, candidate, ref, xml, clip)
+    else:
+        row = {'level': lv, 'candidate': candidate, 'candidate_sha1': _sha1(candidate), 'reference_clip': clip}
+        row.update(json.loads(got))
+    log(f"  {lv:9s} ground {row['ground']:6.2f} % (+{row['extra_ground']:.1f} % extra)  areas {row['areas_same']:6.2f} %  nodes {row['nodes_same']:6.2f} %  "
+        f"connectivity {row['connectivity']:6.2f} %  AI positions {row['ai_coverage']:5.1f} %  ({time.time() - t:.0f} s)")
+    return row
+
+
+def _run_level(root, lv, candidate, ref, xml, clip):
+    """The row by the Python measures: the reference of bc2_navbuild::navparity::level_row."""
     d, _, R, C = navdiff.diff(ref, candidate, log=lambda *a: None, clip=clip)
     df = navdf.compare_sectors(R, C, clip)          # in the Rust core when built (round E4e)
     a = navcompare.compare(xml, ref, candidate)
@@ -380,8 +401,6 @@ def _run_level(root, lv, candidate, log):
     }
     row.update(directed)    # the directed measures, as the runtime walks the graph (KYRT-PATH-3)
     row.update({k: v for k, v in df.items() if k in DF_KEYS})     # D lines and F cells (navdf.py)
-    log(f"  {lv:9s} ground {row['ground']:6.2f} % (+{row['extra_ground']:.1f} % extra)  areas {row['areas_same']:6.2f} %  nodes {row['nodes_same']:6.2f} %  "
-        f"connectivity {row['connectivity']:6.2f} %  AI positions {row['ai_coverage']:5.1f} %  ({time.time() - t:.0f} s)")
     return row
 
 

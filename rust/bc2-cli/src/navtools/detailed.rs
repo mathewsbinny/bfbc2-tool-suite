@@ -2,8 +2,8 @@
 //! the usage and what fails before the choice; round O5 makes the choice itself (`choose`: the sectors near a
 //! `NeedsDetailedPathfinding` object's collision box, through the suite's Havok index and triangle reader; the stacked
 //! floors of the 0.8 m samples, through NavKit's sample reader). The run prints one line at its end, so anything the
-//! port does not read as the Python does hands the whole run to the Python: `--score` (DICE's choice, evaluation
-//! only), objects of another shape, a packfile the reader refuses, a sample file it refuses.
+//! port does not read as the Python does hands the whole run to the Python (round PX1: `--score`, the choice against
+//! DICE's detailed sectors, is Rust; a level without DICE path data hands off): objects of another shape, a packfile the reader refuses, a sample file it refuses.
 
 #![allow(
     clippy::indexing_slicing,
@@ -85,9 +85,6 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if parts.len() > 2 {
         return Err(PyErr::new("ValueError", "too many values to unpack (expected 2)").into());
     }
-    if rest.iter().any(|a| a == "--score") {
-        return Err(Fail::Python); // DICE's choice (navparity.need_reference, hpdtool, kymesh): evaluation only
-    }
     let lv = &args[0];
     if !lv.is_ascii() {
         return Err(Fail::Python);
@@ -114,5 +111,31 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         flag.len(),
         stacked.len()
     ))?;
+    if args.iter().any(|a| a == "--score") {
+        // score(chosen, navparity.need_reference(root, lv)): against DICE's detailed (pitch 0.2) sectors
+        let Some(reference) = crate::navshared::parityrow::reference_of(&root, &lv)? else {
+            return Err(Fail::Python); // need_reference's error (with the game copy's write note): the Python's
+        };
+        let data = crate::pyproc::read_file(&reference)?;
+        let f = bc2_formats::hpd::parse(&data).map_err(|_| Fail::Python)?;
+        let mut det: BTreeSet<(i64, i64)> = BTreeSet::new();
+        let mut norm: BTreeSet<(i64, i64)> = BTreeSet::new();
+        for s in &f.sectors {
+            let m = bc2_formats::kymesh::parse(s.mesh).map_err(|_| Fail::Python)?;
+            let id = (i64::from(s.id >> 8), i64::from(s.id & 0xff));
+            if (f64::from(m.pitch) - 0.2).abs() < 1e-3 {
+                det.insert(id);
+            } else {
+                norm.insert(id);
+            }
+        }
+        let c: BTreeSet<(i64, i64)> = flag.union(&stacked).copied().collect();
+        py.print(&format!(
+            "  against DICE: {} of its {} detailed sectors, {} more",
+            det.intersection(&c).count(),
+            det.len(),
+            norm.intersection(&c).count()
+        ))?;
+    }
     Ok(0)
 }

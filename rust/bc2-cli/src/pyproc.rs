@@ -88,6 +88,25 @@ impl Py {
         py
     }
 
+    /// A tool's output held for a unit test ([`Py::captured`]), with no log.
+    #[cfg(test)]
+    pub fn for_test(tool: &'static str) -> Self {
+        Self::new(tool, None)
+    }
+
+    /// What a unit test's tool printed to stdout and has not yet written out (its `\r\n` as `\n`).
+    #[cfg(test)]
+    pub fn captured(&mut self) -> String {
+        self.flush_out();
+        let mut out = Vec::new();
+        for (s, b) in std::mem::take(&mut self.events) {
+            if s == Stream::Out {
+                out.extend(b);
+            }
+        }
+        String::from_utf8_lossy(&out).replace("\r\n", "\n")
+    }
+
     /// `sys.stdout.reconfigure(errors='replace')`: characters the code page lacks print as `?`.
     pub fn stdout_replace(&mut self) {
         self.flush_out();

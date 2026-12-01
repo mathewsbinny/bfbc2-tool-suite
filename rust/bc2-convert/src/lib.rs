@@ -55,6 +55,7 @@
 pub mod assetview;
 pub mod audio;
 pub mod dbxcatalogue;
+pub mod dbxparity;
 pub mod dbxport;
 pub mod decimate;
 pub mod effectport;

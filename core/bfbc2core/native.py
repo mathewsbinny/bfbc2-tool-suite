@@ -523,11 +523,15 @@ CLI_TOOLS = {                            # bfbc2 <tool>: the Python command line
     'navcompare': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navcompare.py'),
     'graphstats': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'graphstats.py'),
     'hpdcheck': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'hpdcheck.py'),
-    'hpdview': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'hpdview.py'),
     'detailed': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'detailed.py'),
     'navparity': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navparity.py'),
     'navregress': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navregress.py'),
     'sample_all': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'sample_all.py'),
+    # round PX1: NavKit's diagnostics (navboundary, navwater, navwater_mesh, navsample's info / compare)
+    'navboundary': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navboundary.py'),
+    'navsample': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navsample.py'),
+    'navwater': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navwater.py'),
+    'navwater_mesh': os.path.join(SUITE, 'bfbc2-auto-navkit', 'tools', 'navwater_mesh.py'),
     'harness': os.path.join(SUITE, 'bfbc2-automated-map-and-bot-test-harness', 'harness.py'),
     'texqa': os.path.join(SUITE, 'bfbc2-console-convert', 'texqa.py'),
     # round O5: the shader tools' command lines

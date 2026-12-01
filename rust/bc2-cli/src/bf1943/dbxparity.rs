@@ -25,7 +25,7 @@ use std::sync::LazyLock;
 use bc2_convert::dbxport::{self, Arena, Bones, CatView, Catalogue, Fail as PortFail, Id, Options, Ours, Templates};
 use bc2_convert::meshview::Index;
 use bc2_convert::pyfmt::OrderedMap;
-use bc2_formats::dbx::{self, CONTAINER, DbxFile, Element};
+use bc2_formats::dbx;
 use regex::Regex;
 
 use super::{Run, py_dict, write_report};
@@ -58,11 +58,6 @@ fn generic(p: &str) -> String {
         .map_or_else(|| p.to_owned(), |r| r.replace_all(p, "[]").into_owned())
 }
 
-/// `str.strip()`: Python's whitespace (`str.isspace`: Unicode's, and the separators `\x1c` - `\x1f`).
-fn strip(s: &str) -> &str {
-    s.trim_matches(|c: char| c.is_whitespace() || ('\x1c'..='\x1f').contains(&c))
-}
-
 fn bump(c: &mut Counter, k: &str, by: i64) {
     *c.entry_default(k.to_owned()) += by;
 }
@@ -71,52 +66,13 @@ fn count(c: &Counter, k: &str) -> i64 {
     c.get(&k.to_owned()).copied().unwrap_or(0)
 }
 
-/// `flatten(e, path, out)`.
-fn flatten(f: &DbxFile, e: &Element, path: &str, out: &mut Fields) {
-    let kids = e.children();
-    let tag = f.tag(e);
-    if e.kind == CONTAINER || (matches!(tag, "array" | "complex" | "instance") && !kids.is_empty()) {
-        for (i, c) in kids.iter().enumerate() {
-            let sub = match f.attr(c, "name") {
-                Some(n) => format!("{path}.{n}"),
-                None => format!("{path}[{i}]"),
-            };
-            flatten(f, c, &sub, out);
-        }
-        if tag == "array" {
-            out.insert(format!("{path}#len"), ("len".to_owned(), kids.len().to_string()));
-        }
-        return;
-    }
-    if let Some(r) = f.attr(e, "ref") {
-        let v = if r == "null" {
-            "null".to_owned()
-        } else {
-            r.rsplit('/').next().unwrap_or("").to_lowercase()
-        };
-        out.insert(path.to_owned(), ("ref".to_owned(), v));
-        return;
-    }
-    let v = dbx::value(f, e).map_or_else(|_| "?".to_owned(), |v| strip(&v).to_owned());
-    out.insert(path.to_owned(), (e.kind.to_string(), v));
-}
-
-/// `instances(data)`: Err the message `dbx.parse` (or the tree's partition) raises.
+/// `instances(data)` (round PX1: `bc2_convert::dbxparity`, the module's binding's too): Err the message
+/// `dbx.parse` (or the tree's partition) raises; an instance without a type has "" as its type here.
 fn instances(data: Option<&[u8]>) -> Result<Instances, String> {
-    let data = data.unwrap_or_default();
-    let f = dbx::parse(data).map_err(|e| e.to_string())?;
-    let Some(p) = f.roots.first() else {
-        return Err("list index out of range".to_owned());
-    };
-    if p.kind != CONTAINER {
-        return Err("'NoneType' object is not iterable".to_owned());
-    }
+    let got = bc2_convert::dbxparity::instances(data.unwrap_or_default())?;
     let mut out = Instances::new();
-    for inst in f.instances() {
-        let mut fields = Fields::new();
-        flatten(&f, inst, "", &mut fields);
-        let g = f.attr(inst, "guid").unwrap_or("").to_uppercase();
-        out.insert(g, (f.attr(inst, "type").unwrap_or("").to_owned(), fields));
+    for (g, (t, fields)) in got.iter() {
+        out.insert(g.clone(), (t.clone().unwrap_or_default(), fields.clone()));
     }
     Ok(out)
 }
@@ -925,7 +881,6 @@ mod tests {
 
     #[test]
     fn strips_as_python() {
-        assert_eq!(strip("\x1c a \u{3000}"), "a");
         assert_eq!(generic(".A[12].B[3]"), ".A[].B[]");
         assert_eq!(family("objects/vehicles/beach/jap_zero_fighter/zero.dbx"), "zero");
         assert_eq!(

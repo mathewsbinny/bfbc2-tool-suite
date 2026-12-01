@@ -107,3 +107,25 @@ pub fn bf1943_restarts() -> (usize, u64, u64, u64, u64) {
 pub fn bf1943_restarts_clear() {
     bf1943::global().clear();
 }
+
+/// `dbxparitylib.instances(data)` (round PX1: `bc2_convert::dbxparity`): `{GUID upper case: (type, {field path:
+/// (kind, value)})}` - an element kind as its number, `'ref'` / `'len'` as text; `ValueError` with the reader's
+/// message for a partition it does not read.
+#[pyfunction]
+pub fn dbxparity_instances<'py>(py: Python<'py>, data: &[u8]) -> PyResult<Bound<'py, PyDict>> {
+    let got = py
+        .detach(|| bc2_convert::dbxparity::instances(data))
+        .map_err(PyValueError::new_err)?;
+    let out = PyDict::new(py);
+    for (g, (t, fields)) in got.iter() {
+        let fd = PyDict::new(py);
+        for (path, (kind, value)) in fields.iter() {
+            match kind.parse::<i64>() {
+                Ok(k) => fd.set_item(path, (k, value))?,
+                Err(_) => fd.set_item(path, (kind, value))?,
+            }
+        }
+        out.set_item(g, (t, fd))?;
+    }
+    Ok(out)
+}

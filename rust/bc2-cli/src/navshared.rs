@@ -1,10 +1,14 @@
 //! What round O4's NavKit groups share (navkit, navtools, harness): the suite folder the Python tools sit in,
 //! NavKit's `find_opfor` (`bfbc2core.paths`, walking up from the suite) and `original_file` (`navkit.py`: DICE's
-//! original of a game file behind OPFOR's backups and markers).
+//! original of a game file behind OPFOR's backups and markers); hpdcheck's checks and navparity's row (round PX1).
 
 #![allow(clippy::float_cmp, reason = "the backups' times compared as Python compares floats")]
 
 use bc2_navbuild::ntpath;
+
+// round PX1: hpdcheck's checks and navparity's row, for the navtools tools and the harness's run
+pub mod hpdcheck;
+pub mod parityrow;
 
 use crate::pyos;
 use crate::pyproc::{Fail, PyErr, PyResult};

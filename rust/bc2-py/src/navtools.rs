@@ -441,3 +441,41 @@ pub fn navkit_terrain_blocks<'py>(
     let got = py.detach(|| offline::terrain_blocks(&field, &pts, &ring_x, &ring_z, &lift));
     Ok(got.map(|v| PyBytes::new(py, &v.iter().map(|&b| u8::from(b)).collect::<Vec<u8>>())))
 }
+
+/// `navparity.run_level`'s measured row (round OR16: `bc2_navbuild::navparity::level_row`) as JSON text - its keys
+/// from `stale_reference_nodes` on, in the Python's order - from DICE's path data, the candidate, the level partition
+/// (its AI order positions), the terrain's clip and NavKit's 0.8 m samples of the level. `None` where the core
+/// refuses (a file that does not read, a mesh or value the Python would raise on): the Python measures run.
+#[pyfunction]
+#[pyo3(signature = (reference, candidate, level_xml, clip, samples))]
+pub fn navkit_parity_row(
+    py: Python<'_>,
+    reference: &str,
+    candidate: &str,
+    level_xml: &str,
+    clip: Option<(f64, f64, f64, f64)>,
+    samples: Option<&str>,
+) -> Option<String> {
+    use bc2_navbuild::navparity;
+    py.detach(|| {
+        let (rb, cb) = (std::fs::read(reference).ok()?, std::fs::read(candidate).ok()?);
+        let (rf, cf) = (bc2_formats::hpd::parse(&rb).ok()?, bc2_formats::hpd::parse(&cb).ok()?);
+        let xml = std::fs::read(level_xml).ok()?;
+        let points = navparity::order_points(&navparity::universal_text(&xml))?;
+        let samples = match samples {
+            Some(p) => Some(bc2_navbuild::walk::Samples::load(std::path::Path::new(p)).ok()?.0),
+            None => None,
+        };
+        let row = navparity::level_row(&navparity::LevelInputs {
+            reference: &rf,
+            candidate: &cf,
+            points: &points,
+            clip: clip.map(|c| [c.0, c.1, c.2, c.3]),
+            samples: samples.as_ref(),
+        })?;
+        Some(bc2_navbuild::pyjson::dumps(
+            &bc2_navbuild::pyjson::Value::Dict(row),
+            None,
+        ))
+    })
+}

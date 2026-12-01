@@ -41,6 +41,8 @@ pub const JOIN_XZ: f64 = 15.0;
 pub const JOIN_Y: f64 = 4.0;
 /// Islands under this many nodes are small.
 pub const SMALL_ISLAND: usize = 25;
+/// Stacked floors pair by height up to this difference (m): `navdiff.STACK_TOL`.
+pub const STACK_TOL: f64 = 4.0;
 
 /// Why a path-data file does not load: the file, then what is wrong with it.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -247,10 +249,18 @@ pub fn union_roots(n: usize, edges: &[[usize; 2]], skip: Option<&[bool]>) -> Vec
 ///
 /// # Errors
 /// The file does not read, is not path data, or a sector mesh does not read.
-#[expect(clippy::too_many_lines, reason = "navdata._load's passes in one, in its order")]
 pub fn load(path: &Path, heightfield: Option<&Heightfield>) -> Result<NavData, LoadError> {
     let data = std::fs::read(path).map_err(|e| LoadError(format!("{}: {e}", path.display())))?;
     let f = hpd::parse(&data).map_err(|e| LoadError(format!("{}: not Kynapse path data ({e})", path.display())))?;
+    build(path, &f, heightfield)
+}
+
+/// Builds a [`NavData`] from an already-parsed [`hpd::HpdFile`].
+///
+/// # Errors
+/// A sector mesh does not read, a boundary has non-finite values, or a route edge references no node.
+#[expect(clippy::too_many_lines, reason = "navdata._load's passes in one, in its order")]
+pub fn build(path: &Path, f: &hpd::HpdFile<'_>, heightfield: Option<&Heightfield>) -> Result<NavData, LoadError> {
     let meshes: Vec<kymesh::Mesh> = f
         .sectors
         .iter()
@@ -650,4 +660,63 @@ pub fn graph(nav: &NavData) -> Graph {
             .collect(),
         pos: nav.node_pos.clone(),
     }
+}
+
+/// `navdata.compare_cells`: per cell of each file, whether the other has the same ground (the same 0.8 m cell; one
+/// floor on each side is the same ground, stacked floors pair by height within 4 m). (NavKit's, DICE's.)
+#[must_use]
+pub fn compare_cells(cand: &NavData, reference: &NavData) -> (Vec<bool>, Vec<bool>) {
+    let keyed = |nav: &NavData| -> Vec<i64> {
+        nav.cell_ij
+            .iter()
+            .map(|c| (c[0] + 50_000) * 100_000 + (c[1] + 50_000))
+            .collect()
+    };
+    let (kc, kr) = (keyed(cand), keyed(reference));
+    (
+        same(&kc, &cand.cell_y, &kr, &reference.cell_y),
+        same(&kr, &reference.cell_y, &kc, &cand.cell_y),
+    )
+}
+
+/// For each (key, y): does the other file have the key, and (one floor each) or a floor within [`STACK_TOL`]?
+fn same(keys: &[i64], y: &[f64], okeys: &[i64], oy: &[f64]) -> Vec<bool> {
+    let mut mine_n: HashMap<i64, usize> = HashMap::new();
+    for &k in keys {
+        *mine_n.entry(k).or_default() += 1;
+    }
+    let mut order: Vec<usize> = (0..okeys.len()).collect();
+    order.sort_by(|&a, &b| {
+        let (ka, kb) = (okeys.get(a), okeys.get(b));
+        ka.cmp(&kb).then_with(|| {
+            let (ya, yb) = (oy.get(a).copied().unwrap_or(0.0), oy.get(b).copied().unwrap_or(0.0));
+            ya.partial_cmp(&yb).unwrap_or(std::cmp::Ordering::Equal)
+        })
+    });
+    let sk: Vec<i64> = order.iter().map(|&k| okeys.get(k).copied().unwrap_or(0)).collect();
+    let sy: Vec<f64> = order.iter().map(|&k| oy.get(k).copied().unwrap_or(0.0)).collect();
+    let comp_o: Vec<f64> = sk.iter().zip(&sy).map(|(&k, &h)| k as f64 * 1e5 + (h + 2e4)).collect();
+    keys.iter()
+        .zip(y)
+        .map(|(&key, &h)| {
+            let lo = sk.partition_point(|&k| k < key);
+            let hi = sk.partition_point(|&k| k <= key);
+            let other_n = hi - lo;
+            if other_n == 0 {
+                return false;
+            }
+            let mine = mine_n.get(&key).copied().unwrap_or(0);
+            let comp_m = key as f64 * 1e5 + (h + 2e4);
+            let p = comp_o.partition_point(|&c| c < comp_m);
+            let mut best = f64::INFINITY;
+            for q in [p.wrapping_sub(1), p] {
+                if let (Some(&k), Some(&oyq)) = (sk.get(q), sy.get(q))
+                    && k == key
+                {
+                    best = best.min((oyq - h).abs());
+                }
+            }
+            (other_n == 1 && mine == 1) || best <= STACK_TOL
+        })
+        .collect()
 }

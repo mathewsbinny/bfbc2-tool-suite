@@ -18,7 +18,7 @@
 //!                                             round O2: python <the tool's .py> ... (src/pyproc.rs)
 //! bfbc2 caches|stockmp|aptgraft|audio|dbxcatalogue|dbxparity|portparity|meshview|culltree ...
 //!                                             round O3, the same way
-//! bfbc2 navkit|prepare_level|levelobjects|ladders|ordercheck|navcompare|graphstats|hpdcheck|hpdview|detailed|
+//! bfbc2 navkit|prepare_level|levelobjects|ladders|ordercheck|navcompare|graphstats|hpdcheck|detailed|
 //!       navparity|navregress|sample_all|harness|texqa ...
 //!                                             round O4: NavKit's driver and tools, the test harness, texqa
 //! bfbc2 shaderdb|renderqa|xdiff ...          round O5: the shader tools
@@ -262,7 +262,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      hpdtool, hkpack, convert, aimanim ...   NavKit's hpdtool / hkpack, the console converter, aim poses\n  \
      caches, stockmp, aptgraft, audio, meshview, culltree ...   the caches, stock-MP AI, APT grafting, sounds, meshes, cull trees\n  \
      navkit, prepare_level, levelobjects, ladders, ordercheck, navcompare ...   NavKit's driver, prepare and tools\n  \
-     graphstats, hpdcheck, hpdview, detailed, navparity, navregress, sample_all ...   NavKit's other tools\n  \
+     graphstats, hpdcheck, detailed, navparity, navregress, sample_all ...   NavKit's other tools\n  \
      harness, texqa ...   the map and bot test harness, the texture QA\n  \
      shaderdb, renderqa, xdiff ...   the shader tools\n  \
      dbxcatalogue, dbxparity, portparity ...   the BF1943 importer's catalogue and parity checks\n  \

@@ -100,9 +100,10 @@ TABLE: tuple[Row, ...] = (
       'Rust answers every command but the in-game sample (it starts the game; all runs it as a child): build, all and '
       'apply on a NavKit base since NK5 (bc2_navbuild::build), sample --offline since NKS-deep C '
       '(bc2_navbuild::sampler); left: the GUI and the tests call its functions'),
-    R(f'{NAV}/tools/detailed.py', TOOL, 'partly', 'bfbc2 detailed (bc2-cli navtools::detailed)',
-      'navkit.py, navregress, navsample_offline, sample_all; tests 4', 'NK5',
-      'the choice is Rust (O5); left: --score (evaluation only) and the library calls of build_inputs'),
+    R(f'{NAV}/tools/detailed.py', TOOL, 'twin', 'bfbc2 detailed (bc2-cli navtools::detailed); bc2_navbuild::inputs',
+      'navkit.py, navregress, navsample_offline, sample_all; tests 4', 'PX4',
+      'the command line is Rust (the choice O5, --score PX1); choose / flagged_sectors / stacked_columns stay for '
+      "navkit.py's and navregress's library callers and the tests"),
     R(f'{NAV}/tools/hkpack.py', TOOL, 'twin', 'bc2_formats::havok packfile (hkpack_open); bfbc2 hkpack',
       'levelobjects, navsample_offline, collision; tests 4; OPFOR research 2', 'proposed: PR1b-2',
       "F4's read_value_reference / read_object_reference kept by ruling; Packfile keeps Python dicts"),
@@ -112,9 +113,6 @@ TABLE: tuple[Row, ...] = (
     R(f'{NAV}/tools/hpdtool.py', TOOL, 'twin', 'bc2_formats::hpd; bfbc2 hpdtool',
       '22 suite modules (navkit, NavKit tools, navdata); tests 16; OPFOR 1', 'NK5',
       'parse has no Python left (RT3); write_reference stays while the build hands it objects the core refuses'),
-    R(f'{NAV}/tools/hpdview.py', TOOL, 'live', '',
-      'none (bfbc2 hpdview checks arguments, then hands off)', 'proposed: PR1c (delete)',
-      "matplotlib drawing of one sector; the editor's navmesh view shows the same; nothing calls it"),
     R(f'{NAV}/tools/kymesh.py', LIB, 'twin', 'bc2_navbuild / bc2_formats kymesh (kymesh_parse, write)',
       'navkit.py, navdetail, hpdtool, detailed, hpdcheck; tests 10', 'NK5',
       'parse_mesh_reference kept "for good" as the format reference (E3o); write_mesh_reference for refused objects'),
@@ -124,8 +122,10 @@ TABLE: tuple[Row, ...] = (
     R(f'{NAV}/tools/levelobjects.py', TOOL, 'twin', 'bfbc2 levelobjects; bc2_scene::collision (navkit_level_scan)',
       'navkit.py, navregress, navsample_offline, navwalk, ladders; tests 5', 'NK5',
       'the command line and the scan are Rust; the Python walk stays as fallback where the core refuses'),
-    R(f'{NAV}/tools/navboundary.py', TOOL, 'live', '', 'tests 3', 'proposed: NKG1',
-      "a cell-by-cell boundary diagnostic against DICE's path data; no Rust measure does it"),
+    R(f'{NAV}/tools/navboundary.py', TOOL, 'twin', 'bfbc2 navboundary (bc2-cli navtools::navboundary); '
+      'bc2_navbuild::boundary', 'tests 3', 'PX4',
+      "PX1: the command line is Rust - the CSVs, summary.json and printed lines the Python's byte for byte, the "
+      "maps raster PNGs; diagnose() stays for its tests"),
     R(f'{NAV}/tools/navcompare.py', TOOL, 'twin', 'bfbc2 navcompare (bc2-cli navkit::navcompare)',
       'navkit.py, navparity; tests 3', 'NK5', 'the command line is Rust; compare() is a library of navparity'),
     R(f'{NAV}/tools/navdetail.py', LIB, 'ported', 'bc2_navbuild::detail (navkit_detail_features)',
@@ -149,15 +149,21 @@ TABLE: tuple[Row, ...] = (
     R(f'{NAV}/tools/navnative.py', SHIM, 'ported', 'bc2_native (the E4e functions)',
       'levelobjects, navdf, navdiff, navdomains, navsample_offline, navvehicle, ordercheck; tests 2',
       'PR1b-2', "the switch between E4e's Rust and their Python references; goes with them (one backend registry)"),
-    R(f'{NAV}/tools/navparity.py', TOOL, 'partly', 'bfbc2 navparity (bc2-cli navtools::navparity)',
-      '17 suite modules (navregress, harness, NavKit tools); tests 5', 'NK5',
-      'Rust answers argument errors and "no reference run"; left: run (the measures over many levels)'),
-    R(f'{NAV}/tools/navregress.py', TOOL, 'live', 'bfbc2 navregress (arguments only)',
-      'navkit.py, navboundary, navdf, navsample_offline, navvehicle, harness; tests 9', 'NK5',
-      'the regression builds call navwalk.build (Rust since NK5); left: the run, its inputs and measures in Python'),
-    R(f'{NAV}/tools/navsample.py', TOOL, 'partly', 'bc2_navbuild navsample (navkit_navsample_parse, _v3)',
-      'navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8', 'NK4',
-      'load is Rust (versions 1-3; version 3 streamed, NK4); left: flood / compare and the info / compare command line'),
+    R(f'{NAV}/tools/navparity.py', TOOL, 'twin', 'bfbc2 navparity (bc2-cli navtools::navparity); '
+      'bc2_navbuild::navparity (navkit_parity_row)',
+      '17 suite modules (navregress, harness, NavKit tools); tests 5', 'PY1',
+      'OR16: run and show are Rust, and run_level (navregress, the harness, navsample_offline) takes its row from '
+      'the core - every measure, 15 of 15 regression levels identical; the Python measures stay as the reference '
+      '(where the core refuses a file) and islands() for navvehicle'),
+    R(f'{NAV}/tools/navregress.py', TOOL, 'twin', 'bfbc2 navregress (bc2-cli navtools::navregress); '
+      'bc2_navbuild::inputs (regress_inputs), build, navparity',
+      'navkit.py, navboundary, navdf, navsample_offline, navvehicle, harness; tests 9', 'PX4',
+      'PX1: the run is Rust (inputs, build_level, structure, the parity row, estimates, compare, the saved runs; '
+      '--help answered); its functions stay for the Python callers (navkit.build_inputs, the harness) and the tests'),
+    R(f'{NAV}/tools/navsample.py', TOOL, 'twin', 'bfbc2 navsample (bc2-cli navtools::navsample); bc2_navbuild '
+      'navsample (navkit_navsample_parse, _v3), samplecheck',
+      'navkit.py, navwalk, detailed, navparity, navsample_offline, navvehicle; tests 8', 'PX4',
+      'load is Rust (NK4); PX1: info / compare (reference_cells, flood) are Rust; the library stays for its callers'),
     R(f'{NAV}/tools/navsample_offline.py', TOOL, 'partly',
       'bc2_navbuild sampler / offline / hulls (navkit_offline_sample, navkit_offline_sample_level); bfbc2 navkit '
       'sample --offline', 'tests 6', 'proposed: NKS-deep C-rest',
@@ -172,10 +178,14 @@ TABLE: tuple[Row, ...] = (
       'navkit.py, navregress, navsample_offline, navislands, navvehicle, navwater_mesh, level; tests 12', 'NK5',
       "walkable, coarse and the rules are Rust (NK4); build / water_tops / outside_bounds / deep_water are thin calls "
       "of the Rust build (NK5-rest: navbuild.py's); left: score's command line"),
-    R(f'{NAV}/tools/navwater.py', TOOL, 'live', '', 'navwater_mesh; tests 1', 'proposed: NKG1',
-      "water depth against DICE's coverage (a measure); navwalk.water_tops is Rust since NK4 (bc2_navbuild::walk)"),
-    R(f'{NAV}/tools/navwater_mesh.py', TOOL, 'live', '', 'navdomains; tests 4', 'proposed: NK5 (or A3)',
-      "boats' navigation side file (prototype); its water heights through navwalk.water_tops (Rust, NK4)"),
+    R(f'{NAV}/tools/navwater.py', TOOL, 'twin', 'bfbc2 navwater (bc2-cli navtools::navwater); '
+      'bc2_navbuild::waterdepth', 'navwater_mesh; tests 1', 'PX4',
+      "PX1: water depth against DICE's coverage in Rust, its lines and JSON the Python's; the functions stay for "
+      "navwater_mesh's Python and the test"),
+    R(f'{NAV}/tools/navwater_mesh.py', TOOL, 'twin', 'bfbc2 navwater_mesh (bc2-cli navtools::navwater_mesh); '
+      'bc2_navbuild::watermesh', 'navdomains; tests 4', 'PX4 (A3 replaces the prototype)',
+      "PX1: ported as it is - the side file's values, the report and the lines the Python's (the grids' zlib "
+      "streams flate2's, the picture a raster); the module stays for navdomains and its tests"),
     R(f'{NAV}/tools/ordercheck.py', TOOL, 'twin', 'bfbc2 ordercheck (bc2-cli navkit::ordercheck)',
       'navkit.py, navcompare, navparity, harness, levelinfo, stockmp config; tests 2', 'NK5',
       'the command line is Rust; its order_points / PathData are libraries of NavKit and the harness'),
@@ -219,21 +229,23 @@ TABLE: tuple[Row, ...] = (
       'Rust answers BFBC2Game.exe; the Python handles other executables (capstone) and is the hand-off'),
     R(f'{HARN}/crash-reader/harnesscore.py', SHIM, 'ported', 'bc2_harness through bc2_native',
       'crashreaderlib, ingame, checks; tests 1', 'PR1b-2', "the harness's native loader (one backend registry)"),
-    R(f'{HARN}/harness.py', TOOL, 'partly', 'bfbc2 harness (bc2-cli harness: cli, runs)',
-      'tests 5', 'PR1b-2, Tests in Rust', 'Rust answers everything but run (NumPy draws, NavKit builds)'),
-    R(f'{HARN}/testharness/__init__.py', LIB, 'partly', '', 'harness.py; tests 3', 'PR1b-2',
+    R(f'{HARN}/harness.py', TOOL, 'twin', 'bfbc2 harness (bc2-cli harness: cli, runs, hrun)',
+      'tests 5', 'PX4', 'PX1: run is Rust too (hrun: NumPy draws by value, the tests, the level checks); the Python '
+      'stays the reference a run the Rust refuses is handed to, and its tests call it'),
+    R(f'{HARN}/testharness/__init__.py', LIB, 'twin', '', 'harness.py; tests 3', 'PX4',
       "the package of the harness's library (its modules' rows below)"),
-    R(f'{HARN}/testharness/checks.py', LIB, 'partly', 'bc2_harness::graph (pair bits, cell index)',
-      'harness.py; tests 3', 'PR1b-2', 'reachability pair bits and the ground cell index in Rust; the test kinds Python'),
-    R(f'{HARN}/testharness/classify.py', LIB, 'live', '', 'harness.py, checks, levelinfo; tests 2', 'PR1b-2',
-      'which level points are infantry points'),
+    R(f'{HARN}/testharness/checks.py', LIB, 'twin', 'bc2-cli harness::checks; bc2_harness::graph',
+      'harness.py; tests 3', 'PX4', 'PX1: every test kind in Rust (harness::checks, nprand for the seeded draws); '
+      'the Python is the run hand-off and the tests\' library'),
+    R(f'{HARN}/testharness/classify.py', LIB, 'twin', 'bc2-cli harness::levelinfo (Ground, classes)',
+      'harness.py, checks, levelinfo; tests 2', 'PX4', 'PX1: which level points are infantry points, in Rust'),
     R(f'{HARN}/testharness/ingame.py', LIB, 'twin', 'bc2_harness (opfor.log sessions)',
       'harness.py, checks, levelchecks, runs; tests 2', 'PR1b-2',
       'sessions in Rust (E4f); sessions_reference kept (a faster Python algorithm, RT1)'),
-    R(f'{HARN}/testharness/levelchecks.py', LIB, 'live', '', 'harness.py; tests 2', 'PR1b-2',
-      "a level's AI-readiness checks from files"),
-    R(f'{HARN}/testharness/levelinfo.py', LIB, 'live', '', 'harness.py; tests 3', 'PR1b-2',
-      'what the harness reads about a level (points, AI layer, load set)'),
+    R(f'{HARN}/testharness/levelchecks.py', LIB, 'twin', 'bc2-cli harness::checks (level_checks)',
+      'harness.py; tests 2', 'PX4', "PX1: a level's AI-readiness checks from files, in Rust"),
+    R(f'{HARN}/testharness/levelinfo.py', LIB, 'twin', 'bc2-cli harness::levelinfo', 'harness.py; tests 3', 'PX4',
+      'PX1: what the harness reads about a level (points, AI layer, load set), in Rust'),
     R(f'{HARN}/testharness/runs.py', LIB, 'twin', 'bc2-cli harness::runs', 'harness.py; tests 2', 'PR1b-2',
       "saved runs and their comparison; bfbc2 harness show / compare / list answer in Rust"),
     T(f'{HARN}/crash-reader/tests/test_crash_native.py'),
@@ -253,10 +265,11 @@ TABLE: tuple[Row, ...] = (
       'dbxport; tests 8; OPFOR 8', 'proposed: OPFOR in Rust stage 2',
       "the pass is Rust (F2b), the cache Rust's own file (PR1b-1e: the pickle retired); left: the Catalogue class "
       "OPFOR's WW2 modules and dbxport's Python ask, and build_reference (the reference)"),
-    R(f'{IMP}/dbxparitylib.py', LIB, 'live', 'bc2-cli bf1943 dbxparity (instances, the fair pools: the same rules)',
-      'tests 1 (test_dbxport_fair); rust/bench_bf1943; OPFOR 1 (qa_checks)', 'proposed: OPFOR in Rust stage 2',
-      "the library half of the retired dbxparity.py (PR1b-1d: bfbc2 dbxparity answers alone): instances "
-      "flattened field by field, the fair pools and catalogue"),
+    R(f'{IMP}/dbxparitylib.py', LIB, 'partly', 'bc2_convert::dbxparity (dbxparity_instances); bc2-cli bf1943 '
+      'dbxparity (the fair pools: the same rules)',
+      'tests 1 (test_dbxport_fair); rust/bench_bf1943; OPFOR 1 (qa_checks)', 'PX2',
+      "PX1: instances is a thin caller of the Rust core (its Python flatten retired); left: the fair pools and "
+      "catalogue (FAIR_POOLS, family, fair_pool, fair_catalogue) the fair-port test and bench_bf1943 import"),
     R(f'{IMP}/dbxport.py', LIB, 'twin', 'bc2_convert::dbxport (port, rules)',
       'effectport; tests 9; OPFOR 10', 'PR1b-1c',
       'the partition port is Rust (E4d); port_python kept as reference and fallback'),
@@ -558,7 +571,7 @@ TABLE: tuple[Row, ...] = (
     R('core/bfbc2core/native.py', LIB, 'live', 'bc2-cli pyproc (RETIRED list mirrored)',
       '63 suite modules, CI workflows; tests 53; OPFOR 11', 'PR1b-2 (one registry), then the last Python',
       'finds and loads bc2_native, its fingerprint, the backend registry, RETIRED_CLI'),
-    R('core/bfbc2core/navdata.py', LIB, 'ported', 'bc2_navbuild parity / bc2-editor navdata',
+    R('core/bfbc2core/navdata.py', LIB, 'ported', 'bc2_navbuild parity / navdata (OR16: moved from bc2-editor)',
       'navboundary, navparity, navwater_mesh, harness, overlay; tests 11', 'NK5',
       'its Python twins retired (E3o); cells and areas from the core'),
     R('core/bfbc2core/navpath.py', LIB, 'ported', 'bc2_navbuild astar / navpath', 'harness checks; tests 6', 'PR1b-2',
@@ -691,6 +704,12 @@ TABLE: tuple[Row, ...] = (
       "checkouts pinned at bda5b8d or earlier: they need navbuild.py)"),
     R('rust/parity_nk5_build.py', BENCH, 'stays', '', 'by hand', 'stays',
       "round NK5's parity: whole regression builds, old against new (files, log lines, time and peak memory)"),
+    R('rust/parity_navregress.py', BENCH, 'stays', '', 'by hand', 'stays',
+      "round PX1's parity: navregress.py's run against bfbc2.exe navregress (path data, printed lines, saved run)"),
+    R('rust/parity_dbxparity_instances.py', BENCH, 'stays', '', 'by hand', 'stays',
+      "round PX1's parity: the retired Python flatten of dbxparitylib.instances against bc2_native's"),
+    R('rust/parity_navparity_rows.py', BENCH, 'stays', '', 'by hand', 'stays',
+      "round OR16's parity: navparity's rows from the core against the Python measures, and bfbc2.exe's saved run"),
     R('rust/parity_menuart.py', BENCH, 'stays', '', 'by hand', 'stays',
       "round OR5's picture operations (bc2_menu::pil / modeart) against Pillow, numpy and OPFOR's retired onslaught_art"),
     R('rust/parity_menu_movies.py', BENCH, 'stays', '', 'by hand', 'stays',

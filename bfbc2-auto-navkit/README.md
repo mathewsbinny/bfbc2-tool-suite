@@ -11,15 +11,17 @@ sampling": `bfbc2 navkit sample <level> --offline`, the Rust core's sampler sinc
 **To use it, start with [QUICKSTART.md](QUICKSTART.md).** Double-click `navkitGUI.pyw` for the window, or
 run `python navkit.py` from a command prompt.
 
-**Today (suite 0.37.0):** NavKit needs the suite's Rust core: its generator (walkability rules, areas, tracing, route
+**Today (suite 0.37.0+):** NavKit needs the suite's Rust core: its generator (walkability rules, areas, tracing, route
 graphs, the writer) runs only in Rust (rounds E1d, R1, NK1-NK5-rest; `navbuild.py` retired), the tools around the
 build (round E4e) with their Python as the fallback (`tools\navnative.py`, `BFBC2_NAVTOOLS_PYTHON=1`).
 `bin\bfbc2.exe navkit ...` answers in Rust `levels`, `prepare`, `status`, `build`, `all`, `apply`, `check`, `compare`,
 `install`, `restore` and `sample --offline`; only the in-game `sample` (it starts the game) is handed to `navkit.py`.
 `bin\bfbc2.exe <tool> ...` is each tool's command line (`hpdtool`, `hkpack`, `levelobjects`, `ladders`, `ordercheck`,
-`navcompare`, `hpdcheck`, `hpdview`, `detailed`, `navparity`, `navregress`, `sample_all`, `graphstats`; rounds O2 -
-O5); for `navparity run`, `navregress`, `sample_all` and `hpdview` it checks the arguments and hands the run to the
-Python (round OR16 moves navparity's level row to Rust). Python left: `PYTHON_STATUS.md`; retired tools: `RETIRED.md`.
+`navcompare`, `hpdcheck`, `detailed`, `navparity`, `navregress`, `navsample`, `navboundary`, `navwater`,
+`navwater_mesh`, `sample_all`, `graphstats`; rounds O2 - O5, PX1: the regression run, `navparity run`, and the
+diagnostics are Rust, their maps raster PNGs); only `sample_all` hands the run to Python. `tools\hpdview.py` and
+`bfbc2 hpdview` were deleted in round PX1 (the editor's navmesh view draws a sector). Python left: `PYTHON_STATUS.md`;
+retired tools: `RETIRED.md`.
 
 ## Why
 
@@ -55,7 +57,6 @@ research\            KYNAPSE_SPEC.md (the research record; the rules: the suite'
 tools\               NavKit tools (Python 3.12+, numpy / matplotlib, the suite's Rust core)
   hpdtool.py         pathdata.hpd: info / sector / roundtrip / coverage / meshtrip
   kymesh.py          per-sector runtime mesh: parse_mesh / write_mesh (byte-exact)
-  hpdview.py         render a sector to PNG (outlines, portals, graph)
   navsample.py       read in-game collision samples; compare with a pathdata.hpd
   hkpack.py          Havok 5.5 binary packfile reader (the level's *_Havok.res collision assets)
   levelobjects.py    object placements, pathfinding flags, forbidden-object triangles of a level

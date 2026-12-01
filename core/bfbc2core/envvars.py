@@ -130,6 +130,8 @@ VARIABLES: dict[str, tuple[str, str]] = {
     'BFBC2_O5_REF': ('test', 'the reference checkout of the O5 parity tests'),
     'BFBC2_O5_LEVELS': ('test', "the levels O5's stock-MP builds run on"),
     'BFBC2_O5_STANDIN': ('test', "the stand-in OPFOR folder of O5's stock-MP builds"),
+    'BFBC2_NAVKIT_CLOCK': ('test', "Y,M,D,h,m,s: bfbc2 navregress's sector build clock fixed (parity runs against "
+                                   "the Python)"),
     'BFBC2_PACK_TEST_WORKERS': ('test', "the FBRB packer test's processes"),
     'BFBC2_UNPACK_TEST_MIN_MB': ('test', "the FBRB unpack test's smallest payload"),
     'BFBC2_UNPACK_TEST_MAX_MB': ('test', "the FBRB unpack test's largest payload"),

@@ -453,7 +453,9 @@ mod bc2_native {
     use super::fbrbtool::{fbrbtool_gunzip, fbrbtool_run, fbrbtool_run_many};
 
     #[pymodule_export]
-    use super::bf1943::{bf1943_check, bf1943_read, bf1943_reader, bf1943_restarts, bf1943_restarts_clear};
+    use super::bf1943::{
+        bf1943_check, bf1943_read, bf1943_reader, bf1943_restarts, bf1943_restarts_clear, dbxparity_instances,
+    };
 
     #[pymodule_export]
     use super::writers::{dbx_write, fbrb_pack, fbrb_pack_many, fbrb_unpack, zlib_deflate};
@@ -725,7 +727,7 @@ mod bc2_native {
     #[pymodule_export]
     use super::navtools::{
         DomainGraph, OrderAreas, navkit_df, navkit_diff, navkit_domain_graph, navkit_level_scan,
-        navkit_obstacle_distance, navkit_order_areas, navkit_terrain_blocks,
+        navkit_obstacle_distance, navkit_order_areas, navkit_parity_row, navkit_terrain_blocks,
     };
 
     /// The crate version, to tell builds apart.

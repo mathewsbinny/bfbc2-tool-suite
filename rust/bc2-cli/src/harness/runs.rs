@@ -40,7 +40,7 @@ pub fn label(status: &Value) -> String {
 
 /// navregress's HIGHER / LOWER (runs.py takes them from it). Since round NKS-deep D the old exact-match measures
 /// (`nodes_same`, `edges_same`, `costs`) are navregress's INFO, never failing: here they are counts.
-const PARITY_HIGHER: [&str; 19] = [
+pub const PARITY_HIGHER: [&str; 19] = [
     "ground",
     "areas_same",
     "portals",
@@ -61,8 +61,8 @@ const PARITY_HIGHER: [&str; 19] = [
     "df_f_precision",
     "df_f_recall",
 ];
-const PARITY_LOWER: [&str; 3] = ["extra_ground", "over_connection", "sectors_missing"];
-const PARITY_TOL: f64 = 0.05;
+pub const PARITY_LOWER: [&str; 3] = ["extra_ground", "over_connection", "sectors_missing"];
+pub const PARITY_TOL: f64 = 0.05;
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Dir {

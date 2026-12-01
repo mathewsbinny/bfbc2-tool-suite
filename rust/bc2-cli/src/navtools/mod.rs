@@ -1,5 +1,5 @@
 //! Round O4's `navtools` group: NavKit's other tool command lines (`bfbc2-auto-navkit\tools\`: graphstats, hpdcheck,
-//! hpdview, detailed, navparity, navregress, `sample_all`). Each answers as its Python command line does where the Rust
+//! detailed, navparity, navregress, `sample_all`; round PX1: navsample, navboundary, navwater, navwater_mesh). Each answers as its Python command line does where the Rust
 //! core gives Python's exact answer, and hands the command line to the Python where it does not (matplotlib's
 //! pictures, NavKit's builds and measures, the game launches of sampling).
 
@@ -8,9 +8,13 @@ use crate::pyproc::Tool;
 pub(crate) mod detailed;
 mod graphstats;
 mod hpdcheck;
-mod hpdview;
+mod navboundary;
 mod navparity;
+mod navplot;
 mod navregress;
+mod navsample;
+mod navwater;
+mod navwater_mesh;
 #[allow(dead_code)]
 pub mod pycommon;
 mod sample_all;
@@ -30,12 +34,6 @@ pub const TOOLS: &[Tool] = &[
         run: hpdcheck::run,
     },
     Tool {
-        name: "hpdview",
-        script: "bfbc2-auto-navkit\\tools\\hpdview.py",
-        log: Some("hpdview"),
-        run: hpdview::run,
-    },
-    Tool {
         name: "detailed",
         script: "bfbc2-auto-navkit\\tools\\detailed.py",
         log: None,
@@ -52,6 +50,30 @@ pub const TOOLS: &[Tool] = &[
         script: "bfbc2-auto-navkit\\tools\\navregress.py",
         log: Some("navregress"),
         run: navregress::run,
+    },
+    Tool {
+        name: "navboundary",
+        script: "bfbc2-auto-navkit\\tools\\navboundary.py",
+        log: Some("navboundary"),
+        run: navboundary::run,
+    },
+    Tool {
+        name: "navsample",
+        script: "bfbc2-auto-navkit\\tools\\navsample.py",
+        log: Some("navsample"),
+        run: navsample::run,
+    },
+    Tool {
+        name: "navwater",
+        script: "bfbc2-auto-navkit\\tools\\navwater.py",
+        log: Some("navwater"),
+        run: navwater::run,
+    },
+    Tool {
+        name: "navwater_mesh",
+        script: "bfbc2-auto-navkit\\tools\\navwater_mesh.py",
+        log: Some("navwater_mesh"),
+        run: navwater_mesh::run,
     },
     Tool {
         name: "sample_all",
