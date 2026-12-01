@@ -40,14 +40,14 @@ repository = "https://github.com/mathewsbinny/bfbc2-tool-suite"
 
 # Exact versions: a format reader's output must not change under a dependency update nobody chose.
 [workspace.dependencies]
-frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
-xenolith-ledger = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
-x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
-x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
-x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
-x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0", default-features = false }
-x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
-x360-xma = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.2.0" }
+frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+xenolith-ledger = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0", default-features = false }
+x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+x360-xma = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
 bc2-formats = { path = "bc2-formats" }
 bc2-scene = { path = "bc2-scene" }
 # without its xma feature (the LGPL decoder): bc2-cli and bc2-py ask for it (round XM2)
