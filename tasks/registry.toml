@@ -3980,13 +3980,14 @@ source = "ROADMAP Done (Process and specification); TR0 group GM0-GM4"
 id = "gm2"
 code = "GM2"
 title = "Native eras' engine patch set in the host, on GM4's host era table"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "eras"
 tags = ["host"]
 raised = "2026-11-27"
+done = "2026-12-01"
 score = { d = 4, t = 3, h = 6.4 }
-body = "Fixes B10 (parser forces the active era, ERA-OPF-2) and B11 (era numbers); every range digest-checked first; with EP2."
+body = "Implemented GM4 host-owned N-era table and all 20 GM2 native-era patch groups in opfor-host/src/era_table.rs (parser 0x8FF330, setter clamp 0x75FCB0, gate cave 0x75FCC0 with installed-era Vietnam offline flag and ERA-LIC-2 redeem 0x75FE32 untouched, setter.labels 0x75FDA4, ERA-SITE-2 menucfg/hudcfg/tips/icons, ERA-SITE-4 maps.*, ERA-N-2 tracker.bound/writer/seen.*.key, ERA-SITE-3 unlocks/grid/weapons with pre-GM3 BFBC2 fallback). opfor-vfs ModeId::engine_mode now returns native 0..3 with canonical labels (BFBC2/BFBC2Nam/BFBC2143/BFBC2Beach). Verified on i686-pc-windows-msvc (0 warnings) and Gate 1 (234/234 tests pass)."
 scope = "battlefield-opfor phase, after GM1; built on GM4's host era table (ruled by the user, 2026-11-27) (spec engine/eras.md): the engine patch set for native eras in battlefield-opfor's host, exactly as ERA-SITE-1 lists it - the 0x8FF330 detour parsing the level's tag (`BC2` 0, `VIETNAM` 1, `PACIFIC` 2, `BC1` 3; ERA-NAT-3, replacing today's active-era return), the setter clamp and the sign-in gate cave (era 1 byte-identical, eras 2 / 3 no sign-in; the `[patches] vietnam` opt-in as an era-1 flag: ERA-NAT-4), the label thunk (`BFBC2143` / `BFBC2Beach`: ERA-NAT-5), the four name tables (menu config, HUD config, tips, icon set: ERA-SITE-2), the per-era `UISharedConfigAsset` getters at the unlock / grid / weapon slot reads with host-built era weapon maps (ERA-SITE-3), the tag thunks (`maps`: ERA-SITE-4; `search` left unpatched, ERA-N-13); built on a host era table (spec engine/eras_n.md, round GM4: ERA-N-8 / ERA-N-9) so a further era is a table row plus data, with `setter.labels`, the menu tracker's page bound / writer / page caves (era k >= 2 on page k + 2, page 3 is the Store: ERA-N-2) and, for a tag of neither 3 nor 7 characters, `maps.builder` (ERA-N-5); first trace 0x9381F0's Vietnam map keys (the tracker's writer is 0x9573F0, found by GM4); every range checked against spec/probes/gamemodes.py's digests before writing and none touching ERA-LIC-2's kept ranges; battlefield-opfor's `ModeId` values, menu codes, BFBC1 tag and label moved to ERA-NAT-1 (ERA-RISK-4); in-game proof (eras.md's pending playtests) when tests resume"
 source = "TR0; ROADMAP Queued GM2"
 
@@ -3994,13 +3995,14 @@ source = "TR0; ROADMAP Queued GM2"
 id = "gm3"
 code = "GM3"
 title = "Each era's complete data set, registered"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "eras"
 tags = ["pacific", "menus", "persistence"]
 raised = "2026-11-27"
+done = "2026-12-01"
 score = { d = 4, t = 4, h = 16.0 }
-body = "Mode partitions, menu / HUD config, tips, icons, shared-config clone, award / stats categories; WW2 level descriptions drop nam (ERA-LIC-3); fixes B13."
+body = "Pure-Rust opfor-cli gm3-data [--check] (wired into install.rs sync-cache) registers dedicated per-era menuConfig, hudConfig, GameTips, minimap icon sets (icons_pacific0/icons_pacific_data, icons_bc10/icons_bc1_data), and UISharedConfigAsset clones (Menu/pacific_shared_config, Menu/bc1_shared_config) with deterministic GUID remapping, and scrubs ERA-LIC-3 Licenses/KickIfLicenseMissing across all 19 console level descriptions (10 bundles updated, 36/36 assets ok, 12 licenses cleaned). ModeSpec and opfor-host era_table.rs now point at the dedicated GM3 names; Gate 1 passes (236/236 tests, i686 0 warnings)."
 scope = "battlefield-opfor phase, with GM2: each era's complete data set as ERA-SITE-2 / ERA-SITE-3 name it - game-mode partitions with the era's HUD root, loading movies, `<era>_menuConfig` (main menu bundle), `<era>_hudConfig`, `Menu/GameTips/<era>_GameTips`, the `icons_<era>0` / `icons_<era>_data` icon set, `Menu/<era>_shared_config` (a full UISharedConfigAsset clone with the era's tree and weapons in the Vietnam-position slots), award / stats categories, the `_PW` / `_BC1` suffix strings and `*_ANY` pictures - registered as the engine expects (package.mft, bundleManifest, startup bundle); the era's level descriptions with their own tag and no licence (ERA-LIC-3: the WW2 levels drop `nam`); table entries keep their borrowed default until the data is registered (ERA-RISK-1); the menus through UI0 - UI7 on ERA-UI-3's contract (`extern.gameMod` 0 - 3, `changeGameMod` 2 / 3, main_nav's `BFBC2143` / `BFBC2Beach` frames, every load-time `== 1` test)"
 source = "TR0; ROADMAP Queued GM3"
 
