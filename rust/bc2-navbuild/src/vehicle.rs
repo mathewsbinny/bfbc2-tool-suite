@@ -127,9 +127,80 @@ pub fn obstacle_distance(
     Some(out)
 }
 
+/// `WW2-GND1`: BF1943 ground-vehicle navigation profile (from `vehicleclasses1943` blueprints)
+/// for Kynapse `VehicleData` worlds driven by DICE's `NTGround` Car/Tank driver.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Ww2VehicleClass {
+    /// Class name (`"jeep"` for Willys / Kurogane, `"tank"` for Sherman / Chi-Ha).
+    pub name: &'static str,
+    /// Clearance radius (m).
+    pub radius_m: f64,
+    /// Maximum traversable slope (degrees).
+    pub slope_max_deg: f64,
+    /// Maximum fordable water depth (m; `Vehicles` `WaterLevelAdjustment` is 1.6 m).
+    pub max_water_depth_m: f64,
+    /// Step climb limit (m; `Vehicles` `StepMax` is 0.4 m).
+    pub step_max_m: f64,
+}
+
+impl Ww2VehicleClass {
+    /// Returns the BF1943 ground-vehicle profile (`"jeep"` / `"willys"` / `"kurogane"`, `"tank"` / `"sherman"` / `"chiha"`).
+    #[must_use]
+    pub fn by_name(name: &str) -> Option<Self> {
+        match name.to_ascii_lowercase().as_str() {
+            "jeep" | "willys" | "kurogane" => Some(Self {
+                name: "jeep",
+                radius_m: 1.5,
+                slope_max_deg: 28.0,
+                max_water_depth_m: 1.2,
+                step_max_m: 0.4,
+            }),
+            "tank" | "sherman" | "chiha" | "chi-ha" => Some(Self {
+                name: "tank",
+                radius_m: 1.8,
+                slope_max_deg: 32.0,
+                max_water_depth_m: 1.6,
+                step_max_m: 0.4,
+            }),
+            _ => None,
+        }
+    }
+}
+
+/// Formats a Frostbite 1.5 `GameSharedResources.PathdataSectorOffsets` XML partition for
+/// `Levels/<level>/Precomputed/<layer>/SectorOffsets` (`layer` = `"Infantry"` or `"Vehicle"`).
+#[must_use]
+pub fn sector_offsets_xml(level: &str, layer: &str, xoff: i64, zoff: i64, part_guid: &str, inst_guid: &str) -> String {
+    format!(
+        "<?xml version=\"1.0\"?>\n\
+         <partition guid=\"{part_guid}\" primaryInstance=\"{inst_guid}\" exportMode=\"All\">\n\
+         \t<instance guid=\"{inst_guid}\" type=\"GameSharedResources.PathdataSectorOffsets\" id=\"SectorOffsets\">\n\
+         \t\t<field name=\"Name\">Levels/{level}/Precomputed/{layer}/SectorOffsets</field>\n\
+         \t\t<field name=\"MemoryReportGroup\">MemoryReportGroup_default</field>\n\
+         \t\t<field name=\"XOffset\">{xoff}</field>\n\
+         \t\t<field name=\"ZOffset\">{zoff}</field>\n\
+         \t</instance>\n\
+         </partition>\n"
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ww2_vehicle_classes_and_sector_offsets_xml() {
+        let jeep = Ww2VehicleClass::by_name("willys").expect("willys");
+        assert_eq!((jeep.name, jeep.radius_m, jeep.max_water_depth_m), ("jeep", 1.5, 1.2));
+        let tank = Ww2VehicleClass::by_name("sherman").expect("sherman");
+        assert_eq!((tank.name, tank.radius_m, tank.max_water_depth_m), ("tank", 1.8, 1.6));
+        assert!(Ww2VehicleClass::by_name("zero").is_none());
+
+        let xml = sector_offsets_xml("wake_island_s", "Vehicle", -12, -12, "P-GUID", "I-GUID");
+        assert!(xml.contains("Levels/wake_island_s/Precomputed/Vehicle/SectorOffsets"));
+        assert!(xml.contains("<field name=\"XOffset\">-12</field>"));
+        assert!(xml.contains("<field name=\"ZOffset\">-12</field>"));
+    }
 
     #[test]
     fn nearest_obstacle_in_reach() {

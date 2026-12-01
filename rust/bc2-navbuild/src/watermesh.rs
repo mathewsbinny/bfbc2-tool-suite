@@ -89,6 +89,14 @@ pub struct Profile {
 #[must_use]
 pub fn profile(name: &str) -> Option<Profile> {
     match name {
+        "lcvp" => Some(Profile {
+            name: "lcvp",
+            radius: 2.5,
+            draft: 0.9,
+            height: 2.0,
+            speed: 11.0,
+            reach: 5.5,
+        }),
         "pbl" => Some(Profile {
             name: "pbl",
             radius: 3.5,
