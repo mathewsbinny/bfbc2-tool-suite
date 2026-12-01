@@ -589,12 +589,22 @@ REQUIRED = {'Entity.ReferenceObjectData': 'ReferencedObject'}
 # such class - its executable has no LandingGear string - and no gear input; DICE's prologue planes have a plain
 # PlayerEntryComponentData there). Applied before anything is left out.
 TYPE_AS = {'GameSharedResources.LandingGearEntryComponentData': 'GameSharedResources.PlayerEntryComponentData'}
-# BF1943 types BFBC2's executable has no class for (2026-10-31): dropped by port(drop_types=NOT_IN_BFBC2); with a
-# catalogue, drop_untemplated finds them (and any other) by the executable's type names
+# BF1943 types BFBC2's stock executable has no class for (2026-10-31): dropped by port(drop_types=NOT_IN_BFBC2);
+# with a catalogue, drop_untemplated finds them (and any other) by the executable's type names
 NOT_IN_BFBC2 = {'GameSharedResources.AirRaidEffectsData', 'GameSharedResources.TeamVehicleProjectileEntityData',
                 'GameSharedResources.CarHornComponentData', 'GameSharedResources.ScorePartComponentData',
                 # the planes' HUD tracker (their pilot seat's HudData): no such class in BFBC2 (2026-11-08)
                 'GameSharedResources.HudVehicleTrackerData'}
+# CV11a/CV11b: BF1943-only runtime classes registered into Frostbite 1.5's reflection table by opfor-host
+# (crates/opfor-host/src/airraid.rs); targeting OPFOR uses drop_types=NOT_IN_OPFOR so they stay intact.
+OPFOR_HOST_REGISTERED_BF1943_TYPES = {
+    'GameSharedResources.AirRaidEffectsData',
+    'GameSharedResources.TeamVehicleProjectileEntityData',
+    'GameSharedResources.ScorePartComponentData',
+    'GameSharedResources.CarHornComponentData',
+    'GameSharedResources.HudVehicleTrackerData',
+}
+NOT_IN_OPFOR = NOT_IN_BFBC2 - OPFOR_HOST_REGISTERED_BF1943_TYPES
 
 # Field values BF1943 writes otherwise than BFBC2. Input actions: BF1943 spells the EntryInputAction enum EIA... /
 # EIUndefined, BFBC2 Eia... / EiaUndefined - the engine resolves enums by name, so BF1943's spellings named nothing
