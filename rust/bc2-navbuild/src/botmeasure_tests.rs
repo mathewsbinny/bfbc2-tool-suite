@@ -9,7 +9,9 @@
 use super::*;
 
 fn loaded(cut: bool) -> NavData {
-    let dir = std::env::temp_dir().join(format!("bc2-botmeasure-{}-{cut}", std::process::id()));
+    static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let seq = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let dir = std::env::temp_dir().join(format!("bc2-botmeasure-{}-{seq}-{cut}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let p = dir.join("pathdata.hpd");
     std::fs::write(&p, synthetic::pathdata(cut).unwrap()).unwrap();
@@ -531,4 +533,86 @@ fn baseline_with_build_records() {
     // and it is written back as read
     let again: Results = serde_json::from_str(&serde_json::to_string(&base).unwrap()).unwrap();
     assert_eq!(again, base);
+}
+
+// spec: KYRT-NODE-1, NAV-JOINGAP
+#[test]
+fn mesh_join_ignores_closer_portal_less_pocket() {
+    use crate::navdata::{GRID, Island, MeshJoinIndex, NavArea, NavData, Y_OFFSET};
+
+    // Main area 0 at x = 0..4.8 m, z = 0..1.6 m (y = 0), node 0 at (4.0, Y_OFFSET, 0.0)
+    // Portal-less pocket area 1 beside it at x = -1.6 m (y = 0), node 1 at (-1.6, Y_OFFSET, 0.0)
+    // Point stands on main area 0 at (0.0, 0.0, 0.0): pocket node 1 is closer (1.6 m) than main node 0 (4.0 m).
+    let nav = NavData {
+        path: PathBuf::from("synthetic.hpd"),
+        areas: vec![
+            NavArea {
+                sector: 0,
+                index: 0,
+                tile: (0, 0),
+                layer: 0,
+                pitch: GRID,
+                min_y: 0.0,
+                max_y: 1.9,
+                outline: vec![],
+                portals: vec![],
+                borders: vec![],
+                island: 0,
+                cells: 2,
+                ladder: false,
+            },
+            NavArea {
+                sector: 0,
+                index: 1,
+                tile: (0, 0),
+                layer: 0,
+                pitch: GRID,
+                min_y: 0.0,
+                max_y: 1.9,
+                outline: vec![],
+                portals: vec![],
+                borders: vec![],
+                island: 1,
+                cells: 1,
+                ladder: false,
+            },
+        ],
+        cell_ij: vec![[0, 0], [5, 0], [-2, 0]],
+        cell_y: vec![0.0, 0.0, 0.0],
+        cell_area: vec![0, 0, 1],
+        node_pos: vec![[4.0, Y_OFFSET, 0.0], [-1.6, Y_OFFSET, 0.0]],
+        node_sector: vec![0, 0],
+        edges: vec![],
+        edge_cost: vec![],
+        node_island: vec![0, 1],
+        islands: vec![
+            Island {
+                nodes: 1,
+                cells: 2,
+                centre: [2.0, 0.0, 0.0],
+            },
+            Island {
+                nodes: 1,
+                cells: 1,
+                centre: [-1.6, 0.0, 0.0],
+            },
+        ],
+        ladder_edge: vec![],
+    };
+
+    let p = [0.0, 0.0, 0.0];
+    // Legacy Euclidean join picks the closer pocket node (1, dist 1.6 m)
+    let (old_node, old_d) = navdata::join(&nav, p);
+    assert_eq!(old_node, Some(1));
+    assert!((old_d - 1.6).abs() < 1e-9);
+
+    // KYRT-NODE-1 mesh-aware join resolves p onto area 0 and picks main node 0 (dist 4.0 m)
+    let idx = MeshJoinIndex::new(&nav);
+    let (new_node, new_d) = idx.join(&nav, p);
+    assert_eq!(new_node, Some(0));
+    assert!((new_d - 4.0).abs() < 1e-9);
+
+    // Off-mesh point (far from any cell) falls back to legacy join (pocket node 1)
+    let off = [-3.2, 0.0, 0.0];
+    assert_eq!(idx.join(&nav, off).0, Some(1));
 }

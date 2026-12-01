@@ -530,6 +530,187 @@ pub fn join(nav: &NavData, p: [f64; 3]) -> (Option<usize>, f64) {
     }
 }
 
+/// Portal-connected mesh index for [`MeshJoinIndex::join`] (spec: `KYRT-NODE-1`, round `NAV-JOINGAP`).
+///
+/// Locates a point on its walkable area at its height and resolves to the nearest route node within
+/// `JOIN_XZ` / `JOIN_Y` whose area belongs to the same portal-connected mesh component, falling back
+/// to [`join`] when the point does not lie over any walkable cell or no node of its component is in reach.
+#[derive(Debug, Clone)]
+pub struct MeshJoinIndex {
+    area_group: Vec<usize>,
+    cell_map: HashMap<(i64, i64), Vec<(f64, u32)>>,
+    node_group: Vec<Option<usize>>,
+}
+
+impl MeshJoinIndex {
+    /// Builds the portal-connected area groups and cell lookup for `nav`.
+    #[must_use]
+    pub fn new(nav: &NavData) -> Self {
+        let na = nav.areas.len();
+        let mut parent: Vec<usize> = (0..na).collect();
+        let find = |p: &mut [usize], mut a: usize| -> usize {
+            while let Some(&r) = p.get(a) {
+                if r == a {
+                    break;
+                }
+                if let Some(&g) = p.get(r)
+                    && let Some(slot) = p.get_mut(a)
+                {
+                    *slot = g;
+                }
+                a = r;
+            }
+            a
+        };
+        let unite = |p: &mut [usize], a: usize, b: usize| {
+            let (ra, rb) = (find(p, a), find(p, b));
+            if ra != rb
+                && let Some(slot) = p.get_mut(ra)
+            {
+                *slot = rb;
+            }
+        };
+
+        // 1. Intra-sector portals: (sector_id, local_area_index) -> global area index
+        let mut by_sec_idx: HashMap<(u32, usize), usize> = HashMap::with_capacity(na);
+        for (k, a) in nav.areas.iter().enumerate() {
+            by_sec_idx.insert((a.sector, a.index), k);
+        }
+        for (k, a) in nav.areas.iter().enumerate() {
+            for &(_, _, target) in &a.portals {
+                if let Some(&other) = by_sec_idx.get(&(a.sector, target as usize)) {
+                    unite(&mut parent, k, other);
+                }
+            }
+        }
+
+        // 2. Cross-sector border portals: bucket by quantized midpoint (0.25 m grid) and match endpoints within 0.25 m
+        let mut border_buckets: HashMap<(i64, i64, i64), Vec<(usize, [f64; 3], [f64; 3])>> = HashMap::new();
+        for (k, a) in nav.areas.iter().enumerate() {
+            for &(p0, p1) in &a.borders {
+                let mx = 0.5 * (p0[0] + p1[0]);
+                let my = 0.5 * (p0[1] + p1[1]);
+                let mz = 0.5 * (p0[2] + p1[2]);
+                let bk = (
+                    (mx * 4.0).round_ties_even() as i64,
+                    (my * 4.0).round_ties_even() as i64,
+                    (mz * 4.0).round_ties_even() as i64,
+                );
+                let mut matched = Vec::new();
+                for dx in -1..=1 {
+                    for dy in -1..=1 {
+                        for dz in -1..=1 {
+                            if let Some(v) = border_buckets.get(&(bk.0 + dx, bk.1 + dy, bk.2 + dz)) {
+                                for &(ok, q0, q1) in v {
+                                    let same_dir = (p0[0] - q0[0]).hypot(p0[2] - q0[2]) <= 0.25
+                                        && (p0[1] - q0[1]).abs() <= 0.5
+                                        && (p1[0] - q1[0]).hypot(p1[2] - q1[2]) <= 0.25
+                                        && (p1[1] - q1[1]).abs() <= 0.5;
+                                    let rev_dir = (p0[0] - q1[0]).hypot(p0[2] - q1[2]) <= 0.25
+                                        && (p0[1] - q1[1]).abs() <= 0.5
+                                        && (p1[0] - q0[0]).hypot(p1[2] - q0[2]) <= 0.25
+                                        && (p1[1] - q0[1]).abs() <= 0.5;
+                                    if same_dir || rev_dir {
+                                        matched.push(ok);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                for ok in matched {
+                    unite(&mut parent, k, ok);
+                }
+                border_buckets.entry(bk).or_default().push((k, p0, p1));
+            }
+        }
+        let area_group: Vec<usize> = (0..na).map(|k| find(&mut parent, k)).collect();
+
+        // 3. Cell lookup map: (i, j) -> list of (cell_y, area_idx)
+        let mut cell_map: HashMap<(i64, i64), Vec<(f64, u32)>> = HashMap::with_capacity(nav.cell_ij.len());
+        for ((&ij, &y), &a) in nav.cell_ij.iter().zip(&nav.cell_y).zip(&nav.cell_area) {
+            cell_map.entry((ij[0], ij[1])).or_default().push((y, a));
+        }
+
+        let mut index = Self {
+            area_group,
+            cell_map,
+            node_group: Vec::with_capacity(nav.node_pos.len()),
+        };
+        index.node_group = nav
+            .node_pos
+            .iter()
+            .map(|g| {
+                index
+                    .locate_area([g[0], g[1] - Y_OFFSET, g[2]])
+                    .and_then(|a| index.area_group.get(a).copied())
+            })
+            .collect();
+        index
+    }
+
+    /// Locates the walkable area directly under `p` (within 1.5 m vertically and one cell step horizontally).
+    #[must_use]
+    pub fn locate_area(&self, p: [f64; 3]) -> Option<usize> {
+        let ci = (p[0] / GRID).round_ties_even() as i64;
+        let cj = (p[2] / GRID).round_ties_even() as i64;
+        let mut best: Option<(f64, f64, usize)> = None;
+        for di in -1..=1 {
+            for dj in -1..=1 {
+                let Some(entries) = self.cell_map.get(&(ci + di, cj + dj)) else {
+                    continue;
+                };
+                let cx = (ci + di) as f64 * GRID;
+                let cz = (cj + dj) as f64 * GRID;
+                let d_xz = (cx - p[0]).hypot(cz - p[2]);
+                if d_xz > GRID * 1.25 {
+                    continue;
+                }
+                for &(cy, area_idx) in entries {
+                    let d_y = (cy - p[1]).abs();
+                    if d_y > 1.5 {
+                        continue;
+                    }
+                    let score = d_xz + d_y;
+                    if best.is_none_or(|b| score < b.0 || (score == b.0 && d_y < b.1)) {
+                        best = Some((score, d_y, area_idx as usize));
+                    }
+                }
+            }
+        }
+        best.map(|b| b.2)
+    }
+
+    /// `KYRT-NODE-1` mesh-aware join: prefers the nearest route node in `p`'s portal-connected area group,
+    /// falling back to [`join`] when `p` is off-mesh or has no node in its group within `JOIN_XZ`.
+    #[must_use]
+    pub fn join(&self, nav: &NavData, p: [f64; 3]) -> (Option<usize>, f64) {
+        if let Some(group) = self
+            .locate_area(p)
+            .and_then(|a| self.area_group.get(a).copied())
+        {
+            let mut best = (f64::INFINITY, 0usize);
+            let mut found = false;
+            for (k, g) in nav.node_pos.iter().enumerate() {
+                if self.node_group.get(k).copied().flatten() != Some(group) {
+                    continue;
+                }
+                if (g[1] - Y_OFFSET - p[1]).abs() <= JOIN_Y {
+                    let d = (g[0] - p[0]).hypot(g[2] - p[2]);
+                    if !found || d < best.0 {
+                        best = (d, k);
+                        found = true;
+                    }
+                }
+            }
+            if found && best.0 <= JOIN_XZ {
+                return (Some(best.1), best.0);
+            }
+        }
+        join(nav, p)
+    }
+}
+
 /// The norm of a vector as `np.linalg.norm` gives it (numpy's float64 dot: x*x, then fused multiply-adds).
 fn norm3(v: [f64; 3]) -> f64 {
     Norm::Fma.of(v[0], v[1], v[2])

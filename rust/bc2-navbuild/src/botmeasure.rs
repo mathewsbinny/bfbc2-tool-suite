@@ -942,7 +942,8 @@ pub fn measure(nav: &NavData, points: &Points) -> MeshMeasures {
         .filter(|&&a| nav.areas.get(a as usize).is_some_and(|x| x.island == main as i64))
         .count();
     let graph = navdata::graph(nav);
-    let joined = |p: [f64; 3]| (p, navdata::join(nav, p).0);
+    let mesh_join = navdata::MeshJoinIndex::new(nav);
+    let joined = |p: [f64; 3]| (p, mesh_join.join(nav, p).0);
     let sp: Vec<_> = points.spawns.iter().map(|s| joined(s.pos)).collect();
     let ob: Vec<_> = points.objectives.iter().map(|o| joined(o.pos)).collect();
     let advances = points.advances();

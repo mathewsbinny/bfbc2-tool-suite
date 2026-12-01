@@ -1050,11 +1050,16 @@ a 1.2-spanner), which are one-way (KYG-EDGE-4, the border convention), and the r
 grown by 25 m, verified). Still open, with what the fits ruled out:
 
 - The midline cut (KYG-AREA-2): its trigger decoded (KYG-AREA-4) and its size (KYG-AREA-5, the in-place record
-  after simplification); open: the in-place chains' simplification exactly (0x011AA3A0 / 0x011AC9E0), so the size can
-  be computed from samples rather than from the stored counts, and NavKit's records made DICE-sized before it cuts.
-- Node placement (KYG-NODE-1): decoded (KYG-NODE-7, KYG-NODE-8) and its seeds (KYG-SEED-2); open: the sector maps'
-  margins and the linking stage that joins sectors' graphs (NavKit's border nodes stand in), the autoseed file's
-  skip flag and merge order, and the mesh queries (NavKit's sample grid).
+  after simplification); **NKM0 decomp (`0x011ACE20`)**: when `this[0x596] == 1` (`OverSimplify`), `0x011AA3A0`
+  simplifies D/E chains (`+0x50`/`+0x60`) with tolerance `[-0.1 * Pitch, +0.8 * Pitch]` and outline/border chains
+  (`+0x30`/`+0x40`) with `[-0.1 * Pitch, +0.1 * Pitch]`; when `this[0x596] == 0`, `0x011AC9E0` simplifies with
+  `[-0.1 * Pitch, +0.8 * Pitch, 0.25 * EntityHeight, EntityRadius, Pitch]`. Next (NKM1): mirror these exact tolerances
+  in `bc2-navbuild` so NavKit's in-place record sizes match DICE's before the midline cut.
+- Node placement (KYG-NODE-1): decoded (KYG-NODE-7, KYG-NODE-8) and its seeds (KYG-SEED-2); **NKM0 decomp
+  (`kybcprelinkerstep.cpp` / `kybclinkerstep.cpp` at `0x010D60xx`–`0x010D6xxx`)**: `PreLinker` gathers the sector
+  list and shared `<MapBuilder>` config, then `Linker` runs Kynapse's `Linker` world service across adjacent sectors.
+  Still open for NKM1+: exact `Linker` margin width & cross-sector edge stitching, autoseed skip flag/merge order,
+  and mesh-query equivalence.
 - The remaining 37 % of coarse pairs without an edge (KYG-EDGE-3): answered by KYG-EDGE-5 (the removal pass over the
   simplified graph).
 - The vehicle D / F rule (KYG-DF-2): needs a vehicle-shaped sample run in game (none on disk); a playtest item.
