@@ -616,3 +616,46 @@ fn mesh_join_ignores_closer_portal_less_pocket() {
     let off = [-3.2, 0.0, 0.0];
     assert_eq!(idx.join(&nav, off).0, Some(1));
 }
+
+// spec: BOTM-AIR-1, BOTM-AIR-2, BOTM-AIR-3
+#[test]
+fn botm_air_excludes_parachute_orphans_and_sdm_markers() {
+    let spawner = |alts: &[&str]| -> String {
+        let items: String = alts
+            .iter()
+            .map(|a| format!("<item ref=\"{a}\" />"))
+            .collect();
+        format!("<array name=\"AlternativeSpawnPoints\">{items}</array>")
+    };
+    let xml = [
+        // Ground spawn (used by SS-GROUND)
+        instance("11111111-0", "Game.AlternateSpawnEntityData", "", [10.0, 1.0, 10.0]),
+        // Air-drop spawn (used by SS-AIR -> Delay -> EnableParachute)
+        instance("22222222-0", "Game.AlternateSpawnEntityData", "", [10.0, 150.0, 10.0]),
+        // Orphan alternate spawn (not referenced by any SoldierSpawnEntityData)
+        instance("33333333-0", "Game.AlternateSpawnEntityData", "", [20.0, 1.0, 20.0]),
+        untransformed("AAAA0001-0", "Game.SoldierSpawnEntityData", &spawner(&["11111111-0"])),
+        untransformed("AAAA0002-0", "Game.SoldierSpawnEntityData", &spawner(&["22222222-0"])),
+        untransformed("BBBB0001-0", "Game.DelayTriggerEntityData", ""),
+        untransformed("CCCC0001-0", "Game.CharacterStateTriggerEntityData", ""),
+        instance(
+            "DDDD0001-0",
+            "Game.CapturePointEntityData",
+            "<field name=\"Name\">Team 1</field>",
+            [15.0, 1.0, 15.0],
+        ),
+        event("AAAA0002-0", "BBBB0001-0", "OnSpawn", "In"),
+        event("BBBB0001-0", "CCCC0001-0", "Out", "EnableParachute"),
+    ]
+    .concat();
+
+    // Non-SDM: only ground spawn 11111111 kept; air spawn 22222222 and orphan 33333333 excluded; CP kept
+    let cq = points_from_level_xml(&xml, "mp_008cq.xml");
+    assert_eq!(cq.spawns.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(), vec!["11111111"]);
+    assert_eq!(cq.objectives.len(), 1);
+
+    // SDM (BOTM-AIR-3): same ground spawn filtering, and CapturePointEntityData markers excluded
+    let sdm = points_from_level_xml(&xml, "mp_001sdm.xml");
+    assert_eq!(sdm.spawns.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(), vec!["11111111"]);
+    assert!(sdm.objectives.is_empty());
+}

@@ -273,14 +273,48 @@ pub fn shadow_islands<S: BuildHasher>(
                 .push(*p);
         }
     }
-    let mut abucket: HashMap<(i64, i64), Vec<[f64; 3]>> = HashMap::new();
-    for a in anchors {
-        abucket
-            .entry((bucket(a[0], s.anchor_xz), bucket(a[2], s.anchor_xz)))
-            .or_default()
-            .push(*a);
+    // NAV-JOINGAP (part 3): an anchor protects only the island of the ground it stands on (the island of
+    // its single nearest route node within anchor_xz / anchor_dy), so a spawn standing on a main island
+    // does not rescue an adjacent micro-island pocket.
+    let mut node_buckets: HashMap<(i64, i64), Vec<([f64; 3], u32)>> = HashMap::new();
+    #[allow(
+        clippy::iter_over_hash_type,
+        reason = "each anchor takes the unique minimum distance across all nodes in its neighbourhood"
+    )]
+    for (i, r) in &root {
+        if let Some(p) = pos.get(i) {
+            node_buckets
+                .entry((bucket(p[0], s.anchor_xz), bucket(p[2], s.anchor_xz)))
+                .or_default()
+                .push((*p, *r));
+        }
     }
-    let (mut anchored, mut near) = (HashSet::new(), HashSet::new());
+    let mut anchored = HashSet::new();
+    for a in anchors {
+        let (bx, bz) = (bucket(a[0], s.anchor_xz), bucket(a[2], s.anchor_xz));
+        let mut best: Option<(f64, u32)> = None;
+        for dx in -1..=1 {
+            for dz in -1..=1 {
+                let Some(v) = node_buckets.get(&(bx + dx, bz + dz)) else {
+                    continue;
+                };
+                for &(p, r) in v {
+                    if (p[1] - s.y_offset - a[1]).abs() <= s.anchor_dy {
+                        let d = hypot(a[0] - p[0], a[2] - p[2]);
+                        if d <= s.anchor_xz && best.is_none_or(|b| d < b.0 || (d == b.0 && r < b.1)) {
+                            best = Some((d, r));
+                        }
+                    }
+                }
+            }
+        }
+        if let Some((_, r)) = best
+            && small.contains(&r)
+        {
+            anchored.insert(r);
+        }
+    }
+    let mut near = HashSet::new();
     #[allow(
         clippy::iter_over_hash_type,
         reason = "membership tests and inserts into sets; each node's test reads only its own position"
@@ -290,22 +324,6 @@ pub fn shadow_islands<S: BuildHasher>(
             continue;
         }
         let Some(p) = pos.get(i) else { continue };
-        if !anchored.contains(r) {
-            let (bx, bz) = (bucket(p[0], s.anchor_xz), bucket(p[2], s.anchor_xz));
-            let hit = (-1..=1).any(|dx| {
-                (-1..=1).any(|dz| {
-                    abucket.get(&(bx + dx, bz + dz)).is_some_and(|v| {
-                        v.iter().any(|a| {
-                            hypot(a[0] - p[0], a[2] - p[2]) <= s.anchor_xz
-                                && (p[1] - s.y_offset - a[1]).abs() <= s.anchor_dy
-                        })
-                    })
-                })
-            });
-            if hit {
-                anchored.insert(*r);
-            }
-        }
         if near.contains(r) {
             continue;
         }

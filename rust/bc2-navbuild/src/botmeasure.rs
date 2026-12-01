@@ -421,6 +421,14 @@ pub fn points_from_level_xml(text: &str, source: &str) -> Points {
             });
         }
     }
+    // BOTM-AIR-1 & BOTM-AIR-2: classify air-drop (EnableParachute chain) and orphan alternate spawns.
+    let (air_alts, used_alts) = classify_alternate_spawns(&events, &all);
+    if !air_alts.is_empty() {
+        spawns.retain(|(g, _)| !air_alts.contains(g));
+    }
+    if !used_alts.is_empty() {
+        spawns.retain(|(g, _)| used_alts.contains(g));
+    }
     if !mcoms.is_empty() {
         let set: std::collections::HashSet<String> = mcoms.iter().map(|(g, _)| g.clone()).collect();
         let (stage, chain) = rush_stages(&events, &ty, &set);
@@ -435,12 +443,90 @@ pub fn points_from_level_xml(text: &str, source: &str) -> Points {
             }
         }
         orders = staged;
+    } else if is_sdm_source(source) {
+        // BOTM-AIR-3: SDM capture points are invisible team/vehicle markers (CaptureRadius 0), not objectives.
+        orders.clear();
     }
     Points {
         source: source.to_owned(),
         spawns: spawns.into_iter().map(|(_, s)| s).collect(),
         objectives: Points::dedup(orders),
     }
+}
+
+/// BOTM-AIR-1 & BOTM-AIR-2: returns `(air_drop_guids, referenced_alt_guids)`.
+///
+/// An `AlternateSpawnEntityData` is an air-drop spawn when a `SoldierSpawnEntityData` lists it in
+/// `AlternativeSpawnPoints` and that spawner's `OnSpawn` event reaches a target event named
+/// `EnableParachute` through `EventConnections` at any depth.
+fn classify_alternate_spawns(
+    events: &[Event<'_>],
+    all: &[(String, &str, &str)],
+) -> (
+    std::collections::HashSet<String>,
+    std::collections::HashSet<String>,
+) {
+    let mut adj: std::collections::HashMap<&str, Vec<(&str, &str, &str)>> = std::collections::HashMap::new();
+    for (s, d, se, te) in events {
+        adj.entry(s.as_str()).or_default().push((d.as_str(), *se, *te));
+    }
+    let mut air = std::collections::HashSet::new();
+    let mut used = std::collections::HashSet::new();
+    for (guid, typ, body) in all {
+        if !typ.ends_with(".SoldierSpawnEntityData") {
+            continue;
+        }
+        let alts = array_refs(body, "AlternativeSpawnPoints");
+        if alts.is_empty() {
+            continue;
+        }
+        for a in &alts {
+            used.insert(a.clone());
+        }
+        // BFS from (guid, OnSpawn) to see if EnableParachute is reached
+        let mut seen: std::collections::HashSet<&str> = std::collections::HashSet::new();
+        let mut q = std::collections::VecDeque::new();
+        let mut reaches_parachute = false;
+        if let Some(edges) = adj.get(guid.as_str()) {
+            for &(d, se, te) in edges {
+                if !se.eq_ignore_ascii_case("OnSpawn") {
+                    continue;
+                }
+                if te.eq_ignore_ascii_case("EnableParachute") {
+                    reaches_parachute = true;
+                    break;
+                }
+                if seen.insert(d) {
+                    q.push_back(d);
+                }
+            }
+        }
+        while !reaches_parachute && let Some(cur) = q.pop_front() {
+            if let Some(edges) = adj.get(cur) {
+                for &(d, _, te) in edges {
+                    if te.eq_ignore_ascii_case("EnableParachute") {
+                        reaches_parachute = true;
+                        break;
+                    }
+                    if seen.insert(d) {
+                        q.push_back(d);
+                    }
+                }
+            }
+        }
+        if reaches_parachute {
+            air.extend(alts);
+        }
+    }
+    (air, used)
+}
+
+/// BOTM-AIR-3: true when the level source name (file stem) ends in `sdm` (case-insensitive).
+fn is_sdm_source(source: &str) -> bool {
+    Path::new(source)
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .is_some_and(|s| s.to_ascii_lowercase().ends_with("sdm"))
 }
 
 /// BOTM-PTS-4: with a level's spawn stages, each alternate spawn once per (stage, team) it is in use for, in the
