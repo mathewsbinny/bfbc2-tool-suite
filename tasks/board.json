@@ -16174,6 +16174,58 @@
 },
 {
 "category": "menus",
+"code": "XBM-FONTS",
+"contention": false,
+"date": "2026-11-30",
+"decided": false,
+"depends": [
+"xbm5",
+"xbm6",
+"loc1"
+],
+"id": "xbm-fonts",
+"lane": "done",
+"note": "Fixed all three console font rendering bugs (per-era Package/async/startup-00.fbrb font map routing, BorderSize=3 on console UIFontData *_meta.dbx partitions, and AptTextRenderer::buildText 0x00FA3410 BF1943 font:<name> style-string override), visually verified via RenderDoc on both BFBC1 and BF1943, and wired XBM5/LOC1/XBM9/font fixes into fresh-install pipelines (bfbc1-ui-parity, bfbc1-mainmenu, port-bf1943).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"menus",
+"host",
+"formats"
+],
+"title": "Console menu font rendering for BFBC1 and BF1943 (startup font maps, BorderSize=3, style font override) + fresh-install wiring",
+"version": ""
+},
+{
+"category": "menus",
+"code": "XBM-POLISH",
+"contention": false,
+"date": "2026-11-30",
+"decided": false,
+"depends": [
+"xbm-fonts"
+],
+"id": "xbm-polish",
+"lane": "bfo",
+"note": "Fix the caught main-loop __except fault in BFBC1 at 0x0041B07D (target=0x1B010104, 4-byte small-block pool during startBackgroundMovie -> FUN_00fa3410) so BFBC1 Gate 2 smoke passes with zero exceptions; resolve missing localization keys (SPLASH_PRESSTART, MENU_TITLE_ACHIEVE, MENU_TITLE_ARCADE) and wire BF1943 isTrial/isTrialExpired externs to clear the 'TRIAL EXPIRED.' badge.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"menus",
+"host",
+"loc"
+],
+"title": "Console menu polish: BFBC1 0x0041B07D caught fault, missing splash/menu loc keys, BF1943 TRIAL EXPIRED badge",
+"version": ""
+},
+{
+"category": "menus",
 "code": "XBM-T0",
 "contention": false,
 "date": "2026-11-28",
