@@ -408,6 +408,118 @@ pub fn build(a: &Args) -> R<StageOut> {
     Ok(out)
 }
 
+/// `CV7a`: ports `ExplosiveObjects` entities from the console level onto the PC level, shifting
+/// every grafted entity's `<field name="Enumeration">` by `slot_delta = pc_enum_offset - con_enum_offset`
+/// (clamping invalid/out-of-bounds slots to `0` so the AI sphere query's cull-tree walk never reads
+/// a garbage child index on Nelson Bay). Returns `(updated_level_data_xml, grafted_instances, shifted_count)`.
+#[must_use]
+pub fn port_explosive_objects(
+    level_data_xml: &str,
+    con_level_data_xml: &str,
+    con_inst: &std::collections::HashMap<String, String>,
+    port_has: &std::collections::HashSet<String>,
+    slot_delta: i64,
+    max_cull_slot: i64,
+) -> (String, Vec<String>, usize) {
+    let Some(expl_cap) = EXPL.captures(con_level_data_xml) else {
+        return (level_data_xml.to_owned(), Vec::new(), 0);
+    };
+    let expl_block = expl_cap[0].to_owned();
+    let enum_re = re(r#"(<field name="Enumeration">)(-?\d+)(</field>)"#);
+    let mut grafted = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    let mut shifted = 0usize;
+
+    for m in GUID_REF.captures_iter(&expl_cap[1]) {
+        let g = m[1].to_uppercase();
+        if port_has.contains(&g) || !seen.insert(g.clone()) {
+            continue;
+        }
+        let Some(raw_inst) = con_inst.get(&g) else {
+            continue;
+        };
+        let mut shifted_local = false;
+        let patched = enum_re
+            .replace_all(raw_inst, |c: &regex::Captures<'_>| {
+                let old_v = c[2].parse::<i64>().unwrap_or(0);
+                let new_v = if old_v <= 0 {
+                    0
+                } else {
+                    let cand = old_v + slot_delta;
+                    if (0..=max_cull_slot).contains(&cand) {
+                        shifted_local = true;
+                        cand
+                    } else {
+                        0
+                    }
+                };
+                format!("{}{new_v}{}", &c[1], &c[3])
+            })
+            .into_owned();
+        if shifted_local {
+            shifted += 1;
+        }
+        grafted.push(patched);
+    }
+
+    let updated = if EXPL.is_match(level_data_xml) {
+        EXPL.replace(level_data_xml, NoExpand(&expl_block)).into_owned()
+    } else if level_data_xml.contains(r#"<array name="ExplosiveObjects" />"#) {
+        level_data_xml.replace(r#"<array name="ExplosiveObjects" />"#, &expl_block)
+    } else if let Some(pos) = level_data_xml.rfind("</instance>") {
+        let mut s = String::with_capacity(level_data_xml.len() + expl_block.len() + 8);
+        s.push_str(&level_data_xml[..pos]);
+        s.push_str("\t\t");
+        s.push_str(&expl_block);
+        s.push('\n');
+        s.push_str(&level_data_xml[pos..]);
+        s
+    } else {
+        level_data_xml.to_owned()
+    };
+
+    (updated, grafted, shifted)
+}
+
+/// `CV7b`: offline validator for ported `ExplosiveObjects` — verifies every referenced GUID exists
+/// as an `<instance>` in `level_xml` and every explosive entity's `Enumeration` is within `0..=max_cull_slot`.
+/// Returns `(valid_count, total_count, errors)`.
+#[must_use]
+pub fn validate_explosive_objects(level_xml: &str, max_cull_slot: i64) -> (usize, usize, Vec<String>) {
+    let Some(expl_cap) = EXPL.captures(level_xml) else {
+        return (0, 0, Vec::new());
+    };
+    let inst_map: std::collections::HashMap<String, String> = INST
+        .captures_iter(level_xml)
+        .map(|c| (c[2].to_uppercase(), c[0].to_owned()))
+        .collect();
+    let enum_re = re(r#"<field name="Enumeration">(-?\d+)</field>"#);
+
+    let mut valid = 0usize;
+    let mut total = 0usize;
+    let mut errors = Vec::new();
+    for m in GUID_REF.captures_iter(&expl_cap[1]) {
+        total += 1;
+        let g = m[1].to_uppercase();
+        let Some(body) = inst_map.get(&g) else {
+            errors.push(format!("ExplosiveObjects ref {g} has no instance in partition"));
+            continue;
+        };
+        let mut slot_ok = true;
+        for ec in enum_re.captures_iter(body) {
+            let v = ec[1].parse::<i64>().unwrap_or(-1);
+            if !(0..=max_cull_slot).contains(&v) {
+                errors.push(format!("ExplosiveObjects {g} has out-of-bounds Enumeration {v} (max {max_cull_slot})"));
+                slot_ok = false;
+            }
+        }
+        if slot_ok {
+            valid += 1;
+        }
+    }
+    (valid, total, errors)
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
@@ -458,5 +570,42 @@ mod tests {
         let (out, d) = drop_door_predestruction(&level, &con).unwrap();
         assert_eq!(d, ["P1"]);
         assert!(!out.contains("\"P1\"") && out.contains("\"P2\""));
+    }
+
+    #[test]
+    fn cv7a_and_cv7b_port_and_validate_explosive_objects_with_slot_shift() {
+        let g1 = "11111111-1111-1111-1111-111111111111";
+        let g2 = "22222222-2222-2222-2222-222222222222";
+        let con_ld = format!(
+            "<instance guid=\"L\" type=\"GameSharedResources.LevelData\">\n\
+             \t<array name=\"ExplosiveObjects\">\n\
+             \t\t<item ref=\"{g1}\" />\n\
+             \t\t<item ref=\"{g2}\" />\n\
+             \t</array>\n\
+             </instance>"
+        );
+        let mut con_inst = std::collections::HashMap::new();
+        con_inst.insert(
+            g1.to_uppercase(),
+            format!("<instance guid=\"{g1}\" type=\"Entity.ReferenceObjectData\"><field name=\"Enumeration\">100</field></instance>"),
+        );
+        con_inst.insert(
+            g2.to_uppercase(),
+            format!("<instance guid=\"{g2}\" type=\"Entity.ReferenceObjectData\"><field name=\"Enumeration\">9999</field></instance>"),
+        );
+        let pc_ld = "<instance guid=\"L\" type=\"GameSharedResources.LevelData\">\n\t<array name=\"ExplosiveObjects\" />\n</instance>";
+        let port_has = std::collections::HashSet::new();
+
+        // Shift by +25 with max_cull_slot=500 -> g1 becomes 125, g2 (10024 > 500) clamps safely to 0
+        let (updated_ld, grafted, shifted) = port_explosive_objects(pc_ld, &con_ld, &con_inst, &port_has, 25, 500);
+        assert_eq!(grafted.len(), 2);
+        assert_eq!(shifted, 1);
+        assert!(grafted[0].contains("<field name=\"Enumeration\">125</field>"));
+        assert!(grafted[1].contains("<field name=\"Enumeration\">0</field>"));
+
+        let full_xml = format!("{updated_ld}\n{}\n", grafted.join("\n"));
+        let (valid, total, errs) = validate_explosive_objects(&full_xml, 500);
+        assert_eq!((valid, total), (2, 2));
+        assert!(errs.is_empty());
     }
 }

@@ -3913,13 +3913,13 @@
 "category": "onslaught",
 "code": "CV7a",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "cv6"
 ],
 "id": "cv7a",
-"lane": "later",
+"lane": "done",
 "note": "Onslaught explosives branch ported (C2), part 1: entities + slots. CT1 impact: broken; when: after CV6; 1 tracker items; groups: ons-explosives-branch.",
 "onRoadmap": true,
 "repo": "suite",
@@ -3938,13 +3938,13 @@
 "category": "onslaught",
 "code": "CV7b",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "cv7a"
 ],
 "id": "cv7b",
-"lane": "later",
+"lane": "done",
 "note": "Onslaught explosives branch, part 2: guard hit counters (HK1) + offline checks. CT1 impact: broken; when: after CV7a; 1 tracker items; groups: ons-explosives-branch.",
 "onRoadmap": true,
 "repo": "suite",
@@ -12430,13 +12430,13 @@
 "category": "shaders",
 "code": "SCR4b",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "scr4a"
 ],
 "id": "scr4b",
-"lane": "later",
+"lane": "done",
 "note": "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate. With AUD-CV1's AUD-D5 (2026-11-28): the installed Beach_grass_01 / Fern02 meshes are not BF1943's either (installed 1 part, 60 tris / 120 verts and 56 / 56; Xbox 2 parts with ZOnly, 12 / 24 and 40 / 40; no DICE retail mesh of that name matches): the UG_STANDIN step of OPFOR's wake_install replaced the geometry too. Port BF1943's own undergrowth meshes first, then translate their own entries (8 h with AUD-D5).",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -12904,7 +12904,7 @@
 "category": "release",
 "code": "SETUP-ONS1",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
 "depends": [
 "xm6",
@@ -12912,7 +12912,7 @@
 "setup-g1"
 ],
 "id": "setup-ons1",
-"lane": "later",
+"lane": "done",
 "note": "Onslaught step + its preflight inputs (Update #3, Linux levels, Napisal install / backup); retire enrich_onslaught_loader_ingame into it",
 "onRoadmap": false,
 "repo": "bfo",
