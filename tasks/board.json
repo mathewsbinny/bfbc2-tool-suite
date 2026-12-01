@@ -5474,14 +5474,12 @@
 "category": "eras",
 "code": "ERA-TAGS",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-01",
 "decided": false,
-"depends": [
-"gm2"
-],
+"depends": [],
 "id": "era-tags",
-"lane": "next",
-"note": "HK1 measured it on 15 BFBC1 and 4 BF1943 levels: their level descriptions carry the donor's BC2 tag, so the host's per-level era parser (HK1a) cannot tell the era from the level. The WW2 port, the Onslaught port and the BFBC1 upgraders write PACIFIC / BC1 (spec engine/eras.md ERA-NAT-3); proven on the same 19 levels",
+"lane": "done",
+"note": "HK1 measured it on 15 BFBC1 and 4 BF1943 levels: their level descriptions carry the donor's BC2 tag, so the host's per-level era parser (HK1a) cannot tell the era from the level. Pure-Rust `opfor-cli era-tags [--check]` (using `EditDbx`) wired into `port-bfbc1` and `port-bf1943` stamps `BC1` on all 15 BFBC1 levels and `PACIFIC` on all 4 BF1943 levels across both `LevelDescriptionAsset.Description` and `LevelData.LevelDescription` in all level bundles and startup bundles (`era-tags --check`: 23 bundles, 91/91 entries ok, 0 mismatched; `opfor-host` `detour_parse_game_mod` @ `0x008FF330` already parses `BC1` and `PACIFIC` via `ModeId::from_level_tag`).",
 "onRoadmap": true,
 "repo": "xenolith · suite · bfo",
 "score": null,

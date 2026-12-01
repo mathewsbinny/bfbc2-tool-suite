@@ -3676,12 +3676,12 @@ source = "TR0; ROADMAP Queued ER0 - ERn"
 id = "era-tags"
 code = "ERA-TAGS"
 title = "The converters write each level description's real era tag (BC1 / PACIFIC), not the donor's BC2"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "suite", "bfo"]
 category = "eras"
 raised = "2026-11-28"
-depends = ["gm2"]
-body = "HK1 measured it on 15 BFBC1 and 4 BF1943 levels: their level descriptions carry the donor's BC2 tag, so the host's per-level era parser (HK1a) cannot tell the era from the level. The WW2 port, the Onslaught port and the BFBC1 upgraders write PACIFIC / BC1 (spec engine/eras.md ERA-NAT-3); proven on the same 19 levels"
+done = "2026-12-01"
+body = "HK1 measured it on 15 BFBC1 and 4 BF1943 levels: their level descriptions carry the donor's BC2 tag, so the host's per-level era parser (HK1a) cannot tell the era from the level. Pure-Rust `opfor-cli era-tags [--check]` (using `EditDbx`) wired into `port-bfbc1` and `port-bf1943` stamps `BC1` on all 15 BFBC1 levels and `PACIFIC` on all 4 BF1943 levels across both `LevelDescriptionAsset.Description` and `LevelData.LevelDescription` in all level bundles and startup bundles (`era-tags --check`: 23 bundles, 91/91 entries ok, 0 mismatched; `opfor-host` `detour_parse_game_mod` @ `0x008FF330` already parses `BC1` and `PACIFIC` via `ModeId::from_level_tag`)."
 source = "HK1 (battlefield-opfor branch hk1, 2026-11-28)"
 
 [[task]]
