@@ -248,6 +248,21 @@ follows it (TGEN-RING-1).
 [code: rust/bc2-terragen/src/ring.rs:224-300]
 [data: rust/bc2-terragen/tests/ring.rs on the game copy, 2026-11-23: 12 of 12 single-ring terrains, the order, sizes and stitching as given; the rings of 25 - 49 blocks (MP_002, SP_04, SP_004_B, BC1_Harvest_Day) not measured]
 
+### TERR-HF-13: BFBC1 (Frostbite 1.0) height-field headers (`0x29` / `0x2D` / `0x31`) and `512 x 512` tiles
+
+Status: **implemented** · Variants: Xbox 360
+
+BFBC1 (Frostbite 1.0) Xbox 360 height fields appear with three big-endian header lengths — the compact Frostbite
+1.0 header of **41 bytes (`0x29`)**, the extended header of **45 bytes (`0x2D`, shared with BF1943)**, and the
+**49-byte (`0x31`)** header — and include **`512 x 512`** sub-terrain tiles alongside `64`, `128`, `256`, `1024`,
+and `2048` (TERR-HF-1). `xenolith`'s `bfbc1::terrain::upgrade_heightfield` expands `0x29` and `0x2D` headers to
+BFBC2's `0x31`-byte little-endian layout and byte-swaps both the `n x n` u16 height grid and the quadtree tail.
+Whether BFBC2's PC engine accepts a `512 x 512` sub-terrain block directly without downsampling remains an open
+question (round `TERR-BC1`).
+
+[code: ../xenolith/engines/frostbite/src/bfbc1/terrain.rs:54-120]
+[code: ../xenolith/engines/frostbite/src/bfbc1/mod.rs:53-58]
+
 ## 3. TerrainMaterialMap
 
 ### TERR-MM-1: Layout

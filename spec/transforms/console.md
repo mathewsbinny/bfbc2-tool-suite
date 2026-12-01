@@ -88,6 +88,18 @@ folders and for built and damaged inputs, the bytes (or the refusal) the retired
 before their deletion (`f0_*_replay*.json`, `f2a_console_replay*.json`).
 
 [test: bfbc2-console-convert/tests/test_console_f2a_native.py::quick] [test: bfbc2-console-convert/tests/test_console_f2a_native.py::textures_game]
+
+### XCONS-DET-1: Console platform and byte-order detection
+
+Status: **implemented** · Variants: PC, Xbox 360, BF1943
+
+Resource byte order must be determined from the known source platform (Xbox 360 / BFBC1 / BF1943 big-endian vs
+PC little-endian) rather than guessed ambiguously; where a format probe checks endianness heuristically (e.g.
+height-field or APT headers), an input that passes validation under both byte orders must be refused rather than
+silently misconverted (round `TERR-BC1`).
+
+[code: rust/bc2-convert/src/terrain.rs:146-245]
+[doc: spec/formats/apt.md:20-35]
 [test: bfbc2-console-convert/tests/test_texture_native.py::game]
 
 ### XCONS-PAR-2: Recorded measures are the same bits on every machine

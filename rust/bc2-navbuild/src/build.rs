@@ -504,6 +504,11 @@ pub fn file_bytes(
     };
     let orders = (!report.stats.order_ids.is_empty() && sw.order_min_island > 0)
         .then(|| (report.stats.order_ids.clone(), sw.order_min_island));
+    let mut sg = sg;
+    if sw.prelinker_overlap {
+        let stitched = graphfile::prelinker_stitch_overlap(&mut sg, cfg.dist_edge_max, 2.5, 1.2);
+        log.line(&format!("prelinker overlap (NKM5): {stitched} cross-sector edges stitched"));
+    }
     let fs = FileSettings {
         shadow,
         orders,
@@ -513,6 +518,7 @@ pub fn file_bytes(
             dist_edge_max: cfg.dist_edge_max,
             owner_edges: sw.owner_edges,
             node_bounds: sw.node_bounds,
+            round_edge_costs: sw.round_edge_costs,
         },
         header: sw.header,
         date: clock.0,

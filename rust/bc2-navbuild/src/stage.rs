@@ -258,6 +258,10 @@ pub struct Switches {
     /// KYG-AREA-4's midline cut ([`stage_cut`]): an area whose record reaches `MaxLocalMapBinarySize` split on its
     /// cells' box midlines.
     pub midline_cut: bool,
+    /// Kynapse's exact tile area partitioning (`0x011B4050`, `0x011B2970`, `0x011B2870`, round NKM4): 4-connected
+    /// scan with equal stacked-layer count, `0.75 * EntityHeight` max height span, and `0.9 * EntityHeight`
+    /// above/below separation.
+    pub kynapse_tile_areas: bool,
     /// DICE's seed list (KYG-SEED-2) in the placement: the sector's soldier spawns and perimeter cells, unlocked,
     /// after the border nodes and order positions.
     pub dice_seeds: bool,
@@ -276,6 +280,11 @@ pub struct Switches {
     pub owner_edges: bool,
     /// The sector table's bounds as the box of the sector's nodes (`graphfile::Layout::node_bounds`; KYN-SEC-2).
     pub node_bounds: bool,
+    /// Kynapse `CPreLinker` cross-sector overlap stitching (`0x011852E0` / `0x01187770`, round NKM5).
+    pub prelinker_overlap: bool,
+    /// Kynapse `0x011C1220` (`CMpdBOBJLNEdge`, round NKM6): round `dist3 * 16.0` to nearest even (`ROUND`)
+    /// instead of `floor` when encoding edge costs.
+    pub round_edge_costs: bool,
     /// A border portal's run cut at the sector square's lines, its pieces beyond them linked to the diagonal
     /// neighbour whose square holds them (KYN-LINK-1).
     pub diagonal_links: bool,
@@ -357,6 +366,7 @@ impl Default for Switches {
             edge_sector_tiles: true,
             max_area: None,
             midline_cut: false,
+            kynapse_tile_areas: false,
             dice_seeds: false,
             gabriel: Gabriel::Detailed,
             spanner: Some(SPANNER_STRETCH),
@@ -364,6 +374,8 @@ impl Default for Switches {
             border_owner: true,
             owner_edges: true,
             node_bounds: true,
+            prelinker_overlap: false,
+            round_edge_costs: false,
             diagonal_links: true,
             order_node_min: 3.0,
             order_min_island: 25,
@@ -1290,7 +1302,11 @@ pub fn stage(
         .par_iter()
         .zip(sectors.par_iter())
         .map(|(&((gi0, gj0, _, _), start, (tile, tiles)), &xy)| {
-            let areas = level.build_areas(gi0, gj0, cfg.window, start, tile, tiles, sw.max_area, sw.area_link)?;
+            let areas = if sw.kynapse_tile_areas {
+                level.build_areas_kynapse(gi0, gj0, cfg.window, start, tile, tiles, 1.7, sw.area_link)?
+            } else {
+                level.build_areas(gi0, gj0, cfg.window, start, tile, tiles, sw.max_area, sw.area_link)?
+            };
             if args.cuts.is_empty() {
                 return Ok(areas);
             }

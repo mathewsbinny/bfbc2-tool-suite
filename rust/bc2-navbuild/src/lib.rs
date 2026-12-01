@@ -760,6 +760,178 @@ impl Level {
         Ok(out)
     }
 
+    /// Kynapse's exact tile area partitioning (`0x011B4050`, `0x011B2970`, `0x011B2870`, round NKM4):
+    /// walks columns `(i, j)` inside each tile in scan order with 4-connected neighbour checks; a column with `m`
+    /// stacked layers joins an adjacent visited column's areas iff both columns have the exact same layer count `m`,
+    /// every layer `p` is linked to the neighbour's layer `p` under `rule`, and for every layer `p`:
+    /// - `new_y_max - new_y_min <= 0.75 * entity_height` (`0x011B2870`)
+    /// - `below.y_max <= y - 0.9 * entity_height` (when a lower area exists)
+    /// - `above.y_min >= y + 0.9 * entity_height` (when an upper area exists)
+    ///
+    /// # Errors
+    /// [`NavError::Shape`] when `tile < 1` or `entity_height <= 0.0`.
+    #[expect(clippy::too_many_arguments, reason = "matches build_areas plus entity_height")]
+    pub fn build_areas_kynapse(
+        &self,
+        gi0: i64,
+        gj0: i64,
+        window: (i64, i64),
+        start: (i64, i64),
+        tile: i64,
+        tiles: i64,
+        entity_height: f64,
+        rule: Rule,
+    ) -> Result<Vec<Area>, NavError> {
+        if tile < 1 || entity_height <= 0.0 {
+            return Err(NavError::Shape(format!(
+                "tile {tile}, entity_height {entity_height}"
+            )));
+        }
+        let max_span = 0.75 * entity_height;
+        let min_sep = 0.9 * entity_height;
+
+        // Bucket columns (i, j) -> sorted layer surface indices k (by y ascending) per tile.
+        let mut by_tile: std::collections::BTreeMap<(i64, i64), std::collections::BTreeMap<(i64, i64), Vec<usize>>> =
+            std::collections::BTreeMap::new();
+        for j in window.0..window.1 {
+            for i in window.0..window.1 {
+                let mut ks: Vec<usize> = self.surfaces(gi0 + i, gj0 + j).collect();
+                if ks.is_empty() {
+                    continue;
+                }
+                ks.sort_by(|&a, &b| {
+                    let ya = self.y(a);
+                    let yb = self.y(b);
+                    ya.partial_cmp(&yb).unwrap_or(std::cmp::Ordering::Equal)
+                });
+                let tx = ((i - start.0).max(0) / tile).min(tiles - 1);
+                let tz = ((j - start.1).max(0) / tile).min(tiles - 1);
+                by_tile.entry((tx, tz)).or_default().insert((i, j), ks);
+            }
+        }
+
+        struct KArea {
+            cells: Vec<Cell>,
+            y_min: f64,
+            y_max: f64,
+            above: Option<usize>,
+            below: Option<usize>,
+        }
+
+        let mut out = Vec::new();
+        for (tkey, cols) in by_tile {
+            let mut areas: Vec<KArea> = Vec::new();
+            let mut assigned: std::collections::BTreeMap<(i64, i64), Vec<usize>> =
+                std::collections::BTreeMap::new();
+            let mut xs: Vec<i64> = cols.keys().map(|&(i, _)| i).collect();
+            xs.sort_unstable();
+            xs.dedup();
+
+            for x in xs {
+                let mut queue: VecDeque<i64> = cols
+                    .keys()
+                    .filter(|&&(i, _)| i == x)
+                    .map(|&(_, j)| j)
+                    .collect();
+                while let Some(z) = queue.pop_front() {
+                    if assigned.contains_key(&(x, z)) {
+                        continue;
+                    }
+                    let Some(ks) = cols.get(&(x, z)) else {
+                        continue;
+                    };
+                    let m = ks.len();
+                    // Push adjacent z neighbours in the same row (0x011B4050).
+                    if cols.contains_key(&(x, z - 1)) && !assigned.contains_key(&(x, z - 1)) {
+                        queue.push_front(z - 1);
+                    }
+                    if cols.contains_key(&(x, z + 1)) && !assigned.contains_key(&(x, z + 1)) {
+                        queue.push_front(z + 1);
+                    }
+
+                    // 0x011B2970: try 4-connected neighbours (x-1,z), (x+1,z), (x,z-1), (x,z+1)
+                    let mut joined: Option<Vec<usize>> = None;
+                    for (dx, dz) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+                        let nb = (x + dx, z + dz);
+                        let (Some(n_ks), Some(n_areas)) = (cols.get(&nb), assigned.get(&nb)) else {
+                            continue;
+                        };
+                        if n_ks.len() != m {
+                            continue;
+                        }
+                        let mut ok = true;
+                        for p in 0..m {
+                            let k = ks[p];
+                            let nk = n_ks[p];
+                            let fwd = self.neighbour(k, gi0 + x, gj0 + z, dx, dz, None, rule) == Some(nk);
+                            let rev = self.neighbour(nk, gi0 + x + dx, gj0 + z + dz, -dx, -dz, None, rule) == Some(k);
+                            if !fwd && !rev {
+                                ok = false;
+                                break;
+                            }
+                            let a_idx = n_areas[p];
+                            let a = &areas[a_idx];
+                            let y = self.y(k);
+                            if let Some(bi) = a.below
+                                && areas[bi].y_max > y - min_sep
+                            {
+                                ok = false;
+                                break;
+                            }
+                            if let Some(ai) = a.above
+                                && areas[ai].y_min < y + min_sep
+                            {
+                                ok = false;
+                                break;
+                            }
+                            let nmin = a.y_min.min(y);
+                            let nmax = a.y_max.max(y);
+                            if nmax - nmin > max_span {
+                                ok = false;
+                                break;
+                            }
+                        }
+                        if ok {
+                            joined = Some(n_areas.clone());
+                            break;
+                        }
+                    }
+
+                    if let Some(target_areas) = joined {
+                        for (p, &a_idx) in target_areas.iter().enumerate() {
+                            let k = ks[p];
+                            let y = self.y(k);
+                            let a = &mut areas[a_idx];
+                            a.cells.push((x, z, k));
+                            a.y_min = a.y_min.min(y);
+                            a.y_max = a.y_max.max(y);
+                        }
+                        assigned.insert((x, z), target_areas);
+                    } else {
+                        let base = areas.len();
+                        let mut new_ids = Vec::with_capacity(m);
+                        for (p, &k) in ks.iter().enumerate() {
+                            let y = self.y(k);
+                            areas.push(KArea {
+                                cells: vec![(x, z, k)],
+                                y_min: y,
+                                y_max: y,
+                                above: (p + 1 < m).then_some(base + p + 1),
+                                below: p.checked_sub(1).map(|q| base + q),
+                            });
+                            new_ids.push(base + p);
+                        }
+                        assigned.insert((x, z), new_ids);
+                    }
+                }
+            }
+            for a in areas {
+                out.push((tkey, a.cells));
+            }
+        }
+        Ok(out)
+    }
+
     /// KYG-AREA-4's split (0x011B4BB0): an area's cells dealt into four groups by the middle of their integer box
     /// (mid = (min + max) >> 1; x above it, z above it), each group's connected components an area of its own.
     #[must_use]

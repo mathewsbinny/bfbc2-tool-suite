@@ -109,6 +109,8 @@ mod import;
 mod assetview_cli;
 // round PX7: functionality, performance, and accuracy baselines (`bfbc2 baseline`)
 mod baseline_cli;
+// round DC1: private decompiled database tools (`bfbc2 decomp`)
+mod decomp_cli;
 // round OR15: the users' doctor and the game-folder setting (IN1)
 mod doctor_cli;
 // round EX1: LevelDiff's command line (LevelDiff.exe retired)
@@ -257,6 +259,7 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
      levelcheck <level> [--stage|--server|--compare|--deep|--json] | --all   a built level's wiring into the game copy\n  \
      assetview <asset> [--panel <p>] [--against <asset>] [--json]   the asset viewer's panels and checks (P1, P2, P13)\n  \
+     decomp <addr|name|plan|index|run> ...   the private decompiled database lookup and Ghidra builder (DC0 / DC1)\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
      aptview <movie> [--compare <movie>] [--exe ...] [--json <out>]   the asset viewer's APT panel as text / JSON\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
@@ -407,6 +410,9 @@ fn main() -> ExitCode {
     }
     if first == "baseline" {
         return baseline_cli::main(rest);
+    }
+    if first == "decomp" {
+        return decomp_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "mods" {

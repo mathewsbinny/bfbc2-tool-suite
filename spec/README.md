@@ -31,8 +31,10 @@ The platforms and games covered:
 - **Xbox 360**: BFBC2 for the Xbox 360 (the console's `mp2_common` / level bundles, Onslaught): big-endian resources,
   Xenos GPU tiling and microcode.
 - **BF1943**: Battlefield 1943 (Xbox 360 / PS3, Frostbite 1.5), the source of the Pacific War assets: the same
-  containers, an older Havok, its own DBX classes.
-- **PS3** is out of scope unless a rule says otherwise.
+  containers, Havok 4.6.1, its own DBX classes.
+- **BFBC1**: Battlefield: Bad Company (Xbox 360, Frostbite 1.0): compact `0x29`/`0x2D` height fields (`TERR-HF-13`),
+  Havok 4.6.1, Kynogon HPD v1, `SNR`/`SNS` audio, and 3D UI scenes (`engine/frostbite_evolution.md`, `engine/ui_3d_scenes.md`).
+- **PS3** is out of scope unless a rule says otherwise (Xbox 360 is the audited console source).
 
 ## Reading a rule
 
@@ -248,6 +250,8 @@ How rules use it:
 | [engine/text.md](engine/text.md) | text: bitmap fonts and their glyphs, the text databases, UI atlases, subtitles (SPG4) |
 | [engine/sound_graph.md](engine/sound_graph.md) | sound graphs (ports, samplers, processing and output nodes), voice-over trees and trigger tables, the mix and the sound system (SPG4) |
 | [engine/internals.md](engine/internals.md) | engine internals: the executable's `typeinfo` records, memory groups, heaps and pools, the job system, the menu background scene (SPG4) |
+| [engine/frostbite_evolution.md](engine/frostbite_evolution.md) | Frostbite 1.0 -> 1.5 evolution across BFBC1 -> BF1943 -> BFBC2: containers, terrain, meshes, textures, shaders, Havok, Kynapse, audio, DBX schema, destruction, and UI (`FB-EVO-*`, `FB-FMT-*`, `FB-SCH-*`, `FB-SYS-*`) |
+| [engine/middleware.md](engine/middleware.md) | Frostbite 1 / 1.5 middleware inventory: Havok, Kynapse, FLEXnet, Granny 3D, Bink, EA APT, EA ANT, EA Audio, EASTL, Plasma/FESL, PunkBuster, Direct3D/Xenos (`MW-*`) |
 | [engine/data_classes.md](engine/data_classes.md) | the remaining DBX classes by system: emitter update processors, tree parameters, vehicle physics components, gadgets, the AI's constants, matchmaking, edge models (SPG4) |
 | [engine/typeinfo/core.md](engine/typeinfo/core.md) | the executable's reflection record by record: how each type is registered, the member descriptors, the run-time members against DICE's DBX fields (the pipeline-only ones), `Core` (SPG4-rest) |
 | [engine/typeinfo/game_shared.md](engine/typeinfo/game_shared.md) | `GameSharedResources`' 777 records: enumerations with their numbers, value types, entity data, weapons, AI, UI, persistence, the rest; every member's run-time offset (SPG4-rest; tables written by `probes/typeinfo.py`) |

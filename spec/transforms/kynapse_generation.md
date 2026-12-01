@@ -1055,10 +1055,29 @@ grown by 25 m, verified). Still open, with what the fits ruled out:
   portals/border portals (`+0x30`/`+0x40`) with `[-0.1 * Pitch, +0.1 * Pitch]`; when `this[0x596] == 0`, `0x011AC9E0`
   simplifies D/E and `0x011A9D20` simplifies portals with `[-0.01 * Pitch, +0.01 * Pitch, 0.25 * EntityHeight]`.
   Implemented in `bc2-navbuild::simplify` (`simplify_outline`, `simplify_d_lines`, `simplify_portals`,
-  `simplify_border_portals`; 3/3 `navregress` PASS, `-15%` `.hpd` size). Empirical check of `midline_cut = true`
-  still over-split detailed areas (`sp_004_b` `areas 5,372 -> 9,089`, `ai_coverage 99.4 -> 93.9`) because NavKit's
-  area tiling still splits more small areas per tile than Kynapse before cutting; kept `midline_cut = false` per
-  one-way ratchet until area-merge / `0x011B2160` exact tiling parity lands.
+  `simplify_border_portals`; 3/3 `navregress` PASS, `-15%` `.hpd` size). **NKM0-rest end-to-end audit (`0x011460F0`)**:
+  Kynapse's `CMapBuilder` runs four sequential stages per sector — (1) walkability flood (`0x011527A0` -> `0x01151790`
+  -> `0x01151230` calling `vtable[+0x20]` to populate the 8-bit neighbour mask at `CUdgVertex+0x0C`, then `0x0114FE50`
+  corner/diagonal mask cleanup); (2) tile area partitioning (`0x011B4F30` -> `0x011B4050` -> `0x011B2970` +
+  `0x011B2870`): 4-connected scan over tile columns `(x, z)` that joins an adjacent visited column's `Kaim::Map` iff
+  both columns have the **exact same stacked-layer count** (`uVar4 == uVar3`), linked neighbours, and `0x011B2870`
+  passes (`new_y_max - new_y_min <= 0.75 * EntityHeight`, `below.y_max <= h - 0.9 * EntityHeight`,
+  `above.y_min >= h + 0.9 * EntityHeight`); (3) rebuild loop (`0x011B2160`: per-tile `0x011AE660` segment extraction,
+  `0x011B1F70` D/E/B/C/F filing, `0x011B14C0` F-cells, `0x011ACE20` simplification, `0x011AB300` record build,
+  `0x011AD550` size test vs `this+0x598`, `0x011B4BB0` 4-way midline cut); (4) RGG (`0x0115D980`: propagation
+  `0x0115D520`, dense edges `0x01154B00`, simplification `0x0115B3C0`, over-connection pass `0x01155FA0`, orphan
+  removal `0x011578B0`). Lookup-list sorting (`0x01166640`/`0x01166730`, `CMpdBOBJL0Node::CCompNode`) uses MSVC
+  unstable introsort (`std::sort`), explaining KYG-NODE-3's non-stable tie order; edge cost serialization
+  (`0x011C1220`, `CMpdBOBJLNEdge`) computes `0x80000000 | (u16)ROUND(dist3 * 16.0)` (round-to-nearest-even) rather
+  than `floor(dist3 * 16.0)`.
+  `NKM4` tile area partitioning (`0x011B4050`/`0x011B2970`/`0x011B2870`) is implemented in `bc2-navbuild`
+  (`Level::build_areas_kynapse`, behind `Switches::kynapse_tile_areas`, default off pending 35-file `navregress`).
+  `NKM3` corner/diagonal mask cleanup (`0x0114FE50`, `detail::kynapse_corner_mask_cleanup`), `NKM5` `CPreLinker`
+  overlap stitching (`0x011852E0`/`0x01187770`, `graphfile::prelinker_stitch_overlap`, behind
+  `Switches::prelinker_overlap`), and `NKM6` `ROUND(dist3 * 16.0)` edge cost encoding (`0x011C1220`,
+  `graphfile::Layout::round_edge_costs`, behind `Switches::round_edge_costs`) are implemented and unit-tested
+  (154/154 `bc2-navbuild` tests pass; all new switches default off until measured by the 35-file `navregress`
+  one-way parity ratchet).
 - Node placement (KYG-NODE-1): decoded (KYG-NODE-7, KYG-NODE-8) and its seeds (KYG-SEED-2); **NKM0 decomp
   (`kybcprelinkerstep.cpp` / `kybclinkerstep.cpp` at `0x010D60xx`–`0x010D6xxx`)**: `PreLinker` gathers the sector
   list and shared `<MapBuilder>` config, then `Linker` runs Kynapse's `Linker` world service across adjacent sectors.

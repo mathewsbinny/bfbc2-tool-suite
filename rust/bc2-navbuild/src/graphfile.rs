@@ -435,6 +435,9 @@ pub struct Layout {
     pub owner_edges: bool,
     /// The sector table's bounds are the box of the sector's written nodes (KYN-SEC-2), not the build's bounds.
     pub node_bounds: bool,
+    /// Kynapse `0x011C1220` (`CMpdBOBJLNEdge`, round NKM6): round `dist3 * 16.0` to nearest even (`ROUND`) instead of
+    /// `floor` when encoding edge costs.
+    pub round_edge_costs: bool,
 }
 
 impl Default for Layout {
@@ -445,6 +448,7 @@ impl Default for Layout {
             dist_edge_max: 15.0,
             owner_edges: false,
             node_bounds: true,
+            round_edge_costs: false,
         }
     }
 }
@@ -573,6 +577,179 @@ pub fn relocate_owner_edges(graphs: &mut [SectorGraph], layout: &Layout) -> (usi
     (moved, added)
 }
 
+/// Kynapse `CPreLinker` overlap stitching (`0x011852E0` / `0x01187770`, round NKM5):
+/// for adjacent sectors whose 100 m squares share an edge or corner, finds candidate node pairs `(u, v)` lying
+/// inside each other's overlap margin (`overlap` = `DistEdgeMax`) within `dist_edge_max` in 3-D and `max_dy`
+/// vertically, ordered shortest-first; stitches `(u, v)` when the combined graph has no existing route at most
+/// `over_connection_ratio * dist(u, v)` long (promoting both endpoints to border nodes `| 0x8000_0000` and
+/// mirroring the partner node + edge into the owning sector). Returns the count of stitched pairs.
+pub fn prelinker_stitch_overlap(
+    graphs: &mut [SectorGraph],
+    dist_edge_max: f64,
+    max_dy: f64,
+    over_connection_ratio: f64,
+) -> usize {
+    if graphs.len() < 2 || dist_edge_max <= 0.0 {
+        return 0;
+    }
+    // Build a global adjacency map by base node id (ignoring border bit 31) for over-connection checks.
+    let mut adj: BTreeMap<u32, Vec<(u32, f64)>> = BTreeMap::new();
+    for g in graphs.iter() {
+        for &(a, b) in &g.pairs {
+            if let (Some(na), Some(nb)) = (g.nodes.get(a), g.nodes.get(b)) {
+                let d = dist3(
+                    (na.pos[0], na.pos[1], na.pos[2]),
+                    (nb.pos[0], nb.pos[1], nb.pos[2]),
+                );
+                let ua = na.id & 0x7FFF_FFFF;
+                let ub = nb.id & 0x7FFF_FFFF;
+                adj.entry(ua).or_default().push((ub, d));
+                adj.entry(ub).or_default().push((ua, d));
+            }
+        }
+    }
+
+    // Collect cross-sector candidate pairs in the overlap band (margin = dist_edge_max).
+    let mut cands: Vec<(f64, usize, usize, usize, usize)> = Vec::new();
+    for i in 0..graphs.len() {
+        let Some((oxi, ozi)) = graphs[i].origin else {
+            continue;
+        };
+        for j in (i + 1)..graphs.len() {
+            let Some((oxj, ozj)) = graphs[j].origin else {
+                continue;
+            };
+            if (oxi - oxj).abs() > 100.0 + 1e-3 || (ozi - ozj).abs() > 100.0 + 1e-3 {
+                continue;
+            }
+            for (ni, a) in graphs[i].nodes.iter().enumerate() {
+                // Node a must lie within `dist_edge_max` of sector j's 100 m square.
+                let dx_j = (oxj - a.pos[0]).max(0.0).max(a.pos[0] - (oxj + 100.0));
+                let dz_j = (ozj - a.pos[2]).max(0.0).max(a.pos[2] - (ozj + 100.0));
+                if dx_j > dist_edge_max || dz_j > dist_edge_max {
+                    continue;
+                }
+                for (nj, b) in graphs[j].nodes.iter().enumerate() {
+                    if a.id == b.id {
+                        continue;
+                    }
+                    if (a.pos[1] - b.pos[1]).abs() > max_dy {
+                        continue;
+                    }
+                    let d = dist3(
+                        (a.pos[0], a.pos[1], a.pos[2]),
+                        (b.pos[0], b.pos[1], b.pos[2]),
+                    );
+                    if d > 1e-4 && d <= dist_edge_max {
+                        cands.push((d, i, ni, j, nj));
+                    }
+                }
+            }
+        }
+    }
+    cands.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| (a.1, a.2, a.3, a.4).cmp(&(b.1, b.2, b.3, b.4))));
+
+    let has_short_path = |adj: &BTreeMap<u32, Vec<(u32, f64)>>, start: u32, goal: u32, limit: f64| -> bool {
+        use std::cmp::Ordering;
+        use std::collections::BinaryHeap;
+        #[derive(Copy, Clone)]
+        struct St(f64, u32);
+        impl Eq for St {}
+        impl PartialEq for St {
+            fn eq(&self, o: &Self) -> bool {
+                self.0.to_bits() == o.0.to_bits() && self.1 == o.1
+            }
+        }
+        impl Ord for St {
+            fn cmp(&self, o: &Self) -> Ordering {
+                o.0.total_cmp(&self.0).then_with(|| o.1.cmp(&self.1))
+            }
+        }
+        impl PartialOrd for St {
+            fn partial_cmp(&self, o: &Self) -> Option<Ordering> {
+                Some(self.cmp(o))
+            }
+        }
+        let mut best: BTreeMap<u32, f64> = BTreeMap::new();
+        let mut heap = BinaryHeap::new();
+        best.insert(start, 0.0);
+        heap.push(St(0.0, start));
+        while let Some(St(cost, u)) = heap.pop() {
+            if cost > limit {
+                return false;
+            }
+            if u == goal {
+                return true;
+            }
+            if best.get(&u).is_some_and(|&b| cost > b) {
+                continue;
+            }
+            if let Some(nbs) = adj.get(&u) {
+                for &(v, w) in nbs {
+                    let nc = cost + w;
+                    if nc <= limit && best.get(&v).is_none_or(|&b| nc < b) {
+                        best.insert(v, nc);
+                        heap.push(St(nc, v));
+                    }
+                }
+            }
+        }
+        false
+    };
+
+    let mut stitched = 0usize;
+    for (d, si, ni, sj, nj) in cands {
+        let Some(na) = graphs[si].nodes.get(ni).copied() else {
+            continue;
+        };
+        let Some(nb) = graphs[sj].nodes.get(nj).copied() else {
+            continue;
+        };
+        let id_a = na.id & 0x7FFF_FFFF;
+        let id_b = nb.id & 0x7FFF_FFFF;
+        let limit = over_connection_ratio * d;
+        if over_connection_ratio > 1.0 && has_short_path(&adj, id_a, id_b, limit) {
+            continue;
+        }
+        let border_a = id_a | 0x8000_0000;
+        let border_b = id_b | 0x8000_0000;
+        if let Some(slot) = graphs[si].nodes.get_mut(ni) {
+            slot.id = border_a;
+        }
+        if let Some(slot) = graphs[sj].nodes.get_mut(nj) {
+            slot.id = border_b;
+        }
+        // Mirror border_b into sector si and border_a into sector sj so both sectors carry the link.
+        let idx_b_in_i = match graphs[si].nodes.iter().position(|n| n.id == border_b) {
+            Some(k) => k,
+            None => {
+                graphs[si].nodes.push(RouteNode {
+                    id: border_b,
+                    pos: nb.pos,
+                });
+                graphs[si].nodes.len() - 1
+            }
+        };
+        graphs[si].pairs.push((ni, idx_b_in_i));
+        let idx_a_in_j = match graphs[sj].nodes.iter().position(|n| n.id == border_a) {
+            Some(k) => k,
+            None => {
+                graphs[sj].nodes.push(RouteNode {
+                    id: border_a,
+                    pos: na.pos,
+                });
+                graphs[sj].nodes.len() - 1
+            }
+        };
+        graphs[sj].pairs.push((nj, idx_a_in_j));
+
+        adj.entry(id_a).or_default().push((id_b, d));
+        adj.entry(id_b).or_default().push((id_a, d));
+        stitched += 1;
+    }
+    stitched
+}
+
 /// The ids of the nodes some written edge ([`arcs`]) of some sector names: the nodes the file keeps.
 #[must_use]
 pub fn linked_arc_ids(graphs: &[SectorGraph], layout: &Layout) -> HashSet<u32> {
@@ -647,7 +824,11 @@ pub fn finalize<S: BuildHasher>(
             continue;
         }
         let d = dist3(at32(a)?, at32(b)?);
-        let f = (d * 16.0).floor();
+        let f = if layout.round_edge_costs {
+            (d * 16.0).round_ties_even()
+        } else {
+            (d * 16.0).floor()
+        };
         if !(0.0..4_294_967_296.0).contains(&f) {
             return Err(refused(format!("an edge cost of {d} m")));
         }
@@ -1203,6 +1384,64 @@ mod tests {
         let c = |k: usize| f.sectors[k].nodes.iter().map(|n| n.c >> 16).collect::<Vec<_>>();
         assert_eq!(c(0), vec![0, 0, 1, 0]);
         assert_eq!(c(1), vec![0, 1, 0, 0]);
+    }
+
+    #[test]
+    fn nkm5_prelinker_overlap_and_nkm6_round_edge_costs() {
+        // NKM6: dist3((0,0,0), (1.03,0,0)) * 16 = 16.48 -> floor 16, round_ties_even 16;
+        // dist3((0,0,0), (1.05,0,0)) * 16 = 16.80 -> floor 16, round_ties_even 17.
+        let g = SectorGraph {
+            sid: 0x0101,
+            bounds: [0.0, 100.0, 0.0, 1.0, 0.0, 100.0],
+            nodes: vec![
+                RouteNode { id: 1, pos: [0.0, 0.0, 0.0] },
+                RouteNode { id: 2, pos: [1.05, 0.0, 0.0] },
+            ],
+            pairs: vec![(0, 1)],
+            origin: Some((0.0, 0.0)),
+        };
+        let linked = linked_ids(std::slice::from_ref(&g));
+        let (_, e_floor) = finalize(&g, &linked, &Layout::default()).unwrap();
+        let (_, e_round) = finalize(
+            &g,
+            &linked,
+            &Layout {
+                round_edge_costs: true,
+                ..Layout::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(e_floor[0].tag & 0xFFFF, 16);
+        assert_eq!(e_round[0].tag & 0xFFFF, 17);
+
+        // NKM5: two adjacent sectors with nodes 6 m apart across the border (within 15 m DistEdgeMax).
+        let mut sgs = vec![
+            SectorGraph {
+                sid: 0x0101,
+                bounds: [0.0, 100.0, 0.0, 1.0, 0.0, 100.0],
+                nodes: vec![
+                    RouteNode { id: 10, pos: [97.0, 0.0, 50.0] },
+                    RouteNode { id: 11, pos: [90.0, 0.0, 50.0] },
+                ],
+                pairs: vec![(0, 1)],
+                origin: Some((0.0, 0.0)),
+            },
+            SectorGraph {
+                sid: 0x0201,
+                bounds: [100.0, 200.0, 0.0, 1.0, 0.0, 100.0],
+                nodes: vec![
+                    RouteNode { id: 20, pos: [103.0, 0.0, 50.0] },
+                    RouteNode { id: 21, pos: [110.0, 0.0, 50.0] },
+                ],
+                pairs: vec![(0, 1)],
+                origin: Some((100.0, 0.0)),
+            },
+        ];
+        let stitched = prelinker_stitch_overlap(&mut sgs, 15.0, 2.5, 1.2);
+        // (10, 20) is 6 m -> stitched; (11, 20) is 13 m, existing path 7 + 6 = 13 <= 1.2*13 -> skipped!
+        assert_eq!(stitched, 1, "only shortest non-redundant margin pair stitched");
+        assert_ne!(sgs[0].nodes[0].id & B, 0, "stitched node promoted to border");
+        assert_ne!(sgs[1].nodes[0].id & B, 0, "partner node promoted to border");
     }
 
     #[test]

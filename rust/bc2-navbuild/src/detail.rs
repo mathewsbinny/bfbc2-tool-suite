@@ -39,6 +39,38 @@ use crate::FastMap;
 /// Stored heights are ground + `EntityHeight` / 2, as the outline's.
 pub const Y_OFFSET: f64 = 0.95;
 
+/// Kynapse's 8-neighbour corner/diagonal mask cleanup (`Kaim::CMapBuilder::FUN_0114fe50`, round NKM3):
+/// operates on the 8-bit reachability mask at `CUdgVertex+0x0C` (bits 0..3 cardinal, bits 4..7 diagonal) to
+/// mark blocked diagonal corners when adjacent cardinal passages are absent.
+#[must_use]
+pub const fn kynapse_corner_mask_cleanup(mut mask: u8) -> u8 {
+    if (mask & 0x34) == 0 {
+        mask |= 0x30;
+    }
+    if (mask & 0xC8) == 0 {
+        mask |= 0xC0;
+    }
+    if (mask & 0x51) == 0 {
+        mask |= 0x50;
+    }
+    if (mask & 0xA2) == 0 {
+        mask |= 0xA0;
+    }
+    if (mask & 0x8A) == 0 {
+        mask |= 0x80;
+    }
+    if (mask & 0x49) == 0 {
+        mask |= 0x40;
+    }
+    if (mask & 0x26) == 0 {
+        mask |= 0x20;
+    }
+    if (mask & 0x15) == 0 {
+        mask |= 0x10;
+    }
+    mask
+}
+
 /// The four sides of a cell, in the order the reference visits them.
 const SIDES: [(i64, i64); 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
@@ -801,3 +833,18 @@ fn nearest_f_cells(fset: &BTreeSet<GridCell>, p: Half, axis: Axis, sign: i64) ->
 #[cfg(test)]
 #[path = "detail_tests.rs"]
 mod detail_tests;
+
+#[cfg(test)]
+mod nkm3_tests {
+    use super::kynapse_corner_mask_cleanup;
+
+    #[test]
+    fn kynapse_corner_mask_cleanup_matches_0114fe50() {
+        // Empty mask: every cardinal/diagonal group is absent -> all 4 diagonal bits (0xF0) set.
+        assert_eq!(kynapse_corner_mask_cleanup(0x00), 0xF0);
+        // Full cardinal mask (0x0F): every test has a cardinal bit set -> diagonals untouched.
+        assert_eq!(kynapse_corner_mask_cleanup(0x0F), 0x0F);
+        // Single cardinal bit 0x01 only: (mask & 0x34) == 0 -> sets 0x30; (mask & 0xC8) == 0 -> sets 0xC0.
+        assert_eq!(kynapse_corner_mask_cleanup(0x01), 0xF1);
+    }
+}
