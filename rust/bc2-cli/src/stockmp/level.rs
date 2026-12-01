@@ -396,10 +396,13 @@ pub fn generate(py: &mut Py, paths: &Paths, args: &[String]) -> PyResult<()> {
             Some(f) => Some(text(&f)?),
             None => None,
         };
-        let prefix = match faction.as_deref() {
-            Some("FactionUS") => "us",
-            Some("FactionRUS") => "ru",
-            other => {
+        let ww2 = is_ww2_level(&paths.lv);
+        let prefix = match (ww2, faction.as_deref()) {
+            (true, Some("FactionUS")) => "ww2_us",
+            (true, Some("FactionRUS" | "FactionJP" | "FactionJapan")) => "ww2_jp",
+            (false, Some("FactionUS")) => "us",
+            (false, Some("FactionRUS")) => "ru",
+            (_, other) => {
                 let shown = other.map_or_else(|| "None".to_owned(), str::to_owned);
                 return Err(Fail::Err(PyErr::new(
                     "ValueError",
@@ -590,8 +593,30 @@ pub(super) fn common(paths: &Paths, name: &str) -> PyResult<String> {
     unpacked(&bundle, &join(&paths.cache(), name))
 }
 
-/// `pipeline.kit_refs(paths)`: `us/assault` -> `objects/soldiers/us/assault/<SoldierAsset guid>` from `mp_common`.
+/// WW2-AIKITS: true when `lv` is a BF1943 Pacific / WW2 level (must use `WW2_US` / `WW2_JP` kits, never modern kits).
+#[must_use]
+pub fn is_ww2_level(lv: &str) -> bool {
+    let lower = lv.to_ascii_lowercase();
+    matches!(
+        lower.as_str(),
+        "wake_island_s" | "iwo_jima_s" | "guadal_canal" | "guadalcanal" | "guadalcanal_s" | "coral_sea"
+    ) || lower.starts_with("ww2_")
+}
+
+/// WW2-AIKITS: true when a kit reference points to a WW2 soldier kit (`objects/soldiers/ww2_us/...` or `ww2_jp/...`).
+#[must_use]
+pub fn is_ww2_kit_ref(kit_ref: &str) -> bool {
+    let lower = kit_ref.to_ascii_lowercase();
+    lower.starts_with("objects/soldiers/ww2_us/") || lower.starts_with("objects/soldiers/ww2_jp/")
+}
+
+/// `pipeline.kit_refs(paths)`: `us/assault` -> `objects/soldiers/us/assault/<SoldierAsset guid>` from `mp_common`,
+/// or for WW2 levels (`WW2-AIKITS`), `ww2_us/assault` / `ww2_jp/assault` from the level's own unpacked bundle
+/// (or `ww2_common`), never falling back to modern `mp_common` kits.
 fn kit_refs(paths: &Paths) -> PyResult<Vec<(String, String)>> {
+    if is_ww2_level(&paths.lv) {
+        return ww2_kit_refs(paths);
+    }
     let mp = common(paths, "mp_common")?;
     let mut out = Vec::new();
     for fac in ["US", "RU"] {
@@ -608,6 +633,71 @@ fn kit_refs(paths: &Paths) -> PyResult<Vec<(String, String)>> {
             if !isfile(&p) {
                 return Err(build_error(format!("mp_common has no {fac}/{kit} kit ({p})")));
             }
+            let data = fs::read(&p).map_err(|e| os_error(&p, &e))?;
+            let d = EditDbx::parse(&data).map_err(|_| Fail::Python)?;
+            if !d.has_partition() {
+                return Err(Fail::Python);
+            }
+            let asset: Vec<_> = d
+                .instances()
+                .into_iter()
+                .filter(|&e| d.attr(e, b"type").unwrap_or_default().ends_with(b".SoldierAsset"))
+                .collect();
+            let [one] = asset.as_slice() else {
+                return Err(build_error(format!("{p}: expected one SoldierAsset")));
+            };
+            let Some(guid) = d.attr(*one, b"guid") else {
+                return Err(build_error(format!("{p}: its SoldierAsset has no guid")));
+            };
+            let guid = text(guid)?;
+            if !guid.is_ascii() {
+                return Err(Fail::Python);
+            }
+            out.push((
+                format!("{}/{kit}", fac.to_lowercase()),
+                format!(
+                    "objects/soldiers/{}/{kit}/{}",
+                    fac.to_lowercase(),
+                    guid.to_ascii_lowercase()
+                ),
+            ));
+        }
+    }
+    Ok(out)
+}
+
+/// WW2-AIKITS: resolves `WW2_US` and `WW2_JP` soldier kits from the unpacked WW2 level (or `ww2_common`).
+fn ww2_kit_refs(paths: &Paths) -> PyResult<Vec<(String, String)>> {
+    let lv_dir = join(&paths.cache(), &paths.lv);
+    let ww2_common = common(paths, "ww2_common").ok();
+    let mut out = Vec::new();
+    for fac in ["WW2_US", "WW2_JP"] {
+        for kit in KIT_NAMES {
+            let cap = format!(
+                "{}{}",
+                kit.get(..1).unwrap_or("").to_uppercase(),
+                kit.get(1..).unwrap_or("")
+            );
+            let rel = join(&join(&join("Objects", "Soldiers"), fac), &format!("{cap}.dbx"));
+            let p_lv = join(&lv_dir, &rel);
+            let p = if isfile(&p_lv) {
+                p_lv
+            } else if let Some(ref wc) = ww2_common {
+                let p_wc = join(wc, &rel);
+                if isfile(&p_wc) {
+                    p_wc
+                } else {
+                    return Err(build_error(format!(
+                        "{}: missing WW2 kit {fac}/{kit} (refusing modern mp_common fallback)",
+                        paths.lv
+                    )));
+                }
+            } else {
+                return Err(build_error(format!(
+                    "{}: missing WW2 kit {fac}/{kit} ({p_lv}; refusing modern mp_common fallback)",
+                    paths.lv
+                )));
+            };
             let data = fs::read(&p).map_err(|e| os_error(&p, &e))?;
             let d = EditDbx::parse(&data).map_err(|_| Fail::Python)?;
             if !d.has_partition() {

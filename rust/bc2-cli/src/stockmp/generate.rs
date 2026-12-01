@@ -597,6 +597,23 @@ pub fn check(c: &Value) -> PyResult<Vec<String>> {
         return Ok(p);
     }
     let teams = c.get("teams").map_or(Ok(&[][..]), dict_items)?;
+    // WW2-AIKITS: refuse modern kits on WW2 levels (require WW2_US / WW2_JP kits only).
+    if let Some(lv) = c.get("lv").and_then(Value::as_str)
+        && super::level::is_ww2_level(lv)
+    {
+        for (team_name, tv) in teams {
+            if let Some(kits) = tv.get("kits") {
+                for (kit_name, kv) in dict_items(kits)? {
+                    let kit_ref = kv.as_str().unwrap_or("");
+                    if !super::level::is_ww2_kit_ref(kit_ref) {
+                        p.push(format!(
+                            "WW2 level {lv}: team {team_name} kit {kit_name} uses non-WW2 kit ref \"{kit_ref}\" (modern kits are refused on WW2 levels)"
+                        ));
+                    }
+                }
+            }
+        }
+    }
     let spawners = list_items(c.get("spawners").ok_or(Fail::Python)?)?;
     let orders = list_items(c.get("orders").ok_or(Fail::Python)?)?;
     let mut ids: Vec<Key> = Vec::new();
@@ -732,4 +749,86 @@ pub fn check(c: &Value) -> PyResult<Vec<String>> {
         }
     }
     Ok(p)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::stockmp::level::{is_ww2_kit_ref, is_ww2_level};
+
+    fn base_cfg(lv: &str, t1_kit: &str, t2_kit: &str) -> Value {
+        let s = |x: &str| Value::Str(x.to_owned());
+        Value::dict([
+            ("format", s("bfbc2-stockmp-ai")),
+            ("version", Value::Int(1)),
+            ("lv", s(lv)),
+            ("level", s(lv)),
+            ("mode", s("Conquest")),
+            (
+                "teams",
+                Value::dict([
+                    (
+                        "Team1",
+                        Value::dict([
+                            ("faction", s("FactionUS")),
+                            ("kits", Value::dict([("assault", s(t1_kit))])),
+                        ]),
+                    ),
+                    (
+                        "Team2",
+                        Value::dict([
+                            ("faction", s("FactionRUS")),
+                            ("kits", Value::dict([("assault", s(t2_kit))])),
+                        ]),
+                    ),
+                ]),
+            ),
+            ("defaults", Value::Dict(vec![])),
+            ("spawners", Value::List(vec![])),
+            ("orders", Value::List(vec![])),
+            ("template", s("template")),
+        ])
+    }
+
+    #[test]
+    fn ww2_aikits_refuses_modern_kits_and_accepts_ww2_kits() {
+        assert!(is_ww2_level("wake_island_s"));
+        assert!(is_ww2_level("iwo_jima_s"));
+        assert!(is_ww2_level("guadal_canal"));
+        assert!(is_ww2_level("coral_sea"));
+        assert!(!is_ww2_level("mp_005gr"));
+        assert!(!is_ww2_level("nam_mp_002cq"));
+
+        assert!(is_ww2_kit_ref("objects/soldiers/ww2_us/assault/1111"));
+        assert!(is_ww2_kit_ref("objects/soldiers/ww2_jp/recon/2222"));
+        assert!(!is_ww2_kit_ref("objects/soldiers/us/assault/3333"));
+        assert!(!is_ww2_kit_ref("objects/soldiers/ru/assault/4444"));
+
+        // WW2 level with modern kits -> refused
+        let bad = base_cfg(
+            "wake_island_s",
+            "objects/soldiers/us/assault/1111",
+            "objects/soldiers/ru/assault/2222",
+        );
+        let errs = check(&bad).unwrap_or_default();
+        assert_eq!(errs.len(), 2);
+        assert!(errs.iter().all(|e| e.contains("modern kits are refused")));
+
+        // WW2 level with WW2_US / WW2_JP kits -> accepted
+        let good = base_cfg(
+            "wake_island_s",
+            "objects/soldiers/ww2_us/assault/1111",
+            "objects/soldiers/ww2_jp/assault/2222",
+        );
+        let ok = check(&good).unwrap_or_default();
+        assert!(ok.is_empty(), "expected no errors, got {ok:?}");
+
+        // Modern level with modern kits -> accepted
+        let modern = base_cfg(
+            "mp_005gr",
+            "objects/soldiers/us/assault/1111",
+            "objects/soldiers/ru/assault/2222",
+        );
+        assert!(check(&modern).unwrap_or_default().is_empty());
+    }
 }
