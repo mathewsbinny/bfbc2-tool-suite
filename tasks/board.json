@@ -1864,6 +1864,26 @@
 "version": ""
 },
 {
+"category": "formats",
+"code": "BC1-RICH-DBX",
+"contention": false,
+"date": "2026-12-01",
+"decided": false,
+"depends": [],
+"id": "bc1-rich-dbx",
+"lane": "done",
+"note": "Verified already implemented in xenolith/engines/frostbite/src/bfbc1/dbx.rs:360-411: CrouchOnArrival maps to OrderEntityData.Stance (SOCrouching / SONoChange) and FightWhileRegrouping maps to ReadinessOnStart (RLCombat / RLReady) before the deprecated BFBC1 booleans are dropped.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": null,
+"tags": [
+"navai",
+"host"
+],
+"title": "Preserve BFBC1-only AI/SP DBX fields (FightWhileRegrouping, CrouchOnArrival, etc.) via sidecar + host extension",
+"version": ""
+},
+{
 "category": "repos",
 "code": "BF1943-RETIRE",
 "contention": false,
@@ -5468,6 +5488,25 @@
 "shaders"
 ],
 "title": "The engine's reading side as a second proof of every conversion, and a bc2 check tool",
+"version": ""
+},
+{
+"category": "eras",
+"code": "ERA-MODID-ALIGN",
+"contention": false,
+"date": "2026-12-01",
+"decided": false,
+"depends": [],
+"id": "era-modid-align",
+"lane": "done",
+"note": "Aligned opfor-vfs ModeSpec::matchmaking_mod_id, opfor-cli setup_bootstrap tests, and modules/bfbc1/manifest.toml to canonical BC1 (matching ERA-NAT-1 and ERA-TAGS) while keeping ModeId::from_level_tag accepting both BC1 and BFBC1.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"host"
+],
+"title": "Align ModeSpec::matchmaking_mod_id for BFBC1 from BFBC1 to canonical BC1 (ERA-NAT-1)",
 "version": ""
 },
 {
@@ -12677,6 +12716,25 @@
 },
 {
 "category": "shaders",
+"code": "SCR9-DONORS",
+"contention": false,
+"date": "2026-12-01",
+"decided": false,
+"depends": [],
+"id": "scr9-donors",
+"lane": "bfo",
+"note": "After SCR7a and SCR8a/b, rotors, propellers, glass, and remaining particle/decal shaders still fall back to BFBC2 donors. Audit and translate the remaining donor families where feasible and verify DX10/DX11 parity on the newly translated SCR8 shaders.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": null,
+"tags": [
+"shaders"
+],
+"title": "Translate remaining BF1943/BFBC1 donor shader families (rotors, propellers, glass, particles) & DX10/DX11 parity",
+"version": ""
+},
+{
+"category": "shaders",
 "code": "SCR9a",
 "contention": false,
 "date": "2026-12-01",
@@ -14544,6 +14602,26 @@
 "live"
 ],
 "title": "The next verification run: BFBC1 / BF1943 level loads after FIX6, CV1 and CV2 (an approved live run)",
+"version": ""
+},
+{
+"category": "host",
+"code": "VR4-ERA-SCR",
+"contention": false,
+"date": "2026-12-01",
+"decided": false,
+"depends": [],
+"id": "vr4-era-scr",
+"lane": "bfo",
+"note": "Post-ERA-TAGS and post-SCR7a/SCR8a/b live verification pass across BFBC1 SP (sp_01_greenacres), BFBC1 MP, and BF1943 levels confirming era tag resolution, shader rendering, and zero entry crashes.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"shaders",
+"host"
+],
+"title": "Live smoke verification of ERA-TAGS + SCR7a/SCR8a/b across BFBC1 SP, BFBC1 MP, and BF1943",
 "version": ""
 },
 {

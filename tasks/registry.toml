@@ -1295,6 +1295,19 @@ decisions = [
 ]
 
 [[task]]
+id = "bc1-rich-dbx"
+code = "BC1-RICH-DBX"
+title = "Preserve BFBC1-only AI/SP DBX fields (FightWhileRegrouping, CrouchOnArrival, etc.) via sidecar + host extension"
+lane = "done"
+repos = ["xenolith", "bfo"]
+category = "formats"
+tags = ["navai", "host"]
+raised = "2026-12-01"
+done = "2026-12-01"
+body = "Verified already implemented in xenolith/engines/frostbite/src/bfbc1/dbx.rs:360-411: CrouchOnArrival maps to OrderEntityData.Stance (SOCrouching / SONoChange) and FightWhileRegrouping maps to ReadinessOnStart (RLCombat / RLReady) before the deprecated BFBC1 booleans are dropped."
+source = "chat, 2026-12-01"
+
+[[task]]
 id = "bf1943-retire"
 code = "BF1943-RETIRE"
 title = "The two BF1943 repositories bundled and archived; battlefield-decomp-work set up"
@@ -3671,6 +3684,19 @@ score = { d = 4, t = 5, h = 48.0 }
 body = "Also answers CA0's ER0 questions (Q9: null assets, package.mft targets, big-endian DB typed Dx9, atlas suffix)."
 scope = "after DC0, beside NKM0 (the user, 2026-11-27): the engine's reading side as a second proof of every conversion - for each format the suite writes (DBX partitions and their instances, meshes, Havok, textures, shaders, terrain, level bundles, manifests), its loader in BFBC2Game.exe found on DC0's database and read: the fields it reads (offsets, types, sizes), defaults, ranges and checks, what it rejects or crashes on (the road-sign and checksum crashes as test cases), and the fields nothing reads (the \"fields nothing reads\" quirk settled); each fact a spec rule citing the address; then a static checker in the suite (bc2-formats, a `bc2 check` tool) that tests every converted file against those rules, run in CI on the synthetic corpus and on the WW2 / Onslaught builds; DICE's own files stay the first oracle (conversion-depth rule), the reader the second; no EA-derived code published, only facts, addresses and the checker; ER0 surveys the formats and orders them, ER1 ... one format family each"
 source = "TR0; ROADMAP Queued ER0 - ERn"
+
+[[task]]
+id = "era-modid-align"
+code = "ERA-MODID-ALIGN"
+title = "Align ModeSpec::matchmaking_mod_id for BFBC1 from BFBC1 to canonical BC1 (ERA-NAT-1)"
+lane = "done"
+repos = ["bfo"]
+category = "eras"
+tags = ["host"]
+raised = "2026-12-01"
+done = "2026-12-01"
+body = "Aligned opfor-vfs ModeSpec::matchmaking_mod_id, opfor-cli setup_bootstrap tests, and modules/bfbc1/manifest.toml to canonical BC1 (matching ERA-NAT-1 and ERA-TAGS) while keeping ModeId::from_level_tag accepting both BC1 and BFBC1."
+source = "chat, 2026-12-01"
 
 [[task]]
 id = "era-tags"
@@ -8401,6 +8427,18 @@ body = "SC1-rest: X4505, lower-opt retry + the 65 patches compiled. CT1 impact: 
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
+id = "scr9-donors"
+code = "SCR9-DONORS"
+title = "Translate remaining BF1943/BFBC1 donor shader families (rotors, propellers, glass, particles) & DX10/DX11 parity"
+lane = "bfo"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["shaders"]
+raised = "2026-12-01"
+body = "After SCR7a and SCR8a/b, rotors, propellers, glass, and remaining particle/decal shaders still fall back to BFBC2 donors. Audit and translate the remaining donor families where feasible and verify DX10/DX11 parity on the newly translated SCR8 shaders."
+source = "chat, 2026-12-01"
+
+[[task]]
 id = "scr9a"
 code = "SCR9a"
 title = "SC1-rest: X4510 >16 samplers, the DICE-evidenced Dx9 reduction or two-pass split (needs the user's ruling), part 1"
@@ -9652,6 +9690,18 @@ depends = ["fix6", "cv1", "cv2"]
 score = { d = 2, t = 2, h = 2.0 }
 body = "A live run the user approves (agent_rules.md live protocol): BFBC1 MP_Beachhead_Day1 and SP_01_Greenacres, BF1943 Wake, the BFBC2 campaign and MP again; D4's white-window run folds in. Waits for FIX6."
 source = "TK1 (2026-11-28) from _rounds/vr2/results.json"
+
+[[task]]
+id = "vr4-era-scr"
+code = "VR4-ERA-SCR"
+title = "Live smoke verification of ERA-TAGS + SCR7a/SCR8a/b across BFBC1 SP, BFBC1 MP, and BF1943"
+lane = "bfo"
+repos = ["bfo"]
+category = "host"
+tags = ["shaders", "host"]
+raised = "2026-12-01"
+body = "Post-ERA-TAGS and post-SCR7a/SCR8a/b live verification pass across BFBC1 SP (sp_01_greenacres), BFBC1 MP, and BF1943 levels confirming era tag resolution, shader rendering, and zero entry crashes."
+source = "chat, 2026-12-01"
 
 [[task]]
 id = "vw1"
