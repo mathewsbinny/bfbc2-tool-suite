@@ -292,6 +292,62 @@ pub struct Ported {
     pub plan_parts: Vec<(String, String, Donor)>,
     /// The mesh set's material names, sorted (`plan['materials']`).
     pub materials: Vec<String>,
+    /// Converted skeleton poses (`GrannyAnimation` `*skeletonpose.res` in the mesh's folder): (entry name, PC bytes).
+    pub poses: Vec<(String, Vec<u8>)>,
+    /// Names changed by `rename`: `(old, new)` pairs.
+    pub renamed: Vec<(String, String)>,
+    /// Output LOD names (`names['lods']`).
+    pub lod_names: Vec<String>,
+    /// Output mesh set name (`names['meshset']`).
+    pub meshset_name: String,
+}
+
+/// Apply a prefix rename map (longest prefix first, case-insensitive), matching `meshport.renamer`.
+#[must_use]
+pub fn rename_name(name: &str, prefixes: &[(String, String)]) -> String {
+    if prefixes.is_empty() {
+        return name.to_owned();
+    }
+    let mut pairs: Vec<&(String, String)> = prefixes.iter().collect();
+    pairs.sort_by_key(|(old, _)| std::cmp::Reverse(old.len()));
+    let low = name.to_lowercase();
+    for (old, new) in pairs {
+        let old_low = old.to_lowercase();
+        if low.starts_with(&old_low) {
+            return format!("{new}{}", &name[old.len()..]);
+        }
+    }
+    name.to_owned()
+}
+
+/// Rename a parsed mesh set's LOD settings, shader set names, and shader names in place, matching
+/// `meshport.rename_meshset`. Returns `(old, new)` for every name that changed.
+pub fn rename_meshset(
+    s: &mut bc2_formats::meshdata::MeshSet,
+    prefixes: &[(String, String)],
+) -> Vec<(String, String)> {
+    if prefixes.is_empty() {
+        return Vec::new();
+    }
+    let mut done: Vec<(String, String)> = Vec::new();
+    let mut r = |b: &[u8]| -> Vec<u8> {
+        let old: String = b.iter().map(|&c| char::from(c)).collect();
+        let new = rename_name(&old, prefixes);
+        if new != old {
+            done.push((old, new.clone()));
+        }
+        new.chars().map(|c| c as u8).collect()
+    };
+    s.lod_settings = r(&s.lod_settings);
+    for l in &mut s.lods {
+        for (name, shaders) in &mut l.sets {
+            *name = r(name);
+            for sh in shaders.iter_mut() {
+                *sh = r(sh);
+            }
+        }
+    }
+    done
 }
 
 /// A layout's donor: (the donor mesh, the part's folder), or none.
@@ -472,12 +528,26 @@ impl<'a> Porter<'a> {
     ///
     /// # Errors
     /// The reference's exception where it raises.
+    pub fn port_with(&mut self, name: &str, bare: bool) -> Result<Ported, PortError> {
+        self.port_full(name, bare, &[], &[])
+    }
+
+    /// Full `Porter.port(name, donors=..., rename=...)` including donor layouts, prefix renaming, and skeleton poses.
+    ///
+    /// # Errors
+    /// The reference's exception where it raises.
     #[allow(
         clippy::too_many_lines,
         clippy::many_single_char_names,
         reason = "Porter.port, step for step (its names)"
     )]
-    pub fn port_with(&mut self, name: &str, bare: bool) -> Result<Ported, PortError> {
+    pub fn port_full(
+        &mut self,
+        name: &str,
+        bare: bool,
+        donors: &[String],
+        rename: &[(String, String)],
+    ) -> Result<Ported, PortError> {
         use bc2_formats::meshdata::{self, Kind};
         let low = name.to_lowercase();
         let Some((kind, _)) = self.src.entry(&format!("{low}.res")) else {
@@ -524,7 +594,7 @@ impl<'a> Porter<'a> {
                         format!("{name} LOD {lod} {pn}: no layout in BF1943's shader databases"),
                     );
                 };
-                let (pc, how, donor) = self.pc_layout(name, lod, &pn, &bf, &[])?;
+                let (pc, how, donor) = self.pc_layout(name, lod, &pn, &bf, donors)?;
                 if !out.plan_parts.iter().any(|(p, _, _)| *p == pn) {
                     out.plan_parts.push((pn.clone(), how, donor));
                 }
@@ -561,15 +631,6 @@ impl<'a> Porter<'a> {
                 format!("{kind}: a mesh set the reader does not read (cut short or damaged)"),
             );
         };
-        let mut materials: Vec<String> = s
-            .lods
-            .iter()
-            .flat_map(|l| l.sets.iter().flat_map(|(_, shs)| shs.iter()))
-            .map(|sh| sh.iter().map(|&c| char::from(c)).collect::<String>())
-            .collect();
-        materials.sort();
-        materials.dedup();
-        out.materials = materials;
         for (l, pc) in s.lods.iter_mut().zip(&out.lods) {
             let Ok(h) = meshdata::parse_mesh(pc, false) else {
                 return perr("Refused", "mesh data: a converted LOD the header reader does not read");
@@ -586,24 +647,70 @@ impl<'a> Porter<'a> {
                 }
             }
         }
+        let mut renamed = rename_meshset(&mut s, rename);
+        let mut materials: Vec<String> = s
+            .lods
+            .iter()
+            .flat_map(|l| l.sets.iter().flat_map(|(_, shs)| shs.iter()))
+            .map(|sh| sh.iter().map(|&c| char::from(c)).collect::<String>())
+            .collect();
+        materials.sort();
+        materials.dedup();
+        out.materials = materials;
         let folder = format!("{}/", low.rsplit_once('/').map_or(low.as_str(), |(f, _)| f));
         let mut textures: Vec<(String, Vec<u8>)> = Vec::new();
+        let mut poses: Vec<(String, Vec<u8>)> = Vec::new();
         for key in self.entries_under(&folder) {
             let Some((t, n)) = self.src.entry(&key).map(|(t, n)| (t.to_owned(), n.to_owned())) else {
                 continue;
             };
-            if t != "XenonTexture" {
-                continue;
+            if t == "XenonTexture" {
+                let rn = rename_name(&n, rename);
+                match crate::texture::convert(&self.data(&key)?) {
+                    Ok(pc) => {
+                        match textures.iter_mut().find(|(x, _)| *x == rn) {
+                            Some(slot) => slot.1 = pc,
+                            None => textures.push((rn.clone(), pc)),
+                        }
+                        if rn != n {
+                            renamed.push((n, rn));
+                        }
+                    }
+                    Err(e) => out.notes.push(format!("{n}: not converted ({e})")),
+                }
+            } else if t == "GrannyAnimation"
+                && key.ends_with("skeletonpose.res")
+                && !key[folder.len()..].contains('/')
+            {
+                let rn = rename_name(&n, rename);
+                match crate::granny::to_pc(&self.data(&key)?, bones.as_ref()) {
+                    Ok(pc) => {
+                        match poses.iter_mut().find(|(x, _)| *x == rn) {
+                            Some(slot) => slot.1 = pc,
+                            None => poses.push((rn.clone(), pc)),
+                        }
+                        if rn != n {
+                            renamed.push((n, rn));
+                        }
+                    }
+                    Err(e) => out.notes.push(format!("{n}: not converted ({e})")),
+                }
             }
-            match crate::texture::convert(&self.data(&key)?) {
-                Ok(pc) => match textures.iter_mut().find(|(x, _)| *x == n) {
-                    Some(slot) => slot.1 = pc,
-                    None => textures.push((n, pc)),
-                },
-                Err(e) => out.notes.push(format!("{n}: not converted ({e})")),
+        }
+        let new_name = rename_name(name, rename);
+        out.lod_names = (0..out.lods.len())
+            .map(|i| format!("{new_name}_lod{i}_data"))
+            .collect();
+        out.meshset_name = new_name.clone();
+        if new_name != name {
+            renamed.push((name.to_owned(), new_name.clone()));
+            for i in 0..out.lods.len() {
+                renamed.push((format!("{name}_lod{i}_data"), format!("{new_name}_lod{i}_data")));
             }
         }
         out.textures = textures;
+        out.poses = poses;
+        out.renamed = renamed;
         out.meshset = meshdata::write_set(&s, k).map_err(|_| PortError {
             kind: "Refused".into(),
             msg: format!("{kind}: a mesh set the writer does not write"),

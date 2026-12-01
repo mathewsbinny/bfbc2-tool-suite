@@ -21,7 +21,141 @@ use bc2_menu::graft::{
 use crate::pyfmt::{docstring, str_repr};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, write_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-menu-tools/aptgraft.py");
+const SOURCE: &str = r###""""aptgraft.py - writes EA APT movies (Battlefield: Bad Company 2 menus and HUD, PC and Xbox 360) and grafts a
+character with everything it uses from one movie into another.
+
+  python aptgraft.py roundtrip <movie | folder>... [--pack] [--quiet]
+  python aptgraft.py convert <movie> <out.res> [--le | --be] [--pack]
+  python aptgraft.py deps <movie> <char>
+  python aptgraft.py graft <target> <source> <char> <out.res> [--frame N] [--depth D] [--name NAME] [--x X] [--y Y]
+  python aptgraft.py onslaught-timer <PC hudlayer_shared> <console hudlayer_shared> <out.res> [--no-lms] [--no-place]
+  python aptgraft.py mode-case <movie> <out.res> --function F --mode M --key K [--fallback TEXT]
+  python aptgraft.py mode-alias <movie> <out.res> --mode M --like L [--function F[,F...]]
+  python aptgraft.py label-alias <movie> <out.res> --like L --alias A[,A...]
+  python aptgraft.py crosshair-add <target> <source> <out.res> --id ID[,ID...] [--frame N]
+
+<movie>, <target>, <source>: a menu .res (a BIGF archive of <name>.apt, .const, .geo), a .apt with its .const / .geo
+beside it, or <bundle.fbrb>:<name> (read straight from a bundle). A folder: every SwfMovie of its unpacked bundles
+(FbrbTool unpack folders: fbrb.manifest names the SwfMovie entries) and every .res under it that is a movie.
+
+roundtrip  parses each movie into the model below, writes it back and compares: byte-identical .res (container and
+           all three members) or the first difference. --pack also writes a packed layout with every structure moved
+           (a 16-byte gap after the header) and checks that apt.py reads it as the same movie: the test that every
+           pointer is known.
+convert    writes a movie in the other byte order (Xbox 360 big-endian <-> PC little-endian), same layout.
+deps       the characters, imports, fonts, images (texture atlas entries), geometry and constants a character uses.
+graft      copies <char> of <source> into <target> (renumbered, after the target's characters) and places it on the
+           target's main timeline: frame N (default 0), depth D (default: the lowest depth the timeline never uses
+           above 1), instance NAME, at X, Y.
+onslaught-timer  the console HUD's Onslaught stopwatch (and its \"last man standing\" banner unless --no-lms) grafted
+           into a PC hudlayer_shared, with the console's visibility logic and event registrations (below).
+           --no-place: the same without placing anything (a diagnostic variant).
+mode-case  adds a game mode to a mode switch: in every function F, `if (<mode variable> == M) result = K` ahead of
+           its fallback (default \"Missing DESC tag!! \"). For Onslaught's objective text in the in-match menu:
+           mp_objectives --function getMapDesc --mode onslaught --key MP_LOADING_OBJECTIVE_ONSLAUGHT.
+mode-alias makes mode M take mode L's branch in switches `<mode value> === \"L\" -> branch` (a copy of the compare with
+           M next to it), in the functions F (default: every function with such a switch, named or anonymous). For
+           Onslaught's team names (by faction, as Conquest's): hud_root --mode onslaught --like conquest (the spawn
+           screen showed \"Missing DESC tag!! onslaught\"), loadingscreen_mp --function getTeamName,showGameModeComponents.
+label-alias  adds frame label A next to every frame label L (each timeline: the movie's and its sprites'), so a
+           name the movie looks up by label finds L's frame. For a new vehicle's HUD / kill-feed icon: weaponicon
+           --like PBLB --alias \"Type95 Boat\" (its icons are frames labelled with the vehicle's entity name).
+add_icon_frame (a function, no command): an icon of its own - an image character (pixels: the caller's, in the
+           movie's texture atlas, TextureFile = the image's id), a textured-quad shape of a given size drawing it, and
+           a frame labelled with the new name, placing it as the like frame places its shape, in each timeline whose
+           like frame places one (OPFOR src\\tools\\ww2\\type95_icon.py: the Type 95 boat's silhouette).
+crosshair-add  copies crosshair ID of <source>'s hud_crosshair (its crossHairs table: init() builds
+           crossHairs[\"ID\"] = new dice.CrossHair(this, \"<frame label>\", \"<clip>\"); changeWeapon(extern.chId) looks
+           the id up there, an id without an entry leaves the last crosshair frozen) into <target>'s: the characters
+           its frame shows beyond the \"none\" frame, grafted and placed on a free frame of the target's main timeline
+           (an empty frame followed by an empty one, showing what \"none\" shows; --frame N) under the frame label,
+           removed on the next frame; and the entry's code put into the target's init() after its last entry
+           (constants re-indexed, the registers it sets new ones, the source's registers holding one constant -
+           colours, alphas - replaced by the constant). Images become new image characters needing atlas entries
+           (reported); add_crosshair(images=...) instead re-points the source's textured parts at pixels of the
+           target's own images (tiles: OPFOR src\\tools\\ww2\\ww2_crosshairs.py, BF1943's Corsair / Zero / Sherman
+           gunsights in BFBC2's movie on reclaimed atlas boxes).
+Nothing is ever written into the game folder; outputs go where you say.
+
+THE MODEL. Every structure of the three members is a node: Raw (a header), Str (a C string), Words (32-bit fields; a
+field is a number or a Ref to another node) or Code (an action stream as instructions). A node remembers where it was
+read (`at`). Writing lays nodes out and resolves every Ref; byte order is chosen at write time (numbers, floats and
+multi-byte operands are swapped, strings are not).
+  layout \"keep\" (default): every node that kept its size stays at its offset; new and grown nodes go after the end of
+         the member (4-byte aligned; code keeps its offset modulo 4, which its operand alignment depends on); the
+         space a moved node leaves is zeroed. An unchanged movie is written back byte for byte, and an edited one
+         keeps all its old data where it was (the rule OPFOR's menu work follows, DEVELOPMENT_NOTES.md section 3).
+  layout \"pack\": every node in its old order, shifted by a multiple of 4 where something before it grew.
+The Apt runtime converts offsets to pointers in place, walking the structures, once per load: so no list is shared
+by two users (PushData lists in particular), which the model keeps true by copying, never sharing, new data.
+
+THE FORMAT (every field 32-bit in the movie's byte order unless said; P = a file offset into the same member).
+  .apt   \"Apt Data:74\\x1A\" then data. The movie (char 0; the .const header points at it), 60 bytes: 9, 0x09876543,
+         frame count, P frames, 0, character count, P character table (P per character, 0 = none / imported),
+         width, height, ms per frame, import count, P imports (16 bytes: P movie name, P name, character, 0),
+         export count, P exports (8 bytes: P name, character), 0.
+         Frames: 8 bytes each {item count, P item list -> P per item}. Items: 1 action {1, P code}; 2 frame label
+         {2, P name, flags, frame}; 3 place object (64 bytes: 3, flags, depth, character, 2x2 matrix (4 floats), x, y,
+         colour, ?, ratio, P name or 0, clip depth, P clip actions or 0 -> {count, P events -> 12 bytes {flags, key,
+         P code}}); 4 remove object {4, depth}; 5 background colour {5, colour}; 8 init action {8, sprite, P code}.
+         Characters {type, 0x09876543, ...}: shape 28 bytes (bounds: 4 floats, geometry id = the shape's id);
+         text 60 bytes (bounds, font, alignment, colour, height, read-only, multiline, word wrap, P text, P variable);
+         font 20 (P name, glyph count, P glyphs: 32-bit each); sprite 20 (frame count, P frames, 0); sound 12 (id);
+         image 12 (texture id = the image's id: its entry in the movie's texture atlas); static text 56 (bounds,
+         2x2 matrix, x, y, record count, P records -> 56 bytes {font, colour (4 floats), 5 fields, height, ?,
+         glyph count, P glyphs: 32-bit each}).
+         Code: AVM1 plus EA opcodes (apt.py's table). 32-bit operands of 0x81 0x83 0x87 0x88 0x8A 0x8B 0x8C 0x8E 0x94
+         0x96 0x99 0x9B 0x9D 0x9F 0xA1 0xA4-0xA7 0xB8 are 4-byte aligned from the start of the file (padding zero);
+         B4 / B7 (4 bytes) and A3 / B6 (2 bytes) are not aligned. Pointers: GetURL two strings, SetTarget / GotoLabel
+         / EA string opcodes one string, ConstantPool and PushData {count, P list of constant indices}.
+         DefineFunction 0x9B {P name, param count, P params (P per name), body size, 0x98765432, 0x12345678};
+         DefineFunction2 0x8E {P name, param count, u16 register count, u16 flags (two 16-bit fields: PC 02 00 29 00,
+         Xbox 360 00 02 00 29), P params ({register, P name} each), body size, 0x98765432, 0x12345678}; the body follows inline, the outer stream resumes after it. Branches are
+         relative to the end of the branch. Constant-pool operands (A2 AE AF B0-B3: a byte; A3: 16 bits) index the
+         current ConstantPool (function bodies inherit it); PushData items are indices into the .const table.
+  .const \"Apt constant file\\x1A\\0\\0\", P movie (into .apt), count, P entries -> {type, value}: type 1 string
+         (value = P C string in .const), 4 register (value = register number).
+  .geo   \"Apt PCGL geometry file\\x1A\\0\" (both platforms), count, P table -> 12 bytes {geometry id, part count,
+         P parts (P per part)}. Parts: 1 triangles {1, count, P vertices (6 floats per triangle), colour ARGB};
+         6 lines {6, count, P vertices (4 floats per line), colour}; 4 / 5 textured, 88 bytes {type, triangle count,
+         P vertices, colour, 16 texture-matrix fields, image character id, 0}. Looked up by id (the table is not
+         sorted).
+  BIGF   \"BIGF\", u32 little-endian file size, big-endian member count and header size, big-endian index {offset,
+         size, name}, members 4-byte aligned.
+2026-10-29: every one of the 92 different SwfMovies in the game copy's bundles (982 entries, Dist and Package: menus,
+HUDs, loaders) and the 17 Xbox 360 HUD movies of OPFOR's work folder write back byte for byte, packed and through the
+other byte order. All but four are read with nothing left over; those four (OPFOR's installed main_nav, main_root,
+main_popups, server_browser) hold dead data their in-place patches left behind - bytes no structure points at, which
+the keep layout writes back unchanged (`roundtrip` lists them as notes); their pristine copies have none.
+Detecting the byte order: the .const header's movie offset can lie inside the .apt read either way (Xbox 360
+hud_crosshair); the movie's signature decides.
+
+GRAFTING (Grafter): a character is copied with everything it reaches: sprites (frames, items, code), shapes and their
+geometry, text fields, static text, images (their texture atlas entries are NOT copied - reported), sounds. Character
+ids are renumbered after the target's; imported characters map to the target's import of the same movie / name (an
+import is added when missing); fonts map to the target's font of the same name. Code keeps its instructions: global
+constant indices (PushData, ConstantPool) are re-indexed into the target's constant table (constants added when
+missing), strings are copied. Code can also be taken from a range of a source stream (with a ConstantPool of the
+constants it uses) or built here (Builder). Grafted movies are written with .apt / .geo in the keep layout and .const
+packed (its entry table grows in place, its strings move behind it: the shape of the game's own constant files).
+
+THE ONSLAUGHT TIMER (onslaught-timer; console = Xbox 360 hudlayer_shared of Update #3, offsets in CON_SNIPPETS):
+  characters  console 184 onslaught_timer (sprite: setValue(cTime, isActive), updateTime - counts tenths locally every
+              3 frames -, setBestTime(bTime); children 181 \"box\" -> shape 36 (166 x 74, 75 % black triangles, no
+              texture), \"best\" / \"label\" (TextManager import, \"label\" = HUD_BEST_TIME), 183 \"timer\" (blink) -> 182
+              \"field\" (TextManager)); 146 lastManStanding (TextManager \"HUD_LAST_MAN_STANDING\").
+  timeline    frame 0: the banner placed and hidden, the timer hidden unless extern.gameModeID == \"onslaught\";
+              init (console frame 1; on PC frame 0, ahead of its script - the PC movie skips frame 1):
+              _root.catchEvent(\"coopRoundTime\", fn(time, isActive) -> onslaught_timer.setValue(time, isActive)),
+              catchEvent(\"coopOldBestRoundTime\", fn(time) -> setBestTime(time)), isLastMan = false, lmsShow / lmsHide;
+              playing: the timer placed at (96, 397); playing / playing_empty / playing_hardcore: banner shown only for
+              isLastMan in onslaught, timer hidden outside onslaught; playing_hardcore: moved to (96, 560);
+              notplaying: both removed; killed: the timer placed at (557, 90), without its box in onslaught, hidden
+              otherwise; menu: removed. Depths: the first three the PC timeline never uses from 94 up. The console's
+              victory-screen use (setVictoryData, onsMessage, ONS_* texts, eor externs) is not taken.
+  externs     the console code reads extern.coopOldBestRoundTime (not in the PC exe's name table) and
+              extern.isScreenHD (no PC movie reads it); both are replaced (EXTERN_FIX), and the graft refuses any
+              other extern the PC movie does not read itself. The first one crashed the game in the first version.""""###;
 
 /// `AptError(msg)` as the command line raises it (the library's [`bc2_menu::error::MenuError::Apt`], as the
 /// Python's exception).

@@ -7,7 +7,32 @@ use bc2_formats::aimanim::{self, Block, Quad};
 use crate::pyfmt::{docstring, float_repr};
 use crate::pyproc::{Fail, Py, PyResult, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-anim-tools/aimanim.py");
+const SOURCE: &str = r###""""Generated aim poses (AimAnimation resources, `*_generatedaimanimation.res`): read, written for the PC, bones
+renumbered - Battlefield 1943's (Xbox 360, big-endian) to BFBC2's.
+
+A third-person weapon's aim pose: the upper body and the weapon bones over a grid of aim directions (25 poses: 5 x 5).
+Layout (decoded 2026-11-08 from BFBC2's and BF1943's files; every file of both games reads to its exact size):
+
+  0x00  u32 1 (version)
+  0x04  u32 an address (the build tool's; the data's at 0x0c - kept as is)
+  0x08  u32 data size (the file less 12 bytes)
+  0x0c  u32 the address + 0x10
+  0x10  u32 bone count
+  0x14  u8 pose count (25), 3 bytes 0
+  0x18  u32 0
+  0x1c  bone count x (u8 skeleton bone index, u8 kind)
+  then 0 bytes to a 16-byte boundary counted from 0x0c, and per bone in table order:
+    kind 0 (fixed)      position (x, y, z, 1) and rotation quaternion (x, y, z, w)          32 bytes
+    kind 1 (rotation)   position (x, y, z, 0), then pose count x quaternion                 16 + 16 n
+    kind 2 (moving)     pose count x (position (x, y, z, 1), quaternion)                    32 n
+All numbers 32-bit floats. Nothing else (the \"memory addresses\" the importer listed were the two header words).
+
+    python aimanim.py <file.res> [--big]          prints the bones and the first pose
+
+parse, write and to_pc run in the suite's Rust core (round F3: bc2_native.aimanim_parse / aimanim_write /
+aimanim_to_pc, bc2_formats::aimanim), which they need (bfbc2core.native.NativeMissing says how to get it). Their
+Python reference was retired in round RT1 against its recorded answers (tests/f3_golden_aim.json); a file or a value
+the core does not take (cut or damaged, a NaN, a value out of range or of another type) raises AimError.""""###;
 
 /// A pose's four floats as Python prints a tuple of them.
 fn quad(q: &Quad) -> String {

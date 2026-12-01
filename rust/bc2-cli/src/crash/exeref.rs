@@ -11,7 +11,23 @@ use super::common::{find_exe, here, hex_alt, hex_width, isfile, join, py_int, re
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyErr, PyResult};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-automated-map-and-bot-test-harness/crash-reader/exeref.py");
+const SOURCE: &str = r###""""exeref.py - where BFBC2Game.exe uses a string or an address, with a short disassembly window around each place.
+
+  python exeref.py str <text> [--exact] [--max 20] [--dis [N]]
+        the exe's C strings containing <text> (or equal to it, --exact); for each, the instructions that use its
+        address (push / mov / cmp / lea ... with it as an immediate or displacement), in which function; --dis shows
+        N instructions (default 6) before and after each
+  python exeref.py refs <address> [--max 40] [--dis [N]]
+        the instructions that use an address: as an immediate or displacement, or as the target of a call / jmp
+  python exeref.py dis <address> [--before 0x20] [--after 0x40]
+        a short window of code around an address (at most 0x100 bytes each way), the instruction at it marked;
+        strings and known functions named
+Options: --exe <BFBC2Game.exe> (default: Project OPFOR BFBC2's game copy, as the crash reader finds it), --symbols <file>
+(more names, the crash reader's format; symbols_795745.txt is always read).
+
+For targeted questions (\"which code reads this setting name\", \"who calls this function\") - the suite's rule is short,
+targeted disassembly, no bulk decompiling: windows are capped and nothing is exported. Needs pefile and capstone
+(pip install pefile capstone), like the crash reader's code view. Reads the exe only.""""###;
 
 /// `take`'s answer: the flag missing, present without a value, or its value.
 #[derive(Debug, Clone, PartialEq, Eq)]

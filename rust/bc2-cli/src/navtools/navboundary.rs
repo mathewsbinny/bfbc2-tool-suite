@@ -28,7 +28,27 @@ use crate::pyfmt::{docstring, float_repr};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navboundary.py");
+const SOURCE: &str = r###""""NavKit: cell-by-cell area boundary diagnostic against DICE's path data (normal pitch, single-layer columns).
+
+  navboundary.py <level> [<candidate.hpd>] [--out <folder>] [--region x0,z0,x1,z1] [--opfor <folder>]
+
+The candidate defaults to OPFOR's work\\navkit\\regress\\<level>.hpd (navregress.py's build). Every straight
+neighbour edge between two cells that both datasets have is classified:
+  match      a boundary in both (the two cells are in different areas in DICE's data and in NavKit's)
+  missing    a DICE boundary NavKit does not have (NavKit merges the two DICE areas there)
+  extra      a NavKit boundary DICE does not have
+  (interior) no boundary in either
+Per cell: DICE and NavKit area, terrain height and slope, whether the DICE area is a single cell (DICE cuts steep
+cells off on their own) and whether NavKit merges the DICE area with others. Columns with more than one floor in
+either dataset are left out (counted in the summary).
+
+Measures (summary.json): boundary precision / recall at 0, 1 and 2 cells' tolerance, exact area matches, DICE areas
+merged / split, portal count and displacement (each portal's midpoint to the nearest portal midpoint of the other
+dataset, both ways), ground in one dataset only.
+
+Writes to --out (default OPFOR's work\\navkit\\boundary\\<level>): cells.csv, edges.csv (non-interior edges),
+portals.csv, summary.json, and maps: overview.png (whole level) and worst_sector.png (the 100 m square with the
+most missing + extra edges), or region.png for --region.""""###;
 
 /// A value as Python's `str()` prints it.
 pub fn py_str(v: &Value) -> String {

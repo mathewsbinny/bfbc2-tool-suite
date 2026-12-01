@@ -73,6 +73,7 @@ pub fn run(no_detail: bool, features: bc2_navbuild::navfeat::Features) -> Run {
 }
 
 /// `pr.samples08(lv)`.
+#[allow(dead_code)]
 pub fn samples08(pr: &Project, lv: &str) -> PyResult<Option<String>> {
     root(pr).samples08(lv).map_err(fail)
 }

@@ -34,7 +34,38 @@ use crate::pyfmt::{docstring, float_repr, thousands};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navwater_mesh.py");
+const SOURCE: &str = r###""""NavKit: navigation mesh for boats on a level's water - a side file for OPFOR's bot layer (prototype, 2026-10-26).
+
+  navwater_mesh.py <level> [--profile pbl|pwc] [--pitch 2] [--box minx,minz,maxx,maxz] [--infantry <pathdata.hpd>]
+                   [--out <folder>] [--opfor <folder>] [--no-objects] [--no-samples]
+
+Why a side file and not Kynapse data: BC2 has no water pathfinding. The AI's vehicle profiles
+(mp_common / sp_common AI/Behaviours, AIVehicleBehaviourData) carry a Navigation type of NTNone, NTGround or
+NTHelicopter - the only three the executable knows - and the patrol boat's driver profile \"PBL\" is NTNone with no
+PathfindingType: the game never asks Kynapse for a boat route (the jet ski's driver uses the \"Car\" profile, NTGround
+on the land vehicle data, which has no water). See research\\CROSS_DOMAIN_ROUTES.md.
+
+The mesh: a grid of cells (default 2 m) over the level's water surface (core/bfbc2core/water.py), within a box
+(default: the in-game sampling box of the level, else the terrain's bounds). A cell is
+  water        the water surface lies above the terrain there,
+  blocked      the terrain, a sampled surface (OPFOR's in-game collision samples, when there are some) or a
+               placed object's collision triangle lies in the hull band: from the boat's draft under the surface
+               to its height above it (shallows, piers, docks, wrecks, ships, buoys, bridge piers); a bridge deck
+               higher than the band does not block,
+  navigable    water and not blocked,
+  free         navigable and no blocked or dry cell within the boat's radius (the boat's centre may go there).
+Free cells form regions (8-connected, a diagonal step needs a free side cell). Each region gets route nodes (in
+each block of 8 x 8 cells the cell with the most clearance per region piece), edges between nodes up to two
+blocks apart that see each other over free cells (cost: metres), and repair links where a region's graph would
+fall apart. Shore links join the boat mesh to infantry ground (a path-data file's walkable cells): a free cell
+within reach of infantry ground at the water line (beach: ground down to 1.5 m under the surface - DICE's wading
+limit, navwater.py) or just above it (dock: object ground up to 3 m above), one per 20 m of shore, each with the
+infantry route node and island at its land end. Sea-vehicle spawns of the level are attached to the mesh.
+
+Output (only under the --out folder, default OPFOR's work\\navwater\\<level>\\):
+  <level>.<profile>.watermesh.json   the side file (format 'opfor-watermesh' 1, described in WATERMESH_FORMAT)
+  <level>.<profile>.png              a picture of it
+  <level>.<profile>.report.json      the validation figures""""###;
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 /// `base64.b64encode(data).decode('ascii')`.

@@ -24,7 +24,38 @@ use crate::pyjson::Value;
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-automated-map-and-bot-test-harness/harness.py");
+const SOURCE: &str = r###""""BFBC2 map and bot test harness: offline tests of levels and their path data, saved per named run and compared
+between runs (DESIGN.md section 4.5, milestone M5; this folder's README).
+
+  harness.py run [<name>] [--levels sp_004_b,sp_009] [--files dice,navkit,installed] [--navkit auto|regress|build|<path {lv}>]
+                 [--tests structure,reachability,battery,orders,offsets,parity,level] [--pairs 200] [--level-pairs 100]
+                 [--seed 1] [--reference <run>] [--scale 1] [--opfor <folder>] [--runs <folder>]
+  harness.py show <run> [--details 3]          a saved run as text (a name in the runs folder, or a .json path)
+  harness.py compare <base> <new> [--scale 1]  what got worse or better; exit code 1 on a regression
+  harness.py list                              the saved runs
+  harness.py import-log <run> --level <lv> [--log <opfor.log>] [--session -1]
+                                               the in-game checks from a session of an opfor.log the user's own run left
+                                               (OPFOR's testrun.bat or a play test); the game is never started here
+  harness.py ingame <level>                    ON HOLD - needs playtest: what the in-game tests will do
+
+run: per level, every path-data file asked for (dice: DICE's original; navkit: NavKit's build - by default
+work\\navkit\\regress\\<lv>.hpd, else work\\navkit\\<lv>\\pathdata.hpd; installed: what the game loads, when not DICE's):
+  structure     hpdcheck (closed boundaries, edges, node order, zero-length edges)
+  reachability  soldier spawns -> AreaOrders / M-COMs / capture points / objectives over the route graph; islands;
+                against DICE's file, the share of its connected pairs that this file connects
+  battery       --pairs random ground point pairs from DICE's cells (seeded: the same in every run) and --level-pairs
+                spawn -> target pairs through the path test; success, length against DICE's routes
+  orders        a route node within 15 m of every AI order, and the order on an area
+  offsets       the file's sector ids against the level's SectorOffsets asset
+  parity        NavKit's DICE-parity measures (navparity), from a saved navparity / navregress run of the same file
+                when there is one, else measured and cached; against navregress's reference run \"regression\"
+and per level the AI-readiness checks from files (HasAI, AI spawners, templates and their partitions in the load set,
+kits, AreaOrders, the SectorOffsets asset, installed path data); the in-game checks stay on hold.
+Default levels: every level with DICE path data (NavKit's 13 campaign levels and ONS_MP_002 / 004) - over an hour on
+the first run (DICE-parity of NavKit's builds, about 1-15 minutes per level, is cached); --levels for a subset.
+Saved as <OPFOR>\\work\\harness\\runs\\<name>.json (default name \"last\"); with --reference, compared with that run.
+Exit code: 0 nothing failed (and no regression), 1 a test failed, something got worse, or a run was not
+found (run --reference with an unknown run: 2).""""###;
 
 /// `print(text)` on the line-buffered stdout.
 fn say(py: &mut Py, text: &str) -> PyResult<()> {

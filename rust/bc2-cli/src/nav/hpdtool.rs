@@ -16,7 +16,29 @@ use super::common::{arg, basename, dirname, hex_spaced, index, isdir, join, py_i
 use crate::pyfmt::{docstring, float_g, float_repr, round_to, str_repr};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/hpdtool.py");
+const SOURCE: &str = r###""""hpdtool.py - reader/writer for BFBC2 Kynapse navigation data (pathdata.hpd).
+
+Part of BC2 NavKit (see ..\\README.md; written from ..\\research\\KYNAPSE_SPEC.md).
+
+Usage:
+    python hpdtool.py info <pathdata.hpd>                 file summary
+    python hpdtool.py sector <pathdata.hpd> <index>       one sector: nodes, edges, mesh header
+    python hpdtool.py roundtrip <file-or-folder>...       parse + write back, compare byte for byte
+    python hpdtool.py coverage <file-or-folder>...        check every byte of every runtime mesh is explained
+    python hpdtool.py meshtrip <file-or-folder>...        structured mesh model (kymesh.py) round trip
+
+Sector.mesh holds the raw runtime-mesh record; kymesh.parse_mesh / write_mesh convert it to and
+from the structured model (areas, portals, outlines, cells, neighbour links).
+
+parse runs in the suite's Rust core only (round F0: bc2_native.hpd_parse; round RT3 ported the reference's errors -
+its ValueError and struct.error, in its words - and its reading of NaNs, then retired parse_reference against its
+recorded answers, bfbc2-auto-navkit/tests/f0_pathdata_replay*.json). write runs in the Rust core when it is built
+(bc2_native.hpd_write, the same bytes; where the reference would raise, or a value is a NaN, the Python runs, so the
+error stays this module's): write_reference is the Python, kept as the reference and the fallback for the objects
+NavKit's Python build assembles; BFBC2_PURE_PYTHON=1 or use_native(False) runs it only. mesh_layout and mesh_coverage run in the Rust core
+only (round F3: bc2_native.hpd_mesh_layout / hpd_mesh_coverage, which raise the reference's ValueError and
+struct.error with its messages since round RT2); their Python was retired in round RT2 against its recorded answers
+(tests/f3_golden_hpd.json).""""###;
 
 fn usage(py: &mut Py) -> PyResult<i32> {
     py.print(&docstring(SOURCE))?;

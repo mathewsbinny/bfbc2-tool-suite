@@ -266,3 +266,123 @@ pub fn info(s: &Samples) -> (usize, usize, usize, usize) {
     let ok = walkable(s, 40.0).iter().filter(|&&b| b).count();
     (most, blocked, faults, ok)
 }
+
+/// `navwalk.OUTLINE_Y_OFFSET`: outline heights in `pathdata.hpd` = ground + `EntityHeight / 2`.
+pub const OUTLINE_Y_OFFSET: f64 = 0.95;
+
+/// `navwalk.score(s, keep, hpd, tol)`'s figures.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct WalkScore {
+    /// Reference layers fully inside a cell (`cov >= 1`).
+    pub reference: usize,
+    /// Percentage of reference layers found in the exact column.
+    pub found: f64,
+    /// Percentage of reference layers found within one cell (0 or 1 cell away).
+    pub found_near: f64,
+    /// Percentage of extra kept surfaces (relative to `reference`).
+    pub extra: f64,
+    /// Percentage of extra kept surfaces with no reference layer within one cell.
+    pub extra_far: f64,
+    /// Agreement within one cell: `100 - ((full - found - near) + far) / max(full + far, 1) * 100`.
+    pub within_one_cell: f64,
+}
+
+/// `navwalk.score(s, keep, hpd, tol=0.6)`: DICE layers (cells fully inside an area) found exactly / within one cell,
+/// and kept surfaces with no reference layer at that height in the cell or its neighbours.
+#[must_use]
+pub fn score(s: &Samples, keep: &[bool], f: &hpd::HpdFile<'_>, tol: f64) -> Option<WalkScore> {
+    let raw_ref = reference_cells(s, f)?;
+    let reference: HashMap<usize, Vec<Layer>> = raw_ref
+        .into_iter()
+        .map(|(c, layers)| {
+            (
+                c,
+                layers
+                    .into_iter()
+                    .map(|(lo, hi, cv)| (lo - OUTLINE_Y_OFFSET, hi - OUTLINE_Y_OFFSET, cv))
+                    .collect(),
+            )
+        })
+        .collect();
+    let col_of = column_of(s);
+    let kept_near = |c: usize, lo: f64, hi: f64, r: isize| -> bool {
+        let i = (c % s.nx) as isize;
+        let j = (c / s.nx) as isize;
+        for dj in -r..=r {
+            for di in -r..=r {
+                let a = i + di;
+                let b = j + dj;
+                if a >= 0 && (a as usize) < s.nx && b >= 0 && (b as usize) < s.nz {
+                    let cc = (b as usize) * s.nx + (a as usize);
+                    for n in s.start[cc]..s.start[cc + 1] {
+                        if keep[n] && lo - tol <= s.y[n] && s.y[n] <= hi + tol {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        false
+    };
+    let (mut full, mut found, mut near) = (0usize, 0usize, 0usize);
+    for (&c, layers) in &reference {
+        for &(lo, hi, cov) in layers {
+            if cov < 1.0 {
+                continue;
+            }
+            full += 1;
+            if kept_near(c, lo, hi, 0) {
+                found += 1;
+            } else if kept_near(c, lo, hi, 1) {
+                near += 1;
+            }
+        }
+    }
+    let (mut extra, mut far) = (0usize, 0usize);
+    for (k, &is_kept) in keep.iter().enumerate() {
+        if !is_kept {
+            continue;
+        }
+        let c = col_of[k];
+        let yk = s.y[k];
+        if reference
+            .get(&c)
+            .is_some_and(|ls| ls.iter().any(|&(lo, hi, _)| lo - tol <= yk && yk <= hi + tol))
+        {
+            continue;
+        }
+        extra += 1;
+        let i = (c % s.nx) as isize;
+        let j = (c / s.nx) as isize;
+        let mut any_near = false;
+        'outer: for dj in -1isize..=1 {
+            for di in -1isize..=1 {
+                let a = i + di;
+                let b = j + dj;
+                if a >= 0 && (a as usize) < s.nx && b >= 0 && (b as usize) < s.nz {
+                    let cc = (b as usize) * s.nx + (a as usize);
+                    if reference
+                        .get(&cc)
+                        .is_some_and(|ls| ls.iter().any(|&(lo, hi, _)| lo - tol <= yk && yk <= hi + tol))
+                    {
+                        any_near = true;
+                        break 'outer;
+                    }
+                }
+            }
+        }
+        if !any_near {
+            far += 1;
+        }
+    }
+    let full_f = full as f64;
+    let within = 100.0 - ((full - found - near) + far) as f64 / (full + far).max(1) as f64 * 100.0;
+    Some(WalkScore {
+        reference: full,
+        found: found as f64 / full_f * 100.0,
+        found_near: (found + near) as f64 / full_f * 100.0,
+        extra: extra as f64 / full_f * 100.0,
+        extra_far: far as f64 / full_f * 100.0,
+        within_one_cell: within,
+    })
+}

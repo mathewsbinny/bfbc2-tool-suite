@@ -18,7 +18,45 @@ use super::{latin1, lower};
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-console-readers/apt/apt.py");
+const SOURCE: &str = r###""""apt.py - read-only reader for EA \"APT\" UI movies (Battlefield: Bad Company 2 menus), PC and Xbox 360.
+
+Usage: python apt.py info  <movie>                  movie size, frames, characters by type, byte order
+       python apt.py chars <movie> [type]           every character (type: shape, text, font, sprite, image, movie...)
+       python apt.py dump  <movie> [out.txt]        structure (frames, labels, placements) and bytecode
+       python apt.py find  <movie> <text>           constants and strings containing <text>, with their users
+
+<movie> is a menu resource (a SwfMovie .res: a BIGF archive of <name>.apt, <name>.const, <name>.geo) or the
+.apt file itself with its .const next to it.
+
+Format (OpenSAGE's APT reader and inspection of BC2's files; OPFOR's AptTool documents the same layout):
+  .const : \"Apt constant file\\x1A\\0\\0\" | u32 movie offset (in .apt) | u32 count | u32 entries offset
+           | count x {u32 type, u32 value}: type 1 string (value = offset of a C string in .const), 4 register.
+  .apt   : \"Apt Data:...\" then data; every pointer is a file offset into .apt. Characters start {u32 type,
+           u32 0x09876543}: 1 shape, 2 text, 3 font, 4 button, 5 sprite, 7 image, 9 movie, 10 static text.
+           Movie: frame count, frames, ptr, character count, characters, width, height, ms per frame,
+           import count, imports, export count, exports. Sprite: frame count, frames. Image: texture id.
+           Shape: bounds (4 floats), geometry id (a shape in .geo). Frame {u32 item count, u32 items -> u32[]}.
+           Items {u32 type}: 1 action, 2 frame label {name, flags, frame}, 3 place object, 4 remove object,
+           5 background colour, 8 init action {sprite, bytecode}.
+  Bytecode: AVM1 (Flash ActionScript 1/2) plus EA opcodes; opcodes >= 0x80 carry arguments, 32-bit ones aligned
+  to 4 bytes from the start of the file. Unlike Flash, GetURL2 (0x9A) has no argument and GotoFrame2 (0x9F) an
+  aligned 32-bit one (2026-10-26: with these, every function body of the 56 PC and Xbox 360 menu and HUD movies
+  checked decodes exactly to its end; aptcheck.py in bfbc2-menu-tools relies on that).
+The PC files are little-endian, the Xbox 360 ones big-endian: every 32-bit field, float and multi-byte immediate
+is swapped; the layout is the same. The byte order is detected from the .const header (the movie offset that lies
+inside the .apt file).
+
+Related formats (2026-10-24, same byte order rule):
+  .geo  : \"Apt PCGL geometry file\\x1A\\0\" | u32 count at 0x18 | u32 table at 0x1C -> count x {u32 geometry id
+          (= the shape's character id), u32 part count, u32 -> u32[] part pointers}. A textured part is 88 bytes:
+          u32 5, u32 triangle count, u32 -> vertices (float x, y; 3 per triangle), u32 colour, a texture matrix,
+          u32 image character id at +80.
+  Image characters' pixels live in the menu's texture atlas (<menu>_textures_Win32 / _Xenon): atlas_meta.dbx
+  (UI.UITextureAtlasInfo: TextureFile = the image character id, MinU / MaxU / MinV / MaxV) and atlas0.res (92-byte
+  header with width / height at 16 / 20; PC: linear DXT5 4096 x 4096; Xbox 360: tiled, 16-bit-swapped DXT5).
+Apt converts a movie's offsets to pointers once, in place, by walking its structures when it loads it (BC2's
+runtime 0x1309880 for bytecode; the character walk and its inverse at 0x1319730) - see OPFOR's DEVELOPMENT_NOTES.md
+for the rules this sets for editing movies.""""###;
 const SIG: u32 = 0x0987_6543;
 
 /// `CHAR_TYPES.get(t)`.

@@ -1162,7 +1162,7 @@ fn where_f64(mask: &[bool], a: &[f64], b: Floats) -> Floats {
 
 /// `navwalk.on_objects(s, tris, tol)`: the bounding-box filter (in the triangles' dtype: NumPy casts the Python
 /// floats to `float32` for a `float32` array), then the rule.
-fn on_objects(s: &Samples, grid: &Grid, tris: Option<&Tris>, tol: f64) -> Result<Vec<bool>, NavError> {
+pub(crate) fn on_objects(s: &Samples, grid: &Grid, tris: Option<&Tris>, tol: f64) -> Result<Vec<bool>, NavError> {
     let n = s.len();
     let Some(t) = tris.filter(|t| !t.tris.is_empty()) else {
         return Ok(vec![false; n]);
@@ -1186,7 +1186,7 @@ fn on_objects(s: &Samples, grid: &Grid, tris: Option<&Tris>, tol: f64) -> Result
     grid.on_objects(&kept, tol)
 }
 
-fn near_objects(
+pub(crate) fn near_objects(
     grid: &Grid,
     n: usize,
     tris: Option<&Tris>,

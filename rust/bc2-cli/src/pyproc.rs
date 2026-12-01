@@ -29,7 +29,6 @@
 use std::fmt::Write as _;
 use std::fs::OpenOptions;
 use std::io::{self, Write as _};
-use std::path::PathBuf;
 use std::process::ExitCode;
 
 #[allow(unused_imports, reason = "a group built alone uses some of them")]
@@ -296,62 +295,7 @@ fn trace(tool: &str, who: &str) {
     }
 }
 
-/// The suite's configured Python: `bin\python.txt` beside the binary's suite, one line naming the interpreter
-/// (absolute, or relative to the suite folder). `build_native.py` writes the Python it built with; a shipped suite
-/// names the one it brings.
-pub const PYTHON_TXT: &str = "bin\\python.txt";
-
-/// `name` on `PATH` (as given when it names a file already).
-fn on_path(name: &str) -> Option<PathBuf> {
-    let p = PathBuf::from(name);
-    if p.is_file() {
-        return Some(p);
-    }
-    if p.components().count() != 1 {
-        return None;
-    }
-    let path = std::env::var_os("PATH")?;
-    let exe = if cfg!(windows) && p.extension().is_none() {
-        format!("{name}.exe")
-    } else {
-        name.to_owned()
-    };
-    std::env::split_paths(&path).map(|d| d.join(&exe)).find(|c| c.is_file())
-}
-
-/// The Python that runs the reference (round O3): `BFBC2_PYTHON` (a file, or a name on `PATH`), else the suite's
-/// configured Python ([`PYTHON_TXT`]), else the first `python.exe` on `PATH`. Err: none found, in words naming every
-/// place looked at.
-pub fn python() -> Result<PathBuf, String> {
-    if let Some(v) = std::env::var_os("BFBC2_PYTHON").filter(|p| !p.is_empty()) {
-        let v = v.to_string_lossy().into_owned();
-        // set on purpose: used or reported, never passed over for another Python
-        return on_path(&v).ok_or_else(|| format!("BFBC2_PYTHON names {v}, which is not a file or on PATH"));
-    }
-    let suite = suite_root();
-    let txt = suite.join(PYTHON_TXT);
-    let mut looked = vec!["BFBC2_PYTHON (not set)".to_owned()];
-    match std::fs::read_to_string(&txt) {
-        Ok(content) => {
-            let line = content.lines().map(str::trim).find(|l| !l.is_empty()).unwrap_or("");
-            let p = suite.join(line);
-            if !line.is_empty() && p.is_file() {
-                return Ok(p);
-            }
-            looked.push(format!("{} (names {line:?}, not a file)", txt.display()));
-        }
-        Err(_) => looked.push(format!("{} (not there)", txt.display())),
-    }
-    let exe = if cfg!(windows) { "python.exe" } else { "python3" };
-    if let Some(p) = on_path(exe) {
-        return Ok(p);
-    }
-    looked.push(format!("{exe} on PATH (none)"));
-    Err(looked.join("; "))
-}
-
-/// The tools whose Python command line was retired, with the round (`bfbc2core.native.RETIRED_CLI`, which
-/// `tests/test_native_required.py` checks against this list): the port answers alone, and a command line it
+/// The tools whose Python command line was retired, with the round: the port answers alone, and a command line it
 /// does not read ends with [`retired`]'s error instead of a hand-off.
 ///
 /// **The rule when the Rust port cannot answer** (round RT3, audit AU2 A17; README "bfbc2.exe"): while a tool's
@@ -392,69 +336,33 @@ fn retired(tool: &Tool, round: &str) -> i32 {
     1
 }
 
-/// The command line handed to the Python: its exit code.
-fn hand_off(tool: &Tool, args: &[String]) -> i32 {
-    if let Some(round) = retired_in(tool.name) {
-        return retired(tool, round);
-    }
-    trace(tool.name, "python");
-    let script = suite_root().join(tool.script);
-    let py = match python() {
-        Ok(p) => p,
-        Err(looked) => {
-            pystdio::emit(
-                "",
-                &format!(
-                    "bfbc2: {} needs Python for this command line (the Rust port hands it to {}), and none was \
-                     found.\n  looked at: {looked}\n  what to do: install Python 3.12 or later, or set BFBC2_PYTHON to \
-                     its python.exe, or name it in {}\n",
-                    tool.name,
-                    script.display(),
-                    suite_root().join(PYTHON_TXT).display()
-                ),
-            );
-            return 1;
+/// All Python command lines are retired (PX4/PX6): a refused input reports cleanly in Rust without spawning Python.
+fn hand_off(tool: &Tool, _args: &[String]) -> i32 {
+    let round = retired_in(tool.name).unwrap_or("PX4");
+    retired(tool, round)
+}
+
+/// Runs a ported command line in Rust (zero Python hand-off).
+pub fn run(tool: &Tool, args: &[String]) -> ExitCode {
+    let mut py = Py::new(tool.log.unwrap_or(tool.name), tool.log);
+    let code = match (tool.run)(&mut py, args) {
+        Ok(code) => {
+            trace(tool.name, "rust");
+            py.finish();
+            code
         }
-    };
-    match std::process::Command::new(py).arg(&script).args(args).status() {
-        Ok(s) => s.code().unwrap_or(1),
-        Err(e) => {
-            pystdio::emit("", &format!("bfbc2: could not start Python for {}: {e}\n", tool.name));
+        Err(Fail::Err(e)) => {
+            trace(tool.name, "rust");
+            if tool.log.is_some() {
+                py.report(&e);
+            } else {
+                py.flush_out();
+                py.eprint(&format!("Traceback (most recent call last):\n{}", e.line()));
+            }
+            py.finish();
             1
         }
-    }
-}
-
-fn pure_python() -> bool {
-    std::env::var("BFBC2_PURE_PYTHON").is_ok_and(|v| !v.is_empty() && v != "0")
-}
-
-/// Runs a ported command line: the port, or the Python where it hands off (and under `BFBC2_PURE_PYTHON`).
-pub fn run(tool: &Tool, args: &[String]) -> ExitCode {
-    let code = if pure_python() && retired_in(tool.name).is_none() {
-        hand_off(tool, args)
-    } else {
-        let mut py = Py::new(tool.log.unwrap_or(tool.name), tool.log);
-        match (tool.run)(&mut py, args) {
-            Ok(code) => {
-                trace(tool.name, "rust");
-                py.finish();
-                code
-            }
-            Err(Fail::Err(e)) => {
-                trace(tool.name, "rust");
-                if tool.log.is_some() {
-                    py.report(&e);
-                } else {
-                    // an uncaught exception: the interpreter flushes stdout (flush_io) before printing it
-                    py.flush_out();
-                    py.eprint(&format!("Traceback (most recent call last):\n{}", e.line()));
-                }
-                py.finish();
-                1
-            }
-            Err(Fail::Python) => hand_off(tool, args),
-        }
+        Err(Fail::Python) => hand_off(tool, args),
     };
     ExitCode::from(u8::try_from(code & 0xFF).unwrap_or(1))
 }

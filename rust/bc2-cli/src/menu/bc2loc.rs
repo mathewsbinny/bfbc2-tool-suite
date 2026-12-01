@@ -21,7 +21,38 @@ use crate::pyproc::{self, Fail, Py, PyResult};
 use bc2_menu::error::MenuError;
 use bc2_menu::loc::{LocFile, PC_PREFIX, languages, load};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-menu-tools/bc2loc.py");
+const SOURCE: &str = r###""""bc2loc.py - the game's localized texts (Localization/bin/language_<lang>_normal.bin): look up a key, search the
+texts, list the keys a menu movie uses.
+
+  python bc2loc.py get <key | 0xHASH>... [--lang english]   the text of a key (its PC text \"WIN32_<key>\" first)
+  python bc2loc.py search <text> [--lang english]           every text containing <text> (any case), with its key
+  python bc2loc.py movie <movie>... [--lang english]        the movie's string constants that are localization keys
+  python bc2loc.py dump [--lang english] [--out <file>]     every entry: hash, key (where found), text; default
+                                                            <OPFOR>\\work\\tools_out\\loc_<lang>.txt
+  python bc2loc.py langs                                    the languages of the game copy
+  python bc2loc.py set <key>=<text>... --out <folder> [--lang <lang> | --lang all]
+                                                            the language file(s) with those texts set (ASCII; a
+                                                            key not in the file is added), written to <folder>
+Options: --file <language_x_normal.bin> reads that file (its _histogram.bin beside it) instead of the game copy's
+Dist\\win32\\overlay-00.fbrb; --no-keys skips naming keys (search / dump); --opfor <folder>.
+
+Format (little-endian; the same layout for _normal, _huge and _numbers):
+  u32 0x00039000 | u32 file size - 8 | u32 count | u32 entry table offset | u32 string offset (both from byte 8)
+  | char[16] name (\"NORMAL\") | count x {u32 hash, u32 text offset from the string offset}, sorted by hash
+  | NUL-terminated texts.
+  Hash of a key: h = 0xFFFFFFFF, then h = h * 33 + byte for each byte (32-bit). PC-specific texts are stored under
+  \"WIN32_<key>\" (e.g. WIN32_PC_SERVER_BROWSER, WIN32_IDK_A), the others under the key itself.
+  Texts are byte strings decoded through language_<lang>_histogram.bin (u32 0x00039001 | u32 size - 8 | u32 count |
+  u16 table[]): a byte below 0x80 is ASCII; a byte c >= 0x80 is table[c] when that is >= 0x80, else it starts a
+  two-byte character table[table[c] * 128 + (next byte & 0x7F)] (Japanese).
+Keys are not stored, only their hashes: names come from the strings of BFBC2Game.exe and the constants of the menu
+and HUD movies that hash to an entry. Nothing is written into the game folder.
+
+The file is read, decoded and written in the suite's Rust core when it is built (round F0: bc2_native.loc_parse,
+loc_histogram / LocTable, loc_write, loc_khash; the same entries, texts and bytes). Where the reference would raise,
+or a text holds a character the core leaves to it, the Python runs (khash_reference, LocFile._parse_reference,
+LocFile.decode_reference, LocFile.to_bytes_reference: the reference, kept as the fallback), so the errors stay this
+module's; BFBC2_PURE_PYTHON=1 or use_native(False) runs the Python only.""""###;
 
 /// `movie_constants_all(root)`.
 fn movie_constants_all(root: Option<&str>) -> PyResult<BTreeSet<String>> {

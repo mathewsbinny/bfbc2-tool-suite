@@ -34,11 +34,14 @@ use bc2_render::terrain::Terrain;
 use bc2_render::weather;
 use serde_json::{Value, json};
 
-/// Whether a renderqa command line is this module's (it names `--api`, or the `apicompare` command).
+/// Whether a renderqa command line is this module's (all renderqa runs now use the native Rust renderer).
 #[must_use]
 pub fn wants(argv: &[String]) -> bool {
-    argv.iter()
-        .any(|a| a == "--api" || a.starts_with("--api=") || a == "apicompare")
+    argv.first()
+        .is_some_and(|c| matches!(c.as_str(), "render" | "patches" | "apicompare"))
+        || argv
+            .iter()
+            .any(|a| a == "--api" || a.starts_with("--api=") || a == "apicompare")
 }
 
 #[derive(Debug, Default)]
@@ -450,12 +453,12 @@ mod tests {
         s.iter().map(|x| (*x).to_owned()).collect()
     }
 
-    // spec: RNDR-DX9-5
+    // spec: RNDR-DX9-5 / PX3 (all render/patches/apicompare runs are drawn natively in Rust)
     #[test]
-    fn api_runs_are_drawn_here_and_the_rest_by_renderqa_py() {
+    fn native_renderqa_runs_without_python() {
         assert!(wants(&v(&["render", "m", "--api", "dx9"])));
         assert!(wants(&v(&["apicompare", "m"])));
-        assert!(!wants(&v(&["render", "m", "--db", "level:mp_005"])));
+        assert!(wants(&v(&["render", "m", "--db", "level:mp_005"])));
         let a = parse(&v(&[
             "apicompare",
             "a",

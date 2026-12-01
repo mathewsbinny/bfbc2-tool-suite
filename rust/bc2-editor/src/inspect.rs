@@ -545,14 +545,14 @@ mod tests {
 
     /// The demo level with its partition (`demo::level_partition`): `LevelData`, a house and two crates, a spawn, a
     /// flag (its ring 6-9 and marker 10), a vehicle spawn; one event connection, the flag to its marker.
-    fn demo() -> Scene {
-        let dir = std::env::temp_dir().join(format!("bc2_editor_inspect_{}", std::process::id()));
+    fn demo(tag: &str) -> Scene {
+        let dir = std::env::temp_dir().join(format!("bc2_editor_inspect_{}_{tag}", std::process::id()));
         crate::demo::level(&dir.join("level")).unwrap()
     }
 
     #[test]
     fn links_both_ways_and_events() {
-        let s = demo();
+        let s = demo("links");
         let ins = Inspection::new(&s, None, &BTreeSet::new());
         let l = &ins.links;
         // the flag's references in tree order; the house's blueprint is in another partition
@@ -594,7 +594,7 @@ mod tests {
 
     #[test]
     fn property_tree_with_types() {
-        let s = demo();
+        let s = demo("props");
         let ins = Inspection::new(&s, None, &BTreeSet::new());
         let t = ins.tree(&s, 1).unwrap();
         let rows: Vec<(&str, &str, &str)> = t

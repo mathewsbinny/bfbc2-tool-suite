@@ -249,9 +249,18 @@ fn f(x: f64, w: usize, p: usize) -> String {
 /// `ordercheck.py <level.xml> <a.hpd> [<b.hpd> ...]`.
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if args.len() < 2 {
-        py.print(&pyfmt::docstring(include_str!(
-            "../../../../bfbc2-auto-navkit/tools/ordercheck.py"
-        )))?;
+        py.print(&pyfmt::docstring(r###""""NavKit: are a level's AI order positions on the walkable areas / route network of a pathdata.hpd?
+
+Collects AreaOrder / PatrolOrder / InterludeOrder / FireAtArea positions and the patrol waypoints
+(AreaGeometryEntityData chains referenced by PatrolOrders) from the converted level partition, then for
+each pathdata.hpd given reports per point: inside an area (horizontal, with height tolerance) and the
+route-network group of the nearest node.
+
+Usage: ordercheck.py <level.xml> <a.hpd> [<b.hpd> ...]
+
+With two files (reference first), also the pairwise route check: of all point pairs the reference's route
+network connects, the share the second file also connects. With one file, the self-check: the share of
+point pairs on its areas that its route network connects (for maps without reference data).""""###))?;
         return Ok(1);
     }
     let pts = order_points(&args[0])?;

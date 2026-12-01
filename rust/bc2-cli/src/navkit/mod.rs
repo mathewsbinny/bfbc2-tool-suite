@@ -30,9 +30,9 @@ mod navcompare;
 // round O5: stockmp's generate and validate place and check the bots on its PathData (config.Snapper)
 pub(crate) mod ordercheck;
 mod prepare;
-mod project;
+pub(crate) mod project;
 // round NKS-deep C: `navkit sample --offline` (bc2_navbuild::sampler)
-mod sample;
+pub(crate) mod sample;
 
 /// The group's tools.
 pub const TOOLS: &[Tool] = &[

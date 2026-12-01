@@ -11,7 +11,22 @@ use crate::gameindex;
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyResult, Tool};
 
-const DOC: &str = include_str!("../../../../bfbc2-mesh-viewer/meshview.py");
+const DOC: &str = r###""""meshview.py - look at the game's models: a picture of a mesh's parts with their colour textures. To look around
+a mesh (orbit, levels of detail, parts, destruction states, textures by channel), use the map editor's asset preview.
+
+  python meshview.py <mesh>... [--out <folder>] [--lod N] [--size W] [--view side|top|front] [--opfor <folder>]
+  python meshview.py find <text> [--opfor <folder>]          mesh names containing <text>
+
+<mesh> is a mesh asset name as the game's files give it, e.g. Objects/Weapons/Handheld/Beach/M1Garand/M1Garand_Mesh
+(any case; the .dbx / _lod0_data.res endings may be given). Several meshes are drawn one above the other.
+Default output: <OPFOR>\\work\\tools_out\\meshview\\<last name part>_<view>.png (--png is accepted: the picture is
+always drawn). The picture contains game content: keep it in your work folder, do not share it.
+
+How a mesh is read (the console converter's FORMAT.md sections 3-4): <mesh>_lod<N>_data.res (MeshData) names its parts,
+their vertex and index ranges; each part's vertex layout is in the shader database of a level that draws the mesh
+(section 8.3: '<mesh>_lod<N>/<part>/standard' -> layout); the mesh blueprint (<mesh>.dbx) gives each surface name its
+shader, and the database entry '<mesh>/<shader>' names the shader's textures (the colour map is drawn). Positions are
+the parts' rest positions (skinned meshes: the pose they were modelled in). Nothing in the game copy is written.""""###;
 
 /// The group's tools.
 pub const TOOLS: &[Tool] = &[Tool {

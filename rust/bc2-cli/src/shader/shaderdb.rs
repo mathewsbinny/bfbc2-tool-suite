@@ -18,7 +18,50 @@ use super::merge;
 use crate::pyfmt::{docstring, float_g, str_repr, thousands};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, suite_root};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-shader-tools/shaderdb.py");
+const SOURCE: &str = r###""""shaderdb.py - read, check, list and merge Battlefield: Bad Company 2's per-level compiled shader databases
+(Levels/<LV>/Shaders/Dx9_Single.res, Dx10_Single.res, Dx11_Single.res; FbrbTool types Dx9ShaderDatabase,
+Dx10ShaderDatabase, Dx11ShaderDatabase). The format is described in FORMAT.md beside this file.
+
+  python shaderdb.py info <db>
+        the sections and their counts, the consistency checks (FORMAT.md section 4), and whether writing the file
+        again gives the same bytes
+  python shaderdb.py list <db> [filter] [--parts]
+        the entries: mesh | shader, their programs and the shader bytes they use (filter: a case-insensitive part
+        of the entry's name); --parts lists the mesh-part names instead
+  python shaderdb.py textures <db> [filter] [--constants]
+        for each entry, the textures its parameter blocks name: sampler register, texture name and (guessed from the
+        name's suffix) what it is for; --constants also the named shader constants and their values, and the
+        textures the engine binds (heightmap ...)
+  python shaderdb.py merge <base db> <donor db>... --need <names.txt | unpacked level folder> -o <out.res>
+                     [--all-names]
+        the base kept entry for entry; for each needed mesh (or name prefix) the base has no entry for, every donor
+        entry of it (all its shader sets) is added with everything it uses (programs, shaders, parameter blocks,
+        tables, vertex layouts, fragments, mesh-part names); an entry name more than one donor has is taken from
+        the first in the order given. --all-names: also add donor entries the file lacks for meshes it already has
+        (other shader sets). The result is read back and checked; a report is written beside it (<out>.merge.txt)
+  python shaderdb.py cover <db> <unpacked level folder> [--all]
+        the meshes the level's .dbx files use that have no entry in the database (--all: also those that have)
+  python shaderdb.py needs <unpacked level folder> [-o names.txt]
+        those meshes, one per line (the list merge --need takes; add lines for meshes the folder does not name)
+  python shaderdb.py find <names.txt | level folder> [--base <db>]
+        for each needed mesh (with --base: each one the base lacks), the game copy's levels whose database has it
+  python shaderdb.py roundtrip <db>... [--levels]
+        parse and write each database again; the bytes must be identical and the checks pass (--levels: every
+        database in the game copy's level bundles)
+
+A <db> is a .res file (FbrbTool unpack), <bundle.fbrb>[:<entry>] or level:<name>[:<entry>] (the game copy's
+levels\\<name>\\level-00.fbrb, Package over Dist). Bundles are read in place; the database of the kind asked for is
+taken (the bundle's own Levels/<name>/Shaders/ one when there are several).
+
+Xbox 360 databases (BFBC2's Xbox levels' Levels/<LV>/Shaders/Single.res, Battlefield 1943's; big-endian, FORMAT.md
+section 8) are recognised by their first bytes and read by info, list, textures and roundtrip; merging is for files
+of one kind only (an Xbox file is never merged with a PC one).
+
+Options: --dx 9|10|11 (default: from the file name, Dx9_* / Dx10_* / Dx11_*; for bundles 9, or the base's kind for
+donors), --opfor <Project OPFOR BFBC2 folder> (default: OPFOR_ROOT, or project-opfor-bfbc2 next to the suite).
+
+The tool writes only the file you name and never writes into the game folder. A merged database is a new file:
+put it into a copy of the level bundle yourself (FbrbTool unpack / pack).""""###;
 
 // ------------------------------------------------------------------------------------------- the parsers
 

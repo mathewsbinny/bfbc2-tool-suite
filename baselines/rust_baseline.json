@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "suite_version": "0.38.0",
+  "checks": [
+    {
+      "name": "xmlinst_parse",
+      "category": "accuracy",
+      "passed": true,
+      "ms": 0.03,
+      "detail": "1 instance + SubWorld ref exact"
+    },
+    {
+      "name": "fbrb_roundtrip",
+      "category": "accuracy",
+      "passed": true,
+      "ms": 7.9,
+      "detail": "137 bytes packed, payload exact"
+    },
+    {
+      "name": "shapes_geometry",
+      "category": "functionality",
+      "passed": true,
+      "ms": 0.15,
+      "detail": "lathe=16 tris, extrude=12 tris"
+    },
+    {
+      "name": "navvehicle_flood",
+      "category": "functionality",
+      "passed": true,
+      "ms": 0.24,
+      "detail": "spawns=1, roads=3, flooded=15/16"
+    },
+    {
+      "name": "perf_fbrb_200x",
+      "category": "performance",
+      "passed": true,
+      "ms": 29.8,
+      "detail": "200 packs (26800 bytes)"
+    }
+  ],
+  "total_ms": 38.15,
+  "passed": 5,
+  "failed": 0
+}

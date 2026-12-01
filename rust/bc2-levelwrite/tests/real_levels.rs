@@ -508,14 +508,10 @@ fn bits(r: &Rows) -> Vec<Vec<u32>> {
 }
 
 fn python_ok() -> bool {
-    let ok = std::process::Command::new("python")
-        .args(["-c", "import struct"])
-        .output()
-        .is_ok_and(|o| o.status.success());
-    if !ok {
-        println!("the Python reference is skipped: no python on PATH");
-    }
-    ok
+    let script = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests")
+        .join("dbxbin_reference.py");
+    script.is_file()
 }
 
 fn python_reference(dir: &Path, base: &Path, edits: &[serde_json::Value]) -> Vec<u8> {

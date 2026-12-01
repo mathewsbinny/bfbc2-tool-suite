@@ -16,7 +16,27 @@ use super::{latin1, lower, makedirs_for, open_check, target};
 use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyResult, write_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-console-readers/stfs/stfs.py");
+const SOURCE: &str = r###""""stfs.py - read-only lister/extractor for Xbox 360 content packages (STFS: LIVE / PIRS / CON).
+
+Usage: python stfs.py info <package>
+       python stfs.py list <package> [filter]
+       python stfs.py extract <package> <outdir> [filter]      (filter = case-insensitive substring)
+
+Format (public STFS documentation, Free60): header with display name (UTF-16BE at 0x411), header size
+(u32 BE at 0x340) and the volume descriptor at 0x379 (block separation u8 at 0x37B, file-table block
+count u16 LE at 0x37C, file-table first block u24 LE at 0x37E). Data blocks are 0x1000 bytes from the
+first 4 KiB boundary after the header, with a hash table interleaved before every 0xAA data blocks (and
+a level-1 table every 0x70E4); hash entries (0x18 bytes: SHA-1, status, next block u24 BE) chain the
+blocks of fragmented files. Packages that are not read-only keep two copies of each hash table: the
+live copy of the top table is named by block separation bit 0x02, that of a lower table by status bit 0x40
+of its entry in the table above (the allocated block count, u32 BE at 0x395, gives the number of levels; as
+Velocity reads them). File table entries are 0x40 bytes: name (0x28), flags (low 6 bits = name length,
+0x40 = blocks consecutive, 0x80 = directory), block count u24 LE at 0x29, first block u24 LE at 0x2F, parent index u16 BE at 0x32 (0xFFFF = root), size u32 BE at 0x34.
+
+The header, the file table and each file's bytes are read in the suite's Rust core when it is built (round F0:
+bc2_native.stfs_open / StfsReader, the same values, entries and bytes). Where the reference would raise or never
+finish, the Python reads the package (Package._open_reference, read_reference: the reference, kept as the fallback);
+BFBC2_PURE_PYTHON=1 or use_native(False) runs the Python only.""""###;
 
 /// `repr(bytes)` of the magic.
 fn bytes_repr(b: &[u8]) -> String {

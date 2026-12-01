@@ -21,7 +21,44 @@ use crate::pyfmt::docstring;
 use crate::pyproc::{Fail, Py, PyErr, PyResult};
 use bc2_menu::error::MenuError;
 
-const SOURCE: &str = include_str!("../../../../bfbc2-menu-tools/aptcheck.py");
+const SOURCE: &str = r###""""aptcheck.py - checks patched APT menu movies against the rules that crash the game's menu loader, before a build
+reaches the game.
+
+  python aptcheck.py verify <original> <patched> [--patch <file.patch>] [--brief]
+  python aptcheck.py lint <file.patch>... [--source <movie>] [--installed] [--brief]
+  python aptcheck.py check <movie>...
+
+<original>, <patched>, <movie>: a menu .res, a .apt (its .const beside it), a movie name from the game's main menu
+bundle (main_nav), pristine:<name> (OPFOR's pristine copy, before its patches) or <bundle.fbrb>:<name>.
+
+verify  compares a patched movie with its original:
+          - every member's size kept (bytes appended at the end - AptTool's \"append\" - are noted, not refused);
+          - the changed bytes, each range named: the instructions before and after and the function they are in, a
+            constant's entry (old and new text), or data;
+          - every instruction outside the changed bytes decodes exactly as before (same offset, opcode and length:
+            alignment and the walk unchanged);
+          - and, in the patched movie, none of the following that the original does not already have:
+              shared-list   a PushData item list used by more than one PushData (the loader converts each list in
+                            place, so a second user crashes the menus while they load);
+              body-end      a function body that does not decode exactly to its end (an operand misaligned, an
+                            instruction straddling the end);
+              end-in-function   an End (00) opcode inside a function body;
+              zero-opcode   a changed byte that is now an opcode 00;
+              branch-target a branch that does not land on an instruction of its own stream (or the body's end);
+              const-index   a PushData / ConstantPool constant index past the constant table, or a constant-pool
+                            index (EA_PushConstant ...) past the current pool;
+              unknown-op    an opcode with an argument the reader does not know.
+          With --patch: every changed byte must be one the patch file names (unexpected changes are errors).
+lint    checks OPFOR's menu patch files (src\\menus\\<movie>.patch, applied by build_menus.bat with AptTool): the
+        syntax, sizes kept, lines overlapping, labels, a comment on every line; then applies the file to the source
+        movie (default pristine:<file name>) with every expected byte checked, and verifies the result as above.
+        --installed also says whether the movie the game has installed is that result (a stale build otherwise).
+check   the rules above on one movie by itself (the stock movies have a few of their own, listed as notes).
+
+--brief leaves out the changed ranges' details. --opfor <folder> names Project OPFOR BFBC2 (default: OPFOR_ROOT, or a
+\"project-opfor-bfbc2\" folder next to the suite).
+Exit code: 0 no errors, 1 errors (or the tool could not run). Rules: OPFOR's DEVELOPMENT_NOTES.md section 3 (\"APT
+menus\", \"Menu build pipeline\"); the format: bfbc2-console-readers\\apt\\apt.py. Nothing is written into the game folder.""""###;
 
 // ------------------------------------------------------------------------------------------------ analysis
 

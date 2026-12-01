@@ -14,7 +14,14 @@ use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, suite_root};
 /// `crashreaderlib.py`'s source (its `read_symbols`' lines name the warnings it logs; round RT3 moved the library
 /// there from the retired `crashreader.py`).
 pub const CRASHREADER: &str =
-    include_str!("../../../../bfbc2-automated-map-and-bot-test-harness/crash-reader/crashreaderlib.py");
+    r###""""Battlefield: Bad Company 2 crash-report reader's library: the report, the symbols, the exe's code (Image), the
+log lines before a crash. `bfbc2 crashreader` is the command line (round RT3 retired crashreader.py: bfbc2.exe
+answers it alone, bfbc2core.native.RETIRED_CLI; its usage text is rust\\bc2-cli\\src\\crash\\crashreader_usage.txt).
+exeref.py (a live command line) and the tests import this module: find_reports, find_exe, read_report, read_symbols
+(its warning's line is emulated by bfbc2.exe exeref: rust\\bc2-cli\\src\\crash\\common.rs includes this file), Insn,
+Image, null_operands, name_of, log_before_crash and its references.
+
+The game's own crash reporter writes the report; this module only reads it and the exe. Nothing is sent anywhere.""""###;
 
 /// The crash reader's folder, as `crashreader.HERE` (the suite's).
 pub fn here() -> String {

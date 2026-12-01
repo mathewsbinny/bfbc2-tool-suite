@@ -13,6 +13,9 @@ mod navparity;
 mod navplot;
 mod navregress;
 mod navsample;
+mod navsample_offline;
+mod navvehicle;
+mod navwalk;
 mod navwater;
 mod navwater_mesh;
 #[allow(dead_code)]
@@ -62,6 +65,24 @@ pub const TOOLS: &[Tool] = &[
         script: "bfbc2-auto-navkit\\tools\\navsample.py",
         log: Some("navsample"),
         run: navsample::run,
+    },
+    Tool {
+        name: "navsample_offline",
+        script: "bfbc2-auto-navkit\\tools\\navsample_offline.py",
+        log: Some("navsample_offline"),
+        run: navsample_offline::run,
+    },
+    Tool {
+        name: "navvehicle",
+        script: "bfbc2-auto-navkit\\tools\\navvehicle.py",
+        log: Some("navvehicle"),
+        run: navvehicle::run,
+    },
+    Tool {
+        name: "navwalk",
+        script: "bfbc2-auto-navkit\\tools\\navwalk.py",
+        log: Some("navwalk"),
+        run: navwalk::run,
     },
     Tool {
         name: "navwater",

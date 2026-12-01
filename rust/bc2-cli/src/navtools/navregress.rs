@@ -33,7 +33,30 @@ use crate::pyfmt::{docstring, float_repr, str_repr};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navregress.py");
+const SOURCE: &str = r###""""NavKit regression test: rebuilds levels with the current code and checks that no DICE-parity measure got
+worse than a saved reference run.
+
+  navregress.py [--levels sp_004_b,sp_009] [--reference <run>] [--save <run>] [--tolerance 0.05] [--opfor <folder>]
+
+Per level: build with the same inputs as `navkit.py build` (in-game samples, ForbidPathfinding, dynamic-object
+and stair triangles, the high-capsule samples, soldier spawns as seeds; the level's SectorOffsets), into
+OPFOR's work\\navkit\\regress\\<level>.hpd; its structure (hpdcheck.py: closed boundaries, node order, edges - a
+problem fails the level); then navparity's measures (navparity.py) against DICE's file.
+
+Each measure is compared with the reference run (default \"regression\"; navparity.py's work\\navkit\\parity\\
+<run>.json). Measures where higher is better must not drop, measures where lower is better must not rise, by
+more than the tolerance (points); counts are listed when they change but do not fail. Exit code 0: nothing
+worse; 1: something worse (or a level failed to build); 2: no reference run.
+
+Progress: before each level, its number, its expected time and the run's share done and time left (from each
+level's time in the last run or the reference - saved per level as \"seconds\" - else from its sample file size at the seconds per MB of the timed levels; each finished level
+updates the estimates of the rest, and the time left is scaled by the pace so far);
+the build's stages are printed indented as they finish.
+
+The run is saved as \"regression_last\". After an intended improvement, make it the reference:
+  navregress.py --save regression          (or: copy regression_last.json to regression.json)
+Default levels: the 13 campaign levels and the Onslaught maps with DICE path data (ONS_MP_002 / 004, when imported) -
+about 5 hours with detailed zones; --levels for a subset.""""###;
 
 const HIGHER: [&str; 19] = [
     "ground",

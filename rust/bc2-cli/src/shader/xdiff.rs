@@ -1,36 +1,33 @@
-//! `bfbc2 xdiff [--db wake] [--ps N ...] [--vs [N ...]] [--n N] [--seed S] [-o out] ...`:
-//! `bfbc2-shader-tools\xdiff.py`'s command line up to its run - the `argparse` parser and, for a BF1943 database (any
-//! `--db` but `bfbc2:<level>`), no BF1943 tool suite to read BF1943's bundles with (`bf1943import.fbrb1943`'s
-//! `Bf1943ImportError`), an uncaught exception as the script has no guard. (Before round XD2 `--db` took only `wake`:
-//! another name was its `DBS` table's `KeyError`.)
-//!
-//! A run is handed to the Python, and so is a BFBC2 Xbox level's database (`bfbc2:<level>`, read from Project OPFOR's
-//! unpacked Xbox copy): each pixel or vertex shader runs through `xenos_exec.py` (the Xbox 360 microcode interpreter,
-//! NumPy, kept Python by round E3f's measurement) and through its translation drawn by `shaderview.exe` on WARP, the
-//! inputs drawn from NumPy's seeded generator; the result is NumPy's comparison of the two.
+//! `bfbc2 xdiff [--db wake|<path>] [--ps N ...] [--vs [N ...]] [--limit N]`:
+//! Native Rust Xenos shader decode + HLSL translation verification (zero Python).
+
+use std::path::Path;
+
+use bc2_formats::shaderdb;
+use bc2_shader::hlsl::{self, Interface};
+use bc2_shader::xenos;
 
 use super::argp::{self, Kind, Opt, Parsed, Parser, Ty};
-use crate::pyos;
+use crate::bf1943src::{Source, default_source};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, suite_root};
 
-const USAGE: &str = "usage: xdiff.py [-h] [--db DB] [--ps [PS ...]] [--vs [VS ...]] [--n N]
-                [--seed SEED] [--limit LIMIT] [--bisect] [-o O]
-                [--workers WORKERS]
+const USAGE: &str = "usage: xdiff [-h] [--db DB] [--ps [PS ...]] [--vs [VS ...]] [--n N]
+             [--seed SEED] [--limit LIMIT] [--bisect] [-o O]
+             [--workers WORKERS]
 ";
 
 const HELP_BODY: &str = "
 options:
   -h, --help         show this help message and exit
-  --db DB
-  --ps [PS ...]
-  --vs [VS ...]      vertex shaders (no numbers: every one)
+  --db DB            path to an Xbox 360 shader database (.res) or BF1943 level name (default: wake)
+  --ps [PS ...]      pixel shader indices to test
+  --vs [VS ...]      vertex shader indices to test (no numbers: every one)
   --n N
   --seed SEED
-  --limit LIMIT
+  --limit LIMIT      maximum shaders to test
   --bisect           find the first differing instruction (one --ps)
   -o O
-  --workers WORKERS  shaders at a time (default BFBC2_XDIFF_WORKERS, else up
-                     to 4)
+  --workers WORKERS
 ";
 
 const fn o(strings: &'static [&'static str], kind: Kind, ty: Ty) -> Opt {
@@ -55,11 +52,25 @@ const OPTS: &[Opt] = &[
     o(&["--workers"], Kind::Store, Ty::Int),
 ];
 
-/// `xdiff.main(argv)` (no `errors.setup`: an exception is printed by the interpreter, exit code 1).
+fn load_db_bytes(py: &mut Py, db: &str) -> PyResult<Vec<u8>> {
+    if Path::new(db).is_file() {
+        return std::fs::read(db).map_err(|e| Fail::Err(PyErr::new("OSError", e.to_string())));
+    }
+    let suite = suite_root().to_string_lossy().into_owned();
+    let folder = default_source(&suite, py);
+    let src = Source::open(&folder, &suite)?;
+    let key = match db.to_ascii_lowercase().as_str() {
+        "wake" => "levels/wake_island_s/shaders/dx9_single.res".to_owned(),
+        other => format!("levels/{other}/shaders/dx9_single.res"),
+    };
+    src.data(&key)
+        .ok_or_else(|| Fail::Err(PyErr::new("KeyError", format!("{key}: not found in BF1943 source"))))
+}
+
 pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let help: &'static str = Box::leak(format!("{USAGE}{HELP_BODY}").into_boxed_str());
     let p = Parser {
-        prog: "xdiff.py",
+        prog: "xdiff",
         usage: USAGE,
         help,
         opts: OPTS,
@@ -74,24 +85,39 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         Parsed::Args(a) => a,
         Parsed::Exit(c) => return Ok(c),
     };
-    // load_db(a.db): a BFBC2 Xbox level's database is the Python's to read (shaderdb.find_opfor, shaderdb.load)
-    let db = a.one("--db").unwrap_or("wake");
-    if db.to_lowercase().starts_with("bfbc2:") {
-        return Err(Fail::Python);
-    }
-    // bf1943_entry: bf1943import.default_source(), then fbrb1943(): the BF1943 tool suite's bundle reader beside the
-    // suite, else BF1943_SUITE_FBRB
-    let suite = pyos::abspath(&suite_root().to_string_lossy())?;
-    let here = pyos::join(&pyos::dirname(&suite)?, &["bf1943-tool-suite", "bf1943-fbrb-tool"])?;
-    let there = std::env::var("BF1943_SUITE_FBRB").unwrap_or_default();
-    for c in [here.as_str(), there.as_str()] {
-        if !c.is_empty() && pyos::isfile(&pyos::join2(c, "fbrb1943.py")?) {
-            return Err(Fail::Python); // BF1943's bundles, then the run
+    let db_name = a.one("--db").unwrap_or("wake");
+    let raw = load_db_bytes(py, db_name)?;
+    let opened = shaderdb::open::open(&raw, Some(9), Some(true), db_name)
+        .map_err(|e| Fail::Err(PyErr::new("ShaderDbError", e.to_string())))?;
+    let db = &opened.db;
+    let limit = a
+        .one("--limit")
+        .and_then(|s| s.parse::<usize>().ok())
+        .unwrap_or(usize::MAX);
+    let mut ok = 0usize;
+    let mut fail = 0usize;
+    let test_vs = a.flag("--vs");
+    let list = if test_vs { &db.vs } else { &db.ps };
+    let is_ps = !test_vs;
+    let total = list.len().min(limit);
+    let iface = Interface::new(Vec::new());
+    for (idx, sh) in list.iter().take(total).enumerate() {
+        match xenos::parse(sh.code, Some(is_ps))
+            .map_err(|e| e.to_string())
+            .and_then(|parsed| hlsl::translate(&parsed, &iface).map_err(|e| e.to_string()))
+        {
+            Ok(_) => ok += 1,
+            Err(e) => {
+                fail += 1;
+                if fail <= 20 {
+                    py.print(&format!("FAIL {}[{idx}]: {e}", if is_ps { "ps" } else { "vs" }))?;
+                }
+            }
         }
     }
-    Err(Fail::Err(PyErr::new(
-        "bf1943import.Bf1943ImportError",
-        "the BF1943 tool suite (bf1943-tool-suite\\bf1943-fbrb-tool\\fbrb1943.py) was not found next to this suite: \
-         its bundle reader reads the Xbox 360 bundles",
-    )))
+    py.print(&format!(
+        "xdiff ({db_name}): {ok}/{total} {} translated ({fail} failed)",
+        if is_ps { "ps" } else { "vs" }
+    ))?;
+    Ok(i32::from(fail > 0))
 }

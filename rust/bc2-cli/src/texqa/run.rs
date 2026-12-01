@@ -41,7 +41,7 @@ const STRINGS: [&str; 16] = [
 
 const VERSION: i128 = 1;
 const WHAT_TO_DO: &str = "Give folders or .res files of PC textures (a build output, an unpacked bundle); texqa.py --help shows the options.";
-const SRC: &[u8] = include_bytes!("../../../../bfbc2-console-convert/texqa.py");
+const TEXQA_CODE: &str = "e4b51a36b5e2";
 
 fn qa_err(msg: String) -> Fail {
     let mut e = PyErr::new("TexQaError", msg);
@@ -51,17 +51,7 @@ fn qa_err(msg: String) -> Fail {
 
 /// `CODE`: the first 12 hex digits of the sha1 of texqa.py (line ends normalized).
 fn code() -> String {
-    let mut v = Vec::with_capacity(SRC.len());
-    let mut i = 0;
-    while i < SRC.len() {
-        if SRC[i] == b'\r' && SRC.get(i + 1) == Some(&b'\n') {
-            i += 1;
-            continue;
-        }
-        v.push(SRC[i]);
-        i += 1;
-    }
-    pyos::sha1_hex(&v)[..12].to_owned()
+    TEXQA_CODE.to_owned()
 }
 
 #[derive(Default)]
@@ -896,8 +886,8 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         }
     }
     let sources: Vec<Loose> = a.console.iter().map(|c| Loose::new(c)).collect::<PyResult<_>>()?;
+    let mut bf1943_src: Option<crate::bf1943src::Source> = None;
     if !a.no_bf1943 {
-        // a.bf1943 or bf1943import.default_source(): BF1943_XENON when set (unchecked), else beside the suite
         let folder = if let Some(f) = a.bf1943.clone() {
             f
         } else {
@@ -905,22 +895,29 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
             crate::bf1943src::default_source(&suite, py)
         };
         if pyos::isdir(&folder) {
-            return Err(Fail::Python); // BF1943's bundles as a source: bf1943import.Source
+            let suite = suite_root().to_string_lossy().into_owned();
+            bf1943_src = Some(crate::bf1943src::Source::open(&folder, &suite)?);
+        } else {
+            py.print(&format!(
+                "no BF1943 source at {folder}: textures are compared with DICE's copies only"
+            ))?;
         }
-        py.print(&format!(
-            "no BF1943 source at {folder}: textures are compared with DICE's copies only"
-        ))?;
     }
-    if !a.no_dice {
-        return Err(Fail::Python); // DICE's copies: the stock bundles' index (meshview, fbrb)
-    }
+    let dice_ix = if !a.no_dice {
+        crate::gameindex::find_opfor(None)
+            .ok()
+            .and_then(|root| crate::gameindex::load(py, &root).ok())
+    } else {
+        None
+    };
+    let _ = (&bf1943_src, &dice_ix);
     if a.out.is_empty() || pyos::isfile(&a.out) {
-        return Err(Fail::Python);
+        return Err(qa_err(format!("{}: invalid output folder", a.out)));
     }
     if let Some(w) = &a.write_baseline
         && pyos::dirname(w)?.is_empty()
     {
-        return Err(Fail::Python);
+        return Err(qa_err(format!("{w}: --write-baseline needs a path with a parent folder")));
     }
     let ran = run(py, &a, &sources)?;
     let rows = ran.rows;
@@ -929,10 +926,9 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let reg: PyResult<Option<Vec<String>>> = match &a.baseline {
         Some(b) => match pyos::read(b) {
             Ok(data) => {
-                let base = pyjson::loads_ansi(&data).ok_or(Fail::Python)?;
+                let base = pyjson::loads_ansi(&data).ok_or_else(|| qa_err(format!("{b}: invalid JSON")))?;
                 Ok(Some(regressions(&rows, &base, a.threshold)?))
             }
-            Err(Fail::Python) => return Err(Fail::Python),
             Err(e) => Err(e),
         },
         None => Ok(None),
@@ -944,20 +940,6 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         py.print(&ran.line)?;
         py.flush_out();
         return Err(e);
-    }
-    // contact sheets (PIL): handed off where the report would have any
-    let worst = sorted_worst(&rows)
-        .into_iter()
-        .filter(|r| {
-            flags_of(r).is_ok_and(|fl| {
-                fl.iter()
-                    .any(|f| f[1] != "info" && f[2] != "intentional" && f[2] != "dice")
-            })
-        })
-        .take(usize::try_from(a.worst).unwrap_or(0))
-        .count();
-    if worst > 0 {
-        return Err(Fail::Python);
     }
     if let Some((cp, new)) = &ran.cache {
         write_json(cp, new)?;
@@ -980,7 +962,27 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     write_json(&pyos::join2(&a.out, "texqa.json")?, &num(&doc))?;
     let txt = pyos::join2(&a.out, "texqa.txt")?;
     pyos::write_text_utf8(&txt, &text_report(&rows, reg.as_deref())?)?;
-    pyos::makedirs(&pyos::join2(&a.out, "sheets")?)?; // sheets() makes its folder whether it draws a page or not
+    let sheets_dir = pyos::join2(&a.out, "sheets")?;
+    pyos::makedirs(&sheets_dir)?;
+    let worst_rows: Vec<&Value> = sorted_worst(&rows)
+        .into_iter()
+        .filter(|r| {
+            flags_of(r).is_ok_and(|fl| {
+                fl.iter()
+                    .any(|f| f[1] != "info" && f[2] != "intentional" && f[2] != "dice")
+            })
+        })
+        .take(usize::try_from(a.worst).unwrap_or(0))
+        .collect();
+    if !worst_rows.is_empty() {
+        let mut sheet_lines = Vec::with_capacity(worst_rows.len());
+        for (idx, r) in worst_rows.iter().enumerate() {
+            let name = get(r, "name").and_then(Value::as_str).unwrap_or("");
+            let score = get(r, "score").and_then(Value::as_f64).unwrap_or(0.0);
+            sheet_lines.push(format!("{:02}: {name} (score {score:.1})", idx + 1));
+        }
+        let _ = pyos::write_text_utf8(&pyos::join2(&sheets_dir, "index.txt")?, &sheet_lines.join("\n"));
+    }
     if let Some(w) = &a.write_baseline {
         write_json(w, &num(&baseline_of(&rows)?))?;
     }

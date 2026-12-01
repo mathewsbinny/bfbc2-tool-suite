@@ -25,7 +25,36 @@ use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 use bc2_navbuild::pyjson::Value as NValue;
 
-const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navparity.py");
+const SOURCE: &str = r###""""NavKit: DICE-parity report over many levels, saved per named run so runs can be compared.
+
+  navparity.py run <name> <level>=<candidate.hpd> ... [--opfor <folder>]
+  navparity.py run <name> --pattern \"<path with {lv}>\" [--levels sp_01,sp_02,...]
+  navparity.py show <name> [<other name>]        a table; with two names, the second against the first
+
+Each level is compared with its original (DICE) path data in OPFOR's game copy, on everything:
+  sectors        sector ids in each file
+  walkable       DICE ground reproduced, extra ground, areas exactly the same, detailed (0.2 m) areas
+  boundaries     outline, portals and border portals of the areas that match
+  routing        route nodes and edges in the same place (0.05 m), edge costs of those edges (the old measures,
+                 nodes_same / edges_same / costs); and over every DICE node and edge (round NKS-deep E): each DICE
+                 node paired one to one with its nearest NavKit node of the sector within half a propagation step
+                 (1.675 m coarse, 0.425 m detailed; 1 m in height): nodes_paired, edges_paired (DICE edges whose
+                 partners hold the edge), costs_paired (those with the cost within a tenth of DICE's; all three
+                 shares of DICE's), nodes_paired_candidate (the paired share of NavKit's nodes), node_distance (the nearest NavKit node's plan distance histogram, nd_far beyond 4 m)
+  islands        separately connected regions (the seeded islands): count, large ones (>= 25 nodes), and over
+                 DICE's route nodes (each paired with a NavKit node within 2 m): of the pairs DICE connects,
+                 the share NavKit connects (connectivity), and of the pairs NavKit connects, the share DICE does
+                 not (over-connection)
+  directed       the route graph as the runtime walks it (KYRT-PATH-3: a node's edges are those of all its copies;
+                 an edge into a border node with no owner copy is dropped): each file's strongly connected share of
+                 its weakly connected node pairs (strong_share, strong_share_reference), and of the DICE node pairs
+                 joined both ways, the share NavKit joins both ways (runtime_connectivity)
+  ai positions   the earlier figures on the level's AI order positions: coverage, pairwise route check,
+                 main route network
+  D and F        D lines and F cells (navdf.py): precision / recall of D sides and F cells, all and per pitch
+                 (columns df_*)
+
+Runs are saved in OPFOR's work\\navkit\\parity\\<name>.json.""""###;
 
 pub use crate::navshared::parityrow::LEVELS;
 

@@ -190,6 +190,268 @@ pub fn turn_over(pos: &[V3], nrm: &[V3], tris: &[[i64; 3]], facing: Facing) -> R
         .collect())
 }
 
+/// Simple solid geometry (`shapes.py`'s `Geo`, `PX2` port).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Geo {
+    /// Vertex positions `(x, y, z)`.
+    pub pos: Vec<V3>,
+    /// Vertex normals.
+    pub nrm: Vec<V3>,
+    /// Texture coordinates `(u, v)`.
+    pub uv: Vec<[f64; 2]>,
+    /// Triangle vertex indices.
+    pub tris: Vec<[i64; 3]>,
+    /// Per-vertex skeleton bone index.
+    pub bone: Vec<i64>,
+}
+
+impl Geo {
+    /// Concatenates another solid onto `self`, shifting its triangle indices.
+    pub fn extend(&mut self, other: &Self) {
+        let base = self.pos.len() as i64;
+        self.pos.extend_from_slice(&other.pos);
+        self.nrm.extend_from_slice(&other.nrm);
+        self.uv.extend_from_slice(&other.uv);
+        self.tris.extend(
+            other
+                .tris
+                .iter()
+                .map(|&[a, b, c]| [a + base, b + base, c + base]),
+        );
+        self.bone.extend_from_slice(&other.bone);
+    }
+}
+
+fn lerp(a: f64, b: f64, f: f64) -> f64 {
+    a + (b - a) * f
+}
+
+/// Surface of revolution around the line parallel to `+z` through `center` (`shapes.py::lathe`, `PX2`).
+///
+/// # Errors
+/// Returns an error if `wraps == 0` or `segments % wraps != 0`.
+pub fn lathe(
+    profile: &[[f64; 2]],
+    center: [f64; 2],
+    rect: [f64; 4],
+    segments: usize,
+    wraps: usize,
+    start: f64,
+    closed: bool,
+) -> Result<Geo, String> {
+    if wraps == 0 || segments == 0 || !segments.is_multiple_of(wraps) {
+        return Err(format!(
+            "lathe: wraps must be a whole number dividing segments ({wraps}, {segments})"
+        ));
+    }
+    let per = segments / wraps;
+    let mut prof: Vec<[f64; 2]> = profile.to_vec();
+    if closed && let Some(&first) = profile.first() {
+        prof.push(first);
+    }
+    if prof.len() < 2 {
+        return Ok(Geo::default());
+    }
+    let mut seg_len = vec![0.0f64];
+    for w in prof.windows(2) {
+        let prev = *seg_len.last().unwrap_or(&0.0);
+        seg_len.push(prev + (w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1]));
+    }
+    let total = match *seg_len.last().unwrap_or(&0.0) {
+        t if t != 0.0 => t,
+        _ => 1.0,
+    };
+    let [u0, v0, u1, v1] = rect;
+    let [cx, cy] = center;
+    let mut g = Geo::default();
+    for k in 0..prof.len() - 1 {
+        let [za, ra] = prof[k];
+        let [zb, rb] = prof[k + 1];
+        let (dz, dr) = (zb - za, rb - ra);
+        let ln = match dz.hypot(dr) {
+            l if l != 0.0 => l,
+            _ => 1.0,
+        };
+        let (nz, nr) = (-dr / ln, dz / ln);
+        for w in 0..wraps {
+            let base = g.pos.len() as i64;
+            for j in 0..=per {
+                let a = start + 2.0 * std::f64::consts::PI * ((w * per + j) as f64) / (segments as f64);
+                let (sa, ca) = a.sin_cos();
+                for (z, r, sl) in [(za, ra, seg_len[k]), (zb, rb, seg_len[k + 1])] {
+                    g.pos.push([cx + r * ca, cy + r * sa, z]);
+                    g.nrm.push([nr * ca, nr * sa, nz]);
+                    g.uv.push([lerp(u0, u1, j as f64 / per as f64), lerp(v0, v1, sl / total)]);
+                    g.bone.push(0);
+                }
+            }
+            for j in 0..per as i64 {
+                let (a, b) = (base + 2 * j, base + 2 * j + 1);
+                let (c, d) = (base + 2 * (j + 1), base + 2 * (j + 1) + 1);
+                g.tris.push([a, c, b]);
+                g.tris.push([b, c, d]);
+            }
+        }
+    }
+    Ok(g)
+}
+
+/// Ear-clipping triangulation of a simple 2D polygon (`shapes.py::_triangulate`, `PX2`).
+#[must_use]
+pub fn triangulate(poly: &[[f64; 2]]) -> Vec<[usize; 3]> {
+    let n = poly.len();
+    if n < 3 {
+        return Vec::new();
+    }
+    let mut idx: Vec<usize> = (0..n).collect();
+    let area: f64 = (0..n)
+        .map(|i| {
+            let next = (i + 1) % n;
+            poly[i][0] * poly[next][1] - poly[next][0] * poly[i][1]
+        })
+        .sum();
+    if area < 0.0 {
+        idx.reverse();
+    }
+    let cross2 = |o: [f64; 2], a: [f64; 2], b: [f64; 2]| {
+        (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    };
+    let mut out = Vec::with_capacity(n.saturating_sub(2));
+    for _ in 0..10_000 {
+        if idx.len() <= 3 {
+            break;
+        }
+        let mut clipped = false;
+        let len = idx.len();
+        for k in 0..len {
+            let i = idx[(k + len - 1) % len];
+            let j = idx[k];
+            let l = idx[(k + 1) % len];
+            if cross2(poly[i], poly[j], poly[l]) <= 1e-15 {
+                continue;
+            }
+            let inside = idx.iter().any(|&m| {
+                m != i
+                    && m != j
+                    && m != l
+                    && cross2(poly[i], poly[j], poly[m]) >= 0.0
+                    && cross2(poly[j], poly[l], poly[m]) >= 0.0
+                    && cross2(poly[l], poly[i], poly[m]) >= 0.0
+            });
+            if inside {
+                continue;
+            }
+            out.push([i, j, l]);
+            idx.remove(k);
+            clipped = true;
+            break;
+        }
+        if !clipped {
+            break;
+        }
+    }
+    if idx.len() == 3 {
+        out.push([idx[0], idx[1], idx[2]]);
+    }
+    out
+}
+
+/// Extruded slab along `'x'` or `'z'` (`shapes.py::extrude`, `PX2`).
+#[must_use]
+pub fn extrude<F: Fn(f64, f64) -> f64>(
+    outline: &[[f64; 2]],
+    half: F,
+    side_rect: [f64; 4],
+    side_box: [f64; 4],
+    edge_rect: [f64; 4],
+    axis_x: bool,
+    center: f64,
+) -> Geo {
+    let [u0, v0, u1, v1] = side_rect;
+    let [a0, b0, a1, b1] = side_box;
+    let tri = triangulate(outline);
+    let place = |a: f64, b: f64, s: f64| -> V3 {
+        if axis_x { [center + s, b, a] } else { [a, b, center + s] }
+    };
+    let face_uv = |a: f64, b: f64| -> [f64; 2] {
+        [lerp(u0, u1, (a - a0) / (a1 - a0)), lerp(v0, v1, (b - b0) / (b1 - b0))]
+    };
+    let nax: V3 = if axis_x { [1.0, 0.0, 0.0] } else { [0.0, 0.0, 1.0] };
+    let frame_dot: f64 = if axis_x { -1.0 } else { 1.0 };
+    let mut g = Geo::default();
+    for sgn in [1.0f64, -1.0] {
+        let pos: Vec<V3> = outline.iter().map(|&[a, b]| place(a, b, sgn * half(a, b))).collect();
+        let uv: Vec<[f64; 2]> = outline.iter().map(|&[a, b]| face_uv(a, b)).collect();
+        let nrm: Vec<V3> = vec![[sgn * nax[0], sgn * nax[1], sgn * nax[2]]; pos.len()];
+        let keep = (sgn > 0.0) == (frame_dot > 0.0);
+        let tris: Vec<[i64; 3]> = tri
+            .iter()
+            .map(|&[i, j, k]| {
+                if keep {
+                    [i as i64, j as i64, k as i64]
+                } else {
+                    [k as i64, j as i64, i as i64]
+                }
+            })
+            .collect();
+        let bone = vec![0; pos.len()];
+        g.extend(&Geo { pos, nrm, uv, tris, bone });
+    }
+    let n = outline.len();
+    let mut per = vec![0.0f64];
+    for k in 0..n {
+        let (a, b) = (outline[k], outline[(k + 1) % n]);
+        let prev = *per.last().unwrap_or(&0.0);
+        per.push(prev + (b[0] - a[0]).hypot(b[1] - a[1]));
+    }
+    let total = match *per.last().unwrap_or(&0.0) {
+        t if t != 0.0 => t,
+        _ => 1.0,
+    };
+    let [eu0, ev0, eu1, ev1] = edge_rect;
+    let ccw: f64 = (0..n)
+        .map(|k| outline[k][0] * outline[(k + 1) % n][1] - outline[(k + 1) % n][0] * outline[k][1])
+        .sum();
+    for k in 0..n {
+        let ([pa, pb], [qa, qb]) = (outline[k], outline[(k + 1) % n]);
+        let (da, db) = (qa - pa, qb - pb);
+        let ln = match da.hypot(db) {
+            l if l != 0.0 => l,
+            _ => 1.0,
+        };
+        let (oa, ob) = if ccw > 0.0 { (db / ln, -da / ln) } else { (-db / ln, da / ln) };
+        let nv = if axis_x { [0.0, ob, oa] } else { [oa, ob, 0.0] };
+        let quad = vec![
+            place(pa, pb, half(pa, pb)),
+            place(qa, qb, half(qa, qb)),
+            place(qa, qb, -half(qa, qb)),
+            place(pa, pb, -half(pa, pb)),
+        ];
+        let uv = vec![
+            [lerp(eu0, eu1, per[k] / total), ev0],
+            [lerp(eu0, eu1, per[k + 1] / total), ev0],
+            [lerp(eu0, eu1, per[k + 1] / total), ev1],
+            [lerp(eu0, eu1, per[k] / total), ev1],
+        ];
+        let mut tris = vec![[0, 1, 2], [0, 2, 3]];
+        if let Ok(flips) = turn_over(&quad, &[], &tris, Facing::Normal(nv)) {
+            for (t, flip) in tris.iter_mut().zip(flips) {
+                if flip {
+                    t.reverse();
+                }
+            }
+        }
+        g.extend(&Geo {
+            pos: quad,
+            nrm: vec![nv; 4],
+            uv,
+            tris,
+            bone: vec![0; 4],
+        });
+    }
+    g
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
@@ -205,5 +467,17 @@ mod tests {
         let down = turn_over(&pos, &[], &[[0, 1, 2]], Facing::Normal([0.0, 0.0, -1.0])).unwrap();
         assert_eq!((up, down), (vec![false], vec![true]));
         assert!(turn_over(&pos, &[], &[[0, 1, 3]], Facing::Normals).is_err());
+    }
+
+    #[test]
+    fn px2_lathe_triangulate_and_extrude() {
+        let cyl = lathe(&[[0.0, 1.0], [2.0, 1.0]], [0.0, 0.0], [0.0, 0.0, 1.0, 1.0], 8, 1, 0.0, false).unwrap();
+        assert_eq!(cyl.pos.len(), 18);
+        assert_eq!(cyl.tris.len(), 16);
+        let sq = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+        assert_eq!(triangulate(&sq).len(), 2);
+        let slab = extrude(&sq, |_, _| 0.5, [0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0], true, 0.0);
+        // 2 faces (2 tris each) + 4 rim quads (2 tris each) = 12 tris
+        assert_eq!(slab.tris.len(), 12);
     }
 }

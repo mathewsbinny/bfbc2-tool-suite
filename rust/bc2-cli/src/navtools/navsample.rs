@@ -22,7 +22,20 @@ use super::pycommon::fixed;
 use crate::pyfmt::{docstring, float_repr};
 use crate::pyproc::{Fail, Py, PyResult, read_file};
 
-const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navsample.py");
+const SOURCE: &str = r###""""NavKit: reader and checks for collision samples taken in game by OPFOR's [dev] navsample option.
+
+Usage:
+  navsample.py info    <samples.bin>
+  navsample.py compare <samples.bin> <pathdata.hpd> [out.png]   agreement with an existing pathdata.hpd
+
+File format: see src/dll/navsample.cpp. Columns are j-major (z), then i (x); sample (i, j) is at
+(minX + i * pitch, minZ + j * pitch), minX/minZ being whole multiples of the pitch (as in the original,
+whose outlines run halfway between samples).
+
+load reads the records in the suite's Rust core (versions 1 and 2 since round E3c, version 3 since round F3), which
+it needs (bfbc2core.native.NativeMissing says how to get it). Its Python (load_reference: the record loop of versions
+1 / 2, NumPy's pass of version 3) was retired in round RT2 against its recorded answers (tests/f3_golden_navsample*.json:
+built, damaged and every OPFOR work sample file; f3_golden_navsample12.json: built and damaged version 1 / 2 files).""""###;
 
 /// The status colours: none, both, only the reference, only NavKit (connected), a cell cut by a diagonal.
 const COLOURS: [[u8; 3]; 5] = [

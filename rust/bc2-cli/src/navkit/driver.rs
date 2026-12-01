@@ -475,9 +475,49 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let no_detail = args.iter().any(|a| a == "--no-detail");
     args.retain(|a| a != "--yes" && a != "--install" && a != "--no-detail");
     if args.is_empty() || matches!(args[0].as_str(), "-h" | "--help" | "help") {
-        py.print(&pyfmt::docstring(include_str!(
-            "../../../../bfbc2-auto-navkit/navkit.py"
-        )))?;
+        py.print(&pyfmt::docstring(r###""""NavKit driver: one command per step, from a level name to an installed pathdata.hpd.
+
+  python navkit.py levels                     list the game's levels (and which can be sampled)
+  python navkit.py prepare SP_01              unpack + convert the level, extract its objects,
+                                              choose the sampling box and sector offsets
+  python navkit.py sample  SP_01 [--yes]      in-game collision sampling (launches the game): two runs at 0.8 m,
+                                              then two at 0.2 m over the level's detailed zones (if it has any)
+  python navkit.py sample  SP_01 --offline [--dice] [--vehicle]
+                                              the same samples computed from the level's own collision and
+                                              terrain, without the game (the Rust core's offline sampler) into
+                                              work\\navsample_offline; --dice: DICE's own detailed sectors at 0.2 m
+                                              too; --vehicle: a vehicle-shaped run at 1 m (<level>_navkit_veh.bin).
+                                              bfbc2 navkit sample also takes --like <in-game files> (validate) and
+                                              --stage <folder> --base <level> (an export's stage)
+  python navkit.py build   SP_01              generate pathdata.hpd
+  python navkit.py check   SP_01              score it (against DICE's file if the level has one)
+  python navkit.py apply   SP_01 [--navtune file] [--out file] [--install]
+                                              build with the edits of the level's navigation side file
+                                              (work\\navkit\\<level>\\<level>.navtune.json, made in the
+                                              map editor's AI workspace) into work\\navkit\\<level>\\pathdata.hpd,
+                                              traversals into <level>.traversal.json, a report next to it;
+                                              --install: then install it
+  python navkit.py install SP_01 [--from file]  copy it (or another built file) into the game, with its
+                                              traversal annotations (DICE's file is backed up once)
+  python navkit.py restore SP_01              put the original file back
+  python navkit.py all     SP_01 [--yes]      prepare, sample, build, check
+  python navkit.py status  SP_01              what has been done for a level
+  python navkit.py compare SP_01 [--reference a.hpd] [--candidate b.hpd]
+                                              two path-data files on the level's AI positions
+                                              (default: the original against NavKit's build)
+
+Options: --box minX,minZ,maxX,maxZ and --y bottom,top (prepare / sample: override the sampling box),
+         --pitch 0.8 / 0.2 (sample: that pass only; 0.2 = a detailed-zone run over the level's detailed sectors;
+         writes <level>_navkit_p02.bin / _hi_p02.bin, the level's settings and its 0.8 m samples untouched),
+         --opfor <Project OPFOR BFBC2 folder> (default: OPFOR_ROOT, else \"project-opfor-bfbc2\" next to the suite),
+         --no-detail (build / apply / all: no D lines or F cells - the build setting detail_features off).
+
+NavKit works on Project OPFOR BFBC2's game copy and uses its in-game sampler. FbrbTool's and DbxEdit's commands run
+in process (bfbc2core.fbrbtool / dbxedit: the suite's Rust core, which NavKit needs).
+
+Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), work\\navkit\\<level>\\
+(settings, pathdata.hpd, check report), work\\navsample\\<level>_navkit*.bin (samples, written by OPFOR's
+[dev] navsample). See QUICKSTART.md.""""###))?;
         return Ok(0);
     }
     // round NAV-FEAT: OPFOR's optional features (`off` - the DICE-parity build - unless asked for)
@@ -564,28 +604,20 @@ fn all(
     pr: &Project,
     lv: &str,
     (bx, y): (Option<&[f64]>, Option<&[f64]>),
-    yes: bool,
+    _yes: bool,
     (no_detail, features): (bool, bc2_navbuild::navfeat::Features),
 ) -> PyResult<i32> {
     prepare(py, pr, lv, &mut Print, bx, y)?;
     py.flush_now();
-    let before = super::build::samples08(pr, lv)?.and_then(|p| pyos::mtime_ns(&p).ok());
-    let python = crate::pyproc::python().map_err(|e| navkit_error(format!("the sampling needs Python: {e}")))?;
-    let script = join(&suite()?, &["bfbc2-auto-navkit", "navkit.py"])?;
-    let mut c = std::process::Command::new(python);
-    c.arg(&script).args(["sample", lv, "--opfor", &pr.root]);
-    if yes {
-        c.arg("--yes");
-    }
-    let status = c
-        .status()
-        .map_err(|e| navkit_error(format!("the sampling did not start: {e}")))?;
-    if !status.success() {
-        return Ok(status.code().unwrap_or(1)); // its error said by the sampling itself
-    }
-    let after = super::build::samples08(pr, lv)?.and_then(|p| pyos::mtime_ns(&p).ok());
-    if after.is_none() || after == before {
-        return Ok(0); // cancelled: sample_level returned False
+    let opts = super::sample::Opts {
+        pitch: None,
+        out: None,
+        stage: None,
+        base: None,
+    };
+    let code = super::sample::offline(py, pr, &[lv.to_owned()], &opts)?;
+    if code != 0 {
+        return Ok(code);
     }
     super::build::build_level(py, pr, lv, no_detail, features)?;
     check(py, pr, lv)?;

@@ -602,9 +602,23 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
 /// `levelobjects.py <level dir> <level name> [extra blueprint dirs ...]`.
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if args.len() < 2 {
-        py.print(&crate::pyfmt::docstring(include_str!(
-            "../../../../bfbc2-auto-navkit/tools/levelobjects.py"
-        )))?;
+        py.print(&crate::pyfmt::docstring(r###""""NavKit: object placements and pathfinding flags of a level, from its extracted data.
+
+Reads an unpacked + XML-converted level (FbrbTool unpack of Dist and Package level-00.fbrb, then
+DbxEdit xml on both folders) and writes, next to it:
+  objects.json       individually placed objects (Entity.ReferenceObjectData): blueprint, flags, matrix
+  group_instances.json  instances of static-model groups / forest / middlegrowth (Physics.CompositeHavokAsset:
+                     Assets[i] + Transforms[i]), with blueprint flags
+  forbid_tris.npy    world-space collision triangles (N x 3 x 3) of every placed object whose blueprint has
+                     ForbidPathfinding = true (from the blueprint's <name>_Havok.res packfile)
+  stair_tris.npy     collision of staircases and ramps (blueprint names with stair / ramp / steps): floor that
+                     does not block its own users' clearance
+  dynamic_tris.npy   the same for dynamic (movable / destructible) objects - DynamicModelEntityData blueprints
+                     such as crates and barrels - for objects with DisablePathfinding = PdtWhenAlive (doors), and
+                     for barrier arms (a forbidden object that is one thin raised bar): path data treats them as absent
+
+Usage: levelobjects.py <level dir> <level name> [extra blueprint dirs ...]
+  e.g. levelobjects.py work\\levels\\sp_01 SP_01 work\\audit\\sp_common work\\audit\\mp_common""""###))?;
         return Ok(1);
     }
     main(py, &args[0], &args[1], &args[2..])

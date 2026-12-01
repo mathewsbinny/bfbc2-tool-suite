@@ -107,6 +107,8 @@ mod harness;
 mod import;
 // round AV-CORE: the asset viewer's panels without the window (`bfbc2 assetview`)
 mod assetview_cli;
+// round PX7: functionality, performance, and accuracy baselines (`bfbc2 baseline`)
+mod baseline_cli;
 // round OR15: the users' doctor and the game-folder setting (IN1)
 mod doctor_cli;
 // round EX1: LevelDiff's command line (LevelDiff.exe retired)
@@ -402,6 +404,9 @@ fn main() -> ExitCode {
     }
     if first == "assetview" {
         return assetview_cli::main(rest);
+    }
+    if first == "baseline" {
+        return baseline_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "mods" {
