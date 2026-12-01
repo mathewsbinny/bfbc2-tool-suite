@@ -111,7 +111,7 @@ getters on the game's level object (0x53EDD0 ModeID, 0x53EDF0 MatchmakingQueryID
 | `LoaderName` (+0x30) | loading screen's root slot 0x74EA90 | the loading movie (MENU-LOAD-2) |
 | `HudRootName` (+0x90) | HUD's root slot 0x74D860 | the HUD movie (MENU-LOAD-2) |
 | `PrimaryLogicLayerName`, `SecondaryLogicLayerName`, `CrosshairsName`, `InGameMenuName` (+0x84, +0x54, +0x18, +0x24) | `extern.hudMovies` (HUD getter case 0x77AB2D), four strings in that order | the HUD's layers (MENU-HUD-1, MENU-HUD-2) |
-| `AddToIngameBundleRefs`, `AddToLoaderBundleRefs` (+0x3C, +0x48) | none found by the operand scan | (inferred: read by the bundle set-up through another path) |
+| `AddToIngameBundleRefs`, `AddToLoaderBundleRefs` (+0x3C, +0x48) | none in `BFBC2Game.exe` (verified via `spec/typeinfo.json` `GameModeData`, size 156: both are `FileRef` fields at offsets 60 and 72) | cook-time bundle-dependency `FileRef` fields consumed by Frostbite's bundle builder, not read at runtime |
 
 The field the server's gameplay reads is none: the server reads the ModeID only for reports, the `singleplayer` tests
 (GMD-SW-4) and its level list (ERA-MM-1); the rules of play are the level's entities (GAME-MODE-1, ONS-MODE-1).
@@ -355,8 +355,9 @@ content offline is fine for owners):
 - **The Vietnam licence.** `extern.playerHasLicenseToNam` (0x76FCD3) is true when the mod is 1 and the profile's
   licences (+0x1E34) hold the token `nam` (the token test 0x649ED0: space-separated tokens up to 15 characters).
 - **Licences on levels.** A description's `Licenses` (`nam`, `ciab`, `sqr`: GMD-DATA-3) and `KickIfLicenseMissing`
-  gate the level: the level-list extern 0x951910 filters levels by licence (0x951A83) and rank; no reader of
-  `KickIfLicenseMissing` was found by its offsets (inferred: the server's join path, online).
+  (`LevelDescription` +0x16A / `362` and `MatchMakingMap` +0x40 / `64`, `Boolean` in `spec/typeinfo.json`)
+  gate the level: the level-list extern 0x951910 filters levels by licence (0x951A83) and rank; no runtime client reader of
+  `KickIfLicenseMissing` exists in `BFBC2Game.exe` (serialized into Plasma / dedicated-server `MatchMakingMap` reflection records).
 - **Licence items.** `Unlocks::applyLicenses` (0x8527D0, two token tests) unlocks items whose `Licenses` /
   `AdditionalLicenses` the player holds (PERS-LIC-1); the persistent-weapon checks 0x652290 / 0x652420 test the same
   tokens. Offline nobody holds a licence; OPFOR grants the `nam` items on Vietnam levels (PERS-OPF-2).
@@ -515,19 +516,18 @@ Superiority are new ModeIDs answered as `conquest`. Measured against this file, 
 
 ### ERA-OPF-2: battlefield-opfor's host, and its gaps
 
-Status: **inferred** · Variants: PC
+Status: **implemented** · Variants: PC
 
-battlefield-opfor (`crates/opfor-dll/src/gamemode.rs`, `crates/opfor-vfs/src/modes.rs`) maps four eras onto the engine
-value (BFBC2 0; Vietnam, BF1943, BFBC1 1), repoints the label to `BFBC2Nam` / `BFBC2143` / `BFBC2BC1` and the menu
-configuration push, and detours the setter and 0x8FF330. Its 0x8FF330 detour returns the active era's engine value
-for every call, believing the function a start-up profile parser; it is the level's era parser (ERA-MOD-2), so while an
-era is active every level loads in that era's base: a BFBC2 level in a Vietnam / BF1943 / BFBC1 session gets mod 1
-(Vietnam's HUD configuration and icon set on a BFBC2 common bundle: GAME-MODE-6's empty icon table, reversed), and a
-Vietnam level in a BFBC2 session gets 0. The fix is OPFOR's rule: parse the level's string, map the era tags to their
-base. BFBC1 on base 1 also inherits Vietnam's licence tests (ERA-NEW-2). Its "33 mode-reader sites" are ERA-MOD-1's
-33 instructions, of which 27 are readers.
+`battlefield-opfor` (`bfo:crates/opfor-host/src/era_table.rs`, `bfo:crates/opfor-host/src/hooks.rs`,
+`bfo:crates/opfor-vfs/src/modes.rs`) now implements native 4-era dispatch:
 
-[inferred: from the code of battlefield-opfor read on 2026-11-27 (gamemode.rs detour_parse_game_mod returns the active mode's engine_mode) against ERA-MOD-2]
+- `era_table.rs` populates a 4-row `EraRow` table (`BC2`, `VIETNAM`, `PACIFIC`, `BC1`) and patches both HUD configuration
+  (`0x7584AD`) and minimap icon sets (`0x775D16`) per era, closing the `ERA-OPF-1` Pacific/BFBC1 HUD & icon gaps while
+  leaving PC BFBC2 (row 0) and Vietnam (row 1) byte-identical to DICE's in-image literals.
+- `hooks.rs` (`detour_parse_game_mod` at `0x8FF330`) parses each level's own `MatchmakingModID` tag via `read_level_tag`
+  -> `level_era` instead of forcing the active era on every level (closing the original `B10` / `ERA-OPF-2` parser defect).
+
+[code: bfo:crates/opfor-host/src/era_table.rs:367-456] [code: bfo:crates/opfor-host/src/hooks.rs:1117-1139]
 
 ## Pending playtests (in-game tests are paused)
 
