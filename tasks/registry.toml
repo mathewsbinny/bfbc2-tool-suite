@@ -5268,14 +5268,15 @@ source = "OPFOR git f9c0f2b, 7f564bf, 9042759"
 id = "navregress-help"
 code = "NAVREGRESS-HELP"
 title = "`navregress --help` starts a full regression instead of printing its usage"
-lane = "next"
+lane = "done"
 repos = ["suite"]
 category = "tooling"
 tags = ["navai"]
 raised = "2026-11-28"
+done = "2026-12-01"
 owner = "px1"
 parent = "px1"
-body = "Found 2026-11-28: the Python navregress.py treats --help as a level filter and runs every level. Answered in Rust by PX1 (bfbc2.exe navregress parses its arguments first; --help prints the usage, runs nothing)"
+body = "Found 2026-11-28: the Python navregress.py treats --help as a level filter and runs every level. Answered in Rust by PX1 (bfbc2.exe navregress parses its arguments first; --help prints the usage and exits 0; unknown flags exit 2; Python navregress.py also prints usage on --help/-h//?)"
 source = "the coordinator, 2026-11-28"
 
 [[task]]
@@ -7358,17 +7359,17 @@ source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-t
 id = "px1"
 code = "PX1"
 title = "The Python exit, part 1: OR16-rest (navregress, harness libraries, dbxparitylib, NavKit diagnostics, hpdview)"
-lane = "run"
+lane = "done"
 repos = ["suite"]
 category = "tooling"
 tags = ["navai"]
 raised = "2026-11-27"
 started = "2026-11-27"
+done = "2026-12-01"
 owner = "px1 (suite)"
 aliases = ["OR16", "OR16-rest"]
 score = { d = 3, t = 3, h = 4.8 }
-agent_state = "queued"
-body = "Worktree px1 sits on OR16's WIP commit (1 ahead, 11 behind main); sub-worktrees harness (16 files) and navdiag (14 files) hold uncommitted work. Absorbs OR16. Queued again after the other rounds in flight."
+body = "Merged px1 into main: Rust navregress (with NAVREGRESS-HELP), NavKit diagnostics (navboundary, navwater, navwater_mesh, navsample, detailed --score), harness run/testharness libraries (hrun, checks, levelinfo, nprand with Floyd index underflow fix), dbxparitylib.instances on bc2_convert::dbxparity, and hpdview.py + bfbc2 hpdview removed (PR1c). Verified 411/411 Rust unit tests (bc2-convert 140, bc2-navbuild 142, bc2-cli 41, bc2-editor 88) and release bfbc2.exe staged in bin/."
 scope = "the Python exit, part 1 (the user, 2026-11-27: \"complete our porting ... delete any and all python leftover and establish functionality, performance, and accuracy/parity baselines from the Rust tool suite\"): OR16-rest - navregress run in Rust (inputs, build_level on bc2_navbuild::build, estimates, compare; sp_009 / sp_004_b byte for byte, then one full regression), the harness's run and testharness libraries (classify, levelchecks, levelinfo), `dbxparitylib.instances`, the NavKit diagnostics (navboundary, navwater, navwater_mesh, navsample flood / compare, detailed --score), hpdview deleted (PR1c)"
 source = "TR0; ROADMAP Queued PX1; memory python-exit-goal"
 
