@@ -407,7 +407,13 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
         }
     }
     let flag = |bp: &str| flag_at.get(bp).and_then(|&i| flags.get(i)).map(|x| x.1.clone());
-    let level_xml_path = join(level_dir, &["dist", "levels", &format!("{level}.xml")])?;
+    let dist_xml = join(level_dir, &["dist", "levels", &format!("{level}.xml")])?;
+    let level_xml_path = if pyos::isfile(&dist_xml) {
+        dist_xml
+    } else {
+        let pkg_xml = join(level_dir, &["pkg", "levels", &format!("{level}.xml")])?;
+        if pyos::isfile(&pkg_xml) { pkg_xml } else { dist_xml }
+    };
     let x = read_text_replace(&level_xml_path)?;
     let dbx_tr = dbx_transforms_by_guid(&level_xml_path);
     let mut objs = Vec::new();
@@ -430,7 +436,11 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
     let mut groups = Vec::new();
     let trans = re(r#"<array name="Transforms">([^<]*)<"#)?;
     let item = re(r#"<item ref="([^"]*)" />"#)?;
-    for f in pyos::glob(&join(level_dir, &["dist", "levels", level, "*_HavokAsset.xml"])?)? {
+    let mut havok_xmls = pyos::glob(&join(level_dir, &["dist", "levels", level, "*_HavokAsset.xml"])?)?;
+    if havok_xmls.is_empty() {
+        havok_xmls = pyos::glob(&join(level_dir, &["pkg", "levels", level, "*_HavokAsset.xml"])?)?;
+    }
+    for f in havok_xmls {
         let text = read_text_utf8(&f)?;
         let tr_floats: Vec<f64> = if let Some(v) = dbx_group_transforms(&f) {
             v
@@ -602,7 +612,7 @@ pub fn main(py: &mut Py, level_dir: &str, level: &str, extra: &[String]) -> PyRe
 /// `levelobjects.py <level dir> <level name> [extra blueprint dirs ...]`.
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if args.len() < 2 {
-        py.print(&crate::pyfmt::docstring(r###""""NavKit: object placements and pathfinding flags of a level, from its extracted data.
+        py.print(&crate::pyfmt::docstring(r#""""NavKit: object placements and pathfinding flags of a level, from its extracted data.
 
 Reads an unpacked + XML-converted level (FbrbTool unpack of Dist and Package level-00.fbrb, then
 DbxEdit xml on both folders) and writes, next to it:
@@ -618,7 +628,7 @@ DbxEdit xml on both folders) and writes, next to it:
                      for barrier arms (a forbidden object that is one thin raised bar): path data treats them as absent
 
 Usage: levelobjects.py <level dir> <level name> [extra blueprint dirs ...]
-  e.g. levelobjects.py work\\levels\\sp_01 SP_01 work\\audit\\sp_common work\\audit\\mp_common""""###))?;
+  e.g. levelobjects.py work\\levels\\sp_01 SP_01 work\\audit\\sp_common work\\audit\\mp_common""""#))?;
         return Ok(1);
     }
     main(py, &args[0], &args[1], &args[2..])

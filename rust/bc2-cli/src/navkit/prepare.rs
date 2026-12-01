@@ -49,10 +49,12 @@ impl Num {
 
 /// `level_partition_name(L, lv)`.
 pub fn level_partition_name(l: &str, lv: &str) -> PyResult<String> {
-    for f in pyos::glob(&join(l, &["dist", "levels", "*.xml"])?)? {
-        let b = pyos::splitext(&pyos::basename(&f)?).0;
-        if b.to_lowercase() == lv {
-            return Ok(b);
+    for sub in ["dist", "pkg"] {
+        for f in pyos::glob(&join(l, &[sub, "levels", "*.xml"])?)? {
+            let b = pyos::splitext(&pyos::basename(&f)?).0;
+            if b.to_lowercase() == lv {
+                return Ok(b);
+            }
         }
     }
     Err(navkit_error(format!(
@@ -221,10 +223,16 @@ pub fn prepare(
         ),
     )?;
 
-    let so = pyos::glob(&join(
+    let mut so = pyos::glob(&join(
         &l,
         &["dist", "levels", lv, "Precomputed", "Infantry", "SectorOffsets.xml"],
     )?)?;
+    if so.is_empty() {
+        so = pyos::glob(&join(
+            &l,
+            &["pkg", "levels", lv, "Precomputed", "Infantry", "SectorOffsets.xml"],
+        )?)?;
+    }
     let mut offsets = match so.first() {
         Some(p) => Some(sector_offsets_of(p)?),
         None => None,

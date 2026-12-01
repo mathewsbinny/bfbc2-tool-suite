@@ -34,7 +34,7 @@ use crate::pyfmt::{docstring, float_repr, thousands};
 use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file};
 
-const SOURCE: &str = r###""""NavKit: navigation mesh for boats on a level's water - a side file for OPFOR's bot layer (prototype, 2026-10-26).
+const SOURCE: &str = r#""""NavKit: navigation mesh for boats on a level's water - a side file for OPFOR's bot layer (prototype, 2026-10-26).
 
   navwater_mesh.py <level> [--profile pbl|pwc] [--pitch 2] [--box minx,minz,maxx,maxz] [--infantry <pathdata.hpd>]
                    [--out <folder>] [--opfor <folder>] [--no-objects] [--no-samples]
@@ -65,7 +65,7 @@ infantry route node and island at its land end. Sea-vehicle spawns of the level 
 Output (only under the --out folder, default OPFOR's work\\navwater\\<level>\\):
   <level>.<profile>.watermesh.json   the side file (format 'opfor-watermesh' 1, described in WATERMESH_FORMAT)
   <level>.<profile>.png              a picture of it
-  <level>.<profile>.report.json      the validation figures""""###;
+  <level>.<profile>.report.json      the validation figures""""#;
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 /// `base64.b64encode(data).decode('ascii')`.
@@ -312,18 +312,25 @@ fn picture(wm: &WaterMesh, path: &str) -> PyResult<()> {
 
 /// `level_xml(root, lv)`'s text, `None` where the Python's `contextlib.suppress` gives None.
 fn level_xml_text(root: &str, lv: &str) -> PyResult<Option<String>> {
-    let d = pyos::join(root, &["work", "levels", lv, "dist", "levels"])?;
-    let Ok(names) = pyos::listdir(&d) else {
-        return Ok(None);
-    };
     let want = format!("{lv}.xml");
-    let Some(f) = names.iter().find(|f| f.to_lowercase() == want) else {
-        return Err(Fail::Python); // open(None): the Python's TypeError
-    };
-    let Ok(data) = std::fs::read(pyos::join2(&d, f)?) else {
+    let mut saw_dir = false;
+    for sub in ["dist", "pkg"] {
+        let d = pyos::join(root, &["work", "levels", lv, sub, "levels"])?;
+        let Ok(names) = pyos::listdir(&d) else {
+            continue;
+        };
+        saw_dir = true;
+        if let Some(f) = names.iter().find(|f| f.to_lowercase() == want) {
+            let Ok(data) = std::fs::read(pyos::join2(&d, f)?) else {
+                return Ok(None);
+            };
+            return Ok(Some(bc2_navbuild::navparity::universal_text(&data)));
+        }
+    }
+    if !saw_dir {
         return Ok(None);
-    };
-    Ok(Some(bc2_navbuild::navparity::universal_text(&data)))
+    }
+    Err(Fail::Python) // open(None): the Python's TypeError
 }
 
 /// Options of a run.

@@ -1000,14 +1000,22 @@ pub fn spawn_rect_applies(lv: &str) -> bool {
 /// partition, no folder).
 fn area_orders_xml(l: &str, lv: &str) -> Res<Option<Vec<(f64, f64, f64)>>> {
     const OPEN: &str = "<complex name=\"Transform\">";
-    let d = join(l, &["dist", "levels"])?;
-    let Ok(names) = os::listdir(&d) else {
+    let want = format!("{lv}.xml");
+    let mut found_path = None;
+    for sub in ["dist", "pkg"] {
+        let d = join(l, &[sub, "levels"])?;
+        let Ok(names) = os::listdir(&d) else {
+            continue;
+        };
+        if let Some(name) = names.iter().find(|f| f.to_lowercase() == want) {
+            found_path = Some(join2(&d, name)?);
+            break;
+        }
+    }
+    let Some(path) = found_path else {
         return Ok(None);
     };
-    let Some(name) = names.iter().find(|f| f.to_lowercase() == format!("{lv}.xml")) else {
-        return Ok(None);
-    };
-    let Ok(data) = std::fs::read(join2(&d, name)?) else {
+    let Ok(data) = std::fs::read(path) else {
         return Ok(None);
     };
     let text = String::from_utf8_lossy(&data);
@@ -1150,7 +1158,7 @@ fn level_side_inputs(r: &Root, lv: &str, l: &str, inp: &mut Inputs, tool: ToolRu
         }
         inp.ladders = Some(ladders);
     }
-    let objp = join2(&l, "objects.json")?;
+    let objp = join2(l, "objects.json")?;
     if os::isfile(&objp) {
         inp.objects = Some(placed_objects(&load_json(&objp)?));
     }

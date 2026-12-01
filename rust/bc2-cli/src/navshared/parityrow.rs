@@ -18,14 +18,16 @@ pub const ONSLAUGHT: [&str; 2] = ["ons_mp_002", "ons_mp_004"];
 
 /// `navparity.level_xml(root, lv)`: the converted level partition (`None`: the Python raises its error).
 pub fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
-    let d = pyos::join(root, &["work", "levels", lv, "dist", "levels"])?;
-    let Ok(names) = pyos::listdir(&d) else {
-        return Ok(None);
-    };
     let want = format!("{lv}.xml");
-    for f in names {
-        if f.to_lowercase() == want {
-            return Ok(Some(pyos::join2(&d, &f)?));
+    for sub in ["dist", "pkg"] {
+        let d = pyos::join(root, &["work", "levels", lv, sub, "levels"])?;
+        let Ok(names) = pyos::listdir(&d) else {
+            continue;
+        };
+        for f in names {
+            if f.to_lowercase() == want {
+                return Ok(Some(pyos::join2(&d, &f)?));
+            }
         }
     }
     Ok(None)
