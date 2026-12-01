@@ -196,14 +196,14 @@ impl Generator {
                 }
                 if hash[loc as usize] == u64::MAX {
                     hash[loc as usize] = val;
-                    idx[j - pop + size] = val;
+                    idx[j - (pop - size)] = val;
                 } else {
                     let mut loc = (j as u64) & mask;
                     while hash[loc as usize] != u64::MAX {
                         loc = (loc + 1) & mask;
                     }
                     hash[loc as usize] = j as u64;
-                    idx[j - pop + size] = j as u64;
+                    idx[j - (pop - size)] = j as u64;
                 }
             }
             self.shuffle(&mut idx, 1)?;

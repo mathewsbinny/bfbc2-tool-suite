@@ -56,7 +56,7 @@ impl Print<'_> {
 }
 
 /// `time.localtime()` of now as the sectors' build date and clock words.
-pub fn run(no_detail: bool) -> Run {
+pub fn run(no_detail: bool, features: bc2_navbuild::navfeat::Features) -> Run {
     let now = crate::clock::now();
     Run {
         clock: bc2_navbuild::build::clock_words(
@@ -68,6 +68,7 @@ pub fn run(no_detail: bool) -> Run {
             u32::from(now.second),
         ),
         no_detail,
+        features,
     }
 }
 
@@ -77,8 +78,14 @@ pub fn samples08(pr: &Project, lv: &str) -> PyResult<Option<String>> {
 }
 
 /// `navkit.build(pr, lv, cfg=cfg)`.
-pub fn build_level(py: &mut Py, pr: &Project, lv: &str, no_detail: bool) -> PyResult<()> {
+pub fn build_level(
+    py: &mut Py,
+    pr: &Project,
+    lv: &str,
+    no_detail: bool,
+    features: bc2_navbuild::navfeat::Features,
+) -> PyResult<()> {
     let mut out = Print { py, err: None };
-    let r = inputs::build_level(&root(pr), lv, run(no_detail), &mut out, &tool);
+    let r = inputs::build_level(&root(pr), lv, run(no_detail, features), &mut out, &tool);
     out.done(r)
 }

@@ -52,39 +52,26 @@
 //! ```
 #![deny(unsafe_code)]
 
-pub mod aimanim;
-pub mod apt;
-pub mod aptmodel;
-pub mod aptscan;
-pub mod audioframe;
+pub use frostbite_core::{apt, aptmodel, aptscan, bigf, dbx, dbxedit, fbrb, varint, xmlinst, zlib};
+pub use x360_containers::{stfs, xiso};
+pub use x360_frostbite::{aimanim, audioframe, meshdata, pe, wave};
+pub use x360_granny::format as granny;
+pub use x360_havok::packfile as havok;
+
 pub mod bf1943;
-pub mod bigf;
 pub mod culltree;
-pub mod dbx;
-pub mod dbxedit;
-pub mod fbrb;
-pub mod granny;
 pub mod guid;
-pub mod havok;
 pub mod hpd;
 pub mod hpdlayout;
 pub mod itexture;
 pub mod kymesh;
 pub mod loc;
-pub mod meshdata;
-pub mod pe;
 pub mod restart;
 pub mod shaderdb;
-pub mod stfs;
 pub mod terrain;
 pub mod terrain_codec;
-pub mod varint;
 pub mod visual_terrain;
 pub mod water;
-pub mod wave;
-pub mod xiso;
-pub mod xmlinst;
-pub mod zlib;
 
 mod bytes;
 

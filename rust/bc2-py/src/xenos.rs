@@ -758,6 +758,11 @@ fn interface<'py>(o: &Bound<'py, PyAny>) -> PyResult<Result<Interface, &'static 
         fetch_registers,
         trace_nan: truth(intern!(py, "trace_nan"))?,
         probe,
+        sm3: false,
+        texture_dims: HashMap::new(),
+        fetch_override: HashMap::new(),
+        absent_inputs: Vec::new(),
+        grad_from_base: false,
     }))
 }
 

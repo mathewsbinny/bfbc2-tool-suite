@@ -34,6 +34,8 @@ pub struct Shader {
     pub param: usize,
     /// A vertex shader's input description (section 4's tail).
     pub tail: Vec<u8>,
+    /// Dx9: the code's flag byte (bit 0: made only with a device capability, SHDB-SH-1); 0 on Dx10 / 11.
+    pub flag: u8,
 }
 
 /// A program: its shaders, parameter blocks, render state and key.
@@ -67,9 +69,12 @@ impl Program {
     }
 }
 
-/// What drawing needs of a Dx11 shader database, owned.
+/// What drawing needs of a shader database (Dx11, Dx10 or Dx9), owned.
 #[derive(Debug, Clone, Default)]
 pub struct Db {
+    /// The renderer the database is for: 9, 10 or 11 (0, a default: 11). Dx9's shaders are shader model 3 tokens
+    /// (their flag byte taken off, [`crate::dx9::tokens`]) and its vertex inputs `D3DVERTEXELEMENT9` lists.
+    pub api: u32,
     /// Entry name (lower case) -> GUID.
     pub entries: HashMap<Vec<u8>, Guid>,
     /// Mesh-part name (lower case) -> vertex layout GUID.
@@ -89,14 +94,29 @@ pub struct Db {
 }
 
 impl Db {
-    /// Reads a PC `Dx11_Single.res`.
+    /// Reads a PC `Dx11_Single.res` (or a `Dx10_Single.res`: the same layout).
     ///
     /// # Errors
     /// The file does not read as a Dx10 / Dx11 database.
     pub fn parse(data: &[u8]) -> Result<Self, RenderError> {
-        let db = shaderdb::parse(data, 11, false).map_err(|e| RenderError::Data(e.to_string()))?;
+        Self::parse_api(data, 11)
+    }
+
+    /// Reads a PC database for renderer `api` (9: `Dx9_Single.res`; 10 or 11: `Dx10_Single.res` / `Dx11_Single.res`).
+    ///
+    /// # Errors
+    /// The file does not read in that renderer's layout.
+    pub fn parse_api(data: &[u8], api: u32) -> Result<Self, RenderError> {
+        let dx9 = api == 9;
+        let db =
+            shaderdb::parse(data, if dx9 { 9 } else { 11 }, false).map_err(|e| RenderError::Data(e.to_string()))?;
         let shader = |s: &shaderdb::Shader<'_>| Shader {
-            code: Arc::new(s.code.to_vec()),
+            code: Arc::new(if dx9 { crate::dx9::tokens(s.code) } else { s.code }.to_vec()),
+            flag: if dx9 && !crate::dx9::is_d3d9(s.code) {
+                s.code.first().copied().unwrap_or(0)
+            } else {
+                0
+            },
             param: s.param as usize,
             tail: s.tail.to_vec(),
         };
@@ -117,6 +137,7 @@ impl Db {
             })
             .collect();
         Ok(Self {
+            api: if dx9 { 9 } else { api },
             entries: db
                 .entries
                 .iter()
@@ -156,14 +177,38 @@ impl Db {
     pub fn param(&self, k: usize) -> &[u8] {
         self.params.get(k).map_or(&[], Vec::as_slice)
     }
+
+    /// A vertex shader's input elements as this database's renderer stores them ([`vs_elements`]; Dx9:
+    /// [`crate::dx9::vertex_elements`]).
+    #[must_use]
+    pub fn elements(&self, tail: &[u8]) -> Vec<Element> {
+        if self.api == 9 {
+            crate::dx9::vertex_elements(tail)
+        } else {
+            vs_elements(tail)
+        }
+    }
+
+    /// A shader parameter block's sampler states as this database's renderer stores them ([`sampler_states`]; Dx9:
+    /// [`crate::dx9::sampler_states`]).
+    #[must_use]
+    pub fn samplers(&self, block: &[u8]) -> Vec<(u32, Vec<u8>)> {
+        if self.api == 9 {
+            crate::dx9::sampler_states(block)
+        } else {
+            sampler_states(block)
+        }
+    }
 }
 
 /// A vertex input element: `TEXCOORD<semantic>`, its DXGI format, stream, byte offset and whether it is per instance.
+/// A Dx9 element ([`crate::dx9::vertex_elements`]) holds its `D3DDECLTYPE` in `format` and its `D3DDECLUSAGE` in
+/// `usage`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Element {
     /// Semantic index.
     pub semantic: u32,
-    /// `DXGI_FORMAT`.
+    /// `DXGI_FORMAT` (Dx9: `D3DDECLTYPE`).
     pub format: u32,
     /// Input slot.
     pub slot: u32,
@@ -171,7 +216,12 @@ pub struct Element {
     pub offset: u32,
     /// 1: per instance.
     pub instance: u32,
+    /// `D3DDECLUSAGE` (Dx10 / 11: 5, `TEXCOORD`, every DICE input's semantic).
+    pub usage: u32,
 }
+
+/// `D3DDECLUSAGE_TEXCOORD`: a Dx10 / 11 element's usage.
+pub const USAGE_TEXCOORD: u32 = 5;
 
 /// A Dx10 / Dx11 vertex shader's input elements (section 4's tail: `D3D11_INPUT_ELEMENT_DESC`s).
 #[must_use]
@@ -188,6 +238,7 @@ pub fn vs_elements(tail: &[u8]) -> Vec<Element> {
                 slot: u32_at(tail, o + 12),
                 offset: u32_at(tail, o + 16),
                 instance: u32_at(tail, o + 20),
+                usage: USAGE_TEXCOORD,
             }
         })
         .collect()
@@ -333,7 +384,7 @@ pub fn draw_class(state: Option<&RenderState>, ps: &[u8]) -> u8 {
     if state.is_some_and(|s| s.blend() || s.transparent) {
         return BLENDED;
     }
-    if state.is_some_and(|s| s.alpha_test || s.alpha_to_coverage) || dxbc::discards(ps) {
+    if state.is_some_and(|s| s.alpha_test || s.alpha_to_coverage) || dxbc::discards(ps) || crate::dx9::kills(ps) {
         return TESTED;
     }
     OPAQUE
@@ -524,18 +575,43 @@ pub fn pick_program(db: &Db, progs: &[usize], layout: &Guid) -> Option<(usize, b
         .copied()
         .filter(|k| p(k).is_some_and(|p| &p.layout() == layout))
         .collect();
-    let no_light = |v: &[usize]| -> Vec<usize> {
-        v.iter()
+    // no point light first; then, on Dx9, the drawn shadow-map form among them (RNDR-DX9-3)
+    let choose = |v: &[usize]| -> Option<usize> {
+        let mut lit: Vec<usize> = v
+            .iter()
             .copied()
             .filter(|k| p(k).is_some_and(|p| p.key_byte(0x38) == 0))
-            .collect()
+            .collect();
+        if lit.is_empty() {
+            lit = v.to_vec();
+        }
+        dx9_shadow_variant(db, &mut lit);
+        lit.first().copied()
     };
     if !keyed.is_empty() {
-        let pick = no_light(&keyed);
-        return Some((*pick.first().or(keyed.first())?, true));
+        return Some((choose(&keyed)?, true));
     }
-    let rest = no_light(&main);
-    rest.first().or(main.first()).map(|&k| (k, false))
+    choose(&main).map(|k| (k, false))
+}
+
+/// The program key byte that tells a Dx9 program's shadow-map form apart (spec RNDR-DX9-3): 1 point-sampled s0 (its
+/// sampler record's flag byte 1, the pixel shader taking its own taps with `outdoorLightShadowmapSizeAndInvSize`),
+/// 2 bilinear s0 (the hardware shadow-map comparison). Dx10's programs read hold 2 or 3 there and Dx11's 3: their own
+/// forms, which the Dx11 device's lit 1 x 1 shadow map draws alike.
+pub const KEY_SHADOW_FORM: usize = 0x57;
+/// The Dx9 shadow-map form drawn: the hardware comparison ([`crate::d3d9`]'s `D24X8` shadow map).
+pub const DX9_SHADOW_FORM: u8 = 2;
+
+/// On a Dx9 database, keeps the programs of the drawn shadow-map form ([`DX9_SHADOW_FORM`]) when any is of it;
+/// nothing changes on Dx10 / 11.
+pub fn dx9_shadow_variant(db: &Db, programs: &mut Vec<usize>) {
+    if db.api != 9 {
+        return;
+    }
+    let form = |k: &usize| db.programs.get(*k).map(|p| p.key_byte(KEY_SHADOW_FORM));
+    if programs.iter().any(|k| form(k) == Some(DX9_SHADOW_FORM)) {
+        programs.retain(|k| form(k) == Some(DX9_SHADOW_FORM));
+    }
 }
 
 /// A composite part's bone rows at rest (`renderqa.part_bones`): row block k is composite part k's transform.
@@ -838,7 +914,7 @@ fn prepare_with(
             ps: Arc::clone(&ps.code),
             vs_reflect: Arc::new(dxbc::reflect(&vs.code)),
             ps_reflect: Arc::clone(&ps_reflect),
-            elements: vs_elements(&vs.tail).into_iter().filter(|e| e.slot == 0).collect(),
+            elements: db.elements(&vs.tail).into_iter().filter(|e| e.slot == 0).collect(),
             vertex_offset,
             stride: u32::from(p.bytes[0]),
             index_count: triangles * 3,
@@ -855,7 +931,7 @@ fn prepare_with(
             ps_window: query::block_registers(block2),
             textures: Vec::new(),
             vs_textures: Vec::new(),
-            samplers: sampler_states(db.param(ps.param)),
+            samplers: db.samplers(db.param(ps.param)),
             vs_samplers: Vec::new(),
             state,
             centre: (count > 0.0).then(|| centre.map(|v| v / count)),

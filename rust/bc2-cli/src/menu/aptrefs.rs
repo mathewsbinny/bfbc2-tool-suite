@@ -11,115 +11,22 @@ use std::collections::BTreeSet;
 use bc2_formats::aptscan::{self, Names, hex6};
 
 use super::common::{
-    MOVIE_SETS, Movie, OMap, PeImage, bundle_layers, bundle_movies, find_exe, find_opfor, join, movie_from_members,
-    out_dir, parse_bigf, read_entries, resolve, write_text,
+    MOVIE_SETS, Movie, OMap, bundle_layers, bundle_movies, find_exe, find_opfor, join, movie_from_members, out_dir,
+    parse_bigf, read_entries, resolve, write_text,
 };
 use super::json::{J, dumps};
 use super::menu_err;
 use crate::pyproc::{Fail, Py, PyResult};
+use bc2_menu::apttable::{Cases, GETTERS, Table, extern_table, getter_cases};
 use bc2_menu::error::MenuError;
 
 /// The usage `bfbc2 aptrefs` prints: `aptrefs.py`'s docstring, reworded when round RT3 retired that command
 /// line (the library is `aptrefslib.py`).
 const USAGE: &str = include_str!("aptrefs_usage.txt");
 
-const BUILD_STAMP: u32 = 0x4E55_445D;
-type Switch = (u64, usize, i64, u64);
-const GETTERS: [(&str, u64, &[Switch]); 2] = [
-    (
-        "menu",
-        0x0076_FD20,
-        &[
-            (0x0076_FE2C, 0xE6, 0x35, 0x0076_FD78),
-            (0x0076_FF4C, 0x3B, 0x123, 0x0076_FF14),
-        ],
-    ),
-    ("generic", 0x0095_D934, &[(0x0095_DB68, 0x15F, 1, 0x0095_D98C)]),
-];
 const KINDS: [&str; 5] = ["extern", "extern_param", "extern_write", "fscommand", "events"];
 
 type Refs = [Names; 5];
-type Table = Vec<(String, i64, Option<u64>)>;
-type Cases = OMap<&'static str, OMap<i64, u64>>;
-
-fn ident(s: &str) -> bool {
-    let mut c = s.chars();
-    c.next().is_some_and(|f| f.is_ascii_alphabetic() || f == '_') && c.all(|x| x.is_ascii_alphanumeric() || x == '_')
-}
-
-/// `extern_table(img)`.
-fn extern_table(img: &PeImage) -> PyResult<Table> {
-    let pair = |off: i64| -> Option<(String, i64)> {
-        let o = usize::try_from(off).ok()?;
-        if o + 8 > img.b.len() {
-            return None;
-        }
-        let p = u32::from_le_bytes([img.b[o], img.b[o + 1], img.b[o + 2], img.b[o + 3]]);
-        let i = u32::from_le_bytes([img.b[o + 4], img.b[o + 5], img.b[o + 6], img.b[o + 7]]);
-        let s = img.cstr(u64::from(p), 80)?;
-        (ident(&s) && i < 0x1000).then_some((s, i64::from(i)))
-    };
-    let mut best: Table = Vec::new();
-    for va in img.find_cstring("presenceRequestOnline") {
-        let va = u32::try_from(va).map_err(|_| Fail::Python)?;
-        for j in img.find_dword(va) {
-            let j = j as i64;
-            if pair(j).is_none() {
-                continue;
-            }
-            let mut lo = j;
-            while pair(lo - 8).is_some() {
-                lo -= 8;
-            }
-            let mut hi = j;
-            while pair(hi + 8).is_some() {
-                hi += 8;
-            }
-            let mut run = Vec::new();
-            let mut o = lo;
-            while o < hi + 8 {
-                let (s, i) = pair(o).ok_or(Fail::Python)?;
-                run.push((s, i, img.va(o as usize)));
-                o += 8;
-            }
-            if run.len() > best.len() {
-                best = run;
-            }
-        }
-    }
-    if best.len() < 50 {
-        return Err(menu_err(format!(
-            "{}: the extern / FSCommand name table was not found (is it BFBC2Game.exe?)",
-            img.path
-        )));
-    }
-    Ok(best)
-}
-
-/// `getter_cases(img)`.
-fn getter_cases(img: &PeImage) -> PyResult<Cases> {
-    let mut out = Cases::default();
-    if img.h.timestamp != BUILD_STAMP {
-        return Ok(out);
-    }
-    for (key, default, switches) in GETTERS {
-        let mut cases = OMap::default();
-        for &(index, count, first, jumps) in switches {
-            let io = img.off(index).ok_or(Fail::Python)?;
-            for k in 0..count {
-                let t = u64::from(*img.b.get(io + k).ok_or(Fail::Python)?);
-                let o = img.off(jumps + 4 * t).ok_or(Fail::Python)?;
-                let w = img.b.get(o..o + 4).ok_or(Fail::Python)?;
-                let target = u64::from(u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
-                if target != default {
-                    cases.insert(first + k as i64, target);
-                }
-            }
-        }
-        out.insert(key, cases);
-    }
-    Ok(out)
-}
 
 /// `scan_movies(specs, sets, root)`: [(label, refs)].
 fn scan_movies(specs: &[String], sets: Option<&BTreeSet<String>>, root: Option<&str>) -> PyResult<Vec<(String, Refs)>> {
@@ -463,6 +370,7 @@ pub fn run(py: &mut Py, cmdline: &[String]) -> PyResult<i32> {
         return Ok(0);
     }
     let img = super::open_exe(&find_exe(root, exe.as_deref())?)?;
+    // round AV-P17: the table and the cases in the library (bc2_menu::apttable), shared with the asset viewer
     let table = extern_table(&img)?;
     let cases = getter_cases(&img)?;
     if cmd == "table" {

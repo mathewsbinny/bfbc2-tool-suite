@@ -7,7 +7,7 @@ bad data. The byte layouts are layer 1 (`formats/shaderdb.md`, `formats/terrain.
 `formats/mesh.md`, `formats/texture.md`); this file is what the engine does with them.
 
 **Sources.** Round R5 of the map editor read the game's data and reproduced its frame (`bfbc2-map-editor/EDITOR_ARCHITECTURE.md`
-3.11; `rust/BENCHMARKS.md` "R5" and "R5c"): `rust/bc2-render` draws DICE's own compiled shaders on a Direct3D 11
+3.11; `rust/BENCHMARKS_ARCHIVE_1.md` "R5" and "R5c"): `rust/bc2-render` draws DICE's own compiled shaders on a Direct3D 11
 device and is held pixel for pixel against the suite's older C++ harness (`renderqa.py` / `shaderview.cpp`), which
 had been compared with the game's look (15 of 16 stock meshes, 33 of 33 terrain patch entries of mp_009cq, DICE's
 road strips). **No in-game capture has been taken yet**: the values the engine computes per frame (the sun's
@@ -28,7 +28,7 @@ name (PART-NAME-3). A level made under a new name needs its own copy of the coll
 for a mesh the database has no entry for cannot be drawn (RNDR-DRAW-6).
 
 [code: rust/bc2-render/src/world.rs:217] [test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:596-599] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:841-845]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:760-763] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1030-1034]
 
 ### RNDR-DB-2: The databases hold compiled code only
 
@@ -41,7 +41,7 @@ reflection (`RDEF`): its `$Globals` variables, textures and samplers by name and
 
 [data: MP_005 Dx11_Single.res: 1,714 entries, 12,850 programs, 1,527 vertex and 2,166 pixel shaders, all vs_5_0 / ps_5_0 from that compiler, 2,112 parameter blocks, 114 vertex layouts, 31 render-state words]
 [data: Wake Island's built Dx9_Single.res: 1,723 vertex and 4,668 pixel shaders, all vs_3_0 / ps_3_0]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:596-612] [doc: opfor:research/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:26-32]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:760-776] [doc: bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:30-36]
 
 ### RNDR-DB-3: Dx9 limits what a program may use
 
@@ -54,7 +54,7 @@ platform that needs more samplers than that (BF1943's 6-7 layer terrain patches)
 levels draw DICE donor programs there.
 
 [data: Wake Island, Iwo Jima and Guadalcanal: 33 BF1943 terrain patch entries declare 17-22 pixel samplers; DICE's Dx9 programs: s0 the shadow map in 4,360 pixel shaders; patches with stream 0 SHORT2 grid and stream 1 SHORT2N height]
-[doc: opfor:research/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:33-40] [doc: opfor:research/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:60]
+[doc: bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:37-44] [doc: bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:64]
 
 ## 2. From a mesh part to a draw
 
@@ -70,7 +70,7 @@ textures, the pixel shader's sampler states) and the render state.
 
 [code: rust/bc2-render/src/material.rs:503-528] [code: rust/bc2-render/src/material.rs:674-695]
 [test: rust/bc2-render/tests/warehouse.rs::warehouse_as_the_harness_draws_it]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:610-616]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:774-780]
 
 ### RNDR-DRAW-2: A placement may choose another shader set
 
@@ -82,7 +82,7 @@ set lists; the draw then uses that set's shaders (a container's colour plates, a
 
 [code: rust/bc2-render/src/placement.rs:84-155] [test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
 [data: MP_005: 554 of 3,915 drawn objects and members with an override (31 concrete blocks, 193 fences among the group members)]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:719-723]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:883-887]
 
 ### RNDR-DRAW-3: Constants by name, material values by register
 
@@ -96,7 +96,7 @@ constants from the program's second parameter block by register (SHDB-PB-1). Tex
 tables (SHDB-REG-1).
 
 [code: rust/bc2-render/src/frame.rs:192-228] [test: rust/bc2-render/src/frame.rs::cbuffer_places_values_by_name_and_material_by_register]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:601-609]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:765-773]
 
 ### RNDR-DRAW-4: Engine values written over block placeholders
 
@@ -117,7 +117,7 @@ Programs of bone-transformed and skinned meshes (trees and other kind-1 meshes a
 times the bone at rest. Drawn with only the rest bones, such a mesh stands at the origin.
 
 [code: rust/bc2-render/src/frame.rs:286-305] [test: rust/bc2-render/src/frame.rs::bones_are_placed_by_the_world_matrix]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:724-725]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:888-889]
 
 ### RNDR-DRAW-6: A part with no program for its layout crashes the renderer (0x98BD6E)
 
@@ -138,8 +138,8 @@ for any layout. An export therefore adds the entries of every mesh it brings in 
 
 [exe: BFBC2Game.exe 0x98BD6E, renderer; 0x98BCE0-0x98BD7B: `mov edx,[ebx+8]` ... `movups xmm0,[edx+8]`]
 [data: OPFOR: the WallWooden port (fixed by giving its parts a same-stride layout and its instanced variant); ONS_MP_004's road / stop signs (open)]
-[doc: opfor:src/tools/ww2/wake_install.py:1416-1429] [doc: opfor:DEVELOPMENT_NOTES.md:1350] [doc: opfor:research/BFBC2_DECOMP_RESEARCH.md:586]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1371]
+[doc: opfor:src/tools/ww2/wake_install.py:1416-1429] [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1350] [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:586]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1706]
 
 ### RNDR-DRAW-7: A mesh set's LOD settings must resolve (0x8D59FB)
 
@@ -151,7 +151,7 @@ therefore be in a bundle the level loads (BF1943's `BeachHouseLodSettings_1`, `T
 in OPFOR's port; Fill_Tree's `Vegetation_Lod1` exists nowhere).
 
 [exe: BFBC2Game.exe 0x8D59FB, null read in the client's mesh set-up]
-[doc: rust/bc2-install/src/levelbuild/closure.rs:233-236] [doc: opfor:research/WW2_SUBSTITUTION_AUDIT.md:48]
+[doc: rust/bc2-install/src/levelbuild/closure.rs:233-236] [doc: bfo:docs/research/opfor/WW2_SUBSTITUTION_AUDIT.md:58]
 
 ### RNDR-DRAW-8: A program's material registers are its block header's window
 
@@ -198,7 +198,7 @@ suite's pictures stop matching.
 [code: rust/bc2-render/src/frame.rs:400-401] [code: rust/bc2-render/src/live.rs:613]
 [test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
 [test: rust/bc2-render/tests/live.rs::mp_005_live_list_is_the_frame_edits_and_picks]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:751-763]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:915-927]
 
 ### RNDR-ORD-3: The depth buffer holds view distances, made before its first reader
 
@@ -211,7 +211,7 @@ with `g_depthScaleFactors` and subtracts (its thickness).
 
 [code: rust/bc2-render/src/live.rs:648-649] [code: rust/bc2-render/src/water.rs:36-48]
 [test: rust/bc2-render/src/water.rs::depth_factors_invert_the_projection]
-[doc: rust/bc2-render/src/post.rs:10-12] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:726-737]
+[doc: rust/bc2-render/src/post.rs:10-12] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:890-901]
 
 ### RNDR-ORD-4: Frustum culling changes nothing drawn
 
@@ -237,7 +237,7 @@ tiles. The patches meet without seams.
 
 [code: rust/bc2-render/src/terrain.rs:164-299] [test: rust/bc2-render/tests/whole_terrain.rs::the_whole_terrain_is_drawn]
 [test: rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:624-640]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:788-804]
 
 ### RNDR-TERR-2: Height from the height map in the vertex shader
 
@@ -266,8 +266,8 @@ placeholder height scale (RNDR-TERR-5), the lagoon's water did not read the heig
 floor's `Wake_Grey` layer is black by design under at least 11.6 m of water.
 
 [data: MP_005 patch map header (66, 1, 15, 7, 128); Wake Island in R5c: tiled-mask cells black, everything else drawn]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:627-632] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3672-3680]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1298]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:791-796] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3672-3680]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1678]
 
 ### RNDR-TERR-4: Roads and decals are baked strips; undergrowth has its own entries
 
@@ -277,7 +277,7 @@ Roads and terrain decals are strips baked into the visual terrain (TERR-VT-2), d
 patches; undergrowth is drawn from the `UgMaskShaders` entries a patch shader names.
 
 [code: rust/bc2-render/src/world.rs:286-289] [test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:639-640]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:803-804]
 
 ### RNDR-TERR-5: The height map's world scale is the height field's range
 
@@ -308,7 +308,7 @@ matrix. The water is blended (state `0x585`, `0x581` for wakes), reads `DepthBuf
 waves.
 
 [code: rust/bc2-render/src/water.rs:50-116] [test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
-[doc: rust/bc2-render/src/water.rs:1-22] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:642-644]
+[doc: rust/bc2-render/src/water.rs:1-22] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:806-808]
 
 ### RNDR-WATER-2: Water that reads the height map takes the terrain's world scale and offset
 
@@ -358,7 +358,7 @@ but that is a naming habit, not the rule (OPFOR's Guadalcanal: `weather/wake_isl
 
 [code: rust/bc2-render/src/weather.rs:231-265] [test: rust/bc2-render/src/weather.rs::fields_and_refs_read_as_renderqa_does]
 [test: rust/bc2-render/tests/warehouse.rs::warehouse_as_the_harness_draws_it]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:646-649]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:810-813]
 
 ### RNDR-WTHR-2: Light colours are colour times intensity
 
@@ -381,7 +381,7 @@ since round R5d (RNDR-SKY-1); the haze over the scene (`EnvironmentHalfResMain` 
 yet.
 
 [data: MP_005's Dx11 database: no main-pass program's reflection names a fog variable; EnvironmentMain's reflection: the twelve g_* constants, the depth buffer and mp05_Skydome]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:649-653] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3678-3679]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:813-817] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3678-3679]
 
 ### RNDR-WTHR-4: The sun's direction is the engine's
 
@@ -392,7 +392,7 @@ block holds it. OPFOR's formula measured on Wake Island does not carry over (it 
 states), so the mapping is open.
 
 [data: MP_005's states: no stored light direction; the Wake formula gives a direction below the horizon]
-[doc: rust/bc2-render/src/weather.rs:6-9] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:671-677]
+[doc: rust/bc2-render/src/weather.rs:6-9] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:835-841]
 
 ### RNDR-WTHR-5: The weather is found through the level's weather entity, by reference
 
@@ -426,8 +426,8 @@ the first enabled one with `StartTransitionOnSpawn` true names a `State` (Coral 
 settings say 0; MP_005 2; SP_008_B 36, more states than its system has, so such entities belong to scripted logic
 too). Research round WX0 (all 83 levels): 70 have such a switch, and in 45 it names another state than `ActiveState`;
 the `ActiveState` placeholders (`default`, `state1`, `deafult`) are dark or unlit by value, so the switch's state is
-what players see. Whether the engine applies the transition as the level loads, and which entity wins when several
-do, is still open (no capture, no exe trace). Since round VW2 the editor's game-accurate view opens on the switch's
+what players see. The engine starts in `ActiveState` and fades to the switch's state over its `FadeTime`; when
+several do, the last applied wins (WTH-STATE-6, round DQ7, static). Since round VW2 the editor's game-accurate view opens on the switch's
 state (MP_005: `day_1`, not `default`) and notes it, and an export sets both (RNDR-WTHR-8).
 
 [test: rust/bc2-render/src/weather.rs::weather_entities_and_spawn_states_read_from_a_partition]
@@ -496,7 +496,7 @@ Enlighten's entries (`Systems/Enlighten/DirectIllumination`, `DiffuseDuster`). T
 `StaticEnvmapEntityData` (`outdoorLightReflectionEnvmap`; MP_005 radius 5,000 m).
 
 [data: MP_005's 587 textures by DICE's suffixes; 19 IrradianceVolume resources in mp_common; MP_005's EnlightenSkyColorIntensity 0]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:614-622] [doc: rust/bc2-render/src/placement.rs:14-15]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:778-786] [doc: rust/bc2-render/src/placement.rs:14-15]
 
 ### RNDR-SKY-1: The sky is EnvironmentMain on a dome at 0.9 of the view distance
 
@@ -556,7 +556,7 @@ level.
 
 [code: rust/bc2-render/src/post.rs:104-143]
 [data: Dist startup-00: 112 Dx11PixelShader and 14 Dx11VertexShader resources, among them psFilmicTonemap and its variants, HorizonBasedAO / HorizonBasedAOBlur, psDrawParticleVertexShadows*, psDrawEnlightenShadows]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:655-661]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:819-825]
 
 ### RNDR-POST-2: The chain: luminance, exposure, bloom, filmic tonemap
 
@@ -583,7 +583,7 @@ settings (`HsaoRadius`, `HsaoAngleBias`, `HsaoAttenuation`, step and direction c
 level data. Depth of field and film grain are off in the stock states.
 
 [exe: BFBC2Game.exe: the Hsao* setting names and defaults]
-[doc: rust/bc2-render/src/post.rs:30-32] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:658-659]
+[doc: rust/bc2-render/src/post.rs:30-32] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:822-823]
 
 ### RNDR-SHAD-1: Three shadow cascades drawn with the depth-only programs
 
@@ -595,7 +595,7 @@ outside the databases. DICE's objects sample them with four taps around the shad
 comparison).
 
 [data: MP_005's binding tables: outdoorLightShadowTransform0..2; entries' depth-only programs; Dx9 objects: four texldp taps averaged]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:659-661] [doc: opfor:research/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:39]
+[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:823-825] [doc: bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:43]
 
 ### RNDR-LOD-1: A mesh's levels of detail switch at its LOD settings' distances
 
@@ -625,7 +625,7 @@ render path (2026-11-14). It has not recurred; the crash log records the stack's
 so a recurrence will name its caller. No rule about the data follows yet.
 
 [exe: BFBC2Game.exe: execution at 0x00F30005, outside the image's code, render path]
-[doc: opfor:research/PACIFIC_GAP_ANALYSIS.md:349-351] [doc: opfor:research/QA_SWEEP_2026-11-14.md:76]
+[doc: bfo:docs/research/opfor/PACIFIC_GAP_ANALYSIS.md:358-360] [doc: bfo:docs/research/opfor/QA_SWEEP_2026-11-14.md:84]
 
 ### RNDR-CRASH-2: A released texture view left in a slot crashes the state flush (0x9BC68E)
 
@@ -668,6 +668,119 @@ C++ harness draw every patch in full (`Options::exact`).
 [test: rust/bc2-render/tests/whole_terrain.rs::the_whole_terrain_is_drawn_with_levels_of_detail]
 [code: rust/bc2-render/src/terrain.rs:560-649]
 
+## 10. The Dx9 renderer offline (round RQ-DX9)
+
+The suite draws a level's `Dx9_Single.res` programs on a Direct3D 9Ex device (`rust/bc2-render/src/d3d9.rs`) with the
+same meshes, textures, light and draw list as its Dx10 / 11 path, and holds the APIs' pictures against each other
+(`bfbc2 renderqa ... --api dx9|dx10|dx11`, `apicompare`).
+
+### RNDR-DX9-1: A Dx9 shader's constants and samplers are its constant table's
+
+Status: **verified** · Variants: PC
+
+A Dx9 database shader is one flag byte (SHDB-SH-1) then shader model 3 tokens; its `CTAB` comment names every
+constant the code reads with its register set, first register and count: float constants in `c` registers (a
+variable at register x 16 in the layout the Dx10 / 11 `$Globals` code fills by name, so the engine's values and the
+material's registers land in the same `c` registers), samplers in `s` registers (`sampler_<name>`, the Dx10 / 11
+programs' `texture_<name>` and `sampler_<name>`; `samplerCUBE` a cube). Unlike `$Globals`, the table lists only what
+the code reads. A pixel shader's own alpha test is `texkill`.
+
+[test: rust/bc2-render/src/dx9.rs::the_constant_table_reads_as_registers_and_samplers]
+[test: rust/bc2-render/src/dx9.rs::texkill_is_found_past_comments_and_instructions]
+[test: rust/bc2-render/tests/dx9.rs::synthetic_draws_match_dx11]
+[code: rust/bc2-render/src/dx9.rs:126-157]
+[data: MP_005 Dx9_Single.res: 1,714 entries, 20,366 programs, 1,527 vs_3_0 and 4,080 ps_3_0, every one with a constant table; the warehouse's programs read `worldViewProjMatrix` c0, `boneMatrices` c13 (180), the pixel shaders' material `constants` at the block header's window]
+
+### RNDR-DX9-2: Dx9 pixel centres are half a pixel from Dx10's
+
+Status: **verified** · Variants: PC
+
+Direct3D 9 samples a pixel at its corner, Direct3D 10 / 11 at its centre. The offline Dx9 draw moves the projection
+half a pixel left and up (clip x minus w / width, y plus w / height) in every matrix it gives the shaders, so both APIs
+cover the same pixels: a triangle with corners off the pixel grid covers the same 1,103 of 64 x 64 pixels on both.
+What the game's Dx9 renderer does for the same is not read yet.
+
+[test: rust/bc2-render/tests/dx9.rs::synthetic_draws_match_dx11]
+[code: rust/bc2-render/src/frame.rs:346-360]
+
+### RNDR-DX9-3: Dx9 sampler records are 8 bytes; programs come in two shadow-map forms
+
+Status: **verified** · Variants: PC
+
+A Dx9 shader block's sampler states (from offset `0x14`, count at `0x1e`) are 8-byte records: register, min, mag and
+mip filter (`D3DTEXTUREFILTERTYPE`: 3 anisotropic, 2 linear, 1 point), u, v, w address (`D3DTEXTUREADDRESS`), and a
+flag byte; Dx10 / 11 blocks hold 60-byte `D3D11_SAMPLER_DESC` records there. `s0` is the shadow map in two forms, one
+program each, told apart by program key byte `0x57`: 1, `s0` point-sampled with flag 1 and the pixel shader taking
+its own taps with `outdoorLightShadowmapSizeAndInvSize`; 2, `s0` bilinear (the hardware comparison of a depth texture).
+The Dx9 format map lists the depth formats both need (`INTZ`, `DF16`, `DF24`, `RAWZ`). The offline device draws form 2
+on a 1 x 1 `D24X8` depth texture cleared to 1 (lit), as the Dx11 path binds a depth of 1; unset stages take Direct3D
+11's default sampler (trilinear, clamp).
+
+[test: rust/bc2-render/src/d3d9.rs::dx11_sampler_descriptions_become_dx9_states]
+[test: rust/bc2-render/tests/dx9.rs::synthetic_draws_match_dx11]
+[code: rust/bc2-render/src/dx9.rs:221-236] [code: rust/bc2-render/src/material.rs:601-617]
+[data: MP_005 Dx9: 18 distinct sampler blocks; diffuse maps 03 02 02 01 01 01 00, cubes 02 02 02 03 03 03 00, s0 01 01 01 03 03 01 01 (form 1) or 02 02 01 03 03 01 00 (form 2); every warehouse and ZU-23 entry has both forms]
+[exe: the Dx9 texture format map 0x9D6A30: 0x19 DF16, 0x1A DF24, 0x1B RAWZ, 0x1C INTZ]
+
+### RNDR-DX9-4: Dx9 applies the alpha test as a render state
+
+Status: **verified** · Variants: PC
+
+Dx9's pixel shaders carry no alpha test of their own (SHDB-RS-2 is Dx10 / 11's): the state word's bit `0x10` and the
+reference byte (+0x14) are the device's alpha test (`GREATER`); alpha to coverage, which Direct3D 9 has not, is drawn
+as alpha test at 0.5. Front faces are counter-clockwise on both APIs (Dx9 culls clockwise).
+
+[test: rust/bc2-render/src/d3d9.rs::dx9_states_carry_the_alpha_test_and_counter_clockwise_fronts]
+[test: rust/bc2-render/tests/dx9.rs::mp_005_objects_agree_across_apis]
+[code: rust/bc2-render/src/d3d9.rs:224-280]
+[data: MP_005 Dx9: 2,283 programs with state bit 0x10, none of their pixel shaders with texkill; 2 pixel shaders with texkill and no 0x10; 20 programs with alpha to coverage]
+
+### RNDR-DX9-5: DICE's own entries draw alike on Dx9, Dx10 and Dx11
+
+Status: **verified** · Variants: PC
+
+Drawn offline with the same light and views, DICE's own MP_005 entries agree across the APIs: Dx10 against Dx11 pixel
+for pixel; Dx9 against Dx11 with every view's SSIM at least 0.995 and coverage overlap at least 0.995 (the alpha-tested
+edges of the cactus the most apart: 0.12 % of its pixels), terrain patches 0.999. `bfbc2 renderqa apicompare` makes
+the same comparison for any entry, level or staged bundle and fails a view under its `--ssim` / `--iou`.
+
+[test: rust/bc2-render/tests/dx9.rs::mp_005_objects_agree_across_apis]
+[test: rust/bc2-render/src/qa.rs::the_same_pictures_compare_equal_and_a_shift_does_not]
+[test: rust/bc2-cli/src/shader/renderqa_native.rs::api_runs_are_drawn_here_and_the_rest_by_renderqa_py]
+[code: rust/bc2-render/src/qa.rs:317-395]
+[data: round RQ-DX9, 2026-11-28 (rust/BENCHMARKS.md "RQ-DX9"): six MP_005 meshes and 25 patches, Dx9 against Dx11 SSIM 0.9986 - 1.0000, IoU 0.9992 - 1.0000; Dx10 against Dx11 identical]
+
+### RNDR-DX9-6: Dx9 patches read their height from a vertex stream
+
+Status: **verified** · Variants: PC
+
+A Dx9 patch program (layouts `f6ccff1f...` with mask tiles, `1beddddb...` without: the twins of Dx10 / 11's
+`3d4fc700...` and `52dc29a1...`) reads the grid point (`TEXCOORD0`, `SHORT2`, stream 0), the height (`TEXCOORD1`,
+`SHORT2N`, stream 1: `y = h * 0.5 + 0.5`, then `* posScale + posOffset`) and the mask atlas coordinates (`TEXCOORD2..`,
+`SHORT4N`, stream 2, two masks each); it samples no texture in the vertex shader. The height field's `u16` sample as
+`v - 32768` gives the Dx10 / 11 height map's `v / 65535` within 1 / 65,534 of the range. Road strips share the strip
+layout (`bcd37755...`) on every API.
+
+[test: rust/bc2-render/tests/dx9.rs::mp_005_objects_agree_across_apis]
+[code: rust/bc2-render/src/terrain.rs:52-83] [code: rust/bc2-render/src/terrain.rs:905-916]
+[data: MP_005 Dx9 terrain layouts: f6ccff1f 200 programs, 1beddddb 16, bcd37755 8; the patch vertex shader's mad r0.y, v1.x, 0.5, 0.5 then mad by c9 (posScale), c10 (posOffset); 25 patches at the centre, Dx9 against Dx11 SSIM 0.9987 - 0.9992]
+
+### RNDR-DX9-7: Normal maps of formats 19 and 20 are BC3 on every PC API
+
+Status: **verified** · Variants: PC
+
+Texture formats 19 and 20 (DICE's normal maps) hold DXT5 / BC3 blocks with x in alpha and y in green, and the game
+makes them BC3 on Dx10 / 11 and DXT5 on Dx9; the shaders read them `.wy` (Dx9) and `.ywxz` (Dx11). The suite read them
+as BC5 from round R5 (both render harnesses, `shaderview.cpp` and `bc2-render`), which read every x as 1: since RQ-DX9
+both make BC3 and stay pixel for pixel equal. The suite's converters and checkers that write or decode 19 / 20 as BC5
+(console textures, BF1943 import, `texqa`) are a follow-up (Open questions).
+
+[test: rust/bc2-render/tests/world.rs::mp_005_world_draws_and_matches_the_harness]
+[test: rust/bc2-render/tests/warehouse.rs::warehouse_as_the_harness_draws_it]
+[code: rust/bc2-render/src/d3d.rs:350-352] [code: rust/bc2-render/src/d3d9.rs:586-588]
+[exe: the Dx9 texture format map 0x9D6A30 (19, 20 -> DXT5); the Dx10 / 11 maps 0x9D7850 and 0x9D87F0 (2, 19, 20 -> BC3_UNORM / _SRGB / typeless)]
+[data: ZU23_N (512 x 512, format 19) and Nm_General_001 (256 x 256): texels whose (x, y) is not a unit normal - 0.01 % and 0 % with y as BC1 green, 1.9 % and 7.6 % with y as BC4]
+
 ## Open questions
 
 - **The engine's per-frame values** (the capture R5 asked for): `outdoorLightDir` from the sun's theta / phi
@@ -691,3 +804,11 @@ C++ harness draw every patch in full (`Options::exact`).
   CPU-side input of the frame the same by hash in all 400 (the draws, constants, textures, samplers, buffers): not
   reproduced since, cause not settled.
 - **Dx9 fog**: whether fog and the transparency fade reach Dx9 shaders through the same constants as Dx10 / 11.
+- **Formats 19 / 20 in the converters** (RNDR-DX9-7): the game reads BC3 (x in alpha, y in green). Rounds AUD-CV1 /
+  AUD-FIX1 (2026-11-28): no converted normal map is BC5 data (all 80 installed BFBC1 / BF1943 / Onslaught ones of
+  these formats read as unit normals as BC3: the console and BF1943 conversions move the blocks with their format
+  code), and `texwrite` writes no 19 / 20 at all (its normal maps are DXT1, format 18). Still BC5 are the decoders:
+  `texcheck::decode`, `texqa` and the emitter atlas's duplicate test (`emitteratlas.rs`, which only compares cells and
+  moves blocks unchanged): task NRM-BC3.
+- **The Dx9 renderer's own choices** (RNDR-DX9-2, -3): its half-pixel handling, which shadow-map form it picks per
+  adapter (form 1's flag byte: presumably ATI's Fetch4 on `DF24`), and its anisotropy (the records store none).

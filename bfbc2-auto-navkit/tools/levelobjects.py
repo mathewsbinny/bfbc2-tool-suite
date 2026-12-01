@@ -30,9 +30,56 @@ if _ROOT not in sys.path:
 import suite_paths  # noqa: E402
 
 suite_paths.use('core', 'navkit-tools')
-from bfbc2core import collision, xmlinst  # noqa: E402
+from bfbc2core import collision, dbx, xmlinst  # noqa: E402
 
 SEP = chr(92)
+
+def _dbx_sibling(xml_path: str) -> str | None:
+    """Return the binary .dbx sibling of an .xml partition if it exists (NAV-ROWGAP)."""
+    base, ext = os.path.splitext(xml_path)
+    if ext.lower() == '.xml':
+        cand = base + '.dbx'
+        if os.path.isfile(cand):
+            return cand
+    return None
+
+
+def _dbx_transforms_by_guid(xml_path: str) -> dict[str, list[float]]:
+    """Read each instance's Transform directly from the binary .dbx (4-byte big-endian f32s, NAV-ROWGAP)."""
+    dp = _dbx_sibling(xml_path)
+    if not dp:
+        return {}
+    out: dict[str, list[float]] = {}
+    parsed = dbx.read(dp)
+    for root in parsed.roots:
+        for inst in root.children:
+            if inst.tag != 'instance':
+                continue
+            guid = inst.attrs.get('guid')
+            if not guid:
+                continue
+            for ch in inst.children:
+                if ch.kind == dbx.NUMBERS and ch.attrs.get('name') == 'Transform':
+                    vals = dbx.floats(ch)
+                    if vals:
+                        out[guid.lower()] = vals
+                    break
+    return out
+
+
+def _dbx_group_transforms(xml_path: str) -> list[float] | None:
+    """Read StaticModelGroupEntity / CompositeHavokAsset Transforms directly from the binary .dbx (NAV-ROWGAP)."""
+    dp = _dbx_sibling(xml_path)
+    if not dp:
+        return None
+    parsed = dbx.read(dp)
+    for root in parsed.roots:
+        for inst in root.children:
+            for ch in inst.children:
+                if ch.kind == dbx.NUMBERS and ch.attrs.get('name') == 'Transforms':
+                    return dbx.floats(ch)
+    return None
+
 
 
 def order_points(level_xml):
@@ -131,34 +178,42 @@ def main(argv):
     bases = [os.path.join(level_dir, 'pkg'), os.path.join(level_dir, 'dist')] + argv[3:]
     scanned = scan(bases)
     flags = blueprint_flags(bases, scanned)
-    x = open(os.path.join(level_dir, 'dist', 'levels', level + '.xml'), encoding='utf-8', errors='replace').read()
+    level_xml_path = os.path.join(level_dir, 'dist', 'levels', level + '.xml')
+    x = open(level_xml_path, encoding='utf-8', errors='replace').read()
+    dbx_tr = _dbx_transforms_by_guid(level_xml_path)
     objs = []
-    for _typ, _guid, body in xmlinst.instances(x, 'Entity.ReferenceObjectData'):
-        t = re.search(r'<complex name="Transform">([^<]*)</complex>', body)
+    for _typ, guid, body in xmlinst.instances(x, 'Entity.ReferenceObjectData'):
+        m = dbx_tr.get(guid.lower())
+        if m is None:
+            t = re.search(r'<complex name="Transform">([^<]*)</complex>', body)
+            m = [float(a) for a in t.group(1).split('/')] if t else None
         r = xmlinst.field_ref(body, 'ReferencedObject')
-        if t and r is not None:
+        if m is not None and r is not None:
             bp = r.rsplit('/', 1)[0].lower()
-            objs.append({'bp': bp, 'flags': flags.get(bp), 'm': [float(a) for a in t.group(1).split('/')]})
+            objs.append({'bp': bp, 'flags': flags.get(bp), 'm': m})
     groups = []
     for f in glob.glob(os.path.join(level_dir, 'dist', 'levels', level, '*_HavokAsset.xml')):
         text = open(f, encoding='utf-8').read()
-        trm = re.search(r'<array name="Transforms">([^<]*)<', text)
-        if not trm:
-            continue
-        tr = trm.group(1).split('/')
+        tr_floats = _dbx_group_transforms(f)
+        if tr_floats is None:
+            trm = re.search(r'<array name="Transforms">([^<]*)<', text)
+            if not trm:
+                continue
+            tr_floats = [float(v) for v in trm.group(1).split('/')]
         assets = re.findall(r'<item ref="([^"]*)" />', text.split('<array name="Assets">')[1].split('</array>')[0])
         for i, a in enumerate(assets):
             bp = re.sub(r'_havok$', '', a.rsplit('/', 1)[0].lower())
             groups.append({'group': os.path.basename(f), 'bp': bp, 'flags': flags.get(bp),
-                           'm': [float(v) for v in tr[i * 16:(i + 1) * 16]]})
+                           'm': tr_floats[i * 16:(i + 1) * 16]})
     # soldier spawn points (seed points of the path data)
     spawns = []
-    for _typ, _guid, body in xmlinst.instances(x, '.SoldierSpawnEntityData'):
-        t = re.search(r'<complex name="Transform">([^<]*)</complex>', body)
-        if t:
-            v = [float(a) for a in t.group(1).split('/')]
-            if any(abs(c) > 1e-3 for c in v[12:15]):
-                spawns.append(v[12:15])
+    for _typ, guid, body in xmlinst.instances(x, '.SoldierSpawnEntityData'):
+        v = dbx_tr.get(guid.lower())
+        if v is None:
+            t = re.search(r'<complex name="Transform">([^<]*)</complex>', body)
+            v = [float(a) for a in t.group(1).split('/')] if t else None
+        if v and any(abs(c) > 1e-3 for c in v[12:15]):
+            spawns.append(v[12:15])
     json.dump(spawns, open(os.path.join(level_dir, 'soldier_spawns.json'), 'w'))
     json.dump(order_points(x), open(os.path.join(level_dir, 'order_points.json'), 'w'))
     json.dump(area_orders(x), open(os.path.join(level_dir, 'area_orders.json'), 'w'))

@@ -18,6 +18,9 @@ bc2-pyrt.workspace = true
 bc2-tools.workspace = true
 png.workspace = true
 regex.workspace = true
+# round AV-P17: the asset viewer's APT panel data as JSON (bfbc2 aptview, the editor's panel)
+serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 
 [lints]

@@ -10,7 +10,7 @@ are found at each run; everything else is in the table. tests/test_repo.py fails
 or the table names a file that is gone, so a new or deleted Python file needs its row here (then run this script).
 Line counts change with every edit, so no check compares them: regenerate when the table changes.
 
-The statuses (ROADMAP.md "Python left"):
+The statuses (the rounds that retire them are the Python exit's, PX1-PX7, in tasks/registry.toml):
     live             only Python does this job
     partly           part of its job is ported; the note names what is left
     twin             a Python twin of Rust code, kept for parity, as a fallback where the Rust refuses, or for callers
@@ -50,7 +50,7 @@ class Row(NamedTuple):
     status: str
     rust: str           # the Rust counterpart: crate::module or a bfbc2.exe command ('' if none)
     callers: str        # who imports or runs it (suite, tests, Project OPFOR's src)
-    retiring: str       # ROADMAP's round, or "proposed: ..." where the ROADMAP names none
+    retiring: str       # the round planned before the Python exit (history; px_round() maps it to PX1-PX7)
     note: str           # one line ('' for a test: its docstring's first sentence is used)
 
 
@@ -480,10 +480,10 @@ TABLE: tuple[Row, ...] = (
 
     # --- bfbc2-shader-tools
     R('bfbc2-shader-tools/pcbuild.py', LIB, 'live', '', 'renderqa, xdiff; tests 6; OPFOR 10',
-      'OPFOR in Rust stage 3',
+      'stays by decision (OR15)',
       'HLSL compiled with d3dcompiler_47 (ctypes), its cache and the database bindings; no Rust compile path'),
     R('bfbc2-shader-tools/renderqa.py', TOOL, 'partly', 'bfbc2 renderqa (argparse, errors); bc2-render (the draw)',
-      'meshview, xdiff; tests 7; OPFOR 6', 'OPFOR in Rust stage 3',
+      'meshview, xdiff; tests 7; OPFOR 6', 'stays by decision (OR15)',
       'left: every drawing (shaderview.exe D3D11), the NumPy measures and the Pillow sheets'),
     R('bfbc2-shader-tools/shaderdb.py', TOOL, 'partly',
       'bc2_formats::shaderdb (open, merge, levels); bc2_convert::shaderlevels, shadertranslate, shadercmd; bc2_native.ShaderMerger (shaderdb.merger); bfbc2 shaderdb',
@@ -495,7 +495,7 @@ TABLE: tuple[Row, ...] = (
       "the needs and merge commands are also a library (OR10: bc2_convert::shadercmd, from bfbc2 shaderdb, for OPFOR's "
       "console port stage 7, which no longer runs this script); left: path glue, level_meshes (DBX reading)"),
     R('bfbc2-shader-tools/xdiff.py', TOOL, 'live', 'bfbc2 xdiff (argparse, errors only)',
-      'tests 5; OPFOR 4 (xdiff.main in process)', 'OPFOR in Rust stage 3',
+      'tests 5; OPFOR 4 (xdiff.main in process)', 'stays by decision (OR15)',
       "the translator's differential test (xenos_exec, WARP draws)"),
     R('bfbc2-shader-tools/xenos.py', LIB, 'twin', 'bc2_shader::xenos (decoder, disasm)',
       'xdiff, xenos_exec, xenos_hlsl; tests 5; OPFOR 4', 'OPFOR in Rust stage 3',
@@ -563,9 +563,9 @@ TABLE: tuple[Row, ...] = (
       'a thin module over the core (the bundle cache in Rust)'),
     R('core/bfbc2core/fbrbtool.py', LIB, 'ported', 'bc2_formats::fbrb::tool; bfbc2 fbrbtool',
       'fbrbtool.py, navkit.py, hub; tests 11', 'PR1b-2', "FbrbTool's commands in process"),
-    R('core/bfbc2core/gameledger.py', LIB, 'twin', 'bc2_formats::gameledger; bfbc2 gameledger',
-      'navkit.py, texqa, stockmp pipeline / lib; tests 8; OPFOR 1 (test)', 'IN1',
-      'the Python twin of the install ledger (no install_keep / restate)'),
+    R('core/bfbc2core/gameledger.py', LIB, 'ported', 'bc2_gamefs::ledger, bc2_install::ledgerapi (bc2_native.ledger_call); '
+      'bfbc2 gameledger', 'navkit.py, texqa, stockmp pipeline / lib, OPFOR opforcore.stages / migrate; tests 8',
+      'OR15', "a client of the one install ledger (round OR15: the 913-line twin retired, OPFOR's ledger.py too)"),
     R('core/bfbc2core/level.py', LIB, 'ported', 'bc2_scene (scene_load)', '13 suite modules; tests 9', 'PR1b-1c',
       "the level loader in Rust (E1a); the Python builds the tools' Entity / Level objects"),
     R('core/bfbc2core/native.py', LIB, 'live', 'bc2-cli pyproc (RETIRED list mirrored)',
@@ -578,6 +578,9 @@ TABLE: tuple[Row, ...] = (
       'the path test over the route graph, in Rust'),
     R('core/bfbc2core/navtune.py', LIB, 'twin', 'bc2-cli navkit apply, bc2-editor navtune', 'navkit.py; tests 9',
       'NK5', 'the navtune side files; the editor and bfbc2 navkit apply have their own'),
+    R('core/bfbc2core/datareg.py', LIB, 'twin', 'bc2-gamefs data::registry; bfbc2 data where',
+      'caches.opfor_work; OPFOR opforcore.paths.work (DA0 follow-up)', 'the last Python',
+      'the data registry and resolver (round DA0): data_path(kind, name)'),
     R('core/bfbc2core/paths.py', LIB, 'twin', 'bc2-cli / bc2-editor find_opfor, pyos',
       '23 suite modules; tests 39; OPFOR 2 (opforcore.paths)', 'the last Python',
       "the Python tools' path discovery; the Rust tools each have their own (PR1b-2's bc2-gamefs)"),
@@ -635,6 +638,7 @@ TABLE: tuple[Row, ...] = (
     T('core/tests/test_navdata.py'),
     T('core/tests/test_navtune.py'),
     T('core/tests/test_navtune_native.py'),
+    T('core/tests/test_datareg.py'),
     T('core/tests/test_paths.py'),
     T('core/tests/test_prepare_o4.py'),
     T('core/tests/test_scene_native.py'),
@@ -724,6 +728,8 @@ TABLE: tuple[Row, ...] = (
       "NavKit's level driver through the command line, the editor in process and the export step (files, lines)"),
     R('rust/python_status.py', DEV, 'stays', '', 'by hand; tests/test_repo.py', 'stays',
       'this inventory'),
+    R('tasks/build.py', DEV, 'stays', '', 'by hand; run_tests.py (tasks-registry)', 'PX6',
+      "the task registry's generator and check: ROADMAP.md, tasks/board.json, battlefield-opfor's TASKS.md"),
 
     # --- spec
     R('spec/probes/destruction.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
@@ -750,6 +756,8 @@ TABLE: tuple[Row, ...] = (
       'read-only probe for spec/engine/bot_ai.md (mode entities: event names against the exe); checked in the game tier'),
     R('spec/probes/options.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
       'read-only probe for spec/engine/settings.md and input.md; checked in the game tier'),
+    R('spec/probes/patch_sites.py', DEV, 'stays', '', 'run_tests.py (quick: --check); tests/test_patch_sites.py', 'Python exit (PX)',
+      "the patch-site table (spec/engine/patch_sites/*.toml) against the exe, DC0's index and battlefield-opfor's source (HK0)"),
     R('spec/probes/persistence.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
       'read-only probe for spec/engine/persistence.md (award codes against the value templates); checked in the game tier'),
     R('spec/probes/registry.py', DEV, 'stays', '', 'core/tests/test_spec_probes.py (game)', 'stays',
@@ -789,8 +797,10 @@ TABLE: tuple[Row, ...] = (
     H('tests/replay.py', 'tests 14'),
     T('tests/test_appicon.py'),
     T('tests/test_asset_accuracy.py'),
+    T('tests/test_botmeasure.py'),
     T('tests/test_cli_errors.py'),
     T('tests/test_decomp_tools.py'),
+    T('tests/test_patch_sites.py'),
     T('tests/test_converter_edges.py'),
     T('tests/test_converter_units.py'),
     T('tests/test_deep_scan_fixes.py'),
@@ -813,6 +823,7 @@ TABLE: tuple[Row, ...] = (
     T('tests/test_rust.py'),
     T('tests/test_rust_skip.py'),
     T('tests/test_sd1_native.py'),
+    T('tests/test_tasks_harness.py'),
     T('tests/test_types.py'),
 )
 
@@ -881,6 +892,67 @@ def embedded(root: str = SUITE) -> dict[str, list[str]]:
     return {k: sorted(set(v)) for k, v in sorted(out.items())}
 
 
+class Exception_(NamedTuple):
+    what: str
+    files: tuple[str, ...]  # suite paths, or 'opfor:<path>' for Project OPFOR BFBC2's
+    why: str
+
+
+# What stays Python by decision (the user, 2026-11-27: round OR15's brief), each with its files and why. A suite file
+# named here has its TABLE row's retiring 'stays by decision (OR15)' (table_problems checks it).
+EXCEPTIONS: tuple[Exception_, ...] = (
+    Exception_('the HLSL compiles', ('bfbc2-shader-tools/pcbuild.py',),
+               "Microsoft's d3dcompiler_47 compiles the shaders (through ctypes); a Rust path would call the same DLL, "
+               'so there is nothing of ours to port'),
+    Exception_('the preview tools that launch shaderview',
+               ('bfbc2-shader-tools/renderqa.py', 'bfbc2-shader-tools/xdiff.py', 'opfor:src/tools/ww2/wake_preview.py',
+                'opfor:src/tools/ww2/weapon_preview.py'),
+               'they drive shaderview.exe (D3D11) and measure its pictures for people looking at them; their command '
+               'lines and errors are Rust already (bfbc2 renderqa / xdiff)'),
+    Exception_("testrun's game launch", ('opfor:src/tools/testrun/testrun.py',),
+               'it starts the game (BFBC2Game.exe) with a temporary opfor.ini and watches it; its ini edits are Rust '
+               '(bc2_native.testrun_*); in-game tests are paused (the user, 2026-11-20)'),
+    Exception_('playtest.py', ('opfor:src/tools/testrun/playtest.py',),
+               "the unattended in-game test driver (scenarios, the virtual pad, key input, screenshots of the game's "
+               'window): it only runs beside the game'),
+)
+
+
+# The Python exit (the user, 2026-11-27; tasks/registry.toml PX1-PX7): the round that retires each file. PX1 is
+# OR16-rest (its files named), PX3 reverses the "stays Python by decision" exceptions, PX6 is the plumbing, the shims
+# and every file left; the rest follows the status: partly -> PX2, twin -> PX4 (PY1), test -> PX5 (Tests in Rust).
+PX1_FILES = ('bfbc2-auto-navkit/tools/navregress.py', 'bfbc2-auto-navkit/tools/navboundary.py',
+             'bfbc2-auto-navkit/tools/navwater.py', 'bfbc2-auto-navkit/tools/navwater_mesh.py',
+             'bfbc2-auto-navkit/tools/navsample.py', 'bfbc2-auto-navkit/tools/detailed.py',
+             'bfbc2-auto-navkit/tools/hpdview.py', 'bfbc2-bf1943-import/dbxparitylib.py',
+             'bfbc2-automated-map-and-bot-test-harness/harness.py',
+             'bfbc2-automated-map-and-bot-test-harness/testharness/classify.py',
+             'bfbc2-automated-map-and-bot-test-harness/testharness/levelchecks.py',
+             'bfbc2-automated-map-and-bot-test-harness/testharness/levelinfo.py')
+PX3_FILES = ('bfbc2-shader-tools/xenos_exec.py', 'bfbc2-auto-navkit/tools/sample_all.py')
+PX_WHAT = (
+    ('PX1', "OR16-rest: navregress, the harness's run and libraries, dbxparitylib, the NavKit diagnostics, hpdview"),
+    ('PX2', 'every "partly" file finished'),
+    ('PX3', 'the "stays Python by decision" files reversed (the HLSL compiles, xdiff / xenos_exec, the previews, '
+            'the game launches)'),
+    ('PX4', 'PY1: the twins retired, bc2-pyrt deleted'),
+    ('PX5', 'Tests in Rust, on the synthetic corpus'),
+    ('PX6', 'the plumbing, the shims, the "stays" scripts as Rust benches; then every .py deleted'),
+    ('PX7', 'the baselines (retires no file)'),
+)
+
+
+def px_round(r: Row) -> str:
+    """The Python exit's round that retires the file (PX1-PX7); a row whose retiring is already a PX code keeps it."""
+    if r.retiring.startswith('PX'):
+        return r.retiring.split()[0]
+    if r.path in PX1_FILES:
+        return 'PX1'
+    if r.path in PX3_FILES or r.retiring == 'stays by decision (OR15)':
+        return 'PX3'
+    return {'partly': 'PX2', 'twin': 'PX4', 'test': 'PX5'}.get(r.status, 'PX6')
+
+
 def folder_of(path: str) -> str:
     return path.split('/', 1)[0] if '/' in path else '(root)'
 
@@ -892,7 +964,8 @@ def collect(root: str = SUITE) -> list[dict[str, object]]:
         full = os.path.join(root, r.path)
         rows.append({
             'path': r.path, 'folder': folder_of(r.path), 'lines': non_blank_lines(full), 'kind': r.kind,
-            'status': r.status, 'rust': r.rust, 'callers': r.callers, 'retiring': r.retiring,
+            'status': r.status, 'rust': r.rust, 'callers': r.callers, 'retiring': px_round(r),
+            'retiring_before_px': r.retiring,
             'note': r.note or (first_sentence(full) if r.status == 'test' else ''),
             'embedded_by': emb.get(r.path, []),
         })
@@ -929,7 +1002,9 @@ def markdown(rows: list[dict[str, object]], tot: dict[str, object]) -> str:
         '',
         'Every Python file of the suite, what it does for the port to Rust and the round that retires it. Generated by',
         '`python rust\\python_status.py` from its table (do not edit this file: edit the table and run it again);',
-        'the same data as `python_status.json`. The folders and their rounds are ROADMAP.md\'s "Python left";',
+        'the same data as `python_status.json`. "Retiring" is the Python exit\'s round (PX1-PX7, the user\'s goal of',
+        '2026-11-27; each a task in `tasks/registry.toml`); the round planned before it is the JSON\'s',
+        '`retiring_before_px`. This page is the one list of the Python that is left (ROADMAP.md keeps none);',
         'retired tools are in RETIRED.md, retired twins in `rust/BENCHMARKS.md` and CHANGELOG.md. A new or deleted',
         '`.py` file fails `tests/test_repo.py` until its row is in the table.',
         '',
@@ -945,8 +1020,7 @@ def markdown(rows: list[dict[str, object]], tot: dict[str, object]) -> str:
         'Lines are non-blank lines, counted when this file was generated. "Embedded" marks a file a Rust source',
         'includes with `include_str!` (bfbc2.exe prints its usage from it or keys a cache by its hash): editing or',
         'deleting it changes the binary. Callers: imports and runs in the suite and in Project OPFOR BFBC2\'s tracked',
-        'files ("OPFOR N": its files); "tests N": the suite\'s test files. `bfbc2-auto-navkit` is being changed by',
-        'rounds NK4 and NK5.',
+        'files ("OPFOR N": its files); "tests N": the suite\'s test files.',
         '',
         '## Totals',
         '',
@@ -962,13 +1036,24 @@ def markdown(rows: list[dict[str, object]], tot: dict[str, object]) -> str:
     for folder, v in by_folder.items():
         out.append(f'| `{folder}` | {v["files"]} | {v["lines"]:,} | '
                    + ' | '.join(f'{v[s]:,}' if v[s] else '' for s in STATUSES) + ' |')
-    out += ['', 'Lines by status in the folder table.', '']
+    out += ['', 'Lines by status in the folder table.', '', '## By retiring round', '',
+            '| Round | What it retires | Files | Lines |', '|---|---|---:|---:|']
+    for px, what in PX_WHAT:
+        mine = [r for r in rows if r['retiring'] == px]
+        out.append(f'| {px} | {what} | {len(mine)} | {sum(int(str(r["lines"])) for r in mine):,} |')
+    out += ['', '## Stays Python by decision (reversed by PX3)', '',
+            'The user, 2026-11-27 (round OR15): these jobs stay Python, recorded here as exceptions rather than port '
+            'work; the Python exit (the user, 2026-11-27) reverses them in PX3.',
+            '(`opfor:` paths are Project OPFOR BFBC2\'s files.)', '', '| What | Files | Why |', '|---|---|---|']
+    for e in EXCEPTIONS:
+        out.append(f'| {cell(e.what)} | {", ".join(f"`{f}`" for f in e.files)} | {cell(e.why)} |')
+    out.append('')
     order = {s: i for i, s in enumerate(STATUSES)}
     for folder in by_folder:
         mine = sorted((r for r in rows if r['folder'] == folder), key=lambda r: (order[str(r['status'])], r['path']))
         v = by_folder[folder]
         out += [f'## `{folder}`', '', f'{v["files"]} files, {v["lines"]:,} lines.', '',
-                '| File | Lines | Kind | Status | Rust counterpart | Callers | Retiring | Note |',
+                '| File | Lines | Kind | Status | Rust counterpart | Callers | Retiring (PX) | Note |',
                 '|---|---:|---|---|---|---|---|---|']
         for r in mine:
             rust = cell(r['rust'])
@@ -980,8 +1065,23 @@ def markdown(rows: list[dict[str, object]], tot: dict[str, object]) -> str:
     return '\n'.join(out)
 
 
+def exception_problems(table: tuple[Row, ...] = TABLE) -> list[str]:
+    rows = {r.path: r for r in table}
+    out = []
+    for e in EXCEPTIONS:
+        for f in e.files:
+            if f.startswith('opfor:'):
+                continue
+            r = rows.get(f)
+            if r is None:
+                out.append(f'{f}: an exception ({e.what}) with no row')
+            elif r.retiring != 'stays by decision (OR15)':
+                out.append(f'{f}: an exception ({e.what}) whose row retires it in {r.retiring!r}')
+    return out
+
+
 def main(argv: list[str]) -> int:
-    problems = table_problems(python_files(), TABLE)
+    problems = table_problems(python_files(), TABLE) + exception_problems()
     if problems:
         sys.stderr.write('python_status: the table does not match the files:\n' + ''.join(f'  {p}\n' for p in problems))
         return 1
@@ -992,7 +1092,7 @@ def main(argv: list[str]) -> int:
         sys.stdout.write(md)
         return 0
     data = {'generator': 'rust/python_status.py', 'statuses': list(STATUSES), 'kinds': list(KINDS), 'files': rows,
-            'totals': tot}
+            'totals': tot, 'exceptions': [e._asdict() for e in EXCEPTIONS]}
     for name, text in ((MD, md), (JSON, json.dumps(data, indent=1, sort_keys=True) + '\n')):
         with open(os.path.join(SUITE, name), 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)

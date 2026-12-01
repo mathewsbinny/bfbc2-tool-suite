@@ -460,6 +460,7 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         "--pitch",
         "--stage",
         "--base",
+        "--features",
     ] {
         if let Some(i) = args.iter().position(|a| a == k) {
             let v = args.get(i + 1).cloned().ok_or_else(index_error)?;
@@ -479,6 +480,17 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         )))?;
         return Ok(0);
     }
+    // round NAV-FEAT: OPFOR's optional features (`off` - the DICE-parity build - unless asked for)
+    let features = match opt("--features") {
+        None => bc2_navbuild::navfeat::Features::default(),
+        Some(v) => bc2_navbuild::navfeat::Features::from_name(v).ok_or_else(|| {
+            navkit_error(format!(
+                "--features {}: off, report, opfor, or a list of ladders=off|side|graph, all-ground, doors, \
+                 breaches, report",
+                str_repr(v)
+            ))
+        })?,
+    };
     let bx = opt("--box").map(floats_arg).transpose()?;
     let y = opt("--y").map(floats_arg).transpose()?;
     let r = (|| -> PyResult<i32> {
@@ -509,12 +521,18 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
             // the game (sample): the Python's
             "sample" => Err(Fail::Python),
             // round NK5: NavKit's build in Rust (bc2_navbuild::build)
-            "build" => super::build::build_level(py, &pr, &lv, no_detail).map(|()| 0),
-            "all" => all(py, &pr, &lv, (bx.as_deref(), y.as_deref()), yes, no_detail),
+            "build" => super::build::build_level(py, &pr, &lv, no_detail, features).map(|()| 0),
+            "all" => all(py, &pr, &lv, (bx.as_deref(), y.as_deref()), yes, (no_detail, features)),
             // round NK1: a DICE base; round NK5: a NavKit base (a rebuild with the walkability edits)
-            "apply" => {
-                super::apply::apply(py, &pr, &lv, (opt("--navtune"), opt("--out")), install_flag, no_detail).map(|()| 0)
-            }
+            "apply" => super::apply::apply(
+                py,
+                &pr,
+                &lv,
+                (opt("--navtune"), opt("--out")),
+                install_flag,
+                (no_detail, features),
+            )
+            .map(|()| 0),
             "status" => status(py, &pr, &lv).map(|()| 0),
             // unbuffered (navkitGUI: python -u, or PYTHONUNBUFFERED for this binary): each line out as it comes
             "prepare" if std::env::var("PYTHONUNBUFFERED").is_ok_and(|v| !v.is_empty()) => {
@@ -547,7 +565,7 @@ fn all(
     lv: &str,
     (bx, y): (Option<&[f64]>, Option<&[f64]>),
     yes: bool,
-    no_detail: bool,
+    (no_detail, features): (bool, bc2_navbuild::navfeat::Features),
 ) -> PyResult<i32> {
     prepare(py, pr, lv, &mut Print, bx, y)?;
     py.flush_now();
@@ -569,7 +587,7 @@ fn all(
     if after.is_none() || after == before {
         return Ok(0); // cancelled: sample_level returned False
     }
-    super::build::build_level(py, pr, lv, no_detail)?;
+    super::build::build_level(py, pr, lv, no_detail, features)?;
     check(py, pr, lv)?;
     Ok(0)
 }

@@ -13,6 +13,7 @@
 //!                                             round OR1: the game-copy installer (Project OPFOR's WW2 install)
 //! bfbc2 install mapedit plan|apply|revert|status ...
 //!                                             round OR6: the map export's install (mapedit_install.py)
+//! bfbc2 data where|doctor|plan|apply ...    round DA0: the data root, its registry, the doctor and the migration
 //! bfbc2 aptcheck|aptrefs|bc2loc|exeref|crashreader|hpdtool|hkpack|convert|aimanim ...
 //!                                             round O2: python <the tool's .py> ... (src/pyproc.rs)
 //! bfbc2 caches|stockmp|aptgraft|audio|dbxcatalogue|dbxparity|portparity|meshview|culltree ...
@@ -21,6 +22,10 @@
 //!       navparity|navregress|sample_all|harness|texqa ...
 //!                                             round O4: NavKit's driver and tools, the test harness, texqa
 //! bfbc2 shaderdb|renderqa|xdiff ...          round O5: the shader tools
+//! bfbc2 botmeasure measure|run|gate|fixture ...
+//!                                             round BOT-MEAS1: the bot navigation measurement gate
+//! bfbc2 levelcheck <level> [--stage ..] [--server ..] [--compare ..] [--deep] [--json] | --all
+//!                                             round AV-P18: a built level's wiring into the game copy
 //! bfbc2 --source-hash                        the Rust sources' fingerprint it was built from (bfbc2core.native)
 //! bfbc2 --version                            the suite's version (the VERSION file at the repository's root)
 //! ```
@@ -60,6 +65,11 @@ mod argspecs;
 mod audio;
 #[cfg(feature = "bf1943")]
 mod bf1943;
+// round BOT-MEAS1: the bot navigation measurement gate (`bfbc2 botmeasure`)
+mod botmeasure_cli;
+// round AV-P18: the Level & bundle inspector (`bfbc2 levelcheck`)
+#[cfg(feature = "levelcheck")]
+mod levelcheck_cli;
 // round O5: BF1943's bundles as bf1943import.Source opens them (the importer's command line, texqa's sources)
 #[cfg(any(feature = "import", feature = "texqa", feature = "bf1943"))]
 #[allow(dead_code)]
@@ -95,8 +105,14 @@ mod graft;
 mod harness;
 #[cfg(feature = "import")]
 mod import;
+// round AV-CORE: the asset viewer's panels without the window (`bfbc2 assetview`)
+mod assetview_cli;
+// round OR15: the users' doctor and the game-folder setting (IN1)
+mod doctor_cli;
 // round EX1: LevelDiff's command line (LevelDiff.exe retired)
 mod gameledger_cli;
+// round DA0: the data architecture's tools (`bfbc2 data where|doctor|plan|apply`)
+mod data_cli;
 // round OR1: the game-copy installer (Project OPFOR's WW2 install)
 mod install_cli;
 mod leveldiff;
@@ -130,8 +146,11 @@ mod meshview;
 mod mapedit_cli;
 #[cfg(feature = "mods")]
 mod mods_cli;
+// round OR15: a map project made ready to share (`bfbc2 project share`)
 #[cfg(feature = "nav")]
 mod nav;
+#[cfg(feature = "mods")]
+mod project_cli;
 // round TG1: a new terrain from a seed (`bfbc2 terrain generate`)
 #[cfg(feature = "navkit")]
 mod navkit;
@@ -224,12 +243,20 @@ const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
      fbrbtool unpack|pack|list|big ...   FbrbTool's commands (bfbc2-fbrb-tool\\fbrbtool.py)\n  \
      dbxedit xml|edit|import|check|roundtrip|fixslots ...   DbxEdit's commands (bfbc2-dbx-tools\\dbxedit.py)\n  \
      leveldiff <a.dbx> <b.dbx> [options]   two .dbx files compared instance by instance (LevelDiff's)\n  \
-     gameledger status|holders|original|recover <game> ...   the game copy's install ledger\n  \
+     gameledger status|holders|original|recover|check|forget <game> ...   the game copy's install ledger\n  \
+     doctor [--game <folder>]   the setup, versions, install state and the fix for each problem (anonymised)\n  \
+     settings [game-folder <folder> | --clear]   the game folder the installs write into\n  \
+     project share <project.mapedit.json> <folder>   a map project copied to share: no PC name, no paths\n  \
      install plan|apply|revert|marks <plan.json> ...   the game-copy installer: Project OPFOR's WW2 install\n  \
      install mapedit plan|apply|revert|status ...   the map export's install\n  \
+     data where|doctor|plan|apply ...   the data root: where each data set is, its check, the migration to it\n  \
      mods list|status|enable|disable|install|uninstall|verify|restore-original|migrate ...   OPFOR's mod manager\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
+     botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
+     levelcheck <level> [--stage|--server|--compare|--deep|--json] | --all   a built level's wiring into the game copy\n  \
+     assetview <asset> [--panel <p>] [--against <asset>] [--json]   the asset viewer's panels and checks (P1, P2, P13)\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
+     aptview <movie> [--compare <movie>] [--exe ...] [--json <out>]   the asset viewer's APT panel as text / JSON\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
      exeref, crashreader ...   the crash reader's tools (bfbc2-automated-map-and-bot-test-harness\\crash-reader)\n  \
      hpdtool, hkpack, convert, aimanim ...   NavKit's hpdtool / hkpack, the console converter, aim poses\n  \
@@ -354,16 +381,43 @@ fn main() -> ExitCode {
     if first == "gameledger" {
         return gameledger_cli::main(rest);
     }
+    if first == "data" {
+        return data_cli::main(rest);
+    }
+    if first == "doctor" {
+        return doctor_cli::doctor(rest, VERSION, SOURCE_HASH);
+    }
+    if first == "settings" {
+        return doctor_cli::settings_main(rest);
+    }
     if first == "install" {
         return install_cli::main(rest);
+    }
+    if first == "botmeasure" {
+        return botmeasure_cli::main(rest);
+    }
+    #[cfg(feature = "levelcheck")]
+    if first == "levelcheck" {
+        return levelcheck_cli::main(rest);
+    }
+    if first == "assetview" {
+        return assetview_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "mods" {
         return mods_cli::main(rest);
     }
+    #[cfg(feature = "mods")]
+    if first == "project" {
+        return project_cli::main(rest);
+    }
     #[cfg(feature = "menu")]
     if first == "aptpatch" {
         return menu::opfor::aptpatch_main(rest);
+    }
+    #[cfg(feature = "menu")]
+    if first == "aptview" {
+        return menu::aptview::main(rest);
     }
     #[cfg(feature = "menu")]
     if first == "menuart" {

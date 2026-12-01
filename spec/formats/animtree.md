@@ -162,7 +162,7 @@ So a tool that changes a tree's animation lengths writes the B entry of the anim
 
 ## 4. The node records' fields (round SPG2-rest6)
 
-The run-time tree (0xF69140) makes one state object per node, by type, each with its own vtable (type 1 0x14AB8B4,
+The run-time tree (its constructor, 0xF69030) makes one state object per node, by type, each with its own vtable (type 1 0x14AB8B4,
 2 0x14AB8C0 ... 26 0x14AB95C; the makers 0xF5E130 - 0xF5E4B0 and 0xF39240 - 0xF52FF0); the object keeps its node's
 record at +0x14, and the vtable's third slot is the type's evaluator. The fields below are read by those evaluators,
 by the shared node update 0xF5A380, and by the parents that fade their children. A parameter word is a u16 index

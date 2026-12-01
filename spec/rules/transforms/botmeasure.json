@@ -1,0 +1,269 @@
+{
+ "about": "The rules of spec/transforms/botmeasure.md: one shard of the BFBC2 tool suite specification's rule index, written by spec/trace.py --emit; checked by spec/trace.py --check.",
+ "rules": [
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:342-470"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:530-561"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_points"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PTS-1",
+   "status": "verified",
+   "title": "A level's points from its prepared level XML"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:485-528"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PTS-2",
+   "status": "verified",
+   "title": "A level's points from a stock-MP configuration"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:82-120"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::config_points_and_pairs"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PTS-3",
+   "status": "verified",
+   "title": "The routes asked for"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:127-340"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:342-470"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_mcom_stages"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::level_xml_spawn_stages"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::real_levels_mcom_stages"
+    },
+    {
+     "kind": "data",
+     "ref": "BOTM-PTS2 survey: 10 Vietnam Rush and Squad Rush, 15 BFBC1 and 37 prepared BFBC2 level partitions, the old and new M-COM counts and stages"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PTS-4",
+   "status": "verified",
+   "title": "M-COMs and gold crates, with their stages, from the level's own logic"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:929-994"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navdata.rs:251-499"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-GRF-1",
+   "status": "verified",
+   "title": "The file's figures"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:879-906"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-GRF-2",
+   "status": "verified",
+   "title": "One-way traps"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:826-844"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navdata.rs:499-585"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-RTE-1",
+   "status": "verified",
+   "title": "One route"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:806-877"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-RTE-2",
+   "status": "verified",
+   "title": "A set of routes, summarised"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:826-844"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::synthetic_measures"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-RTE-3",
+   "status": "verified",
+   "title": "Why a route was not found"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:994-1049"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::parity_column"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PAR-1",
+   "status": "verified",
+   "title": "The parity column"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "test",
+     "ref": "tests/test_botmeasure.py::game"
+    },
+    {
+     "kind": "data",
+     "ref": "27 (level, file) measures of BOT0's 2026-11-28 report, all equal"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-PAR-2",
+   "status": "verified",
+   "title": "Round BOT0's numbers come out again"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:1079-1184"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-cli/src/botmeasure_cli.rs:307-408"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_botmeasure.py::quick"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-GATE-1",
+   "status": "verified",
+   "title": "A baseline, a tolerance and the losses"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:1243-1364"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_botmeasure.py::quick"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-GATE-2",
+   "status": "verified",
+   "title": "The quick tier's synthetic level"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:626-654"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-cli/src/botmeasure_cli.rs:219-287"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::baseline_with_build_records"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-GATE-3",
+   "status": "verified",
+   "title": "The stored baseline's format, with build records"
+  }
+ ]
+}

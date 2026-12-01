@@ -16,26 +16,26 @@ programs that `trace.py` cannot cite, so the rules cite the module's code. Nothi
 
 Status: **observed** · Variants: PC
 
-When a player joins, the server (FUN_00865D70) creates the player's stats object (FUN_0085F7B0: every known stat at
+When a player joins, the server (0x865D70) creates the player's stats object (0x85F7B0: every known stat at
 its default; constructor 0x7E9960, 0x140F8 bytes), asks EA's stats service for the real values, and runs
 `Unlocks::compute(player, stats = null)` (0x8639D0), which grants the default items only. Offline the service never
 answers, so a stock game offline has default kits and nothing unlocked.
 
-[exe: FUN_00865D70 join; FUN_0085F7B0 stats defaults; 0x7E9960 stats constructor; 0x8639D0 Unlocks::compute]
+[exe: 0x865D70 join; 0x85F7B0 stats defaults; 0x7E9960 stats constructor; 0x8639D0 Unlocks::compute]
 [code: opfor:src/dll/persistence.cpp:1-13] [code: opfor:src/dll/persistence.cpp:47-64]
 
 ### PERS-UNLK-1: Unlocks come from kit score buckets and the rank table
 
 Status: **observed** · Variants: PC
 
-When the stats arrive (handler FUN_0086BEB0) the game copies them into the stats object and runs
+When the stats arrive (handler 0x86BEB0) the game copies them into the stats object and runs
 `Unlocks::compute(player, stats)`: 11 kit-score buckets (`sc_assault` ...; manager +0x12F8) and the rank table
 (manager +0x1324 / +0x1328, stride 0x3C: +0x24 the score threshold, +0x38 the item; an item's id at +0x40, its bit at
 +0x4C; a rank's score is the sum of the kit, award and vehicle scores) set the player's unlock bits (state +0x94 bit
 words, +0x9C count, +0xA4 changed). The unlock bits follow the order of the Unlock entries in
 `Persistence/Weapons.dbx` (rank reward u12 is bit 7, checked against the rank table at run time).
 
-[exe: FUN_0086BEB0 stats handler; Unlocks manager +0x12F8 buckets, +0x1324 / +0x1328 rank table]
+[exe: 0x86BEB0 stats handler; Unlocks manager +0x12F8 buckets, +0x1324 / +0x1328 rank table]
 [code: opfor:src/dll/persistence.cpp:60-64] [code: opfor:src/dll/persistence.cpp:248-265]
 
 ### PERS-LIC-1: Licence items are added after the computation
@@ -53,11 +53,35 @@ shortcut packs, Limited Edition, Veteran, Vietnam). Licences are account items f
 
 Status: **observed** · Variants: PC
 
-Stats finalize (FUN_0084CB90, at round end and other points) hands every changed stats object (+0x140F0) to the stats
+Stats finalize (0x84CB90, at round end and other points) hands every changed stats object (+0x140F0) to the stats
 listener (`*(0x01566B68)`, vtable slot +0x20), whose job online is the upload to EA.
 
-[exe: FUN_0084CB90 stats finalize; listener global 0x01566B68 (server singleton 0x01566B18 + 0x50), slot +0x20]
+[exe: 0x84CB90 stats finalize; listener global 0x01566B68 (server singleton 0x01566B18 + 0x50), slot +0x20]
 [code: opfor:src/dll/persistence.cpp:120-130]
+
+### PERS-SAVE-2: Checkpoints every 300 seconds, a finalize at round end and at each campaign save
+
+Status: **observed** · Variants: PC
+
+The server's stats manager (the server context +0x4C) keeps the players' stats objects in a tree (+0xC head, +0x10
+first); each object has a changed flag (+0x140F0). The manager hands every changed object to the stats listener
+(PERS-SAVE-1, vtable +0x20) with a second argument that says which hand-over it is:
+
+| Hand-over | Function | Argument | Switch that turns it off | When |
+|---|---|---|---|---|
+| checkpoint | 0x84CAE0 | 0 | `Server.DisableCheckpoints` | the server's update 0x86FF40 counts a timer down (its object +0x38, field +4) and at 0 checkpoints and sets it back to 300.0 seconds (0x43960000) |
+| finalize | 0x84CB90 | 1 | `Server.DisableFinalize` | round end 0x86FAD0 (with the scoring flag +0x2A, PERS-SCORE-1, and the manager present); every campaign save (CAMP-SAVE-4); four virtual callers (0x84F2E0, 0x853AA0, 0x858560, 0x858590) |
+
+Where the round's results are before a hand-over (KB Q6): in the scoring record (its running score +0x18) and, through
+the record's stats pointer, in the stats object (PERS-SCORE-2); the hand-overs pass on the stats object only. Offline
+that is the object as filled from `stats.txt` plus whatever reached it. A listener that replaces slot +0x20 sees a
+checkpoint every 300 seconds of a round and a finalize at each campaign save, besides the round's end, unless it tests
+the second argument: battlefield-opfor's host's commit detour writes `stats.txt` and ends the Onslaught round's clock on
+every call, whatever the argument.
+
+[exe: BFBC2Game.exe checkpoint 0x84CAE0 (`Server.DisableCheckpoints` 0x14334DC; listener = server +0x50; flag +0x140F0; vtable +0x20 with 0); finalize 0x84CB90 (`Server.DisableFinalize` 0x14334F8; with 1); 0x86FF40 (the timer, 1e-06 test, `mov dword [...+4], 0x43960000`); 0x86FAD0 (server +0x4C and +0x2A tested before 0x84CB90); 0x687EC0 (server +0x4C, then 0x84CB90)]
+[code: bfo:crates/opfor-host/src/persistence.rs:249-267]
+[doc: private:pseudo/0084.c:11007-11075] [doc: private:pseudo/0086.c:12090-12197] [doc: private:pseudo/0086.c:12298-12345]
 
 ## 2. What OPFOR's module does
 
@@ -100,11 +124,9 @@ module patches the five tests. See AI-NEED-5.
 
 ## 3. Planned: the Pacific War career (the user's decisions, 2026-11-15)
 
-Not implemented; recorded so the award work starts from them (OPFOR's `research/WW2_AWARDS_COMPARISON_2026-11-15.md`,
-option C): one award engine in the game module running BF1943's rules on Pacific War maps; a separate Pacific War
-career file (not `stats.txt`); BF1943's 50 ranks and point scale there; BF1943's 12 hidden Xbox achievement trackers
-as trophies; a stars system of OPFOR's own in BFBC2's style for the WW2 weapons and vehicles; awards that need content
-not yet in shown and earnable once it lands; all gated on the WW2 install.
+Not implemented. The user's decisions (one award engine running BF1943's rules on Pacific War maps, a separate career
+file, BF1943's 50 ranks, its 12 hidden Xbox achievements as trophies, OPFOR's own stars, gated on the WW2 install)
+are in battlefield-opfor's knowledge base since round KB2: `bfo:docs/decisions/pacific-war-career.md`.
 
 ## 4. The persistence data (DICE's classes)
 
@@ -132,7 +154,7 @@ Dist (before Vietnam) has 384 AwardData, 1,756 value templates, 70 weapons, 40 s
 `SP_Achievements`, `SP_Specializations` and 15 `Awards/*` category trees.
 
 [data: round SPG2's reads of DICE's two start-up bundles, 2026-11-22: class counts per partition as listed]
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:170-179]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:179-188]
 
 ### PERS-DATA-2: PersistenceData roots the career; value templates say how a stat is written
 
@@ -186,7 +208,7 @@ insignias, 48 pins, 38 achievements. `Ons_Awards`: 9 achievements (8 hidden, lic
 complete a level at a difficulty).
 
 [data: round SPG2's read of MP_Awards / Ons_Awards in both start-up bundles, 2026-11-22: the splits listed]
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:189-211]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:198-220]
 
 ### PERS-AWD-2: Criteria count stat events over a scope
 
@@ -215,7 +237,7 @@ structs (BF1943 has flat `StringFor*` / `PointsFor*`); BF1943's ranks are separa
 file, 50 referenced). BFBC2's executable has no `AwardGroup_PatchShield`, no `AwardGroup_Trophy`, no
 `StatEvent_CaptureCapturePoint` (BFBC2's is `FlagCaptured`) and no `StatEvent_VehicleKillAssist_X`.
 
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:270-290]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:279-299]
 [data: round SPG2's read: BFBC2's PointSystemParams has 4 instances, no rank instances; BF1943's table (awards.json) 92 flat PointsFor* / StringFor* keys]
 
 ### PERS-AWD-4: The award tree is loaded at every level start and driven by the per-player stat events
@@ -358,7 +380,7 @@ PERS-OPF-3's title holds only without the patch. The kill probe in a playtest st
 play-test plan step 6).
 
 [exe: 0x86DD97 the scoring-flag test in 0x86DC90; 0x7D27A0 the stats add; 0x86DCAE (null victim), 0x86C12D (AI killer), 0x865D7F (no record for an AI player), 0x86A7EE (no award to an AI player)]
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:371-377]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:380-386]
 
 ### PERS-SCORE-2: The round's scoring writes through the scoring record's stats pointer, which only EA's answer sets
 
@@ -420,7 +442,7 @@ These are the Pacific War career's scale (the user's decision of 2026-11-15).
 
 [test: opfor:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set]
 [code: opfor:src/tools/ww2/ww2_awards.py:212-225]
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:129-148]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:138-157]
 
 ### PERS-WW2-3: BF1943's categories map onto OPFOR's weapons and kits
 
@@ -444,7 +466,7 @@ plays (by name, 0xF909C0) to BF1943's and tells a rank-up apart at the HUD's ran
 game yet.
 
 [code: opfor:src/dll/gamemode_rules.h:134-139]
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:62-63]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:71-72]
 
 ## Open questions
 

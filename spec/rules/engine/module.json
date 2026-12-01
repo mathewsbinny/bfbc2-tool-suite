@@ -21,7 +21,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:17-18"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:17-18"
     }
    ],
    "file": "spec/engine/module.md",
@@ -154,7 +154,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:93-98"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:93-98"
     }
    ],
    "file": "spec/engine/module.md",
@@ -175,11 +175,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/WW2_THIRD_MODE.md:27"
+     "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:29"
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:237"
+     "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:239"
     }
    ],
    "file": "spec/engine/module.md",
@@ -220,7 +220,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/WW2_THIRD_MODE.md:22-73"
+     "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:24-75"
     }
    ],
    "file": "spec/engine/module.md",
@@ -327,7 +327,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:CONTROLLER_PLAN.md:77-102"
+     "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-104"
     }
    ],
    "file": "spec/engine/module.md",
@@ -376,7 +376,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/WW2_REPAIR_STATIONS_LANDING_GEAR_RE_2026-11-14.md:186"
+     "ref": "private:opfor-research/research/WW2_REPAIR_STATIONS_LANDING_GEAR_RE_2026-11-14.md:186"
     }
    ],
    "file": "spec/engine/module.md",
@@ -421,7 +421,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:174-185"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:174-185"
     }
    ],
    "file": "spec/engine/module.md",
@@ -486,6 +486,132 @@
    "id": "MOD-IMP-1",
    "status": "implemented",
    "title": "The network guard and the user-data redirect patch imports by function",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "spec/probes/patch_sites.py:77-185"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_real_table"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_schema"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_overlaps"
+    },
+    {
+     "kind": "data",
+     "ref": "spec/engine/patch_sites/*.toml, round HK0 2026-11-27: 471 records, 2 declared overlaps (0x4CF9A2 + 7 covers the 0x4CF9A6 site; the prompts' push immediate written at start and at run time)"
+    }
+   ],
+   "file": "spec/engine/module.md",
+   "id": "MOD-SITE-1",
+   "status": "verified",
+   "title": "One record per patch site, with its bytes, function, owner, gate and verdict",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "spec/probes/patch_sites.py:188-303"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_exe"
+    },
+    {
+     "kind": "data",
+     "ref": "HK0 run on frostbite.bin (the same file as OPFOR's game copy of BFBC2Game.exe, SHA-256 c603f686...): 386 records' original bytes matched, 35 import slots, 6 absent imports, 3 vtable slots; 0 differences"
+    }
+   ],
+   "file": "spec/engine/module.md",
+   "id": "MOD-SITE-2",
+   "status": "verified",
+   "title": "Every record's original bytes and import slots match build 795745",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "spec/probes/patch_sites.py:306-336"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_dc0"
+    },
+    {
+     "kind": "data",
+     "ref": "HK0 run against DC0's index (98,130 functions): 385 functions matched, 10 sites outside, 1 unconfirmed"
+    }
+   ],
+   "file": "spec/engine/module.md",
+   "id": "MOD-SITE-3",
+   "status": "verified",
+   "title": "Every site's containing function is DC0's, or DC0 has none",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "spec/probes/patch_sites.py:339-395"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_bfo"
+    },
+    {
+     "kind": "test",
+     "ref": "tests/test_patch_sites.py::test_rust_module"
+    }
+   ],
+   "file": "spec/engine/module.md",
+   "id": "MOD-SITE-4",
+   "status": "implemented",
+   "title": "The host's source names every applied address; the table can be emitted as Rust",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "data",
+     "ref": "round HK0 audit, 2026-11-27: spec/engine/patch_sites/levelfix_*.toml, 275 records; root causes read from DC0's callers"
+    },
+    {
+     "kind": "exe",
+     "ref": "0x8F4720, 0x6EA340, 0x9BC68E, 0x9BC661, 0x4304D0 (every era); 0x4BCBE0 - 0x4CF9A6 (the trie guards, BF1943 and BFBC1); 0xB110E0 (the BFBC1 character constructor the character-physics guards follow)"
+    }
+   ],
+   "file": "spec/engine/module.md",
+   "id": "MOD-FIX-2",
+   "status": "observed",
+   "title": "battlefield-opfor's level-fix guards: 275, nearly all over converted data",
+   "variants": "PC, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "0x187AC7C TLS index; import slots 0x140533C, 0x1405268, 0x1405A64, 0x1405A5C, 0x14058AC, 0x14052EC, 0x1405154, 0x14052A4"
+    },
+    {
+     "kind": "data",
+     "ref": "round HK0 audit, 2026-11-27: spec/engine/patch_sites/host_core.toml, input.toml, ww2.toml"
+    }
+   ],
+   "file": "spec/engine/module.md",
+   "id": "MOD-BFO-1",
+   "status": "observed",
+   "title": "Sites only battlefield-opfor's host has: the mapping, the TLS index, import overrides, the Present slot",
    "variants": "PC"
   }
  ]

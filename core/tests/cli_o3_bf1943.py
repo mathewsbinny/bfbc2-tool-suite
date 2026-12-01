@@ -128,7 +128,7 @@ def cases() -> list[Case]:
     old['opfor/work/tools_out/dbx_catalogue.pkl'] = (b'PK an old pickle', mv.T0)
     add('catalogue, only the retired pickle', 'dbxcatalogue', [], old)
     # every parity line with BF1943's source pointed at nothing: a line that parses runs the tool (never a real
-    # parity run from the tests: it would read Project Rising Sun's workspace for minutes)
+    # parity run from the tests: it would read BF1943's extracted data for minutes)
     nosrc = dict(ENV, BF1943_XENON='{d}\\nosource')
     for tool in ('dbxparity', 'portparity'):
         add(f'{tool} -h', tool, ['-h'], env=nosrc)

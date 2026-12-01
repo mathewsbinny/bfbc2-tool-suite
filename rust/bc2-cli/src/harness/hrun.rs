@@ -365,11 +365,17 @@ fn run_level(root: &str, lv: &str, o: &Options, cache: &str, log: &mut Vec<Strin
             bc2_navbuild::navdata::build(std::path::Path::new(p), &f, None).map_err(|_| Fail::Python)
         })
         .collect::<PyResult<_>>()?;
+    let mut sources_all = std::mem::take(&mut info.sources);
+    let mut targets_all = std::mem::take(&mut info.targets);
+    let mut orders_all = std::mem::take(&mut info.orders);
     let ground = levelinfo::Ground::new(navs.first(), &info)?;
-    for pts in [&mut info.sources, &mut info.targets, &mut info.orders] {
+    for pts in [&mut sources_all, &mut targets_all, &mut orders_all] {
         levelinfo::by_ground(pts, &ground)?;
     }
     drop(ground);
+    info.sources = sources_all;
+    info.targets = targets_all;
+    info.orders = orders_all;
     let (sources, ex_s) = levelinfo::split(&info.sources);
     let (targets, ex_t) = levelinfo::split(&info.targets);
     let (orders, ex_o) = levelinfo::split(&info.orders);

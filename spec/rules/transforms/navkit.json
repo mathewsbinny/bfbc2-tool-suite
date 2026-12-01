@@ -53,7 +53,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/README.md:76-77"
+     "ref": "bfbc2-auto-navkit/README.md:81"
     }
    ],
    "file": "spec/transforms/navkit.md",
@@ -237,7 +237,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/navdata.rs:1479-1494"
+     "ref": "rust/bc2-editor/src/navdata.rs:871-886"
     },
     {
      "kind": "test",
@@ -252,6 +252,194 @@
    "id": "XNAV-INS-3",
    "status": "verified",
    "title": "DICE's original is the bottom of the ledger's stack"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:61-195"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/walk.rs:1573-1600"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/navfeat_tests.rs::features_are_off_unless_asked_for"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-FEAT-1",
+   "status": "verified",
+   "title": "The features are off unless asked for, and the report never changes the file"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "data",
+     "ref": "navparity on the 15 regression levels: ladder_ground 0.02 - 3.27 % on 8 levels with NavKit's old ladder edges, 0 in DICE's files"
+    },
+    {
+     "kind": "data",
+     "ref": "round NAV-FEAT, `dice` against the regression reference (`_rounds/nav-feat/out/parity_dice_vs_regression.json`): 13 campaign levels, mean ground 98.21 = 98.21 %, extra_ground 8.61 -> 8.73 % (the ground the ladders reached counted as extra), connectivity 99.08 -> 99.08 %, ai_pairwise 95.26 -> 94.87 %, over_connection 17.28 -> 17.04 %"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/build.rs:259-290"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-LAD-1",
+   "status": "observed",
+   "title": "DICE's campaign files have no ladder links; NavKit's old ladder edges stay the default"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the edge record has no kind field (formats/hpd.md HPD-EDGE-*) and DQ5 found the cost word unread; a ladder edge is indistinguishable from a walk edge to the runtime, so whether a bot climbs depends on the soldier's controller (XNAV-LAD-4), not on the file"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:913-972"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/sector.rs:187-214"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-LAD-2",
+   "status": "inferred",
+   "title": "A ladder link is a route edge in the `.hpd` and a record in the side file"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/walk.rs:1290-1371"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/walk.rs:1989-1998"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-LAD-3",
+   "status": "implemented",
+   "title": "A ladder's ends on every piece of ground beside it (OPFOR only)"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "round DQ7's OnGround / InAir state tests (OnGround 0xAB4750, InAir 0xAB44E0) and PHX0's ph-1 (AI soldiers move by the move target and velocity)"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-LAD-4",
+   "status": "inferred",
+   "title": "Climbing is the soldier controller's ladder state; OPFOR's decision layer walks the bot into it"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:344-590"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:973-1045"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/navfeat_tests.rs::a_platform_reached_only_by_ladder_is_a_floor_with_its_cause"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/navfeat_tests.rs::a_ladder_link_joins_the_platform_island"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-FLOOR-1",
+   "status": "verified",
+   "title": "Floors, structures and whether each is reached"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:836-900"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/navfeat_tests.rs::a_step_too_high_is_named"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-FLOOR-2",
+   "status": "verified",
+   "title": "The cause of an unreached floor"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "data",
+     "ref": "DICE's 15 regression files (`_rounds/nav-feat/out/dice_doors.json`): 626 PdtWhenAlive doors and gates; DICE's 0.8 m cells within 1.2 m of 486 of them (sp_02 40 of 40, sp_004_b 98 of 98, sp_005 94 of 114, ons_mp_004 22 of 22), two islands at none; no cells at sp_009's 4 aircraft doors or ONS_MP_002's 34 doors"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-DOOR-1",
+   "status": "observed",
+   "title": "DICE's doorways are plain ground: doors are absent from path data"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:590-637"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:1058-1147"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-DOOR-2",
+   "status": "implemented",
+   "title": "Doorway links where a door's two sides are two route islands"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:1148-1200"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-DOOR-3",
+   "status": "implemented",
+   "title": "Breach links from closed interiors of destructible buildings"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/navfeat.rs:1305-1322"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/inputs.rs:1275-1300"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/navfeat_tests.rs::the_side_file_is_version_2_of_the_traversal_format"
+    }
+   ],
+   "file": "spec/transforms/navkit.md",
+   "id": "XNAV-SIDE-1",
+   "status": "verified",
+   "title": "The side file is `bfbc2-traversal` version 2"
   }
  ]
 }

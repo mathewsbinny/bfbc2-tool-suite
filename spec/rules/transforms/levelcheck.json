@@ -1,0 +1,723 @@
+{
+ "about": "The rules of spec/transforms/levelcheck.md: one shard of the BFBC2 tool suite specification's rule index, written by spec/trace.py --emit; checked by spec/trace.py --check.",
+ "rules": [
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:47"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:356"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::a_clean_level_is_wired"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REG-1",
+   "status": "verified",
+   "title": "Each of the level's bundles has a package.mft block",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:56"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:409"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::a_stage_laid_over_the_copy_is_read_as_installed"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REG-2",
+   "status": "verified",
+   "title": "Every target of the level's blocks exists",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:65"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:460"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REG-3",
+   "status": "verified",
+   "title": "A new level has a bundleManifest line per bundle",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:74"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:487"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::the_server_copy_must_match"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REG-4",
+   "status": "verified",
+   "title": "The server copy registers the level as the client does",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:83"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:372"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REG-5",
+   "status": "implemented",
+   "title": "No source is registered twice",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:91"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:703"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-BND-1",
+   "status": "implemented",
+   "title": "Each registered kind has its own bundle",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:100"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:634"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-BND-2",
+   "status": "implemented",
+   "title": "Every bundle opens and every partition parses",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:109"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:714"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-BND-3",
+   "status": "verified",
+   "title": "No streamed wave data in the level's bundles",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:118"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:753"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-BND-4",
+   "status": "implemented",
+   "title": "The level's sub-files are its own",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:127"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:687"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::a_clean_level_is_wired"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-BND-5",
+   "status": "verified",
+   "title": "The bundles, their entries and sizes",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:136"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:809"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::a_clean_level_is_wired"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REF-1",
+   "status": "verified",
+   "title": "The level partition is there and named for the level",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:145"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:851"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REF-2",
+   "status": "verified",
+   "title": "Every LevelData.Objects item names an instance",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:154"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:888"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REF-3",
+   "status": "implemented",
+   "title": "Every local reference names an instance of its partition",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:163"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:961"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REF-4",
+   "status": "implemented",
+   "title": "Every partition the level names is in a bundle it loads",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:173"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:991"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REF-5",
+   "status": "implemented",
+   "title": "Every cross-partition reference names an instance of its partition",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:182"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1002"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-REF-6",
+   "status": "verified",
+   "title": "Every placement's blueprint resolves",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:191"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1058"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MENU-1",
+   "status": "verified",
+   "title": "The level has its description partition in the startup bundle",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:199"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1125"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MENU-2",
+   "status": "verified",
+   "title": "The menus' level list has the level",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:208"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1083"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::each_break_raises_its_rule"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MENU-3",
+   "status": "verified",
+   "title": "The description's GameMode resolves",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:216"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1151"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MENU-4",
+   "status": "implemented",
+   "title": "The loading screen and map-list pictures are there",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:225"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1168"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MENU-5",
+   "status": "implemented",
+   "title": "The launcher lists the level",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:234"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1192"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MENU-6",
+   "status": "implemented",
+   "title": "The install ledger records who installed the level",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:243"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1214"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-SHD-1",
+   "status": "implemented",
+   "title": "The level has its own shader databases",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:251"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1226"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-SHD-2",
+   "status": "implemented",
+   "title": "Every mesh entry of the databases has its mesh-part names",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:259"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1249"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-SHD-3",
+   "status": "implemented",
+   "title": "Every mesh the level reaches has shader entries",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:268"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1289"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-AI-1",
+   "status": "implemented",
+   "title": "The AI flags agree with the path data the level names",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:277"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1344"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-AI-2",
+   "status": "implemented",
+   "title": "Each path-data type has its pathdata.hpd",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:285"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1585"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-AI-3",
+   "status": "implemented",
+   "title": "The path data reads and its nodes are sorted",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:293"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1634"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-AI-4",
+   "status": "implemented",
+   "title": "The SectorOffsets asset matches the path data",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:302"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1670"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-AI-5",
+   "status": "implemented",
+   "title": "The path data is this map's",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:310"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1357"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-AI-6",
+   "status": "implemented",
+   "title": "A level with flying AI has its aerial height map",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:318"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1716"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::a_clean_level_is_wired"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MODE-1",
+   "status": "verified",
+   "title": "A multiplayer level has its mode's layer",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:327"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1742"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MODE-2",
+   "status": "implemented",
+   "title": "The mode has spawns, objectives and a combat area",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:335"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1366"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-MAP-1",
+   "status": "implemented",
+   "title": "The level has its minimap settings",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:343"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1398"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::a_clean_level_is_wired"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-SND-1",
+   "status": "verified",
+   "title": "The level's sound: voice-over blocks, ambient sounds and sound states",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:351"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1030"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/era.rs::the_pc_registry_knows_its_classes"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-ERA-1",
+   "status": "verified",
+   "title": "Every instance is of a class the PC game knows",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:360"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/mod.rs:1419"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::rules_table_is_the_spec_file"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/era.rs::guarded_sites_follow_the_era"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-ERA-2",
+   "status": "verified",
+   "title": "A crash site OPFOR's host guards is named",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/rules.rs:368"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/src/levelcheck/tests.rs::compare_lists_the_wiring_that_differs"
+    }
+   ],
+   "file": "spec/transforms/levelcheck.md",
+   "id": "LVCHK-CMP-1",
+   "status": "verified",
+   "title": "Compare: the wiring that differs from the other level",
+   "variants": "PC"
+  }
+ ]
+}

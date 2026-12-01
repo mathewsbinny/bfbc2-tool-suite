@@ -3,14 +3,20 @@
 Tools for building and debugging AI on Battlefield: Bad Company 2 maps, in one repository. The 3D tools
 share one core: level loading, a 3D view, picking and the game's data formats.
 
-Version: see `VERSION` and `CHANGELOG.md`. What is being worked on and what comes next: `ROADMAP.md`. How changes
-are merged and versions released: `RELEASING.md`. Which Python is left and what retires it, file by file:
-`PYTHON_STATUS.md` (ROADMAP.md, "Python left").
+Version: see `VERSION` and `CHANGELOG.md`. What is being worked on and what comes next: `ROADMAP.md`, generated from
+the task registry `tasks/registry.toml` (`tasks/README.md`). How changes are merged and versions released:
+`RELEASING.md`. Which Python is left and what retires it (PX1-PX7), file by file: `PYTHON_STATUS.md`.
 
 **Licence.** The suite is under the MIT licence (`LICENSE`), with one exception: `rust/bc2-xma`, the XMA2 sound
 decoder, is a translation of FFmpeg's decoder and is under FFmpeg's licence, the GNU Lesser General Public License
-2.1 or later (`rust/bc2-xma/LICENSE`, its `README.md`; the user's choice, 2026-11-22). It is linked into the Rust
-core (`bc2_native`) and `bfbc2.exe`; its source is that folder.
+2.1 or later (`rust/bc2-xma/LICENSE`, its `README.md`; the user's choice, 2026-11-22). Since round XM2 it is linked
+only through the `xma` Cargo feature (`bc2-convert`'s, asked for by `bc2-cli`'s and `bc2-py`'s), which is **on by
+default** for the suite's own binaries: the Rust core (`bc2_native.pyd`) and `bfbc2.exe`, as built by
+`rust\build_native.py` and published by `native.yml`, are therefore MIT code combined with the LGPL-2.1-or-later
+decoder; the map editor and `mapexport.exe` do not link it. The complete source of those binaries, the MIT parts and
+the LGPL decoder's, is this public repository (the decoder's is `rust/bc2-xma`), so the decoder can be changed and
+the binaries rebuilt from it. `--no-default-features` builds MIT-only binaries without it (an EA-XMA sound then does
+not convert), and the checks workflow proves that build on every push (`cargo tree` lists no `bc2-xma`).
 
 ## Getting started
 
@@ -138,7 +144,7 @@ In short: view any map of the game copy (BFBC1, BFBC2, Vietnam and WW2 levels, t
 edit a copy of it as a **map project** (objects, gameplay, the AI workspace's navigation, layers, undo; the project
 holds only the edits, never game files); see it as the game draws it (the game-accurate view, DICE's own Direct3D 11
 shaders); and export it as a new multiplayer level for any era and mode, installed and uninstalled by the editor itself
-(`bc2_install::mapedit`, round OR6; `bfbc2 install mapedit` and Project OPFOR's `mapedit_install.py` run the same). The exports are built and checked offline; none has been tested in the game yet (the
+(`bc2_install::mapedit`, round OR6; `bfbc2 install mapedit` and Project OPFOR's `mapedit_install.py` run the same; since round OR15 into any game copy - `bfbc2 settings game-folder <folder>` - with no Python and no Project OPFOR needed). `bfbc2 doctor` checks the setup and says how to fix what it finds (an anonymised report to paste into a bug report); `bfbc2 project share` copies a map project to give to others with no PC name or path in it. The exports are built and checked offline; none has been tested in the game yet (the
 user paused in-game tests on 2026-11-20). The Map Inspector (GR1) and the Navigation Studio's window (GR2) were
 folded into it and retired (`RETIRED.md`).
 
@@ -284,7 +290,7 @@ few milliseconds). A module from other sources is never used silently: the piece
 | `rust/bc2-editor` | the map editor application, binary `bfbc2-editor.exe` (rounds G1 - G4, E2b, GR1; "The map editor" above); not part of `bc2_native` |
 | `rust/bc2-levelwrite` | the map project's operation log and its edits on a level partition (round E2), the export (`export`, `mpconvert`, `modelayer`, `profile`, `culltree`, `awards`; rounds E3 - E3d) and the binary `mapexport.exe` |
 | `rust/bc2-render` | the editor's game-accurate view: DICE's Direct3D 11 shaders over the level (rounds R5 - R5c) |
-| `rust/bc2-install` | the game-copy installer on the install ledger (round OR1, "OPFOR in Rust" stage 1): Project OPFOR's WW2 install after its build staged the bundles - the backup guard, the levels' bundles and records, the DLL's markers, the shared bundles and ini files through the ledger (`gameledger::Ledger::install_keep` / `restate`, the records OPFOR's Python wrote), the registration last, the verification, the opt-out, `--apply-staged`'s record and input fingerprint, the WW2 rebuild's lock; the registration and ini rules (`text`) as one implementation; `bfbc2 install` runs it; since round MM1 the mod manager (`mods`: enable / disable / uninstall / restore-original / verify, the migration of the markers from before the ledger), run by `bfbc2 mods` and the hub's Mods tab; since round OR7 the WW2 rebuild as a step graph (`rebuild`, feature `rebuild`: OPFOR's `rebuild_all` steps side by side within a memory budget, the step records and their decisions, `bc2_native.rebuild_run`) |
+| `rust/bc2-install` | the game-copy installer on the install ledger (round OR1, "OPFOR in Rust" stage 1): Project OPFOR's WW2 install after its build staged the bundles - the backup guard, the levels' bundles and records, the DLL's markers, the shared bundles and ini files through the ledger (`bc2_gamefs::ledger::Ledger::install_keep` / `restate` through `stages`, the records OPFOR's Python wrote; since round OR15 the ledger's one implementation, `ledgerapi` / `bc2_native.ledger_call` for the Python clients), the registration last, the verification, the opt-out, `--apply-staged`'s record and input fingerprint, the WW2 rebuild's lock; the registration and ini rules (`text`) as one implementation; `bfbc2 install` runs it; since round MM1 the mod manager (`mods`: enable / disable / uninstall / restore-original / verify, the migration of the markers from before the ledger), run by `bfbc2 mods` and the hub's Mods tab; since round OR7 the WW2 rebuild as a step graph (`rebuild`, feature `rebuild`: OPFOR's `rebuild_all` steps side by side within a memory budget, the step records and their decisions, `bc2_native.rebuild_run`) |
 | `rust/bc2-terragen` | a new terrain from a seed (round TG1, `spec/transforms/terrain_gen.md`): the main height field shaped to one of DICE's five biomes (spectral synthesis, slope matching to the biome's slope distribution, hydraulic erosion, the border, the sea floor, objective pads, the water level), the material map painted from slope and height, the water mesh; round TG2: the sub-terrain ring stitched as DICE's, temperate's escarpment, and the visual side from a donor level (visual terrain, atlas, visual water, colour / occlusion map, the shader databases' cloned entries: `visual::build`); written through `bc2_formats::terrain_codec`; the library the editor's Create Level and sculpt tools call; `bfbc2 terrain generate` runs it |
 
 **The core formats** (round F1a: their Python retired, the module required): `dbx.parse`, `to_xml`, `parse_many` and

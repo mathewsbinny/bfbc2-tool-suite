@@ -1,7 +1,8 @@
 //! Merging shader databases (round SD1's `shaderdb.py merge` port, moved here from bc2-cli in round XF1 so the map
 //! export can add the entries a level needs): a base database and donors of the same kind; every donor entry whose
 //! name a needed mesh covers and the base lacks is added with its programs, shaders, parameter blocks, fragments and
-//! vertex layouts (by content, shared where the base has them), and the mesh-part names of those meshes. The base's
+//! vertex layouts (by content, shared where the base has them), and the mesh-part names of those meshes and of every
+//! taken entry's own mesh (a need may name an entry, `mesh/shader`: spec SHDB-MRG-2). The base's
 //! records are kept as its bytes; only the new program records are made (their four indices renumbered into the
 //! merged file), the programs re-sorted and the entry groups renumbered as the reference does.
 
@@ -241,6 +242,32 @@ pub fn name_guid(name: &[u8], big_endian: bool) -> Vec<u8> {
     if big_endian { query::swap_guid(&g) } else { g.to_vec() }
 }
 
+/// The mesh (lower case) an entry belongs to: the longest of `meshes` (the meshes a database's mesh-part names belong
+/// to, [`query::part_mesh`]) that the entry's name is or begins with followed by `/`; `None` when it begins with none
+/// (an entry no mesh-part name pairs, as a vegetation billboard's).
+#[must_use]
+pub fn entry_mesh<S: std::hash::BuildHasher>(name: &[u8], meshes: &HashSet<Vec<u8>, S>) -> Option<Vec<u8>> {
+    let low = query::lower(name);
+    query::path_prefixes(&low)
+        .filter(|p| meshes.contains(*p))
+        .max_by_key(|p| p.len())
+        .map(<[u8]>::to_vec)
+}
+
+/// The mesh (lower case) an entry's name says it belongs to when no mesh-part name pairs it: the name up to its first
+/// inner segment (not the first, not the last) containing `mesh` (`shaderdb.py`'s `split_name` fallback), else
+/// `None`. Every entry of DICE's databases with such a name has mesh-part names for its mesh (round CV1: 39 stock
+/// databases, 13 levels by Dx9 / 10 / 11, none without); the entries no part name pairs (vegetation billboards,
+/// terrain) have no such segment.
+#[must_use]
+pub fn named_mesh(name: &[u8]) -> Option<Vec<u8>> {
+    let low = query::lower(name);
+    let segs: Vec<&[u8]> = low.split(|&c| c == b'/').collect();
+    let last = segs.len().checked_sub(1)?;
+    let k = (1..last).find(|&i| segs.get(i).is_some_and(|s| s.windows(4).any(|w| w == b"mesh")))?;
+    Some(segs.get(..=k)?.join(&b'/'))
+}
+
 /// A program while merging: the base's (its index there) or a new one (its index among the new).
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum ProgRef {
@@ -317,6 +344,9 @@ pub struct Merger<'a> {
     frag_g: HashSet<&'a [u8]>,
     lay_g: HashSet<&'a [u8]>,
     part_names: HashMap<Vec<u8>, &'a [u8]>,
+    /// The mesh entries `add_donor` took: (entry, donor). `finish` refuses the file when one's mesh has no mesh-part
+    /// name in it (SHDB-MRG-2).
+    mesh_entries: Vec<(Vec<u8>, String)>,
     /// `self.groups`: {entry GUID: programs}, in insertion order
     group_keys: Vec<&'a [u8]>,
     groups: HashMap<&'a [u8], Vec<ProgRef>>,
@@ -372,6 +402,7 @@ impl<'a> Merger<'a> {
             frag_g: b.fragments.iter().map(|n| n.guid).collect(),
             lay_g: b.layouts.iter().map(|r| field(r, 0, 16)).collect(),
             part_names: b.parts.iter().map(|n| (n.name.to_vec(), n.guid)).collect(),
+            mesh_entries: Vec::new(),
             group_keys,
             groups,
             new_programs: Vec::new(),
@@ -529,10 +560,15 @@ impl<'a> Merger<'a> {
             .collect();
         let mine = Needed::new(want.iter().map(Vec::as_slice));
         let be = self.out.big_endian;
+        let donor_meshes: HashSet<Vec<u8>> = donor.parts.iter().filter_map(|p| query::part_mesh(&p.name)).collect();
         let mut took = 0;
+        let first_new = self.out.entries.len();
         for e in &donor.entries {
             if !mine.test(&e.name) || self.entry_names.contains(&*e.name) {
                 continue;
+            }
+            if named_mesh(&e.name).is_some() || entry_mesh(&e.name, &donor_meshes).is_some() {
+                self.mesh_entries.push((e.name.to_vec(), label.to_owned()));
             }
             let mut progs = Vec::new();
             for &pi in groups.get(e.guid).copied().unwrap_or_default() {
@@ -606,10 +642,28 @@ impl<'a> Merger<'a> {
             self.added.push((e.name.to_vec(), label.to_owned()));
             took += 1;
         }
+        // the meshes of the file's entries that have no mesh-part name in it yet, as this donor's part names name them
+        // (an entry's mesh is the longest of the donor's meshes its name begins with): DICE pairs every mesh entry
+        // with its mesh's part names (SHDB-MRG-2). Those are the entries a need naming the entry itself
+        // (`mesh/shader`) took here - before round CV1 with none of their mesh's part names, the road-sign crash at
+        // 0x98BD6E - and a base's entries left so by such a merge.
+        let have: HashSet<Vec<u8>> = self.part_names.keys().filter_map(|n| query::part_mesh(n)).collect();
+        // (of the base's entries only those named as a mesh's: DICE's entries no part name pairs, billboards and
+        // terrain, stay so)
+        let entry_meshes: HashSet<Vec<u8>> = self
+            .out
+            .entries
+            .iter()
+            .enumerate()
+            .filter(|(i, e)| *i >= first_new || named_mesh(&e.name).is_some())
+            .filter(|(_, e)| entry_mesh(&e.name, &have).is_none())
+            .filter_map(|(_, e)| entry_mesh(&e.name, &donor_meshes))
+            .collect();
         let mut parts = 0;
         for p in &donor.parts {
             let Some(pm) = query::part_mesh(&p.name) else { continue };
-            if !mine.test(&pm) {
+            // a needed mesh's part names, and those of every mesh above
+            if !mine.test(&pm) && !entry_meshes.contains(&pm) {
                 continue;
             }
             if let Some(&g) = self.part_names.get(&*p.name) {
@@ -967,23 +1021,59 @@ impl<'a> Merger<'a> {
         Ok(())
     }
 
+    /// The base's programs that no entry group owns, by their index in the base: none in any of DICE's databases
+    /// (the engine reaches a program only through its entry's group). A base that has some was edited by hand: the
+    /// entries were taken out and their programs left (`ONS_MP_004`'s 40 km/h sign of 2026-10-30, spec SHDB-MRG-1).
+    /// `finish` leaves them out.
+    #[must_use]
+    pub fn unowned_base_programs(&self) -> Vec<usize> {
+        let owned: HashSet<ProgRef> = self.groups.values().flatten().copied().collect();
+        (0..self.out.programs.len())
+            .filter(|i| !owned.contains(&ProgRef::Old(*i)))
+            .collect()
+    }
+
+    /// The mesh entries `add_donor` took (named as a mesh's, [`named_mesh`], or paired with its donor's part names)
+    /// whose mesh has no mesh-part name in the merged file, as `entry <- donor`: none after a sound merge
+    /// (SHDB-MRG-2: a drawn part with no part name has no vertex layout, so no program - the road-sign crash at
+    /// 0x98BD6E). `finish` refuses the file when there are any.
+    #[must_use]
+    pub fn partless_entries(&self) -> Vec<String> {
+        let have: HashSet<Vec<u8>> = self.part_names.keys().filter_map(|n| query::part_mesh(n)).collect();
+        self.mesh_entries
+            .iter()
+            .filter(|(e, _)| entry_mesh(e, &have).is_none())
+            .map(|(e, l)| format!("{} <- {l}", latin(e)))
+            .collect()
+    }
+
     /// `finish()`: the programs re-sorted by GUID (the PC byte order), the entry groups renumbered and sorted. The
-    /// merged file's bytes.
+    /// merged file's bytes. The base's programs no entry group owns are left out ([`Self::unowned_base_programs`]).
     ///
     /// # Errors
-    /// More programs than an entry group can index.
+    /// More programs than an entry group can index; an entry taken whose mesh has no mesh-part name in the file
+    /// ([`Self::partless_entries`]).
     pub fn finish(&mut self) -> Result<Vec<u8>> {
         Ok(super::write(&self.finished()?))
     }
 
     /// `finish()` as a database (its records borrowed from the merger): the programs re-sorted by GUID (the PC byte
-    /// order), the entry groups renumbered and sorted.
+    /// order), the entry groups renumbered and sorted; the base's programs no entry group owns left out.
     ///
     /// # Errors
-    /// More programs than an entry group can index.
+    /// As [`Self::finish`].
     pub fn finished(&self) -> Result<ShaderDb<'_>> {
+        let partless = self.partless_entries();
+        if let Some(first) = partless.first() {
+            return Err(MergeError::Msg(format!(
+                "{} entries taken have no mesh-part name for their mesh in the merged file (no DICE database has \
+                 one; a part drawn with none has no vertex layout), e.g. {first}",
+                partless.len()
+            )));
+        }
         let o = &self.out;
-        let total = o.programs.len() + self.new_programs.len();
+        let unowned: HashSet<usize> = self.unowned_base_programs().into_iter().collect();
+        let total = o.programs.len() - unowned.len() + self.new_programs.len();
         if total >= MAX_PROGRAMS {
             return Err(MergeError::Msg(format!(
                 "the merged file would have {total} programs; entry groups index at most {}: take fewer donor entries",
@@ -997,6 +1087,7 @@ impl<'a> Merger<'a> {
             .iter()
             .zip(&o.keys)
             .enumerate()
+            .filter(|(i, _)| !unowned.contains(i))
             .map(|(i, (p, k))| (*p, *k, ProgRef::Old(i)))
             .collect();
         allp.extend(
@@ -1324,5 +1415,161 @@ mod tests {
         let again = crate::shaderdb::parse(&out, 9, false).unwrap();
         assert_eq!(again.entries.len(), 3);
         assert_eq!(again.programs.len(), 1 + 2 + 2);
+    }
+
+    /// Every program in exactly one entry group, and each program's key naming that group's entry.
+    fn owned_once(db: &ShaderDb<'_>) -> bool {
+        let mut seen = vec![0u32; db.programs.len()];
+        for (g, idx) in &db.groups {
+            for &i in idx {
+                seen[usize::from(i)] += 1;
+                if &db.keys[usize::from(i)][..16] != *g {
+                    return false;
+                }
+            }
+        }
+        seen.iter().all(|&n| n == 1)
+    }
+
+    #[test]
+    fn a_base_with_programs_no_entry_owns_merges_without_them() {
+        // ONS_MP_004's base of 2026-10-30: three entries taken out by hand, their programs left in the file
+        let clean = crate::shaderdb::write(&built(&[(A, 2)], 70, &[]));
+        let mut edited = built(&[(A, 2), (B, 3)], 70, &[]);
+        let gb = name_guid(B.as_bytes(), false);
+        edited.entries.retain(|e| e.guid != gb.as_slice());
+        edited.groups.retain(|(g, _)| *g != gb.as_slice());
+        assert!(!owned_once(&edited), "the hand-edited base has programs no group owns");
+        let mut m = Merger::new(edited, kind(), vec!["objects/c/c_mesh".into()], false).unwrap();
+        assert_eq!(m.unowned_base_programs().len(), 3);
+        let donor = built(&[("Objects/C/C_Mesh/Objects/C/Shaders/Glass", 4)], 71, &[]);
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        let out = m.finish().unwrap();
+        let again = crate::shaderdb::parse(&out, 9, false).unwrap();
+        assert_eq!(again.entries.len(), 2);
+        assert_eq!(again.programs.len(), 2 + 4, "the three unowned programs left out");
+        assert!(owned_once(&again));
+        // without a donor the merge of the edited base is the base the entry was never in, but for the records only
+        // the taken-out entry's programs used (its shaders and its part name stay, as the hand edit left them)
+        let mut edited = built(&[(A, 2), (B, 3)], 70, &[]);
+        edited.entries.retain(|e| e.guid != gb.as_slice());
+        edited.groups.retain(|(g, _)| *g != gb.as_slice());
+        let mut m = Merger::new(edited, kind(), Vec::new(), false).unwrap();
+        let merged = m.finish().unwrap();
+        let again = crate::shaderdb::parse(&merged, 9, false).unwrap();
+        let clean = crate::shaderdb::parse(&clean, 9, false).unwrap();
+        assert_eq!(again.programs, clean.programs);
+        assert_eq!(again.keys, clean.keys);
+        assert_eq!(again.groups, clean.groups);
+    }
+
+    /// A donor whose entries' meshes have DICE-shaped part names (`<mesh>_lod<N>/<part>/<technique>`): B's mesh two
+    /// parts over two LODs, and a billboard-like entry no part name pairs.
+    fn donor_with_parts() -> ShaderDb<'static> {
+        let mut d = built(&[(B, 2), ("Objects/B/B_Mesh/Objects/B/Shaders/Glass", 1)], 81, &[]);
+        let lg: &'static [u8] = &d.layouts[0][..16];
+        d.parts = [
+            "Objects/B/B_Mesh_lod0/p0/Standard",
+            "Objects/B/B_Mesh_lod1/p0/Standard",
+            "Objects/Q/Q_Mesh_lod0/x/Standard",
+        ]
+        .iter()
+        .map(|n| Named {
+            name: Cow::Owned(n.as_bytes().to_vec()),
+            guid: lg,
+        })
+        .collect();
+        d
+    }
+
+    #[test]
+    fn an_entry_needed_by_name_brings_its_mesh_part_names() {
+        // SHDB-MRG-2, the road-sign crash (0x98BD6E): a need naming the entry itself took it and none of its mesh's
+        // part names before
+        let base = built(&[(A, 1)], 80, &[]);
+        let donor = donor_with_parts();
+        let need = vec![B.to_lowercase()];
+        let mut m = Merger::new(base, kind(), need, false).unwrap();
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        assert_eq!(m.report, ["d: 1 entries, 2 mesh-part names"]);
+        assert_eq!(m.partless_entries(), Vec::<String>::new());
+        let out = m.finish().unwrap();
+        let again = crate::shaderdb::parse(&out, 9, false).unwrap();
+        let names: Vec<String> = again.parts.iter().map(|p| latin(&p.name)).collect();
+        assert!(names.contains(&"Objects/B/B_Mesh_lod0/p0/Standard".to_owned()));
+        assert!(names.contains(&"Objects/B/B_Mesh_lod1/p0/Standard".to_owned()));
+        assert!(
+            !names.iter().any(|n| n.starts_with("Objects/Q/")),
+            "only the taken entry's mesh"
+        );
+        // a mesh need takes the same part names (and both entries)
+        let base = built(&[(A, 1)], 80, &[]);
+        let mut m = Merger::new(base, kind(), vec!["objects/b/b_mesh".into()], false).unwrap();
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        assert_eq!(m.report, ["d: 2 entries, 2 mesh-part names"]);
+    }
+
+    #[test]
+    fn entry_mesh_is_the_longest_part_mesh_the_name_begins_with() {
+        let meshes: HashSet<Vec<u8>> = [b"objects/b".to_vec(), b"objects/b/b_mesh".to_vec()]
+            .into_iter()
+            .collect();
+        assert_eq!(entry_mesh(B.as_bytes(), &meshes).unwrap(), b"objects/b/b_mesh");
+        assert_eq!(entry_mesh(b"Objects/Bb/X", &meshes), None, "whole segments only");
+        assert_eq!(entry_mesh(b"Objects/C/C_Mesh/S", &meshes), None);
+        assert_eq!(named_mesh(b"Objects/C/C_Mesh/Shaders/S").unwrap(), b"objects/c/c_mesh");
+        assert_eq!(
+            named_mesh(b"Objects/Vegetation/Fern/Billboard"),
+            None,
+            "no mesh segment"
+        );
+        assert_eq!(named_mesh(b"Mesh/A/B"), None, "not the first segment");
+        assert_eq!(named_mesh(b"A/B/C_mesh"), None, "not the last");
+    }
+
+    #[test]
+    fn finish_refuses_a_mesh_entry_its_donor_has_no_part_names_for() {
+        // a donor edited by hand (ONS_MP_002 / 005's installed house entries): its entry's mesh has no part name
+        let base = built(&[(A, 1)], 80, &[]);
+        let mut donor = donor_with_parts();
+        donor.parts.retain(|p| !p.name.starts_with(b"Objects/B/"));
+        let mut m = Merger::new(base, kind(), vec![B.to_lowercase()], false).unwrap();
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        assert_eq!(m.partless_entries(), [format!("{B} <- d")]);
+        assert!(m.finish().is_err());
+        // the part names given another way (add_part) make it whole
+        let base = built(&[(A, 1)], 80, &[]);
+        let lg = donor.layouts[0][..16].to_vec();
+        let mut m = Merger::new(base, kind(), vec![B.to_lowercase()], false).unwrap();
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        m.add_part(&Leak, "Objects/B/B_Mesh_lod0/p0/Standard", &lg, &donor, "d")
+            .unwrap();
+        assert_eq!(m.partless_entries(), Vec::<String>::new());
+        m.finish().unwrap();
+    }
+
+    #[test]
+    fn a_base_entry_left_without_part_names_gets_them_from_a_donor() {
+        // what the merge before SHDB-MRG-2 left in ONS_MP_002 / 004 / 005: a mesh entry, its mesh's part names not
+        let mut base = built(&[(A, 1), (B, 1)], 80, &[]);
+        base.parts.retain(|p| !p.name.starts_with(b"Objects/B/"));
+        let donor = donor_with_parts();
+        let mut m = Merger::new(base, kind(), Vec::new(), false).unwrap();
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        assert_eq!(m.report, ["d: 0 entries, 2 mesh-part names"]);
+        let again = m.finished().unwrap();
+        let ms: HashSet<Vec<u8>> = again.parts.iter().filter_map(|p| query::part_mesh(&p.name)).collect();
+        assert!(again.entries.iter().all(|e| entry_mesh(&e.name, &ms).is_some()));
+        // the billboard-like entries of a clean base are left as they are
+        let mut base = built(&[(A, 1), ("Objects/Q/Billboard/Shaders/Leaves", 1)], 80, &[]);
+        base.parts.retain(|p| !p.name.starts_with(b"Objects/Q/"));
+        let mut donor = donor_with_parts();
+        donor.parts.push(Named {
+            name: Cow::Borrowed(b"Objects/Q/Billboard_lod0/x/Standard"),
+            guid: donor.parts[0].guid,
+        });
+        let mut m = Merger::new(base, kind(), Vec::new(), false).unwrap();
+        m.add_donor(&donor, &kind(), "d").unwrap();
+        assert_eq!(m.report, ["d: 0 entries, 0 mesh-part names"]);
     }
 }

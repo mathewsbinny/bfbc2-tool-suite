@@ -589,12 +589,22 @@ REQUIRED = {'Entity.ReferenceObjectData': 'ReferencedObject'}
 # such class - its executable has no LandingGear string - and no gear input; DICE's prologue planes have a plain
 # PlayerEntryComponentData there). Applied before anything is left out.
 TYPE_AS = {'GameSharedResources.LandingGearEntryComponentData': 'GameSharedResources.PlayerEntryComponentData'}
-# BF1943 types BFBC2's executable has no class for (2026-10-31): dropped by port(drop_types=NOT_IN_BFBC2); with a
-# catalogue, drop_untemplated finds them (and any other) by the executable's type names
+# BF1943 types BFBC2's stock executable has no class for (2026-10-31): dropped by port(drop_types=NOT_IN_BFBC2);
+# with a catalogue, drop_untemplated finds them (and any other) by the executable's type names
 NOT_IN_BFBC2 = {'GameSharedResources.AirRaidEffectsData', 'GameSharedResources.TeamVehicleProjectileEntityData',
                 'GameSharedResources.CarHornComponentData', 'GameSharedResources.ScorePartComponentData',
                 # the planes' HUD tracker (their pilot seat's HudData): no such class in BFBC2 (2026-11-08)
                 'GameSharedResources.HudVehicleTrackerData'}
+# CV11a/CV11b: BF1943-only runtime classes registered into Frostbite 1.5's reflection table by opfor-host
+# (crates/opfor-host/src/airraid.rs); targeting OPFOR uses drop_types=NOT_IN_OPFOR so they stay intact.
+OPFOR_HOST_REGISTERED_BF1943_TYPES = {
+    'GameSharedResources.AirRaidEffectsData',
+    'GameSharedResources.TeamVehicleProjectileEntityData',
+    'GameSharedResources.ScorePartComponentData',
+    'GameSharedResources.CarHornComponentData',
+    'GameSharedResources.HudVehicleTrackerData',
+}
+NOT_IN_OPFOR = NOT_IN_BFBC2 - OPFOR_HOST_REGISTERED_BF1943_TYPES
 
 # Field values BF1943 writes otherwise than BFBC2. Input actions: BF1943 spells the EntryInputAction enum EIA... /
 # EIUndefined, BFBC2 Eia... / EiaUndefined - the engine resolves enums by name, so BF1943's spellings named nothing
@@ -644,7 +654,8 @@ TEMPLATE = object()                  # a STAND_INS value: the template's value f
 # Classes DICE keeps out of the weapon partitions it brought from BF1943 (their instances left out; what named them is
 # resolved like any reference): BF1943's embedded PersistentWeapon (DICE's live in persistence/weapons: 13 of 13)
 DICE_MOVED_CLASSES = {'GameSharedResources.PersistentWeapon'}
-# DICE's conventions for BF1943's weapons (the 109 weapon partitions both games ship; WW2_WEAPON_ANIM_AUDIT.md and
+# DICE's conventions for BF1943's weapons (the 109 weapon partitions both games ship; battlefield-opfor's
+# docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md and
 # the user's ruling 2026-11-09: ported weapons follow DICE's BFBC2 conventions). Applied by _conventions:
 #  UseAutoAiming       true -> false (7 of 7 firearms, the planes' guns too)
 #  Bullet Gravity      0 -> -9.81 on firearms (their shot faster than 100 m/s; 5 of 5; the knives keep 0)

@@ -13,11 +13,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:93"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:93"
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:602-620"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:602-620"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -34,11 +34,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:604-620"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:604-620"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1256-1258"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1442-1444"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -55,11 +55,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:841-845"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1030-1034"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1220-1228"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1405-1413"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -76,11 +76,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:222-223"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:222-223"
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:345-347"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:345-347"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -97,11 +97,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/WW2_THIRD_MODE.md:98-103"
+     "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:108-113"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1015-1021"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1207-1213"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -126,11 +126,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1034-1040"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1226-1232"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1372"
+     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1707"
     }
    ],
    "file": "spec/engine/levels.md",

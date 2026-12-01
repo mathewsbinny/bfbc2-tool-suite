@@ -5,7 +5,7 @@ cases(): the quick tier's, on BF1943-layout bundles built here (stored and gzip 
 names outside ASCII; no game data), read through the BF1943 tool suite's own bundle reader (fbrb1943.py, copied into
 the case folder from bf1943-tool-suite when it is on this PC; without it these cases are left out): the source index
 off (BF1943_SOURCE_INDEX=0), written on first use (the Python's pickle), and read when it is current.
-opfor_calls(opfor): the --game tier's: the real BF1943 source (Project Rising Sun's extracted dist\xenon) listed with
+opfor_calls(opfor): the --game tier's: the real BF1943 source (paths.bf1943_xenon: the extracted dist\xenon) listed with
 several filters, its index off (OPFOR imports bf1943import; it runs no command line of it).
 """
 from __future__ import annotations
@@ -24,11 +24,16 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import cli_o2_menu as menu  # noqa: E402
 
+import suite_paths  # noqa: E402
+
+suite_paths.use('core')
+from bfbc2core import paths  # noqa: E402
+
 Case = tuple[str, str, dict[str, Any], list[str], dict[str, str], bool]
 Call = tuple[str, str, list[str], dict[str, str], dict[str, str], bool]
 
 READER = r'C:\Programming\Projects\bf1943-tool-suite\bf1943-fbrb-tool\fbrb1943.py'
-XENON = r'C:\Programming\Projects\operation-rising-sun\work\extracted\dist\xenon'
+XENON = paths.bf1943_xenon(menu.SUITE, quiet=True)   # BF1943_XENON, else in the data root
 T0 = 1_700_000_000                       # the bundles' modification time (whole seconds: mtime_ns exact)
 
 

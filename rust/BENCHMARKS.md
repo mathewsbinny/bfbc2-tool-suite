@@ -1,4 +1,19 @@
-# Rust core: baseline timings
+# Measurements and proofs, round by round
+
+This file holds measurements and proofs only: timings, parity runs, oracle results and what a round left. It has
+one section per round, headed `## <round code>: <subject> (<date>, branch ...)`. Sections are in the order they were
+written, not sorted by date. A new round appends its section at the end and names it in its task's `benchmarks`
+field in `tasks/registry.toml`. The registry is the index of which round has which section, and `ROADMAP.md`'s Done
+list links each section from its round's line. The older sections are in `BENCHMARKS_ARCHIVE_1.md`; the spec
+cites that file by line, so edit it line-neutrally. Other records live elsewhere:
+- what a round changed for users: `CHANGELOG.md`;
+- its status and dates: the registry;
+- how it was done: its commit messages.
+
+A section does not repeat any of them. (The file was "Rust core: baseline timings" until round TK0: E0's first
+measurement, below, is still its opening section.)
+
+## E0: the DBX reader in Python and in Rust (2026-11-16)
 
 Milestone E0 (`bfbc2-map-editor/EDITOR_ARCHITECTURE.md` 3.8, "measured, not assumed"): the DBX reader in Python
 (`core/bfbc2core/dbx.py`) and in Rust (`rust/bc2-formats`), on the same files on the same machine.
@@ -6404,8 +6419,8 @@ DC0 builds a Ghidra database of `BFBC2Game.exe`: PC build 795745, 32-bit x86, 19
 - every function decompiled to pseudo-C;
 - an SQLite index and a lookup tool.
 
-**The database is EA-derived and private.** It is in `C:\Programming\Projects\bfbc2-decomp-private\` (or
-`BFBC2_DECOMP_DB`), outside every repo; `run_dc.py` refuses a folder inside a git checkout. Only `tools/decomp/` is
+**The database is EA-derived and private.** It is in `C:\Programming\Projects\bfbc2-decomp-private\` (since round DOC1
+`C:\Programming\Projects\battlefield-decomp-work\bfbc2-decomp\`, the private repository; or `BFBC2_DECOMP_DB`), outside every public repo; `run_dc.py` refuses a folder inside a git checkout. Only `tools/decomp/` is
 committed: the scripts, generators and lookup, with no decompiled code, strings or Ghidra output. Use is documented
 in `tools/decomp/README.md`; how rules cite it is in `spec/README.md`, "The decompiled database".
 
@@ -6449,7 +6464,7 @@ in `tools/decomp/README.md`; how rules cite it is in `spec/README.md`, "The deco
   | Source | Citations |
   |---|---|
   | the spec's markdown, each with its rule id | 5,057 |
-  | OPFOR's `research\BFBC2_DECOMP_RESEARCH.md` | 176 |
+  | OPFOR's `research\BFBC2_DECOMP_RESEARCH.md` (private research notes) | 176 |
   | the hook tables (OPFOR's `src\dll\bc2.h`, battlefield-opfor's `bc2_795745` constants) | 53 |
   | the crash reader's `symbols_795745.txt` | 44 |
   | OPFOR's old `research\ghidra_project` | 3 |
@@ -6746,98 +6761,751 @@ side wrote to `game\`; OPFOR's `game\` was only read through junctions.
 - **Unproven until a playtest**: nothing new in game - the bundles are the Python's byte for byte, so the levels play
   as they did with the Python stages.
 
-## OR16: the suite's remaining Python, first part - NavKit's parity measures in Rust (2026-11-27, branch `or16`)
+## OR15: OPFOR in Rust, the leftovers part two - one install ledger, the WW2 install's stages, the ports as rebuild steps, IN1 (2026-11-27, branch `or15`, with Project OPFOR's `or15`)
 
-The brief: port the suite's live (17 files, 5,089 lines) and partly (19 files, 13,587 lines) Python, by value, each
-proven against its Python twin, leaving OPFOR's files (OR13, OR15), the tests ("Tests in Rust") and other rounds'
-work alone. Version 0.39.0 (no OPFOR change, so no `SUITE_REQUIRES` move). Nothing was written to OPFOR's `game\`;
-the game never launched. The only files written in OPFOR's `work\` were the proof's saved runs
-(`work\navkit\parity\or16_rs.json`, removed afterwards).
+The ROADMAP's OR15 row: one install ledger instead of three (audit AU5-ARC-3), the WW2 install's own copy of the
+stage operations moved onto `bc2_install::stages`, the install plan's porting as a rebuild step (XDEP-STEP-5), the
+rebuild graph's step times re-derived on an idle PC, and the parts of IN1 that belong with the ledger. Version
+0.37.0 (renumbered at merge: OR15 landed before OR13); Project OPFOR's `SUITE_REQUIRES` ('0.37.0', '0.38.0').
 
-### The survey
+### The one ledger: the design
 
-| File | Lines | Status | Owner / why not here | Value |
-|---|---:|---|---|---|
-| `bfbc2-auto-navkit/tools/navparity.py` | 427 | partly | unowned (NK5 done) | **high**: every NavKit regression (15 levels), the harness, the offline sampler's comparisons; 17 suite modules import it - **ported here** |
-| `bfbc2-auto-navkit/tools/navregress.py` | 323 | live | unowned (NK5 done) | high (the regression run; builds are Rust, the run and its inputs Python); needs hours of builds to prove - OR16-rest |
-| `bfbc2-automated-map-and-bot-test-harness/` `harness.py`, `testharness/{classify, levelchecks, levelinfo, checks}.py` | 1,377 | live / partly | PR1b-2 (done), Tests in Rust for the tests | medium (the harness's run: NumPy draws, NavKit builds) - OR16-rest |
-| `bfbc2-auto-navkit/tools/navsample.py` (flood / compare, the info / compare command line) | 278 | partly | NK4 done | low (diagnostics) - OR16-rest |
-| `bfbc2-auto-navkit/tools/detailed.py` (`--score`, `build_inputs` calls) | 105 | partly | NK5 done | low - OR16-rest |
-| `bfbc2-auto-navkit/tools/navboundary.py`, `navwater.py` | 510 | live | proposed NKG1 (done) | low (diagnostics only tests call) - OR16-rest |
-| `bfbc2-auto-navkit/tools/navwater_mesh.py`, `navvehicle.py` (flood, seeds), `navsample_offline.py` (research drivers) | 2,800 | live / partly | A3, NKS-deep C-rest (prototypes and research) | low until A3 - left to those rounds |
-| `bfbc2-auto-navkit/navkit.py`, `tools/navwalk.py`, `tools/sample_all.py` | 1,753 | partly / live | the in-game sample starts the game (Python by rule); the GUI and tests call the rest | - |
-| `bfbc2-auto-navkit/tools/hpdview.py` | 95 | live | PR1c (delete) | - |
-| `bfbc2-bf1943-import/{bf1943import, dbxcatalogue, meshport, dbxparitylib}.py` | 1,639 | partly / live | OPFOR in Rust stage 2 / 4 (their callers are OPFOR's WW2 modules, OR15) | `dbxparitylib.instances` (OPFOR's qa_checks): small - OR16-rest, with OR15 |
-| `bfbc2-console-convert/{audio, texqa}.py` | 1,817 | partly | PY1 (their leftovers are the writers' references and PIL sheets) | low |
-| `bfbc2-shader-tools/{pcbuild, xdiff, xenos_exec, renderqa, shaderdb}.py` | 5,432 | live / partly | OR15's recorded exceptions (d3dcompiler, shaderview.exe windows), xenos_exec kept Python by measurement (E3f) | - |
-| `bfbc2-anim-tools/granny.py`, `bfbc2-model-tools/shapes.py` | 1,294 | partly | PY1 (the `*_reference` twins) | - |
-| `suite_paths.py`, `core/bfbc2core/{__init__, envvars, native}.py` | 824 | live | the last Python / Tests in Rust | - |
+Until OR15 three programs read and wrote `<game>\opfor\ledger`: Project OPFOR's `opforcore\ledger.py` (1,630
+lines, every slot kind, OPFOR's stages through `stages.py`), the suite's `bfbc2core\gameledger.py` (913 lines, the
+"twin" of the Rust, whole files: NavKit, stock-MP, texqa) and `bc2_gamefs::ledger` (whole files and OPFOR's stage
+operations since OR1 / OR6 / MM1). **All three wrote the same format, `opfor-ledger/1`**: one record per owner,
+blobs by sha256, the lock, the journal. So the one ledger is one *implementation* of that format, not a new format:
+
+- `bc2_gamefs::ledger` is the implementation. `ledger_check.rs` adds what only OPFOR's Python had: `validate` (the
+  union of `Record.from_json`'s, `Contribution.from_json`'s and the Rust's rules), `scan` (every record, the damaged
+  ones reported, none left out), `status_entries` (OPFOR's states, `kept` for a slot kind), `check` (the records, the
+  blobs every revert needs, the journal, the lock), `forget` (a damaged record too) and `forget_under`. The lock now
+  records the host as OPFOR's did.
+- `bc2_install::ledgerapi::call(game, root, op, args, datas)` is the one entry for Python: the ledger's own
+  operations (`ledger_*`) and OPFOR's stage operations (on `bc2_install::stages`, which gained the rest of
+  `opforcore.stages`: `resume`, `owners`, `is_top`, `before`, `original`, `before_path`, `restated`,
+  `install_with`, `check_revert`, `restate`, `forget`, `forget_under`, `status`, `game_of`) and the one-time
+  migration (`bc2_install::mods::migrate`), answered as JSON; `bc2_native.ledger_call` binds it.
+- `bfbc2core.gameledger` (221 lines) and OPFOR's `stages.py` / `migrate.py` are clients with their old APIs; OPFOR's
+  `ledger.py` and its four test files were deleted, `addons.register` gives the registration file to
+  `Stages.install`, `rebuildlock` and `console_common` take `pid_alive` / `retry` from elsewhere.
+
+**Migration of the ledgers on users' disks.** Nothing on disk is converted: every record any of the three wrote is
+read by the one implementation (`validate` holds the strictest rule of each). What a user's ledger can hold:
+
+| Writer | What it wrote | With the one ledger |
+|---|---|---|
+| OPFOR's stages (`Stages.install`), the import scripts, the migration | `file` contributions, `derived`, `restated`, `migrated` | read, revert, restate, forget (the old code's installs in `test_old_ledgers.py`) |
+| `bfbc2core.gameledger` (NavKit, stock-MP) | `file` contributions, independent | read, revert, splice (`test_gameledger.py::old_disks`) |
+| `bc2_gamefs::ledger` (WW2, map export, mods, NavKit / stock-MP in Rust) | `file` contributions | unchanged |
+| OPFOR's `ledger.py` transactions | the slot kinds (`mft_block`, `manifest_line`, `ini`, `bundle_entry`, `bundle_format`, `tree`) | read and kept byte for byte; a revert of the owner refused in words; `forget` drops them (XINST-LED-1) |
+
+The slot kinds were only ever written by OPFOR's own tests: the transaction API had no caller when it landed
+(OPFOR 29a8967, "no callers yet") and every later caller is `stages.py`'s whole-file install. Taking one out would
+need OPFOR's slot texts and its FbrbTool-exact bundle writer in Rust for records no install made, so they are kept,
+refused and forgotten instead.
 
 ### What moved
 
-| Python | Lines | now |
-|---|---:|---|
-| `navparity.run_level`'s measures: `navdiff.diff`'s totals, `navdf.compare_sectors`' figures, `navcompare.compare` (`ordercheck.order_points`, `PathData` with clip and drop, `on_area`, `nearest_group`, `main_network`, the pairwise check), `stale_nodes`, `islands`, `ladder_ground` (`navdata.load`, `compare_cells`), `runtime_components` / `_tarjan` / `runtime_islands`, the row in its key order | ~330 of the module, plus the glue of 6 others | `bc2_navbuild::navparity::level_row` (and `order_points`), bound as `bc2_native.navkit_parity_row`; `run_level` calls it and keeps the Python as the reference where the core refuses a file |
-| `navparity.py run` (targets, the row's first keys, the log line, the saved run, the table) | ~40 | `bfbc2.exe navparity run` (`bc2-cli navtools::navparity::run_levels`): no Python unless the core refuses a level |
-| the editor's `navdata::load` / `compare_cells` (the Rust port of `navdata.py`) | 500 Rust | moved to `bc2_navbuild::navdata` (`build` on a parsed file); the editor's `load` wraps it with its old error texts |
+| Before | Now |
+|---|---|
+| `opforcore\ledger.py` (1,630 lines) | deleted; `bc2_gamefs::ledger` (+ `ledger_check.rs`) |
+| `opforcore\stages.py` (496 lines of its own ledger logic) | a client (354 lines, mostly the API's docstrings) of `bc2_install::stages` |
+| `opforcore\migrate.py` (308 lines) | a client (81 lines) of `bc2_install::mods::migrate` |
+| `bfbc2core\gameledger.py` (913 lines, the twin) | a client (221 lines) of `bc2_gamefs::ledger` |
+| `bc2_install::run`'s `ready`, `install_files`, `check_install`, the restate and the revert's checks | `bc2_install::stages` (`Stages::ready`, `install`, `check_install`, `restate`, `require_revert`, `revert`) |
+| the install plan's porting (`wake_install.py --plan` only) | also the rebuild steps `wake_install.py --ports` and `ww2_level_install.py <lv> --ports-only` |
 
-`navparity.py` becomes a twin (PYTHON_STATUS.md): live 17, partly 18 (13,160 lines), twin 58.
+### Ledger tests
 
-**How the row matches.** Each value is computed as the Python computes it: the same float expressions in the same
-order (`100.0 * a / b` against `a / b * 100`), Python's `round(x, n)`, `x ** 2` (`pymath::sq`), the stale test's
-float32 arithmetic (NumPy 2 / NEP 50: the Python float meets the float32 sample heights as float32), the first of
-equal nearest candidates in the reference's cell-loop order, `np.argmin`'s first minimum in `nearest_group` (searched
-in the 15 m cells around the point: only a node within 15 m can be the answer). Where the Python would raise or fold
-(an edge out of range, a value that is not finite, a mesh the core does not read, two sectors with one id), the core
-refuses and the Python runs.
+- `bc2_gamefs`: `ledger::check::tests::every_reader_rule_is_kept` (each of the readers' rules refuses its case in
+  words), the existing 14 hazard tests unchanged; `bc2_install` (65 + 16 install tests, all features) unchanged.
+- `core\tests\test_gameledger.py` (the suite's quick tier, 32 checks): the twin's DS-1 / order / derived / redo
+  checks through the client; a real kill at every write step; legacy markers; **the retired twin from git history
+  (`1e92f152`)** installs three owners on a scratch copy - the one ledger reads them (buried / ok), finds them
+  healthy, leaves its records byte for byte through another owner's commit and reverts every install in any order
+  to the start byte for byte; the twin killed at each of its 4 write steps, the one ledger rolls its journal back;
+  four damaged records (not JSON, an old format, an unknown kind, a prior without its blob) refused in words naming
+  the file and `gameledger forget`, nothing written, shown `corrupt`, forgotten, the healthy owner reverts; a missing
+  blob named by the check, its revert refused; a slot kind kept, refused, forgotten; the Rust command lines' DS-1
+  and kills; `bfbc2 doctor`, `bfbc2 settings`, `gameledger check` / `forget`, `project share`.
+- OPFOR `opforcore\tests\test_old_ledgers.py`: **OPFOR's retired `opforcore` from git history (`f3a70ec`)** makes
+  derived stages on one bundle, NavKit's and stock-MP's independent layers, a restate and slot contributions (an ini
+  key, a tree) in a scratch game; `stages.py` on the one ledger reads them (`buried` / `ok` / `kept`, the restate's
+  why), keeps the records byte for byte through a new owner's commit, refuses the derived base's revert, splices
+  NavKit, reverts every whole-file install to the start byte for byte, refuses the slot owner's revert in words and
+  forgets it without touching a file; the old code killed at each rename of a further commit is rolled back.
+- OPFOR's `test_stages.py`, `test_migrate.py` and `test_df2_installs.py`: kills at every write step through
+  `BC2_LEDGER_CRASH_AT` / `BC2_MODS_CRASH_AT` (the in-process fault injection into `ledger.py`'s writers went with
+  it; a failed write rolled back in the same run is the Rust's `an_interruption_at_every_write_step`).
+
+### IN1, as far as it belongs with the ledger
+
+- **`bfbc2 doctor`**: the version and source fingerprint, the editor binaries beside it, the settings file, OPFOR
+  when found, the game folder and where it came from (given / the setting / OPFOR's), the game's executable
+  fingerprint (sha256, size), the game's folders, whether it runs, the ledger's owners and check, and the fix for each
+  problem; exit 1 when there is one. Anonymised by `bc2_gamefs::privacy` (the profile folder `%USERPROFILE%`, the PC
+  and user names replaced, whole words only).
+- **The game-folder setting**: `bfbc2 settings game-folder <folder> | --clear` (`bc2_gamefs::settings`,
+  `%APPDATA%\bfbc2-tool-suite\settings.json`, `BFBC2_SETTINGS`); a folder that is not a game copy is refused, a
+  damaged file is never overwritten unasked.
+- **The level installer with no Python and no OPFOR**: `bfbc2 install mapedit` takes `--game` from the setting; for a
+  game copy that is not OPFOR's `<opfor>\game` the shared patches are built in
+  `%LOCALAPPDATA%\bfbc2-tool-suite\work\mapedit`. The editor's Install writes into the setting's folder when set.
+- **Portable, anonymised sharing**: `bfbc2 project share <project> <empty folder>` (`bc2_levelwrite::share`): the
+  edits' authors numbered, absolute paths cut to file names, names replaced, kept files and stroke tiles copied,
+  the autosave and lock left out; the copy checked by `privacy::leaks` and loaded back as a project before it counts.
+
+Left of IN1: the one-button bug-report bundle (the doctor plus the crash reading and logs), the editor's Help >
+Diagnostics (the editor's UI round), the small "install this project" tool for players, the old export stages
+pruned, per-level slots for the map export's shared patch (MM1-rest).
+
+### Stays Python by decision
+
+`rust/python_status.py`'s `EXCEPTIONS` (checked against the table; PYTHON_STATUS.md "Stays Python by decision"):
+the HLSL compiles (`pcbuild.py`, Microsoft's d3dcompiler_47), the preview tools that launch shaderview
+(`renderqa.py`, `xdiff.py`, OPFOR's `wake_preview.py` / `weapon_preview.py`), testrun's game launch
+(`testrun.py`) and `playtest.py`.
+
+### The WW2 rebuild proof (the coordinator's slot, 2026-11-28)
+
+OPFOR's main checkout detached at `or15` (20daea2), the suite the `or15` worktree (`OPFOR_TOOLKIT`), BF1943's data
+re-extracted by the coordinator to `operation-rising-sun\work\extracted` (`BF1943_XENON`, `BF1943_SUITE_FBRB` set: the
+worktree's siblings are not there); `scratchpad\or15\ww2_check_or15.ps1`:
+
+| Check | Result |
+|---|---|
+| `rebuild_all.py`: 59 steps (55 + the four ports steps) | all 59 ran, 13.1 min; at most 4 at once, peaks adding up to 5.5 GB |
+| the rebuild oracle (`compare_oracle.py`) | **7,945 of 7,945 identical** |
+| `wake_install.py --plan`, the install oracle (`compare_oracle.py --install`) | **21,149 of 21,149 identical** (the ports the steps wrote, the plan's staging) |
+| `qa_checks.py` (8 checks, `rebuild_all --qa` after the plan) | **8 of 8 ok** (the run's own QA, before the plan, failed shaders / emitters: the staging was empty, below) |
+| `game\` (1,582 files, sha256) | unchanged |
+
+So the ports step before `wake_translate` reads nothing a later step writes that changes its output: the ports are
+the plan's byte for byte and every rebuilt file is the oracle's (XDEP-STEP-5's open proof).
+
+**The emptied staging.** The slot before (the BF1943 data missing) ran `wake_install.py --plan`, whose `build()`
+removed `work\ww2\install` and then stopped on the missing source: Wake's staging (6,081 files) was gone until this
+run's plan made it again (the install oracle above). `build()` now reads its inputs first (OPFOR 7dd59c5); OPFOR
+main still has the old order until the merge.
+
+**Step times** (`rebuild_all --graph --write`, `rebuild_graph.json` re-derived from this run's records): **measured on
+a loaded PC**, not an idle one - the other rounds held their builds, but the editors, language servers and agents
+ran (about 9.3 GB in use at the start). The ports steps: `wake_install.py --ports` 24.8 s, peak 609 MB (after
+`grime.py --apply` and `material_grid.py`); each level's `--ports-only` 18 - 21 s, about 610 MB. The sum of all step
+times 1,202 s; 13.1 min wall.
+
+## DOC1: Project OPFOR BFBC2's documents superseded, its private research moved (2026-11-27)
+
+No Rust changed; this section records the checks.
+
+**Verification of the moved documents.** Each of the 65 `moved` / `merged into an article` rows of battlefield-opfor's
+`docs/research/opfor/MIGRATION.md` was compared with its original on OPFOR main (f3a70ec, the commit KB0 took):
+the text line by line after normalising links, code spans and paths. Of the 61 moved files (CREDITS.md and
+README.md aside), 41 were identical apart from the origin line; 20 differed only in KB0's documented rewrites (image
+embeds and links into OPFOR's untracked `work\` as code spans, absolute paths as placeholders, two recorded wording
+edits, two added blank lines) - and six of those, whose originals are Windows-1252, in 18 characters (em dashes,
+multiplication and en-dash signs) that KB0's move had turned into U+FFFD: restored from the originals in
+battlefield-opfor's doc1 branch. The two merged rows were checked for their facts:
+`README_UNLOCKS.md` is in `docs/PROMO_UNLOCKS.md` (codes, the offline redemption, the scope), `research/README.md`'s
+index is `docs/research/opfor/README.md` and its private workspace section went to the private repository with the
+files it documents. 62 originals deleted (`CREDITS.md` kept for the shipped WW2 attribution, `README.md` rewritten).
+
+**The private research.** 267 files (research/notes 256, Probe.java, probe.ps1, the eight left-out documents and
+research/README.md) copied from OPFOR main c3ffc8f into the private repository's `opfor-research/`: all 267 git blob
+ids equal OPFOR's. 266 left OPFOR; `DEVELOPMENT_NOTES.md` stays there until the OR13 branch, which edits it, merges.
+
+**Citations.** 127 `opfor:` citations of moved documents became `bfo:docs/...`; their line ranges were remapped
+through a line alignment of original and KB copy, and each cited range was checked to hold the same normalised text
+(one whole-file citation, HAVOK_AABB_W 1-60 -> 1-62, grew by the origin line). 120 citations of the private files
+became `private:opfor-research/...` with the same lines. `trace.py --check`: 1,675 rules pass with the private
+repository present (every `private:` range checked) and with `BFBC2_DECOMP_DB` pointed at an empty folder (`note
+120 private: citation(s) not checked`); `--emit` writes the same shards either way.
+
+**Left as they were.** Help texts pinned by the CLI goldens keep bare document names (stockmp's `STOCK_MP_AI_PLAN.md`,
+aptcheck / aptgraft / aptrefs / apt.py's `DEVELOPMENT_NOTES`): the names still find the documents, in the KB or the
+private repository. Historical CHANGELOG / BENCHMARKS rows keep their paths, marked with the new place where useful.
+
+## OR13: OPFOR in Rust - the rest of the Onslaught console port (2026-11-27, branch `or13`, with Project OPFOR's `or13`)
+
+The plan's last round ("OR9", "The plan"): stage 14 `console_icons`, `console_shader_audit`, the Napisal-level fixes
+(`apply_ai_template`, `apply_combat_squads`, `apply_sector_offsets`), `console_port.py`'s driver and
+`console_common`'s leftovers (about 1,730 lines of OPFOR Python); and ONS4-S7, ONS_MP_004's stage 7 merge that OR10
+left open. Version 0.38.0 (OPFOR's `SUITE_REQUIRES` 0.38.0 to below 0.39.0; OR15 merged first with 0.37.0). Nothing was written to OPFOR's `game\`;
+the game never launched.
+
+### ONS4-S7: why ONS_MP_004's Dx9 merge refused, and the fix
+
+OR10 found both sides refusing ONS_MP_004's Dx9 merge ("the merged file does not read back consistently: 32 programs
+in no entry group") and suspected OR3a's self-clone accident. It was neither the merger's merge nor the clone:
+
+- The stage's input in OR10's proof is the legacy marker `level-00.fbrb.opfor-soldiers-orig` (2026-10-30 03:16). Its
+  `Levels/ONS_MP_004/Shaders/Dx9_Single.res` **already** fails the read-back check (`bfbc2 shaderdb roundtrip`: 1,901
+  entries, 24,011 programs, "32 programs in no entry group"). The merger only carried them through.
+- The markers before it tell the story: `.opfor-deps-orig` (10-30 02:10) has 1,904 entries and 24,011 programs and is
+  consistent; `.opfor-soldiers-orig` an hour later has 1,901 entries and the same 24,011 programs. The three entries
+  gone are `Objects/Objects/RoadSigns/SpeedSign_40/SpeedSign_40_Mesh/...RoadSign_Concrete / _Metal / _Signs`, taken
+  out by hand after the 0x98BD6E crash of 2026-10-30 (OPFOR 679024b: "the level loads with the entries left out"),
+  their groups with them and their 10 + 12 + 10 programs left: each of the 32 orphans' keys names one of those three
+  entries.
+- That file is byte for byte the clean `.opfor-shaders-orig` base (2026-11-13: 23,979 programs, consistent) plus those
+  32 programs and keys: every other section identical, the groups the same once renumbered.
+
+**The fix** (spec SHDB-MRG-1): a program no entry group owns is never drawn (the engine reaches programs through their
+entry's group) and no DICE database has one, so the merger's `finish` leaves the base's unowned programs out
+(`Merger::unowned_base_programs`; its shaders and tables stay, as the hand edit left them) and the report says how
+many. `shaderdb.py merge` (the Python command over the same merger) prints the same line
+(`ShaderMerger.unowned_base_programs`).
+
+**Evidence against DICE's and the user's data:**
+
+| Base | Merged with the nine donors | Result |
+|---|---|---|
+| `.opfor-soldiers-orig` (hand-edited, 24,011 programs) | before the fix | refused: 32 programs in no entry group |
+| `.opfor-soldiers-orig` | after the fix | 20,538,511 bytes, consistent; **identical** to the user's installed `Dx9_Single.res` (merged 2026-11-13 by the Python merger) |
+| `.opfor-shaders-orig` (clean, 23,979 programs) | after the fix | the same bytes (no program left out) |
+
+The fix cannot change a merge whose base has no unowned program, so it cannot change the WW2 rebuild's databases
+unless such a base exists there. Before it, such programs went through every merge (the old `finish` kept every base
+program), so a WW2 base with one would leave one in its output: `bfbc2 shaderdb roundtrip --levels` over the game
+copy's 828 Dx9 / Dx10 / Dx11 databases (the WW2 levels, the console ports, Napisal's, every stock level) finds none.
+The WW2 rebuild against the oracle (OPFOR's main checkout on its branch `or13`, merged with main; `OPFOR_TOOLKIT` a
+folder of junctions, `bfbc2-tool-suite` to this worktree merged with main and its module built from it;
+`rebuild_all.py --jobs 2 --memory-gb 4`, both build slots): all 59 steps in 11.5 min, `compare_oracle` **7,945 of
+7,945 identical** (differ 0, missing 0, extra 0), `qa_checks.py` 8 of 8; `wake_install.py --plan` then
+`compare_oracle --install` **21,149 of 21,149 identical**; the game copy's 1,582 files unchanged (path, size, time and
+sha256 before and after). Every merge of the rebuild and the install plan gives the bytes it gave before the fix.
+
+### What moved
+
+| OPFOR Python (until OR13) | Lines | now | Lines left |
+|---|---|---|---|
+| `console_icons.build` / `apply` / `names` / `coverage` / `staged_movies` (and `type95_icon.atlas_place` / `meta_with` / `silhouette` as it used them) | 403 | `bc2_install::onslaught::icons` (`bc2_native.onsport_icons`, `onsport_icons_coverage`, `onsport_icons_staged`) | 137 (command line, the ledger, the gate's verdict, scratch) |
+| `console_shader_audit` (every function) | 509 | `bc2_install::onslaught::audit` (`onsport_audit`) | 56 (command line) |
+| `apply_sector_offsets.offsets` / `reference` / `build` / `present` and the bundle edit | 267 | `bc2_install::onslaught::sectoroff` (`onsport_sectoroff_*`) | 129 (command line, the ledger, scratch) |
+| `apply_ai_template.decide` / `sources` / `edit` / `check` / `pack_parts` and the bundle edit | 340 | `bc2_install::onslaught::napisal` (`onsport_aitemplate_*`) | 151 |
+| `apply_combat_squads.plan` / `edit` / `check` and the bundle edit | 215 | `bc2_install::onslaught::squads` (`onsport_squads_*`) | 99 |
+| `console_port.main`'s plan (the stages, their command lines, the reverts, the earlier registration) | 113 | `bc2_install::onslaught::driver` (`onsport_driver_plan`, `onsport_driver_blocks`) | 86 (the ledger's calls, the backup check, the runs) |
+| `console_common`'s leftovers: `linux_level`, `suite_fbrb`, `suite_dbx`, `copy_atomic`, `xml_of`, `find`, `tree_info`, `need`, `sha_bytes`, the XML patterns | 71 | gone (nothing calls them; the stages' own copies are `onslaught::port`'s) | - |
+
+What stays Python: the command lines, the install ledger's calls (`opforcore.stages`, until OR15's one ledger),
+`drop_scratch` and `console_input.role_inputs` / `seat_edits` (thin wrappers over OR11's bindings, which the
+retired audit's twin reads).
+
+### Decided
+
+- **The icon's review picture** (`work\console_icons\preview\MRKV.png`) keeps the Python's pixels but is the `png`
+  crate's encoding, not Pillow's zlib stream: nothing reads it back (XCONS-ONS-14).
+- **The audit's placed-part lines** named the database twice (`DxDx9`, the f-string's `Dx{dx}` with `dx = 'Dx9'`);
+  they say `Dx9` (XCONS-ONS-15). The proof compares the Python's lines with that one substitution.
+- **A sector-offset or squad position that does not parse** refuses with the Python's words (`ValueError` /
+  `IndexError` texts); `Counter.most_common` and `min` keep the first of equal values, as Python's.
 
 ### Proof
 
-`rust\parity_navparity_rows.py regression_last or16_rs` on the 15 levels and candidates of OPFOR's saved
-`regression_last` run (NavKit's builds of 2026-11-27 in `work\navkit\regress`): each level's row from the core against
-the Python measures in the same process, and the rows `bfbc2.exe navparity run or16_rs <the 15 level=file pairs>`
-saved (`BFBC2_CLI_TRACE`: `navparity rust`):
+Parity scripts in the round's scratchpad (`or13\fixes_parity.py`, `stage_parity.py`, `stages57.py`,
+`driver_parity.py`): one scratch OPFOR root per run at the same path (`C:\Programming\Projects\_rounds\or13\s\<tag>`),
+the Python twins (OPFOR f3a70ec's scripts, loaded by path with their own `console_common`) first, their files
+recorded as digests and the tree deleted, then the wrappers on the Rust at the same path (disk: one tree at a time).
+`game\` is junctions into OPFOR main's `game\` (read only) with the levels the run writes as real copies.
 
-| Level | Python (s) | Rust (s) | Row | bfbc2.exe's row |
-|---|---:|---:|---|---|
-| sp_01 | 11.22 | 4.80 | identical | identical |
-| sp_02 | 7.26 | 3.85 | identical | identical |
-| sp_03 | 16.19 | 5.43 | identical | identical |
-| sp_04 | 12.65 | 6.86 | identical | identical |
-| sp_003_b | 15.32 | 5.42 | identical | identical |
-| sp_004_b | 2.75 | 1.13 | identical | identical |
-| sp_005 | 16.17 | 6.13 | identical | identical |
-| sp_005_b | 25.95 | 15.05 | identical | identical |
-| sp_006 | 22.87 | 11.73 | identical | identical |
-| sp_007 | 13.49 | 5.08 | identical | identical |
-| sp_008 | 3.78 | 1.41 | identical | identical |
-| sp_008_b | 2.03 | 0.73 | identical | identical |
-| sp_009 | 0.27 | 0.11 | identical | identical |
-| ons_mp_002 | 2.99 | 1.42 | identical | identical |
-| ons_mp_004 | 2.37 | 1.02 | identical | identical |
-| **15 levels** | **155.3** | **70.2** | **15 identical** | **15 identical** |
+**The Napisal-level fixes** (Napisal's ONS_MP_002 / 004 / 005GR from the user's backup `work\backups\napisal_ons_
+2026-10-29`, each level's Dist and Package `level-00.fbrb` its `.opfor-sectoroff-orig`, Napisal's own; his
+`package.mft` and path data; the user's console `ONS_MP_002.dbx`): the sector offsets, then the AI template (ONS_MP_008,
+a console port, takes its "skip"), then the squads, in the order `import_onslaught.bat` runs them, each level's
+scratch recorded and deleted before the next: **73,106 of 73,106 work and game files identical**, every printed line
+the same. Beyond the Python: ONS_MP_004's and ONS_MP_005GR's Dist and Package bundles after the two fixes are byte for
+byte the user's October install (the backup's `level-00.fbrb`).
 
-Times on a PC shared with two other rounds' builds (a first run, less loaded: Python 105.1 s, Rust 45.3 s); the
-whole `bfbc2.exe navparity run` of the 15 levels took 47 - 53 s, its table the Python's. An earlier Rust row searched
-`nearest_group` over every node (as NumPy does); the 15 m cells changed no row.
+Damaged inputs (6): the Package bundle cut to half and one byte changed (sector offsets: FbrbTool's refusal), cut to
+99.5 % (the AI template), ONS_MP_004's path data missing, the console level file missing (the squads), `package.mft`
+without ONS_MP_004's block (the AI template): **6 of 6 end alike**, the same files written; the printed refusals
+differ only in a failing tool's "details:" line (the day's log under the Python, "(no log file)" under the Rust, as
+OR9 - OR12) and a missing file's exception name and OS words (`FileNotFoundError` against `OSError`).
 
-Checks: clippy `--all-targets -D warnings` on bc2-navbuild, bc2-py, bc2-cli and bc2-editor and on each bc2-cli tool
-group alone; cargo fmt; the crates' tests (bc2-navbuild's new `navparity` tests: Tarjan's numbering, `order_points`'
-patrol chain and duplicates, the refused Transform, `near_pairs`' first of equals); the editor's `nav_parity` tests on
-the moved reader; ruff and mypy on the changed Python; the quick tier; `spec/trace.py --check`.
+**Stage 14, the audit and the gate** (`stage_parity.py`: the level's installed bundles, stage 14's inputs after stage
+13; `work\` hard links of `build_<lv>\pc` and `console_shaders\shared`; the bundles' times kept, as `pc_pairs.txt`'s
+stamp holds them):
 
-### What is left (OR16-rest)
+| Level | Steps | Files compared (work and game) | Written or changed | Identical | Python / Rust |
+|---|---|---|---|---|---|
+| ONS_MP_002 | `--plan`, `--apply`, the audit, `--check-all` | 85,182 | 111 | **85,182** | 40 s / 76 s |
+| ONS_MP_004 | the audit, `--check-all` | 85,719 | 6 | **85,719** | 38 s / 44 s |
+| ONS_MP_005 | the audit, `--check-all` | 86,240 | 6 | **86,240** | 42 s / 39 s |
+| ONS_MP_008 | the audit, `--check-all` | 90,860 | 6 | **90,860** | 43 s / 36 s |
 
-1. **`navregress.py`'s run in Rust** (`bfbc2.exe navregress`): the build inputs (`inputs`, the bounds, `detailed_of`,
-   `ladders_of` - mostly `bc2_navbuild::inputs` already, from NK6's level driver), `build_level` on
-   `bc2_navbuild::build`, the progress estimates and `compare`; its measures are now `level_row`. Proof: two levels'
-   builds (sp_009, sp_004_b) byte for byte and their log lines, then one full regression when a slot allows (hours).
-2. **The harness's run** (`harness.py run`, `testharness/{levelinfo, classify, levelchecks, checks}.py`): the level
-   reading (points, AI layer, load set: much of it in `bc2_harness` and the editor's `AiLayer`), the infantry-point
-   classification, the AI-readiness checks, the NumPy draws; proof on the saved harness runs.
-3. **`dbxparitylib.instances`** as a binding of `bc2-cli bf1943 dbxparity`'s flattening (moved into a library crate),
-   with OR15 (its caller is OPFOR's WW2 `qa_checks`).
-4. **The diagnostics** `navsample.py` flood / compare, `detailed.py --score`, `navboundary.py`, `navwater.py`: small,
-   run by hand; port or retire with PY1.
-5. **Speed**: the Rust row still takes 1 - 15 s on the large levels; reading the 90 MB sample file and the two
-   `navdata` builds are the likely costs (not profiled this round).
+Every printed line the same but the decided prefix (`DxDx9` / `Dx-`): ONS_MP_002's two movies (the Mark V's image 486,
+WeaponIcon frame, atlas box `[0.0, 0.1523, 0.9072, 0.9424]`, 12 vehicle Names labelled), the audits (ONS_MP_002, 004
+and 005 without a gap; ONS_MP_008 with 10 vehicle and 2 placed-object part gaps, mesh sets the reader does not read,
+alike), the gate (0 multiplayer levels with a skull) over every registered level. The first ONS_MP_002 run differed in
+`pc_pairs.txt` alone: its stamp holds the level bundles' times, and the parity script had copied the level's bundles
+without them for each side; with the times kept the files are identical.
+Damaged inputs (5, ONS_MP_002): `ingame-00` cut to half, `loader-00` with one byte changed (stage 14: FbrbTool's
+refusal at that bundle, after `ingame-00`'s lines in the second), `level-00` cut to half (the audit's unpack), no PC
+map unpacks (the audit's control: `StopIteration`), no shared unpacks (unpacked again from the game, 43,722 files
+written): **5 of 5 alike**, the same files written; the printed refusals differ only in the "details:" line and one
+exception's name (`ValueError: StopIteration`).
+
+**The driver**: `driver_parity.py` runs the retired `console_port.main` and the wrapper with every action recorded
+instead of done (the ledger's `installed` / `revert` / `install`, the backup check, `package.mft`'s edit, each stage's
+command line): 5 levels (the four ports and `mp_001`) x 11 restarts (`--from` none, 0 - 3, 7, 8, 13 - 15, `x`) x
+`--xbox` / `--linux` given or not x three ledger states x built or not x the backup or not x two `package.mft`
+texts, and the usage cases: **5,282 of 5,282 alike** (the same actions, lines and return or exception).
+
+**ONS_MP_004's stages 5 - 7 again** (OR10's proof, its twins from OPFOR 5f6fdac, stage 5's input
+`.opfor-soldiers-orig`): both sides now **succeed**, 98,210 of 98,210 files identical (2,023 written), 76 s / 70 s;
+the merged Dx9, Dx10 and Dx11 databases are byte for byte the user's installed ones (`work\console_shaders\
+ons_mp_004\merged`, 2026-11-13). With OR10's three levels (stage 7 consistent there already), all four console
+levels' stage 7 now reads back consistent.
+
+### Tests
+
+- `cargo test -p bc2-install --features onslaught` (54 unit tests, 14 new: the sector offsets' GUIDs and states,
+  the AI template's spawners and counts, the squads' positions and lines, the icons' references and chains, the
+  audit's instances and an unreadable mesh set as a gap, the driver's plan and Napisal's blocks), `-p bc2-formats`
+  (204; the merger's `a_base_with_programs_no_entry_owns_merges_without_them` new), `-p bc2-convert`: all pass.
+- clippy `--all-targets -D warnings` on bc2-formats, bc2-convert, bc2-install (all features), bc2-py; each of
+  `bfbc2.exe`'s 19 tool groups alone (`--no-default-features --features <g>`): clean. cargo fmt.
+- Project OPFOR: `python src\tools\tests\run_tests.py` 376 passed, 0 failed (`test_onslaught_icons` and
+  `test_onslaught_qa` keep the gate's verdict, the levels given pictures and the AI seats; the moved behaviour's tests
+  are the suite's); ruff and mypy clean on `src\tools\onslaught` and the changed tests.
+- `spec/trace.py --emit` then `--check`: 1,680 rules (SHDB-MRG-1, XCONS-ONS-14 - 17 new).
+- `python run_tests.py quick -j 2` (on the branch merged with main, TK0 included; `OPFOR_ROOT` OPFOR's main checkout):
+  139 of 140 passed in 874 s; the one failure is `native-census`, which reads OPFOR's main checkout for the callers
+  of the 14 new `onsport_*` exports: against Project OPFOR's `or13` (their callers) it passes, 430 exports, 0 without
+  a caller, and on main once OPFOR's `or13` is merged. `shaderdb-queries` needs a game copy (`OPFOR_ROOT`): in a
+  round's `_rounds` layout without it, it stops at `level:mp_008cq`.
+- After the merges with main (OR15, DOC1, TK0): clippy, the 19 groups, cargo fmt and the three crates' tests again,
+  all clean; OPFOR's tests 376 of 376.
+
+### What is left
+
+- The in-process DbxEdit / FbrbTool commands still write no tool log ("OR9", "What is left").
+- `console_input.role_inputs` / `seat_edits` and their bindings: used by nothing in OPFOR now but the retired audit's
+  twin; to go with the twins (PR1c).
+- **Unproven until a playtest**: nothing new in game - the bundles are the Python's byte for byte (ONS_MP_004's and
+  ONS_MP_005GR's Napisal fixes the user's own October bundles; ONS_MP_004's Dx9 merge the user's installed database).
+
+## NAV-FEAT: NavKit's optional OPFOR features - ladder links, floors, interiors, doorways (2026-11-28, branch `nav-feat`)
+
+`bc2-navbuild::navfeat` (`spec/transforms/navkit.md` section 4). Every build below is `bfbc2 navkit build <lv>
+--features <f>` on OPFOR's prepared levels (MP: the offline samples; campaign: the in-game samples), 7-80 s a level.
+
+### DICE-parity builds unchanged
+
+- The default (`off`) is the build as before: on sp_005, sp_007, sp_003_b and sp_004_b the same file as main's
+  `bfbc2.exe` but for the sectors' date and clock words; 12 of the 15 regression levels the same as the regression's
+  own files (`work\navkit\regress`), the other three (sp_003_b, sp_005, sp_007) differ by input drift since that run,
+  main's exe agreeing with this branch on them.
+- The report is passive: `report` and `off` give the same file (sp_004_b, sp_009).
+- navparity of the 15 default builds against the reference run `regression`: means ground 98.213 -> 98.215 %,
+  extra_ground 8.289 = 8.289 %, connectivity 99.071 -> 99.073 %, over_connection 15.689 -> 15.687 %, ai_pairwise
+  95.893 = 95.893 %; the dips (sp_005 areas_same 1.94 -> 1.86, outline 97.9 -> 97.8; sp_007 nodes_near 58.47 -> 58.41,
+  nodes_paired 27.13 -> 27.04) are the three drifted levels, the same with main's exe.
+- `dice` (no ladder edges, DICE-like campaign files) on the 13 campaign levels: over_connection 17.28 -> 17.04 %,
+  ladder_ground 0.40 -> 0 %, but ai_pairwise 95.26 -> 94.87 % (sp_008 95.5 -> 91.9, sp_004_b 88.3 -> 87.0) and
+  extra_ground 8.61 -> 8.73 %: the old edges stand in for routes DICE walks; they stay the default (XNAV-BLD-3).
+
+### Proof levels: `before` (the default with the report) and `opfor` (every feature)
+
+Floors are the accessible ones (XNAV-FLOOR-1); "+links" counts the side file's ladder, doorway and entry links.
+
+| Level | ladder links | floors reached / accessible (+links) | upper floors reached / accessible | multi-floor connected (+links) | interior on the network | closed interiors (+links) | doors open / all | entry links | breach links |
+|---|---|---|---|---|---|---|---|---|---|
+| Valparaiso mp_002 | 5 of 6 ladders | 166 -> 166 (182) / 250 | 17 / 33 | 8 (10) / 14 | 55.5 % | 96 (80) | 30 / 34 | 12 | 3 |
+| Arica Harbor mp_004 | 13 of 16 | 106 -> 106 (120) / 151 | 24 / 38 | 3 (3) / 18 | 71.2 % | 47 (33) | 20 / 22 | 13 | 2 |
+| Port Valdez mp_005 | 33 of 36 | 174 -> 179 (234) / 300 | 36 -> 40 / 98 | 6 -> 7 (15) / 29 | 65.8 -> 70.9 % | 131 -> 129 (75) | 10 / 12 | 56 | 3 |
+| Laguna Presa mp_009cq | 2 of 2 | 85 -> 85 (107) / 134 | 6 / 14 | 1 (1) / 9 | 69.6 % | 57 (35) | 14 / 15 | 22 | 1 |
+| Laguna Presa mp_009gr | 2 of 2 | 194 -> 194 (228) / 285 | 12 / 26 | 1 (1) / 12 | 72.0 % | 109 (75) | 46 / 46 | 36 | 7 |
+
+Against DICE-like files (`dice`, no ladder edges), the ladder edges themselves: mp_005 159 -> 174 floors reached, upper
+floors 22 -> 36, multi-floor structures connected 2 -> 6; mp_004 102 -> 106, 19 -> 24; mp_002 164 -> 166.
+`all-ground` adds mp_005's 5 more floors (tower frames).
+
+The remaining causes on the opfor builds (accessible floors not reached): step height (mp_005 41, mp_009gr 32: sills and
+risers 0.3 - 1.8 m), missing stair link (9 - 33), closed by a wall or a refused opening (6 - 29), no access, sampling
+gaps, the roof rule, headroom, and one `no route join` (mp_004: the mesh joins it, the route graph does not).
+
+Wake Island (BF1943; `examples/navfeat_level.rs` on the retired BF1943 suite's samples, 55 sectors, 46 detailed, with
+BFBC2's walkability rules, not BF1943's soldier): 16 ladders, 16 links (38 edges with all-ground); accessible floors
+reached 113 -> 115 (120 with links) of 566, multi-floor structures 5 -> 6 of 86; 283 of the unreached floors are refused
+by BFBC2's headroom band (BF1943's soldier differs: its own settings were the BF1943 suite's), 65 by excluded objects.
+
+DICE's doorways (`dice_doors`, its 15 files): 486 of 626 `PdtWhenAlive` doors and gates have DICE ground within 1.2 m,
+never two islands - doorways are plain ground (XNAV-DOOR-1).
+
+### What is left
+
+- Vietnam and BFBC1 levels: not prepared in OPFOR's work folder yet (round NAV-MP1 builds them); the same command
+  measures them.
+- The live check of XNAV-LAD-4 (does an AI soldier enter and climb a ladder under a move target), and whether the
+  entry links' refused openings are passable (a frame the capsule test refuses may be a wall with floor under it).
+- The causes left are generator work outside this round's switches: the sills (step height), the stair links, the
+  route joins.
+## DA0: the data architecture - one data root, its registry, the data doctor, plan and apply (2026-11-27, branch `da0`, with Project OPFOR's and battlefield-opfor's `da0`)
+
+The design is `docs/DATA_ARCHITECTURE.md`; the code is `bc2-gamefs/src/data/` (registry, fsx, manifest, doctor,
+plan, apply), `bc2-cli/src/data_cli.rs` (`bfbc2 data where|doctor|plan|apply`) and `core/bfbc2core/datareg.py`.
+
+**The doctor on this PC** (debug build, read-only, 2026-11-27/28): 22 registered sets; the projects folder's scoped
+folders walked (238 GB) in 181 s, warm cache (the first cold run 268 s). The BF1943 extraction's manifest verifies
+(90 files, 24 hashed). 93 junctions, 92 of them dangerous (`_rounds\or13`'s folder of junctions into the main
+`game\`). Game copies: the air-raid round's `game\` shares 9.5 GB with OPFOR's, bfo's engine 5.6 GB; each shares
+5.7 - 6.2 GB with retail. OPFOR's `work\` is 116 GB against a 70 GB budget; 13 stale scratch folders hold 25.9 GB.
+
+**The plan** (288 s; written to the round's scratch, nothing executed; `bfbc2 data apply` without `--yes` lists the
+155 steps): 102 GB moved by renames on one volume (instant), 25.9 GB of stale scratch deleted, about 12 GB of game
+copies shared as hard links to a base of retail's files, 92 dangerous junctions removed (the links only). Every
+move waits for the rounds the registry names (OR13, OR15, DP1, bfo-fix3; SC1 for the build folders).
+
+**Tests**: 19 in `bc2-gamefs` `data::` (temp trees with real junctions: a whole plan stopping at an unconfirmed
+round and resuming, a move interrupted before and after its rename, both sides present refused, a live path and a
+fresh lock refused, a delete through a junction into a game copy that leaves the game whole, the doctor finding a
+dangerous link and a duplicate copy); `core/tests/test_datareg.py` (the resolver's rules, and the Rust
+`bfbc2 data where` equal to the Python for all 22 sets); OPFOR `test_paths_datamove`; bfo `datapath` test.
+
+## BOT-MEAS1: the bot navigation measurement gate in Rust (2026-11-28, branch `bot-meas1`)
+
+`bfbc2 botmeasure measure | run | gate | fixture` (`bc2_navbuild::botmeasure`, `spec/transforms/botmeasure.md`,
+BOTM-PTS-1 - BOTM-GATE-2): round BOT0's mesh method ported (its `gridnav.py` `mesh_measure` and `points_from_xml.py`,
+read as references, not called). The path-data reader the editor's AI workspace used moved from `bc2-editor` to
+`bc2_navbuild::navdata` (re-exported by the editor), so the gate reads a file exactly as the workspace does.
+
+**The proof** (`tests/botmeasure/bot0_plan.json` on Project OPFOR BFBC2's work folder, the October offline NavKit
+builds, the stock-MP configurations, DICE's Xbox path data): **519 of 519 figures equal** to BOT0's report over its
+26 (level, file) measures (25 distinct: BOT0 measured DICE's Valparaiso file twice) - nodes, edges, islands, large
+islands, main share, cells, walkable and main area, one-way traps and reach, and every route figure (pairs, found,
+found %, median length, detour, run / sprint / max times, the failure reasons). Point counts equal on all 21 levels.
+
+| Level | File | Routes | Median m | Against DICE |
+|---|---|---|---|---|
+| Valparaiso Rush (mp_002, 40 spawns, 10 M-COMs) | DICE `ons_mp_002` | 80/80, advances 16/16 | 127.1 | - |
+| | NavKit `regress/ons_mp_002.hpd` | 80/80, 16/16 | 128.5 | **+1.1 %** length, advances +8.4 %, walkable +2.9 % |
+| | NavKit offline `mp_002` (October) | 78/80, 16/16 | 156.8 | +23.4 % |
+| | NavKit `ons_mp_002` (October) | 68/80, 12/16 | 279.3 | +119.7 % |
+| Atacama Conquest (mp_005, 16 spawns, 3 flags) | DICE `ons_mp_005gr` | 48/48 | 480.3 | - |
+| | NavKit offline `mp_005` | **48/48** | 509.3 | **+6.0 %** length, **+31.5 %** walkable |
+| 19 stock levels (level XML points) | NavKit offline | as BOT0: mp_002sr 0/42, mp_005 102/123 (82.93 %), mp_012gr 696/784 (88.78 %) ... | | |
+
+Time: the whole plan (21 levels, 25 files, 6,913 routes) in **10 s** (release build, rayon over the routes; BOT0's
+Python took 0.6 - 5.2 s per file plus the loads). The gate against `tests/botmeasure/bot0_baseline.json` (these
+results): 25 files compared, 0 losses.
+
+**The gate's rules** (BOTM-GATE-1): a loss when routes found fall, the median length grows (unless more routes are
+found: then the median is of a larger set) or none is left, the detour grows, large islands or one-way traps grow,
+the main share or the walkable area falls - beyond the baseline's tolerance (0 points, 2 %, 0.02, 0, 1 point, 2 %,
+0). Two findings while porting: a chain of one node summed to -0.0 m in Rust (an empty `f64` sum; now 0 m from a
+fold), and a more-found set first counted as a longer median (the rule above).
+
+**The stored baseline's format** (BOTM-GATE-3, for NAV-MP1's NavKit baseline): a results file is the baseline; it
+holds a top-level `generator` and `about`, and per file an optional `build` record (`generator`, `build_seconds`,
+`peak_ram_mb`, `output_bytes`, `counts`), kept and not gated. A builder writes it directly or passes `builds` /
+`generator` in a plan. BOT0's baseline here: 27,741 bytes for 25 files (about 1.1 KB a file).
+
+### Tests
+
+- `cargo test -p bc2-navbuild` (126, 7 new in `botmeasure_tests.rs`: the level XML and configuration points, the
+  pairs, the synthetic level's figures, parity, the gate), `-p bc2-cli`: all pass. The editor's game-tier
+  `nav_parity` (the moved reader, `--ignored`) stops at its first level, `ons_mp_002` NavKit's summary: NavKit's
+  `work\navkit\regress\ons_mp_002.hpd` was rebuilt on 2026-11-27 after the Studio's answers were recorded (11,338
+  nodes now, 16,807 recorded; the gate's figures for it are BOT0's) - the input changed, not the reader, whose code
+  moved unchanged but for its error type and the one-node chain's 0 m.
+- clippy `--all-targets -D warnings` on bc2-navbuild, bc2-cli, bc2-editor: clean. cargo fmt.
+- `tests/test_botmeasure.py` (quick tier `botmeasure`: the synthetic level against `synthetic_baseline.json`, the
+  cut file failed on found %, advances and main share, a missing file failing `--require-all`, usage) and `--game`
+  (game tier `botmeasure:game`: the table above): both pass.
+- `spec/trace.py --emit` / `--check`: 1,694 rules (BOTM-* 13 new).
+
+### What is left
+
+- NAV-MP1's rebuilt stock-MP files (`_rounds\nav-mp1\out\`) were not there yet: when they are, a plan of them against
+  the October builds' baseline is the next gate run.
+- Vehicle path data, and the times against play (BOT0's live pass line: 90 % of bots at their first objective within
+  1.5x the offline time).
+
+## NAV-MP1: the stock multiplayer levels rebuilt with the current NavKit, and the multiplayer build box (2026-11-28, branch `nav-mp1`)
+
+Offline builds (`bfbc2 navkit prepare` through the stock-MP prepare's combat-area box, `sample --offline`, `build`,
+`check`) of the stock MP levels into the round's folder, nothing installed; measured with `bfbc2 botmeasure` on each
+level XML's points (BOTM-PTS-1), October's builds (`work\navkit_offline\<lv>`) measured beside them by the same code.
+
+### The fix: KYG-RECT-1 on campaign levels only
+
+`bc2_navbuild::inputs::build_bounds` cut a level without DICE path data to its spawns' box grown by 25 m. That box is
+verified on the 13 campaign levels; DICE's multiplayer files run past it (ONS_MP_002 to x 434, the PC MP_002 spawns'
+box to x 201). With the cut, against without it (`spawn_rect_applies`: `sp_*` only):
+
+| level | routes found | main share % | walkable m2 | main island in the combat box m2 |
+|---|---|---|---|---|
+| mp_002sr | 42 / 42 -> 42 / 42 | 75.39 -> 68.71 | 36,837 -> 109,513 | 28,991 -> 35,747 |
+| mp_008 | 336 -> 342 / 366 | 78.37 -> 92.24 | 83,805 -> 204,718 | 65,061 -> 100,854 |
+| mp_012gr | 696 -> 696 / 784 | 95.51 -> 95.51 | 320,791 -> 378,694 | 290,526 -> 297,845 |
+| mp_009cq | 147 -> 147 / 150 | 77.47 -> 50.22 | 76,136 -> 155,402 | 60,615 -> 63,602 |
+
+(mp_009cq's share falls because the ground the box had left out is mostly closed building interiors, islands of
+their own; its main island grows.) The regression's 15 levels all have DICE path data (`reference_bounds` answers),
+so their builds do not reach the changed branch: the regression is unchanged by construction.
+
+### Checks
+
+- `inputs::tests::spawn_rectangle_on_campaign_levels_only`.
+
+### All multiplayer levels (2026-11-28): the baseline
+
+73 levels built offline and measured (`bfbc2 botmeasure`, the level XML's points; October's builds beside them where
+they exist), the baseline in BOTM-GATE-3's format with build records: `tests/botmeasure/navmp1_baseline.json` (86
+entries: the levels, the head-to-heads against DICE's Onslaught files, Vietnam Rush on its M-COMs). Levels the game
+only has in `Package` (the eight variants, Cold War, Heavy Metal, Oasis, Harvest Day, Vietnam, BF1943) are prepared
+from a Dist folder holding the variant's level bundle over its base level's (or, for an add-on, its common bundle's
+terrain), with the add-on's shared bundle (`mp2_common`, `nam_common`, `ww2_common`) unpacked beside sp_common and
+mp_common: `inputs::common_dirs` reads every unpack there, so their blueprints resolve (before: MP_001SDM's harbour
+objects had no collision). BFBC1's converted levels come from battlefield-opfor's installed module, read only.
+
+Against DICE: Valparaiso Rush (BFBC2 MP_002 on the stock-MP configuration's points) 80 / 80 routes at +4.8 % median
+length; Atacama Conquest (MP_005) 48 / 48 at +3.9 %; Atacama Rush (MP_005GR on its XML's points against ONS_MP_005GR)
+707 / 832 against DICE's 760 at +1.0 %; BFBC1 MP_BEACHHEAD_DAY1 walkable +0.4 %, main area +0.6 %, large islands -2.
+The campaign and Onslaught builds of the regression (same generator) against DICE: walkable area +2.5 to +6.8 %,
+SP_03 / SP_04 routes equal, ONS_MP_004 336 of DICE's 342.
+
+Read with care: air spawns (an alternate spawn 80-110 m above the ground: MP_012GR 9, MP_008 4, MP_008CQ 5,
+MP_SP_002GR 5) are failed routes until BOTM-AIR; SDM capture points are aerial team-base markers; Vietnam's M-COMs
+(`mp_objective_vietnam`) and BFBC1's Gold Rush crates are not read by BOTM-PTS-1 (Vietnam's `_mcom` entries measure
+the M-COMs); Coral Sea is an air map. The largest generator gap is NAV-JOINGAP (spawns and objectives resolved into
+3-20 node islands beside the main island; the October builds had the same islands but a main-island node nearest).
+Root causes per level: `_rounds/nav-mp1/results.json`, the spots for NAV-FEAT in `navfeat_spots.json`.
+| level | routes found | median m / detour | islands 25+ | main % | walkable m2 | build s / peak MB |
+|---|---|---|---|---|---|---|
+| bc1_harvest_day_cq | 232 / 232 | 239.4 / 1.203 | 9 | 96.93 | 865,464 | 45 / 2898 |
+| bc1_harvest_day_gr | 455 / 544 | 330.2 / 1.21 | 9 | 96.77 | 832,479 | 44 / 3027 |
+| bc1_harvest_day_sdm | 14 / 14 | 128.7 / 1.282 | 6 | 93.58 | 199,761 | 21 / 2070 |
+| bc1_harvest_day_sr | 32 / 32 | 156.0 / 1.32 | 6 | 93.57 | 192,920 | 20 / 1798 |
+| bc1_oasis_cq | 126 / 126 | 152.5 / 1.386 | 3 | 97.74 | 216,691 | 23 / 1695 |
+| bc1_oasis_gr | 740 / 740 | 418.6 / 1.226 | 4 | 98.11 | 945,746 | 39 / 2569 |
+| bc1_oasis_sdm | 21 / 21 | 136.1 / 1.342 | 2 | 98.14 | 137,118 | 20 / 1496 |
+| bc1_oasis_sr | 38 / 38 | 158.4 / 1.319 | 3 | 94.41 | 165,262 | 20 / 1586 |
+| coral_sea | 0 / 12 | - | 34 | 12.62 | 179,750 | 23 / 3946 |
+| guadal_canal | 67 / 145 | 299.6 / 1.284 | 12 | 87.12 | 237,082 | 24 / 1753 |
+| iwo_jima_s | 95 / 160 | 264.4 / 1.308 | 10 | 91.23 | 182,840 | 20 / 1725 |
+| mp_001 | 264 -> 264 / 268 | 219.1 / 1.276 | 11 | 95.2 | 280,685 | 33 / 2364 |
+| mp_001sdm | 0 / 170 | - | 10 | 91.89 | 116,845 | 23 / 2251 |
+| mp_001sr | 32 -> 32 / 32 | 106.9 / 1.401 | 10 | 92.47 | 110,313 | 21 / 2253 |
+| mp_002 | 1070 -> 1100 / 1110 | 367.8 / 1.267 | 9 | 88.76 | 362,245 | 28 / 1963 |
+| mp_002sr | 0 -> 42 / 42 | 162.7 / 1.436 | 7 | 68.71 | 109,513 | 21 / 1437 |
+| mp_003 | 138 -> 144 / 150 | 212.5 / 1.333 | 8 | 68.49 | 158,824 | 25 / 1451 |
+| mp_003sr | 40 / 40 | 120.3 / 1.601 | 8 | 81.4 | 101,750 | 16 / 1175 |
+| mp_004 | 342 -> 342 / 342 | 325.4 / 1.379 | 6 | 95.35 | 209,132 | 32 / 1382 |
+| mp_004sdm | 18 -> 18 / 19 | 83.5 / 1.361 | 8 | 60.82 | 64,621 | 15 / 770 |
+| mp_005 | 102 -> 108 / 123 | 228.6 / 1.186 | 7 | 94.75 | 638,881 | 48 / 3878 |
+| mp_005gr | 707 / 832 | 304.3 / 1.269 | 6 | 94.55 | 676,654 | 42 / 3906 |
+| mp_005sr | 46 -> 44 / 46 | 106.7 / 1.341 | 4 | 95.27 | 177,723 | 26 / 3703 |
+| mp_006 | 1030 -> 1010 / 1040 | 350.8 / 1.32 | 10 | 94.4 | 651,290 | 43 / 3098 |
+| mp_006cq | 186 -> 186 / 195 | 136.1 / 1.225 | 9 | 93.64 | 256,390 | 28 / 2722 |
+| mp_006sdm | 29 -> 29 / 150 | 107.0 / 1.335 | 9 | 92.08 | 149,358 | 21 / 2599 |
+| mp_007 | 147 -> 147 / 147 | 168.7 / 1.263 | 14 | 84.57 | 121,402 | 18 / 1295 |
+| mp_007gr | 282 / 282 | 163.4 / 1.385 | 12 | 86.05 | 114,821 | 21 / 1238 |
+| mp_007sdm | 19 -> 19 / 19 | 95.8 / 1.227 | 12 | 82.68 | 89,733 | 16 / 1074 |
+| mp_008 | 342 -> 342 / 366 | 186.5 / 1.379 | 5 | 92.24 | 204,718 | 24 / 1825 |
+| mp_008cq | 296 / 320 | 149.4 / 1.254 | 6 | 91.95 | 207,514 | 23 / 1786 |
+| mp_008sdm | 29 / 29 | 116.5 / 1.214 | 5 | 80.89 | 106,143 | 18 / 1312 |
+| mp_009cq | 144 -> 147 / 150 | 153.5 / 1.195 | 19 | 50.22 | 155,402 | 22 / 1904 |
+| mp_009gr | 1360 -> 1350 / 1400 | 329.9 / 1.271 | 27 | 64.04 | 335,849 | 29 / 2224 |
+| mp_009sdm | - | - | 11 | 67.89 | 117,166 | 20 / 1641 |
+| mp_009sr | 44 / 44 | 81.0 / 1.38 | 4 | 90.53 | 152,866 | 22 / 1742 |
+| mp_012cq | 195 / 195 | 315.8 / 1.231 | 6 | 95.28 | 378,853 | 33 / 2174 |
+| mp_012gr | 696 -> 696 / 784 | 326.3 / 1.345 | 6 | 95.51 | 378,694 | 29 / 2180 |
+| mp_012sr | 50 -> 50 / 50 | 188.1 / 1.367 | 2 | 94.96 | 118,262 | 20 / 1655 |
+| mp_beachhead_day1 | - | - | 18 | 88.07 | 499,911 | 25 / 2080 |
+| mp_beachhead_day2 | 32 / 33 | 193.0 / 1.627 | 15 | 86.72 | 269,863 | 20 / 1936 |
+| mp_harbour_day1 | - | - | 13 | 93.09 | 325,098 | 21 / 1670 |
+| mp_harbour_day2 | 0 / 84 | - | 19 | 71.44 | 196,517 | 19 / 1417 |
+| mp_ignition_day1 | - | - | 22 | 94.79 | 933,434 | 27 / 2307 |
+| mp_ignition_day2 | - | - | 10 | 91.49 | 226,845 | 23 / 1662 |
+| mp_monastery_day1 | - | - | 20 | 89.11 | 714,876 | 39 / 2379 |
+| mp_monastery_day2 | - | - | 11 | 85.45 | 137,540 | 17 / 1204 |
+| mp_sp_002gr | 318 / 348 | 168.4 / 1.529 | 6 | 94.36 | 162,161 | 24 / 2807 |
+| mp_sp_002sdm | 0 / 24 | - | 5 | 93.88 | 85,050 | 20 / 2467 |
+| mp_sp_002sr | 40 / 42 | 92.4 / 1.281 | 5 | 93.99 | 115,007 | 23 / 2540 |
+| mp_sp_005cq | 186 / 189 | 527.8 / 1.164 | 28 | 95.49 | 918,038 | 50 / 3377 |
+| mp_sp_005sdm | 18 / 18 | 123.4 / 1.39 | 3 | 97.42 | 112,190 | 21 / 2622 |
+| nam_mp_002cq | 168 / 171 | 341.6 / 1.391 | 8 | 92.65 | 246,040 | 23 / 1929 |
+| nam_mp_002r | 146 / 365 | 218.1 / 1.381 | 9 | 93.39 | 253,946 | 22 / 1893 |
+| nam_mp_002sdm | - | - | 7 | 91.89 | 140,639 | 19 / 1524 |
+| nam_mp_002sr | 0 / 58 | - | 6 | 92.65 | 190,323 | 23 / 1908 |
+| nam_mp_003cq | 171 / 174 | 176.8 / 1.248 | 24 | 77.45 | 195,003 | 23 / 1377 |
+| nam_mp_003r | - | - | 27 | 77.76 | 267,838 | 25 / 1823 |
+| nam_mp_003sdm | - | - | 13 | 78.52 | 112,428 | 15 / 1136 |
+| nam_mp_003sr | 32 / 68 | 173.6 / 1.399 | 12 | 87.74 | 142,734 | 15 / 1480 |
+| nam_mp_005cq | 150 / 213 | 164.1 / 1.264 | 17 | 40.8 | 113,932 | 16 / 1279 |
+| nam_mp_005r | 0 / 265 | - | 19 | 40.31 | 121,388 | 16 / 1325 |
+| nam_mp_005sdm | - | - | 11 | 29.66 | 80,348 | 14 / 970 |
+| nam_mp_005sr | 0 / 76 | - | 11 | 29.51 | 76,871 | 14 / 874 |
+| nam_mp_006cq | 82 / 171 | 147.0 / 1.251 | 5 | 54.26 | 365,216 | 20 / 1832 |
+| nam_mp_006r | 80 / 310 | 204.3 / 1.142 | 4 | 53.8 | 309,518 | 18 / 1976 |
+| nam_mp_006sdm | 0 / 23 | - | 4 | 50.13 | 219,954 | 15 / 1761 |
+| nam_mp_006sr | 0 / 72 | - | 4 | 50.53 | 163,127 | 16 / 1591 |
+| nam_mp_007cq | 168 / 180 | 244.9 / 1.202 | 2 | 98.37 | 278,477 | 16 / 1738 |
+| nam_mp_007r | 59 / 300 | 187.4 / 1.196 | 1 | 98.8 | 235,226 | 15 / 1792 |
+| nam_mp_007sdm | - | - | 1 | 98.67 | 179,091 | 15 / 1682 |
+| nam_mp_007sr | 0 / 60 | - | 1 | 97.93 | 182,151 | 17 / 1562 |
+| wake_island_s | 100 / 160 | 412.7 / 1.314 | 5 | 92.91 | 214,119 | 24 / 2637 |
+
+Build times are the offline sampler plus the build on this PC (4 cargo jobs' build, the tools' release build); peak
+RAM the largest working set of the round's processes in a step.
+
+- clippy `--all-targets -D warnings` on bc2-navbuild and bc2-cli clean; `cargo test -p bc2-navbuild --lib` 124 passed; cargo fmt; `spec/trace.py --emit` / `--check` 1,694 rules; `tasks/build.py --check`.
+## CV1: the shader-database merge takes each taken entry's mesh-part names (2026-11-28, branch `cv1`)
+
+CT1 traced the Onslaught road-sign crash on Isla Inocentes (0x98BD6E, OPFOR's C1) to the merger: a need naming an
+entry (`mesh/shader`) took the entry and none of its mesh's part names (spec SHDB-MRG-2). Nothing was written to
+OPFOR's `game\`; the game never launched. Scratch: `_rounds\cv1\s` (a root whose `game\` is junctions, the four
+Onslaught level bundles real copies of their `.opfor-shaders-orig`).
+
+| Proof | Before CV1 | After |
+|---|---|---|
+| base `.opfor-soldiers-orig` ONS_MP_004 Dx9 + `mp_012cq`, need the sign's 3 entry names | 3 entries, 0 part names; sha256 cc13c46b... = the crashing 2026-10-30 database | 3 entries, 82 part names (16 SpeedSign_40_Mesh, 66 for the base's partless house entries); c3fc8420...; 0 mesh entries without part names |
+| stage 7 + audit, ONS_MP_004 rebuilt from `.opfor-shaders-orig` | signs left out by hand (invisible), audit skipped them | +64 entries / +432 part names per database; signs 10 entries / 56 part names; audit: 0 pair gaps |
+| stage 7, ONS_MP_002 / 005 / 008 | - | +10 / +59 / +79 entries; all 12 databases 0 mesh entries without part names; no installed entry or part name removed |
+| every database of the game copy (261: stock, WW2, Vietnam, BFBC1, console) | - | entries without their own part names that any database's part names would pair: 99, all ONS_MP_002 / 004 / 005 (house_01_10x8, SpeedSign_40) |
+
+The last row is the oracle argument: the new part pass adds a name only for an entry left without its mesh's part
+names that a donor pairs, and no merge output in the game copy but the three Onslaught levels has one, so the WW2
+rebuild's and install's merges (OR13's 7,945 / 21,149 oracle files) give the bytes they gave before; `finish` refuses
+only a taken mesh entry without part names, of which those outputs have none. The WW2 rebuild itself was not re-run
+(both build slots for 12 minutes; listed as an optional confirmation in the round's results).
+
+## RQ-DX9: renderqa on Direct3D 9 - Dx9 programs drawn and held against Dx10 / 11 (2026-11-28, branch `rq-dx9`)
+
+`bc2-render` draws a level's `Dx9_Single.res` programs on a Direct3D 9Ex device (`d3d9.rs`: hidden window, float
+target, D24S8, the stencil's draw classes read through fixed-function quads; `dx9.rs` reads the constant tables,
+`texkill`, the `D3DVERTEXELEMENT9` inputs and the 8-byte sampler records), and `bfbc2 renderqa ... --api
+dx9|dx10|dx11` / `apicompare` draw renderqa's views on any API (`qa.rs`). GPU: NVIDIA GeForce RTX 4060 Laptop
+(D24X8 hardware shadow map), 256 x 256 views, MP_005's light and tonemap. No game launch.
+
+| MP_005 (DICE's own entries) | views | Dx9 vs Dx11: SSIM min | IoU min | largest channel diff | Dx10 vs Dx11 |
+|---|---|---|---|---|---|
+| IND_Warehouse_Mesh (7 draws) | 3 | 0.99999 | 1.0000 | 3 | identical |
+| Cobra_Mesh (11) | 3 | 1.00000 | 1.0000 | 1 | identical |
+| Zu23_Mesh (3) | 3 | 1.00000 | 1.0000 | 2 | identical |
+| Cactus_01_Mesh (2, alpha-tested) | 3 | 0.9986 | 0.9992 | 91 (0.12 % of pixels: test edges) | identical |
+| mp05_RockFormation01_Mesh (1) | 3 | 1.00000 | 1.0000 | 0 | identical |
+| AH64_Mesh (8) | 3 | 1.00000 | 1.0000 | 2 | identical |
+| 25 terrain patches at the centre | 2 | 0.9987 | 0.9998 | 89 (0.02 %) | identical (max 1) |
+
+Tolerance (`tests/dx9.rs`): every Dx9 view SSIM >= 0.995 and IoU >= 0.995 against Dx11. Before the format fix
+below, the warehouse's top view was SSIM 0.976 and the ZU-23's 0.58 - 0.80 (the two APIs read the normal maps
+differently, neither as the game does).
+
+**Formats 19 / 20 are BC3** (spec RNDR-DX9-7): the executable makes them BC3 on Dx10 / 11 (0x9D7850, 0x9D87F0) and
+DXT5 on Dx9 (0x9D6A30); the data decode to unit normals only as BC3 (ZU23_N 0.01 % / Nm_General_001 0 % texels off
+the unit disc, against 1.9 % / 7.6 % as BC5). Both Dx11 harnesses read them as BC5 since round R5 (every normal's x
+read 1). Fixed in `d3d.rs` and `shaderview.cpp` together: `world::mp_005_world_draws_and_matches_the_harness`
+230,400 of 230,400 pixels identical to the rebuilt `shaderview`; the warehouse picture's mean colour (63.8, 57.2,
+48.8) -> (101.1, 89.4, 77.5), coverage the same 73,711.
+
+| BFBC1 MP_Harbour_Day1 (battlefield-opfor's `modules\bfbc1` bundles read in place, database `levels/mp_012gr`) | Dx9 vs Dx11 SSIM (three views) |
+|---|---|
+| EUR_Shed_4x4, AmmoCrate | 0.995 - 0.998 |
+| Billboard_4x2m | 0.963 - 0.996 |
+| IND_Crane_t01v01 | 0.907 - 0.950 |
+| MIL_Bunker_t01v01 | 0.845 - 0.899 |
+| Pine_01 (tree; two textures missing in the bundles read) | 0.576 - 0.740, IoU 0.93 - 0.95 |
+| 49 terrain patches at the centre | 0.166 / 0.199: Dx9 patches draw flat colours (green, magenta, black) where Dx10 / 11 draw the terrain |
+
+Times: a `render` of six Harbour meshes and 49 patches on Dx9 from the bundles, 3.5 s; the full MP_005 `apicompare`
+(six meshes and 25 patches, two APIs), about 6 s.
+
+## BOTM-PTS2: Vietnam M-COMs and BFBC1 Gold Rush crates as objectives, with their stages (2026-11-28, branch `botm-pts2`)
+
+BOTM-PTS-4 (`spec/transforms/botmeasure.md`): the level XML reader takes an M-COM as the game marks it (its events
+reach the arm / defuse interaction, or an M-COM blueprint in any case: BFBC1's `Objects/Objects/MPobjective/
+MPobjective`, Vietnam's `mp_objective_vietnam_01`) and its stage from the level's stage logic. Read from the bundles
+(`real_levels_mcom_stages`): Vietnam Rush 3 stages of 2, Vietnam Squad Rush 2 of 1, BFBC1 `*_day1` 5 of 2,
+`*_day2` 3 of 2, BFBC1's campaign levels none. On the 37 prepared BFBC2 level partitions of OPFOR's work folder the
+M-COMs are the old reader's, count for count; Valparaiso's 5 stages of 2 are its stock-MP configuration's, guid
+for guid.
+
+The spawns' stages (BOTM-PTS-4, the coordinator's decision of 2026-11-28): each base's soldier spawns follow the
+same stage counters' `Enable` / `Disable` events, so a stage's spawns route only to that stage's M-COMs. Every
+spawn of these levels is in exactly one stage; both teams' bases in every stage.
+
+Re-measured on NAV-MP1's builds (not rebuilt, the same level XML; `bfbc2 botmeasure run`, 18 levels in 6 s),
+stored as `tests/botmeasure/botmpts2_baseline.json` (BOTM-GATE-3). NAV-MP1's column: its hand-made `_mcom` entry
+(every spawn to every M-COM; its `level.xml` entries had 0-5 wrong objectives here).
+
+| level | spawns | objectives | routes found (stage spawns to stage M-COMs) | stage advances | median m | NAV-MP1 _mcom % |
+|---|---|---|---|---|---|---|
+| mp_beachhead_day1 | 70 | 10 | 138/140 (98.57 %) | 16/16 | 105.9 | - |
+| mp_beachhead_day2 | 33 | 6 | 64/66 (96.97 %) | 8/8 | 115.9 | - |
+| mp_harbour_day1 | 52 | 10 | 90/104 (86.54 %) | 12/16 | 138.1 | - |
+| mp_harbour_day2 | 42 | 6 | 82/84 (97.62 %) | 8/8 | 142.9 | - |
+| mp_ignition_day1 | 56 | 10 | 110/112 (98.21 %) | 16/16 | 160.5 | - |
+| mp_ignition_day2 | 35 | 6 | 70/70 (100.0 %) | 8/8 | 115.5 | - |
+| mp_monastery_day1 | 71 | 10 | 128/142 (90.14 %) | 12/16 | 323.5 | - |
+| mp_monastery_day2 | 47 | 6 | 90/94 (95.74 %) | 8/8 | 137.9 | - |
+| nam_mp_002r | 73 | 6 | 123/146 (84.25 %) | 6/8 | 135.4 | 83.33 |
+| nam_mp_002sr | 29 | 2 | 29/29 (100.0 %) | 1/1 | 170.2 | 100.0 |
+| nam_mp_003r | 55 | 6 | 110/110 (100.0 %) | 8/8 | 102.9 | 100.0 |
+| nam_mp_003sr | 34 | 2 | 32/34 (94.12 %) | 1/1 | 100.7 | 94.12 |
+| nam_mp_005r | 53 | 6 | 44/106 (41.51 %) | 4/8 | 99.3 | 34.59 |
+| nam_mp_005sr | 38 | 2 | 3/38 (7.89 %) | 0/1 | 37.4 | 17.11 |
+| nam_mp_006r | 62 | 6 | 96/124 (77.42 %) | 4/8 | 111.5 | 54.84 |
+| nam_mp_006sr | 36 | 2 | 11/36 (30.56 %) | 0/1 | 80.8 | 15.28 |
+| nam_mp_007r | 60 | 6 | 118/120 (98.33 %) | 8/8 | 127.9 | 98.33 |
+| nam_mp_007sr | 30 | 2 | 30/30 (100.0 %) | 1/1 | 146.2 | 100.0 |
+
+With stages the routes are the ones a bot of that stage walks (shorter: Vietnam Rush medians 99-135 m against
+120-243 m every spawn to every M-COM); nam_mp_006r rises from 55 to 77 %, nam_mp_006sr from 15 to 31 %,
+nam_mp_005r from 35 to 42 %, nam_mp_005sr falls from 17 to 8 % (3 of 38): the split levels' losses depend on which
+stage's bases lie on which side.
+MP_BEACHHEAD_DAY1 against its converted DICE file on the same points: DICE 94.29 % of the routes, 16 / 16 advances;
+NavKit 6 routes more, the median -5.9 %, the advances' median -5.1 %, walkable +0.4 %. Air spawns still count as
+failed routes (BOTM-AIR).
+
+The nam_mp_005 / 006 splits (NAV-ROWGAP): on nam_mp_006cq the two large islands (5,503 / 4,439 nodes) meet along a
+straight line at world z 14.4 (x -201 to 80) inside the detailed sectors: one 0.8 m row of cells missing on flat
+ground, no object, group member or spline along it, so not vegetation but a generator / input artifact. The
+capsule-blocked spawns sit at hut walls and `nam_wallwooden_01` fences (doors and interiors, NAV-FEAT); nam_mp_005's
+large islands lie beside the river's deep water and do not touch the main island.
+
+## AV-P18: the Level & bundle inspector on the game copy (2026-11-28, branch `av-p18`)
+
+`bfbc2 levelcheck --all` (a debug build: the workspace's dev profile, opt-level 1) over OPFOR's game copy: 84 levels
+in 5 min 50 s, about 4 s a level (MP_001 1.9 s, BFBC2's Oasis remake 3.1 s, the map export's Operation Aurora stage
+laid over the copy 5.9 s, ONS_MP_004 6.5 s, battlefield-opfor's BFBC1 MP_BEACHHEAD_DAY1 through its module 7.4 s;
+`levelcheck_real::av_p18_stock_opfor_and_bfbc1_levels`). Each level: its bundles' headers, its own bundles
+decompressed and every partition parsed, the partitions it names read from the bundles it loads (one pass per
+bundle); `--deep` (the shader reach) not run.
+
+| Levels | Count | Crash | Broken | Warning |
+|---|---|---|---|---|
+| DICE's (in DICE's own registry, `package.mft.opfor-orig`: BFBC2, its DLC, Vietnam, campaign) | 74 | 0 | 0 (1 before the path-data rule judged the infantry file only: SP_008's vehicle file covers its roads) | 0 |
+| OPFOR's WW2 ports (Wake Island, Iwo Jima, Guadalcanal, Coral Sea) | 4 | 0 | 0 | 1 each (editor-only partitions named, as DICE's) |
+| OPFOR's console Onslaught ports | 5 | 9 (ONS_MP_002 / 004 / 005: the house_01_10x8 Dx9 / 10 / 11 entries without part names, CV1's SHDB-MRG-2 crash still installed) | 13 (HasFlyingAI without an aerial height map, InputCurveData, a dangling voice-over GUID) | 14 |
+| OPFOR_ONS_MP_004 (a folder nothing registers) | 1 | 0 | 7 (not loadable: no blocks, no description, no shader databases) | 3 |
+
+Calibrated on DICE's data before the counts above: a base level's bundle carries its mode variants' partitions
+(MP_001's holds MP_001SR's and MP_001SDM's sub-files), so another level's partitions are that level's, and only the
+level partition's own references to another level's physics / material grid count (LOAD-PART-5); a level bundle
+also carries other levels' shader databases (MP_001's Package bundle holds MP_012GR's), so only
+`levels/<lv>/shaders/` counts; the startup bundle is read apart from the level's stack (a deleted marker in Wake's
+level bundle hid `GameModes/Conquest`).
+
+## AV-CORE: the asset viewer's P1 / P2 checks on DICE's own assets (2026-11-28, branch `av-core`)
+
+`bc2-editor` test `asset_viewer::dices_own_assets_pass_the_viewers_rules` (the game copy): 120 stock meshes spread
+over the mesh index's whole list (LOD 0, read by name with their mesh sets and every level's Dx9 layouts) and the
+first 240 textures their shaders name, through `bc2_convert::assetview` in 10.2 s (debug build, opt-level 1).
+
+| Check | DICE's answers |
+|---|---|
+| P1-HDR / KIND / IDX / VTX / TOPO / SET | 120 pass each |
+| P1-LAYOUT / STRIDE-PART / STRIDE-DICE / FORMATS | 116 pass, 4 not run (parts with no layout in any level's database) |
+| P1-BOUNDS | 116 pass (tolerance 0.2 % of the set's extent: DICE's bounds are up to a few mm off its vertices; 1 mm gave 33 warnings) |
+| P2-HDR / FMT | 240 pass |
+| P2-MIP (levels of 16 x 16 and up, worst channel PSNR >= 10 dB against the level above box-filtered) | 235 pass, 5 one level; with 4 x 4 levels and 25 dB, 71 of DICE's chains warned (DXT noise at small levels): the bar was set from DICE |
+| P2-NRM (formats 19 / 20 read as BC3, off the unit disk at x^2 + y^2 > 1.05) | 17 pass, 1 warn (`Characters/US/US_Textures/Cloth_Detail_01_Nm`: 7.75 % as BC3, 26.2 % as BC5 - a detail map made for BC3) |
+
+SHDB-LAY-3 (DICE's stream-0 stride rule) holds on every one of DICE's sampled parts with a layout (116 meshes). A
+real compare: DICE's PC `RepairPlatform_Mesh` LOD 0 against the Onslaught Xbox 360 source (`work\xbox_dlc\o2`):
+P1-CMP-PARTS / INDEX / SET pass (5 parts, the big-endian mesh set read); `mp02_cliffFace_N` (DICE PC 2048 x 2048, 12
+mips) against its Xbox source (1024 x 1024, 11 mips): the pixels at 1024 x 1024 R 35.8 / G 32.9 / B 38.2 dB (warn).

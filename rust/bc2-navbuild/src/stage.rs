@@ -126,6 +126,9 @@ pub struct BuildSettings {
     pub detail_blocks_edges: bool,
     /// Sector ids tiled at 20 m (an experiment), or `None`.
     pub tile_20m_sectors: Option<BTreeSet<u32>>,
+    /// OPFOR's optional features (round NAV-FEAT: ladder links, doorways, breaches, the floors report); all off for a
+    /// DICE-parity build.
+    pub features: crate::navfeat::Features,
 }
 
 /// The files' null offset (`kymesh.NULL`).
@@ -164,6 +167,7 @@ impl Default for BuildSettings {
             detail_step_detailed: 0.175,
             detail_blocks_edges: true,
             tile_20m_sectors: None,
+            features: crate::navfeat::Features::default(),
         }
     }
 }

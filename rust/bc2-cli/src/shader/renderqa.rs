@@ -152,6 +152,10 @@ fn check_stage(folder: &str) -> PyResult<()> {
 
 /// `renderqa.main(argv)` under `errors.setup('renderqa')` / `errors.guard()` (stdout line-buffered, `errors='replace'`).
 pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
+    #[cfg(windows)]
+    if super::renderqa_native::wants(argv) {
+        return Ok(super::renderqa_native::run(argv)); // round RQ-DX9: drawn in Rust on any PC API
+    }
     py.stdout_replace();
     let help: &'static str = Box::leak(format!("{USAGE}{HELP_BODY}").into_boxed_str());
     let p = Parser {

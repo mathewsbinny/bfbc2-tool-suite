@@ -22,8 +22,10 @@ Filters are parts of a resource name (any case; all must match), e.g. `import M1
 `import US_LongKnife_Knife/1P/`. `import.json` in the output folder keeps one record per resource: source bundle and
 SHA-256, type, what was done (or why not), the output's SHA-256; later imports add to it.
 
-**Source:** BF1943's extracted `dist\xenon` folder - by default the Project Rising Sun workspace next to the suite
-(`operation-rising-sun\work\extracted\dist\xenon`), or `--source` / `BF1943_XENON`. The bundles are read with the
+**Source:** BF1943's extracted `dist\xenon` folder - `--source`, else `BF1943_XENON`, else
+`<data root>\extracted\bf1943\dist\xenon` (the data root: `BFBC2_DATA`, else `data_root` in the suite's settings
+file, else `_data` next to the suite; `bfbc2core.paths.data_root`). Until the data has moved there, the retired
+`operation-rising-sun\work\extracted\dist\xenon` is read when only that one exists, with a notice. The bundles are read with the
 BF1943 suite's reader (`bf1943-tool-suite\bf1943-fbrb-tool\fbrb1943.py`, next to this suite). Read only.
 `bf1943import.Source` (round E3r) holds only the entries: each bundle is checked with that reader once (the result
 kept in `%LOCALAPPDATA%\bfbc2-tool-suite\cache\bf1943source`, by the bundle's size and time), and an entry of a
@@ -188,7 +190,7 @@ Converted for the WW2 side project: the Willys (and wreck), Sherman, LCVP and it
 bunker and the machine-gun mounts. Velocity limits go through Havok's hkUFloat8 table, read from the user's
 executable (`ufloat8_table`; the nearest value). Without the table only 200 (0x7F, the Kurogane oracle's) is known.
 
-**Model-group w lanes (2026-11-09; Project OPFOR `research\HAVOK_AABB_W.md`).** BFBC2's model-group physics carry
+**Model-group w lanes (2026-11-09; battlefield-opfor's `docs/research/opfor/HAVOK_AABB_W.md`).** BFBC2's model-group physics carry
 values in w lanes that BF1943's 4.6.1 files leave 0, and havokport writes them as DICE's exporter does:
 - every shape subpart with children gets `translation.w` 1.0 (all 277,950 such subparts of BFBC2's levels; Havok's
   empty last subpart keeps 0);
@@ -222,7 +224,7 @@ The byte differences from DICE's codes are the builders' split choices. Tests: `
 
 ## Data partitions (`dbxport.py`)
 
-**Stage 1 rewrite (2026-11-09; research DBXPORT_DEEP_AUDIT.md in Project OPFOR).** The module docstring has the rules.
+**Stage 1 rewrite (2026-11-09; Project OPFOR's research, now battlefield-opfor's `docs/research/opfor/DBXPORT_DEEP_AUDIT.md`).** The module docstring has the rules.
 
 ```python
 cat = dbxcatalogue.load(ix)                                    # meshview.Index; BFBC2's schema, guids, class names

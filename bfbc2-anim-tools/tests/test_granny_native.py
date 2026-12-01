@@ -18,8 +18,8 @@ answer is under "now", case by case; every other case must give the recorded ans
                                          written to (put) reading as the Python reader does
   python test_granny_native.py --game    + every Granny resource (GrannyAnimation, DeltaAnimation, GrannyModel) of
                                          your Xbox mp_common / sp_common (OPFOR's work\xbox), their PC twins and the
-                                         game copy's, and every one of Battlefield 1943's bundles (the Rising Sun
-                                         workspace): read both ways, the Xbox ones converted (BF1943's soldier
+                                         game copy's, and every one of Battlefield 1943's bundles (the data
+                                         root): read both ways, the Xbox ones converted (BF1943's soldier
                                          animations also with the bone map onto BFBC2's soldier) against the
                                          recording; timings
   python test_granny_native.py --record [--game]
@@ -689,11 +689,11 @@ def game(check) -> None:
 
 
 def bf1943(check, root) -> None:
-    xenon = paths.sibling(paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon', env='BF1943_XENON', suite=SUITE)
+    xenon = paths.bf1943_xenon(SUITE)
     fb = paths.sibling(paths.BF1943_SUITE, 'bf1943-fbrb-tool', suite=SUITE)
     bundles = sorted(glob.glob(os.path.join(xenon, '**', '*.fbrb'), recursive=True))
     if not bundles or not os.path.isfile(os.path.join(fb, 'fbrb1943.py')):
-        print('SKIP Battlefield 1943: no extracted copy (Rising Sun workspace) or no BF1943 bundle reader')
+        print('SKIP Battlefield 1943: no extracted copy (the data root) or no BF1943 bundle reader')
         return
     paths.use_folder(fb)
     suite_paths.use('shader-tools', 'mesh-viewer')

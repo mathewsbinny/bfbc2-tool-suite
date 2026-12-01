@@ -196,6 +196,18 @@ give Xbox 360 layouts smaller strides (0x0C) than their PC twins (0x10), and the
 
 Evidence: [code: rust/bc2-convert/src/meshconv.rs:251] [doc: bfbc2-shader-tools/FORMAT.md:345-351]
 
+### SHDB-LAY-3: DICE's PC stream-0 stride rule
+
+Status: **verified** · Variants: PC
+
+A PC mesh layout's stream-0 stride is the span of its stream-0 elements (the end of the furthest element, MESH-VTX-1's
+sizes) rounded up to a multiple of 16 bytes, at least 16, while the span is at most 64 bytes; a larger span is the
+stride as it is (68, 72, 76 and 80 seen). Instancing streams keep their own forms (stream 1: float4 x 3, stride 48;
+half4 x 3, stride 24). Xbox 360 layouts pack their vertices instead (SHDB-LAY-2), so a converted layout must take this
+rule; the asset viewer's Geometry panel checks it per part (`P1-STRIDE-DICE`).
+
+Evidence: [code: rust/bc2-convert/src/assetview/geometry.rs:75-82] [test: rust/bc2-convert/src/assetview/geometry.rs::dices_stride_rule] [test: rust/bc2-convert/src/assetview/geometry.rs::a_padded_pc_mesh_passes_and_a_packed_one_fails_dices_rule] [data: round AUD-FIX1, 2026-11-28: 190 of 190 distinct mesh layouts over 326 retail Dx9 / 10 / 11 level databases follow it (spans 8 - 64 rounded: 8, 12, 16 -> 16; 20 - 32 -> 32; 36 - 48 -> 48; 52 - 64 -> 64; 68 - 80 kept); stream 1 StreamInstancingFloat stride 48 in 98 of 98, StreamInstancingHalf 24 in 7 of 7]
+
 ### SHDB-NAME-1: Entries (section 8.1)
 
 Status: **verified** · Variants: PC, Xbox 360, BF1943
@@ -285,7 +297,7 @@ fragment and vertex layout by content, so an added entry draws as in its source;
 listed. The check refuses a mesh the level reaches without entries unless the stock base reaches it without them too
 or no database has it.
 
-[code: rust/bc2-levelwrite/src/shaders.rs:218-316] [code: rust/bc2-formats/src/shaderdb/merge.rs:275-306]
+[code: rust/bc2-levelwrite/src/shaders.rs:218-316] [code: rust/bc2-formats/src/shaderdb/merge.rs:302-333]
 [code: rust/bc2-levelwrite/src/export.rs:3385-3447]
 [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
 
@@ -304,11 +316,85 @@ registered by name (`<mesh>_lod<N>/<part>/<technique>`), the layout copied from 
 How OPFOR's WW2 and Onslaught ports give their meshes entries (21 call sites); the files they make match the WW2
 oracle.
 
-[code: rust/bc2-formats/src/shaderdb/merge.rs:123-201] [code: rust/bc2-formats/src/shaderdb/merge.rs:697-863]
-[code: rust/bc2-formats/src/shaderdb/merge.rs:918-950]
+[code: rust/bc2-formats/src/shaderdb/merge.rs:124-202] [code: rust/bc2-formats/src/shaderdb/merge.rs:751-917]
+[code: rust/bc2-formats/src/shaderdb/merge.rs:972-1004]
 [test: rust/bc2-formats/src/shaderdb/merge.rs::clone_entry_renames_ids_keys_and_textures]
 [test: rust/bc2-formats/src/shaderdb/merge.rs::clone_entry_refusals_add_nothing]
 [test: bfbc2-shader-tools/tests/test_shaderdb_merge.py::main]
+
+### SHDB-MRG-1: A merge leaves out the base's programs no entry group owns
+
+Status: **verified** · Variants: PC, Xbox 360
+
+Every program of a database belongs to exactly one entry group (its key's first 16 bytes name that entry): the
+engine reaches a program only through its entry's group, so a program no group owns is never drawn. None of DICE's
+databases has one. A base edited by hand can: ONS_MP_004's Dx9 database of 2026-10-30 (the legacy marker
+`level-00.fbrb.opfor-soldiers-orig`) had the three `SpeedSign_40` entries and their groups taken out after the
+0x98BD6E crash, and their 32 programs left. The merger leaves such programs out when it finishes (their shaders and
+tables stay, as the hand edit left them) and the merge report says how many (`base: N programs no entry group owns
+left out`); before round OR13 they went through to the merged file and its read-back check refused it ("32 programs
+in no entry group"), under the Python twin as well, whose merge has been this merger since OR3a. The merge of that
+base is byte for byte the user's installed ONS_MP_004 Dx9 database, which the Python merger made on 2026-11-13 from
+a base without those programs; a base with no such program merges exactly as before.
+
+[code: rust/bc2-formats/src/shaderdb/merge.rs:1024-1089] [code: rust/bc2-convert/src/shadercmd.rs:789-835]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::a_base_with_programs_no_entry_owns_merges_without_them]
+[data: round OR13, 2026-11-27: ONS_MP_004's stage 7 input (opfor-soldiers-orig, 1,901 entries, 24,011 programs) merged with the nine donors gives 20,538,511 bytes identical to the user's installed Dx9_Single.res and to the merge of the clean base (.opfor-shaders-orig, 23,979 programs)]
+
+### SHDB-MRG-2: A merge takes each taken entry's mesh-part names
+
+Status: **verified** · Variants: PC, Xbox 360
+
+DICE pairs every mesh entry (`<mesh>/<shader>`) with its mesh's part names (`<mesh>_lod<N>/<part>/<technique>` ->
+vertex layout): the renderer finds a drawn part's program through its part name's layout, so a part drawn with an
+entry and no part name has no program (the draw-record null of RNDR-DRAW-6, the crash at 0x98BD6E). An entry's mesh
+is the longest of the database's part meshes its name begins with; an entry no part name pairs has no inner segment
+naming a mesh (vegetation billboards, terrain). In every stock database of the game copy and every WW2, Vietnam,
+BFBC1 and console level built from them, no entry named as a mesh's (an inner segment containing `mesh`) lacks its
+part names - but in ONS_MP_002, 004 and 005.
+
+The merger therefore takes, from each donor, the part names of a needed mesh (as before) and of the mesh of every
+entry in the file that has none yet: the entries taken by a need that names the entry itself, and a base's mesh
+entries an earlier merge left without them. Before round CV1 it took the entry and none of its part names: the
+Onslaught port's stage 7 needed the 40 km/h sign by its three entry names, and `mp_012cq` gave 3 entries and 0 of
+their part names - the crashing ONS_MP_004 database of 2026-10-30 (OPFOR's C1). `finish` refuses a file in which a
+mesh entry the merge took has no part name for its mesh (`partless_entries`), unless `add_part` gave them. A merge
+whose needs are meshes and whose base pairs every mesh entry gives the bytes it gave before.
+
+[code: rust/bc2-formats/src/shaderdb/merge.rs:245-270] [code: rust/bc2-formats/src/shaderdb/merge.rs:535-690]
+[code: rust/bc2-formats/src/shaderdb/merge.rs:1036-1073]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::an_entry_needed_by_name_brings_its_mesh_part_names]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::entry_mesh_is_the_longest_part_mesh_the_name_begins_with]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::finish_refuses_a_mesh_entry_its_donor_has_no_part_names_for]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::a_base_entry_left_without_part_names_gets_them_from_a_donor]
+[data: round CV1, 2026-11-28: base .opfor-soldiers-orig ONS_MP_004 Dx9, donor mp_012cq, need the sign's 3 entry names: the merger before CV1 gives sha256 cc13c46b... (the crashing 2026-10-30 database, CT1's oracle), after it c3fc8420... - the same 1,904 entries and 24,011 programs plus 82 part names (16 SpeedSign_40_Mesh, 66 for the base's partless house_01_10x8 entries), 0 mesh entries without part names]
+[data: round CV1, 2026-11-28: 39 stock databases (13 levels by Dx9 / 10 / 11): 109 - 158 entries each with no part mesh, none of them named as a mesh's; every database of the game copy (stock, WW2, Vietnam, BFBC1, console ports): none but ONS_MP_002 (12), 004 (9), 005 (12), the house_01_10x8 and SpeedSign_40 entries of OPFOR's old stage 7]
+[data: round CV1, 2026-11-28: Onslaught stage 7 rebuilt from each level's .opfor-shaders-orig: ONS_MP_004 +64 entries +432 part names, the signs 10 entries and 56 part names (SpeedSign_40 16, its Banger 12, StopSign 16, its Banger 12); ONS_MP_002 / 005 / 008 +10 / +59 / +79 entries; all 12 databases 0 mesh entries without part names, no entry or part name of the installed databases removed]
+
+### SHDB-MRG-3: Where the merge departs from the retired Python merger
+
+Status: **verified** · Variants: PC, Xbox 360
+
+The merge's test (`bfbc2-shader-tools/tests/test_shaderdb_merge.py`) compares it with the answers the retired
+Python `shaderdb.Merger` recorded before it went (`merge_golden.json`). The Python merger took an entry without its
+mesh's part names, which no DICE database does (SHDB-MRG-2: in the 39 stock databases and every database of the game
+copy built from them, no mesh entry lacks its part names; the database where one did is the one that crashed at
+0x98BD6E). So DICE's data, not the Python merger, decides here (the porting rule of 2026-11-21), and 21 of the 271
+recorded cases (36 of 1,709 operations) are the Rust merger's answers since round CV1:
+
+- 15 `finish` operations (10 random cases, the five damaged-input cases) are now refused with "entries taken have no
+  mesh-part name for their mesh". Each of them took a mesh entry from a donor that has no part name for its mesh.
+  The Python merger let each file through, and its own read-back check already found it broken (programs in no entry
+  group, unnamed fragments or vertex layouts).
+- 21 `donor` / `part` / `clone` / `finish` operations of 6 random cases take more part names: the merger's part names
+  are a superset of the Python merger's in every one (the old ones kept), and its report counts them
+  (`<donor>: N entries, M mesh-part names`). Nothing else in the merger's lists changes.
+
+The other 250 cases (1,673 operations) still match the Python merger's recorded answers exactly.
+
+[test: bfbc2-shader-tools/tests/test_shaderdb_merge.py::main]
+[test: rust/bc2-formats/src/shaderdb/merge.rs::finish_refuses_a_mesh_entry_its_donor_has_no_part_names_for]
+[data: round CV1 at the merge, 2026-11-28: the 21 cases run with the merger before CV1 (suite main 77f862c71ee7) and after it (79d7312dc21e), lists compared unhashed - only part_names (old a subset of new in every operation) and report differ, plus the 15 refusals]
 
 ## Render state
 

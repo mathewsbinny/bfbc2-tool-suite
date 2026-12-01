@@ -7,6 +7,9 @@
 //!
 //! - [`files`]: game files by name in the unpacked bundles a level is prepared from (`fbrb.manifest`).
 //! - [`dxbc`]: what a compiled shader declares (its `$Globals` and resource bindings) and whether it discards.
+//! - [`dx9`]: the same of a Dx9 database's shader model 3 shader (its constant table, `texkill`, its
+//!   `D3DVERTEXELEMENT9` inputs; round RQ-DX9).
+//! - [`qa`]: `renderqa`'s drawing on any PC renderer (Dx9, Dx10, Dx11) and the cross-API comparison.
 //! - [`material`]: a mesh's draws with a database, as the engine picks them (`renderqa.prepare`).
 //! - [`weather`]: the light and post-process values of a level's active weather state (`renderqa.light`).
 //! - [`placement`]: the level partition's shader-set overrides and model-group members.
@@ -21,6 +24,7 @@
 //! - [`job`]: a frame as a job for the C++ harness (`shaderview`), for the pixel-for-pixel proofs.
 //! - [`error`]: the renderer's errors by kind (round OP1).
 //! - `d3d` (Windows): the Direct3D 11 device that draws a frame (and its post passes) and reads it back.
+//! - `d3d9` (Windows): the Direct3D 9Ex device that draws a frame of Dx9 programs and reads it back (round RQ-DX9).
 //!
 //! Nothing is written to the game copy; every file is read from OPFOR's `work` folder.
 
@@ -35,6 +39,7 @@
     reason = "a draw's set-up reads top to bottom, as the harness makes it"
 )]
 
+pub mod dx9;
 pub mod dxbc;
 pub mod error;
 pub mod files;
@@ -44,6 +49,7 @@ pub mod live;
 pub mod material;
 pub mod placement;
 pub mod post;
+pub mod qa;
 pub mod simple;
 pub mod sky;
 pub mod terrain;
@@ -54,6 +60,8 @@ pub mod world;
 
 #[cfg(windows)]
 pub mod d3d;
+#[cfg(windows)]
+pub mod d3d9;
 
 pub use error::RenderError;
 

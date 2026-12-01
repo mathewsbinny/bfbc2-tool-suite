@@ -73,14 +73,18 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 | 18 | DXT1 (normal maps) | 4 x 4 block | 8 | yes | yes |
 | 1 | DXT3 / BC2 | 4 x 4 block | 16 | yes | yes |
 | 2 | DXT5 / BC3 | 4 x 4 block | 16 | yes | yes |
-| 19, 20 | BC5 / DXN (two channels) | 4 x 4 block | 16 | yes | yes |
+| 19, 20 | DXT5 / BC3 (normal maps: x in alpha, y in green; RNDR-DX9-7) | 4 x 4 block | 16 | yes | yes |
 | 3 | DXT5A: DXT5's alpha half alone | 4 x 4 block | 8 | no | yes |
 | 5 | RGB565 (red top 5 bits, blue low 5) | texel | 2 | no | yes |
 | 9 | 32-bit: PC B, G, R, A bytes; Xbox 360 big-endian A8R8G8B8 words | texel | 4 | yes | yes |
 | 10 | L8 (one channel) | texel | 1 | yes | yes |
 | 13 | RGBA16F (four halves) | texel | 8 | yes | yes |
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:75-85] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [data: PC formats over 1,826 unwrapped textures (2026-11-19): 0 x 871, 2 x 288, 18 x 255, 10 x 226, 20 x 89, 9 x 48, 1 x 24, 19 x 24, 13 x 1; no 3 or 5] [doc: bfbc2-console-convert/FORMAT.md:93-100]
+Formats 19 and 20 were written here as BC5 / DXN until round AUD-FIX1 (2026-11-28); the game creates them as DXT5 on
+Dx9 and BC3 on Dx10 / 11 (round RQ-DX9), and DICE's own normal maps under them are unit normals only when read so
+(RNDR-DX9-7). The block size (16 bytes) is the same either way, so TEX-FMT-2's sizes stand.
+
+Evidence: [exe: the Dx9 texture format map 0x9D6A30 (19, 20 -> DXT5); the Dx10 / 11 maps 0x9D7850 and 0x9D87F0 (2, 19, 20 -> BC3)] [data: round AUD-CV1 NRM-BC3, 2026-11-28: DICE's PC formats 19 / 20 sampled, median texels off the unit disk 0.005 % read as BC3, 3.4 % read as BC5; every installed BFBC1 / BF1943 / Onslaught normal map of these formats (80) BC3 data] [code: rust/bc2-convert/src/texture.rs:75-85] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [data: PC formats over 1,826 unwrapped textures (2026-11-19): 0 x 871, 2 x 288, 18 x 255, 10 x 226, 20 x 89, 9 x 48, 1 x 24, 19 x 24, 13 x 1; no 3 or 5] [doc: bfbc2-console-convert/FORMAT.md:93-100]
 
 ### TEX-FMT-2: PC level size by format
 
@@ -119,9 +123,10 @@ Evidence: [code: rust/bc2-convert/src/texture.rs:487-538] [code: rust/bc2-conver
 Status: **verified** · Variants: PC
 
 DXT1 (0, 18): two RGB565 end colours and 16 2-bit indices; the four-colour palette when colour 0 > colour 1, else
-three colours and transparent black. DXT3 / DXT5 (1, 2): an 8-byte alpha block then a DXT1 colour block. BC5 (19,
-20): two DXT5-style alpha blocks, red then green. The DXT5 alpha block: two 8-bit end values and 16 3-bit indices,
-eight values when end 0 > end 1, else six and 0, 255.
+three colours and transparent black. DXT3 / DXT5 (1, 2): an 8-byte alpha block then a DXT1 colour block. Formats 19
+and 20 are decoded by `texcheck` as BC5 (two DXT5-style alpha blocks, red then green), which is not how the game reads
+them (TEX-FMT-1, RNDR-DX9-7: DXT5 / BC3); task NRM-BC3 moves the suite's decoders to BC3. The DXT5 alpha block: two
+8-bit end values and 16 3-bit indices, eight values when end 0 > end 1, else six and 0, 255.
 
 Evidence: [code: rust/bc2-convert/src/texcheck.rs:103] [code: rust/bc2-convert/src/texture.rs:541-560] [test: rust/bc2-convert/src/texcheck.rs::dxt1_block] [test: rust/bc2-convert/src/texcheck.rs::bc5_and_l8] [test: bfbc2-console-convert/tests/test_texture_helpers_native.py::main]
 

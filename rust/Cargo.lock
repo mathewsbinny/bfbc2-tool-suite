@@ -420,6 +420,7 @@ dependencies = [
  "bc2-menu",
  "bc2-navbuild",
  "bc2-pyrt",
+ "bc2-render",
  "bc2-scene",
  "bc2-stockmp",
  "bc2-terragen",
@@ -427,6 +428,7 @@ dependencies = [
  "embed-resource",
  "flate2",
  "regex",
+ "serde",
  "serde_json",
  "sha1_smol",
  "windows-sys 0.61.2",
@@ -460,6 +462,7 @@ dependencies = [
  "bc2-gamefs",
  "bc2-install",
  "bc2-levelwrite",
+ "bc2-menu",
  "bc2-navbuild",
  "bc2-render",
  "bc2-scene",
@@ -485,6 +488,7 @@ version = "0.1.0"
 dependencies = [
  "bumpalo",
  "flate2",
+ "frostbite-core",
  "libz-rs-sys",
  "memchr",
  "proptest",
@@ -492,6 +496,10 @@ dependencies = [
  "sha1_smol",
  "stats_alloc",
  "thiserror 2.0.21",
+ "x360-containers",
+ "x360-frostbite",
+ "x360-granny",
+ "x360-havok",
 ]
 
 [[package]]
@@ -508,6 +516,7 @@ dependencies = [
  "sha1_smol",
  "thiserror 2.0.21",
  "windows-sys 0.61.2",
+ "xenolith-ledger",
 ]
 
 [[package]]
@@ -539,6 +548,7 @@ dependencies = [
  "sha1_smol",
  "thiserror 2.0.21",
  "windows-sys 0.61.2",
+ "xenolith-ledger",
 ]
 
 [[package]]
@@ -576,6 +586,8 @@ dependencies = [
  "bc2-tools",
  "png",
  "regex",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -592,6 +604,8 @@ dependencies = [
  "proptest",
  "rayon",
  "regex",
+ "serde",
+ "serde_json",
  "sha1_smol",
  "thiserror 2.0.21",
  "windows-sys 0.61.2",
@@ -613,7 +627,6 @@ dependencies = [
  "bc2-shader",
  "bc2-stockmp",
  "bc2-tools",
- "bc2-xma",
  "bumpalo",
  "iced-x86",
  "pyo3",
@@ -658,7 +671,7 @@ version = "0.1.0"
 dependencies = [
  "proptest",
  "rayon",
- "thiserror 2.0.21",
+ "x360-xenos-shader",
 ]
 
 [[package]]
@@ -695,7 +708,7 @@ dependencies = [
 name = "bc2-xma"
 version = "0.1.0"
 dependencies = [
- "thiserror 2.0.21",
+ "x360-xma",
 ]
 
 [[package]]
@@ -1440,6 +1453,16 @@ name = "foreign-types-shared"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
+
+[[package]]
+name = "frostbite-core"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "flate2",
+ "rayon",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "futures-core"
@@ -4296,10 +4319,91 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ea6fc2961e4ef194dcbfe56bb845534d0dc8098940c7e5c012a258bfec6701bd"
 
 [[package]]
+name = "x360-containers"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "sha1_smol",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "x360-frostbite"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "flate2",
+ "frostbite-core",
+ "memchr",
+ "rayon",
+ "regex",
+ "thiserror 2.0.21",
+ "x360-containers",
+ "x360-granny",
+ "x360-havok",
+ "x360-xenos-shader",
+ "x360-xenos-texture",
+]
+
+[[package]]
+name = "x360-granny"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "flate2",
+ "rayon",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "x360-havok"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "x360-xenos-shader"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "rayon",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "x360-xenos-texture"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "x360-xma"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "xcursor"
 version = "0.3.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "163b33ed8786455e2fa5d72f554057ce3f3182425434f756cd39c99839d88e23"
+
+[[package]]
+name = "xenolith-ledger"
+version = "0.1.0"
+source = "git+https://github.com/mathewsbinny/xenolith.git?tag=v0.2.0#7046f4c42a62a3a25e0855fa22977ce626d2312f"
+dependencies = [
+ "regex",
+ "serde",
+ "serde_json",
+ "windows-sys 0.61.2",
+]
 
 [[package]]
 name = "xkbcommon-dl"

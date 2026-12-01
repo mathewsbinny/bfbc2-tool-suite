@@ -317,6 +317,12 @@ def rel(p: str, root: str | None) -> str:
     return os.path.relpath(p, root).replace('\\', '/') if root else p
 
 
+def bf1943_rel(p: str) -> str:
+    """A BF1943 bundle's label, wherever the extracted copy is: <bf1943>/<its path in dist\\xenon>."""
+    from bfbc2core import paths
+    return '<bf1943>/' + os.path.relpath(p, paths.bf1943_xenon(SIBLINGS_OF, quiet=True)).replace('\\', '/')
+
+
 # ------------------------------------------------------------------------------------------------ parse
 
 def parse_sum(*a: Any, **k: Any) -> Any:
@@ -341,7 +347,7 @@ def parse_item(item: tuple[str, str, str, int | None], tool: str, root: str) -> 
     if item[0] == 'bf1943':
         from bfbc2core import paths
         paths.use_folder(tool)
-    label = rel(item[1], root) + (f':{item[2]}' if item[2] else '')
+    label = (bf1943_rel(item[1]) if item[0] == 'bf1943' else rel(item[1], root)) + (f':{item[2]}' if item[2] else '')
     try:
         data = tsn._load(item)
     except Exception as e:           # noqa: BLE001

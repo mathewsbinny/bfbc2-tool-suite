@@ -92,10 +92,8 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let lv = lv.to_ascii_lowercase();
     let (xoff, zoff) = (nums[0], nums[1]);
     let l = join(&root, &["work", "levels", &lv])?;
-    let common: Vec<String> = ["mp_common", "sp_common"]
-        .iter()
-        .map(|c| join(&root, &["work", "navkit", "common", c]))
-        .collect::<PyResult<_>>()?;
+    let common =
+        inputs::common_dirs(&join(&root, &["work"])?, &["mp_common", "sp_common"]).map_err(crate::navshared::fail)?;
     let flag = flagged_sectors(&l, &common, xoff, zoff)?;
     let stacked: BTreeSet<(i64, i64)> = match samples {
         // `if samples_path`: an empty argument is no samples

@@ -1,4 +1,4 @@
-r"""meshport.py on Battlefield 1943's models (game tier; skipped without the Rising Sun workspace or the game copy).
+r"""meshport.py on Battlefield 1943's models (game tier; skipped without BF1943 in the data root or the game copy).
 
 - the oracle: BF1943 weapon models that BFBC2 shipped (Type 100, Nambu pistol, M1911A1, Mk 2 grenade, Shin Gunto)
   port to BFBC2's own files: the same parts, counts, offsets, index buffer and bone palettes (renumbered from BF1943's

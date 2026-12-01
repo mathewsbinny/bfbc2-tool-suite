@@ -281,6 +281,7 @@ pub fn shadertranslate_plan<'py>(
         patches: name_of(patches)?,
         terrain_fragments: (name_of(&terrain_fragments.0)?, name_of(&terrain_fragments.1)?),
         soldier,
+        meshless: false,
     };
     let mut err: Option<PyErr> = None;
     let mut call = || -> Result<PlannedParts, String> {

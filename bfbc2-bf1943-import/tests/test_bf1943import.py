@@ -11,7 +11,7 @@ Without game data (quick tier):
   4 KiB apart and almost no span budget, a two-member gzip payload, a stored payload, a refused bundle, the on-disk
   index used and refreshed, a bundle changed after the open refused (needs the BF1943 suite's bundle reader).
 
-With --game (game tier; skipped without the Rising Sun workspace and the BF1943 suite next to this one):
+With --game (game tier; skipped without BF1943 in the data root and the BF1943 suite next to this one):
 - check: every BF1943 animation, delta animation and skeleton converts, reads as a PC file with the source's object
   tree, and every renumbered bone table names the same bones in BFBC2's soldier; every tree comparison it makes is
   answered by same_clean as by the reference;

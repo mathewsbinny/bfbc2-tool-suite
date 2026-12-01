@@ -30,7 +30,7 @@ the image check.
 [code: opfor:src/dll/bc2.h:136-158]
 [code: opfor:src/dll/opfor.cpp:162-188]
 [code: opfor:src/dll/opfor.cpp:370]
-[doc: opfor:research/BFBC2_DECOMP_RESEARCH.md:17-18]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:17-18]
 
 ### MOD-HOOK-1: A hook is a 5 - 27 byte jump to a 32-byte trampoline, after its bytes are checked
 
@@ -118,7 +118,7 @@ Status: **implemented** · Variants: PC
 [code: opfor:src/dll/opfor.cpp:192-211]
 [code: opfor:src/dll/patches.cpp:30-72]
 [code: opfor:src/dll/patches.cpp:145-149]
-[doc: opfor:research/BFBC2_DECOMP_RESEARCH.md:93-98]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:93-98]
 
 ### MOD-PATCH-1: Vietnam without sign-in, and scoring with fewer than four players
 
@@ -132,8 +132,8 @@ Status: **implemented** · Variants: PC
 
 [code: opfor:src/dll/patches.cpp:91-108]
 [code: opfor:src/dll/patches.cpp:123-132]
-[doc: opfor:research/WW2_THIRD_MODE.md:27]
-[doc: opfor:research/WW2_AWARDS_COMPARISON_2026-11-15.md:237]
+[doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:29]
+[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:239]
 
 ### MOD-MODE-1: The Pacific War as a third game mod
 
@@ -162,7 +162,7 @@ All gated by `[gamemode] pacific_war=1`, and all after the first row only if tha
 [code: opfor:src/dll/gamemode.cpp:376-380]
 [code: opfor:src/dll/gamemode.cpp:462-512]
 [code: opfor:src/dll/gamemode.cpp:636-711]
-[doc: opfor:research/WW2_THIRD_MODE.md:22-73]
+[doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:24-75]
 
 ### MOD-BRWS-1: The offline server browser and the mode names
 
@@ -233,7 +233,7 @@ Status: **implemented** · Variants: PC
 [code: opfor:src/dll/prompts.cpp:47-63]
 [code: opfor:src/dll/prompts.cpp:169-194]
 [code: opfor:src/dll/inputframe.cpp:19-59]
-[doc: opfor:CONTROLLER_PLAN.md:77-102]
+[doc: bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-104]
 
 ### MOD-WW2-1: The WW2 gameplay patches
 
@@ -257,7 +257,7 @@ Status: **implemented** · Variants: PC, BF1943
 [code: opfor:src/dll/horn.cpp:46-60]
 [code: opfor:src/dll/voprobe.cpp:29-33]
 [code: opfor:src/dll/voprobe.cpp:113-121]
-[doc: opfor:research/WW2_REPAIR_STATIONS_LANDING_GEAR_RE_2026-11-14.md:186]
+[doc: private:opfor-research/research/WW2_REPAIR_STATIONS_LANDING_GEAR_RE_2026-11-14.md:186]
 
 ### MOD-PERS-1: The offline career, the profile and the stats screens
 
@@ -282,7 +282,7 @@ Status: **implemented** · Variants: PC
 [code: opfor:src/dll/stats_screens.cpp:52-64]
 [code: opfor:src/dll/stats_screens.cpp:632-640]
 [code: opfor:src/dll/onslaught_hud.cpp:48-75]
-[doc: opfor:research/BFBC2_DECOMP_RESEARCH.md:174-185]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:174-185]
 
 ### MOD-DEV-1: Diagnostics and AI research, off by default
 
@@ -317,6 +317,121 @@ registry and mutex names redirected; `[paths] userdata=shared` makes it trace-on
 [code: opfor:src/dll/net.cpp:400-426]
 [code: opfor:src/dll/userdata.cpp:416-457]
 [code: opfor:src/dll/opfor.cpp:391-396]
+
+## 3. The patch-site table (round HK0)
+
+Round HK0 (2026-11-27) audited every guard, hook, patch and probe battlefield-opfor's host (`OPFOREngine.exe`, which
+maps the exe itself as `engine\frostbite.bin`) applies, and every OPFOR site it lacks, against the executable and the
+private decompiled database DC0. The result is one table, [patch_sites/](patch_sites/): a TOML file per family, one
+`[[site]]` record per site. It is the single source of truth for where the host patches the engine: the host's
+constants are checked against it (MOD-SITE-4), and each record links its trail article in battlefield-opfor's
+knowledge base (`docs/engine/host-patching/`). Addresses and plain-language facts only, never decompiled code.
+
+### MOD-SITE-1: One record per patch site, with its bytes, function, owner, gate and verdict
+
+Status: **verified** · Variants: PC
+
+A record holds: `id` (`<family prefix>.<module>.<name>`, unique), the `address` (or `addresses` for one change made at
+several identical sites, or `where` for a site with no exe address: a host import slot, a run-time vtable slot, host
+code), `length`, `kind` (detour, guard, byte_patch, call_redirect, iat, vtable_slot, data_write, probe, scanner,
+engine_call), `family` (network, userdata, era-menus, levelfix, persistence, input, ww2, onslaught, probes,
+host-core), `status` (applied, inert, opfor-only, planned, retired), `era` (all, console, bfbc1, bf1943, dev) and the
+`gate` in words, DC0's containing `function` with its size, whether the site is its start (`at_start`) and whether DC0
+confirms it (`dc0`: confirmed, unconfirmed, none), the `original` bytes as upper-case hex, the `patch`, the
+`convention` and what the hook must `preserve`, the `callers`, the owning `rules`, the `code` location in
+battlefield-opfor (or OPFOR), the OPFOR equivalent, the `root_cause` class (data, engine, n/a, unknown) with the
+`converter_fix` that would remove a data guard, a `better_hook`, the `issues`, and the audit's `verdict` (keep, fix,
+move, replace, retire; for OPFOR-only sites port, superseded, not-needed, dev-only) with its `confidence`, and the
+`trail` link. A vtable slot names the function it must hold (`holds`). The checks: every field known and typed, the
+enumerations, ids unique, every rule defined, addresses inside the image, the bytes' count equal to `length`, no
+decompiler auto-names, and no two applied write sites overlapping unless both records declare it (`overlaps`).
+
+HK0's table: 471 records in 16 files, 452 exe addresses. 416 are battlefield-opfor's (398 applied; 18 inert: the
+legacy proxy `opfor-dll`'s code and network patches, which find nothing to patch under the host), 55 OPFOR-only.
+
+[code: spec/probes/patch_sites.py:77-185]
+[test: tests/test_patch_sites.py::test_real_table]
+[test: tests/test_patch_sites.py::test_schema]
+[test: tests/test_patch_sites.py::test_overlaps]
+[data: spec/engine/patch_sites/*.toml, round HK0 2026-11-27: 471 records, 2 declared overlaps (0x4CF9A2 + 7 covers the 0x4CF9A6 site; the prompts' push immediate written at start and at run time)]
+
+### MOD-SITE-2: Every record's original bytes and import slots match build 795745
+
+Status: **verified** · Variants: PC
+
+The probe reads the executable as the loader maps it (a section's tail past its raw data reads as zeros) and compares
+each record's `original` at each of its addresses; an `iat` record's slot must be the exe's import slot of the DLL
+and function it names (by name, or by ordinal when the exe imports it so), a record saying `not imported` must name
+an import the exe lacks, and a `vtable_slot` must hold its `holds` value.
+
+[code: spec/probes/patch_sites.py:188-303]
+[test: tests/test_patch_sites.py::test_exe]
+[data: HK0 run on frostbite.bin (the same file as OPFOR's game copy of BFBC2Game.exe, SHA-256 c603f686...): 386 records' original bytes matched, 35 import slots, 6 absent imports, 3 vtable slots; 0 differences]
+
+### MOD-SITE-3: Every site's containing function is DC0's, or DC0 has none
+
+Status: **verified** · Variants: PC
+
+For every code site (detour, guard, byte patch, call redirect, probe, engine call) the probe finds DC0's function
+containing the address: it must start at the record's `function`, with its size and its confirmed flag; a record
+saying `dc0 = "none"` must be in no DC0 function. HK0: 385 sites in DC0 functions, of which one is a function DC0
+does not confirm (0x4C8A70: nothing references it, so its guard never runs); 10 sites in no DC0 function at all
+(0x775D1F, 0xAF7140, 0x78EDA0, 0x9C28A9, 0x53E5F7, 0x507F80, 0x870070, and the OPFOR-only 0x7CC840, 0xE955D0,
+0x56A890): regions DC0 left as unanalysed bytes, where a boundary can only be read from the bytes.
+
+[code: spec/probes/patch_sites.py:306-336]
+[test: tests/test_patch_sites.py::test_dc0]
+[data: HK0 run against DC0's index (98,130 functions): 385 functions matched, 10 sites outside, 1 unconfirmed]
+
+### MOD-SITE-4: The host's source names every applied address; the table can be emitted as Rust
+
+Status: **implemented** · Variants: PC
+
+Given battlefield-opfor's checkout (`--bfo`; never found on its own, since the host's line numbers move with every
+edit) the probe checks every applied record's `code` location exists and that the file
+names the address (as `0x006E_A340`, `0x006EA340` or `0x6EA340`; `code_literal = false` where the address is
+computed). `--rust <file>` writes the applied sites as a Rust table (`id`, `address`, `original`, `function`) for the
+host to test its own constants against, so a wrong address or prologue fails a test instead of the game, and
+`OTHER_APPLIED`, the applied sites whose bytes are only described (`original_note`), by address. Round HK1c vendors
+it as battlefield-opfor's `crates/opfor-host/src/patch_sites.rs` (regenerated by
+`crates/opfor-host/tools/regen_patch_sites.ps1`) and tests every `install_detour` / `patch_verified` /
+`bytes_match` constant against it (`patch_sites_check`). HK0: 416 code locations found, 351 addresses named in their
+file.
+
+[code: spec/probes/patch_sites.py:339-395]
+[test: tests/test_patch_sites.py::test_bfo]
+[test: tests/test_patch_sites.py::test_rust_module]
+
+### MOD-FIX-2: battlefield-opfor's level-fix guards: 275, nearly all over converted data
+
+Status: **observed** · Variants: PC, BF1943
+
+Beyond OPFOR's guards (MOD-FIX-1, five of which it shares) battlefield-opfor's host carries 275 level-fix records
+(`levelfix/`: vo 148, havok 53, net 32, trie 28, render 10, ui 2, the pointer helpers and the frame-based fault
+helper). They are installed once at host start from the start mode: 7 in every era (the static-model-group part
+set-up, the voice-over walk, the two texture bindings, the string compare, the helpers), 29 on BF1943 and BFBC1, 239
+on BFBC1 alone (most added on 2026-11-26 while bringing up BFBC1's first single-player level). HK0 reads 246 as caused
+by our converted data (null references DICE's data never leaves: the BFBC1 soldiers' character physics, AI settings
+sub-objects, Havok packfiles the port leaves unconverted, unresolved mesh, blueprint and shader-database references,
+texture handles never resolved), 6 as engine fragility, 20 unknown. Verdicts: 203 retire once the named converter
+fix is proven, 47 fix, 15 replace, 10 keep. None of them counts its hits, so none can yet be retired with evidence.
+
+[data: round HK0 audit, 2026-11-27: spec/engine/patch_sites/levelfix_*.toml, 275 records; root causes read from DC0's callers]
+[exe: 0x8F4720, 0x6EA340, 0x9BC68E, 0x9BC661, 0x4304D0 (every era); 0x4BCBE0 - 0x4CF9A6 (the trie guards, BF1943 and BFBC1); 0xB110E0 (the BFBC1 character constructor the character-physics guards follow)]
+
+### MOD-BFO-1: Sites only battlefield-opfor's host has: the mapping, the TLS index, import overrides, the Present slot
+
+Status: **observed** · Variants: PC
+
+The host maps the exe at 0x400000 itself and writes 0 to its TLS index (0x187AC7C), so the exe's TLS data shares the
+host's block; it overrides imports the OPFOR module never touched (`OutputDebugStringA` 0x140533C, `SwitchToThread`
+0x1405268, `_BinkOpen@8` 0x1405A64, `XInputGetState` 0x1405A5C, `CreateWindowExA` 0x14058AC and the VFS's file
+functions 0x14052EC, 0x1405154, 0x14052A4), reads the display adapter's mode list (0x1572A60), writes the swap
+chain's Present slot at run time, and for the air raid builds the type map and the minimap selector. All are in the
+table (families host-core, input, ww2).
+
+[exe: 0x187AC7C TLS index; import slots 0x140533C, 0x1405268, 0x1405A64, 0x1405A5C, 0x14058AC, 0x14052EC, 0x1405154, 0x14052A4]
+[data: round HK0 audit, 2026-11-27: spec/engine/patch_sites/host_core.toml, input.toml, ww2.toml]
 
 ## Open questions
 

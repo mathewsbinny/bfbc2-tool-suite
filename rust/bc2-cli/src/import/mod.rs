@@ -86,7 +86,7 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let suite = crate::pyproc::suite_root().to_string_lossy().into_owned();
     let folder = opt("--source")
         .filter(|s| !s.is_empty())
-        .map_or_else(|| default_source(&suite), str::to_owned);
+        .map_or_else(|| default_source(&suite, py), str::to_owned);
     let source = Source::open(&folder, &suite)?;
     if cmd != "list" {
         return Err(Fail::Python);

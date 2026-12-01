@@ -3,13 +3,15 @@
 //! so they cover every mesh the level draws: its own database plus the entries of other PC levels ([`donors`], in
 //! order: a name two donors have comes from the first) for the meshes it lacks.
 //!
-//! Why (Project OPFOR's DEVELOPMENT_NOTES.md section 4, "Nelson Bay"): a level's compiled shader databases hold
+//! Why (Project OPFOR's DEVELOPMENT_NOTES.md (private research notes) section 4, "Nelson Bay"): a level's compiled shader databases hold
 //! entries only for the meshes that level places, and a mesh with no entry draws invisibly. The needs are every mesh
 //! the level's own partitions name (`shaderdb.py needs`), [`EXTRA`] (meshes reached through shared bundles: the flags,
 //! the AI's shotgun, the Onslaught vehicles, the XM307, and [`PAIRS`]' whole entry names) and the meshes the level's
-//! vehicle spawns draw ([`spawned_meshes`]: with the shader set each spawn draws with). The merge is the suite's
-//! (`bc2_convert::shadercmd::cmd_merge`, `shaderdb.py merge`'s): it copies DICE's compiled programs from the donors
-//! and translates nothing. Nothing is shipped: every database is read from the user's game copy at build time.
+//! vehicle spawns draw ([`spawned_meshes`]: with the shader set each spawn draws with), and every mesh the level
+//! reaches through references in its own and the shared bundles (the shader audit's closure, round CV1: placed
+//! objects of `mp_common`'s blueprints, as `ONS_MP_004`'s road signs, and their destroyed meshes). The merge is the
+//! suite's (`bc2_convert::shadercmd::cmd_merge`, `shaderdb.py merge`'s): it copies DICE's compiled programs from the
+//! donors and translates nothing. Nothing is shipped: every database is read from the user's game copy at build time.
 //!
 //! The work folder's files are the Python's byte for byte (rust/BENCHMARKS.md "OR10").
 
@@ -29,8 +31,10 @@ const BARRACK: &str = "objects/buildings/barrack/barrack_mesh/objects/buildings/
 /// the mesh: a need names a mesh, and one entry of it counts as covered. The console house across the creek at A
 /// (`house_01_10x8`) draws with the mesh's own set; the donor that had the mesh placed it with the snow set, so the
 /// house was see-through (play test 2026-10-29; `sp_02` has them). Atacama's barracks are placed with the mesh's own
-/// set (the base has their green / yellow variants only). Not the 40 km/h sign: drawn with `mp_012cq`'s entries it
-/// crashed the renderer at 0x98BD6E (automated load test 2026-10-30); the signs stay invisible.
+/// set (the base has their green / yellow variants only). The 40 km/h sign is no pair: its entries needed by name came
+/// without their mesh-part names and crashed the renderer at 0x98BD6E (automated load test 2026-10-30); the merger
+/// now takes a taken entry's part names (SHDB-MRG-2) and the signs are needed as the meshes the level reaches
+/// (round CV1).
 pub const PAIRS: [(&str, &str, &[&str]); 2] = [
     (
         "house_01_10x8",
@@ -227,6 +231,16 @@ impl AuditIndex {
         }
     }
 
+    /// The partition's XML beside it, else its DBX converted in memory (an unpack with XML for some partitions only,
+    /// as `work\console_shaders\shared\mp_common_level`: the road signs' blueprints, their Banger and stop-sign
+    /// meshes had none, so the closure did not reach them), or None.
+    fn xml_any(&self, part: &str) -> Option<String> {
+        self.xml(part).or_else(|| {
+            let d = std::fs::read(self.files.get(part)?).ok()?;
+            bc2_formats::dbx::to_xml(&d).ok()
+        })
+    }
+
     /// `xml(part)`: the partition's XML (read with `errors='replace'`), or None.
     fn xml(&self, part: &str) -> Option<String> {
         let f = self.files.get(part)?;
@@ -251,7 +265,7 @@ impl AuditIndex {
 /// hand and missed the ones added since (the Vodnik, the quad bike, the AA-BMD3 and the KORD were invisible on their
 /// Onslaught maps, 2026-11-13).
 #[expect(clippy::too_many_lines, reason = "console_shaders.spawned_meshes, step by step")]
-fn spawned_meshes(a: &Args, src: &str) -> R<Vec<String>> {
+fn spawned_meshes(a: &Args, src: &str) -> R<(Vec<String>, Vec<String>)> {
     let lv = a.lv.as_str();
     let pc = PC_MAP
         .iter()
@@ -292,9 +306,40 @@ fn spawned_meshes(a: &Args, src: &str) -> R<Vec<String>> {
             None => Ok(None),
         }
     };
-    let level = xml(&format!("levels/{lv}"))?
+    let level_part = format!("levels/{lv}");
+    let level = xml(&level_part)?
         .filter(|x| !x.is_empty())
         .ok_or_else(|| OnsError::Exit(format!("{lv}: no level partition to find its vehicles in")))?;
+    // every mesh the level reaches through references (its placed objects' blueprints and what they reference -
+    // their destroyed (Banger) meshes -, kits, weapons, vehicles): the shader audit's closure, as mesh needs (round
+    // CV1: ONS_MP_004's road signs are reached only through mp_common's blueprints; needed by entry name they were
+    // merged without their mesh-part names, spec SHDB-MRG-2)
+    let mut reached: BTreeSet<String> = BTreeSet::new();
+    {
+        let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+        let mut stack = vec![level_part];
+        while let Some(part) = stack.pop() {
+            if !seen.insert(part.clone()) {
+                continue;
+            }
+            // the unpacked bundles only, as the audit's closure (the game copy's index would reach every level's)
+            let Some(x) = ix.xml_any(&part).filter(|x| !x.is_empty()) else {
+                continue;
+            };
+            if part.ends_with("_mesh")
+                && let Some(m) = MESH.captures(&x)
+            {
+                reached.insert(m[2].to_lowercase());
+                continue;
+            }
+            for c in REF.captures_iter(&x) {
+                let p = c[1].to_lowercase();
+                if !seen.contains(&p) {
+                    stack.push(p);
+                }
+            }
+        }
+    }
     // each spawn's vehicle and the shader set it draws with (MeshShaderSetNumber: Atacama's desert M1A2 is set 1)
     let mut spawns: BTreeSet<(String, u64)> = BTreeSet::new();
     for b in SPAWN.captures_iter(&level) {
@@ -378,7 +423,7 @@ fn spawned_meshes(a: &Args, src: &str) -> R<Vec<String>> {
             }
         }
     }
-    Ok(out.into_iter().collect())
+    Ok((out.into_iter().collect(), reached.into_iter().collect()))
 }
 
 /// A `shaderdb.py` command's failure as the stage's refusal (the Python's `run` raised `failed: <command line>`).
@@ -405,7 +450,7 @@ fn merge_all(a: &Args, out: &mut StageOut) -> R<Merged> {
     fbrb(&["unpack", &bundle, &src])?;
     let needs = joins(&work, &[lv, "needs.txt"]);
     shadercmd::write_needs(&src, &needs).map_err(|e| tool(&format!("needs {src} -o {needs}"), &e))?;
-    let vehicle_meshes = spawned_meshes(a, &src)?;
+    let (vehicle_meshes, reached) = spawned_meshes(a, &src)?;
     out.printed.push(format!(
         "  {} meshes the level's vehicles draw: {}",
         vehicle_meshes.len(),
@@ -415,10 +460,15 @@ fn merge_all(a: &Args, out: &mut StageOut) -> R<Merged> {
             .collect::<Vec<_>>()
             .join(", ")
     ));
+    out.printed.push(format!(
+        "  {} meshes the level reaches through references",
+        reached.len()
+    ));
     // open(needs, 'a'): '\n' + the names + '\n', in text mode
     let mut need_text = read(&needs)?;
     let mut all = extra();
     all.extend(vehicle_meshes);
+    all.extend(reached);
     need_text.extend(format!("\n{}\n", all.join("\n")).replace('\n', "\r\n").as_bytes());
     write(&needs, &need_text)?;
     let root = a.root.clone();

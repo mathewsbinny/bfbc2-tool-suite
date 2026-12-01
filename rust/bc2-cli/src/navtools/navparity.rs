@@ -27,7 +27,7 @@ use bc2_navbuild::pyjson::Value as NValue;
 
 const SOURCE: &str = include_str!("../../../../bfbc2-auto-navkit/tools/navparity.py");
 
-pub use crate::navshared::parityrow::{LEVELS, ONSLAUGHT};
+pub use crate::navshared::parityrow::LEVELS;
 
 /// (key, heading, decimals: None for `'{}'`)
 const COLUMNS: [(&str, &str, Option<usize>); 23] = [

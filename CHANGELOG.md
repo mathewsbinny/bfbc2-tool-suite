@@ -4,6 +4,16 @@ What changed for the suite's users, version by version. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): each version lists what was **Added**, **Changed**,
 **Fixed** and **Removed**, newest first.
 
+**Only what a user notices** (round TK0, 2026-11-28). The other records each have one home:
+- which rounds ran, when, and in which version: the task registry, `tasks/registry.toml`, and `ROADMAP.md`'s Done
+  list generated from it;
+- the measurements and proofs: `rust/BENCHMARKS.md`;
+- how the work was done: the commit messages.
+
+A round does not edit this file on its branch. Its entries are a fragment, `tasks/changes/<task id>.md`, and
+`python tasks\build.py merge <code>` adds them under **Unreleased** at the merge (`RELEASING.md`). The entries of
+versions up to 0.37.0 were written before this rule, and are kept as they were.
+
 **Versions.** The suite uses [Semantic Versioning](https://semver.org/) and is before 1.0, so a version is
 `0.MINOR.PATCH`:
 
@@ -13,10 +23,11 @@ What changed for the suite's users, version by version. The format follows
 - **PATCH** goes up for fixes only.
 - **A merge that removes something bumps MINOR at once** (round QW2, audit AU3 AR-9): a command line, a subcommand
   or option, a Python function or module another project imports (Project OPFOR's), a Rust public API, or a file
-  format or folder a tool reads or writes. The merge itself writes the new `VERSION` and turns **Unreleased** into
-  that version (`RELEASING.md`, "A merge that removes something"), so Project OPFOR's version pin
-  (`opforcore.paths.SUITE_REQUIRES`, at least one version and below the next minor) sees every breaking change.
-- 1.0 is the full suite release (`ROADMAP.md`, priority 8).
+  format or folder a tool reads or writes. The merge's `python tasks\build.py merge` writes the new `VERSION` and
+  turns **Unreleased** into that version (`RELEASING.md`, "At the merge: the version is assigned"), so Project
+  OPFOR's version pin (`opforcore.paths.SUITE_REQUIRES`, at least one version and below the next minor) sees every
+  breaking change. A branch never numbers its own version.
+- 1.0 is the full suite release (the task `Release`, the last priority group in `ROADMAP.md`).
 
 The version lives in one place, the `VERSION` file at the repository's root. `bfbc2core.__version__`,
 `bfbc2.exe --version`, `bfbc2-editor --version`, the editor's Help window and the hub's title all read it. How to
@@ -28,20 +39,352 @@ landed on `main`.
 
 ## [Unreleased]
 
-## [0.39.0] - 2026-11-27
+### Added
 
-Round OR16 (the suite's remaining live and partly Python, first part): NavKit's DICE-parity measures in Rust.
+- **The patch-site table** (round HK0; spec MOD-SITE-1 - 4, MOD-FIX-2, MOD-BFO-1): `spec/engine/patch_sites/*.toml`,
+  one record per site where battlefield-opfor's host or Project OPFOR's module changes BFBC2Game.exe build 795745
+  (471 records: address, DC0's containing function, original bytes, patch, convention, gate, owning rules, code
+  location, root cause, audit verdict, trail link). `spec/probes/patch_sites.py --check` checks the table, and with
+  the executable, DC0's index or `--bfo <checkout>` the bytes and import slots, the function boundaries and the
+  host's code locations; `--rust <file>` emits the applied sites as a Rust table. Quick tiers `spec-patch-sites`
+  and `patch-sites-tool` (`tests/test_patch_sites.py`, synthetic input).
+- An MIT-only build: `bfbc2.exe` (bc2-cli) and the Rust module (bc2-py) built with `--no-default-features` link no
+  `bc2-xma`, the LGPL-2.1-or-later XMA2 decoder; in that build EA-XMA streams do not decode. The checks workflow's
+  `mit-only` job proves it with `cargo tree` on every push.
 
 ### Changed
 
-- `bfbc2.exe navparity run` measures in Rust: every level's row (the sector comparison, D lines and F cells, AI
-  order positions, stale reference nodes, islands, ladder ground, the directed measures) is
-  `bc2_navbuild::navparity::level_row`, and the run is saved and tabled without Python. On the 15 regression levels
-  every row is identical to the Python's, about 2.2 times as fast (`rust/BENCHMARKS.md` "OR16").
-- `navparity.run_level` (navregress, the harness, `navsample_offline`) takes its row from the core
-  (`bc2_native.navkit_parity_row`); the Python measures stay as the reference, used where the core refuses a file.
-- The path-data reader of the editor's AI workspace (`navdata::load`, `compare_cells`) moved into `bc2-navbuild`
-  (`bc2_navbuild::navdata`); the editor re-exports it, with the same answers and error texts.
+- `bc2-xma` is behind an `xma` Cargo feature (bc2-convert's, on by default in bc2-cli and bc2-py). The published
+  `bfbc2.exe` and module are built with it, so they combine the suite's MIT code with the LGPL-2.1-or-later decoder;
+  README.md ("Licence"), RELEASING.md and the native release notes say so.
+
+### Added
+
+- `tasks/build.py next`, `stale` and `budget`, and `merge <code> --actual-h X --tokens N`: the agent harness's scheduling helpers, with optional registry fields `needs_slot`, `est_h`, `actual_h`, `tokens`, `worktrees` and `agent_state`.
+
+### Added
+
+- **The data architecture** (round DA0, `docs/DATA_ARCHITECTURE.md`): one data root outside every repository (`BFBC2_DATA`, else the settings' `data_root`, else `<projects>\_data`) with seven categories (sources, extracted, work, staging, installs, private, archive), a registry of 22 data sets (`core/bfbc2core/data_registry.json`, `bfbc2-data-registry/1`) and one resolver, `data_path(kind, name)`, in Rust (`bc2_gamefs::data::registry`) and Python (`bfbc2core.datareg`). The private tier is `battlefield-decomp-work` (one folder per game), outside the data root.
+- `bfbc2 data where <kind> <name>`, `bfbc2 data doctor` (read-only: each set's place, size, budget, manifest check and users; duplicated game copies; stale scratch; junctions and the dangerous ones; privacy; orphaned worktrees and build folders; unregistered folders; a fix for each problem; `--json`, `--full`), `bfbc2 data plan` (the migration as steps with sizes, consumers and the rounds they wait for; writes the plan only) and `bfbc2 data apply <plan>` (nothing without `--yes`; guarded, journaled, resumable).
+- Verification manifests (`bfbc2-data-manifest/1`; the BF1943 extraction's manifest reads as one).
+
+### Changed
+
+- `bfbc2 settings` (OR15) keeps the settings file's `data_root`: `Settings` has the field, and `game-folder` / `--clear` change only the game folder.
+- caches.py: `WORK_KINDS` has `navkit_stage` (a cache); `work_by_kind` reads OPFOR's `work\` from the data root once it has moved (`opfor_work`).
+
+Round XM3: the suite's proven FbRB, DBX (binary, DbxEdit's XML and import), xml-instance and APT / BIGF readers and
+writers now also live in xenolith's `engines/frostbite-core` (moved from `rust/bc2-formats` at commit 13f467a2, with
+their tests and DbxEdit's recorded XML fingerprints), replacing xenolith's own rewrites, which corrupted data. The
+suite's code is unchanged; it keeps its copy until it depends on xenolith by tag (task XM3B).
+
+### Changed
+- `tasks/registry.toml`: XM3 ready to merge (xenolith branch `xm3`, battlefield-opfor branch `xm3`); its follow-ups
+  XM3B (the suite on `frostbite-core` by tag), XM3C (the other copied families) and XM3D (battlefield-opfor's BFBC1
+  install re-run on the fixed writers) registered.
+
+The bot navigation measurement gate: how well bots can walk a level on a path-data file, measured offline in Rust
+and held to a stored baseline (round BOT0's method, `spec/transforms/botmeasure.md`).
+
+### Added
+
+- `bfbc2 botmeasure measure | run | gate | fixture`: a level's spawns (its prepared XML's `AlternateSpawnEntityData`,
+  or a stock-MP configuration's spawners) routed to its objectives (the M-COMs on Rush, the capturable points
+  otherwise) on one or more `.hpd` files: routes found, Rush stage to next stage, median length and detour, the
+  time at 3.5 and 6.3 m/s, islands (and those of 25 nodes or more), the main network's share, walkable and main
+  area, one-way traps, and a parity column against DICE's file of the same world. `run` takes a plan of levels;
+  with `--baseline` it fails (exit code 1) on any loss beyond the baseline's tolerance.
+- The quick tier's `botmeasure` entry (a synthetic level, no game data) and the game tier's `botmeasure:game` (round
+  BOT0's 19 levels and its Valparaiso Rush and Atacama Conquest head-to-heads against DICE's path data, gated
+  against `tests/botmeasure/bot0_baseline.json`).
+
+### Changed
+
+- The editor's AI workspace reads path-data files with `bc2_navbuild::navdata` (moved there from `bc2-editor`,
+  re-exported): the gate and the workspace read a file the same way.
+
+The shader-database merge takes the mesh-part names of every entry it takes (round CV1, spec SHDB-MRG-2): the root
+cause of the Onslaught road-sign crash on Isla Inocentes (0x98BD6E, OPFOR's C1).
+
+### Fixed
+
+- `bc2_formats::shaderdb::merge`: an entry taken by a need that names the entry itself (`mesh/shader`) now brings its
+  mesh's part names (before: the entry and none of its part names, so the drawn part had no vertex layout); a base's
+  mesh entries left without part names that way get them from the donor; `finish` refuses a taken mesh entry whose
+  mesh has no part name in the merged file (no DICE database has one).
+- Onslaught stage 7 (`bc2_install::onslaught::shaders`) also needs every mesh the level reaches through references
+  (the shader audit's closure): ONS_MP_004's 40 km/h and stop signs and their Banger meshes are merged (10 entries,
+  56 mesh-part names) with the other placed objects that had no entry.
+- The Onslaught shader audit reads a partition with no XML from its DBX, counts a pair covered only when its mesh has
+  part names, and no longer skips the 40 km/h sign.
+
+The offline renderer draws the game's Dx9 (shader model 3) programs as well as Dx10 / 11, and holds the APIs' pictures
+against each other (round RQ-DX9).
+
+### Added
+- `bfbc2 renderqa render|patches|apicompare ... --api dx9|dx10|dx11`: renderqa's views drawn in Rust on Direct3D 9Ex
+  (Dx9) or 11 (Dx10 / 11), from a level's prepared folders or bundles read in place (`--stage <bundle.fbrb>`);
+  `apicompare` writes each entry's two APIs and their difference into `<mesh>.png` and SSIM / IoU / PSNR per view
+  into `results.json` (exit 1 under `--ssim` / `--iou`); `patches --at x,z|centre` draws a level's terrain patches.
+- `bc2-render`: the Direct3D 9Ex device (`d3d9`), the Dx9 shader reader (`dx9`: constant tables, `texkill`,
+  `D3DVERTEXELEMENT9` inputs, 8-byte sampler records), Dx9 terrain patches (height stream), `qa` (views, compare).
+
+### Fixed
+- Normal maps of texture formats 19 / 20 are read as BC3 (x in alpha, y in green), as the game makes them, in both
+  Dx11 harnesses (`bc2-render`, `shaderview.cpp`); they were read as BC5, every normal's x as 1 (spec RNDR-DX9-7).
+
+### Fixed
+- xenolith's Xbox-to-PC APT conversion swaps DefineFunction2's register count and flags as two 16-bit fields instead of one 32-bit word, so converted movies no longer have them exchanged (spec rule APT-CODE-8).
+
+### Added
+- Patch-site table: lf.ui.sp_f9caa0_guard (0x00F9CAA0, the BF1943 icons_data null-group guard).
+
+NavKit's builds of multiplayer levels without DICE path data keep their whole sampling box (round NAV-MP1).
+
+### Fixed
+
+- A multiplayer level without DICE path data is no longer cut to its spawns' box grown by 25 m (KYG-RECT-1, verified
+  on the campaign levels only): the build keeps its sampling box, the combat areas + 50 m. On the stock MP maps the
+  spawns' box had cut walkable ground inside the combat areas off the main network (MP_008: the main island inside
+  the combat box 65,061 m2 against 100,854 without the cut, 6 spawn routes lost). Campaign and Onslaught builds are
+  unchanged.
+- NavKit's prepare, offline sampler and detailed-sector choice read an add-on's shared bundles unpacked beside
+  sp_common and mp_common (`mp2_common`, `nam_common`, `ww2_common`: `bc2_navbuild::inputs::common_dirs`), so the
+  objects of Cold War, Heavy Metal, the BFBC1 maps, Vietnam and the BF1943 maps get their collision. With only the
+  two, nothing changes.
+
+### Added
+
+- `tests/botmeasure/navmp1_baseline.json`: the NavKit baseline of every multiplayer level (73 levels, 86 entries
+  with the DICE head-to-heads), in the gate's format with build records (round NAV-MP1).
+
+NavKit's optional OPFOR features (round NAV-FEAT, the bots priority track): ladder links for multiplayer bots, a
+report of every floor of buildings and towers with the cause of each one bots cannot reach, building interiors and
+doorways measured, and doorway and breach links for OPFOR's bot layer. A DICE-parity (campaign) build takes none of
+them.
+
+### Added
+- `bfbc2 navkit build <level> --features <f>` (also `all` and `apply`): `off` (the default), `report`, `opfor`, or a
+  list of `ladders=off|legacy|side|graph`, `all-ground`, `doors`, `breaches`, `report` (`spec/transforms/navkit.md`
+  XNAV-FEAT-1); `dice` leaves NavKit's ladder edges out (DICE-like campaign files, XNAV-LAD-1).
+- Ladder links as route edges in the path data and records in `<level>.traversal.json` (format `bfbc2-traversal`
+  version 2: the ends, their route nodes and islands, the direction to face, the ladder's box), BF1943's NavKit's
+  "every piece of ground at each end" rule ported (XNAV-LAD-2, XNAV-LAD-3).
+- `<level>.navfeat.json`: floors found, accessible and reached (on foot and with ladder links), multi-floor
+  structures fully connected, interior area on the main route network, closed interiors, doors open / two islands /
+  without ground, and each unreached floor's cause - ladder only, a walkability rule, the roof rule, step height,
+  sampling gap, missing stair link, a wall, no access (XNAV-FLOOR-1, XNAV-FLOOR-2).
+- Doorway links where a door's two sides are two route islands, and conditional breach links (`condition`: the
+  destructible object, `event: destroyed`) from closed interiors of destructible buildings, in the side file
+  (XNAV-DOOR-2, XNAV-DOOR-3).
+- `rust/bc2-navbuild/examples/navfeat_level.rs`: the same build and report on a level prepared in BF1943's NavKit
+  layout (Wake Island).
+
+### Fixed
+
+- `bfbc2 botmeasure`: a level XML's objectives now include Vietnam's M-COMs (`mp_objective_vietnam_01`) and BFBC1's
+  Gold Rush crates (`Objects/Objects/MPobjective/MPobjective`), which were missed; an M-COM is what the game marks
+  as one (its events reach the arm / defuse interaction, or an M-COM blueprint in any case), and each gets its Rush
+  stage from the level's own stage logic, so Rush stage advances are measured from the level XML too
+  (BOTM-PTS-4).
+
+### Added
+
+- `tests/botmeasure/botmpts2_baseline.json`: Vietnam Rush / Squad Rush and BFBC1 Gold Rush measured on their
+  M-COMs and crates (round BOTM-PTS2).
+- `bfbc2 botmeasure`: on Rush the level XML's spawns get their stage and team from the same stage logic (the spawn
+  bases and soldier spawns each stage's counters enable and disable), so each stage's spawns are routed only to that
+  stage's M-COMs (BOTM-PTS-4).
+
+### Fixed
+
+- The specification names texture formats 19 and 20 as DXT5 / BC3 normal maps (x in alpha, y in green), as the game
+  creates them, instead of BC5 / DXN (TEX-FMT-1, TEX-PC-2, FX-ATL-1; RNDR-DX9-7's open question updated).
+
+### Added
+
+- The task registry holds AUD-CV1's proposals: the asset viewer (ASSET-VIEWER, panels AV-P1 to AV-P16), AUD-CV2,
+  UG-LAYOUT, TEX-L8, SKIN-REMAP and SCR6c; BC1-DICE, SCR4b and NRM-BC3 carry the audit's findings.
+
+Round WW2-BOT0: the design for bots on the WW2 (Pacific War) levels, with no code changes.
+
+### Added
+- Registry: WW2-BOT0 and 15 rounds under WW2-NAV / VEH-AI, about 49.5 agent-hours: WW2-NAV1, WW2-AIKITS, WW2-SEA1,
+  WW2-AIR1, WW2-GND1, WW2-PLAN1, BOTM-MM1, WW2-DRIVE1, WW2-FLIGHT1, WW2-RE1, WW2-CRADLE1, WW2-BOTS1, WW2-LIVE1,
+  WW2-LEARN1 and WW2-KYBOAT. They cover boat and air side-file worlds, Kynapse vehicle worlds for the ground vehicles,
+  the multimodal planner, the run-time followers, the decision layer and the measurement gate. The rounds sit in the
+  `later` lane after the BFBC2 bots core, except WW2-KYBOAT, which stays on hold. The user's decisions are recorded on
+  the tasks.
+- Registry: WW2-CRADLE1 is a defect: a bot driver cannot release a landing craft from its carrier cradle.
+
+### Changed
+
+- The task registry carries the research rounds of 2026-11-28 (CUI0, XBM6-0, XBM34-0, BOTM-AIR0, NAP-AI0, NAV-GAPS0): new tasks (CUI3, CUI-CONTROLS, CUI-HUD, CUI-ERA, CUI-PS, CUI-ART, CUI-PS3FIX, XBM6-CUT, XBM6-STATS, XBM6-BRIEF, XBM6-LIVE, XBM4B, XBM9-EXT, APT-AP1, ONS-M1, ONS-M2, VEH-AI-HELI, WW2-AIR, WW2-FLIGHT1, NAV-ROWGAP, NAV-ISLANDS), updated tasks (CUI0, XBM3-XBM6, LS3, HK3, BOTM-AIR, NAV-JOINGAP, VEH-AI) and the user decisions; no code.
+
+The asset viewer starts (round AV-CORE): one viewer for every kind of asset, in the map editor's Asset preview, for
+the conversion audit and for modders checking their own assets against the stock ones they replace.
+
+### Added
+
+- Map editor, Asset preview: tabs above the preview - Preview, then the asset viewer's panels for the asset's kind
+  (built panels in ink, planned ones faint, each with its task on hover). An Open box opens any asset of the game copy
+  by name, or a file (your own, a converted one, an Xbox 360 source); a texture in the preview's materials list opens
+  with Inspect. Each panel shows plain facts, its checks with their answers (pass, fail, warn, info, not run; the rule
+  and audit check on hover) and its tables.
+- Asset viewer P1, Geometry & LODs: parts, counts, every part's vertex layout, the part / layout / span / DICE
+  strides, the part lists, the bounds from the vertices and the LOD chain from the mesh set; checks for the header,
+  the kind word, indices and vertex windows, list topology, layouts present, part stride = layout stride, DICE's
+  16-byte stride rule (SHDB-LAY-3), PC formats, the mesh set's record of this LOD and its bounds.
+- Asset viewer P2, Textures by channel: format with how the game uses it (19 / 20: BC3 normal maps), header and level
+  sizes, mips with their coherence, R / G / B / A views and the normal as the game reads it (x alpha, y green, z
+  rebuilt), unit-disk share read as BC3 against BC5.
+- Compare mode (P13's skeleton): a second source by name, by file, or the game copy's asset of a file's name (the
+  stock asset a mod replaces). P1 compares the part table, the indices (after byte order, width and strips), the
+  strides and bytes against a PC twin, the decoded vertices and the mesh sets; P2 the header, the bytes (against an
+  Xbox source: the converter's output reproduced, TEX-4) and the decoded channels (PSNR), with the two pictures and
+  their difference side by side. The Compare panel gathers the compare checks and puts the facts side by side.
+- `bfbc2 assetview <asset> [--panel <p>|all] [--against <asset>] [--layouts <db>] [--json] [--out <file>]`: the same
+  panels and checks without the window, as text or JSON (for AUD-CV2's batch audit); `bfbc2 assetview panels` lists
+  the panels by kind. Exit code 1 when a check fails.
+- Spec rule SHDB-LAY-3: DICE's PC stream-0 stride rule (round AUD-FIX1's measurement).
+
+The asset viewer's Menus & HUD (APT) panel (round AV-P17): any menu or HUD movie, PC or Xbox 360, read-only.
+
+### Added
+
+- `bc2_menu::aptview`: an APT movie (BFBC2 PC; BFBC1 / BF1943 / Onslaught Xbox 360, either byte order) read for
+  viewing: the timelines, frame labels and items and a frame's display list; the characters with their `.geo`
+  geometry; every action stream disassembled; the functions with their DefineFunction2 register count and flags and
+  the exchanged-header check (APT-CODE-8, FIX6's V1); the constant pools; the extern reads and writes, FSCommands
+  and events flagged registered / host / unbound against BFBC2Game.exe's name table and XBM34-0's census; the
+  strings, localization keys and platform compares; a compare of two movies (functions, engine names, labels,
+  strings). Plain-word errors for files that are no movie.
+- `bfbc2 aptview <movie> [--compare <movie>] [--exe ...] [--census ...] [--lang ... | --loc ...] [--frame n]
+  [--json <out|->]`: the panel's data as a summary or JSON.
+- The editor's APT panel (`bc2-editor` `assetview/apt`): Overview, Timeline (a frame scrubber, labels, the stage drawn
+  from the movie's geometry), Characters, Code, Engine, Strings and Compare tabs with help text, in the suite's
+  design language; a `ViewerPanel` hook for the asset viewer's framework (AV-CORE).
+- Spec APT-VIEW-1 (place-object flags are PlaceObject2's), APT-VIEW-2 (the exchanged DefineFunction2 header),
+  APT-VIEW-3 (an engine name's status on the PC).
+
+### Changed
+
+- The exe's extern / FSCommand table reader (`aptrefs`' `extern_table` / `getter_cases`) moved into the library,
+  `bc2_menu::apttable`; `bfbc2 aptrefs` prints the same.
+
+### Added
+
+- The Level & bundle inspector, a mode of the Asset Viewer (round AV-P18): whether a built or installed level -
+  ours or DICE's, of any era, or a map export's plan laid over the game copy as its install would leave it - is wired
+  in as the game needs it. It checks the registration (`package.mft`, `bundleManifest`, the server copy, the menus'
+  level list, the description and its game mode, the loading pictures, `maps.ini`, the install ledger), every bundle
+  the level has and loads and every reference across them, the classes the PC game lacks, the shader databases, the
+  path data (and whether it is this map's), the AI flags, the mode layer, the minimap and sound. Each finding says how
+  bad it is (crash, broken, warning, info), what, where and how to fix it, and names the crash sites OPFOR's host
+  guards. Compare mode sets two levels' wiring side by side. `bfbc2 levelcheck <level> [--json]` prints the same
+  report for Setup's validate step and CI (`spec/transforms/levelcheck.md`).
+
+## [0.38.0] - 2026-11-28
+
+Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's
+`bc2_native.onsport_icons*` / `onsport_audit` / `onsport_driver_*` / `onsport_aitemplate_*` / `onsport_sectoroff_*` /
+`onsport_squads_*`, so its `SUITE_REQUIRES` moves to 0.38.0 - 0.39.0. Round DOC1, merged before it unreleased, is in this version too.
+
+Round DOC1: Project OPFOR BFBC2's documents left it. The ones battlefield-opfor's knowledge base superseded (62)
+are cited there, and its decompiler-derived research (research/notes, the Ghidra probe scripts, the left-out RE
+documents) is cited in the private decompilation repository:
+- `spec/trace.py` resolves two new source prefixes: `bfo:` (the battlefield-opfor checkout:
+  `bfbc2core.paths.bfo_root`, `BFBC2_BFO_ROOT`, else beside the suite) and `private:` (the private repository:
+  `bfbc2core.paths.decomp_root`, `BFBC2_DECOMP_DB`, else `battlefield-decomp-work\bfbc2-decomp` beside or above
+  the suite). Without the private repository `--check` skips its citations with a counted note.
+- 127 spec citations of moved documents repointed to `bfo:docs/...` (the same text; line ranges remapped past the
+  KB's origin lines) and 120 of the private research to `private:opfor-research/...` (the same lines: the files
+  are byte-identical); the prose, READMEs and code comments that named them repointed too.
+- The private repository moved from `bfbc2-decomp-private` to `battlefield-decomp-work\bfbc2-decomp` and is now a
+  git repository without a remote: `tools/decomp`'s default database follows it, `run_dc.py` accepts that one
+  checkout (its root, no remote, the written folders ignored; new test `test_private_repo`), and
+  `extract_names.py` reads OPFOR's `BFBC2_DECOMP_RESEARCH.md` there (`--private`).
+- New environment variable `BFBC2_BFO_ROOT`; `BFBC2_DECOMP_DB` also names where `private:` citations resolve.
+
+### Added
+
+- **The rest of the console port in Rust** (round OR13, `rust/BENCHMARKS.md` "OR13"; spec XCONS-ONS-14 - 17):
+  `bc2_install::onslaught::icons` (stage 14: the Mark V's HUD / kill-feed silhouette on round OR14's polygon fill,
+  its atlas entry and WeaponIcon frame, the checks, and the icon gate's findings over every registered level),
+  `audit` (the shader audit), `driver` (`console_port.py`'s plan: the stages a level runs, their command lines, what
+  a restart reverts, the earlier registration dropped), and the Napisal-level fixes `sectoroff` (the path data's
+  `SectorOffsets` assets), `napisal` (the campaign grunt template for DefaultSoldier AI spawners) and `squads`
+  (ONS_MP_002's combat squads). On the user's levels every work and game file identical to the retired Python's.
+
+### Fixed
+
+- **A shader merge on a base with programs no entry group owns** (spec SHDB-MRG-1): the merger leaves them out and
+  the report says how many (`base: N programs no entry group owns left out`); before, they went into the merged file
+  and its read-back check refused it. ONS_MP_004's stage 7 refused its Dx9 merge this way ("32 programs in no entry
+  group", round OR10's open question): its input held the level's Dx9 database as hand-edited on 2026-10-30 (the 40
+  km/h sign's three entries taken out after the 0x98BD6E crash, their 32 programs left). Its merge is now byte for
+  byte the user's installed database. `ShaderMerger.unowned_base_programs` tells a Python caller the count.
+
+### Changed
+
+- The shader audit names a placed part's database once (`Dx9`; it printed `DxDx9`).
+
+## [0.37.0] - 2026-11-27
+
+Round OR15 makes the install ledger one implementation (audit AU5-ARC-3): `bfbc2core.gameledger`'s Python twin is
+retired - the module is now a client of `bc2_gamefs::ledger` through `bc2_native.ledger_call` - and Project OPFOR's
+own `opforcore\ledger.py` with it, so OPFOR needs this version's `ledger_call`: its `SUITE_REQUIRES` moves to
+0.37.0 - 0.38.0. The store's format (`opfor-ledger/1`) did not change; every ledger the three implementations
+wrote reads, reverts and recovers. With IN1's first pieces: `bfbc2 doctor`, a game-folder setting, the level
+installer with no Python and no OPFOR needed, and `bfbc2 project share`.
+
+### Added
+
+- **The one install ledger** (round OR15, `rust/BENCHMARKS.md` "OR15"; spec XINST-LED-1 - 3):
+  - `bc2_gamefs::ledger::validate`: every rule either retired Python reader refused a record by, and this crate's own;
+    a damaged record is refused in words (which file, why, `bfbc2 gameledger forget <game> <owner>` to drop it),
+    `Ledger::scan` reports them all;
+  - `Ledger::status_entries` (OPFOR's per-contribution states: ok / buried / drift / missing / kept / corrupt /
+    interrupted), `Ledger::check` (the records, the blobs every revert needs, the journal, the lock), `Ledger::forget`
+    and `Ledger::forget_under` (an owner dropped, no game file touched; a damaged record too);
+  - `bc2_install::ledgerapi::call` and `bc2_native.ledger_call(game, root, op, args, datas)`: the ledger's and
+    OPFOR's stage operations as one JSON call, for `bfbc2core.gameledger` and `opforcore.stages`;
+  - `bc2_install::stages`: the rest of `opforcore.stages` (`resume`, `owners`, `is_top`, `before`, `original`,
+    `before_path`, `restated`, `install_with` with `derived` / `keep_others` / `note` / `dry_run`, `check_revert`,
+    `restate`, `forget`, `forget_under`, `status`, `game_of`, a ledger folder of its own for tests);
+  - `bfbc2 gameledger check <game>` and `bfbc2 gameledger forget <game> <owner> [--only-missing] [--dry-run]`.
+- **`bfbc2 doctor [--game <folder>] [--opfor <folder>]`** (IN1): the suite's version and source fingerprint, the
+  editor binaries, the settings, the game folder and where it came from, the game's executable fingerprint, whether
+  the game runs, the install ledger's health, and the fix for each problem in plain words (exit 1 when there is one).
+  Anonymised (`bc2_gamefs::privacy`): no PC name, no user name, the profile folder as `%USERPROFILE%`.
+- **`bfbc2 settings [game-folder <folder> | --clear]`** (IN1, `bc2_gamefs::settings`): the game copy installs write
+  into, kept in `%APPDATA%\bfbc2-tool-suite\settings.json` (`BFBC2_SETTINGS`: another file); a folder that is not a
+  copy of the game is refused.
+- **`bfbc2 project share <project.mapedit.json> <empty folder>`** (IN1, `bc2_levelwrite::share`): a map project
+  copied to give to others - the edits' authors numbered (`author 1`, ...), every absolute path cut to its file name,
+  the PC's and user's names replaced, the kept files and stroke tiles beside it, the autosave and the lock left out;
+  refused in words when the copy would still name a place or a person.
+- `PYTHON_STATUS.md` gets "Stays Python by decision": the HLSL compiles (d3dcompiler), the preview tools that launch
+  shaderview, testrun's game launch and `playtest.py` (`rust/python_status.py`'s `EXCEPTIONS`, checked against the
+  table).
+
+### Changed
+
+- `bfbc2core.gameledger` is a client of the Rust ledger: the same `Ledger` (`install`, `uninstall`, `holders`,
+  `owner_files`, `original`, `before`, `status`, `recover`), `adopt_legacy` and `legacy_markers`, plus `entries`,
+  `check`, `forget` and `call`; it needs the module (`NativeMissing` without it).
+- The WW2 install's run (`bc2_install::run`) uses `bc2_install::stages` instead of its own copies of the stage
+  operations (`ready`, `install`, `check_install`, `restate`, the revert's checks): the same lines and records.
+- `bfbc2 install mapedit`: `--game` defaults to the game-folder setting; for a game copy outside Project OPFOR the
+  shared patches are built in `%LOCALAPPDATA%\bfbc2-tool-suite\work\mapedit`. The map editor's Install writes into
+  the setting's game folder when there is one.
+- The ledger's lock records the host as OPFOR's did, so a lock from another PC is never taken for a stale one.
+
+### Removed
+
+- `bfbc2core.gameledger`'s Python implementation (913 lines): `Ledger.hook`, `Interrupt`, `Adopt`, `norm_rel`,
+  `valid_owner`, `legacy_refusal` and the private helpers; a failed write rolled back in the same run is the Rust's
+  own test (`bc2_gamefs::ledger::tests::an_interruption_at_every_write_step`).
 
 ## [0.36.0] - 2026-11-27
 
@@ -84,7 +427,8 @@ version's `bc2_native.onsport_vehicles` / `onsport_soldiers` / `onsport_shaders`
   decompiled to pseudo-C, 98,130 of them, with an SQLite index. Each function is marked by how it was found:
   analysis, orphan code, or a prologue scan. The prologue scan's functions are kept apart until a reference confirms
   them. The database is EA-derived and stays private, in
-  `bfbc2-decomp-private` beside the checkouts (`BFBC2_DECOMP_DB`), never in a repo. Only the scripts are committed:
+  `bfbc2-decomp-private` beside the checkouts (`BFBC2_DECOMP_DB`; since round DOC1 `battlefield-decomp-work\bfbc2-decomp`), never in a
+  public repo. Only the scripts are committed:
   - `extract_names.py`: the names;
   - `gen_types.py`: the type plan;
   - the Ghidra scripts `ApplyTypes`, `ApplyNames`, `DiscoverFunctions`, `ConfirmFunctions`, `ExportDb` and

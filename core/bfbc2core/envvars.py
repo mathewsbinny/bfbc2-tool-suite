@@ -81,16 +81,30 @@ VARIABLES: dict[str, tuple[str, str]] = {
     'BFBC2_STOCKMP_PYTHON': ('switch', "1: stock-MP's Python instead of the Rust core"),
     'BFBC2_SHADERVIEW_SERVE': ('switch', '0: one shaderview process per job instead of shaderview -serve'),
     'BF1943_SOURCE_WHOLE': ('switch', '1: the BF1943 Source reads whole bundles (the reference of the lazy Source)'),
+    'BC2_NAV_RERECORD': ('switch', "1: the navigation parity test writes a new recorded answer file instead of comparing"),
     'BC2_GAMEVIEW_COPY': ('switch', "the editor's game-accurate view reads the frame back instead of sharing the texture"),
     'BC2_RENDER_NO_CB_OFFSETS': ('switch', "the renderer does not use Direct3D 11.1's constant buffer offsets"),
     'BC2_RENDER_UNCACHED': ('switch', "the renderer reads a level's bundles one after another without the bundle cache"),
     # paths
+    'BFBC2_DATA': ('paths', 'the data root (round DA0; default: settings data_root, else <projects>\\_data)'),
     'BFBC2_DBXEDIT_EXE': ('paths', "a DbxEdit.exe to record answers from (the retired exe's tests)"),
     'BFBC2_FBRBTOOL_EXE': ('paths', "an FbrbTool.exe to record answers from (the retired exe's tests)"),
-    'BF1943_XENON': ('paths', "Battlefield 1943's extracted Xbox 360 data (default: beside the suite)"),
+    'BFBC2_SETTINGS': ('paths', "the suite's settings file (the game folder installs write into; default "
+                                "%APPDATA%\\bfbc2-tool-suite\\settings.json)"),
+    'BFBC2_DATA': ('paths', "the data root, the one folder of the suite's data outside the repositories (default: the "
+                            "settings file's data_root, else _data beside the suite)"),
+    'BF1943_XENON': ('paths', "Battlefield 1943's extracted Xbox 360 data (default: "
+                              "<data root>\\extracted\\bf1943\\dist\\xenon)"),
     'BF1943_SUITE_FBRB': ('paths', "the BF1943 tool suite's bundle reader folder (bf1943-fbrb-tool)"),
     'OPFOR_ROOT': ('paths', 'the Project OPFOR BFBC2 checkout (default: found beside or above the suite)'),
-    'BFBC2_DECOMP_DB': ('paths', "the private decompiled database of BFBC2Game.exe (tools/decomp; default bfbc2-decomp-private beside or above the suite)"),
+    'BFBC2_BFO_ROOT': ('paths', "the battlefield-opfor checkout spec/trace.py resolves `bfo:` citations in (its "
+                       "docs\\ knowledge base; default: beside the suite)"),
+    'BFBC2_DECOMP_DB': ('paths', "the private decompiled database of BFBC2Game.exe (tools/decomp) and OPFOR's private research spec/trace.py's `private:` citations resolve in (default battlefield-decomp-work\\bfbc2-decomp beside or above the suite; round DOC1)"),
+    'BFBC2_EXE': ('paths', "the BFBC2Game.exe build 795745 spec/probes/patch_sites.py checks the patch-site table's bytes "
+                  "and import slots against (default: --exe, else the game copy, else battlefield-opfor's "
+                  "engine\\frostbite.bin beside the suite; round HK0)"),
+    'BFBC2_ROUNDS_ROOT': ('paths', "the rounds folder tasks/build.py next / stale reads the build slots and worktrees "
+                          "from (default: the _rounds folder beside the suite; round HARN1)"),
     'BFBC2_GHIDRA': ('paths', 'the Ghidra install tools/decomp/run_dc.py runs headless (default C:\\Tools\\ghidra_12.1.4_PUBLIC)'),
     'OPFOR_TOOLKIT': ('paths', "the folder holding the suite as Project OPFOR sees it (OPFOR's opforcore.paths)"),
     'OPFOR_GAME': ('paths', "a game folder for levelwrite's export tests (default: OPFOR's game copy)"),

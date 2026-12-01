@@ -555,7 +555,7 @@ def xbox(c: Checks) -> None:
 
 def wake(c: Checks) -> None:
     suite = os.path.dirname(ROOT)
-    xenon = paths.sibling(paths.BF1943_WORKSPACE, 'work', 'extracted', 'dist', 'xenon', env='BF1943_XENON', suite=suite)
+    xenon = paths.bf1943_xenon(suite)
     lvl = os.path.join(xenon, 'levels', 'wake_island_s', 'reduced-level-00.fbrb')
     fb = paths.sibling(paths.BF1943_SUITE, 'bf1943-fbrb-tool', suite=suite)
     if not os.path.isfile(lvl) or not os.path.isfile(os.path.join(fb, 'fbrb1943.py')):

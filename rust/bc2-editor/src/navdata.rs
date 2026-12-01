@@ -12,26 +12,33 @@
 //!
 //! The Studio's answers were recorded before it was retired (`tests/record_navstudio.py`) and `tests/nav_parity.rs`
 //! checks these against them. Nothing here writes a file.
+//!
+//! The file itself (its areas, cells, route graph and islands; the path test's join and route) is read by
+//! [`bc2_navbuild::navdata`] since round BOT-MEAS1, shared with `bfbc2 botmeasure`; it is re-exported here.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use crate::error::EditorError;
 use bc2_formats::dbx::{self, Node};
-use bc2_formats::hpd;
 use bc2_formats::terrain::Heightfield;
-use bc2_navbuild::astar::{Graph, Norm};
 
-use bc2_navbuild::navdata::NavDataError;
 pub use bc2_navbuild::navdata::{
-    DETAILED, GRID, Island, LADDER_DY, LADDER_SLOPE, NavArea, NavData, SMALL_ISLAND, STACK_TOL, Summary, Y_OFFSET,
-    compare_cells, summary, union_roots,
+    DETAILED, GRID, Island, JOIN_XZ, JOIN_Y, LADDER_DY, LADDER_SLOPE, NavArea, NavData, Route, SMALL_ISLAND, Summary,
+    Y_OFFSET, graph, join, route, summary, union_roots,
 };
 
-/// The path test and the spawn check join a point to a route node within this horizontal distance (m) ...
-pub const JOIN_XZ: f64 = 15.0;
-/// ... and this height (m).
-pub const JOIN_Y: f64 = 4.0;
+/// Reads a path-data file ([`bc2_navbuild::navdata::load`]). `heightfield`: the level's terrain, for cell heights
+/// where a cell lies on it.
+///
+/// # Errors
+/// The file does not read, is not path data, or a sector mesh does not read.
+pub fn load(path: &Path, heightfield: Option<&Heightfield>) -> Result<NavData, EditorError> {
+    bc2_navbuild::navdata::load(path, heightfield).map_err(|e| EditorError::Level(e.to_string()))
+}
+
+/// Stacked floors pair by height up to this difference (m): `navdiff.STACK_TOL`.
+pub const STACK_TOL: f64 = 4.0;
 /// The runtime's node gather radius (m): `overlay.R_GATHER`.
 pub const R_GATHER: f64 = 15.0;
 /// A node and a point are on the same floor within this height (m).
@@ -41,22 +48,65 @@ pub const SLIVER_CELLS: usize = 5;
 /// A node with no same-floor node within this distance (m) is lonely.
 pub const LONELY_NODE: f64 = 12.0;
 
-/// Reads a path-data file (`bc2_navbuild::navdata::build` on it). `heightfield`: the level's terrain, for cell heights
-/// where a cell lies on it.
-///
-/// # Errors
-/// The file does not read, is not path data, or a sector mesh does not read.
-pub fn load(path: &Path, heightfield: Option<&Heightfield>) -> Result<NavData, EditorError> {
-    let data = std::fs::read(path).map_err(|e| EditorError::Level(format!("{}: {e}", path.display())))?;
-    let f = hpd::parse(&data)
-        .map_err(|e| EditorError::Level(format!("{}: not Kynapse path data ({e})", path.display())))?;
-    bc2_navbuild::navdata::build(path, &f, heightfield).map_err(|e| {
-        EditorError::Level(match e {
-            NavDataError::Mesh(m) => format!("{}: a sector mesh does not read ({m})", path.display()),
-            NavDataError::NotFinite => format!("{}: a boundary value that is not a finite number", path.display()),
-            NavDataError::EdgeToNoNode => format!("{}: a route edge to no node", path.display()),
+/// `navdata.compare_cells`: per cell of each file, whether the other has the same ground (the same 0.8 m cell; one
+/// floor on each side is the same ground, stacked floors pair by height within 4 m). (NavKit's, DICE's.)
+#[must_use]
+pub fn compare_cells(cand: &NavData, reference: &NavData) -> (Vec<bool>, Vec<bool>) {
+    let keyed = |nav: &NavData| -> Vec<i64> {
+        nav.cell_ij
+            .iter()
+            .map(|c| (c[0] + 50_000) * 100_000 + (c[1] + 50_000))
+            .collect()
+    };
+    let (kc, kr) = (keyed(cand), keyed(reference));
+    (
+        same(&kc, &cand.cell_y, &kr, &reference.cell_y),
+        same(&kr, &reference.cell_y, &kc, &cand.cell_y),
+    )
+}
+
+/// For each (key, y): does the other file have the key, and (one floor each) or a floor within [`STACK_TOL`]?
+fn same(keys: &[i64], y: &[f64], okeys: &[i64], oy: &[f64]) -> Vec<bool> {
+    let mut mine_n: HashMap<i64, usize> = HashMap::new();
+    for &k in keys {
+        *mine_n.entry(k).or_default() += 1;
+    }
+    // the other file's cells sorted by key, then height (np.lexsort is stable)
+    let mut order: Vec<usize> = (0..okeys.len()).collect();
+    order.sort_by(|&a, &b| {
+        let (ka, kb) = (okeys.get(a), okeys.get(b));
+        ka.cmp(&kb).then_with(|| {
+            let (ya, yb) = (oy.get(a).copied().unwrap_or(0.0), oy.get(b).copied().unwrap_or(0.0));
+            ya.partial_cmp(&yb).unwrap_or(std::cmp::Ordering::Equal)
         })
-    })
+    });
+    let sk: Vec<i64> = order.iter().map(|&k| okeys.get(k).copied().unwrap_or(0)).collect();
+    let sy: Vec<f64> = order.iter().map(|&k| oy.get(k).copied().unwrap_or(0.0)).collect();
+    // composite (key, height) values, sorted: the neighbours of (key, y) are the nearest floors below and above
+    let comp_o: Vec<f64> = sk.iter().zip(&sy).map(|(&k, &h)| k as f64 * 1e5 + (h + 2e4)).collect();
+    keys.iter()
+        .zip(y)
+        .map(|(&key, &h)| {
+            let lo = sk.partition_point(|&k| k < key);
+            let hi = sk.partition_point(|&k| k <= key);
+            let other_n = hi - lo;
+            if other_n == 0 {
+                return false;
+            }
+            let mine = mine_n.get(&key).copied().unwrap_or(0);
+            let comp_m = key as f64 * 1e5 + (h + 2e4);
+            let p = comp_o.partition_point(|&c| c < comp_m);
+            let mut best = f64::INFINITY;
+            for q in [p.wrapping_sub(1), p] {
+                if let (Some(&k), Some(&oyq)) = (sk.get(q), sy.get(q))
+                    && k == key
+                {
+                    best = best.min((oyq - h).abs());
+                }
+            }
+            (other_n == 1 && mine == 1) || best <= STACK_TOL
+        })
+        .collect()
 }
 
 /// The difference figures: DICE's ground NavKit reproduces, NavKit's extra ground and its ladder ground, in per cent
@@ -191,191 +241,6 @@ pub fn island_gaps(nav: &NavData, limit: usize) -> Vec<f64> {
     }
     out.truncate(nav.islands.len().clamp(1, limit));
     out
-}
-
-/// The path test's answer for one file (`navpath.Route`).
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct Route {
-    /// A route was found.
-    pub found: bool,
-    /// Its nodes, start to end.
-    pub nodes: Vec<usize>,
-    /// The sum of its edges' stored costs (m).
-    pub cost: f64,
-    /// The node chain's length (m).
-    pub length: f64,
-    /// Start to end, straight (m).
-    pub straight: f64,
-    /// The start's route node.
-    pub start_node: Option<usize>,
-    /// The end's route node.
-    pub end_node: Option<usize>,
-    /// Metres from the start to its node.
-    pub start_join: f64,
-    /// Metres from the end to its node.
-    pub end_join: f64,
-    /// The start's island.
-    pub start_island: Option<u32>,
-    /// The end's island.
-    pub end_island: Option<u32>,
-    /// Where the two islands come closest: a node of each and the distance.
-    pub gap: Option<(usize, usize, f64)>,
-    /// Why there is no route.
-    pub reason: String,
-}
-
-/// `navpath.join`: the route node nearest a point within 15 m horizontally and 4 m in height, and the distance.
-#[must_use]
-pub fn join(nav: &NavData, p: [f64; 3]) -> (Option<usize>, f64) {
-    if nav.node_pos.is_empty() {
-        return (None, f64::INFINITY);
-    }
-    let mut best = (f64::INFINITY, 0usize);
-    for (k, g) in nav.node_pos.iter().enumerate() {
-        let d = if (g[1] - Y_OFFSET - p[1]).abs() <= JOIN_Y {
-            (g[0] - p[0]).hypot(g[2] - p[2])
-        } else {
-            f64::INFINITY
-        };
-        if k == 0 || d < best.0 {
-            best = (d, k);
-        }
-    }
-    if best.0 <= JOIN_XZ {
-        (Some(best.1), best.0)
-    } else {
-        (None, best.0)
-    }
-}
-
-/// The norm of a vector as `np.linalg.norm` gives it (numpy's float64 dot: x*x, then fused multiply-adds).
-fn norm3(v: [f64; 3]) -> f64 {
-    Norm::Fma.of(v[0], v[1], v[2])
-}
-
-/// `navpath.route`: the route from `start` to `end` over the file's route graph, or why there is none.
-#[must_use]
-pub fn route(nav: &NavData, graph: &Graph, start: [f64; 3], end: [f64; 3]) -> Route {
-    let mut r = Route {
-        straight: norm3([end[0] - start[0], end[1] - start[1], end[2] - start[2]]),
-        ..Route::default()
-    };
-    (r.start_node, r.start_join) = join(nav, start);
-    (r.end_node, r.end_join) = join(nav, end);
-    let (Some(a), Some(b)) = (r.start_node, r.end_node) else {
-        let (which, d) = if r.start_node.is_none() {
-            ("start", r.start_join)
-        } else {
-            ("end", r.end_join)
-        };
-        r.reason = format!(
-            "no route node within {JOIN_XZ:.0} m of the {which} point (nearest {:.0} m)",
-            d.min(9999.0)
-        );
-        return r;
-    };
-    r.start_island = nav.node_island.get(a).copied();
-    r.end_island = nav.node_island.get(b).copied();
-    let found = graph.search(Norm::Fma, a, b);
-    if found.nodes.is_empty() {
-        if r.start_island == r.end_island {
-            "same island, but no route along the edges' directions (one-way edges)".clone_into(&mut r.reason);
-        } else {
-            r.gap = closest_between(nav, r.start_island, r.end_island);
-            let (i, j) = (r.start_island.unwrap_or(0), r.end_island.unwrap_or(0));
-            r.reason = match r.gap {
-                Some(g) => format!(
-                    "the points are on different islands ({i} and {j}); they come closest {:.1} m apart",
-                    g.2
-                ),
-                None => format!("the points are on different islands ({i}, {j})"),
-            };
-        }
-        return r;
-    }
-    let pos = |k: usize| nav.node_pos.get(k).copied().unwrap_or_default();
-    r.length = found
-        .nodes
-        .iter()
-        .zip(found.nodes.iter().skip(1))
-        .map(|(&a, &b)| {
-            let (p, q) = (pos(a), pos(b));
-            norm3([q[0] - p[0], q[1] - p[1], q[2] - p[2]])
-        })
-        .sum();
-    r.nodes = found.nodes;
-    r.cost = found.cost;
-    r.found = true;
-    r
-}
-
-/// `navpath._closest`: the closest pair of nodes of two islands (horizontal metres).
-fn closest_between(nav: &NavData, ia: Option<u32>, ib: Option<u32>) -> Option<(usize, usize, f64)> {
-    let of = |i: Option<u32>| -> Vec<usize> {
-        nav.node_island
-            .iter()
-            .enumerate()
-            .filter(|(_, x)| Some(**x) == i)
-            .map(|(k, _)| k)
-            .collect()
-    };
-    let (a, b) = (of(ia), of(ib));
-    if a.is_empty() || b.is_empty() {
-        return None;
-    }
-    let pos = |k: usize| nav.node_pos.get(k).copied().unwrap_or_default();
-    let mut best: Option<(usize, usize, f64)> = None;
-    // in blocks of 512 of a, each block's first least (row-major), kept when strictly less than the best so far
-    for chunk in a.chunks(512) {
-        let mut blk: Option<(usize, usize, f64)> = None;
-        for &i in chunk {
-            let p = pos(i);
-            for &j in &b {
-                let q = pos(j);
-                let d = (p[0] - q[0]).hypot(p[2] - q[2]);
-                if blk.is_none_or(|x| d < x.2) {
-                    blk = Some((i, j, d));
-                }
-            }
-        }
-        if let Some(x) = blk
-            && best.is_none_or(|b| x.2 < b.2)
-        {
-            best = Some(x);
-        }
-    }
-    best
-}
-
-/// The route graph of a file for [`route`] (`navpath._adjacency`: the edges by source, stably).
-#[must_use]
-pub fn graph(nav: &NavData) -> Graph {
-    let mut order: Vec<usize> = (0..nav.edges.len()).collect();
-    order.sort_by_key(|&k| nav.edges.get(k).map_or(0, |e| e[0]));
-    let n = nav.node_pos.len();
-    let mut first = vec![0usize; n + 1];
-    for &k in &order {
-        if let Some(e) = nav.edges.get(k)
-            && let Some(f) = first.get_mut(e[0] + 1)
-        {
-            *f += 1;
-        }
-    }
-    for k in 1..first.len() {
-        let prev = first.get(k - 1).copied().unwrap_or(0);
-        if let Some(f) = first.get_mut(k) {
-            *f += prev;
-        }
-    }
-    Graph {
-        first,
-        to: order.iter().map(|&k| nav.edges.get(k).map_or(0, |e| e[1])).collect(),
-        cost: order
-            .iter()
-            .map(|&k| nav.edge_cost.get(k).copied().unwrap_or(0.0))
-            .collect(),
-        pos: nav.node_pos.clone(),
-    }
 }
 
 /// NavKit's route cost against DICE's, in per cent (+: NavKit's is dearer), when both found a route.

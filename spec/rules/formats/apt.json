@@ -322,11 +322,11 @@
    "evidence": [
     {
      "kind": "data",
-     "ref": "OPFOR's menu patches hide controls this way in its installed movies (DEVELOPMENT_NOTES.md section 3), confirmed in game"
+     "ref": "OPFOR's menu patches hide controls this way in its installed movies (DEVELOPMENT_NOTES.md (private research notes) section 3), confirmed in game"
     },
     {
      "kind": "doc",
-     "ref": "opfor:DEVELOPMENT_NOTES.md:740-743"
+     "ref": "private:opfor-research/DEVELOPMENT_NOTES.md:740-743"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -439,7 +439,7 @@
    "evidence": [
     {
      "kind": "data",
-     "ref": "every movie of the game copy's movie sets (128) and the Xbox 360 menus pass; patched menus that broke these crashed while loading (OPFOR DEVELOPMENT_NOTES section 3)"
+     "ref": "every movie of the game copy's movie sets (128) and the Xbox 360 menus pass; patched menus that broke these crashed while loading (OPFOR DEVELOPMENT_NOTES (private research notes) section 3)"
     },
     {
      "kind": "test",
@@ -459,7 +459,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-menu-tools/README.md:44-53"
+     "ref": "bfbc2-menu-tools/README.md:56-65"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -488,7 +488,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:DEVELOPMENT_NOTES.md:730-734"
+     "ref": "private:opfor-research/DEVELOPMENT_NOTES.md:730-734"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -517,6 +517,23 @@
   {
    "evidence": [
     {
+     "kind": "data",
+     "ref": "FIX6 survey of the installed converted bundles, 19 movies with every function exchanged, 49 PC donor movies with at most 3 each (2026-11-28)"
+    },
+    {
+     "kind": "doc",
+     "ref": "private:opfor-research/DEVELOPMENT_NOTES.md:735-738"
+    }
+   ],
+   "file": "spec/formats/apt.md",
+   "id": "APT-CODE-8",
+   "status": "observed",
+   "title": "A converter swaps DefineFunction2's word 2 as two u16s",
+   "variants": "Xbox 360"
+  },
+  {
+   "evidence": [
+    {
      "kind": "exe",
      "ref": "BFBC2Game.exe 0x1309880 (byte code offsets to pointers), 0x1319730 (character walk and its inverse)"
     },
@@ -535,7 +552,7 @@
    "evidence": [
     {
      "kind": "data",
-     "ref": "OPFOR's menu patches crashed the menus when two PushData shared a list (DEVELOPMENT_NOTES.md section 3); no movie of the game copy shares one"
+     "ref": "OPFOR's menu patches crashed the menus when two PushData shared a list (DEVELOPMENT_NOTES.md (private research notes) section 3); no movie of the game copy shares one"
     },
     {
      "kind": "test",
@@ -547,7 +564,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:DEVELOPMENT_NOTES.md:735-738"
+     "ref": "private:opfor-research/DEVELOPMENT_NOTES.md:735-738"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -572,7 +589,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-menu-tools/README.md:59-82"
+     "ref": "bfbc2-menu-tools/README.md:71-94"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -731,6 +748,73 @@
    "status": "observed",
    "title": "Dead data in patched movies",
    "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "data",
+     "ref": "2,841 place-object items of 4 movies (DICE's PC main_popups and main_nav, BFBC1's Xbox 360 main_root and main_nav): every item without 0x01 has 0x02 (2,046 of 2,046); every item with 0x01 names a depth already on the stage (795 of 795); 0x20 set exactly where the instance name is not 0 (1,169 of 1,169, none without); 0x80 set on every item with clip events (434 of 435 with 0x80 have events, none without 0x80)"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-menu/src/aptview/tests.rs::header_timeline_and_display_list"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-menu/src/aptview/read.rs:662-720"
+    }
+   ],
+   "file": "spec/formats/apt.md",
+   "id": "APT-VIEW-1",
+   "status": "verified",
+   "title": "Place-object flags are Flash's PlaceObject2 flags",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "data",
+     "ref": "DICE's PC main_popups 1 of 554 and main_nav 1 of 889 read the other way; BFBC1's Xbox 360 main_root 0 of 348 and main_nav 0 of 752 (aptview, 2026-11-28); FIX6's survey: every function of the 19 converted movies exchanged"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-menu/src/aptview/tests.rs::code_functions_and_fn2_headers"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-menu/src/aptview/tests.rs::real_pc_movie"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-menu/src/aptview/code.rs:315"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-menu/src/aptview/code.rs:355"
+    }
+   ],
+   "file": "spec/formats/apt.md",
+   "id": "APT-VIEW-2",
+   "status": "verified",
+   "title": "A DefineFunction2 header reads exchanged when its register count exceeds its flags",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-menu/src/aptview/engine.rs:199-246"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-menu/src/aptview/tests.rs::census_flags_names"
+    }
+   ],
+   "file": "spec/formats/apt.md",
+   "id": "APT-VIEW-3",
+   "status": "implemented",
+   "title": "An engine name's status on the PC: the exe's name table first, then the census",
+   "variants": "PC, Xbox 360"
   }
  ]
 }

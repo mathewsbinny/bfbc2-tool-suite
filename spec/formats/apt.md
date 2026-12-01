@@ -248,8 +248,8 @@ Status: **observed** · Variants: PC
 OPFOR hides a placed control by setting its place-object `y` (offset 36, APT-FRM-1) to -5000.0; the game draws
 nothing and the control's logic still runs.
 
-[data: OPFOR's menu patches hide controls this way in its installed movies (DEVELOPMENT_NOTES.md section 3), confirmed in game]
-[doc: opfor:DEVELOPMENT_NOTES.md:740-743]
+[data: OPFOR's menu patches hide controls this way in its installed movies (DEVELOPMENT_NOTES.md (private research notes) section 3), confirmed in game]
+[doc: private:opfor-research/DEVELOPMENT_NOTES.md:740-743]
 
 ## Byte code
 
@@ -337,9 +337,9 @@ instruction straddles the end, no operand is misaligned. A body that does not (`
 A top-level End (0x00) ends only top-level streams: an End inside a function body is an error (`end-in-function`),
 and so is a written byte that becomes opcode 0x00 (`zero-opcode`; OPFOR fills with `59 17`, push 0 then pop).
 
-[data: every movie of the game copy's movie sets (128) and the Xbox 360 menus pass; patched menus that broke these crashed while loading (OPFOR DEVELOPMENT_NOTES section 3)]
+[data: every movie of the game copy's movie sets (128) and the Xbox 360 menus pass; patched menus that broke these crashed while loading (OPFOR DEVELOPMENT_NOTES (private research notes) section 3)]
 [test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [test: rust/bc2-formats/src/aptscan.rs::findings_sorted] [code: rust/bc2-formats/src/aptscan.rs:120-130] [code: rust/bc2-formats/src/aptscan.rs:199-209]
-[doc: bfbc2-menu-tools/README.md:44-53]
+[doc: bfbc2-menu-tools/README.md:56-65]
 
 ### APT-CODE-6: Constant indices: global lists and the constant pool
 
@@ -351,7 +351,7 @@ pool**: the list of the last ConstantPool executed in the stream; a function bod
 definition. A global index past the table, or a pool index past the current pool, is an error (`const-index`).
 
 [test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/apt.rs:540-555] [code: rust/bc2-formats/src/apt.rs:590-603] [code: rust/bc2-formats/src/aptscan.rs:140-165]
-[doc: opfor:DEVELOPMENT_NOTES.md:730-734]
+[doc: private:opfor-research/DEVELOPMENT_NOTES.md:730-734]
 
 ### APT-CODE-7: Branches land on an instruction of their own stream
 
@@ -361,6 +361,21 @@ A branch target (end of the branch instruction + offset) must be the start of an
 the end of the function body that holds it (`branch-target`).
 
 [test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/aptscan.rs:131-139]
+
+### APT-CODE-8: A converter swaps DefineFunction2's word 2 as two u16s
+
+Status: **observed** · Variants: Xbox 360
+
+Converting a big-endian movie to the PC byte order swaps every operand word as a u32 except DefineFunction2's third
+word, which holds two u16s (register count at +8, flags at +10; APT-CODE-4) and is swapped as two 16-bit values in
+place. A u32 swap exchanges them: the Xbox bytes `00 02 00 29` come out `29 00 02 00` (41 registers, flags 2) instead
+of the PC's `02 00 29 00`. xenolith's AptSwapper did this until round APT-FN2 (every function of every converted
+Xbox movie: BFBC1 main_nav 752 of 752, main_root 348 of 348, BF1943 common_screens 480 of 480); DICE's PC movies read
+the other way (register counts 2-14). Try (0x8F) is still swapped as five u32 words: no converted movie uses it, its
+layout is unverified.
+
+[data: FIX6 survey of the installed converted bundles, 19 movies with every function exchanged, 49 PC donor movies with at most 3 each (2026-11-28)]
+[doc: private:opfor-research/DEVELOPMENT_NOTES.md:735-738]
 
 ## The loader
 
@@ -384,9 +399,9 @@ global constant indices to pointers in place (APT-LOAD-1); a second PushData on 
 while the menus load, with no log output (`shared-list`). To add a PushData, a writer reuses the list of one being
 removed or appends a new list; the suite's model copies, never shares, new data.
 
-[data: OPFOR's menu patches crashed the menus when two PushData shared a list (DEVELOPMENT_NOTES.md section 3); no movie of the game copy shares one]
+[data: OPFOR's menu patches crashed the menus when two PushData shared a list (DEVELOPMENT_NOTES.md (private research notes) section 3); no movie of the game copy shares one]
 [test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/aptscan.rs:170-184]
-[doc: opfor:DEVELOPMENT_NOTES.md:735-738]
+[doc: private:opfor-research/DEVELOPMENT_NOTES.md:735-738]
 
 ### APT-LOAD-3: Externs, FSCommands and events are names the engine resolves
 
@@ -400,7 +415,7 @@ first Onslaught timer graft read one the PC executable lacks).
 
 [exe: BFBC2Game.exe build 795745: name table 0x0143C898; main menu getter 0x76EC30; UI manager getter 0x95A1B0; HUD getter 0x777B30]
 [test: bfbc2-menu-tools/tests/test_menu_tools.py::game] [code: rust/bc2-formats/src/aptscan.rs:296]
-[doc: bfbc2-menu-tools/README.md:59-82]
+[doc: bfbc2-menu-tools/README.md:71-94]
 
 ## Geometry and images
 
@@ -489,6 +504,49 @@ have none.
 
 [data: 4 of OPFOR's installed movies with dead data, their 4 pristine copies with none (aptgraft.py roundtrip, 2026-10-29)]
 [doc: bfbc2-menu-tools/aptgraft.py:103-106]
+
+## Viewing
+
+The asset viewer's Menus & HUD (APT) panel and `bfbc2 aptview` read movies with `bc2_menu::aptview` (round AV-P17).
+
+### APT-VIEW-1: Place-object flags are Flash's PlaceObject2 flags
+
+Status: **verified** · Variants: PC, Xbox 360
+
+A place-object item's flags word (APT-FRM-1, offset 4) carries Flash's PlaceObject2 bits: 0x01 move (change the
+object already at that depth), 0x02 has character, 0x04 has matrix, 0x08 has colour transform, 0x10 has ratio,
+0x20 has name, 0x40 has clip depth, 0x80 has clip actions. A frame's display list is the timeline's frames 0 to that
+frame applied in order: an item without 0x01 places a new object at its depth (replacing any there), an item with
+0x01 changes the object at its depth (its character with 0x02, its matrix and position with 0x04, its name with
+0x20), a remove-object item takes the depth off.
+
+[data: 2,841 place-object items of 4 movies (DICE's PC main_popups and main_nav, BFBC1's Xbox 360 main_root and main_nav): every item without 0x01 has 0x02 (2,046 of 2,046); every item with 0x01 names a depth already on the stage (795 of 795); 0x20 set exactly where the instance name is not 0 (1,169 of 1,169, none without); 0x80 set on every item with clip events (434 of 435 with 0x80 have events, none without 0x80)]
+[test: rust/bc2-menu/src/aptview/tests.rs::header_timeline_and_display_list] [code: rust/bc2-menu/src/aptview/read.rs:662-720]
+
+### APT-VIEW-2: A DefineFunction2 header reads exchanged when its register count exceeds its flags
+
+Status: **verified** · Variants: PC, Xbox 360
+
+Read in the movie's byte order, a DefineFunction2's register count (+8) and flags (+10, APT-CODE-4) of DICE's movies
+have the register count below the flags (2 - 14 registers; flags such as 0x29, 0x16A). A movie in which at least 90%
+of the DefineFunction2 headers read with the register count above the flags was converted with the two u16s
+exchanged (APT-CODE-8): the viewer flags each such function and warns for the movie.
+
+[data: DICE's PC main_popups 1 of 554 and main_nav 1 of 889 read the other way; BFBC1's Xbox 360 main_root 0 of 348 and main_nav 0 of 752 (aptview, 2026-11-28); FIX6's survey: every function of the 19 converted movies exchanged]
+[test: rust/bc2-menu/src/aptview/tests.rs::code_functions_and_fn2_headers] [test: rust/bc2-menu/src/aptview/tests.rs::real_pc_movie] [code: rust/bc2-menu/src/aptview/code.rs:315] [code: rust/bc2-menu/src/aptview/code.rs:355]
+
+### APT-VIEW-3: An engine name's status on the PC: the exe's name table first, then the census
+
+Status: **implemented** · Variants: PC, Xbox 360
+
+Each name a movie asks of the engine (APT-LOAD-3) is registered when BFBC2Game.exe's name -> id table holds it
+(for an extern of build 795745, "no getter case" when neither the main menu getter nor the generic getter has a case
+for its id and the census does not call it PC-native), answered by the host when XBM34-0's census says
+`host_fed` (battlefield-opfor answers it, the PC exe does not), and unbound when neither holds it (or the census says
+nothing answers it). Events are sent by the engine by name; without a census row an event not in the table is not
+judged.
+
+[code: rust/bc2-menu/src/aptview/engine.rs:199-246] [test: rust/bc2-menu/src/aptview/tests.rs::census_flags_names]
 
 ## Open questions
 

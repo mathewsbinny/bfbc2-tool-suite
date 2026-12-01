@@ -9,7 +9,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:research/BFBC2_DECOMP_RESEARCH.md:294-332"
+     "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:294-332"
     },
     {
      "kind": "doc",
@@ -90,6 +90,14 @@
     {
      "kind": "test",
      "ref": "rust/bc2-scene/tests/kynapse_rect.rs::ground_stops_25_m_beyond_the_spawns"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/inputs.rs::tests::spawn_rectangle_on_campaign_levels_only"
+    },
+    {
+     "kind": "data",
+     "ref": "round NAV-MP1 (BOT0's measure, `bfbc2 botmeasure`), stock MP builds with the box against without it: MP_008 main island inside the combat box 65,061 -> 100,854 m2 (October's build 101,729), spawn routes 336 -> 342 of 366, main share 78.4 -> 92.2 %; MP_002SR walkable 36,837 -> 109,513 m2; MP_012GR 320,791 -> 378,694 m2; MP_005 unchanged (its spawns' box lies outside the sampling box)"
     },
     {
      "kind": "data",
@@ -209,7 +217,7 @@
    "evidence": [
     {
      "kind": "exe",
-     "ref": "the size call in 0x011AD550 (0x011AD634: the in-place mesh +0x5B4, `FUN_0134EDA0(0, sizes)`); the serialiser 0x0134EDA0 (`sizes[k"
+     "ref": "the size call in 0x011AD550 (0x011AD634: the in-place mesh +0x5B4, a call of 0x0134EDA0 with (0, sizes)); the serialiser 0x0134EDA0 (`sizes[k"
     },
     {
      "kind": "data",

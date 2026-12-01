@@ -1071,13 +1071,10 @@
 "op": "donor"
 },
 {
-"base": "f0197be0eb6f6ff87298502071a5775d8c461f99",
-"check": [
-"3 programs in no entry group",
-"1 fragment GUIDs used by program keys have no fragment name"
-],
-"donors": [
-"f48f077e0e69a9120ee1cca382b8372f6ee1c486"
+"base": "703e3974235f5234e9721c2f14b70aa470282013",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/Wood <- d"
 ],
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "finish"
@@ -1114,19 +1111,17 @@
 "base": "703e3974235f5234e9721c2f14b70aa470282013",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "donor"
 },
 {
-"base": "94716dc2812fc9d5611d4e0dfbed28409a23cb4f",
-"check": [
-"2 programs in no entry group"
-],
-"donors": [
-"726b0707574a657d05c33e33841a91a9dd68e607"
+"base": "703e3974235f5234e9721c2f14b70aa470282013",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/Wood <- d"
 ],
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "finish"
@@ -1263,13 +1258,10 @@
 "op": "donor"
 },
 {
-"base": "e565e35779a0dd394cc34456f4df035821126cd5",
-"check": [
-"3 programs in no entry group",
-"1 vertex layout GUIDs used by keys or mesh parts are not in section 7"
-],
-"donors": [
-"b7a334d27d4b9c05d03bb799ab23f03485433df3"
+"base": "703e3974235f5234e9721c2f14b70aa470282013",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/Wood <- d"
 ],
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "finish"
@@ -1306,19 +1298,17 @@
 "base": "703e3974235f5234e9721c2f14b70aa470282013",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "donor"
 },
 {
-"base": "942fac490d47cc850bcc21977c15257bd3ebfa21",
-"check": [
-"3 programs in no entry group"
-],
-"donors": [
-"8046ac1238dfd16a1743329c59966f539cc8e56a"
+"base": "703e3974235f5234e9721c2f14b70aa470282013",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/Wood <- d"
 ],
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "finish"
@@ -1355,19 +1345,17 @@
 "base": "6c043bf4507f9a3bed99bb0d45c6573e75775a80",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "donor"
 },
 {
-"base": "b18b85e22812e347fc7e1e72f098d022fe897844",
-"check": [
-"2 programs in no entry group"
-],
-"donors": [
-"234e592368b9f45ae61c015d66ec06fc36ba2e39"
+"base": "6c043bf4507f9a3bed99bb0d45c6573e75775a80",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/Wood <- d"
 ],
 "merger": "57d75a2ccec03bb9b7bb2d7cc0603b6ac7e68bfa",
 "op": "finish"
@@ -2011,7 +1999,7 @@
 "base": "91bf9f00ba7c1fb9b249f473278a5281daab4201",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "bafe7a4f192e2f621e3d17b5c90901283a00b717",
@@ -2041,7 +2029,7 @@
 "base": "91bf9f00ba7c1fb9b249f473278a5281daab4201",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "a17758c014c3284a2deff5fa2e7fa1d5cde86c28",
@@ -2084,13 +2072,10 @@
 "op": "part"
 },
 {
-"base": "113ae0c1739f159f3d50214080ad8c5cad539f31",
-"check": [
-"entry groups (3) do not match the entries (4) one to one",
-"3 programs in no entry group"
-],
-"donors": [
-"2d6fae00de2540a4bf38975d92fafff3aa2db7df"
+"base": "d5730335ed66f171cc9c3d1c6a60e9f9730a591f",
+"error": [
+"ShaderDbError",
+"4 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/WoodSnow <- l0"
 ],
 "merger": "bb7a5b354250295e8b0b8016773495095b715098",
 "op": "finish"
@@ -2555,28 +2540,28 @@
 "value": 2
 },
 {
-"base": "5062159b2cb1f25e101f386771007a7b2384a857",
+"base": "9879321faccd6a08b9a7b2ade12e224e094e567a",
 "memory": false,
-"merger": "dc72564d74fa65a8233205b8d851f321b60fab96",
+"merger": "98f8f868ea73be6e92aaf3a0217e50842fa9faa7",
 "op": "donor"
 },
 {
-"base": "5062159b2cb1f25e101f386771007a7b2384a857",
+"base": "9879321faccd6a08b9a7b2ade12e224e094e567a",
 "error": [
 "ShaderDbError",
 "Objects/N/N_Mesh_lod0/part|WoodClone/Standard: the database has this part with another layout"
 ],
 "memory": false,
-"merger": "dc72564d74fa65a8233205b8d851f321b60fab96",
+"merger": "98f8f868ea73be6e92aaf3a0217e50842fa9faa7",
 "op": "part"
 },
 {
-"base": "8c615834a12a94538078be941d629885379c5264",
+"base": "1cfb77c68297f38ae5c06755a501dd1726e33388",
 "check": [],
 "donors": [
 "420f2b8c329a814beea7dc8dfbf465794cd5e698"
 ],
-"merger": "dc72564d74fa65a8233205b8d851f321b60fab96",
+"merger": "98f8f868ea73be6e92aaf3a0217e50842fa9faa7",
 "op": "finish"
 }
 ],
@@ -3609,7 +3594,7 @@
 "base": "42c41e0efc2d4ac7d08f9e1c1af5786c44d668a5",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "80e8a26189ce41d59d36bcae0a93cefa3dc42acb",
@@ -3642,12 +3627,10 @@
 "op": "clone"
 },
 {
-"base": "1220e98d8df0782d9c9bac48d3824ddc04bc5ccd",
-"check": [
-"3 programs in no entry group"
-],
-"donors": [
-"eee1763faf81d4be0a95e1da9a363ba8303cd442"
+"base": "8fd7a5230be58816a2403b754af6147c8eb221d9",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/C/C_Mesh/Objects/C/Shaders/Glass <- l0"
 ],
 "merger": "dfcf264c96852659286da3f417d37e31cfed9f93",
 "op": "finish"
@@ -4326,43 +4309,43 @@
 "op": "part"
 },
 {
-"base": "182477fa608f3e1d605c3ebbbac95c63fd4c537e",
+"base": "05eb4b50dcd7d63682afcc17f09a4022daaa26a8",
 "memory": false,
-"merger": "e8d4e72521b39c70309884f92a6d8b4900c90599",
+"merger": "ca51d416b1d54e94502507897f0a8e187bf15d23",
 "op": "donor"
 },
 {
-"base": "c5b01d7a8f4d7def6a9e558a7098bad9da161890",
+"base": "3814b713ac69a74199af283961de2d02d81d8214",
 "memory": false,
-"merger": "0db7be58e6ad506fa2d7f3080faa7c69d5c84991",
+"merger": "2873b1dc3b0c80c5bb9753446538b158479063a3",
 "op": "clone",
 "value": 2
 },
 {
-"base": "c5b01d7a8f4d7def6a9e558a7098bad9da161890",
+"base": "3814b713ac69a74199af283961de2d02d81d8214",
 "memory": false,
-"merger": "538e8cce818b1f3cd53a3f622b5843229cc8ba3a",
+"merger": "ca0c7ca62892c2cbf906c0de22692f2e56d249e1",
 "op": "donor"
 },
 {
-"base": "c5b01d7a8f4d7def6a9e558a7098bad9da161890",
+"base": "3814b713ac69a74199af283961de2d02d81d8214",
 "error": [
 "ShaderDbError",
 "Objects/R/R_Mesh_lod0/p/Standard: the database has this part with another layout"
 ],
 "memory": false,
-"merger": "538e8cce818b1f3cd53a3f622b5843229cc8ba3a",
+"merger": "ca0c7ca62892c2cbf906c0de22692f2e56d249e1",
 "op": "part"
 },
 {
-"base": "b1301c6f7df229914e13ffa0ff1c942977704b31",
+"base": "ddb69184ba4e5047dc8482216e0f81dcfbf0c62e",
 "check": [],
 "donors": [
 "df7872dcf352d7d17a501a227500143453300931",
 "dc0ca3e00c7fc47b6ddf85878b74f9a1ee8e4f0d",
 "cfee608dc9cc312ca4ef137041d4ed7261cfc993"
 ],
-"merger": "538e8cce818b1f3cd53a3f622b5843229cc8ba3a",
+"merger": "ca0c7ca62892c2cbf906c0de22692f2e56d249e1",
 "op": "finish"
 }
 ],
@@ -4671,13 +4654,13 @@
 "value": 1
 },
 {
-"base": "0d5a76f395288a3c1f3fa6ff6f261c58cc4181bb",
+"base": "6c2f320b4a52577d86b025bdaf2881dca7bfe39c",
 "memory": false,
-"merger": "dfc977180ade54cc93afaf85b0b3513a2a362ac9",
+"merger": "0ee5a5e26fae55deecc6afdf0385182c31ef7be0",
 "op": "donor"
 },
 {
-"base": "7bf1ba76f79be94095ec877bff5844641025c16e",
+"base": "452c4d237cd01af03afe897b6c06628ab9204328",
 "check": [
 "entry groups (2) do not match the entries (3) one to one"
 ],
@@ -4685,7 +4668,7 @@
 "022f9bd7ccfe00d1fa94339f5076a63a73543078",
 "9977e3d11fe218e3fd89b7e85c9fb2553d6c46b7"
 ],
-"merger": "dfc977180ade54cc93afaf85b0b3513a2a362ac9",
+"merger": "0ee5a5e26fae55deecc6afdf0385182c31ef7be0",
 "op": "finish"
 }
 ],
@@ -5828,7 +5811,7 @@
 "base": "6fca87c8bda896954d7b8ab2063d362b9446c1d9",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "5860b98524b92137fa13fc235e54a32955144be7",
@@ -5855,13 +5838,10 @@
 "op": "clone"
 },
 {
-"base": "ac0f851ffe7e70409ab3d7339cc2b6bc942d86f0",
-"check": [
-"2 programs in no entry group"
-],
-"donors": [
-"a07fdd53742ae32e6c1498c3f790397ef6bbeadc",
-"fa503e991e66f2fa84e3f3c5508d5ef5f60c82e4"
+"base": "6fca87c8bda896954d7b8ab2063d362b9446c1d9",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/D/D_Mesh/Objects/D/Shaders/Stone <- l0"
 ],
 "merger": "5860b98524b92137fa13fc235e54a32955144be7",
 "op": "finish"
@@ -6611,14 +6591,10 @@
 "op": "donor"
 },
 {
-"base": "c92ace3919569d61fe27d710ddade289f9a54f23",
-"check": [
-"2 programs in no entry group",
-"1 fragment GUIDs used by program keys have no fragment name"
-],
-"donors": [
-"8ed27b36f0bb70d7929f05566663ddc169b5d4d6",
-"2160263d61dcb19f7e2e7e432924c0b2451c6b3c"
+"base": "d0d90fa908473e7ee968d5b28dcbbd1e45464893",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/C/C_Mesh/Objects/C/Shaders/Glass <- l1"
 ],
 "merger": "188fb4ab530df1a27821e2fc491f887f4179bff0",
 "op": "finish"
@@ -7461,7 +7437,7 @@
 "base": "6226bdb8db994a5324c731ede423ab91e3abe4e9",
 "error": [
 "IndexError",
-"list index out of range"
+"a shader database index points outside its section"
 ],
 "memory": false,
 "merger": "fd51bfdfd5abd875f9c61a8f1798112c73eb40e3",
@@ -7537,14 +7513,10 @@
 "op": "donor"
 },
 {
-"base": "219d307e234744fc5819f6a2e845784f2d89431e",
-"check": [
-"3 programs in no entry group"
-],
-"donors": [
-"34940e1b6cc4e926fabc835527d6fd913b23c342",
-"bfce70d6f0fd982750c6c4a94da804d1ccec8d8d",
-"311173cb6ffef03f560de7273791320800906bd5"
+"base": "defc94c5ba509f3d6f4e8a3e5d38b43f9262f4e0",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Shaders/Decals/Decal_1 <- l1"
 ],
 "merger": "0ee95a7238d6c90c94cae09e7c8db179d9bf317e",
 "op": "finish"
@@ -8928,30 +8900,30 @@
 "value": 0
 },
 {
-"base": "b9fd4a61069eb6892808f20170b6507038c3273f",
+"base": "41e1da829c8d3c41b937e3f49e519d811d484301",
 "memory": false,
-"merger": "7f5ba7ba3222b63e399d9feb32a2e3055883bc24",
+"merger": "e5788a6fcc57d20a81d7e410f96e6bd9a9a569ac",
 "op": "donor"
 },
 {
-"base": "b9fd4a61069eb6892808f20170b6507038c3273f",
+"base": "41e1da829c8d3c41b937e3f49e519d811d484301",
 "error": [
 "ShaderDbError",
 "Objects/A/A_Mesh_lod0/part|MetalSnow/Standard: the database has this part with another layout"
 ],
 "memory": false,
-"merger": "7f5ba7ba3222b63e399d9feb32a2e3055883bc24",
+"merger": "e5788a6fcc57d20a81d7e410f96e6bd9a9a569ac",
 "op": "part"
 },
 {
-"base": "a1d21aedd101877357cf2e139b704506d532df8c",
+"base": "8bfa455afe259bebb279d785d8862151bea8c004",
 "check": [],
 "donors": [
 "3d6e8e21bea7037e11816af83f15c6ce782d56c9",
 "cd7cadd17ef364ea35ae7f183effa20b293f29ff",
 "7bd867ac2a729b5314fc2f31237bb8f45f694afd"
 ],
-"merger": "7f5ba7ba3222b63e399d9feb32a2e3055883bc24",
+"merger": "e5788a6fcc57d20a81d7e410f96e6bd9a9a569ac",
 "op": "finish"
 }
 ],
@@ -8980,15 +8952,10 @@
 "op": "donor"
 },
 {
-"base": "8c0f9e55fc0901c16513924ba1c40a2e82784b45",
-"check": [
-"2 programs in no entry group",
-"1 fragment GUIDs used by program keys have no fragment name"
-],
-"donors": [
-"4f2dc99731d3df1b58f30ba1a7bf51693f52ff0e",
-"c6bfaf205d3282ffd5b33e147782bab61d32429a",
-"3687abaeef91de5b264b4e9c815996aedf477d22"
+"base": "7bfa159f3afc2d9e660151d7c3a6657a2ebb1aa5",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/D/D_Mesh/Objects/D/Shaders/Stone <- l1"
 ],
 "merger": "2ba49a0d521ee0300d38bcc2d5193f8f0a0da09f",
 "op": "finish"
@@ -10745,40 +10712,40 @@
 "op": "donor"
 },
 {
-"base": "486e7e268a9f510d9cdc24e5be0772b32f034f34",
+"base": "0a1a6a690602dff8d49c9d6e5ab926eb7a1cb2aa",
 "memory": false,
-"merger": "231847333183ed600962ae14c0af0d7d714e6a6f",
+"merger": "51c51a99c1b3d5f04b808770906e1c1ca8136768",
 "op": "donor"
 },
 {
-"base": "6ea1bcf6a97eda64705d78db5b573161978b3cc3",
+"base": "15dd1d8d0d0cbd644c0a9f125914500eeb06e4c5",
 "memory": false,
-"merger": "89fc31b2bb203187c8ae5eaaaca542c818382e78",
+"merger": "8f58baa975916f0a3737e42505d48ffa7fb5f198",
 "op": "clone",
 "value": 0
 },
 {
-"base": "6ea1bcf6a97eda64705d78db5b573161978b3cc3",
+"base": "15dd1d8d0d0cbd644c0a9f125914500eeb06e4c5",
 "error": [
 "ShaderDbError",
 "Shaders/Decals/Decal_1: the database has this entry already"
 ],
 "memory": false,
-"merger": "89fc31b2bb203187c8ae5eaaaca542c818382e78",
+"merger": "8f58baa975916f0a3737e42505d48ffa7fb5f198",
 "op": "clone"
 },
 {
-"base": "6ea1bcf6a97eda64705d78db5b573161978b3cc3",
+"base": "15dd1d8d0d0cbd644c0a9f125914500eeb06e4c5",
 "error": [
 "ShaderDbError",
 "Objects/D/D_Mesh/Objects/D/Shaders/Stone: the database has this entry already"
 ],
 "memory": false,
-"merger": "89fc31b2bb203187c8ae5eaaaca542c818382e78",
+"merger": "8f58baa975916f0a3737e42505d48ffa7fb5f198",
 "op": "clone"
 },
 {
-"base": "bcee9b67ff4102d74e500fcb943f29b7a17d33eb",
+"base": "7e3ad9da55b4427ce82e25751db857aa34ccef7b",
 "check": [
 "entry groups (4) do not match the entries (5) one to one"
 ],
@@ -10786,7 +10753,7 @@
 "0b7bdccb6498f78d879bf24bd13cdaf190cb3b49",
 "ec8fb94228f084abc03788dbc2c0a5e4351005d2"
 ],
-"merger": "89fc31b2bb203187c8ae5eaaaca542c818382e78",
+"merger": "8f58baa975916f0a3737e42505d48ffa7fb5f198",
 "op": "finish"
 }
 ],
@@ -10864,24 +10831,24 @@
 "value": 0
 },
 {
-"base": "6f15e42db6888a41f96b6ff92dfbba47be860a76",
+"base": "597a7e20da1809dfd511da8020cd3ac127e37b32",
 "memory": false,
-"merger": "48a9452d6741f7d19ef7f5e8e60fffad261f8c97",
+"merger": "b71f1233805edb33492ac9a8795ca864e6ef6333",
 "op": "donor"
 },
 {
-"base": "6f15e42db6888a41f96b6ff92dfbba47be860a76",
+"base": "597a7e20da1809dfd511da8020cd3ac127e37b32",
 "memory": false,
-"merger": "4d545b31bd7f9f2d303cdb80113f2e592b9101c2",
+"merger": "afabc93703cf06d6f6e36b1a7da6cf69059bce2a",
 "op": "donor"
 },
 {
-"base": "a87d314b4d805d571135cdfea5a57abe9de638fb",
+"base": "b6d02ec8cfe8970b0bea54314d1d5fd05ee4ac7e",
 "check": [],
 "donors": [
 "78e5b6cf85943747f1b0edb1e00e9265cf17a172"
 ],
-"merger": "4d545b31bd7f9f2d303cdb80113f2e592b9101c2",
+"merger": "afabc93703cf06d6f6e36b1a7da6cf69059bce2a",
 "op": "finish"
 }
 ],
@@ -12204,14 +12171,10 @@
 "op": "part"
 },
 {
-"base": "a9b6bf378736e88a631474544625298b8a063fbb",
-"check": [
-"2 programs in no entry group",
-"1 vertex layout GUIDs used by keys or mesh parts are not in section 7"
-],
-"donors": [
-"f123c66b32e799f20dbdd79ac72ec0ef297365ca",
-"5d06cc97b9c20f6b77e30683c7b99f1c2256f645"
+"base": "41e6b1a0f3abfd3713cdcaedfca0d90ade3592d6",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/B/B_Mesh/Objects/B/Shaders/WoodSnow <- l0"
 ],
 "merger": "34ed647a4d43d25fc402d434551e6925326b6723",
 "op": "finish"
@@ -12448,16 +12411,10 @@
 "op": "part"
 },
 {
-"base": "f6f131706eee116f12fee1841797341bb63c6793",
-"check": [
-"entry groups (2) do not match the entries (3) one to one",
-"1 programs in no entry group",
-"1 fragment GUIDs used by program keys have no fragment name",
-"1 vertex layout GUIDs used by keys or mesh parts are not in section 7"
-],
-"donors": [
-"1af08be85218612525eefa0c93d227ad7b4deb00",
-"40dd5b49d3f205aafe754c457a3b25b76285a513"
+"base": "a90e177d553f74913b97c1782982304088dfbbdb",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/C/C_Mesh/Objects/C/Shaders/Glass <- l0"
 ],
 "merger": "bf286a944b2b932926d9085233777d66fa8d52d4",
 "op": "finish"
@@ -13445,15 +13402,10 @@
 "op": "part"
 },
 {
-"base": "acdabe864e9d1412110c49c4ab6838211ee456a2",
-"check": [
-"3 programs in no entry group",
-"1 fragment GUIDs used by program keys have no fragment name"
-],
-"donors": [
-"b7d65d311839e9856488346e06e2b63ac13b6318",
-"900c3a73eed3ea52eb06158ccdcbd42eb9d5dd63",
-"9d621018253f2f39c47d8b76bc12c06cb6099309"
+"base": "a140c8b34d5363300ad977ccd6035440017d9746",
+"error": [
+"ShaderDbError",
+"2 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Objects/D/D_Mesh/Objects/D/Shaders/Stone <- l2"
 ],
 "merger": "23d7626832ec80dd8143d8c09cbf4ec63058c86c",
 "op": "finish"
@@ -14918,17 +14870,10 @@
 "op": "donor"
 },
 {
-"base": "61e2874ee8d0c9aecc7cc076e70e935b4b6d391f",
-"check": [
-"entry groups (0) do not match the entries (2) one to one",
-"1 programs in no entry group",
-"1 fragment GUIDs used by program keys have no fragment name",
-"1 vertex layout GUIDs used by keys or mesh parts are not in section 7"
-],
-"donors": [
-"f706dfe19dd6a25ff02dc977f4ff15670de2ca9e",
-"267e1d3dffda48368d79f100c6c02702502a7c89",
-"370d493d7b6490caea905b912538607232a2a39b"
+"base": "f0f1d15a82a87fc6ce47846c989904045e06d34d",
+"error": [
+"ShaderDbError",
+"1 entries taken have no mesh-part name for their mesh in the merged file (no DICE database has one; a part drawn with none has no vertex layout), e.g. Shaders/Decals/Decal_1 <- l1"
 ],
 "merger": "b2383fd496f56f336e524080ad61d15503965d90",
 "op": "finish"

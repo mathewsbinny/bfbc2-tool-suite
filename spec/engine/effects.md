@@ -12,7 +12,7 @@ destruction effects are `engine/destruction.md`; impact effects per material pai
 partitions whose names hold `fx/` or `emitters/`, each name once with its `levels/<lv>/` prefix taken off (the first
 copy, DICE's first, Package before Dist), and the level partitions' placements; counted by `spec/probes/lighting.py
 emitters` and `lights` on 2026-11-22. The atlas facts are the suite's `emitteratlas.py` (measured on DICE's atlases)
-and OPFOR's Wake Island build (`opfor:research/EMITTER_ATLAS.md`). Nothing here was measured in game.
+and OPFOR's Wake Island build (`bfo:docs/research/opfor/EMITTER_ATLAS.md`). Nothing here was measured in game.
 
 ## 1. The classes
 
@@ -72,12 +72,13 @@ streak emitter are the same 11,417 bytes because the two levels' atlases place t
 
 ## 3. Emitter atlases
 
-### FX-ATL-1: Two atlases per level: L8 alpha and BC5 normals
+### FX-ATL-1: Two atlases per level: L8 alpha and format-20 normals
 
 Status: **verified** · Variants: PC
 
 Every particle of a level is drawn from two per-level textures, `Levels/<level>/emittertexturealpha.res` (format 10,
-L8) and `Levels/<level>/emittertexturenormals.res` (format 20, BC5). Alpha: 2048 x 2048 on 64 of the game copy's 83
+L8) and `Levels/<level>/emittertexturenormals.res` (format 20: DXT5 / BC3 blocks as the game reads them, TEX-FMT-1;
+called BC5 here until round AUD-FIX1). Alpha: 2048 x 2048 on 64 of the game copy's 83
 level atlases, 2048 x 1024 on 18, 1024 x 2048 on 1; normals 1024 x 512 on 74, 1024 x 1024 on 9. DICE's alpha levels
 are each the rounded 2 x 2 mean of the level above (`(a + b + c + d + 2) // 4`, exact on every texel of MP_005's and
 BC1 Harvest Day's 11 levels), down to a shorter side of 2; empty normal blocks are all zero.
@@ -115,7 +116,7 @@ texel, 780 of 780 normal images pass (602 exactly, the rest correlating at least
 [test: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
 [test: opfor:src/tools/tests/test_emitter_atlas.py::test_install_swaps_the_atlases_and_emitters]
 [code: opfor:src/tools/ww2/emitter_atlas.py:136-195]
-[doc: opfor:research/EMITTER_ATLAS.md:23-45] [doc: opfor:research/EMITTER_ATLAS.md:132-150]
+[doc: bfo:docs/research/opfor/EMITTER_ATLAS.md:27-49] [doc: bfo:docs/research/opfor/EMITTER_ATLAS.md:136-154]
 
 ### FX-ATL-4: The same rule binds every cross-level copy
 

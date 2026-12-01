@@ -426,8 +426,18 @@ fn modes_render(app: &mut EditorApp, h: &mut Headless, lv: &str, nav: bool) {
         assert!(files.is_some_and(|f| !f.is_empty()), "{lv}: the path data read: {note}");
         assert!(changed > 1000, "{lv}: the navmesh drawn");
     } else {
-        // a multiplayer level without path data (no AI in DICE's game; NavKit has not built it): said plainly
-        assert!(note.contains("no navigation data"), "{lv}: {note}");
+        // a multiplayer level: if NavKit (or DICE) has path data for it in this game copy, the mode reads it; if not
+        // (no AI in DICE's game), the mode says so plainly
+        let has_data = levels::find_opfor(None).is_ok_and(|root| {
+            let (built, original) = bc2_editor::navdata::default_files(&root, lv);
+            built.is_some() || original.is_some()
+        });
+        if has_data {
+            assert!(files.is_some_and(|f| !f.is_empty()), "{lv}: the path data read: {note}");
+            assert!(!note.contains("no navigation data"), "{lv}: {note}");
+        } else {
+            assert!(note.contains("no navigation data"), "{lv}: {note}");
+        }
     }
     app.run_action(&gpu, &ctx, Action::SetViewMode(ViewMode::CullTree));
     h.settle(app, 4);

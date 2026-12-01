@@ -9,6 +9,11 @@ publish.workspace = true
 repository.workspace = true
 
 [dependencies]
+frostbite-core.workspace = true
+x360-containers.workspace = true
+x360-granny.workspace = true
+x360-havok.workspace = true
+x360-frostbite.workspace = true
 thiserror.workspace = true
 rayon.workspace = true
 flate2.workspace = true

@@ -897,16 +897,12 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     }
     let sources: Vec<Loose> = a.console.iter().map(|c| Loose::new(c)).collect::<PyResult<_>>()?;
     if !a.no_bf1943 {
-        // bf1943import.default_source: BF1943_XENON when set (unchecked), else beside the suite
-        let env = std::env::var("BF1943_XENON").ok().filter(|v| !v.is_empty());
-        let folder = if let Some(f) = a.bf1943.clone().or(env) {
+        // a.bf1943 or bf1943import.default_source(): BF1943_XENON when set (unchecked), else beside the suite
+        let folder = if let Some(f) = a.bf1943.clone() {
             f
         } else {
             let suite = pyos::abspath(&suite_root().to_string_lossy())?;
-            pyos::join(
-                &pyos::dirname(&suite)?,
-                &["operation-rising-sun", "work", "extracted", "dist", "xenon"],
-            )?
+            crate::bf1943src::default_source(&suite, py)
         };
         if pyos::isdir(&folder) {
             return Err(Fail::Python); // BF1943's bundles as a source: bf1943import.Source

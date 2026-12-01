@@ -205,7 +205,7 @@ export uses it to add the entries a level reaches (SHDB-LVL-2); OPFOR's installs
 `clone_entry` (an entry under a new name, textures retargeted) and `add_part` (a part layout from a donor).
 
 [code: rust/bc2-formats/src/shaderdb/merge.rs:1-6]
-[code: rust/bc2-formats/src/shaderdb/merge.rs:329-340]
+[code: rust/bc2-formats/src/shaderdb/merge.rs:359-370]
 [code: bfbc2-shader-tools/shaderdb.py:1003-1010]
 [code: bfbc2-shader-tools/shaderdb.py:1128-1130]
 [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
@@ -237,7 +237,7 @@ vertex stream (not a vertex-texture fetch), only `outdoorLightShadowTransform0` 
 samplers (33 BF1943 patch entries need 17 - 22), and the shadow map is a hardware comparison texture.
 
 [data: OPFOR's Dx9 survey of Wake Island's Dx9_Single.res, 2026-11-15: 1,723 VS, 4,668 PS, 27,397 programs; the differences as listed]
-[doc: opfor:research/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:26-60]
+[doc: bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:30-64]
 
 ### XSH-DX-2: Each Dx database needs its own textures collected
 
