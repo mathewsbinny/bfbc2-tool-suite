@@ -219,6 +219,7 @@ How rules use it:
 | [engine/network.md](engine/network.md) | the in-process host (`hostMultiplayerLocal`), the transports (in-memory, UDP, the online factory), the connection layer, network settings and start-up options, versions and disconnect reasons, PunkBuster, the server's listen path, the join by address, EA's Plasma back-end and its LAN mode, the server browser |
 | `bfo:docs/research/suite/network_feasibility.md` (moved to battlefield-opfor's knowledge base in round KB2) | study (no rules): what locally hosted play, Direct IP, VLAN and LAN would need, their risks, effort, order and the tests that would prove them |
 | [engine/menus.md](engine/menus.md) | the level catalogue, engine-movie events, movie loading and unloading |
+| [engine/ui_3d_scenes.md](engine/ui_3d_scenes.md) | 3D UI scenes: BFBC1 Gunrack, 3D minimap, and HUD 3D scene hooks (`UI3D-*`, round `UI3D-SPEC`) |
 | [engine/crashes.md](engine/crashes.md) | index: every recorded fault address and its rule |
 | [engine/lighting.md](engine/lighting.md) | baked occlusion, irradiance volumes, reflection cubes, the outdoor light, point lights (`ActAsPointLight`, `PointLightEntityData`), sky props, DICE's night rules (round SPG) |
 | [engine/weather.md](engine/weather.md) | the weather system's classes, the 355 states, DICE's value ranges, weather effects and sounds, what the export writes (SPG) |

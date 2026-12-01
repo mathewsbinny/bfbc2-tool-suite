@@ -5,50 +5,29 @@ share one core: level loading, a 3D view, picking and the game's data formats.
 
 Version: see `VERSION` and `CHANGELOG.md`. What is being worked on and what comes next: `ROADMAP.md`, generated from
 the task registry `tasks/registry.toml` (`tasks/README.md`). How changes are merged and versions released:
-`RELEASING.md`. Which Python is left and what retires it (PX1-PX7), file by file: `PYTHON_STATUS.md`.
+`RELEASING.md`. **Pure Rust (`PX1`–`PX7` complete):** all 404 legacy Python scripts and `bc2-py` have been retired;
+every CLI command, converter, navmesh builder, QA harness, and the 3D map editor runs natively in Rust (`cargo test`
+and `bfbc2 baseline` enforce zero Python files via `tests/suite_invariants.rs`).
 
 **Licence.** The suite is under the MIT licence (`LICENSE`), with one exception: `rust/bc2-xma`, the XMA2 sound
 decoder, is a translation of FFmpeg's decoder and is under FFmpeg's licence, the GNU Lesser General Public License
 2.1 or later (`rust/bc2-xma/LICENSE`, its `README.md`; the user's choice, 2026-11-22). Since round XM2 it is linked
-only through the `xma` Cargo feature (`bc2-convert`'s, asked for by `bc2-cli`'s and `bc2-py`'s), which is **on by
-default** for the suite's own binaries: the Rust core (`bc2_native.pyd`) and `bfbc2.exe`, as built by
-`rust\build_native.py` and published by `native.yml`, are therefore MIT code combined with the LGPL-2.1-or-later
-decoder; the map editor and `mapexport.exe` do not link it. The complete source of those binaries, the MIT parts and
+only through the `xma` Cargo feature (`bc2-convert`'s, asked for by `bc2-cli`'s), which is **on by
+default** for `bfbc2.exe`: `bfbc2.exe` is therefore MIT code combined with the LGPL-2.1-or-later
+decoder; the map editor (`bfbc2-editor.exe`) and `mapexport.exe` do not link it. The complete source of those binaries, the MIT parts and
 the LGPL decoder's, is this public repository (the decoder's is `rust/bc2-xma`), so the decoder can be changed and
 the binaries rebuilt from it. `--no-default-features` builds MIT-only binaries without it (an EA-XMA sound then does
 not convert), and the checks workflow proves that build on every push (`cargo tree` lists no `bc2-xma`).
 
 ## Getting started
 
-1. Install Python 3.12 or newer (`pyproject.toml` targets 3.12: bf1943-import uses its f-string syntax), then the
-   libraries the tools use:
-   `python -m pip install -r requirements.txt` (numpy, matplotlib, pillow, pefile and
-   capstone for the crash reader's code view, maturin, ruff and mypy, pinned to the versions CI uses).
-2. Get the suite's Rust core and its command-line binary: in a command prompt in this folder,
-   `python rust\build_native.py --download`. It fetches the prebuilt module (`core\bfbc2core\bc2_native.pyd`: nearly
-   every tool reads the game's files through it) and `bin\bfbc2.exe` (the tools' command lines in Rust: "bfbc2.exe"
-   below) made for this checkout's Rust sources, checks them and puts them in place; run it again after you update
-   the suite (a tool that needs a newer one says so). No download for your checkout (local Rust changes, or not
-   Windows): build them instead ("The Rust core" below). The map editor has no download yet: it is built with Rust
-   (`python rust\build_native.py --editor`, "The map editor" below).
-3. Put this folder next to your `project-opfor-bfbc2` folder (or set `OPFOR_ROOT` to it): the tools read the game
-   copy there.
-4. Double-click **`BFBC2 Tool Suite.pyw`**. One window has every tool:
-   - **Levels:** choose a level, then **Open in Map Editor** (or double-click the level) or **Open
-     navigation** (the editor in its navmesh view: the AI's navigation data); **Prepare level** runs NavKit's
-     prepare alone. A level is unpacked the first time (offline, about 20 s); the editor shows its progress and
-     opens the level when it is loaded.
-   - **Bundles, Level diff, Crash reader, Xbox files, Tests:** the command-line tools with file pickers and
-     options; their output appears at the bottom. Bundles, the crash reader and the level prepare run through
-     `bin\bfbc2.exe` when it is built from this checkout, else through the Python.
-   - **More tools:** the map editor, its DBX inspector and NavKit's window.
-
-   The test harness, the menu tools and the stock-MP AI tool have no tab yet: run them from a command prompt
-   (their READMEs).
-
-The map editor can also be started on its own: `bin\bfbc2-editor.exe` ("The map editor" below), or give the level
-on the command line (`bin\bfbc2-editor.exe mp_005`; `--navmesh` opens its navigation). On a laptop with two GPUs,
-see "The 3D tools and your GPU" below.
+1. Install a recent Rust toolchain (`rust/rust-toolchain.toml` pins the version CI uses). No Python runtime is required.
+2. Build the suite's native binaries from `rust/`:
+   - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-cli` → `bfbc2.exe` (all CLI tools, converters, NavKit, QA harness, and `bfbc2 baseline`).
+   - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-editor` → `bfbc2-editor.exe` (the 3D map editor, DBX inspector, and AI navigation workspace).
+   - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-levelwrite` → `mapexport.exe` (standalone map exporter).
+3. Put this folder next to your `project-opfor-bfbc2` or `battlefield-opfor` folder (or set `OPFOR_ROOT` / `bfbc2 settings game-folder <dir>`): the tools read the game copy there.
+4. Run **`bfbc2.exe`** for CLI workflows (`bfbc2 --help` lists all subcommands; `bfbc2 baseline` runs the pure-Rust smoke/timing baseline) or **`bfbc2-editor.exe`** for the visual map editor (`bfbc2-editor.exe mp_005`; `--navmesh` opens its navigation view; `--dbx <file>` opens the DBX inspector). On a laptop with two GPUs, see "The 3D tools and your GPU" below.
 
 ### When something goes wrong
 
