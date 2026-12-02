@@ -2,7 +2,7 @@
 //! & border-portal merging, `0x011ACE20` outline simplification, `0x011AD550` exact post-simplification record
 //! byte size check vs `this+0x598`, and `0x011B4BB0` 4-way midline cut).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use bc2_formats::kymesh::{Area as MeshArea, BorderPortal, Cell as MeshCell, Mesh, Portal, TileItem, Vec3};
 use bc2_navbuild::graphfile::Border;
@@ -45,6 +45,8 @@ pub struct SectorMaps {
     pub borders: Vec<Border>,
     /// Border portal seeds for Stage 4 RGG.
     pub border_seeds: Vec<BorderSeed>,
+    /// Steep non-stair interior surface pairs (`D` detail drops) blocked to Stage 4 route edges.
+    pub blocked: HashSet<(usize, usize)>,
 }
 
 /// Half-cell quantized corner `(2*x + ox, 2*z + oz)` for exact topological chaining.
@@ -238,8 +240,10 @@ pub fn build_sector_mesh(
     // Sort areas deterministically by `(tile, y_min)`.
     areas.sort_by(|a, b| a.tile.cmp(&b.tile).then_with(|| a.y_min.total_cmp(&b.y_min)));
 
-    // Up to 3 passes of exact `0x011AD550` size test + `0x011B4BB0` midline cut.
-    for _pass in 0..3 {
+    // Up to 6 passes of exact `0x011AD550` size test + `0x011B4BB0` midline cut (emitting on the final pass
+    // regardless so a sector is never silently dropped).
+    let max_passes = 6usize;
+    for pass in 0..max_passes {
         let mut cell_owner: BTreeMap<(i64, i64, usize), usize> = BTreeMap::new();
         for (a_idx, a) in areas.iter().enumerate() {
             for &(x, z, k) in &a.cells {
@@ -251,6 +255,7 @@ pub fn build_sector_mesh(
         let mut mesh_areas = Vec::with_capacity(areas.len());
         let mut borders = Vec::new();
         let mut border_seeds = Vec::new();
+        let mut blocked: HashSet<(usize, usize)> = HashSet::new();
         let mut per_tile_layer: BTreeMap<(i64, i64), u32> = BTreeMap::new();
 
         for (a_idx, a) in areas.iter().enumerate() {
@@ -298,6 +303,10 @@ pub fn build_sector_mesh(
                                 half_to_world(u, corner_y(u, y), grid, gi0, gj0),
                                 half_to_world(v, corner_y(v, y), grid, gi0, gj0),
                             ));
+                            if dy.abs() >= 0.40 {
+                                blocked.insert((k, nk_same));
+                                blocked.insert((nk_same, k));
+                            }
                         }
                         // Track steepest interior step for `F` detail cells (`0x011B14C0`): normal-pitch sectors only
                         // (matching DICE's `detail_in_detailed = false`), non-terrain real stair/step drops (0.25..0.65 m).
@@ -470,7 +479,7 @@ pub fn build_sector_mesh(
             mesh_areas.push(mesh_area);
         }
 
-        if oversized.is_empty() {
+        if oversized.is_empty() || pass + 1 == max_passes {
             let tcount = usize::try_from(tiles_per_axis.max(1)).unwrap_or(1);
             let mut tile_items: Vec<Vec<TileItem>> = vec![Vec::new(); tcount * tcount];
             for (a_idx, a) in areas.iter().enumerate() {
@@ -516,6 +525,7 @@ pub fn build_sector_mesh(
                 mesh,
                 borders,
                 border_seeds,
+                blocked,
             };
         }
 
@@ -582,5 +592,6 @@ pub fn build_sector_mesh(
         },
         borders: Vec::new(),
         border_seeds: Vec::new(),
+        blocked: HashSet::new(),
     }
 }

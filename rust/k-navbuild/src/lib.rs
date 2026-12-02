@@ -95,11 +95,12 @@ fn run_resolution_pass(
     order_pts: &[[f64; 3]],
     base_node_id: u32,
 ) -> (Vec<SectorMaps>, Vec<rgg::SectorRgg>) {
-    let side = (cfg.sector_size / grid.pitch).round() as i64;
-    let tiles_per_axis = if grid.pitch <= 0.3 { 16 } else { 4 };
-    let tile_cells = (side / tiles_per_axis).max(1);
-    // 1-cell overlap ring on all 4 sides of each 100 m sector so adjacent sectors meet seamlessly without cracks.
-    let window = (-1, side + 1);
+    let side = (cfg.sector_size / grid.pitch).round_ties_even() as i64;
+    let detailed = grid.pitch <= 0.3;
+    let tiles_per_axis = if detailed { 6 } else { 3 };
+    let tile_cells = ((if detailed { 20.0 } else { 40.0 }) / grid.pitch).round_ties_even() as i64;
+    // Match Kynapse/DICE sector overlap window `(-1, side + 2)` (`-1..127` at 0.8 m, `-1..502` at 0.2 m).
+    let window = (-1, side + 2);
 
     // Stages 1 -> 2 -> 3 in parallel across sectors (with Kynapse's non-edge tile origin shift `(-1, -1)`).
     let smaps: Vec<SectorMaps> = sectors
@@ -108,8 +109,8 @@ fn run_resolution_pass(
             let sid = sector_id(sx, sy);
             let ox = (sx + xoff) as f64 * cfg.sector_size;
             let oz = (sy + zoff) as f64 * cfg.sector_size;
-            let gi0 = ((ox - grid.min_x) / grid.pitch).round() as i64;
-            let gj0 = ((oz - grid.min_z) / grid.pitch).round() as i64;
+            let gi0 = ((ox - grid.min_x) / grid.pitch).round_ties_even() as i64;
+            let gj0 = ((oz - grid.min_z) / grid.pitch).round_ties_even() as i64;
             let start = (
                 if sx == min_sector.0 { 0 } else { -1 },
                 if sy == min_sector.1 { 0 } else { -1 },
@@ -194,14 +195,52 @@ fn wire_merged_mesh_links(smaps: &mut [SectorMaps]) {
     }
 }
 
-/// Walk a sample file into `(Level, GridInfo)` using `bc2_navbuild::walk::stage`.
+/// Collect kept 0.8 m terrain seeds inside each detailed sector plus any non-terrain kept surfaces within
+/// `1.6 m` of a detailed sector's edges (bridges/buildings entering from normal sectors) so the 0.2 m flood
+/// reaches every walkable courtyard and building entrance.
+fn detailed_terrain_seeds(
+    level: &Level,
+    grid: &GridInfo,
+    det_xy: &BTreeSet<(i64, i64)>,
+    xoff: i64,
+    zoff: i64,
+    sector_size: f64,
+) -> Vec<(f64, f64, f64)> {
+    let mut pts = Vec::new();
+    for gj in 0..grid.nz {
+        let wz = grid.min_z + gj as f64 * grid.pitch;
+        let sy = (wz / sector_size).floor() as i64 - zoff;
+        for gi in 0..grid.nx {
+            let wx = grid.min_x + gi as f64 * grid.pitch;
+            let sx = (wx / sector_size).floor() as i64 - xoff;
+            if !det_xy.contains(&(sx, sy)) {
+                continue;
+            }
+            let ox = (sx + xoff) as f64 * sector_size;
+            let oz = (sy + zoff) as f64 * sector_size;
+            let on_perim = (wx - ox).min(ox + sector_size - wx) <= 1.6 || (wz - oz).min(oz + sector_size - wz) <= 1.6;
+            for k in level.surfaces(gi as i64, gj as i64) {
+                if level.terrain(k) || on_perim {
+                    pts.push((wx, level.y(k), wz));
+                }
+            }
+        }
+    }
+    pts
+}
+
+/// Walked level, grid metadata, and exact `(foot_surface, top_surface)` ladder pairs.
+type WalkedGrid = (Level, GridInfo, Vec<(usize, usize)>);
+
+/// Walk a sample file into [`WalkedGrid`] using `bc2_navbuild::walk::stage`.
 fn walk_samples(
     inp: &Inputs,
     samples: &Path,
     high: Option<&Path>,
+    extra_seed_pts: &[(f64, f64, f64)],
     pitch: f64,
     ws: &WalkSettings,
-) -> Result<(Level, GridInfo), NavError> {
+) -> Result<WalkedGrid, NavError> {
     let si = StageInputs {
         samples: samples.to_path_buf(),
         high: high.map(Path::to_path_buf),
@@ -224,8 +263,12 @@ fn walk_samples(
         unseeds.clone_from(&e.unseeds);
     }
     let orders = inp.order_points.clone().unwrap_or_default();
+    let area_orders = inp.area_orders.clone().unwrap_or_default();
     let mut anchors = seeds.clone();
     anchors.extend_from_slice(&orders);
+    let mut extra_seeds = seeds;
+    extra_seeds.extend_from_slice(&area_orders);
+    extra_seeds.extend_from_slice(extra_seed_pts);
     let wi = WalkInputs {
         forbid: inp.forbid.clone(),
         dynamic: inp.dynamic.clone(),
@@ -239,7 +282,7 @@ fn walk_samples(
         stairs: true,
         raised_bars: false,
         forbid_tol: 0.08,
-        extra_seeds: seeds,
+        extra_seeds,
         force_walkable: None,
         force_unwalkable: None,
         unseeds,
@@ -262,9 +305,15 @@ fn walk_samples(
         min_z: s.min_z,
         pitch: s.pitch,
     };
+    let ladder_pairs: Vec<(usize, usize)> = walked
+        .ladder_pairs
+        .iter()
+        .filter_map(|&(f, t)| Some((f?, t?)))
+        .filter(|&(f, t)| f != t)
+        .collect();
     let link_step = if pitch <= 0.3 { 0.3 } else { 0.6 };
     let level = walked.level.with_keep_terrain(walked.keep, terrain, pitch, link_step)?;
-    Ok((level, grid))
+    Ok((level, grid, ladder_pairs))
 }
 
 /// End-to-end native Kynapse `CMapBuilder` (`0x011460F0`) + walkable `Linker` (`0x010D6xxx`) build from `Inputs`,
@@ -300,7 +349,7 @@ pub fn build_level(
     ));
 
     // Normal-pitch (0.8 m) walk + Stages 1–4.
-    let (level_n, grid_n) = walk_samples(inp, &inp.samples, inp.high.as_deref(), 0.8, &ws)?;
+    let (level_n, grid_n, ladders_n) = walk_samples(inp, &inp.samples, inp.high.as_deref(), &[], 0.8, &ws)?;
     let all_secs = active_sectors(&level_n, &grid_n, inp.xoff, inp.zoff, cfg.sector_size);
     let min_sector = (
         all_secs.iter().map(|&(sx, _)| sx).min().unwrap_or(0),
@@ -333,16 +382,19 @@ pub fn build_level(
 
     // Detailed-pitch (0.2 m) pass when detailed samples are provided; any detailed sector that yields 0 areas
     // at pitch 0.2 falls back to the normal pitch 0.8 pass (matching `bc2-navbuild`).
-    let mut det_walked: Option<(Level, GridInfo)> = None;
+    let mut det_walked: Option<WalkedGrid> = None;
     if let Some(det) = &inp.detailed
         && !det_secs.is_empty()
     {
         let det_cfg = KynapseConfig { pitch: 0.2, ..*cfg };
+        let det_set: BTreeSet<(i64, i64)> = det_secs.iter().copied().collect();
+        let det_seeds = detailed_terrain_seeds(&level_n, &grid_n, &det_set, inp.xoff, inp.zoff, cfg.sector_size);
         log.line(&format!(
-            "k-navbuild stages 1-4 (pitch 0.2): {} detailed sector(s)",
-            det_secs.len()
+            "k-navbuild stages 1-4 (pitch 0.2): {} detailed sector(s), {} terrain seeds",
+            det_secs.len(),
+            det_seeds.len()
         ));
-        let (level_d, grid_d) = walk_samples(inp, &det.samples, det.high.as_deref(), 0.2, &ws)?;
+        let (level_d, grid_d, ladders_d) = walk_samples(inp, &det.samples, det.high.as_deref(), &det_seeds, 0.2, &ws)?;
         let (det_maps, det_rggs) = run_resolution_pass(
             &level_d,
             &grid_d,
@@ -384,7 +436,7 @@ pub fn build_level(
             smaps.extend(fb_maps);
             rggs.extend(fb_rggs);
         }
-        det_walked = Some((level_d, grid_d));
+        det_walked = Some((level_d, grid_d, ladders_d));
     }
 
     // Sort merged sectors deterministically by `sid`.
@@ -425,18 +477,108 @@ pub fn build_level(
     if let Some(ladders) = &inp.ladders
         && !ladders.is_empty()
     {
-        let linked = rgg::link_ladders(&mut graphs, ladders, 0.5 * cfg.entity_height);
-        log.line(&format!("k-navbuild ladders: {} of {} linked", linked, ladders.len()));
+        let mut linked = rgg::link_ladder_surfaces(
+            &mut graphs,
+            &smaps,
+            &ladders_n,
+            &level_n,
+            &grid_n,
+            cfg,
+            false,
+            &mut terrain_ids,
+        );
+        if let Some((level_d, grid_d, ladders_d)) = &det_walked {
+            linked += rgg::link_ladder_surfaces(
+                &mut graphs,
+                &smaps,
+                ladders_d,
+                level_d,
+                grid_d,
+                cfg,
+                true,
+                &mut terrain_ids,
+            );
+        }
+        log.line(&format!("k-navbuild ladders: {linked} of {} linked", ladders.len()));
     }
 
     if cfg.linker_stitch {
-        let mut stitched = rgg::linker_stitch_overlap(&mut graphs, &level_n, &grid_n, cfg, 2.5);
-        if let Some((level_d, grid_d)) = &det_walked {
-            stitched += rgg::linker_stitch_overlap(&mut graphs, level_d, grid_d, cfg, 2.5);
+        let is_detailed: Vec<bool> = smaps.iter().map(|s| s.pitch <= 0.3).collect();
+        // Stitch detailed<->detailed on 0.2 m first, then normal/mixed seams on 0.8 m, then a short (<= 6 m)
+        // disconnected-component fallback on 0.8 m for any remaining detailed<->detailed seam gap.
+        let mut stitched = 0usize;
+        if let Some((level_d, grid_d, _)) = &det_walked {
+            stitched += rgg::linker_stitch_overlap_filtered(
+                &mut graphs,
+                &is_detailed,
+                Some(true),
+                level_d,
+                grid_d,
+                cfg,
+                cfg.dist_edge_max,
+                1.2,
+            );
         }
+        stitched += rgg::linker_stitch_overlap_filtered(
+            &mut graphs,
+            &is_detailed,
+            Some(false),
+            &level_n,
+            &grid_n,
+            cfg,
+            cfg.dist_edge_max,
+            1.2,
+        );
+        stitched += rgg::linker_stitch_overlap_filtered(
+            &mut graphs,
+            &is_detailed,
+            None,
+            &level_n,
+            &grid_n,
+            cfg,
+            6.0,
+            1.2,
+        );
         log.line(&format!(
             "k-navbuild linker: {stitched} walkable cross-sector edges stitched"
         ));
+    }
+
+    // Strip bit-31 border flag from any border ID that appears in only a single sector so every remaining
+    // bit-31 node has an owner copy in the `.hpd` file (preventing runtime 0x0105C8C0 edge drops).
+    let mut id_counts: BTreeMap<u32, usize> = BTreeMap::new();
+    let mut used_ids: HashSet<u32> = HashSet::new();
+    for g in &graphs {
+        for n in &g.nodes {
+            used_ids.insert(n.id & 0x7FFF_FFFF);
+            if n.id & 0x8000_0000 != 0 {
+                *id_counts.entry(n.id).or_insert(0) += 1;
+            }
+        }
+    }
+    let mut next_free: u32 = 1_500_000_000;
+    for g in &mut graphs {
+        for n in &mut g.nodes {
+            if n.id & 0x8000_0000 != 0 && id_counts.get(&n.id).copied().unwrap_or(0) <= 1 {
+                let old_id = n.id;
+                let mut new_id = old_id & 0x7FFF_FFFF;
+                if new_id == 0 || used_ids.contains(&new_id) {
+                    while used_ids.contains(&next_free) {
+                        next_free = next_free.wrapping_add(1).max(1);
+                    }
+                    new_id = next_free;
+                    next_free = next_free.wrapping_add(1).max(1);
+                }
+                used_ids.insert(new_id);
+                n.id = new_id;
+                if terrain_ids.remove(&old_id) {
+                    terrain_ids.insert(new_id);
+                }
+                if order_ids.remove(&old_id) {
+                    order_ids.insert(new_id);
+                }
+            }
+        }
     }
 
     let meshes: Vec<Vec<u8>> = smaps

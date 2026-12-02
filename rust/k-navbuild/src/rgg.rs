@@ -104,39 +104,49 @@ fn has_short_path(adj: &BTreeMap<u32, Vec<(u32, f64)>>, start: u32, goal: u32, l
 }
 
 /// Find the closest walkable surface in `level` at world position `pos` (accounting for Kynapse's `+EntityHeight/2`
-/// node Y offset).
+/// node Y offset), falling back to a `±1` cell neighbourhood if the rounded column has no matching surface.
 fn nearest_surface_at(level: &Level, grid: &GridInfo, pos: [f64; 3], y_offset: f64) -> Option<(i64, i64, usize)> {
     let gi = ((pos[0] - grid.min_x) / grid.pitch).round() as i64;
     let gj = ((pos[2] - grid.min_z) / grid.pitch).round() as i64;
     let target_y = pos[1] - y_offset;
-    let mut best: Option<(usize, f64)> = None;
+    let mut best: Option<(i64, i64, usize, f64)> = None;
     for k in level.surfaces(gi, gj) {
         let dy = (level.y(k) - target_y).abs();
-        if dy <= 1.2 && best.is_none_or(|(_, bd)| dy < bd) {
-            best = Some((k, dy));
+        if dy <= 1.2 && best.is_none_or(|(_, _, _, bd)| dy < bd) {
+            best = Some((gi, gj, k, dy));
         }
     }
-    best.map(|(k, _)| (gi, gj, k))
+    if let Some((i, j, k, _)) = best {
+        return Some((i, j, k));
+    }
+    for di in -1..=1 {
+        for dj in -1..=1 {
+            if di == 0 && dj == 0 {
+                continue;
+            }
+            for k in level.surfaces(gi + di, gj + dj) {
+                let dy = (level.y(k) - target_y).abs();
+                if dy <= 1.2 && best.is_none_or(|(_, _, _, bd)| dy < bd) {
+                    best = Some((gi + di, gj + dj, k, dy));
+                }
+            }
+        }
+    }
+    best.map(|(i, j, k, _)| (i, j, k))
 }
 
-/// Straight-line walkability check: uses `Rule::Slope` on open ground, and allows `Rule::Terrain` on short
-/// edges (`<= 4.5 m`) so steep staircases and stepped building doorways stay connected.
+/// Straight-line walkability check under `Rule::Slope` (with optional `EdgeRadius` midpoint clearance).
 fn edge_walkable(
     level: &Level,
     a: (i64, i64, usize),
     b: (i64, i64, usize),
-    dist: f64,
+    _dist: f64,
     empty_blocked: &HashSet<(usize, usize)>,
     check_radius: bool,
 ) -> bool {
     let slope_ok = level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, Rule::Slope)
         && level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, Rule::Slope);
     if !slope_ok {
-        if dist <= 4.5 {
-            let terrain_ok = level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, Rule::Terrain)
-                && level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, Rule::Terrain);
-            return terrain_ok;
-        }
         return false;
     }
     if check_radius {
@@ -240,8 +250,52 @@ pub fn build_sector_graph(
         idx
     };
 
-    // 1. Border portal seeds (locked, global bit-31 IDs shared across adjacent sectors, spaced >= 1.0 m).
+    // 1. Shared sector-boundary nodes on the exact 100 m sector lines (`x = 0`, `x = side`, `z = 0`, `z = side`)
+    //    at 4.0 m intervals (exact multiple of both 0.8 m and 0.2 m pitches) so adjacent sectors — including mixed
+    //    0.8 m <-> 0.2 m seams — emit the exact same global bit-31 node ID at identical world coordinates.
     let mut bfs_seeds: VecDeque<(i64, i64, usize)> = VecDeque::new();
+    let side_cells = (cfg.sector_size / grid.pitch).round_ties_even() as i64;
+    let seam_stride = (4.0 / grid.pitch).round_ties_even().max(1.0) as i64;
+    let mut seed_seam_col = |lx: i64, lz: i64| {
+        let gi = gi0 + lx;
+        let gj = gj0 + lz;
+        for k in level.surfaces(gi, gj) {
+            let pos = [
+                grid.min_x + gi as f64 * grid.pitch,
+                level.y(k) + y_off,
+                grid.min_z + gj as f64 * grid.pitch,
+            ];
+            let bid = border_node_id(pos);
+            if !seen_border_ids.insert(bid) {
+                continue;
+            }
+            if has_nearby(&prop_grid, &nodes, pos, cfg.dist_density_min, 0.9) {
+                continue;
+            }
+            push_node(
+                &mut nodes,
+                &mut node_cells,
+                &mut locked,
+                &mut terrain_ids,
+                &mut prop_grid,
+                bid,
+                pos,
+                (gi, gj, k),
+                true,
+            );
+            bfs_seeds.push_back((gi, gj, k));
+        }
+    };
+    let mut t = 0;
+    while t <= side_cells {
+        seed_seam_col(0, t);
+        seed_seam_col(side_cells, t);
+        seed_seam_col(t, 0);
+        seed_seam_col(t, side_cells);
+        t += seam_stride;
+    }
+
+    // 1a. Additional border portal midpoint seeds (spaced >= 1.0 m) for narrow doorways between 4.0 m marks.
     for bs in &smap.border_seeds {
         let bid = border_node_id(bs.pos);
         if !seen_border_ids.insert(bid) {
@@ -375,21 +429,17 @@ pub fn build_sector_graph(
     //    so narrow corridors, doorways, and stairs are densely captured before `0x0115B3C0` collapse.
     let prop_step = cfg.dist_propagation.max(0.5);
     let step_cells = (prop_step / grid.pitch).round().max(1.0) as i64;
-    let empty_blocked: HashSet<(usize, usize)> = HashSet::new();
+    let blocked = &smap.blocked;
     let probe_dirs: [(i64, i64); 8] = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)];
-    let mut visited_prop: HashSet<(i64, i64)> = HashSet::new();
-    let limit_x = gi0 + (cfg.sector_size / grid.pitch).round() as i64 + 1;
-    let limit_z = gj0 + (cfg.sector_size / grid.pitch).round() as i64 + 1;
+    let mut visited_prop: HashSet<(i64, i64, i64)> = HashSet::new();
+    let limit_x = gi0 + side_cells + 2;
+    let limit_z = gj0 + side_cells + 2;
 
     while let Some((gi, gj, k)) = bfs_seeds.pop_front() {
         for &(dx, dz) in &probe_dirs {
             let ngi = gi + dx * step_cells;
             let ngj = gj + dz * step_cells;
-            if ngi < gi0 - 1 || ngi > limit_x || ngj < gj0 - 1 || ngj > limit_z {
-                continue;
-            }
-            let bucket_key = (ngi.div_euclid(step_cells.max(1)), ngj.div_euclid(step_cells.max(1)));
-            if !visited_prop.insert(bucket_key) {
+            if ngi < gi0 - 1 || ngi >= limit_x || ngj < gj0 - 1 || ngj >= limit_z {
                 continue;
             }
             let yk = level.y(k);
@@ -403,7 +453,15 @@ pub fn build_sector_graph(
             let Some((nk, _)) = best_nk else {
                 continue;
             };
-            if !level.line_walkable(k, (gi, gj), (ngi, ngj), 0, 0, nk, &empty_blocked, Rule::Slope) {
+            let bucket_key = (
+                ngi.div_euclid(step_cells.max(1)),
+                ngj.div_euclid(step_cells.max(1)),
+                (level.y(nk) / 2.0).round() as i64,
+            );
+            if !visited_prop.insert(bucket_key) {
+                continue;
+            }
+            if !level.line_walkable(k, (gi, gj), (ngi, ngj), 0, 0, nk, blocked, Rule::Slope) {
                 continue;
             }
             let pos = [
@@ -499,50 +557,11 @@ pub fn build_sector_graph(
                     let Some(&cb) = node_cells.get(b) else {
                         continue;
                     };
-                    if edge_walkable(level, ca, cb, d, &empty_blocked, false) {
+                    if edge_walkable(level, ca, cb, d, blocked, false) {
                         cand_edges.push((d, a, b));
                     }
                 }
             }
-        }
-    }
-
-    // Ensure locked anchor / AI order nodes with 0 dense edges still connect to their nearest walkable neighbour
-    // within 3.0 m (handles cover-adjacent order positions tucked against walls).
-    let mut has_edge = vec![false; nodes.len()];
-    for &(_, a, b) in &cand_edges {
-        if let Some(slot) = has_edge.get_mut(a) {
-            *slot = true;
-        }
-        if let Some(slot) = has_edge.get_mut(b) {
-            *slot = true;
-        }
-    }
-    for (a, na) in nodes.iter().enumerate() {
-        if !locked.get(a).copied().unwrap_or(false) || has_edge.get(a).copied().unwrap_or(false) {
-            continue;
-        }
-        let (cx, cz) = cell_key(na.pos[0], na.pos[2], edge_cell);
-        let mut best: Option<(usize, f64)> = None;
-        for dx in -1..=1 {
-            for dz in -1..=1 {
-                if let Some(bucket) = edge_grid.get(&(cx + dx, cz + dz)) {
-                    for &b in bucket {
-                        if b == a {
-                            continue;
-                        }
-                        if let Some(nb) = nodes.get(b) {
-                            let d = dist3(na.pos, nb.pos);
-                            if d > 1e-3 && d <= 3.0 && (na.pos[1] - nb.pos[1]).abs() <= 1.8 && best.is_none_or(|(_, bd)| d < bd) {
-                                best = Some((b, d));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        if let Some((b, d)) = best {
-            cand_edges.push((d, a.min(b), a.max(b)));
         }
     }
 
@@ -684,7 +703,7 @@ pub fn build_sector_graph(
                                 (gim, gjm, km),
                                 cw,
                                 d_mw,
-                                &empty_blocked,
+                                blocked,
                                 state < 2 && check_radius,
                             )
                         {
@@ -700,7 +719,7 @@ pub fn build_sector_graph(
                                     let d_alt = dist3(nw.pos, nalt.pos);
                                     if d_alt > 1e-3
                                         && d_alt <= max_d
-                                        && edge_walkable(level, cw, calt, d_alt, &empty_blocked, false)
+                                        && edge_walkable(level, cw, calt, d_alt, blocked, false)
                                     {
                                         found_alt = Some(alt);
                                         break;
@@ -799,7 +818,7 @@ pub fn build_sector_graph(
     // 5. Over-connection spanner (`0x01155FA0`): keep shortest edges first when no path <= ratio * d exists.
     cand_edges.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| (x.1, x.2).cmp(&(y.1, y.2))));
     let mut adj: BTreeMap<u32, Vec<(u32, f64)>> = BTreeMap::new();
-    let mut pairs: Vec<(usize, usize)> = Vec::new();
+    let mut raw_pairs: Vec<(usize, usize)> = Vec::new();
     for (d, a, b) in cand_edges {
         let ua = u32::try_from(a).unwrap_or(0);
         let ub = u32::try_from(b).unwrap_or(0);
@@ -808,7 +827,84 @@ pub fn build_sector_graph(
         }
         adj.entry(ua).or_default().push((ub, d));
         adj.entry(ub).or_default().push((ua, d));
-        pairs.push((a, b));
+        raw_pairs.push((a, b));
+    }
+
+    // Compact out collapsed (`!alive_node[i]`) and dead nodes, remapping `pairs` and pruning dead IDs.
+    let mut remap: Vec<Option<usize>> = vec![None; nodes.len()];
+    let mut live_nodes: Vec<RouteNode> = Vec::with_capacity(nodes.len());
+    let mut live_cells: Vec<(i64, i64, usize)> = Vec::with_capacity(nodes.len());
+    for (old_idx, (n, cell)) in nodes.into_iter().zip(node_cells).enumerate() {
+        if alive_node.get(old_idx).copied().unwrap_or(false) {
+            let new_idx = live_nodes.len();
+            if let Some(slot) = remap.get_mut(old_idx) {
+                *slot = Some(new_idx);
+            }
+            live_nodes.push(n);
+            live_cells.push(cell);
+        } else {
+            terrain_ids.remove(&n.id);
+            order_ids.remove(&n.id);
+        }
+    }
+    let mut pairs: Vec<(usize, usize)> = Vec::with_capacity(raw_pairs.len());
+    for (a, b) in raw_pairs {
+        if let (Some(na), Some(nb)) = (
+            remap.get(a).copied().flatten(),
+            remap.get(b).copied().flatten(),
+        ) {
+            pairs.push((na, nb));
+        }
+    }
+
+    // 6. Bridge any intra-sector route components that are walkably connected on the UDG cell grid
+    //    (e.g. narrow doorways, L-corridors, and stairs where straight-line `line_walkable` was clipped).
+    bridge_walkable_components(
+        smap,
+        level,
+        grid,
+        cfg,
+        &mut live_nodes,
+        &mut live_cells,
+        &mut pairs,
+        &mut terrain_ids,
+        next_id,
+    );
+
+    // 7. Drop any remaining degree-0 isolated non-border nodes (e.g. order/anchor stubs on 1-cell ledges
+    //    that have no walkable edges, which would otherwise form size-1 islands and break AI pairwise routing).
+    let mut deg = vec![0usize; live_nodes.len()];
+    for &(a, b) in &pairs {
+        if let Some(d) = deg.get_mut(a) {
+            *d += 1;
+        }
+        if let Some(d) = deg.get_mut(b) {
+            *d += 1;
+        }
+    }
+    let mut final_remap: Vec<Option<usize>> = vec![None; live_nodes.len()];
+    let mut final_nodes: Vec<RouteNode> = Vec::with_capacity(live_nodes.len());
+    for (old_idx, n) in live_nodes.into_iter().enumerate() {
+        let keep = deg.get(old_idx).copied().unwrap_or(0) > 0;
+        if keep {
+            let new_idx = final_nodes.len();
+            if let Some(slot) = final_remap.get_mut(old_idx) {
+                *slot = Some(new_idx);
+            }
+            final_nodes.push(n);
+        } else {
+            terrain_ids.remove(&n.id);
+            order_ids.remove(&n.id);
+        }
+    }
+    let mut final_pairs: Vec<(usize, usize)> = Vec::with_capacity(pairs.len());
+    for (a, b) in pairs {
+        if let (Some(na), Some(nb)) = (
+            final_remap.get(a).copied().flatten(),
+            final_remap.get(b).copied().flatten(),
+        ) {
+            final_pairs.push((na, nb));
+        }
     }
 
     let (mut y_min, mut y_max) = (f64::INFINITY, f64::NEG_INFINITY);
@@ -825,13 +921,419 @@ pub fn build_sector_graph(
         graph: SectorGraph {
             sid: smap.sid,
             bounds: [ox, ox + cfg.sector_size, y_min, y_max, oz, oz + cfg.sector_size],
-            nodes,
-            pairs,
+            nodes: final_nodes,
+            pairs: final_pairs,
             origin: Some(smap.origin_world),
         },
         terrain_ids,
         order_ids,
     }
+}
+
+fn uf_find(parent: &mut [usize], mut x: usize) -> usize {
+    while let Some(&p) = parent.get(x) {
+        if p == x {
+            break;
+        }
+        if let Some(&gp) = parent.get(p)
+            && let Some(slot) = parent.get_mut(x)
+        {
+            *slot = gp;
+        }
+        x = p;
+    }
+    x
+}
+
+/// Bridge route-graph components inside a sector that are reachable via walkable UDG steps (`Rule::Slope`
+/// or `Rule::Terrain` on stairs/doorways), inserting minimal straight-walkable waypoint chains so corridors,
+/// L-turns, and stairs never fragment a sector into disconnected islands.
+#[expect(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    reason = "self-contained UDG BFS component bridger with greedy straight-line path simplification"
+)]
+fn bridge_walkable_components(
+    smap: &SectorMaps,
+    level: &Level,
+    grid: &GridInfo,
+    cfg: &KynapseConfig,
+    nodes: &mut Vec<RouteNode>,
+    node_cells: &mut Vec<(i64, i64, usize)>,
+    pairs: &mut Vec<(usize, usize)>,
+    terrain_ids: &mut HashSet<u32>,
+    next_id: &mut u32,
+) {
+    if nodes.len() < 2 {
+        return;
+    }
+    let mut parent: Vec<usize> = (0..nodes.len()).collect();
+    for &(a, b) in pairs.iter() {
+        let ra = uf_find(&mut parent, a);
+        let rb = uf_find(&mut parent, b);
+        if ra != rb
+            && let Some(slot) = parent.get_mut(ra)
+        {
+            *slot = rb;
+        }
+    }
+
+    let mut comp_nodes: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+    for idx in 0..nodes.len() {
+        let r = uf_find(&mut parent, idx);
+        comp_nodes.entry(r).or_default().push(idx);
+    }
+    if comp_nodes.len() <= 1 {
+        return;
+    }
+
+    let (gi0, gj0) = smap.origin_grid;
+    let y_off = 0.5 * cfg.entity_height;
+    let blocked = &smap.blocked;
+
+    // Index every walkable surface in this sector's areas (plus node surfaces).
+    let mut surf_grid: BTreeMap<usize, (i64, i64)> = BTreeMap::new();
+    for area in &smap.areas {
+        for &(lx, lz, k) in &area.cells {
+            surf_grid.insert(k, (gi0 + lx, gj0 + lz));
+        }
+    }
+    let mut surf_node: BTreeMap<usize, usize> = BTreeMap::new();
+    for (idx, &(gi, gj, k)) in node_cells.iter().enumerate() {
+        surf_grid.entry(k).or_insert((gi, gj));
+        surf_node.entry(k).or_insert(idx);
+    }
+
+    // 4-way cardinal steps always allowed; diagonal steps allowed ONLY when at least one orthogonal column
+    // also has a surface within 0.6 m (open ramp/floor, never squeezing between touching wall corners).
+    let dirs8: [(i64, i64); 8] = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)];
+
+    // Fixed-point loop: keep bridging components until no two remaining components are walkably reachable.
+    for _round in 0..16 {
+        let mut comp_nodes: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+        for idx in 0..nodes.len() {
+            let r = uf_find(&mut parent, idx);
+            comp_nodes.entry(r).or_default().push(idx);
+        }
+        if comp_nodes.len() <= 1 {
+            break;
+        }
+        let mut comp_roots: Vec<usize> = comp_nodes.keys().copied().collect();
+        comp_roots.sort_by_key(|r| (comp_nodes.get(r).map_or(0, Vec::len), *r));
+
+        let mut merged_any = false;
+        for root in comp_roots {
+            let cur_root = uf_find(&mut parent, root);
+            let Some(start_nodes) = comp_nodes.get(&root) else {
+                continue;
+            };
+
+            let mut queue: VecDeque<usize> = VecDeque::new();
+            let mut prev: BTreeMap<usize, Option<usize>> = BTreeMap::new();
+            for &ni in start_nodes {
+                if let Some(&(_, _, k)) = node_cells.get(ni)
+                    && !prev.contains_key(&k)
+                {
+                    prev.insert(k, None);
+                    queue.push_back(k);
+                }
+            }
+
+            let mut hit: Option<(usize, usize)> = None;
+            while let Some(k) = queue.pop_front() {
+                let Some(&(gi, gj)) = surf_grid.get(&k) else {
+                    continue;
+                };
+                for &(dx, dz) in &dirs8 {
+                    let Some(nk) = level.neighbour(k, gi, gj, dx, dz, None, Rule::Slope) else {
+                        continue;
+                    };
+                    if blocked.contains(&(k, nk)) || !surf_grid.contains_key(&nk) || prev.contains_key(&nk) {
+                        continue;
+                    }
+                    prev.insert(nk, Some(k));
+                    if let Some(&other_ni) = surf_node.get(&nk)
+                        && uf_find(&mut parent, other_ni) != cur_root
+                    {
+                        hit = Some((nk, other_ni));
+                        break;
+                    }
+                    queue.push_back(nk);
+                }
+                if hit.is_some() {
+                    break;
+                }
+            }
+
+            let Some((end_k, end_ni)) = hit else {
+                continue;
+            };
+
+            // Reconstruct cell path from start surface to `end_k`.
+            let mut path: Vec<usize> = Vec::new();
+            let mut cur = Some(end_k);
+            while let Some(k) = cur {
+                path.push(k);
+                cur = prev.get(&k).copied().flatten();
+            }
+            path.reverse();
+            let Some(&start_k) = path.first() else {
+                continue;
+            };
+            let Some(&start_ni) = surf_node.get(&start_k) else {
+                continue;
+            };
+
+            // Greedily simplify the cell path into straight walkable hops <= `cfg.dist_edge_max`.
+            let mut cur_idx = 0usize;
+            let mut cur_node = start_ni;
+            while cur_idx + 1 < path.len() {
+                let Some(&ck) = path.get(cur_idx) else {
+                    break;
+                };
+                let Some(&(cgi, cgj)) = surf_grid.get(&ck) else {
+                    break;
+                };
+                let cpos = [
+                    grid.min_x + cgi as f64 * grid.pitch,
+                    level.y(ck) + y_off,
+                    grid.min_z + cgj as f64 * grid.pitch,
+                ];
+
+                let mut best_next = cur_idx + 1;
+                for cand_idx in ((cur_idx + 2)..path.len()).rev() {
+                    let Some(&tk) = path.get(cand_idx) else {
+                        continue;
+                    };
+                    let Some(&(tgi, tgj)) = surf_grid.get(&tk) else {
+                        continue;
+                    };
+                    let tpos = [
+                        grid.min_x + tgi as f64 * grid.pitch,
+                        level.y(tk) + y_off,
+                        grid.min_z + tgj as f64 * grid.pitch,
+                    ];
+                    let d = dist3(cpos, tpos);
+                    if d <= cfg.dist_edge_max
+                        && edge_walkable(level, (cgi, cgj, ck), (tgi, tgj, tk), d, blocked, false)
+                    {
+                        best_next = cand_idx;
+                        break;
+                    }
+                }
+
+                let next_node = if best_next + 1 == path.len() {
+                    end_ni
+                } else {
+                    let Some(&nk) = path.get(best_next) else {
+                        break;
+                    };
+                    if let Some(&existing) = surf_node.get(&nk) {
+                        existing
+                    } else {
+                        let Some(&(ngi, ngj)) = surf_grid.get(&nk) else {
+                            break;
+                        };
+                        let npos = [
+                            grid.min_x + ngi as f64 * grid.pitch,
+                            level.y(nk) + y_off,
+                            grid.min_z + ngj as f64 * grid.pitch,
+                        ];
+                        let id = *next_id;
+                        *next_id = next_id.wrapping_add(1).max(1);
+                        let new_idx = nodes.len();
+                        nodes.push(RouteNode { id, pos: npos });
+                        node_cells.push((ngi, ngj, nk));
+                        parent.push(new_idx);
+                        if level.terrain(nk) {
+                            terrain_ids.insert(id);
+                        }
+                        surf_node.insert(nk, new_idx);
+                        new_idx
+                    }
+                };
+
+                if cur_node != next_node {
+                    pairs.push((cur_node, next_node));
+                    let ra = uf_find(&mut parent, cur_node);
+                    let rb = uf_find(&mut parent, next_node);
+                    if ra != rb
+                        && let Some(slot) = parent.get_mut(ra)
+                    {
+                        *slot = rb;
+                        merged_any = true;
+                    }
+                }
+                cur_idx = best_next;
+                cur_node = next_node;
+            }
+        }
+        if !merged_any {
+            break;
+        }
+    }
+}
+
+/// Link ladders directly using exact `walked.ladder_pairs` `(foot_surface, top_surface)` indices so every
+/// ladder snaps to its exact walkable floor and roof cell without fuzzy radius wall-crossing.
+#[expect(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    reason = "exact surface-based ladder endpoint placement and intra/cross-sector wiring"
+)]
+pub fn link_ladder_surfaces<S: std::hash::BuildHasher>(
+    graphs: &mut [SectorGraph],
+    smaps: &[SectorMaps],
+    ladder_pairs: &[(usize, usize)],
+    level: &Level,
+    grid: &GridInfo,
+    cfg: &KynapseConfig,
+    detailed_pass: bool,
+    terrain_ids: &mut HashSet<u32, S>,
+) -> usize {
+    if ladder_pairs.is_empty() {
+        return 0;
+    }
+    let y_off = 0.5 * cfg.entity_height;
+    let empty_blocked: HashSet<(usize, usize)> = HashSet::new();
+
+    // Map each surface index owned by a sector at this resolution to `(sector_idx, gi, gj)`.
+    let mut surf_owner: BTreeMap<usize, (usize, i64, i64)> = BTreeMap::new();
+    for (si, sm) in smaps.iter().enumerate() {
+        if (sm.pitch <= 0.3) != detailed_pass {
+            continue;
+        }
+        let (gi0, gj0) = sm.origin_grid;
+        for a in &sm.areas {
+            for &(lx, lz, k) in &a.cells {
+                surf_owner.entry(k).or_insert((si, gi0 + lx, gj0 + lz));
+            }
+        }
+    }
+
+    let mut next_id: u32 = if detailed_pass { 1_800_000_000 } else { 1_700_000_000 };
+    let ensure_node = |g: &mut SectorGraph,
+                       gi: i64,
+                       gj: i64,
+                       k: usize,
+                       next_id: &mut u32,
+                       terrain_ids: &mut HashSet<u32, S>|
+     -> usize {
+        let pos = [
+            grid.min_x + gi as f64 * grid.pitch,
+            level.y(k) + y_off,
+            grid.min_z + gj as f64 * grid.pitch,
+        ];
+        // Reuse an existing node on the same floor within 0.6 m XZ if one already sits right at the ladder end.
+        let mut best_same: Option<(usize, f64)> = None;
+        for (ni, n) in g.nodes.iter().enumerate() {
+            let dxz = dist_xz(n.pos, pos);
+            let dy = (n.pos[1] - pos[1]).abs();
+            if dxz <= 0.6 && dy <= 0.6 && best_same.is_none_or(|(_, bd)| dxz < bd) {
+                best_same = Some((ni, dxz));
+            }
+        }
+        if let Some((ni, _)) = best_same {
+            return ni;
+        }
+        let id = *next_id;
+        *next_id = next_id.wrapping_add(1).max(1);
+        let new_idx = g.nodes.len();
+        g.nodes.push(RouteNode { id, pos });
+        if level.terrain(k) {
+            terrain_ids.insert(id);
+        }
+        // Connect the newly placed ladder-end node to its nearest walkable neighbour on the same floor.
+        let mut best_walk: Option<(usize, f64)> = None;
+        let mut best_near: Option<(usize, f64)> = None;
+        for (ni, n) in g.nodes.iter().enumerate() {
+            if ni == new_idx {
+                continue;
+            }
+            let d = dist3(n.pos, pos);
+            if d <= 1e-3 || d > cfg.dist_edge_max {
+                continue;
+            }
+            if (n.pos[1] - pos[1]).abs() <= 0.8 && d <= 1.2 && best_near.is_none_or(|(_, bd)| d < bd) {
+                best_near = Some((ni, d));
+            }
+            if let Some((ngi, ngj, nk)) = nearest_surface_at(level, grid, n.pos, y_off)
+                && level.line_walkable(k, (gi, gj), (ngi, ngj), 0, 0, nk, &empty_blocked, Rule::Slope)
+                && level.line_walkable(nk, (ngi, ngj), (gi, gj), 0, 0, k, &empty_blocked, Rule::Slope)
+                && best_walk.is_none_or(|(_, bd)| d < bd)
+            {
+                best_walk = Some((ni, d));
+            }
+        }
+        if let Some((nb, _)) = best_walk.or(best_near) {
+            g.pairs.push((new_idx, nb));
+        }
+        new_idx
+    };
+
+    let mut linked = 0usize;
+    for &(fk, tk) in ladder_pairs {
+        let (Some(&(si, fgi, fgj)), Some(&(sj, tgi, tgj))) = (surf_owner.get(&fk), surf_owner.get(&tk)) else {
+            continue;
+        };
+        let Some(ni) = graphs
+            .get_mut(si)
+            .map(|g| ensure_node(g, fgi, fgj, fk, &mut next_id, terrain_ids))
+        else {
+            continue;
+        };
+        let Some(nj) = graphs
+            .get_mut(sj)
+            .map(|g| ensure_node(g, tgi, tgj, tk, &mut next_id, terrain_ids))
+        else {
+            continue;
+        };
+        if si == sj {
+            if ni != nj
+                && let Some(g) = graphs.get_mut(si)
+            {
+                g.pairs.push((ni, nj));
+                linked += 1;
+            }
+        } else {
+            let (Some(na), Some(nb)) = (
+                graphs.get(si).and_then(|g| g.nodes.get(ni)).copied(),
+                graphs.get(sj).and_then(|g| g.nodes.get(nj)).copied(),
+            ) else {
+                continue;
+            };
+            let border_a = (na.id & 0x7FFF_FFFF) | 0x8000_0000;
+            let border_b = (nb.id & 0x7FFF_FFFF) | 0x8000_0000;
+            if let Some(slot) = graphs.get_mut(si).and_then(|g| g.nodes.get_mut(ni)) {
+                slot.id = border_a;
+            }
+            if let Some(slot) = graphs.get_mut(sj).and_then(|g| g.nodes.get_mut(nj)) {
+                slot.id = border_b;
+            }
+            if let Some(gi) = graphs.get_mut(si) {
+                let slot_b = gi.nodes.iter().position(|n| n.id == border_b).unwrap_or_else(|| {
+                    gi.nodes.push(RouteNode {
+                        id: border_b,
+                        pos: nb.pos,
+                    });
+                    gi.nodes.len() - 1
+                });
+                gi.pairs.push((ni, slot_b));
+            }
+            if let Some(gj) = graphs.get_mut(sj) {
+                let slot_a = gj.nodes.iter().position(|n| n.id == border_a).unwrap_or_else(|| {
+                    gj.nodes.push(RouteNode {
+                        id: border_a,
+                        pos: na.pos,
+                    });
+                    gj.nodes.len() - 1
+                });
+                gj.pairs.push((nj, slot_a));
+            }
+            linked += 1;
+        }
+    }
+    linked
 }
 
 /// Wire ladder links (`inp.ladders`) into the merged sector route graphs, promoting cross-sector ladders to
@@ -843,7 +1345,7 @@ pub fn link_ladders(graphs: &mut [SectorGraph], ladders: &[Ladder], y_offset: f6
             for (ni, n) in g.nodes.iter().enumerate() {
                 let dxz = dist_xz(n.pos, pt);
                 let dy = (n.pos[1] - y_offset - pt[1]).abs();
-                if dxz <= 3.5 && dy <= 2.5 {
+                if dxz <= 1.8 && dy <= 1.5 {
                     let score = dxz + dy;
                     if best.is_none_or(|(_, _, bd)| score < bd) {
                         best = Some((si, ni, score));
@@ -914,10 +1416,6 @@ pub fn link_ladders(graphs: &mut [SectorGraph], ladders: &[Ladder], y_offset: f6
 /// 1. The combined route graph has no existing path `<= cfg.over_connection_ratio * dist(u, v)`, AND
 /// 2. The straight line between `u` and `v` is walkable on `level` (`Level::line_walkable` under `Rule::Slope`),
 ///    preventing edges from cutting through walls, cliffs, or water.
-#[expect(
-    clippy::too_many_lines,
-    reason = "self-contained cross-sector candidate scan, walkability verification, and border-node mirroring"
-)]
 pub fn linker_stitch_overlap(
     graphs: &mut [SectorGraph],
     level: &Level,
@@ -925,7 +1423,40 @@ pub fn linker_stitch_overlap(
     cfg: &KynapseConfig,
     max_dy: f64,
 ) -> usize {
-    if graphs.len() < 2 || cfg.dist_edge_max <= 0.0 {
+    let all_normal = vec![false; graphs.len()];
+    linker_stitch_overlap_filtered(
+        graphs,
+        &all_normal,
+        Some(false),
+        level,
+        grid,
+        cfg,
+        cfg.dist_edge_max,
+        max_dy,
+    )
+}
+
+/// Pitch-aware walkable `Linker` overlap stitching: when `detailed_only` is `Some(true)`, stitches only pairs
+/// of detailed (0.2 m) sectors; when `Some(false)`, stitches only pairs where at least one sector is normal
+/// (0.8 m); when `None`, stitches any adjacent sector pair whose components are still disconnected.
+/// Only promotes nodes lying inside their sector's `[ox, ox + s) x [oz, oz + s)` owner box so every promoted
+/// border node is guaranteed an owner copy in the `.hpd` file.
+#[expect(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    reason = "self-contained cross-sector candidate scan, walkability verification, and border-node mirroring"
+)]
+pub fn linker_stitch_overlap_filtered(
+    graphs: &mut [SectorGraph],
+    is_detailed: &[bool],
+    detailed_only: Option<bool>,
+    level: &Level,
+    grid: &GridInfo,
+    cfg: &KynapseConfig,
+    max_dist: f64,
+    max_dy: f64,
+) -> usize {
+    if graphs.len() < 2 || max_dist <= 0.0 {
         return 0;
     }
 
@@ -951,7 +1482,15 @@ pub fn linker_stitch_overlap(
         let Some((oxi, ozi)) = graphs.get(i).and_then(|g| g.origin) else {
             continue;
         };
+        let di = is_detailed.get(i).copied().unwrap_or(false);
         for j in (i + 1)..graphs.len() {
+            let dj = is_detailed.get(j).copied().unwrap_or(false);
+            let both_det = di && dj;
+            if let Some(want_det) = detailed_only
+                && want_det != both_det
+            {
+                continue;
+            }
             let Some((oxj, ozj)) = graphs.get(j).and_then(|g| g.origin) else {
                 continue;
             };
@@ -962,12 +1501,18 @@ pub fn linker_stitch_overlap(
                 continue;
             };
             for (ni, a) in gi.nodes.iter().enumerate() {
+                if a.pos[0] < oxi || a.pos[0] >= oxi + s || a.pos[2] < ozi || a.pos[2] >= ozi + s {
+                    continue;
+                }
                 let dist_x = (oxj - a.pos[0]).max(0.0).max(a.pos[0] - (oxj + s));
                 let dist_z = (ozj - a.pos[2]).max(0.0).max(a.pos[2] - (ozj + s));
-                if dist_x > cfg.dist_edge_max || dist_z > cfg.dist_edge_max {
+                if dist_x > max_dist || dist_z > max_dist {
                     continue;
                 }
                 for (nj, b) in gj.nodes.iter().enumerate() {
+                    if b.pos[0] < oxj || b.pos[0] >= oxj + s || b.pos[2] < ozj || b.pos[2] >= ozj + s {
+                        continue;
+                    }
                     if (a.id & 0x7FFF_FFFF) == (b.id & 0x7FFF_FFFF) {
                         continue;
                     }
@@ -975,7 +1520,7 @@ pub fn linker_stitch_overlap(
                         continue;
                     }
                     let d = dist3(a.pos, b.pos);
-                    if d > 1e-3 && d <= cfg.dist_edge_max {
+                    if d > 1e-3 && d <= max_dist {
                         cands.push((d, i, ni, j, nj));
                     }
                 }
@@ -998,7 +1543,7 @@ pub fn linker_stitch_overlap(
         };
         let id_a = na.id & 0x7FFF_FFFF;
         let id_b = nb.id & 0x7FFF_FFFF;
-        let limit = cfg.over_connection_ratio * d;
+        let limit = (cfg.over_connection_ratio * 1.8).max(2.0) * d;
         if cfg.over_connection_ratio > 1.0 && has_short_path(&adj, id_a, id_b, limit) {
             continue;
         }
