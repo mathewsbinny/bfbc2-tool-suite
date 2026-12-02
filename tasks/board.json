@@ -7351,19 +7351,15 @@
 "category": "editor",
 "code": "MV0-12",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "mv0-12",
-"lane": "bfo",
-"note": "bfo has no install path for the editor's exports; build on bc2_install::mapedit / IN1. Size M.",
+"lane": "done",
+"note": "Completed in opfor-cli/src/mapedit_install.rs (mapedit-install, mapedit-uninstall, mapedit-list): installs bc2-editor / custom level exports into modules/<era>/levels/<lv>/ for all 4 eras (BFBC2, Vietnam, BF1943, BFBC1) with full per-level customizable bundles (level/terrain/ingame/loader/startup/vo/ui), 4-domain AI pathdata (infantry/vehicle/naval/air), SHA-256 install record (opfor-mapedit-installed.json) + kept stage snapshot, stock-level overwrite protection, config/maps.ini registration under MAPS_MARK, and automatic sync-cache.",
 "onRoadmap": true,
 "repo": "bfo · suite",
-"score": {
-"d": 2,
-"h": 1.5,
-"t": 2
-},
+"score": null,
 "tags": [
 "release",
 "formats"

@@ -4980,14 +4980,13 @@ source = "TR0; MV0 report ranked list 11"
 id = "mv0-12"
 code = "MV0-12"
 title = "The map-editor export install in battlefield-opfor"
-lane = "bfo"
+lane = "done"
 repos = ["bfo", "suite"]
 category = "editor"
 tags = ["release", "formats"]
 raised = "2026-11-27"
-score = { d = 2, t = 2, h = 1.5 }
-est_h = 0.2
-body = "bfo has no install path for the editor's exports; build on bc2_install::mapedit / IN1. Size M."
+done = "2026-12-02"
+body = "Completed in opfor-cli/src/mapedit_install.rs (mapedit-install, mapedit-uninstall, mapedit-list): installs bc2-editor / custom level exports into modules/<era>/levels/<lv>/ for all 4 eras (BFBC2, Vietnam, BF1943, BFBC1) with full per-level customizable bundles (level/terrain/ingame/loader/startup/vo/ui), 4-domain AI pathdata (infantry/vehicle/naval/air), SHA-256 install record (opfor-mapedit-installed.json) + kept stage snapshot, stock-level overwrite protection, config/maps.ini registration under MAPS_MARK, and automatic sync-cache."
 source = "TR0; MV0 report ranked list 12"
 
 [[task]]
