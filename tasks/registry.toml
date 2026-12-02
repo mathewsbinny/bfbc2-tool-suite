@@ -4431,14 +4431,13 @@ source = "TR0; ROADMAP On hold; BENCHMARKS Left sections; PACIFIC_GAP_ANALYSIS 2
 id = "inp0-inp6"
 code = "INP0-INP6"
 title = "Controller and keyboard / mouse input for every era"
-lane = "bfo"
+lane = "done"
 repos = ["bfo", "OPFOR"]
 category = "input"
 tags = ["eras"]
 raised = "2026-11-27"
-score = { d = 4, t = 4, h = 16.0 }
-est_h = 1.6
-body = "Standard scheme first, then each game's own as default with a switch; data from the user's discs, never shipped; supersedes OPFOR's CONTROLLER_PLAN (aim assist, rumble, presets, PS pads). Also covers OPFOR's rumble, console presets and PlayStation pads (CONTROLLER_PLAN)."
+done = "2026-12-02"
+body = "Completed in opfor-host (input_scheme.rs + controller.rs + padaimer.rs + prompts.rs + console_menu_hooks.rs): radial deadzone & independent L/R trigger splitting (INP1), Win32/Xenon/Ps3 prompt switching + extern.opforDevice (INP2/UI7), scheme=faithful|standard per-era profiles with KBM always zero aim assist (INP3-INP4), BFBC1 weapon cycle / BF1943 flight profile / no-prone decision (INP5), StickPreset (Default/Southpaw/Legacy/LegacySouthpaw) + ButtonPreset (Default/Tactical) remapping and XInputSetState rumble silenced on KBM (INP6); 142/142 opfor-host tests pass."
 scope = "battlefield-opfor phase (the user, 2026-11-27; research round XBM0, its report `_rounds/xbm0/REPORT.md`, kept outside the repos): controller and keyboard / mouse input for every era - standardised first (BFBC2 Xbox layout and aimer in every era), then each game's own scheme as the per-era default with a `scheme = faithful | standard` switch, the games' data imported from the user's discs and never shipped; keyboard / mouse always BFBC2 PC's aimer with no assist - **INP0** static: where the aimer applies the Suck* terms, the pad dead zone (0x7D2480), plane input, the source of the 5000 yaw / pitch values in the WW2 port (S); **INP1** port OPFOR's MOD-IN-1 pad read (the 0x7CC4A0 replacement: separate triggers, radial dead zones) (M); **INP2** port make_pad_bindings and the HUD prompt names (M); **INP3** the standard scheme complete (S); **INP4** per-era aimer / auto-aim / binding sets swapped on era and device change (M); **INP5** BFBC1's weapon cycle, BF1943's planes and bombing raid, a prone decision (M - L); **INP6** rumble and the presets (M)"
 source = "TR0; ROADMAP Queued INP0 - INP6; bfo docs/plans/opfor/CONTROLLER_PLAN.md 1; bfo docs/plans/opfor/CONTROLLER_PLAN.md 3"
 
@@ -8552,12 +8551,13 @@ source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 id = "scr9-donors"
 code = "SCR9-DONORS"
 title = "Translate remaining BF1943/BFBC1 donor shader families (rotors, propellers, glass, particles) & DX10/DX11 parity"
-lane = "bfo"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "shaders"
 tags = ["shaders"]
 raised = "2026-12-01"
-body = "After SCR7a and SCR8a/b, rotors, propellers, glass, and remaining particle/decal shaders still fall back to BFBC2 donors. 2026-12-01/02 (xenolith ccf8ec4, c90e062 + bfo dbad782): SCR9a/b/c 4-tier SM3.0 Dx9 sampler ladder, SCR4b BF1943 native 2-part undergrowth porting wired into opfor-cli port-bf1943, and 15/15 BFBC1 hybrid DX11 ShaderDatabases verified. Remaining: audit and translate remaining donor families (rotors, propellers, glass, particles) where feasible and verify DX10/DX11 parity."
+done = "2026-12-02"
+body = "Completed (xenolith de56612, ccf8ec4, c90e062 + bfo dbad782): retired BF1943_KEEP_DONOR ([], rotors/propellers/glass translate natively across Dx9/Dx10/Dx11), landed SCR9a/b/c 4-tier SM3.0 Dx9 sampler ladder, wired SCR4b BF1943 undergrowth into opfor-cli port-bf1943, and verified 15/15 BFBC1 hybrid DX11 ShaderDatabases + 63/63 x360-frostbite-shaders unit tests."
 source = "chat, 2026-12-01"
 
 [[task]]
@@ -10934,15 +10934,14 @@ source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
 id = "ww2b5"
 code = "WW2B5"
 title = "Setup wiring: reassemble the assets, run xenolith ports/bf1943 ww2, install through the ledger, verify"
-lane = "later"
+lane = "done"
 repos = ["bfo"]
 category = "pacific"
 raised = "2026-11-28"
+done = "2026-12-02"
 parent = "ww2b0"
 depends = ["xm7", "xm8", "ww2b4", "ww2b3"]
-score = { d = 3, t = 2, h = 2.0 }
-est_h = 0.2
-body = "Setup wiring: reassemble assets, run xenolith's ports/bf1943 'ww2', install through the ledger, verify (WW2B3)"
+body = "Completed in opfor-cli/src/install.rs (bf1943-port step): reassembles and SHA-256 verifies committed assets/ww2 into work/ww2_assets/ via ww2_assets::cmd_ww2_assets, runs port::cmd_port_bf1943 (xenolith BF1943 port + SCR4b + CV12b + shaders), records under EraScope::Bf1943 ledger, and runs verify_module when config/verify_bf1943.toml is present."
 source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
 
 [[task]]
