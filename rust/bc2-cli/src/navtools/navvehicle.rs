@@ -559,16 +559,8 @@ fn compare_files(ref_path: &str, cand_path: &str) -> PyResult<VehMetrics> {
         };
         Sector::new(s.mesh, graph, &cfg, None)
     };
-    let r_by_id: HashMap<u32, Sector> = rf
-        .sectors
-        .iter()
-        .filter_map(|s| Some((s.id, to_sec(s)?)))
-        .collect();
-    let c_by_id: BTreeMap<u32, Sector> = cf
-        .sectors
-        .iter()
-        .filter_map(|s| Some((s.id, to_sec(s)?)))
-        .collect();
+    let r_by_id: HashMap<u32, Sector> = rf.sectors.iter().filter_map(|s| Some((s.id, to_sec(s)?))).collect();
+    let c_by_id: BTreeMap<u32, Sector> = cf.sectors.iter().filter_map(|s| Some((s.id, to_sec(s)?))).collect();
     let (mut d_cand, mut f_cand) = (0usize, 0usize);
     for s in &cf.sectors {
         if let Ok(m) = kymesh::parse(s.mesh) {
@@ -620,8 +612,7 @@ fn compare_files(ref_path: &str, cand_path: &str) -> PyResult<VehMetrics> {
     }
     let (connect, over) = island_metrics(&rf, &cf, false);
     let (runtime, _) = island_metrics(&rf, &cf, true);
-    let problems: usize = hpdcheck::check(cand_path)
-        .map_or(1, |v| v.iter().map(Vec::len).sum());
+    let problems: usize = hpdcheck::check(cand_path).map_or(1, |v| v.iter().map(Vec::len).sum());
 
     Ok(VehMetrics {
         sectors_ref: rf.sectors.len(),
@@ -794,7 +785,10 @@ fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     Ok(0)
 }
 
-#[expect(clippy::too_many_arguments, reason = "writes convoy road-preference and combat off-road side file")]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "writes convoy road-preference and combat off-road side file"
+)]
 fn write_vehicle_traversal(
     lv: &str,
     out_path: &Path,
@@ -997,10 +991,7 @@ fn write_vehicle_traversal(
     }
 
     let sha1 = sha1_smol::Sha1::from(data).digest().to_string();
-    let pathdata_name = out_path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .unwrap_or("pathdata.hpd");
+    let pathdata_name = out_path.file_name().and_then(|n| n.to_str()).unwrap_or("pathdata.hpd");
     let text = navfeat::side_file(lv, pathdata_name, &sha1, links);
     let trav_path = out_path.with_file_name(format!("{lv}.vehicle.traversal.json"));
     let _ = std::fs::write(trav_path, text);

@@ -1157,10 +1157,7 @@ pub fn finish(
                     door_links += 1;
                     side_joins.push((first, s));
                     if feat.doorways
-                        && let (Some(bn), Some(tn)) = (
-                            isl.nearest(a, &[first].into()),
-                            isl.nearest(b, &[s].into()),
-                        )
+                        && let (Some(bn), Some(tn)) = (isl.nearest(a, &[first].into()), isl.nearest(b, &[s].into()))
                         && isl.island[bn] != isl.island[tn]
                     {
                         out.links.push(Value::dict([

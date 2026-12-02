@@ -9,11 +9,11 @@ use std::collections::{BTreeMap, VecDeque};
 
 use rayon::prelude::*;
 
+use crate::NavError;
 use crate::graphfile::SectorGraph;
 use crate::pyjson::Value;
 use crate::vehicle::{self, VehicleSpawn};
 use crate::walk::{self, Normals, Samples};
-use crate::NavError;
 
 /// Naval vessel navigation profile (RHIB/PBL patrol boat, Jetski/PWC, or Higgins/LCRS landing craft).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -529,11 +529,10 @@ mod tests {
         let mut start = Vec::with_capacity(nx * nz + 1);
         let mut y = Vec::new();
         let mut normal = Vec::new();
-        for j in 0..nz {
+        for _j in 0..nz {
             for i in 0..nx {
                 start.push(y.len());
                 let wx = i as f64 * 0.8;
-                let _wz = j as f64 * 0.8;
                 if wx < 4.0 {
                     y.push(10.3);
                     normal.push([0.0f32, 1.0, 0.0]);
@@ -582,7 +581,7 @@ mod tests {
         let spawn = VehicleSpawn {
             name: "Boat1".into(),
             vehicle: "Objects/Vehicles/Sea/PWC/PWC".into(),
-            kind: "sea".into(),
+            kind: "sea",
             pos: [8.0, 10.0, 12.0],
             enabled: true,
         };
@@ -591,21 +590,27 @@ mod tests {
         assert!(g.kept_cols > 20, "open water left of low bridge should be kept");
         // Column at x=8, z=12 should be navigable; x=13 (low bridge) should be blocked; x=20 (past low bridge)
         // is unreachable from the x=8 spawn because the low bridge blocks mast clearance.
-        let at = |x: usize, z: usize| g.keep[z * g.samples.nx + x];
+        let at = |x: usize, z: usize| g.keep.get(z * g.samples.nx + x).copied().unwrap_or(false);
         assert!(at(8, 12), "open deep water should be navigable");
         assert!(!at(13, 12), "low bridge (1.5 m clearance) must block boat");
         assert!(!at(4, 12), "shoreline within hull_radius must be eroded");
-        assert!(!g.landings.is_empty(), "gentle beach beside navigable water must emit landing zone");
+        assert!(
+            !g.landings.is_empty(),
+            "gentle beach beside navigable water must emit landing zone"
+        );
 
         // Now spawn on the high-bridge side (x=18) -> passes cleanly under high bridge at x=21!
         let spawn_hi = VehicleSpawn {
             name: "Boat2".into(),
             vehicle: "Objects/Vehicles/Sea/PWC/PWC".into(),
-            kind: "sea".into(),
+            kind: "sea",
             pos: [18.0, 10.0, 12.0],
             enabled: true,
         };
         let g2 = build_naval_grid(&s8, &wv, &wt, &[spawn_hi], &prof).expect("naval grid 2");
-        assert!(g2.keep[12 * g2.samples.nx + 21], "high bridge (6 m clearance) must be passable");
+        assert!(
+            g2.keep.get(12 * g2.samples.nx + 21).copied().unwrap_or(false),
+            "high bridge (6 m clearance) must be passable"
+        );
     }
 }

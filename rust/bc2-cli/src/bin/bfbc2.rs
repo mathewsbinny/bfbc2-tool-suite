@@ -16,20 +16,12 @@ fn resolve_target() -> PathBuf {
     if let Ok(exe) = std::env::current_exe()
         && let Some(dir) = exe.parent()
     {
-        let sibling = dir.join(if cfg!(windows) {
-            "bc2tools.exe"
-        } else {
-            "bc2tools"
-        });
+        let sibling = dir.join(if cfg!(windows) { "bc2tools.exe" } else { "bc2tools" });
         if sibling.is_file() {
             return sibling;
         }
     }
-    PathBuf::from(if cfg!(windows) {
-        "bc2tools.exe"
-    } else {
-        "bc2tools"
-    })
+    PathBuf::from(if cfg!(windows) { "bc2tools.exe" } else { "bc2tools" })
 }
 
 fn main() -> ExitCode {
@@ -38,10 +30,7 @@ fn main() -> ExitCode {
     match Command::new(&target).args(&args).status() {
         Ok(status) => ExitCode::from(status.code().unwrap_or(1) as u8),
         Err(err) => {
-            eprintln!(
-                "bfbc2 (shim): failed to launch {}: {err}",
-                target.display()
-            );
+            eprintln!("bfbc2 (shim): failed to launch {}: {err}", target.display());
             ExitCode::from(127)
         }
     }

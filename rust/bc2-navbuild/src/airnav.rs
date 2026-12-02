@@ -970,7 +970,10 @@ mod tests {
         let env = build_air_envelope("test_air", &s, &[], 8.0, 450.0);
         assert_eq!(env.profiles.len(), 4);
         assert_eq!(env.air_portals.len(), 4);
-        assert!(!env.landing_zones.is_empty(), "flat ground should yield at least one LZ");
+        assert!(
+            !env.landing_zones.is_empty(),
+            "flat ground should yield at least one LZ"
+        );
 
         // Helicopter strafing dive over open flat ground (z=10, y=50 -> 20) clears 10 m floor (5 + 10 = 15 m).
         assert!(env.floor.arc_clear([10.0, 50.0, 10.0], [70.0, 20.0, 10.0], 10.0, 16));

@@ -146,10 +146,7 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
         return Ok(1);
     }
 
-    let (xoff, zoff) = (
-        (s8.min_x / 100.0).floor() as i64,
-        (s8.min_z / 100.0).floor() as i64,
-    );
+    let (xoff, zoff) = ((s8.min_x / 100.0).floor() as i64, (s8.min_z / 100.0).floor() as i64);
     let out_path = opt_arg(args, "--out").map_or_else(
         || root.join("work").join("navnaval").join(&lv).join("pathdata.hpd"),
         PathBuf::from,
@@ -168,16 +165,12 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
 
     // Emit `<lv>.naval.traversal.json` amphibious beach-landing links beside `pathdata.hpd`.
     let sha1 = sha1_smol::Sha1::from(&data).digest().to_string();
-    let pathdata_name = out_path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .unwrap_or("pathdata.hpd");
+    let pathdata_name = out_path.file_name().and_then(|n| n.to_str()).unwrap_or("pathdata.hpd");
     let trav_json = naval::naval_traversal_json(&lv, pathdata_name, &sha1, &prof, &graphs, &grid.landings);
     let trav_path = out_path.with_file_name(format!("{lv}.naval.traversal.json"));
     std::fs::write(&trav_path, trav_json).map_err(|_| Fail::Python)?;
 
-    let problems: usize = hpdcheck::check(&out_path.to_string_lossy())
-        .map_or(1, |v| v.iter().map(Vec::len).sum());
+    let problems: usize = hpdcheck::check(&out_path.to_string_lossy()).map_or(1, |v| v.iter().map(Vec::len).sum());
     py.print(&format!(
         "{{\"level\": \"{lv}\", \"profile\": \"{}\", \"navigable_m2\": {}, \"sea_seeds\": {}, \"sectors\": {}, \"nodes\": {}, \"edges\": {}, \"bytes\": {}, \"landing_zones\": {}, \"hpdcheck_problems\": {}}}",
         prof.name,

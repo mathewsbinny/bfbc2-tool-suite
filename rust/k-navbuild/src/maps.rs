@@ -477,7 +477,9 @@ pub fn build_sector_mesh(
                         (kd, x + dx, z + dz, 0, -dz),
                     ]
                     .into_iter()
-                    .all(|(kk, cx, cz, ddx, ddz)| level.neighbour(kk, gi0 + cx, gj0 + cz, ddx, ddz, None, rule).is_none());
+                    .all(|(kk, cx, cz, ddx, ddz)| {
+                        level.neighbour(kk, gi0 + cx, gj0 + cz, ddx, ddz, None, rule).is_none()
+                    });
                     if all_blocked {
                         diag_bridges.push((x, z, dx, dz));
                         *empty_bridge_count.entry((x + dx, z)).or_insert(0) += 1;

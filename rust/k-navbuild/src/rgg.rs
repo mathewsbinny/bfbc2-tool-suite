@@ -892,10 +892,7 @@ pub fn build_sector_graph(
     }
     let mut pairs: Vec<(usize, usize)> = Vec::with_capacity(raw_pairs.len());
     for (a, b) in raw_pairs {
-        if let (Some(na), Some(nb)) = (
-            remap.get(a).copied().flatten(),
-            remap.get(b).copied().flatten(),
-        ) {
+        if let (Some(na), Some(nb)) = (remap.get(a).copied().flatten(), remap.get(b).copied().flatten()) {
             pairs.push((na, nb));
         }
     }

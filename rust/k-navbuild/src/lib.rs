@@ -473,7 +473,10 @@ pub fn build_1m_domain_hpd(
     let mut order: Vec<usize> = (0..smaps.len()).collect();
     order.sort_by_key(|&i| smaps.get(i).map_or(0, |s| s.sid));
     let mut smaps: Vec<SectorMaps> = order.iter().filter_map(|&i| smaps.get(i).cloned()).collect();
-    let mut graphs: Vec<SectorGraph> = order.iter().filter_map(|&i| rggs.get(i).map(|r| r.graph.clone())).collect();
+    let mut graphs: Vec<SectorGraph> = order
+        .iter()
+        .filter_map(|&i| rggs.get(i).map(|r| r.graph.clone()))
+        .collect();
 
     wire_merged_mesh_links(&mut smaps);
 
@@ -868,16 +871,8 @@ pub fn build_level_with_features(
             cfg.dist_edge_max,
             1.2,
         );
-        stitched += rgg::linker_stitch_overlap_filtered(
-            &mut graphs,
-            &is_detailed,
-            None,
-            &level_n,
-            &grid_n,
-            cfg,
-            6.0,
-            1.2,
-        );
+        stitched +=
+            rgg::linker_stitch_overlap_filtered(&mut graphs, &is_detailed, None, &level_n, &grid_n, cfg, 6.0, 1.2);
         log.line(&format!(
             "k-navbuild linker: {stitched} walkable cross-sector edges stitched"
         ));

@@ -119,7 +119,12 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     }
     let (lv, root, env) = build_env_for(args)?;
     let out_path = opt_arg(args, "--out").map_or_else(
-        || root.join("work").join("navair").join(&lv).join(format!("{lv}.air.traversal.json")),
+        || {
+            root.join("work")
+                .join("navair")
+                .join(&lv)
+                .join(format!("{lv}.air.traversal.json"))
+        },
         PathBuf::from,
     );
     if let Some(parent) = out_path.parent() {
@@ -151,8 +156,8 @@ fn expand_airspace_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let speed = opt_arg(args, "--speed")
         .and_then(|s| s.parse::<f64>().ok())
         .unwrap_or(65.0);
-    let custom_vehicles: Vec<&str> = opt_arg(args, "--vehicles")
-        .map_or_default(|v| v.split(',').map(str::trim).filter(|s| !s.is_empty()).collect());
+    let custom_vehicles: Vec<&str> =
+        opt_arg(args, "--vehicles").map_or_default(|v| v.split(',').map(str::trim).filter(|s| !s.is_empty()).collect());
     let vehicles: &[&str] = if custom_vehicles.is_empty() {
         DEFAULT_AIR_VEHICLES
     } else {
@@ -167,7 +172,12 @@ fn expand_airspace_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
         "A1000000",
     );
     let out_path = opt_arg(args, "--out").map_or_else(
-        || root.join("work").join("navair").join(&lv).join(format!("{lv}_air_combat_area.xml")),
+        || {
+            root.join("work")
+                .join("navair")
+                .join(&lv)
+                .join(format!("{lv}_air_combat_area.xml"))
+        },
         PathBuf::from,
     );
     if let Some(parent) = out_path.parent() {

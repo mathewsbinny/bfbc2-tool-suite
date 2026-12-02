@@ -143,9 +143,7 @@ pub fn find_opfor(given: Option<&str>, env: bool, beside: Beside<'_>) -> Result<
             return Ok(std::path::absolute(&p).unwrap_or(p));
         }
     }
-    if env
-        && let Some(v) = std::env::var_os(BFO_ENV).filter(|v| !v.is_empty())
-    {
+    if env && let Some(v) = std::env::var_os(BFO_ENV).filter(|v| !v.is_empty()) {
         let p = PathBuf::from(v);
         if is_bfo_layout(&p) {
             return Ok(std::path::absolute(&p).unwrap_or(p));
