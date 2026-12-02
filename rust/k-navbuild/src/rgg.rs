@@ -1243,7 +1243,8 @@ pub fn link_ladder_surfaces<S: std::hash::BuildHasher>(
         if level.terrain(k) {
             terrain_ids.insert(id);
         }
-        // Connect the newly placed ladder-end node to its nearest walkable neighbour on the same floor.
+        // Connect the newly placed ladder-end node to its nearest walkable neighbour on the same floor
+        // (falling back to a same-floor neighbour within 1.2 m when the ladder rung sits against a wall).
         let mut best_walk: Option<(usize, f64)> = None;
         let mut best_near: Option<(usize, f64)> = None;
         for (ni, n) in g.nodes.iter().enumerate() {

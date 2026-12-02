@@ -544,22 +544,45 @@ pub fn build_level(
         ));
     }
 
-    // Strip bit-31 border flag from any border ID that appears in only a single sector so every remaining
-    // bit-31 node has an owner copy in the `.hpd` file (preventing runtime 0x0105C8C0 edge drops).
+    // Guarantee every bit-31 border node in the `.hpd` has an owner copy without breaking shared links:
+    // - Single-sector bit-31 IDs (`count <= 1`): strip bit 31 (they are interior nodes).
+    // - Shared bit-31 IDs (`count >= 2`) whose `square(pos)` has no copy (e.g. corner/overlap-ring nodes):
+    //   clamp `(x, z)` by 1 mm into their first containing sector's `[ox, ox + s)` box on all copies so
+    //   that sector becomes the guaranteed owner while preserving the shared cross-sector ID.
+    let square_of = |p: [f64; 3]| -> (i64, i64) {
+        (
+            (p[0] / cfg.sector_size).floor() as i64,
+            (p[2] / cfg.sector_size).floor() as i64,
+        )
+    };
     let mut id_counts: BTreeMap<u32, usize> = BTreeMap::new();
+    let mut first_origin: BTreeMap<u32, (f64, f64)> = BTreeMap::new();
+    let mut has_owner: HashSet<u32> = HashSet::new();
     let mut used_ids: HashSet<u32> = HashSet::new();
     for g in &graphs {
+        let sec_sq = g
+            .origin
+            .map(|(ox, oz)| square_of([ox + 0.5 * cfg.sector_size, 0.0, oz + 0.5 * cfg.sector_size]));
         for n in &g.nodes {
             used_ids.insert(n.id & 0x7FFF_FFFF);
             if n.id & 0x8000_0000 != 0 {
                 *id_counts.entry(n.id).or_insert(0) += 1;
+                if let Some(orig) = g.origin {
+                    first_origin.entry(n.id).or_insert(orig);
+                }
+                if sec_sq == Some(square_of(n.pos)) {
+                    has_owner.insert(n.id);
+                }
             }
         }
     }
     let mut next_free: u32 = 1_500_000_000;
     for g in &mut graphs {
         for n in &mut g.nodes {
-            if n.id & 0x8000_0000 != 0 && id_counts.get(&n.id).copied().unwrap_or(0) <= 1 {
+            if n.id & 0x8000_0000 == 0 {
+                continue;
+            }
+            if id_counts.get(&n.id).copied().unwrap_or(0) <= 1 {
                 let old_id = n.id;
                 let mut new_id = old_id & 0x7FFF_FFFF;
                 if new_id == 0 || used_ids.contains(&new_id) {
@@ -577,6 +600,11 @@ pub fn build_level(
                 if order_ids.remove(&old_id) {
                     order_ids.insert(new_id);
                 }
+            } else if !has_owner.contains(&n.id)
+                && let Some(&(ox, oz)) = first_origin.get(&n.id)
+            {
+                n.pos[0] = n.pos[0].clamp(ox + 1e-3, ox + cfg.sector_size - 1e-3);
+                n.pos[2] = n.pos[2].clamp(oz + 1e-3, oz + cfg.sector_size - 1e-3);
             }
         }
     }

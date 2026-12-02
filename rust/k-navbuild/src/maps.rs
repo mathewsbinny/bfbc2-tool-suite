@@ -445,6 +445,91 @@ pub fn build_sector_mesh(
                     chains
                 }
             };
+            // Kynapse `0x011AE660` 45-degree diagonal corner bridges: when two cells `(x, z)` and `(x+dx, z+dz)`
+            // of the same area touch diagonally across empty side cells `(x+dx, z)` and `(x, z+dz)` with all 4
+            // cardinal exits blocked, replace each pinched 90-degree pair `A -> M -> B` with the 45-degree bridge
+            // `A -> B` (preserving exact closed boundary topology).
+            let dir_of = |dx: i64, dz: i64| -> usize {
+                match (dx, dz) {
+                    (1, 0) => 0,
+                    (-1, 0) => 1,
+                    (0, 1) => 2,
+                    _ => 3,
+                }
+            };
+            let mut empty_bridge_count: BTreeMap<(i64, i64), usize> = BTreeMap::new();
+            let mut diag_bridges: Vec<(i64, i64, i64, i64)> = Vec::new();
+            for &(x, z, k) in &a.cells {
+                for (dx, dz) in [(1, 1), (1, -1)] {
+                    let Some(&kd) = area_col_surf.get(&(x + dx, z + dz)) else {
+                        continue;
+                    };
+                    if area_col_surf.contains_key(&(x + dx, z)) || area_col_surf.contains_key(&(x, z + dz)) {
+                        continue;
+                    }
+                    let all_blocked = [
+                        (k, x, z, dx, 0),
+                        (k, x, z, 0, dz),
+                        (kd, x + dx, z + dz, -dx, 0),
+                        (kd, x + dx, z + dz, 0, -dz),
+                    ]
+                    .into_iter()
+                    .all(|(kk, cx, cz, ddx, ddz)| level.neighbour(kk, gi0 + cx, gj0 + cz, ddx, ddz, None, rule).is_none());
+                    if all_blocked {
+                        diag_bridges.push((x, z, dx, dz));
+                        *empty_bridge_count.entry((x + dx, z)).or_insert(0) += 1;
+                        *empty_bridge_count.entry((x, z + dz)).or_insert(0) += 1;
+                    }
+                }
+            }
+            if !diag_bridges.is_empty() {
+                let mut drop_segs: BTreeSet<(HalfPt, HalfPt)> = BTreeSet::new();
+                let mut add_segs: Vec<(HalfPt, HalfPt, f64, f64)> = Vec::new();
+                for (x, z, dx, dz) in diag_bridges {
+                    for (empty, (u1, v1), (u2, v2)) in [
+                        (
+                            (x + dx, z),
+                            {
+                                let (u, v, _) = cell_side_half(x, z, dir_of(dx, 0));
+                                (u, v)
+                            },
+                            {
+                                let (u, v, _) = cell_side_half(x + dx, z + dz, dir_of(0, -dz));
+                                (u, v)
+                            },
+                        ),
+                        (
+                            (x, z + dz),
+                            {
+                                let (u, v, _) = cell_side_half(x, z, dir_of(0, dz));
+                                (u, v)
+                            },
+                            {
+                                let (u, v, _) = cell_side_half(x + dx, z + dz, dir_of(-dx, 0));
+                                (u, v)
+                            },
+                        ),
+                    ] {
+                        if empty_bridge_count.get(&empty).copied().unwrap_or(0) != 1 {
+                            continue;
+                        }
+                        if v1 == u2 {
+                            drop_segs.insert((u1, v1));
+                            drop_segs.insert((u2, v2));
+                            add_segs.push((u1, v2, corner_y(u1, a.y_min + y_off), corner_y(v2, a.y_min + y_off)));
+                        } else if v2 == u1 {
+                            drop_segs.insert((u1, v1));
+                            drop_segs.insert((u2, v2));
+                            add_segs.push((u2, v1, corner_y(u2, a.y_min + y_off), corner_y(v1, a.y_min + y_off)));
+                        }
+                    }
+                }
+                if !drop_segs.is_empty() {
+                    outline_segs.retain(|&(u, v, _, _)| !drop_segs.contains(&(u, v)));
+                    outline_segs.extend(add_segs);
+                }
+            }
+
             let outline =
                 chain_and_simplify_outlines(outline_segs, grid, gi0, gj0, cfg.entity_height, cfg.over_simplify);
             let layer = per_tile_layer.entry(a.tile).or_insert(0);
