@@ -1,6 +1,6 @@
 # rust/: the suite's Rust core
 
-The pure-Rust Cargo workspace (18 crates, zero Python after `PX1`–`PX7`) behind the suite's three binaries:
+The pure-Rust Cargo workspace (19 crates, zero Python after `PX1`–`PX7`) behind the suite's three binaries:
 
 - **`bin\bfbc2.exe`:** all CLI tools, converters, NavKit, QA harness, and `bfbc2 baseline` (crate `bc2-cli`).
 - **`bin\bfbc2-editor.exe`:** the map editor, DBX inspector, and AI navigation workspace (`bc2-editor`).
@@ -31,6 +31,7 @@ Listed bottom-up: a crate depends only on crates above it in its group's order. 
 | `bc2-render` | `bc2_render` | The editor's game-accurate view, drawn with DICE's own Dx11 shaders; renderqa's drawing on Dx9 (Direct3D 9Ex), Dx10 and Dx11 (`bfbc2 renderqa ... --api`, round RQ-DX9) | formats, gamefs |
 | `bc2-convert` | `bc2_convert` | The converters: console to PC (textures, meshes, Havok, audio), the BF1943 ports, pictures | formats, gamefs, shader, xma |
 | `bc2-navbuild` | `bc2_navbuild` | NavKit's path-data generator: sampling, walks, areas, graphs, the file | formats, tools, gamefs, shader, scene |
+| `k-navbuild` | `k_navbuild` | End-to-end Rust reconstruction of Kynapse's `CMapBuilder` (`0x011460F0`) and Linker pipeline for BFBC2 `.hpd` path data (default infantry & vehicle navmesh builder) | formats, navbuild |
 | `bc2-menu` | `bc2_menu` | The menu tools' library: APT model, grafting, the menu art | formats, convert, gamefs, pyrt, tools |
 | `bc2-install` | `bc2_install` | The game-copy installer on the install ledger: Project OPFOR's WW2 install and the map export's install (`spec/transforms/install.md`) | formats, gamefs, tools, convert, menu, pyrt |
 | `bc2-levelwrite` | `bc2_levelwrite` | The level writer and the map project (the operation log, `spec/transforms/export.md`, `projectlog.md`); the `mapexport` binary | formats, tools, gamefs, install, pyrt, convert, scene, navbuild, terragen |
