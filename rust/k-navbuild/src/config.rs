@@ -83,6 +83,29 @@ impl KynapseConfig {
             linker_stitch: true,
         }
     }
+
+    /// Naval / water-surface `<MapBuilder>` preset (1.0 m grid, flat water surface, hull-radius clearance).
+    #[must_use]
+    pub const fn naval(hull_radius: f64) -> Self {
+        Self {
+            pitch: 1.0,
+            entity_height: 4.0,
+            edge_radius: hull_radius,
+            step_max: 0.4,
+            ground_slope_max: 15.0,
+            dist_propagation: 12.0,
+            dist_density_max: 20.0,
+            dist_density_min: 6.0,
+            dist_edge_max: 50.0,
+            max_delta_height: 1000.0,
+            over_connection_ratio: 1.2,
+            over_simplify: true,
+            strict_area_seams: false,
+            max_local_map_binary_size: 32_767,
+            sector_size: 100.0,
+            linker_stitch: true,
+        }
+    }
 }
 
 impl Default for KynapseConfig {

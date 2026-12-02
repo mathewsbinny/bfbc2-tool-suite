@@ -9,6 +9,7 @@ pub(crate) mod detailed;
 mod graphstats;
 mod hpdcheck;
 mod navboundary;
+mod navnaval;
 mod navparity;
 mod navplot;
 mod navregress;
@@ -77,6 +78,12 @@ pub const TOOLS: &[Tool] = &[
         script: "bfbc2-auto-navkit\\tools\\navvehicle.py",
         log: Some("navvehicle"),
         run: navvehicle::run,
+    },
+    Tool {
+        name: "navnaval",
+        script: "bfbc2-auto-navkit\\tools\\navnaval.py",
+        log: Some("navnaval"),
+        run: navnaval::run,
     },
     Tool {
         name: "navwalk",

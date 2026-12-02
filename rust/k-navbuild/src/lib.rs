@@ -377,10 +377,6 @@ fn walk_samples(
 ///
 /// # Errors
 /// Returns [`NavError`] if grid construction or `.hpd` serialization fails.
-#[expect(
-    clippy::too_many_lines,
-    reason = "self-contained native Kynapse vehicle CMapBuilder + Linker + .hpd serializer"
-)]
 pub fn build_vehicle_hpd(
     s1: &walk::Samples,
     keep: Vec<bool>,
@@ -390,6 +386,47 @@ pub fn build_vehicle_hpd(
     clock: (u32, u32),
     log: &mut dyn Log,
 ) -> Result<(Vec<u8>, Report), NavError> {
+    let (data, report, _graphs) = build_1m_domain_hpd(s1, keep, xoff, zoff, cfg, clock, "vehicle", log)?;
+    Ok((data, report))
+}
+
+/// Build a complete naval/water `pathdata.hpd` byte buffer natively from a ready 1 m naval walkability grid
+/// (`bc2_navbuild::naval::build_naval_grid`), returning the `.hpd` bytes, build [`Report`], and final
+/// [`SectorGraph`] list (for snapping amphibious beach-landing traversal links).
+///
+/// # Errors
+/// Returns [`NavError`] if grid construction or `.hpd` serialization fails.
+pub fn build_naval_hpd(
+    s1: &walk::Samples,
+    keep: Vec<bool>,
+    xoff: i64,
+    zoff: i64,
+    cfg: &KynapseConfig,
+    clock: (u32, u32),
+    log: &mut dyn Log,
+) -> Result<(Vec<u8>, Report, Vec<SectorGraph>), NavError> {
+    build_1m_domain_hpd(s1, keep, xoff, zoff, cfg, clock, "naval", log)
+}
+
+/// Build a complete 1 m domain (land vehicle or naval) `.hpd` natively via Kynapse Stages 1–4 + walkable `Linker`.
+///
+/// # Errors
+/// Returns [`NavError`] if grid construction or `.hpd` serialization fails.
+#[expect(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    reason = "self-contained native Kynapse 1m domain CMapBuilder + Linker + .hpd serializer"
+)]
+pub fn build_1m_domain_hpd(
+    s1: &walk::Samples,
+    keep: Vec<bool>,
+    xoff: i64,
+    zoff: i64,
+    cfg: &KynapseConfig,
+    clock: (u32, u32),
+    domain: &str,
+    log: &mut dyn Log,
+) -> Result<(Vec<u8>, Report, Vec<SectorGraph>), NavError> {
     if log.cancelled() {
         return Err(NavError::Cancelled);
     }
@@ -425,7 +462,7 @@ pub fn build_vehicle_hpd(
         secs.iter().map(|&(_, sy)| sy).min().unwrap_or(0),
     );
     log.line(&format!(
-        "k-navbuild vehicle (native 0x011460F0): {} sector(s), pitch={}, radius={}, DistEdgeMax={}",
+        "k-navbuild {domain} (native 0x011460F0): {} sector(s), pitch={}, radius={}, DistEdgeMax={}",
         secs.len(),
         grid.pitch,
         cfg.edge_radius,
@@ -453,7 +490,7 @@ pub fn build_vehicle_hpd(
             25.0,
         );
         log.line(&format!(
-            "k-navbuild vehicle linker: {stitched} walkable cross-sector edges stitched"
+            "k-navbuild {domain} linker: {stitched} walkable cross-sector edges stitched"
         ));
     }
 
@@ -540,7 +577,7 @@ pub fn build_vehicle_hpd(
         bytes: w.data.len(),
         ..Report::default()
     };
-    Ok((w.data, report))
+    Ok((w.data, report, graphs))
 }
 
 /// Register `k-navbuild` as the default infantry navmesh builder for `bc2_navbuild::inputs::run_build`

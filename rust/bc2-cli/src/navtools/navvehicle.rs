@@ -14,11 +14,14 @@ use std::path::{Path, PathBuf};
 
 use bc2_formats::{hpd, kymesh};
 use bc2_navbuild::build::{self, read_tris_npy};
+use bc2_navbuild::graphfile::SectorGraph;
 use bc2_navbuild::inputs;
 use bc2_navbuild::measures::{self, DiffCfg, Graph, Sector};
+use bc2_navbuild::navfeat;
+use bc2_navbuild::pyjson::Value;
 use bc2_navbuild::stage::Log;
 use bc2_navbuild::vehicle::{
-    self, CLEARANCE, FloodMode, MAX_WATER_DEPTH, ROAD_STEP, SEED_DY, SEED_REACH, SLOPE_MAX, STEP_MAX,
+    self, CLEARANCE, FloodMode, MAX_WATER_DEPTH, ROAD_STEP, SEED_DY, SEED_REACH, SLOPE_MAX, STEP_MAX, VehicleMeasures,
 };
 use bc2_navbuild::walk::Samples;
 
@@ -237,12 +240,76 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         water_ref,
     )
     .map_err(|_| Fail::Python)?;
+    let xml_path = level_xml(&root_str, &lv)
+        .map_err(|_| Fail::Python)?
+        .ok_or(Fail::Python)?;
+    let xml = std::fs::read_to_string(&xml_path).map_err(|_| Fail::Python)?;
+    let seeds_kind: Vec<&str> = opt_arg(args, "--seeds").unwrap_or("land").split('+').collect();
+    let spawns = vehicle::vehicle_spawns(&xml);
+    let mut pts: Vec<[f64; 3]> = spawns
+        .iter()
+        .filter(|sp_| seeds_kind.contains(&sp_.kind) || seeds_kind.contains(&"all"))
+        .map(|sp_| sp_.pos)
+        .collect();
+    let roads = vehicle::road_points(&xml, ROAD_STEP);
+    let n_spawn_pts = pts.len();
+    pts.extend_from_slice(&roads);
+
     let legacy = args.iter().any(|a| a == "--legacy") || std::env::var_os("BFBC2_LEGACY_NAVBUILD").is_some();
-    let default_clearance = if legacy { CLEARANCE as f32 } else { 2.25 };
-    let clearance = opt_arg(args, "--clearance")
+    let vclass = opt_arg(args, "--class").and_then(vehicle::Ww2VehicleClass::by_name);
+    let slope_max = vclass.map_or(SLOPE_MAX as f32, |c| c.slope_max_deg as f32);
+    let water_max = vclass.map_or(MAX_WATER_DEPTH as f32, |c| c.max_water_depth_m as f32);
+    let step_max = vclass.map_or(STEP_MAX, |c| c.step_max_m);
+    let base_clearance = opt_arg(args, "--clearance")
         .and_then(|s| s.parse::<f32>().ok())
-        .unwrap_or(default_clearance);
-    let mut cand = vehicle::candidates(&m, SLOPE_MAX as f32, clearance, MAX_WATER_DEPTH as f32);
+        .unwrap_or_else(|| vclass.map_or(CLEARANCE as f32, |c| c.radius_m as f32));
+    let mut cand = vehicle::candidates(&m, slope_max, base_clearance, water_max);
+
+    // Road-aware clearance for k-navbuild: keep strict `base_clearance` (2.5 m) off-road so vehicles
+    // never squeeze through tight building alleys, while relaxing clearance to 2.25 m and slope to
+    // 28° along marked `TerrainSplineData` roads to compensate for 0.8 m -> 1.0 m grid quantization.
+    if !legacy && opt_arg(args, "--clearance").is_none() && vclass.is_none() && !roads.is_empty() {
+        let mut road_cols: HashMap<(i64, i64), Vec<f64>> = HashMap::new();
+        for p in &roads {
+            let ci = ((p[0] - s1.min_x) / s1.pitch).round() as i64;
+            let cj = ((p[2] - s1.min_z) / s1.pitch).round() as i64;
+            for di in -3..=3 {
+                for dj in -3..=3 {
+                    if di * di + dj * dj <= 9 {
+                        road_cols.entry((ci + di, cj + dj)).or_default().push(p[1]);
+                    }
+                }
+            }
+        }
+        let road_clear = base_clearance.min(2.25);
+        let road_slope = slope_max.max(28.0);
+        for c in 0..s1.nx * s1.nz {
+            let ci = (c % s1.nx) as i64;
+            let cj = (c / s1.nx) as i64;
+            let Some(rys) = road_cols.get(&(ci, cj)) else {
+                continue;
+            };
+            let (Some(&a), Some(&b)) = (s1.start.get(c), s1.start.get(c + 1)) else {
+                continue;
+            };
+            for k in a..b {
+                if cand.get(k).copied().unwrap_or(true) {
+                    continue;
+                }
+                let y = s1.y.get(k).copied().unwrap_or(f64::NAN);
+                if !rys.iter().any(|&ry| (y - ry).abs() <= 2.5) {
+                    continue;
+                }
+                let ok = !m.forbid.get(k).copied().unwrap_or(true)
+                    && m.slope.get(k).copied().unwrap_or(99.0) <= road_slope
+                    && m.clear.get(k).copied().unwrap_or(0.0) >= road_clear
+                    && m.depth.get(k).copied().unwrap_or(99.0) <= water_max;
+                if ok && let Some(slot) = cand.get_mut(k) {
+                    *slot = true;
+                }
+            }
+        }
+    }
 
     let sec_opt = opt_arg(args, "--sectors").unwrap_or("reference");
     if sec_opt == "reference" {
@@ -268,29 +335,16 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         }
     }
 
-    let xml_path = level_xml(&root_str, &lv)
-        .map_err(|_| Fail::Python)?
-        .ok_or(Fail::Python)?;
-    let xml = std::fs::read_to_string(&xml_path).map_err(|_| Fail::Python)?;
-    let seeds_kind: Vec<&str> = opt_arg(args, "--seeds").unwrap_or("land").split('+').collect();
-    let spawns = vehicle::vehicle_spawns(&xml);
-    let mut pts: Vec<[f64; 3]> = spawns
-        .iter()
-        .filter(|sp_| seeds_kind.contains(&sp_.kind) || seeds_kind.contains(&"all"))
-        .map(|sp_| sp_.pos)
-        .collect();
-    let roads = vehicle::road_points(&xml, ROAD_STEP);
-    let n_spawn_pts = pts.len();
-    pts.extend_from_slice(&roads);
     let seed_opts = vehicle::seed_surfaces(&s1, &cand, &pts, SEED_REACH, SEED_DY);
     let seeds: Vec<usize> = seed_opts.iter().flatten().copied().collect();
     let (gx, gz) = vehicle::gradients_f32(&s1);
-    let flood_mode = match opt_arg(args, "--flood").unwrap_or("sector") {
+    let default_flood = if sec_opt == "all" { "level" } else { "sector" };
+    let flood_mode = match opt_arg(args, "--flood").unwrap_or(default_flood) {
         "level" => FloodMode::Level,
         "seeded" => FloodMode::Seeded,
         _ => FloodMode::Sector,
     };
-    let keep = vehicle::flood_per_sector(&s1, &cand, &seeds, STEP_MAX, &gx, &gz, flood_mode);
+    let keep = vehicle::flood_per_sector(&s1, &cand, &seeds, step_max, &gx, &gz, flood_mode);
     let kept = keep.iter().filter(|&&b| b).count();
     if kept == 0 {
         return Err(Fail::Python);
@@ -305,24 +359,28 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
     }
     let detail = args.iter().any(|a| a == "--no-detail").then_some(false);
     let clock = build::clock_words(2026, 12, 1, 0, 0, 0);
-    let (data, report) = {
+    let (data, report, k_graphs) = {
         let mut log = PyLog(py.as_deref_mut());
         if legacy {
-            vehicle::build_vehicle_hpd(&s1, keep, xoff, zoff, detail, clock, &mut log).map_err(|_| Fail::Python)?
+            let (d, r) =
+                vehicle::build_vehicle_hpd(&s1, keep, xoff, zoff, detail, clock, &mut log).map_err(|_| Fail::Python)?;
+            (d, r, None)
         } else {
-            k_navbuild::build_vehicle_hpd(
-                &s1,
-                keep,
-                xoff,
-                zoff,
-                &k_navbuild::KynapseConfig::vehicle(),
-                clock,
-                &mut log,
-            )
-            .map_err(|_| Fail::Python)?
+            let mut vcfg = k_navbuild::KynapseConfig::vehicle();
+            vcfg.edge_radius = f64::from(base_clearance);
+            vcfg.step_max = step_max;
+            vcfg.ground_slope_max = f64::from(slope_max);
+            let (d, r, g) = k_navbuild::build_1m_domain_hpd(&s1, keep, xoff, zoff, &vcfg, clock, "vehicle", &mut log)
+                .map_err(|_| Fail::Python)?;
+            (d, r, Some(g))
         }
     };
     std::fs::write(&out_path, &data).map_err(|_| Fail::Python)?;
+    if let Some(ref graphs) = k_graphs
+        && !args.iter().any(|a| a == "--no-traversal")
+    {
+        write_vehicle_traversal(&lv, &out_path, &data, graphs, &roads, &s1, &m, water_max);
+    }
     if let Some(p) = py {
         p.print(&format!(
             "{{\"surfaces_08\": {}, \"surfaces_1m\": {}, \"spawns\": {}, \"seed_points\": {}, \"road_points\": {}, \"seeded\": {}, \"candidates\": {}, \"kept\": {}, \"sectors\": {}, \"nodes\": {}, \"edges\": {}, \"bytes\": {}}}",
@@ -734,6 +792,218 @@ fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
         ))?;
     }
     Ok(0)
+}
+
+#[expect(clippy::too_many_arguments, reason = "writes convoy road-preference and combat off-road side file")]
+fn write_vehicle_traversal(
+    lv: &str,
+    out_path: &Path,
+    data: &[u8],
+    graphs: &[SectorGraph],
+    roads: &[[f64; 3]],
+    s1: &Samples,
+    m: &VehicleMeasures,
+    water_max: f32,
+) {
+    let r2 = |x: f64| (x * 100.0).round() / 100.0;
+    let r3 = |x: f64| (x * 1000.0).round() / 1000.0;
+
+    // Collect unique route nodes and compute connected islands.
+    let mut node_pos: BTreeMap<u32, [f64; 3]> = BTreeMap::new();
+    let mut adj: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
+    for g in graphs {
+        for n in &g.nodes {
+            let uid = n.id & 0x7FFF_FFFF;
+            node_pos.entry(uid).or_insert(n.pos);
+            adj.entry(uid).or_default();
+        }
+        for &(a, b) in &g.pairs {
+            if let (Some(na), Some(nb)) = (g.nodes.get(a), g.nodes.get(b)) {
+                let ua = na.id & 0x7FFF_FFFF;
+                let ub = nb.id & 0x7FFF_FFFF;
+                adj.entry(ua).or_default().push(ub);
+                adj.entry(ub).or_default().push(ua);
+            }
+        }
+    }
+    let mut island_of: BTreeMap<u32, usize> = BTreeMap::new();
+    let mut next_isl = 0usize;
+    for &uid in node_pos.keys() {
+        if island_of.contains_key(&uid) {
+            continue;
+        }
+        let mut q = std::collections::VecDeque::new();
+        island_of.insert(uid, next_isl);
+        q.push_back(uid);
+        while let Some(u) = q.pop_front() {
+            if let Some(nbs) = adj.get(&u) {
+                for &v in nbs {
+                    if let std::collections::btree_map::Entry::Vacant(e) = island_of.entry(v) {
+                        e.insert(next_isl);
+                        q.push_back(v);
+                    }
+                }
+            }
+        }
+        next_isl += 1;
+    }
+
+    let mut links: Vec<Value> = Vec::new();
+
+    // 1. Pre-combat convoy road preference: tag route nodes within 4.5 m of a road spline.
+    if !roads.is_empty() {
+        let mut road_grid: HashMap<(i64, i64), Vec<[f64; 3]>> = HashMap::new();
+        for &rp in roads {
+            let key = ((rp[0] / 5.0).floor() as i64, (rp[2] / 5.0).floor() as i64);
+            road_grid.entry(key).or_default().push(rp);
+        }
+        for (&uid, &pos) in &node_pos {
+            let (cx, cz) = ((pos[0] / 5.0).floor() as i64, (pos[2] / 5.0).floor() as i64);
+            let mut on_road = false;
+            'check: for dx in -1..=1 {
+                for dz in -1..=1 {
+                    if let Some(bucket) = road_grid.get(&(cx + dx, cz + dz)) {
+                        for rp in bucket {
+                            if (rp[0] - pos[0]).hypot(rp[2] - pos[2]) <= 4.5 && (rp[1] - (pos[1] - 2.0)).abs() <= 3.0 {
+                                on_road = true;
+                                break 'check;
+                            }
+                        }
+                    }
+                }
+            }
+            if on_road {
+                links.push(Value::dict([
+                    ("kind", Value::Str("road_node".into())),
+                    ("mode", Value::Str("convoy".into())),
+                    ("cost_multiplier", Value::Float(0.65)),
+                    ("node_id", Value::Int(i128::from(uid))),
+                    ("pos", Value::floats(&pos.map(r3))),
+                    ("in_graph", Value::Bool(true)),
+                    ("by", Value::Str("k-navbuild-vehicle".into())),
+                    ("when", Value::Null),
+                ]));
+            }
+        }
+    }
+
+    // 2. Aggressive combat off-road links: connect distinct vehicle islands within 14 m where every 1 m sample
+    //    passes combat off-road thresholds (clearance >= 1.8 m, slope <= 32°, !forbid, depth <= water_max).
+    let nodes_vec: Vec<(u32, [f64; 3], usize)> = node_pos
+        .iter()
+        .map(|(&uid, &pos)| (uid, pos, island_of.get(&uid).copied().unwrap_or(0)))
+        .collect();
+    let mut cell_nodes: HashMap<(i64, i64), Vec<usize>> = HashMap::new();
+    for (idx, &(_, pos, _)) in nodes_vec.iter().enumerate() {
+        cell_nodes
+            .entry(((pos[0] / 15.0).floor() as i64, (pos[2] / 15.0).floor() as i64))
+            .or_default()
+            .push(idx);
+    }
+    let combat_ok_at = |wx: f64, wy: f64, wz: f64| -> bool {
+        let ci = ((wx - s1.min_x) / s1.pitch).round() as i64;
+        let cj = ((wz - s1.min_z) / s1.pitch).round() as i64;
+        if ci < 0 || cj < 0 || ci >= s1.nx as i64 || cj >= s1.nz as i64 {
+            return false;
+        }
+        let col = (cj * s1.nx as i64 + ci) as usize;
+        let (Some(&a), Some(&b)) = (s1.start.get(col), s1.start.get(col + 1)) else {
+            return false;
+        };
+        (a..b).any(|k| {
+            let y = s1.y.get(k).copied().unwrap_or(f64::NAN);
+            (y - wy).abs() <= 2.0
+                && !m.forbid.get(k).copied().unwrap_or(true)
+                && m.slope.get(k).copied().unwrap_or(99.0) <= 32.0
+                && m.clear.get(k).copied().unwrap_or(0.0) >= 1.8
+                && m.depth.get(k).copied().unwrap_or(99.0) <= water_max
+        })
+    };
+    let mut cands: Vec<(f64, usize, usize)> = Vec::new();
+    for (i, &(_, pa, ia)) in nodes_vec.iter().enumerate() {
+        let (cx, cz) = ((pa[0] / 15.0).floor() as i64, (pa[2] / 15.0).floor() as i64);
+        for dx in -1..=1 {
+            for dz in -1..=1 {
+                if let Some(bucket) = cell_nodes.get(&(cx + dx, cz + dz)) {
+                    for &j in bucket {
+                        if j <= i {
+                            continue;
+                        }
+                        let (_, pb, ib) = nodes_vec[j];
+                        if ia == ib || (pa[1] - pb[1]).abs() > 3.5 {
+                            continue;
+                        }
+                        let d = (pa[0] - pb[0]).hypot(pa[2] - pb[2]);
+                        if d > 1.0 && d <= 14.0 {
+                            cands.push((d, i, j));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    cands.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut bridged_pairs: BTreeSet<(usize, usize)> = BTreeSet::new();
+    for (d, i, j) in cands {
+        let (ua, pa, ia) = nodes_vec[i];
+        let (ub, pb, ib) = nodes_vec[j];
+        let key = if ia < ib { (ia, ib) } else { (ib, ia) };
+        if bridged_pairs.contains(&key) {
+            continue;
+        }
+        let steps = (d.ceil() as usize).max(2);
+        let clear_line = (1..steps).all(|st| {
+            let t = st as f64 / steps as f64;
+            let wx = pa[0] + (pb[0] - pa[0]) * t;
+            let wy = (pa[1] - 2.0) + (pb[1] - pa[1]) * t;
+            let wz = pa[2] + (pb[2] - pa[2]) * t;
+            combat_ok_at(wx, wy, wz)
+        });
+        if !clear_line {
+            continue;
+        }
+        bridged_pairs.insert(key);
+        let ga = [pa[0], pa[1] - 2.0, pa[2]];
+        let gb = [pb[0], pb[1] - 2.0, pb[2]];
+        links.push(Value::dict([
+            ("kind", Value::Str("combat_offroad".into())),
+            ("mode", Value::Str("combat".into())),
+            ("two-way", Value::Bool(true)),
+            ("bottom", Value::floats(&ga.map(r3))),
+            ("top", Value::floats(&gb.map(r3))),
+            ("rise", Value::Float(r2(gb[1] - ga[1]))),
+            ("length", Value::Float(r2(d))),
+            (
+                "bottom_node",
+                Value::dict([
+                    ("id", Value::Int(i128::from(ua))),
+                    ("pos", Value::floats(&pa.map(r3))),
+                    ("island", Value::Int(ia as i128)),
+                ]),
+            ),
+            (
+                "top_node",
+                Value::dict([
+                    ("id", Value::Int(i128::from(ub))),
+                    ("pos", Value::floats(&pb.map(r3))),
+                    ("island", Value::Int(ib as i128)),
+                ]),
+            ),
+            ("joins_islands", Value::Bool(true)),
+            ("in_graph", Value::Bool(false)),
+            ("by", Value::Str("k-navbuild-vehicle".into())),
+            ("when", Value::Null),
+        ]));
+    }
+
+    let sha1 = sha1_smol::Sha1::from(data).digest().to_string();
+    let pathdata_name = out_path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("pathdata.hpd");
+    let text = navfeat::side_file(lv, pathdata_name, &sha1, links);
+    let trav_path = out_path.with_file_name(format!("{lv}.vehicle.traversal.json"));
+    let _ = std::fs::write(trav_path, text);
 }
 
 pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {

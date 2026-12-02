@@ -57,6 +57,7 @@ pub mod hulls;
 pub mod inputs;
 pub mod levelscan;
 pub mod measures;
+pub mod naval;
 pub mod navdata;
 pub mod navfeat;
 pub mod navparity;
