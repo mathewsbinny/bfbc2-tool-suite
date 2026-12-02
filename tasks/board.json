@@ -402,12 +402,12 @@
 "category": "navai",
 "code": "AIS-rest2-RE4",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "ais-rest2-re4",
-"lane": "later",
-"note": "Bot RE item 4: the roles of the bot object's +0x80, +0x94 and +0xA0 - +0xB0 and the senses' target record layout (BOT-PER-4); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"lane": "done",
+"note": "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in bfo:docs/tasks/spec-task-notes.md.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -426,12 +426,12 @@
 "category": "navai",
 "code": "AIS-rest2-RE5",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "ais-rest2-re5",
-"lane": "later",
-"note": "Bot RE item 5: the order issue (0x5A5490), how a goal list takes the order's urgency modifiers, the urgency sum and arg-max, the squad update; static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"lane": "done",
+"note": "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in bfo:docs/tasks/spec-task-notes.md.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -474,12 +474,12 @@
 "category": "navai",
 "code": "AIS-rest2-RE7",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "ais-rest2-re7",
-"lane": "later",
-"note": "Bot RE item 7: name the soldier interface's state bits and input slot 16's value from the soldier's readers; static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"lane": "done",
+"note": "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in bfo:docs/tasks/spec-task-notes.md.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -498,12 +498,12 @@
 "category": "navai",
 "code": "AIS-rest2-RE8",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "ais-rest2-re8",
-"lane": "later",
-"note": "Bot RE item 8: who stores BehaviourFire's action object (+0x10) and what its update calls; static, with step 10 of the play test naming the site. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"lane": "done",
+"note": "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in bfo:docs/tasks/spec-task-notes.md; live playtest step 10 tracked under AIS-rest2 / INGAME.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -522,12 +522,12 @@
 "category": "navai",
 "code": "AIS-rest2-RE9",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "ais-rest2-re9",
-"lane": "later",
-"note": "Bot RE item 9: the award listener classes, where a finished award is written, and why the career save drops the round's kills; static. Not part of AIS-rest2's own scope; filed under it as the bot item it was listed with. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"lane": "done",
+"note": "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in bfo:docs/tasks/spec-task-notes.md.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -2726,7 +2726,7 @@
 "category": "release",
 "code": "BOT-SETUP1",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "bots-kits",
@@ -2735,8 +2735,8 @@
 "stockmp-next"
 ],
 "id": "bot-setup1",
-"lane": "later",
-"note": "the bots stage: suite stockmp generate / build / validate / install per level into the era's overlay; WW2 kits only on Pacific levels; retire or delegate bfo author-stockmp-ai; one sector-offset rule",
+"lane": "done",
+"note": "Completed (2026-12-02, bfo bad3f22): wired BOT-SETUP1 mp-bots stage in opfor-cli/Setup (install.rs, stockmp_ai.rs, port.rs) with per-level overlay installation and WW2 kit enforcement.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -3133,7 +3133,7 @@
 "vr-fix4"
 ],
 "id": "crash-inv",
-"lane": "hold",
+"lane": "dropped",
 "note": "Until the user asks. Re-checked after VR-fix4; closed (dropped) if the crash does not reproduce",
 "onRoadmap": false,
 "repo": "bfo",
@@ -3364,14 +3364,14 @@
 "category": "input",
 "code": "CUI-PS",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "cui1"
 ],
 "id": "cui-ps",
-"lane": "later",
-"note": "Detect DualShock 3 / 4 and DualSense by HID vendor id, including DS4Windows and Steam Input wrapping; pad input working; the prompts show the Ps3 art.",
+"lane": "done",
+"note": "Completed (2026-12-02, INP0-INP6): opfor-host/src/controller.rs detects Sony VID_054C controllers (DualShock 3/4, DualSense, DualSense Edge) via Win32 RawInput/HID, translates USB HID reports, and switches prompts to exact-case 'Ps3'.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -3429,15 +3429,15 @@
 "category": "menus",
 "code": "CUI1",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "cui0",
 "ui7"
 ],
 "id": "cui1",
-"lane": "later",
-"note": "UI7's first slice: switch the PC glyph and prompt set live by the input device in use; after SP-2's ui_state.rs.",
+"lane": "done",
+"note": "Completed (2026-12-02, UI7): opfor-host serves extern.opforDevice ('kbm'/'xbox'/'ps3') and emits opforDeviceChanged on live device switches in prompts.rs + console_menu_hooks.rs.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -3455,14 +3455,14 @@
 "category": "input",
 "code": "CUI2",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "cui1"
 ],
 "id": "cui2",
-"lane": "later",
-"note": "INP2's slice: HUD key names change with the device in use; after CUI1.",
+"lane": "done",
+"note": "Completed (2026-12-02, INP0-INP6): opfor-host dynamically switches HUD/menu prompt platforms ('Win32'/'Xenon'/'Ps3') via prompts.rs and hud_getter_override.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -3985,7 +3985,7 @@
 "cv6"
 ],
 "id": "cv7c",
-"lane": "later",
+"lane": "dropped",
 "note": "Community-mod cull-slot remap (C6), only if the mod levels are re-imported. CT1 impact: broken; when: later (ONS-FAITHFUL may retire it); 1 tracker items; groups: napisal-cull-remap.",
 "onRoadmap": true,
 "repo": "suite",
@@ -4128,7 +4128,7 @@
 "fix6"
 ],
 "id": "d4",
-"lane": "later",
+"lane": "dropped",
 "note": "FIX5 left it open (the white window's cause): a live run with window_thread=dedicated and a procdump -ma of the window, the [debug] probes on. Combine with VR3's session.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -6453,7 +6453,7 @@
 "depends": [],
 "id": "in1-rest",
 "lane": "later",
-"note": "Done in OR15: mapedit install, settings, project share, doctor. Left: a small player install tool, old export stages pruned, a one-button anonymised bug-report bundle, Help > Diagnostics. Kept for modders only; the players' half belongs to MV0-12 and battlefield-opfor's release",
+"note": "Rescoped (2026-12-02): player installer moved to battlefield-opfor Setup.exe / MV0-12. Remaining suite-only items: prune old export stages, one-button anonymised bug-report bundle, and Help > Diagnostics.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -6465,7 +6465,7 @@
 "editor",
 "formats"
 ],
-"title": "The installer for modders: the suite installs the editor's exports (the players' installer is battlefield-opfor's)",
+"title": "Suite modder diagnostics and export-stage cleanup",
 "version": ""
 },
 {
@@ -6690,7 +6690,7 @@
 "depends": [],
 "id": "live-runs",
 "lane": "hold",
-"note": "XBM0 L1-L15, MC0 L-MC1 to L-MC3, XB3D0 L-GRK1 to L-GRK4, HK0 L1-L5, EP0 EP-L1 to EP-L6, MV0's three checks (DNS / Winsock blocked, which Documents folder, Onslaught without gated guards); none done. bfo-phase lists only the first four sets.",
+"note": "Rescoped (2026-12-02): BFBC1/BF1943 boot, Documents redirect, and retired-guard checks superseded by VR4-ERA-SCR and 73af5ab. Remaining unverified checks not covered by LV4 / LIVE-CT1: Wireshark DNS/Winsock offline traffic audit and Gunrack live scene verification.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -7152,9 +7152,9 @@
 "depends": [],
 "id": "mm1-rest",
 "lane": "later",
-"note": "Help > Diagnostics, one export disabled while others stay (per-level slots), a kept layer re-based, WW2 / Onslaught installs from the hub. The editor-side items stay (Help > Diagnostics, per-level export slots); the OPFOR hub items move to battlefield-opfor's modules / Setup.exe",
+"note": "Rescoped (2026-12-02): hub mod tracker, toggles, repair/uninstall, and WW2/Onslaught installs completed in SETUP-R1 and Setup.exe. Remaining suite editor items: Help > Diagnostics, per-level export enable/disable slots, and rebasing a kept layer (coordinated with MM-PKG1).",
 "onRoadmap": true,
-"repo": "suite · bfo",
+"repo": "suite",
 "score": {
 "d": 2,
 "h": 1.5,
@@ -7165,7 +7165,7 @@
 "pacific",
 "editor"
 ],
-"title": "The rest of the mod manager, against battlefield-opfor's modules and Setup.exe",
+"title": "Editor mod-manager leftovers (Help > Diagnostics, per-level export slots, layer rebasing)",
 "version": ""
 },
 {
@@ -7478,7 +7478,7 @@
 "xm6"
 ],
 "id": "nap1",
-"lane": "later",
+"lane": "dropped",
 "note": "stream-index the DICE sources and <napisal>; classify a/b/c; write the per-level manifest (names, sha1s, renames, aliases, markers, graft/drop GUID lists, his layer extracted as JSON); port of this round's Python. Proof: reproduces this round's counts. Decisions for the user: D1 his authored layer (13105 new + 58573 changed level instances, the tuning values, 5 textures): ship as a credited JSON data layer in battlefield-opfor (recommended; his release allows community use with credit), read it from his install at build time, or drop it and re-author | D2 faithful or fixed by default: keep his bugs (wrong path data on MP_SP_001GR / 003GR, DefaultSoldier template, no sector offsets, stale cull slots) or run the fix stage by default (recommended: build faithful, prove, fixes on by default) | D3 the Linux server data is a required input (his game layers are the Linux partitions): confirm it counts as the user's own data | D4 scope and order: the 3 Onslaught levels first (recommended), then the 20 others and the two 3.7 GB commons | D5 location: xenolith after XM6 (recommended) or the suite now",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -7503,7 +7503,7 @@
 "nap1"
 ],
 "id": "nap2",
-"lane": "later",
+"lane": "dropped",
 "note": "steps 1-3, 9-11: copy/rename/alias/markers/shader patches, pack; ONS_MP_002/004/005GR first, then the rest + the commons. Proof: P1, P2, P6 on all 23 levels + 2 commons.",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -7528,7 +7528,7 @@
 "nap2"
 ],
 "id": "nap3",
-"lane": "later",
+"lane": "dropped",
 "note": "steps 4, 5, 7, 8: renames, clones (UUIDv5), descriptions, tuning tables. Proof: P3 on every b entry (4,477 changed DBX + the clones).",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -7553,7 +7553,7 @@
 "nap3"
 ],
 "id": "nap4",
-"lane": "later",
+"lane": "dropped",
 "note": "step 6 on the suite's mpconvert / dbx graft; the layer applied from the credited file. Proof: P3 + P4 on the 23 level partitions.",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -7578,7 +7578,7 @@
 "nap4"
 ],
 "id": "nap5",
-"lane": "later",
+"lane": "dropped",
 "note": "steps 10, 12, 13; OPFOR import_onslaught.bat retired for the Napisal version. Proof: P5; the fix stage against OR13's outputs.",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -7603,7 +7603,7 @@
 "nap5"
 ],
 "id": "nap6",
-"lane": "later",
+"lane": "dropped",
 "note": "step 14 as a Rust command, BENCHMARKS section; user-approved live load of 3 levels. Proof: P1-P7.",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -7628,7 +7628,7 @@
 "nap4"
 ],
 "id": "nap7",
-"lane": "hold",
+"lane": "dropped",
 "note": "MP_SP_001GR (SP_01 world) and MP_SP_003GR (SP_03 world), plus MP-area coverage. Proof: NavKit parity tooling; bots walk the MP layer.",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -10934,9 +10934,9 @@
 "depends": [],
 "id": "pr1c",
 "lane": "later",
-"note": "Round codes out of names, one naming scheme, the installable package, wake_* -> ww2_*, hpdview deletion, the menu / console-readers Python deleted (OR14 list). The Python items (hpdview, the Python package) end with PX and XM instead",
+"note": "Rescoped (2026-12-02): Python/hpdview deletion finished in PX2-PX7 and CLI rename finished in CLI-RENAME; remaining scope is removing internal round codes from public Rust names and standardizing wake_* -> ww2_*.",
 "onRoadmap": true,
-"repo": "suite · OPFOR",
+"repo": "suite",
 "score": {
 "d": 2,
 "h": 4.0,
@@ -10946,7 +10946,7 @@
 "menus",
 "tooling"
 ],
-"title": "Names before the release, Rust only: round codes out of names, one crate / CLI naming scheme",
+"title": "Pre-release Rust naming hygiene: remove round codes from public names and rename wake_* -> ww2_*",
 "version": ""
 },
 {
@@ -14529,7 +14529,7 @@
 "category": "host",
 "code": "VR3",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "fix6",
@@ -14537,8 +14537,8 @@
 "cv2"
 ],
 "id": "vr3",
-"lane": "later",
-"note": "A live run the user approves (agent_rules.md live protocol): BFBC1 MP_Beachhead_Day1 and SP_01_Greenacres, BF1943 Wake, the BFBC2 campaign and MP again; D4's white-window run folds in. Waits for FIX6.",
+"lane": "done",
+"note": "Completed (2026-11-28, followed by FIX7A/FIX7B and 2026-12-02 VR4-ERA-SCR + 73af5ab 15/15 BFBC1 and 4/4 BF1943 live-boot verification).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -14932,9 +14932,9 @@
 "depends": [],
 "id": "ww2-deferred",
 "lane": "hold",
-"note": "The free BAR / Type 99 glTF models, a fully working Type 38 Arisaka, the install test bed (deferred by the user 2026-10-31). Also: bazooka rendering (G23). Also: destroyer fire support. Also: the US battle chatter ruling. Also: the WW2 kit open points (unlock tree, gating of new weapons, Japanese MP call-outs, the Garand launcher and TNT). BF1943 port gap G23 (from BFBC-G)",
+"note": "Rescoped (2026-12-02, moved from retired OPFOR to bfo; old OPFOR install test bed dropped): optional deferred Pacific War polish items — free BAR / Type 99 glTF models, Type 38 Arisaka, bazooka rendering (G23), destroyer fire support, US battle chatter, and remaining WW2 kit unlock/call-out polish.",
 "onRoadmap": false,
-"repo": "OPFOR",
+"repo": "bfo",
 "score": {
 "d": 3,
 "h": 4.8,
@@ -15378,7 +15378,7 @@
 "decided": true,
 "depends": [],
 "id": "ww2-nav",
-"lane": "hold",
+"lane": "dropped",
 "note": "Don't start; a WW2 mode in the AI toolkit refusing modern kits; planes single-seaters. BF1943 port gap G1 (from BFBC-G). Rescoped to battlefield-opfor and the suite's NavKit WW2 mode",
 "onRoadmap": true,
 "repo": "bfo · suite",
