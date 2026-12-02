@@ -70,7 +70,7 @@ cull = ["dep:bc2-levelwrite", "caches"]
 # round O4's groups: NavKit's driver and prepare (navkit.py, prepare_level.py, levelobjects, ladders, ordercheck,
 # navcompare); NavKit's other tool command lines; the map and bot test harness; texqa
 navkit = []
-navtools = []
+navtools = ["navkit"]
 harness = []
 texqa = []
 # round O5: the shader tools' command lines (shaderdb, renderqa, xdiff)

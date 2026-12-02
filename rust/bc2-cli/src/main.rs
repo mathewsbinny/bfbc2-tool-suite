@@ -71,7 +71,7 @@ mod botmeasure_cli;
 #[cfg(feature = "levelcheck")]
 mod levelcheck_cli;
 // round O5: BF1943's bundles as bf1943import.Source opens them (the importer's command line, texqa's sources)
-#[cfg(any(feature = "import", feature = "texqa", feature = "bf1943"))]
+#[cfg(any(feature = "import", feature = "texqa", feature = "bf1943", feature = "shader"))]
 #[allow(dead_code)]
 mod bf1943src;
 // round O3: the caches' overall budget after a bundle read (fbrb._budget), for the ports that read bundles
@@ -80,7 +80,9 @@ mod bf1943src;
     feature = "meshview",
     feature = "bf1943",
     feature = "caches",
-    feature = "shader"
+    feature = "shader",
+    feature = "texqa",
+    feature = "import"
 ))]
 // (its marker fields are read only by the caches group, its budget only by the bundle readers: dead code in a group
 // built alone)
@@ -97,7 +99,7 @@ mod crash;
 #[cfg(feature = "cull")]
 mod cull;
 // round O3: meshview.Index from its cache (the meshview and bf1943 groups)
-#[cfg(any(feature = "meshview", feature = "bf1943"))]
+#[cfg(any(feature = "meshview", feature = "bf1943", feature = "texqa", feature = "import"))]
 mod gameindex;
 #[cfg(feature = "graft")]
 mod graft;

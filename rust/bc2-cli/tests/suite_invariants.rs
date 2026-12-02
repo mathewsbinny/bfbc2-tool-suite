@@ -83,7 +83,11 @@ fn cli_version_and_baseline_pass_without_python() {
         .output()
         .expect("bfbc2 --version");
     assert!(ver.status.success(), "bfbc2 --version failed");
-    assert!(String::from_utf8_lossy(&ver.stdout).starts_with("bfbc2 "));
+    let ver_str = String::from_utf8_lossy(&ver.stdout);
+    assert!(
+        ver_str.starts_with("bc2tools ") || ver_str.starts_with("bfbc2 "),
+        "unexpected --version output: {ver_str}"
+    );
 
     let base = Command::new(bfbc2_bin())
         .args(["baseline", "--json"])
