@@ -2080,14 +2080,15 @@ decisions = [
 id = "cl-devnotes"
 code = "CL-DEVNOTES"
 title = "Move OPFOR's DEVELOPMENT_NOTES to the private repository after OR13"
-lane = "next"
+lane = "done"
 repos = ["OPFOR", "private"]
 category = "repos"
 tags = ["re"]
 raised = "2026-11-27"
+done = "2026-12-02"
 score = { d = 1, t = 1, h = 0.5 }
 est_h = 0.2
-body = "DOC1 left it in OPFOR because OR13's branch edits it; it is one of the 8 decompiler-tainted documents."
+body = "Completed (2026-12-02): synced the final post-OR13 DEVELOPMENT_NOTES.md (SHA-256 verified) to battlefield-decomp-work/bfbc2-decomp/opfor-research/DEVELOPMENT_NOTES.md (3fc6e28) and removed it from project-opfor-bfbc2 (5d0feba)."
 source = "TR0; session; BENCHMARKS DOC1; bfo docs/research/opfor/MIGRATION.md"
 
 [[task]]
@@ -4808,18 +4809,20 @@ decisions = [
 id = "mg0"
 code = "MG0"
 title = "The multi-game plan around the GameProfile design (MOH 2010, BFBC1, BF3, MOH WF, BF4), and the suite's rename decided"
-lane = "later"
+lane = "dropped"
 repos = ["suite", "bf1943", "all"]
 category = "repos"
 tags = ["bfbc1", "persistence", "editor"]
 raised = "2026-11-22"
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 15.0
-body = "After the BFBC2 editor is complete; keep a game layer meanwhile. bf1943-tool-suite and xenolith's ECOSYSTEM_ROADMAP plan to fold the tool suites into one frostbite-tool-suite with per-game profiles. MOH 2010 (moh-tool-suite / project-opfor-moh folders exist). MOH Warfighter (Frostbite 2) comes late; its project folder is empty. Rewritten around the GameProfile design; the frostbite-tool-suite rename is a question for the user"
+reason = "Cancelled by the user (2026-12-02)"
+body = "After the BFBC2 editor is complete; keep a game layer meanwhile. bf1943-tool-suite and xenolith's ECOSYSTEM_ROADMAP plan to fold the tool suites into one frostbite-tool-suite with per-game profiles. MOH 2010 (moh-tool-suite / project-opfor-moh folders exist). MOH Warfighter (Frostbite 2) comes late; its project folder is empty. Cancelled by the user on 2026-12-02."
 scope = "after the BFBC2 editor is complete (the user, 2026-11-22): the multi-game plan - the suite and editor extended to Medal of Honor (2010, multiplayer: Frostbite 1.5), Battlefield: Bad Company (Frostbite 1.0, Xbox 360 / PS3), Battlefield 3 and Medal of Honor: Warfighter (Frostbite 2: superbundles and catalogs, EBX / RES / chunks) and Battlefield 4 (Frostbite 3). A planning round: per game, what the user's copy holds and its formats surveyed read-only, the game layer designed (per-game format readers / writers, export and install, the renderer's shaders, AI and navigation, a spec namespace per game), offline / local play's reverse engineering scoped, and the work estimated; suggested order MOH 2010 MP, BFBC1, BF3, MOH Warfighter, BF4. No game data shipped"
 source = "TR0; ROADMAP Queued MG0; memory multi-game-goal; bfo docs/architecture/retired-and-planned.md; project-opfor-moh README.md, BOT_PLAN.md; moh-tool-suite README.md; project-opfor-moh-warfighter folder (empty, mtime)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite MG0 around the GameProfile design and decide the rename" },
+    { date = "2026-12-02", by = "the user", source = "session (2026-12-02)", choice = "cancel MG0" },
 ]
 
 [[task]]
@@ -9523,13 +9526,13 @@ source = "TR0; ROADMAP Queued TG5"
 id = "tk0"
 code = "TK0"
 title = "The progress trackers as one generated system: the task registry, its generator and check"
-lane = "run"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "repos"
 raised = "2026-11-28"
 started = "2026-11-28"
-owner = "tk0 (suite, bfo)"
-body = "tasks/registry.toml the source of truth; ROADMAP.md, battlefield-opfor docs/tasks/TASKS.md and the board generated; CHANGELOG, BENCHMARKS, PYTHON_STATUS and RELEASING re-scoped; the 46 review decisions applied"
+done = "2026-12-02"
+body = "Completed: tasks/registry.toml is the single source of truth generating ROADMAP.md, tasks/board.json, and battlefield-opfor/docs/tasks/TASKS.md; CHANGELOG, BENCHMARKS, PYTHON_STATUS, and RELEASING re-scoped; 46 review decisions applied (merged in suite 06856cfa and bfo 31a033c, closed 2026-12-02)."
 source = "TK0 (2026-11-28)"
 
 [[task]]
