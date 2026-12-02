@@ -6246,7 +6246,7 @@
 "depends": [],
 "id": "hk-r1-r7",
 "lane": "bfo",
-"note": "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). Remaining: 25 BFBC1-only active guards (render.rs 8, vo.rs 17) plus BFBC1-only POOL_POP2_GUARD pending Frostbite 1.0 -> 1.5 render/entity data fixes. Absorbs TASKS 'Triage the 272 BFBC1 guards'.",
+"note": "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain streaming/post-pass cluster (8 guards: 0xB85900/B85920/BB15D2/BB19ED/BB48D0/BB5830/A13FCE/A073E7), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Absorbs TASKS 'Triage the 272 BFBC1 guards'.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -6822,15 +6822,11 @@
 "xbm4"
 ],
 "id": "ls4",
-"lane": "bfo",
-"note": "setLBListPageNr -> requestLBList -> LBListReady -> lbList / lbLocalUserInfo (19 per page) from the local stats; friends empty; the LV3 filter for leaderboards removed Live steps: L-LS4: leaderboard pages of both consoles fill and page Offline proof: host tests on the row schema",
+"lane": "dropped",
+"note": "Dropped per user ruling (2026-12-02): leaderboards and friend requests/lists will be removed across all eras.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 3,
-"h": 2.0,
-"t": 2
-},
+"score": null,
 "tags": [
 "bfbc1",
 "pacific"
@@ -7400,19 +7396,15 @@
 "category": "tooling",
 "code": "MV0-15",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-12-02",
 "decided": true,
 "depends": [],
 "id": "mv0-15",
-"lane": "bfo",
-"note": "The research / notes move is done (DOC1); the C++ tests are left. Size M.",
+"lane": "done",
+"note": "Completed: DOC1 condensed the research/notes docs; opfor-host now has 139 pure-Rust unit/behavior tests covering persistence, net_guard, controller, console_lists, console_menu_hooks, prompts, era_table, eras/bf1943, and levelfix.",
 "onRoadmap": false,
 "repo": "bfo · OPFOR",
-"score": {
-"d": 2,
-"h": 1.5,
-"t": 2
-},
+"score": null,
 "tags": [
 "re"
 ],
@@ -10688,14 +10680,14 @@
 "category": "pacific",
 "code": "PAC-SYSTEMS-BFO",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "hk2"
 ],
 "id": "pac-systems-bfo",
-"lane": "bfo",
-"note": "PAC-SYSTEMS stays done in Project OPFOR; its DLL-side features are rebuilt on battlefield-opfor's host",
+"lane": "done",
+"note": "Completed on opfor-host: DMZ/minimap combat-area bypass + Wake ocean minimap + Pacific tips + award/rank stings (eras/pacific.rs), airfield repair stations + landing gear 60m probe + tank horn + LCVP cradle release (eras/bf1943.rs), Air Superiority mode hook (levelfix/ui.rs), MultiKill VO (voprobe.rs), and Air Raid runtime classes (eras/airraid.rs), with unit tests.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -14383,22 +14375,18 @@
 "category": "menus",
 "code": "UI7",
 "contention": false,
-"date": "2026-11-27",
+"date": "2026-12-02",
 "decided": true,
 "depends": [
 "xbm2",
 "xbm7"
 ],
 "id": "ui7",
-"lane": "bfo",
-"note": "battlefield-opfor half of the UI family; UI4 = XBM2, UI5 = HUB3 / HUB4, UI6 = HUB1 / HUB2 (duplicates noted, counted once). Shrunk to UI7: UI4 is XBM2, UI5 HUB3-HUB4, UI6 HUB1-HUB2, so each piece of work has one owner",
+"lane": "done",
+"note": "Completed in opfor-host: extern.opforDevice ('kbm' / 'xbox' / 'ps3') served from both generic_getter_override and hud_getter_override (console_menu_hooks.rs), with notify_opfor_device_changed emitting opforDeviceChanged on every device switch from prompts::sync_frame().",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 4,
-"h": 2.5,
-"t": 2
-},
+"score": null,
 "tags": [
 "eras"
 ],
@@ -16127,21 +16115,17 @@
 "category": "pacific",
 "code": "WW2B4",
 "contention": false,
-"date": "2026-11-28",
+"date": "2026-12-02",
 "decided": false,
 "depends": [
 "xm5"
 ],
 "id": "ww2b4",
-"lane": "later",
-"note": "Setup: the Pacific War opt-out UI, presence checks (Vietnam DLC, sp_01), ledger records for module and cache writes, uninstall",
+"lane": "done",
+"note": "Completed: Setup.exe provides the Pacific War opt-out toggle (--no-bf1943) and UninstallScope::Bf1943, opfor-cli install tracks EraScope::Bf1943 module/cache ledger records, and preflight.rs now runs WW2B4 presence checks for Vietnam DLC (nam_mp_002) and BFBC2 sp_01.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 3,
-"h": 1.5,
-"t": 2
-},
+"score": null,
 "tags": [],
 "title": "Setup: the Pacific War opt-out UI, presence checks, ledger records for the module and cache writes, uninstall",
 "version": ""

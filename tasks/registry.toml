@@ -4275,7 +4275,7 @@ tags = ["bfbc1", "shaders", "formats"]
 raised = "2026-11-28"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 1.5
-body = "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). Remaining: 25 BFBC1-only active guards (render.rs 8, vo.rs 17) plus BFBC1-only POOL_POP2_GUARD pending Frostbite 1.0 -> 1.5 render/entity data fixes. Absorbs TASKS 'Triage the 272 BFBC1 guards'."
+body = "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain streaming/post-pass cluster (8 guards: 0xB85900/B85920/BB15D2/BB19ED/BB48D0/BB5830/A13FCE/A073E7), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Absorbs TASKS 'Triage the 272 BFBC1 guards'."
 source = "TR0; HK0 report sections 3 and 5; KB TASKS; memory three-repo-plan"
 
 [[task]]
@@ -4636,16 +4636,15 @@ source = "TK1 (2026-11-28) from _rounds/xbm1/track.json; _rounds/xbm6-0/trace.js
 id = "ls4"
 code = "LS4"
 title = "Leaderboards and friends (then unhidden)"
-lane = "bfo"
+lane = "dropped"
 repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific"]
 raised = "2026-11-28"
 parent = "ls0-ls7"
 depends = ["lv3", "xbm4"]
-score = { d = 3, t = 2, h = 2.0 }
-est_h = 0.2
-body = "setLBListPageNr -> requestLBList -> LBListReady -> lbList / lbLocalUserInfo (19 per page) from the local stats; friends empty; the LV3 filter for leaderboards removed Live steps: L-LS4: leaderboard pages of both consoles fill and page Offline proof: host tests on the row schema"
+reason = "User ruling (2026-12-02): leaderboards and friend requests/lists will be removed across all eras."
+body = "Dropped per user ruling (2026-12-02): leaderboards and friend requests/lists will be removed across all eras."
 source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
 [[task]]
@@ -5008,14 +5007,13 @@ source = "TR0; MV0 report ranked list 13"
 id = "mv0-15"
 code = "MV0-15"
 title = "Behaviour tests on battlefield-opfor's Rust host (the C++ test port dropped); the docs condensed"
-lane = "bfo"
+lane = "done"
 repos = ["bfo", "OPFOR"]
 category = "tooling"
 tags = ["re"]
 raised = "2026-11-27"
-score = { d = 2, t = 2, h = 1.5 }
-est_h = 0.2
-body = "The research / notes move is done (DOC1); the C++ tests are left. Size M."
+done = "2026-12-02"
+body = "Completed: DOC1 condensed the research/notes docs; opfor-host now has 139 pure-Rust unit/behavior tests covering persistence, net_guard, controller, console_lists, console_menu_hooks, prompts, era_table, eras/bf1943, and levelfix."
 source = "TR0; MV0 report ranked list 15"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop the C++ test port, keep only behaviour tests on the Rust host" },
@@ -7178,12 +7176,13 @@ decisions = [
 id = "pac-systems-bfo"
 code = "PAC-SYSTEMS-BFO"
 title = "The Pacific War systems' DLL parts carried over to battlefield-opfor's host (DMZ, repair stations, Air Superiority, landing gear, loading, VO)"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "pacific"
 raised = "2026-11-28"
+done = "2026-12-02"
 depends = ["hk2"]
-body = "PAC-SYSTEMS stays done in Project OPFOR; its DLL-side features are rebuilt on battlefield-opfor's host"
+body = "Completed on opfor-host: DMZ/minimap combat-area bypass + Wake ocean minimap + Pacific tips + award/rank stings (eras/pacific.rs), airfield repair stations + landing gear 60m probe + tank horn + LCVP cradle release (eras/bf1943.rs), Air Superiority mode hook (levelfix/ui.rs), MultiKill VO (voprobe.rs), and Air Raid runtime classes (eras/airraid.rs), with unit tests."
 source = "TK0 review page (PAC-SYSTEMS)"
 
 [[task]]
@@ -9705,16 +9704,15 @@ source = "TR0; KB TASKS Queued"
 id = "ui7"
 code = "UI7"
 title = "Console / PC menu variants by input device (extern.opforDevice and its event)"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "menus"
 tags = ["eras"]
 raised = "2026-11-27"
+done = "2026-12-02"
 depends = ["xbm2", "xbm7"]
 aliases = ["UI4-UI7"]
-score = { d = 4, t = 2, h = 2.5 }
-est_h = 0.2
-body = "battlefield-opfor half of the UI family; UI4 = XBM2, UI5 = HUB3 / HUB4, UI6 = HUB1 / HUB2 (duplicates noted, counted once). Shrunk to UI7: UI4 is XBM2, UI5 HUB3-HUB4, UI6 HUB1-HUB2, so each piece of work has one owner"
+body = "Completed in opfor-host: extern.opforDevice ('kbm' / 'xbox' / 'ps3') served from both generic_getter_override and hud_getter_override (console_menu_hooks.rs), with notify_opfor_device_changed emitting opforDeviceChanged on every device switch from prompts::sync_frame()."
 scope = "the user, 2026-11-27: an APT menu viewer and editor (2D UI only) and the in-engine 4-blade hub. **UI0** static RE: the FSCommand callback 0xFA4930 / pointer 0x1BEAAF8, unknown command ids per screen, the HUD and generic extern getters, UIMenuNameTranslation / MenuConfigAsset aliasing, the main-menu bundle lifetime, GotoFrame2 label case, Morph and Button layouts. **UI1** formats: Morph (+ Button) in aptmodel, an aptscan rule for opcodes the PC cannot run and for the FSCommand vocabulary, byte-exact round trips of the BFBC2 Xbox, BF1943 Xbox and BFBC1 Xbox menus and their re-conversion against xenolith's output. **UI2** viewer: display-list evaluator, wgpu renderer, atlas and glyph text, frame scrubber, binding inspector, per-target / per-variant previews (a Menu tool in the editor). **UI3** edit + export: an action / binding IR compiled by graft::Builder, layout edits, per-variant data, recipes (never EA content) -> movie -> bundle -> registration. **UI4** battlefield-opfor: a callback-level FSCommand registry, extern registry, event sender; era_ui moved off the loading screen's 0x753540. **UI5** the in-engine hub (hub main_root, opforEnterMode) and splash, restart hidden first. **UI6** era switch without restart (superset registration, mutable router, era hooks always installed). **UI7** console / PC variants by input device (extern.opforDevice + event). UI0 - UI3 are suite work (after the OR rounds, with the xenolith migration); UI4 - UI7 are in the battlefield-opfor phase. Research report: the coordinator's analysis of 2026-11-27; GM0's findings for these rounds (the era and mode externs, the HUD getter's table, what an era switch reloads and what follows the level): spec engine/gamemodes.md, last section"
 source = "TR0; ROADMAP Queued UI0 - UI7; TK1: XBM-T0 track"
 decisions = [
@@ -10924,15 +10922,14 @@ source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
 id = "ww2b4"
 code = "WW2B4"
 title = "Setup: the Pacific War opt-out UI, presence checks, ledger records for the module and cache writes, uninstall"
-lane = "later"
+lane = "done"
 repos = ["bfo"]
 category = "pacific"
 raised = "2026-11-28"
+done = "2026-12-02"
 parent = "ww2b0"
 depends = ["xm5"]
-score = { d = 3, t = 2, h = 1.5 }
-est_h = 0.2
-body = "Setup: the Pacific War opt-out UI, presence checks (Vietnam DLC, sp_01), ledger records for module and cache writes, uninstall"
+body = "Completed: Setup.exe provides the Pacific War opt-out toggle (--no-bf1943) and UninstallScope::Bf1943, opfor-cli install tracks EraScope::Bf1943 module/cache ledger records, and preflight.rs now runs WW2B4 presence checks for Vietnam DLC (nam_mp_002) and BFBC2 sp_01."
 source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
 
 [[task]]
