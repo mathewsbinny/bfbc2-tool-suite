@@ -1156,7 +1156,13 @@ pub fn finish(
                     }
                     door_links += 1;
                     side_joins.push((first, s));
-                    if feat.doorways {
+                    if feat.doorways
+                        && let (Some(bn), Some(tn)) = (
+                            isl.nearest(a, &[first].into()),
+                            isl.nearest(b, &[s].into()),
+                        )
+                        && isl.island[bn] != isl.island[tn]
+                    {
                         out.links.push(Value::dict([
                             ("kind", Value::Str("door".into())),
                             ("two-way", Value::Bool(true)),
@@ -1164,8 +1170,8 @@ pub fn finish(
                             ("top", Value::floats(&b.map(r3))),
                             ("rise", Value::Float(r2(b[1] - a[1]))),
                             ("length", Value::Float(r2((b[0] - a[0]).hypot(b[2] - a[2])))),
-                            ("bottom_node", isl.node_value(isl.nearest(a, &[first].into()), a)),
-                            ("top_node", isl.node_value(isl.nearest(b, &[s].into()), b)),
+                            ("bottom_node", isl.node_value(Some(bn), a)),
+                            ("top_node", isl.node_value(Some(tn), b)),
                             ("joins_islands", Value::Bool(true)),
                             ("in_graph", Value::Bool(false)),
                             (
@@ -1223,21 +1229,26 @@ pub fn finish(
         }
         if feat.doorways {
             let own = isl.floor(f);
-            out.links.push(Value::dict([
-                ("kind", Value::Str("entry".into())),
-                ("two-way", Value::Bool(true)),
-                ("bottom", Value::floats(&a.map(r3))),
-                ("top", Value::floats(&b.map(r3))),
-                ("rise", Value::Float(r2(b[1] - a[1]))),
-                ("length", Value::Float(r2(d))),
-                ("bottom_node", isl.node_value(isl.nearest(a, &own), a)),
-                ("top_node", isl.node_value(isl.nearest(b, &[isl.main].into()), b)),
-                ("joins_islands", Value::Bool(true)),
-                ("in_graph", Value::Bool(false)),
-                ("refused_by", Value::Str(v.2.clone())),
-                ("by", Value::Str("navkit".into())),
-                ("when", Value::Null),
-            ]));
+            if !own.is_empty()
+                && let (Some(bn), Some(tn)) = (isl.nearest(a, &own), isl.nearest(b, &[isl.main].into()))
+                && isl.island[bn] != isl.island[tn]
+            {
+                out.links.push(Value::dict([
+                    ("kind", Value::Str("entry".into())),
+                    ("two-way", Value::Bool(true)),
+                    ("bottom", Value::floats(&a.map(r3))),
+                    ("top", Value::floats(&b.map(r3))),
+                    ("rise", Value::Float(r2(b[1] - a[1]))),
+                    ("length", Value::Float(r2(d))),
+                    ("bottom_node", isl.node_value(Some(bn), a)),
+                    ("top_node", isl.node_value(Some(tn), b)),
+                    ("joins_islands", Value::Bool(true)),
+                    ("in_graph", Value::Bool(false)),
+                    ("refused_by", Value::Str(v.2.clone())),
+                    ("by", Value::Str("navkit".into())),
+                    ("when", Value::Null),
+                ]));
+            }
         }
     }
     if feat.doorways {
@@ -1263,29 +1274,34 @@ pub fn finish(
         if feat.breaches {
             let o = &objects[di];
             let own = isl.floor(f);
-            out.links.push(Value::dict([
-                ("kind", Value::Str("breach".into())),
-                ("two-way", Value::Bool(true)),
-                ("bottom", Value::floats(&a.map(r3))),
-                ("top", Value::floats(&b.map(r3))),
-                ("rise", Value::Float(r2(b[1] - a[1]))),
-                ("length", Value::Float(r2(d))),
-                ("bottom_node", isl.node_value(isl.nearest(a, &own), a)),
-                ("top_node", isl.node_value(isl.nearest(b, &[isl.main].into()), b)),
-                ("joins_islands", Value::Bool(true)),
-                ("in_graph", Value::Bool(false)),
-                (
-                    "condition",
-                    Value::dict([
-                        ("object", Value::Str(o.name.clone())),
-                        ("index", Value::Int(o.index as i128)),
-                        ("pdt", Value::Str(o.pdt.clone())),
-                        ("event", Value::Str("destroyed".into())),
-                    ]),
-                ),
-                ("by", Value::Str("navkit".into())),
-                ("when", Value::Null),
-            ]));
+            if !own.is_empty()
+                && let (Some(bn), Some(tn)) = (isl.nearest(a, &own), isl.nearest(b, &[isl.main].into()))
+                && isl.island[bn] != isl.island[tn]
+            {
+                out.links.push(Value::dict([
+                    ("kind", Value::Str("breach".into())),
+                    ("two-way", Value::Bool(true)),
+                    ("bottom", Value::floats(&a.map(r3))),
+                    ("top", Value::floats(&b.map(r3))),
+                    ("rise", Value::Float(r2(b[1] - a[1]))),
+                    ("length", Value::Float(r2(d))),
+                    ("bottom_node", isl.node_value(Some(bn), a)),
+                    ("top_node", isl.node_value(Some(tn), b)),
+                    ("joins_islands", Value::Bool(true)),
+                    ("in_graph", Value::Bool(false)),
+                    (
+                        "condition",
+                        Value::dict([
+                            ("object", Value::Str(o.name.clone())),
+                            ("index", Value::Int(o.index as i128)),
+                            ("pdt", Value::Str(o.pdt.clone())),
+                            ("event", Value::Str("destroyed".into())),
+                        ]),
+                    ),
+                    ("by", Value::Str("navkit".into())),
+                    ("when", Value::Null),
+                ]));
+            }
         }
     }
     if feat.breaches {

@@ -27,7 +27,8 @@ use std::path::Path;
 use bc2_formats::kymesh;
 use bc2_navbuild::build::{self, Inputs, Report};
 use bc2_navbuild::graphfile::{self, FileSettings, Layout, SectorGraph, Shadow};
-use bc2_navbuild::stage::{GridInfo, Log, Switches, sector_id};
+use bc2_navbuild::navfeat;
+use bc2_navbuild::stage::{BuildSettings, GridInfo, Log, StageGraph, Switches, sector_id};
 use bc2_navbuild::walk::{self, StageInputs, WalkInputs, WalkSettings};
 use bc2_navbuild::{Level, NavError, Rule};
 use rayon::prelude::*;
@@ -233,10 +234,17 @@ fn detailed_terrain_seeds(
     pts
 }
 
-/// Walked level, grid metadata, and exact `(foot_surface, top_surface)` ladder pairs.
-type WalkedGrid = (Level, GridInfo, Vec<(usize, usize)>);
+/// Walked level, grid metadata, exact `(foot_surface, top_surface)` ladder pairs, and optional `navfeat` survey.
+type WalkedGrid = (Level, GridInfo, Vec<(usize, usize)>, Option<navfeat::StageSurvey>);
+/// Sector inclusion/exclusion scope `(only, skip)` for `navfeat::survey`.
+type SurveyScope<'a> = (Option<&'a BTreeSet<(i64, i64)>>, Option<&'a BTreeSet<(i64, i64)>>);
 
 /// Walk a sample file into [`WalkedGrid`] using `bc2_navbuild::walk::stage`.
+#[expect(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    reason = "forwards walk stage inputs and optional navfeat survey"
+)]
 fn walk_samples(
     inp: &Inputs,
     samples: &Path,
@@ -244,6 +252,8 @@ fn walk_samples(
     extra_seed_pts: &[(f64, f64, f64)],
     pitch: f64,
     ws: &WalkSettings,
+    feat: navfeat::Features,
+    scope: SurveyScope<'_>,
 ) -> Result<WalkedGrid, NavError> {
     let si = StageInputs {
         samples: samples.to_path_buf(),
@@ -294,8 +304,8 @@ fn walk_samples(
         ladders: inp.ladders.clone().unwrap_or_default(),
         anchors,
         objective_points: inp.area_orders.clone().unwrap_or_default(),
-        ladder_all_ground: false,
-        capture: false,
+        ladder_all_ground: feat.ladder_all_ground && feat.ladder_side(),
+        capture: feat.surveys(),
     };
     let (s, _, walked) = walk::stage(&si, wi, ws)?;
     let terrain: Vec<bool> = match &s.hit {
@@ -309,15 +319,57 @@ fn walk_samples(
         min_z: s.min_z,
         pitch: s.pitch,
     };
-    let ladder_pairs: Vec<(usize, usize)> = walked
-        .ladder_pairs
-        .iter()
-        .filter_map(|&(f, t)| Some((f?, t?)))
-        .filter(|&(f, t)| f != t)
-        .collect();
+    let ends: Vec<(usize, usize, usize)> = if walked.ladder_options.is_empty() {
+        walked
+            .ladder_pairs
+            .iter()
+            .enumerate()
+            .filter_map(|(li, &(f, t))| Some((li, f?, t?)))
+            .filter(|&(_, f, t)| f != t)
+            .collect()
+    } else {
+        walked
+            .ladder_options
+            .iter()
+            .enumerate()
+            .flat_map(|(li, (feet, tops))| {
+                feet.iter()
+                    .flat_map(move |&f| tops.iter().map(move |&t| (li, f, t)))
+                    .filter(|&(_, f, t)| f != t)
+            })
+            .collect()
+    };
+    let ladder_pairs: Vec<(usize, usize)> = if feat.ladder_edges() {
+        ends.iter().map(|&(_, f, t)| (f, t)).collect()
+    } else {
+        Vec::new()
+    };
+    let reasons = walked.reasons.clone();
+    let before_roof = walked.before_roof.clone();
+    let ok = walked.level.keep().to_vec();
     let link_step = if pitch <= 0.3 { 0.3 } else { 0.6 };
     let level = walked.level.with_keep_terrain(walked.keep, terrain, pitch, link_step)?;
-    Ok((level, grid, ladder_pairs))
+    let survey = if feat.surveys()
+        && let (Some(reasons), Some(before_roof)) = (reasons, before_roof)
+    {
+        Some(navfeat::survey(&navfeat::SurveyIn {
+            level: &level,
+            ok: &ok,
+            reasons: &reasons,
+            before_roof: &before_roof,
+            grid,
+            ladders: inp.ladders.as_deref().unwrap_or(&[]),
+            ladder_ends: &ends,
+            objects: inp.objects.as_deref().unwrap_or(&[]),
+            only: scope.0,
+            skip: scope.1,
+            off: (inp.xoff, inp.zoff),
+            detailed: pitch <= 0.3,
+        }))
+    } else {
+        None
+    };
+    Ok((level, grid, ladder_pairs, survey))
 }
 
 /// Build a complete vehicle `pathdata.hpd` byte buffer natively from a ready 1 m vehicle walkability grid
@@ -496,24 +548,60 @@ pub fn build_vehicle_hpd(
 /// fall back to the legacy `bc2_navbuild::build::build` pipeline.
 pub fn install_as_default() {
     bc2_navbuild::inputs::set_default_builder(|inp, out, run, log| {
-        build_level(inp, out, &KynapseConfig::infantry(false), run.clock, log)
+        build_level_with_features(inp, out, &KynapseConfig::infantry(false), run.clock, run.features, log)
     });
 }
 
 /// End-to-end native Kynapse `CMapBuilder` (`0x011460F0`) + walkable `Linker` (`0x010D6xxx`) build from `Inputs`,
-/// writing a complete `.hpd` file to `out`.
+/// writing a complete `.hpd` file to `out` (with default `navfeat::Features`).
 ///
 /// # Errors
 /// Returns [`NavError`] if inputs are invalid, a stage refuses, or writing `out` fails.
-#[expect(
-    clippy::too_many_lines,
-    reason = "native 4-stage CMapBuilder + detailed merge + walkable Linker + .hpd write"
-)]
 pub fn build_level(
     inp: &Inputs,
     out: &Path,
     cfg: &KynapseConfig,
     clock: (u32, u32),
+    log: &mut dyn Log,
+) -> Result<Report, NavError> {
+    build_level_with_features(inp, out, cfg, clock, navfeat::Features::default(), log)
+}
+
+/// Nearest kept surface index `(k, gi, gj)` for a route node position `pos` (accounting for `+EntityHeight/2`).
+fn nearest_node_surface(level: &Level, grid: &GridInfo, pos: [f64; 3], y_off: f64) -> (usize, i64, i64) {
+    let gi = ((pos[0] - grid.min_x) / grid.pitch).round() as i64;
+    let gj = ((pos[2] - grid.min_z) / grid.pitch).round() as i64;
+    let target_y = pos[1] - y_off;
+    let mut best: Option<(usize, i64, i64, f64)> = None;
+    for di in -1..=1 {
+        for dj in -1..=1 {
+            for k in level.surfaces(gi + di, gj + dj) {
+                let dy = (level.y(k) - target_y).abs();
+                let score = dy + (di.abs() + dj.abs()) as f64 * 0.25;
+                if dy <= 1.5 && best.is_none_or(|(_, _, _, bs)| score < bs) {
+                    best = Some((k, gi + di, gj + dj, score));
+                }
+            }
+        }
+    }
+    best.map_or((usize::MAX, gi, gj), |(k, x, z, _)| (k, x, z))
+}
+
+/// End-to-end native Kynapse `CMapBuilder` (`0x011460F0`) + walkable `Linker` (`0x010D6xxx`) + optional OPFOR
+/// `navfeat` (`doors`, `entries`, `breaches`, `ladders`, `report`) build from `Inputs`, writing `.hpd` to `out`.
+///
+/// # Errors
+/// Returns [`NavError`] if inputs are invalid, a stage refuses, or writing `out` fails.
+#[expect(
+    clippy::too_many_lines,
+    reason = "native 4-stage CMapBuilder + detailed merge + walkable Linker + navfeat + .hpd write"
+)]
+pub fn build_level_with_features(
+    inp: &Inputs,
+    out: &Path,
+    cfg: &KynapseConfig,
+    clock: (u32, u32),
+    feat: navfeat::Features,
     log: &mut dyn Log,
 ) -> Result<Report, NavError> {
     if log.cancelled() {
@@ -535,17 +623,31 @@ pub fn build_level(
         cfg.entity_height, cfg.dist_edge_max, cfg.over_simplify, cfg.linker_stitch
     ));
 
+    let det_xy: BTreeSet<(i64, i64)> = inp
+        .detailed
+        .as_ref()
+        .map_or_default(|d| d.sectors.iter().copied().collect());
+    let normal_skip = (!det_xy.is_empty()).then_some(&det_xy);
+
     // Normal-pitch (0.8 m) walk + Stages 1–4.
-    let (level_n, grid_n, ladders_n) = walk_samples(inp, &inp.samples, inp.high.as_deref(), &[], 0.8, &ws)?;
+    let (level_n, grid_n, ladders_n, survey_n) = walk_samples(
+        inp,
+        &inp.samples,
+        inp.high.as_deref(),
+        &[],
+        0.8,
+        &ws,
+        feat,
+        (None, normal_skip),
+    )?;
+    if let Some(sv) = survey_n {
+        report.surveys.push(sv);
+    }
     let all_secs = active_sectors(&level_n, &grid_n, inp.xoff, inp.zoff, cfg.sector_size);
     let min_sector = (
         all_secs.iter().map(|&(sx, _)| sx).min().unwrap_or(0),
         all_secs.iter().map(|&(_, sy)| sy).min().unwrap_or(0),
     );
-    let det_xy: BTreeSet<(i64, i64)> = inp
-        .detailed
-        .as_ref()
-        .map_or_default(|d| d.sectors.iter().copied().collect());
 
     let normal_secs: Vec<(i64, i64)> = all_secs.iter().copied().filter(|xy| !det_xy.contains(xy)).collect();
     let det_secs: Vec<(i64, i64)> = all_secs.iter().copied().filter(|xy| det_xy.contains(xy)).collect();
@@ -581,7 +683,19 @@ pub fn build_level(
             det_secs.len(),
             det_seeds.len()
         ));
-        let (level_d, grid_d, ladders_d) = walk_samples(inp, &det.samples, det.high.as_deref(), &det_seeds, 0.2, &ws)?;
+        let (level_d, grid_d, ladders_d, survey_d) = walk_samples(
+            inp,
+            &det.samples,
+            det.high.as_deref(),
+            &det_seeds,
+            0.2,
+            &ws,
+            feat,
+            (Some(&det_xy), None),
+        )?;
+        if let Some(sv) = survey_d {
+            report.surveys.push(sv);
+        }
         let (det_maps, det_rggs) = run_resolution_pass(
             &level_d,
             &grid_d,
@@ -623,7 +737,7 @@ pub fn build_level(
             smaps.extend(fb_maps);
             rggs.extend(fb_rggs);
         }
-        det_walked = Some((level_d, grid_d, ladders_d));
+        det_walked = Some((level_d, grid_d, ladders_d, None));
     }
 
     // Sort merged sectors deterministically by `sid`.
@@ -674,7 +788,7 @@ pub fn build_level(
             false,
             &mut terrain_ids,
         );
-        if let Some((level_d, grid_d, ladders_d)) = &det_walked {
+        if let Some((level_d, grid_d, ladders_d, _)) = &det_walked {
             linked += rgg::link_ladder_surfaces(
                 &mut graphs,
                 &smaps,
@@ -686,6 +800,7 @@ pub fn build_level(
                 &mut terrain_ids,
             );
         }
+        report.stats.ladders_linked = linked;
         log.line(&format!("k-navbuild ladders: {linked} of {} linked", ladders.len()));
     }
 
@@ -694,7 +809,7 @@ pub fn build_level(
         // Stitch detailed<->detailed on 0.2 m first, then normal/mixed seams on 0.8 m, then a short (<= 6 m)
         // disconnected-component fallback on 0.8 m for any remaining detailed<->detailed seam gap.
         let mut stitched = 0usize;
-        if let Some((level_d, grid_d, _)) = &det_walked {
+        if let Some((level_d, grid_d, _, _)) = &det_walked {
             stitched += rgg::linker_stitch_overlap_filtered(
                 &mut graphs,
                 &is_detailed,
@@ -823,6 +938,56 @@ pub fn build_level(
     report.nodes = w.nodes;
     report.edges = w.edges;
     report.bytes = w.data.len();
+
+    if feat.surveys() && !report.surveys.is_empty() {
+        let y_off = 0.5 * cfg.entity_height;
+        let stage_graphs: Vec<StageGraph> = graphs
+            .iter()
+            .zip(&smaps)
+            .map(|(g, sm)| {
+                let is_det = sm.pitch <= 0.3;
+                let (lvl, grd) = match (is_det, &det_walked) {
+                    (true, Some((ld, gd, _, _))) => (ld, gd),
+                    _ => (&level_n, &grid_n),
+                };
+                let origin = g.origin.unwrap_or(sm.origin_world);
+                let nodes = g
+                    .nodes
+                    .iter()
+                    .map(|n| {
+                        let (k, gi, gj) = nearest_node_surface(lvl, grd, n.pos, y_off);
+                        (n.id, (n.pos[0], n.pos[1], n.pos[2]), k, gi, gj)
+                    })
+                    .collect();
+                let pairs = g
+                    .pairs
+                    .iter()
+                    .filter_map(|&(a, b)| {
+                        let na = g.nodes.get(a)?;
+                        let nb = g.nodes.get(b)?;
+                        let d = ((na.pos[0] - nb.pos[0]).powi(2)
+                            + (na.pos[1] - nb.pos[1]).powi(2)
+                            + (na.pos[2] - nb.pos[2]).powi(2))
+                        .sqrt();
+                        Some((a, b, d))
+                    })
+                    .collect();
+                StageGraph {
+                    sid: g.sid,
+                    bounds: g.bounds,
+                    mesh: sm.mesh.clone(),
+                    nodes,
+                    pairs,
+                    origin,
+                }
+            })
+            .collect();
+        let bcfg = BuildSettings {
+            features: feat,
+            ..BuildSettings::default()
+        };
+        build::features(inp, &bcfg, &stage_graphs, &w.data, &mut report, log);
+    }
 
     if let Some(parent) = out.parent()
         && !parent.as_os_str().is_empty()

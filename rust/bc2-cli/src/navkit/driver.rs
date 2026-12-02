@@ -533,7 +533,11 @@ Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), 
     }
     // round NAV-FEAT: OPFOR's optional features (`off` - the DICE-parity build - unless asked for)
     let features = match opt("--features") {
-        None => bc2_navbuild::navfeat::Features::default(),
+        None => bc2_navbuild::navfeat::Features {
+            doorways: true,
+            breaches: true,
+            ..bc2_navbuild::navfeat::Features::default()
+        },
         Some(v) => bc2_navbuild::navfeat::Features::from_name(v).ok_or_else(|| {
             navkit_error(format!(
                 "--features {}: off, report, opfor, or a list of ladders=off|side|graph, all-ground, doors, \

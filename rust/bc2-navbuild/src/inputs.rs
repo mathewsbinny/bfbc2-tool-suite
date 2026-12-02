@@ -1410,7 +1410,7 @@ pub fn run_build(inp: &Inputs, path: &str, run: Run, out: &mut dyn Out, kept: Op
         kept,
         err: None,
     };
-    let use_default = !run.features.surveys() && std::env::var_os("BFBC2_LEGACY_NAVBUILD").is_none();
+    let use_default = std::env::var_os("BFBC2_LEGACY_NAVBUILD").is_none();
     let got = if use_default && let Some(builder) = DEFAULT_BUILDER.get() {
         builder(inp, Path::new(path), run, &mut lg)
     } else {
