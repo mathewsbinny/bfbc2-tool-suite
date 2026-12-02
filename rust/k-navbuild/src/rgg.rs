@@ -135,7 +135,7 @@ fn nearest_surface_at(level: &Level, grid: &GridInfo, pos: [f64; 3], y_offset: f
     best.map(|(i, j, k, _)| (i, j, k))
 }
 
-/// Straight-line walkability check under `Rule::Slope` (with optional `EdgeRadius` midpoint clearance).
+/// Straight-line walkability check under `rule` (with optional `EdgeRadius` midpoint clearance).
 fn edge_walkable(
     level: &Level,
     a: (i64, i64, usize),
@@ -143,9 +143,10 @@ fn edge_walkable(
     _dist: f64,
     empty_blocked: &HashSet<(usize, usize)>,
     check_radius: bool,
+    rule: Rule,
 ) -> bool {
-    let slope_ok = level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, Rule::Slope)
-        && level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, Rule::Slope);
+    let slope_ok = level.line_walkable(a.2, (a.0, a.1), (b.0, b.1), 0, 0, b.2, empty_blocked, rule)
+        && level.line_walkable(b.2, (b.0, b.1), (a.0, a.1), 0, 0, a.2, empty_blocked, rule);
     if !slope_ok {
         return false;
     }
@@ -159,8 +160,8 @@ fn edge_walkable(
         if (px != 0 || pz != 0)
             && let Some(km) = level.surfaces(mi, mj).next()
         {
-            let clear_pos = level.neighbour(km, mi, mj, px, pz, None, Rule::Slope).is_some();
-            let clear_neg = level.neighbour(km, mi, mj, -px, -pz, None, Rule::Slope).is_some();
+            let clear_pos = level.neighbour(km, mi, mj, px, pz, None, rule).is_some();
+            let clear_neg = level.neighbour(km, mi, mj, -px, -pz, None, rule).is_some();
             if !clear_pos && !clear_neg {
                 return false;
             }
@@ -194,6 +195,7 @@ pub fn build_sector_graph(
     let (gi0, gj0) = smap.origin_grid;
     let (ox, oz) = smap.origin_world;
     let y_off = 0.5 * cfg.entity_height;
+    let walk_rule = if grid.pitch >= 0.95 { Rule::Terrain } else { Rule::Slope };
 
     let mut nodes: Vec<RouteNode> = Vec::new();
     let mut node_cells: Vec<(i64, i64, usize)> = Vec::new();
@@ -255,7 +257,8 @@ pub fn build_sector_graph(
     //    0.8 m <-> 0.2 m seams — emit the exact same global bit-31 node ID at identical world coordinates.
     let mut bfs_seeds: VecDeque<(i64, i64, usize)> = VecDeque::new();
     let side_cells = (cfg.sector_size / grid.pitch).round_ties_even() as i64;
-    let seam_stride = (4.0 / grid.pitch).round_ties_even().max(1.0) as i64;
+    let seam_spacing_m = if grid.pitch >= 0.95 { 10.0 } else { 4.0 };
+    let seam_stride = (seam_spacing_m / grid.pitch).round_ties_even().max(1.0) as i64;
     let mut seed_seam_col = |lx: i64, lz: i64| {
         let gi = gi0 + lx;
         let gj = gj0 + lz;
@@ -286,14 +289,52 @@ pub fn build_sector_graph(
             bfs_seeds.push_back((gi, gj, k));
         }
     };
-    let mut t = 0;
-    while t <= side_cells {
-        seed_seam_col(0, t);
-        seed_seam_col(side_cells, t);
-        seed_seam_col(t, 0);
-        seed_seam_col(t, side_cells);
-        t += seam_stride;
-    }
+    let mut seed_seam_edge = |fixed_x: Option<i64>, fixed_z: Option<i64>| {
+        let mut run_start: Option<i64> = None;
+        let flush_run = |t0: i64, t1: i64, seed_col: &mut dyn FnMut(i64, i64)| {
+            let mut seeded_any = false;
+            let mut t = ((t0 + seam_stride - 1) / seam_stride) * seam_stride;
+            while t <= t1 {
+                if let Some(fx) = fixed_x {
+                    seed_col(fx, t);
+                } else if let Some(fz) = fixed_z {
+                    seed_col(t, fz);
+                }
+                seeded_any = true;
+                t += seam_stride;
+            }
+            if !seeded_any {
+                let mid = i64::midpoint(t0, t1);
+                if let Some(fx) = fixed_x {
+                    seed_col(fx, mid);
+                } else if let Some(fz) = fixed_z {
+                    seed_col(mid, fz);
+                }
+            }
+        };
+        for t in 0..=side_cells {
+            let (lx, lz) = if let Some(fx) = fixed_x {
+                (fx, t)
+            } else {
+                (t, fixed_z.unwrap_or(0))
+            };
+            let has_surf = level.surfaces(gi0 + lx, gj0 + lz).next().is_some();
+            if has_surf {
+                if run_start.is_none() {
+                    run_start = Some(t);
+                }
+            } else if let Some(t0) = run_start.take() {
+                flush_run(t0, t - 1, &mut seed_seam_col);
+            }
+        }
+        if let Some(t0) = run_start {
+            flush_run(t0, side_cells, &mut seed_seam_col);
+        }
+    };
+    seed_seam_edge(Some(0), None);
+    seed_seam_edge(Some(side_cells), None);
+    seed_seam_edge(None, Some(0));
+    seed_seam_edge(None, Some(side_cells));
 
     // 1a. Additional border portal midpoint seeds (spaced >= 1.0 m) for narrow doorways between 4.0 m marks.
     for bs in &smap.border_seeds {
@@ -443,10 +484,11 @@ pub fn build_sector_graph(
                 continue;
             }
             let yk = level.y(k);
+            let max_prop_dy = (prop_step * 0.6).max(2.0);
             let mut best_nk: Option<(usize, f64)> = None;
             for nk in level.surfaces(ngi, ngj) {
                 let dy = (level.y(nk) - yk).abs();
-                if dy <= 2.0 && best_nk.is_none_or(|(_, bd)| dy < bd) {
+                if dy <= max_prop_dy && best_nk.is_none_or(|(_, bd)| dy < bd) {
                     best_nk = Some((nk, dy));
                 }
             }
@@ -461,7 +503,7 @@ pub fn build_sector_graph(
             if !visited_prop.insert(bucket_key) {
                 continue;
             }
-            if !level.line_walkable(k, (gi, gj), (ngi, ngj), 0, 0, nk, blocked, Rule::Slope) {
+            if !level.line_walkable(k, (gi, gj), (ngi, ngj), 0, 0, nk, blocked, walk_rule) {
                 continue;
             }
             let pos = [
@@ -557,7 +599,7 @@ pub fn build_sector_graph(
                     let Some(&cb) = node_cells.get(b) else {
                         continue;
                     };
-                    if edge_walkable(level, ca, cb, d, blocked, false) {
+                    if edge_walkable(level, ca, cb, d, blocked, false, walk_rule) {
                         cand_edges.push((d, a, b));
                     }
                 }
@@ -705,6 +747,7 @@ pub fn build_sector_graph(
                                 d_mw,
                                 blocked,
                                 state < 2 && check_radius,
+                                walk_rule,
                             )
                         {
                             keep_nbs.push(w);
@@ -719,7 +762,7 @@ pub fn build_sector_graph(
                                     let d_alt = dist3(nw.pos, nalt.pos);
                                     if d_alt > 1e-3
                                         && d_alt <= max_d
-                                        && edge_walkable(level, cw, calt, d_alt, blocked, false)
+                                        && edge_walkable(level, cw, calt, d_alt, blocked, false, walk_rule)
                                     {
                                         found_alt = Some(alt);
                                         break;
@@ -990,6 +1033,7 @@ fn bridge_walkable_components(
     let (gi0, gj0) = smap.origin_grid;
     let y_off = 0.5 * cfg.entity_height;
     let blocked = &smap.blocked;
+    let walk_rule = if grid.pitch >= 0.95 { Rule::Terrain } else { Rule::Slope };
 
     // Index every walkable surface in this sector's areas (plus node surfaces).
     let mut surf_grid: BTreeMap<usize, (i64, i64)> = BTreeMap::new();
@@ -1045,7 +1089,7 @@ fn bridge_walkable_components(
                     continue;
                 };
                 for &(dx, dz) in &dirs8 {
-                    let Some(nk) = level.neighbour(k, gi, gj, dx, dz, None, Rule::Slope) else {
+                    let Some(nk) = level.neighbour(k, gi, gj, dx, dz, None, walk_rule) else {
                         continue;
                     };
                     if blocked.contains(&(k, nk)) || !surf_grid.contains_key(&nk) || prev.contains_key(&nk) {
@@ -1115,7 +1159,7 @@ fn bridge_walkable_components(
                     ];
                     let d = dist3(cpos, tpos);
                     if d <= cfg.dist_edge_max
-                        && edge_walkable(level, (cgi, cgj, ck), (tgi, tgj, tk), d, blocked, false)
+                        && edge_walkable(level, (cgi, cgj, ck), (tgi, tgj, tk), d, blocked, false, walk_rule)
                     {
                         best_next = cand_idx;
                         break;
@@ -1555,8 +1599,9 @@ pub fn linker_stitch_overlap_filtered(
         ) else {
             continue;
         };
-        if !level.line_walkable(ka, (gia, gja), (gib, gjb), 0, 0, kb, &empty_blocked, Rule::Slope)
-            || !level.line_walkable(kb, (gib, gjb), (gia, gja), 0, 0, ka, &empty_blocked, Rule::Slope)
+        let walk_rule = if grid.pitch >= 0.95 { Rule::Terrain } else { Rule::Slope };
+        if !level.line_walkable(ka, (gia, gja), (gib, gjb), 0, 0, kb, &empty_blocked, walk_rule)
+            || !level.line_walkable(kb, (gib, gjb), (gia, gja), 0, 0, ka, &empty_blocked, walk_rule)
         {
             continue;
         }

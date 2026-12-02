@@ -295,26 +295,29 @@ pub fn build_sector_mesh(
                     let nz = z + dz;
                     if let Some(&nk_same) = area_col_surf.get(&(nx, nz)) {
                         // Interior side: if `Rule::Slope` rejects the step, emit a `D` detail line (`0x011B1F70`).
-                        let dy = level.y(nk_same) - y_raw;
-                        if level.neighbour(k, gi0 + x, gj0 + z, dx, dz, None, Rule::Slope) != Some(nk_same)
-                            && dy.abs() >= 0.15
-                        {
-                            d_segs.push((
-                                half_to_world(u, corner_y(u, y), grid, gi0, gj0),
-                                half_to_world(v, corner_y(v, y), grid, gi0, gj0),
-                            ));
-                            if dy.abs() >= 0.28 {
-                                blocked.insert((k, nk_same));
-                                blocked.insert((nk_same, k));
+                        // Vehicle navmeshes (`pitch >= 0.95`) use `detail_features = false, detail_blocks_edges = false`.
+                        if grid.pitch < 0.95 {
+                            let dy = level.y(nk_same) - y_raw;
+                            if level.neighbour(k, gi0 + x, gj0 + z, dx, dz, None, Rule::Slope) != Some(nk_same)
+                                && dy.abs() >= 0.15
+                            {
+                                d_segs.push((
+                                    half_to_world(u, corner_y(u, y), grid, gi0, gj0),
+                                    half_to_world(v, corner_y(v, y), grid, gi0, gj0),
+                                ));
+                                if dy.abs() >= 0.28 {
+                                    blocked.insert((k, nk_same));
+                                    blocked.insert((nk_same, k));
+                                }
                             }
-                        }
-                        // Track steepest interior step for `F` detail cells (`0x011B14C0`): normal-pitch sectors only
-                        // (matching DICE's `detail_in_detailed = false`), non-terrain real stair/step drops (0.25..0.65 m).
-                        if grid.pitch > 0.4 && !level.terrain(k) && dy.abs() >= 0.25 && dy.abs() <= 0.65 {
-                            let mag = dy.abs();
-                            if steep_dir.is_none_or(|(_, _, best)| mag > best) {
-                                let sign = if dy < 0.0 { 1.0 } else { -1.0 };
-                                steep_dir = Some((dx as f64 * sign, dz as f64 * sign, mag));
+                            // Track steepest interior step for `F` detail cells (`0x011B14C0`): normal-pitch sectors only
+                            // (matching DICE's `detail_in_detailed = false`), non-terrain real stair/step drops (0.25..0.65 m).
+                            if grid.pitch > 0.4 && !level.terrain(k) && dy.abs() >= 0.25 && dy.abs() <= 0.65 {
+                                let mag = dy.abs();
+                                if steep_dir.is_none_or(|(_, _, best)| mag > best) {
+                                    let sign = if dy < 0.0 { 1.0 } else { -1.0 };
+                                    steep_dir = Some((dx as f64 * sign, dz as f64 * sign, mag));
+                                }
                             }
                         }
                         continue;
@@ -578,12 +581,19 @@ pub fn build_sector_mesh(
                     });
                 }
             }
+            let mesh_resolution = if grid.pitch >= 0.95 {
+                0.02f32
+            } else if grid.pitch <= 0.3 {
+                0.05f32
+            } else {
+                0.025f32
+            };
             let mesh = Mesh {
                 version: 6,
                 flags: 0,
                 loaded: 0,
                 sector_id: sid,
-                resolution: grid.pitch as f32,
+                resolution: mesh_resolution,
                 pitch: grid.pitch as f32,
                 rect: [
                     origin_world.0 as f32,

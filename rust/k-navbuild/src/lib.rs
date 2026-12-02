@@ -98,8 +98,12 @@ fn run_resolution_pass(
     let side = (cfg.sector_size / grid.pitch).round_ties_even() as i64;
     let detailed = grid.pitch <= 0.3;
     let tiles_per_axis = if detailed { 6 } else { 3 };
-    let tile_cells = ((if detailed { 20.0 } else { 40.0 }) / grid.pitch).round_ties_even() as i64;
-    // Match Kynapse/DICE sector overlap window `(-1, side + 2)` (`-1..127` at 0.8 m, `-1..502` at 0.2 m).
+    let tile_cells = if grid.pitch >= 0.95 {
+        50
+    } else {
+        ((if detailed { 20.0 } else { 40.0 }) / grid.pitch).round_ties_even() as i64
+    };
+    // Match Kynapse/DICE sector overlap window `(-1, side + 2)` (`-1..127` at 0.8 m, `-1..502` at 0.2 m, `-1..102` at 1.0 m).
     let window = (-1, side + 2);
 
     // Stages 1 -> 2 -> 3 in parallel across sectors (with Kynapse's non-edge tile origin shift `(-1, -1)`).
@@ -314,6 +318,177 @@ fn walk_samples(
     let link_step = if pitch <= 0.3 { 0.3 } else { 0.6 };
     let level = walked.level.with_keep_terrain(walked.keep, terrain, pitch, link_step)?;
     Ok((level, grid, ladder_pairs))
+}
+
+/// Build a complete vehicle `pathdata.hpd` byte buffer natively from a ready 1 m vehicle walkability grid
+/// (`bc2_navbuild::vehicle::vehicle_grid` + `flood_per_sector`) using Kynapse Stages 1–4 and walkable `Linker`.
+///
+/// # Errors
+/// Returns [`NavError`] if grid construction or `.hpd` serialization fails.
+#[expect(
+    clippy::too_many_lines,
+    reason = "self-contained native Kynapse vehicle CMapBuilder + Linker + .hpd serializer"
+)]
+pub fn build_vehicle_hpd(
+    s1: &walk::Samples,
+    keep: Vec<bool>,
+    xoff: i64,
+    zoff: i64,
+    cfg: &KynapseConfig,
+    clock: (u32, u32),
+    log: &mut dyn Log,
+) -> Result<(Vec<u8>, Report), NavError> {
+    if log.cancelled() {
+        return Err(NavError::Cancelled);
+    }
+    let vcfg = bc2_navbuild::vehicle::vehicle_settings(Some(true));
+    let (gx, gz) = bc2_navbuild::vehicle::gradients_f32(s1);
+    let terrain: Vec<bool> = match &s1.hit {
+        Some(h) if !h.is_empty() => h.iter().map(|w| w[0] == 0x0145_4D14).collect(),
+        _ => vec![true; s1.y.len()],
+    };
+    let grid = GridInfo {
+        nx: s1.nx,
+        nz: s1.nz,
+        min_x: s1.min_x,
+        min_z: s1.min_z,
+        pitch: s1.pitch,
+    };
+    let ground = build::grid_ground(
+        grid,
+        s1.start.to_vec(),
+        s1.y.to_vec(),
+        keep,
+        bc2_navbuild::Floats::F32(gx),
+        bc2_navbuild::Floats::F32(gz),
+        vec![false; s1.y.len()],
+        terrain,
+        cfg.step_max,
+        &vcfg,
+    )?;
+    let level = &ground.level;
+    let secs = active_sectors(level, &grid, xoff, zoff, cfg.sector_size);
+    let min_sector = (
+        secs.iter().map(|&(sx, _)| sx).min().unwrap_or(0),
+        secs.iter().map(|&(_, sy)| sy).min().unwrap_or(0),
+    );
+    log.line(&format!(
+        "k-navbuild vehicle (native 0x011460F0): {} sector(s), pitch={}, radius={}, DistEdgeMax={}",
+        secs.len(),
+        grid.pitch,
+        cfg.edge_radius,
+        cfg.dist_edge_max
+    ));
+    let (smaps, rggs) = run_resolution_pass(level, &grid, &secs, min_sector, xoff, zoff, cfg, &[], &[], 1);
+
+    let mut order: Vec<usize> = (0..smaps.len()).collect();
+    order.sort_by_key(|&i| smaps.get(i).map_or(0, |s| s.sid));
+    let mut smaps: Vec<SectorMaps> = order.iter().filter_map(|&i| smaps.get(i).cloned()).collect();
+    let mut graphs: Vec<SectorGraph> = order.iter().filter_map(|&i| rggs.get(i).map(|r| r.graph.clone())).collect();
+
+    wire_merged_mesh_links(&mut smaps);
+
+    if cfg.linker_stitch {
+        let is_detailed = vec![false; graphs.len()];
+        let stitched = rgg::linker_stitch_overlap_filtered(
+            &mut graphs,
+            &is_detailed,
+            Some(false),
+            level,
+            &grid,
+            cfg,
+            cfg.dist_edge_max,
+            25.0,
+        );
+        log.line(&format!(
+            "k-navbuild vehicle linker: {stitched} walkable cross-sector edges stitched"
+        ));
+    }
+
+    // Clamp unowned shared border nodes into their first containing sector; strip single-sector bit-31 IDs.
+    let square_of = |p: [f64; 3]| -> (i64, i64) {
+        (
+            (p[0] / cfg.sector_size).floor() as i64,
+            (p[2] / cfg.sector_size).floor() as i64,
+        )
+    };
+    let mut id_counts: BTreeMap<u32, usize> = BTreeMap::new();
+    let mut first_origin: BTreeMap<u32, (f64, f64)> = BTreeMap::new();
+    let mut has_owner: HashSet<u32> = HashSet::new();
+    let mut used_ids: HashSet<u32> = HashSet::new();
+    for g in &graphs {
+        let sec_sq = g
+            .origin
+            .map(|(ox, oz)| square_of([ox + 0.5 * cfg.sector_size, 0.0, oz + 0.5 * cfg.sector_size]));
+        for n in &g.nodes {
+            used_ids.insert(n.id & 0x7FFF_FFFF);
+            if n.id & 0x8000_0000 != 0 {
+                *id_counts.entry(n.id).or_insert(0) += 1;
+                if let Some(orig) = g.origin {
+                    first_origin.entry(n.id).or_insert(orig);
+                }
+                if sec_sq == Some(square_of(n.pos)) {
+                    has_owner.insert(n.id);
+                }
+            }
+        }
+    }
+    let mut next_free: u32 = 1_500_000_000;
+    for g in &mut graphs {
+        for n in &mut g.nodes {
+            if n.id & 0x8000_0000 == 0 {
+                continue;
+            }
+            if id_counts.get(&n.id).copied().unwrap_or(0) <= 1 {
+                let mut new_id = n.id & 0x7FFF_FFFF;
+                if new_id == 0 || used_ids.contains(&new_id) {
+                    while used_ids.contains(&next_free) {
+                        next_free = next_free.wrapping_add(1).max(1);
+                    }
+                    new_id = next_free;
+                    next_free = next_free.wrapping_add(1).max(1);
+                }
+                used_ids.insert(new_id);
+                n.id = new_id;
+            } else if !has_owner.contains(&n.id)
+                && let Some(&(ox, oz)) = first_origin.get(&n.id)
+            {
+                n.pos[0] = n.pos[0].clamp(ox + 1e-3, ox + cfg.sector_size - 1e-3);
+                n.pos[2] = n.pos[2].clamp(oz + 1e-3, oz + cfg.sector_size - 1e-3);
+            }
+        }
+    }
+
+    let meshes: Vec<Vec<u8>> = smaps
+        .par_iter()
+        .map(|s| kymesh::write(&s.mesh).map_err(|e| NavError::Shape(format!("sector {:04x} mesh: {e:?}", s.sid))))
+        .collect::<Result<Vec<_>, _>>()?;
+
+    let sw = Switches::default();
+    let fs = FileSettings {
+        shadow: None,
+        orders: None,
+        layout: Layout {
+            sort_by_id: true,
+            border_owner: true,
+            dist_edge_max: cfg.dist_edge_max,
+            owner_edges: true,
+            node_bounds: true,
+            round_edge_costs: false,
+        },
+        header: sw.header,
+        date: clock.0,
+        clock: clock.1,
+    };
+    let w = graphfile::write_file(&graphs, &meshes, &fs).map_err(|e| NavError::Shape(e.to_string()))?;
+    let report = Report {
+        sectors: graphs.len(),
+        nodes: w.nodes,
+        edges: w.edges,
+        bytes: w.data.len(),
+        ..Report::default()
+    };
+    Ok((w.data, report))
 }
 
 /// Register `k-navbuild` as the default infantry navmesh builder for `bc2_navbuild::inputs::run_build`
