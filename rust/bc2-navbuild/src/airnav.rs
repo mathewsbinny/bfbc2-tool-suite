@@ -6,9 +6,13 @@
 //! - Checked carrier/runway take-off lanes (`75..150 m`, `start <= 16 m` ahead, climb-out `JUMP 300 m`)
 //! - Parachute drop points and repair-pad approach (`DROP 400 m`) landing targets.
 
+use std::fmt::Write as _;
+
 use serde::{Deserialize, Serialize};
 
 use crate::seanav::{TRAVERSAL_V3_FORMAT, TRAVERSAL_V3_VERSION};
+use crate::vehicle::VehicleSpawn;
+use crate::walk::{Normals, Samples};
 
 /// Air-world builder settings (`WW2-BOT0` / `airnav1943` defaults).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -79,6 +83,464 @@ impl AltitudeGrid {
         let iz = iz.clamp(0, (self.nz - 1) as isize) as usize;
         self.y.get(iz * self.nx + ix).copied().unwrap_or(0.0)
     }
+
+    /// Maximum obstacle floor height sampled along the horizontal segment from `p0` to `p1`.
+    #[must_use]
+    pub fn max_along_segment(&self, p0: [f64; 3], p1: [f64; 3], steps: usize) -> f64 {
+        let n = steps.max(1);
+        let mut best = f64::NEG_INFINITY;
+        for i in 0..=n {
+            let t = i as f64 / n as f64;
+            let x = p0[0] + (p1[0] - p0[0]) * t;
+            let z = p0[2] + (p1[2] - p0[2]) * t;
+            best = best.max(self.sample(x, z));
+        }
+        best
+    }
+
+    /// Returns `true` iff the straight 3D flight path from `p0` to `p1` stays at least `clearance_m`
+    /// above the obstacle floor at every sample step (used for dynamic heli strafing, prop dives,
+    /// jet pull-ups, and bomber passes).
+    #[must_use]
+    pub fn arc_clear(&self, p0: [f64; 3], p1: [f64; 3], clearance_m: f64, steps: usize) -> bool {
+        let count = steps.max(2);
+        for idx in 0..=count {
+            let frac = idx as f64 / count as f64;
+            let px = p0[0] + (p1[0] - p0[0]) * frac;
+            let py = p0[1] + (p1[1] - p0[1]) * frac;
+            let pz = p0[2] + (p1[2] - p0[2]) * frac;
+            if py < self.sample(px, pz) + clearance_m {
+                return false;
+            }
+        }
+        true
+    }
+}
+
+/// Free-3D flight profile for each Battlefield aircraft class (`heli`, `prop`, `jet`, `bomber`).
+/// Aircraft steer freely in 3D above the baked [`AltitudeGrid`] floor rather than following rigid altitude rails.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct AircraftProfile {
+    /// Class identifier (`"heli"`, `"prop"`, `"jet"`, `"bomber"`).
+    pub class: String,
+    /// Minimum safe vertical clearance above `AltitudeGrid` obstacle tops (m).
+    pub min_clearance_m: f64,
+    /// Nominal horizontal turn radius at Battlefield-scaled speed (m; `0.0` for VTOL helicopters).
+    pub turn_radius_m: f64,
+    /// Nominal combat speed (m/s).
+    pub combat_speed_mps: f64,
+    /// Minimum AGL during a strafing / dive-attack run (m).
+    pub strafe_min_agl_m: f64,
+    /// Typical pull-up / engagement top AGL (m).
+    pub strafe_max_agl_m: f64,
+    /// Whether the aircraft can hover / VTOL at helipads and LZs.
+    pub can_hover: bool,
+    /// Whether the aircraft performs dynamic diving/strafing runs against ground targets.
+    pub can_strafe: bool,
+    /// Minimum runway length for ground take-off (`0.0` = VTOL or air-spawn only).
+    pub min_runway_m: f64,
+    /// Recommended outer air-box expansion beyond the ground combat zone (m).
+    pub air_box_pad_m: f64,
+}
+
+impl AircraftProfile {
+    /// Returns all four standard Battlefield aircraft profiles (`heli`, `prop`, `jet`, `bomber`).
+    #[must_use]
+    pub fn all() -> Vec<Self> {
+        vec![
+            Self {
+                class: "heli".to_owned(),
+                min_clearance_m: 10.0,
+                turn_radius_m: 0.0,
+                combat_speed_mps: 35.0,
+                strafe_min_agl_m: 15.0,
+                strafe_max_agl_m: 85.0,
+                can_hover: true,
+                can_strafe: true,
+                min_runway_m: 0.0,
+                air_box_pad_m: 150.0,
+            },
+            Self {
+                class: "prop".to_owned(),
+                min_clearance_m: 20.0,
+                turn_radius_m: 95.0,
+                combat_speed_mps: 60.0,
+                strafe_min_agl_m: 25.0,
+                strafe_max_agl_m: 160.0,
+                can_hover: false,
+                can_strafe: true,
+                min_runway_m: 75.0,
+                air_box_pad_m: 350.0,
+            },
+            Self {
+                class: "jet".to_owned(),
+                min_clearance_m: 35.0,
+                turn_radius_m: 170.0,
+                combat_speed_mps: 85.0,
+                strafe_min_agl_m: 45.0,
+                strafe_max_agl_m: 260.0,
+                can_hover: false,
+                can_strafe: true,
+                min_runway_m: 180.0,
+                air_box_pad_m: 500.0,
+            },
+            Self {
+                class: "bomber".to_owned(),
+                min_clearance_m: 60.0,
+                turn_radius_m: 320.0,
+                combat_speed_mps: 65.0,
+                strafe_min_agl_m: 150.0,
+                strafe_max_agl_m: 320.0,
+                can_hover: false,
+                can_strafe: false,
+                min_runway_m: 0.0,
+                air_box_pad_m: 600.0,
+            },
+        ]
+    }
+}
+
+/// Dual ground / expanded air combat bounds for a level (`[min_x, min_z, max_x, max_z]`).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct AirspaceBounds {
+    /// Ground playable bounding box `[min_x, min_z, max_x, max_z]` (m).
+    pub ground_box: [f64; 4],
+    /// Expanded aircraft combat / turn-around box `[min_x, min_z, max_x, max_z]` (m).
+    pub air_box: [f64; 4],
+    /// Recommended flight ceiling Y (m).
+    pub ceiling_y: f64,
+}
+
+/// A helicopter landing zone / helipad (VTOL take-off, repair, or troop insertion clearing).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct AirLandingZone {
+    /// `"helipad"` (from placed air spawn) or `"clearing"` (auto-detected flat ground LZ).
+    pub kind: String,
+    /// World position `[x, ground_y, z]`.
+    pub pos: [f64; 3],
+    /// Verified flat clear radius (m).
+    pub clear_radius_m: f64,
+}
+
+/// An outer air-box entry / loop portal for bombers and air-spawning jets/props.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct AirPortal {
+    /// Label (`"north"`, `"south"`, `"east"`, `"west"`).
+    pub label: String,
+    /// World spawn/entry position `[x, y, z]`.
+    pub pos: [f64; 3],
+    /// Inward unit heading `(hx, hz)`.
+    pub heading: [f64; 2],
+    /// Recommended entry speed (m/s).
+    pub entry_speed_mps: f64,
+}
+
+/// Free-3D air navigation envelope (`bfbc2-traversal` v3 `worlds.air` envelope):
+/// replaces rigid cruise rails with a baked obstacle floor, dual combat bounds, 4 aircraft profiles,
+/// helipads/LZs, checked runways, and outer-perimeter bomber/jet portals.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct AirEnvelopeV3 {
+    /// Format tag (`"bfbc2-traversal"`).
+    pub format: String,
+    /// Format version (`3`).
+    pub version: u32,
+    /// Domain (`"air"`).
+    pub domain: String,
+    /// Level name.
+    pub level: String,
+    /// Dual ground & expanded air combat bounds.
+    pub bounds: AirspaceBounds,
+    /// 4 Battlefield aircraft flight profiles (`heli`, `prop`, `jet`, `bomber`).
+    pub profiles: Vec<AircraftProfile>,
+    /// Baked 3D obstacle floor (`max` solid hit per cell: terrain + buildings + towers + canopies).
+    pub floor: AltitudeGrid,
+    /// Helipads and clear flat LZs for helicopters.
+    pub landing_zones: Vec<AirLandingZone>,
+    /// Checked take-off runways / carrier decks.
+    pub runways: Vec<TakeoffLane>,
+    /// Outer air-box entry / loop portals for bombers and air-spawning jets.
+    pub air_portals: Vec<AirPortal>,
+}
+
+/// Builds the raw 3D obstacle floor (`max` solid surface height per `pitch_m` cell, with `0 m` extra offset
+/// so each [`AircraftProfile`] applies its own `min_clearance_m` dynamically) directly from `Samples`.
+#[must_use]
+#[expect(clippy::many_single_char_names, reason = "grid coordinates")]
+pub fn build_obstacle_floor_from_samples(s: &Samples, pitch_m: f64) -> AltitudeGrid {
+    let p = pitch_m.max(1.0);
+    let max_x = s.min_x + (s.nx.saturating_sub(1)) as f64 * s.pitch;
+    let max_z = s.min_z + (s.nz.saturating_sub(1)) as f64 * s.pitch;
+    let nx = (((max_x - s.min_x) / p).ceil() as usize).saturating_add(1).max(1);
+    let nz = (((max_z - s.min_z) / p).ceil() as usize).saturating_add(1).max(1);
+    let mut y = vec![f64::NEG_INFINITY; nx * nz];
+    let mut sum_y = 0.0f64;
+    let mut cnt_y = 0usize;
+
+    for col in 0..s.nx.saturating_mul(s.nz) {
+        let (Some(&a), Some(&b)) = (s.start.get(col), s.start.get(col + 1)) else {
+            continue;
+        };
+        if a >= b {
+            continue;
+        }
+        let wx = s.min_x + (col % s.nx) as f64 * s.pitch;
+        let wz = s.min_z + (col / s.nx) as f64 * s.pitch;
+        let ix = (((wx - s.min_x) / p).floor() as isize).clamp(0, (nx - 1) as isize) as usize;
+        let iz = (((wz - s.min_z) / p).floor() as isize).clamp(0, (nz - 1) as isize) as usize;
+        let mut top = f64::NEG_INFINITY;
+        for k in a..b {
+            let sy = s.y.get(k).copied().unwrap_or(f64::NAN);
+            if sy.is_finite() {
+                top = top.max(sy);
+            }
+        }
+        if top.is_finite() {
+            sum_y += top;
+            cnt_y += 1;
+            if let Some(slot) = y.get_mut(iz * nx + ix) {
+                *slot = slot.max(top);
+            }
+        }
+    }
+    let fallback = if cnt_y > 0 { sum_y / cnt_y as f64 } else { 0.0 };
+    for v in &mut y {
+        if !v.is_finite() {
+            *v = fallback;
+        }
+    }
+    AltitudeGrid {
+        x0: s.min_x,
+        z0: s.min_z,
+        pitch: p,
+        nx,
+        nz,
+        y,
+    }
+}
+
+/// Auto-detects helicopter landing zones: placed `"air"` spawns (helipads) plus clear flat ground clearings
+/// (`clear_radius_m`, `max_slope_deg`, no overhead roof/canopy) spaced at least `spacing_m` apart.
+#[must_use]
+pub fn detect_helipads_and_lzs(
+    s: &Samples,
+    spawns: &[VehicleSpawn],
+    clear_radius_m: f64,
+    max_slope_deg: f64,
+    spacing_m: f64,
+) -> Vec<AirLandingZone> {
+    let mut out: Vec<AirLandingZone> = Vec::new();
+    for sp in spawns.iter().filter(|sp| sp.kind == "air") {
+        out.push(AirLandingZone {
+            kind: "helipad".to_owned(),
+            pos: sp.pos,
+            clear_radius_m,
+        });
+    }
+
+    let slope_cos = max_slope_deg.to_radians().cos();
+    let rad_cells = (clear_radius_m / s.pitch).ceil() as isize;
+    let step_cells = ((spacing_m * 0.5) / s.pitch).round().max(4.0) as usize;
+    let min_sp2 = spacing_m * spacing_m;
+
+    let mut iz = rad_cells.max(0) as usize;
+    while iz + (rad_cells.max(0) as usize) < s.nz {
+        let mut ix = rad_cells.max(0) as usize;
+        while ix + (rad_cells.max(0) as usize) < s.nx {
+            let col = iz * s.nx + ix;
+            let (Some(&a), Some(&b)) = (s.start.get(col), s.start.get(col + 1)) else {
+                ix += step_cells;
+                continue;
+            };
+            // Must be single-surface open sky (no overhead roof/canopy) with gentle slope.
+            if b != a + 1 {
+                ix += step_cells;
+                continue;
+            }
+            let cy = s.y.get(a).copied().unwrap_or(f64::NAN);
+            let ny = match &s.normal {
+                Normals::F32(v) => f64::from(v.get(a).map_or(0.0, |n| n[1])),
+                Normals::F64(v) => v.get(a).map_or(0.0, |n| n[1]),
+            };
+            if !cy.is_finite() || ny < slope_cos {
+                ix += step_cells;
+                continue;
+            }
+            let wx = s.min_x + ix as f64 * s.pitch;
+            let wz = s.min_z + iz as f64 * s.pitch;
+            if out
+                .iter()
+                .any(|z| (z.pos[0] - wx).powi(2) + (z.pos[2] - wz).powi(2) < min_sp2)
+            {
+                ix += step_cells;
+                continue;
+            }
+            // Verify clear flat disk within `clear_radius_m` (no tall obstacles or cliffs).
+            let mut flat = true;
+            'disk: for dj in (-rad_cells..=rad_cells).step_by(2) {
+                for di in (-rad_cells..=rad_cells).step_by(2) {
+                    if (di as f64 * s.pitch).hypot(dj as f64 * s.pitch) > clear_radius_m {
+                        continue;
+                    }
+                    let nc = (iz as isize + dj) as usize * s.nx + (ix as isize + di) as usize;
+                    let (Some(&na), Some(&nb)) = (s.start.get(nc), s.start.get(nc + 1)) else {
+                        flat = false;
+                        break 'disk;
+                    };
+                    if nb != na + 1 {
+                        flat = false;
+                        break 'disk;
+                    }
+                    let y2 = s.y.get(na).copied().unwrap_or(f64::NAN);
+                    if !y2.is_finite() || (y2 - cy).abs() > 1.8 {
+                        flat = false;
+                        break 'disk;
+                    }
+                }
+            }
+            if flat {
+                out.push(AirLandingZone {
+                    kind: "clearing".to_owned(),
+                    pos: [wx, cy, wz],
+                    clear_radius_m,
+                });
+            }
+            ix += step_cells;
+        }
+        iz += step_cells;
+    }
+    out
+}
+
+/// Builds a complete free-3D [`AirEnvelopeV3`] from `Samples`, vehicle spawns, and optional air-box padding.
+#[must_use]
+pub fn build_air_envelope(
+    level: impl Into<String>,
+    s: &Samples,
+    spawns: &[VehicleSpawn],
+    floor_pitch_m: f64,
+    air_box_pad_m: f64,
+) -> AirEnvelopeV3 {
+    let floor = build_obstacle_floor_from_samples(s, floor_pitch_m);
+    let max_x = s.min_x + (s.nx.saturating_sub(1)) as f64 * s.pitch;
+    let max_z = s.min_z + (s.nz.saturating_sub(1)) as f64 * s.pitch;
+    let ground_box = [s.min_x, s.min_z, max_x, max_z];
+    let air_box = [
+        s.min_x - air_box_pad_m,
+        s.min_z - air_box_pad_m,
+        max_x + air_box_pad_m,
+        max_z + air_box_pad_m,
+    ];
+    let max_floor_y = floor.y.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    let ceiling_y = if max_floor_y.is_finite() {
+        max_floor_y + 320.0
+    } else {
+        400.0
+    };
+    let bounds = AirspaceBounds {
+        ground_box,
+        air_box,
+        ceiling_y,
+    };
+
+    let cx = f64::midpoint(ground_box[0], ground_box[2]);
+    let cz = f64::midpoint(ground_box[1], ground_box[3]);
+    let portal_y = if max_floor_y.is_finite() {
+        max_floor_y + 160.0
+    } else {
+        200.0
+    };
+    let air_portals = vec![
+        AirPortal {
+            label: "north".to_owned(),
+            pos: [cx, portal_y, air_box[3] - 40.0],
+            heading: [0.0, -1.0],
+            entry_speed_mps: 65.0,
+        },
+        AirPortal {
+            label: "south".to_owned(),
+            pos: [cx, portal_y, air_box[1] + 40.0],
+            heading: [0.0, 1.0],
+            entry_speed_mps: 65.0,
+        },
+        AirPortal {
+            label: "east".to_owned(),
+            pos: [air_box[2] - 40.0, portal_y, cz],
+            heading: [-1.0, 0.0],
+            entry_speed_mps: 65.0,
+        },
+        AirPortal {
+            label: "west".to_owned(),
+            pos: [air_box[0] + 40.0, portal_y, cz],
+            heading: [1.0, 0.0],
+            entry_speed_mps: 65.0,
+        },
+    ];
+
+    let landing_zones = detect_helipads_and_lzs(s, spawns, 10.0, 12.0, 60.0);
+
+    AirEnvelopeV3 {
+        format: TRAVERSAL_V3_FORMAT.to_owned(),
+        version: TRAVERSAL_V3_VERSION,
+        domain: "air".to_owned(),
+        level: level.into(),
+        bounds,
+        profiles: AircraftProfile::all(),
+        floor,
+        landing_zones,
+        runways: Vec::new(),
+        air_portals,
+    }
+}
+
+/// Formats a Frostbite 1.5 `GameSharedResources.CombatAreaTriggerEntityData` XML fragment (plus its 4 linked
+/// `GameSharedResources.AreaTriggerInclude` corner vertices) defining an expanded aircraft combat area with
+/// `AllowedVehicles`, `SpawnHeight`, and `InitalSpeed` (DICE's exact field spelling) so aircraft get full
+/// turn-around airspace while infantry and ground vehicles remain bounded by the ground combat area.
+#[must_use]
+pub fn air_combat_area_xml(
+    name: &str,
+    air_box: [f64; 4],
+    spawn_height: f64,
+    initial_speed: f64,
+    allowed_vehicles: &[&str],
+    base_guid_prefix: &str,
+) -> String {
+    let corners = [
+        (air_box[0], air_box[1]),
+        (air_box[2], air_box[1]),
+        (air_box[2], air_box[3]),
+        (air_box[0], air_box[3]),
+    ];
+    let trig_guid = format!("{base_guid_prefix}-0000-0000-0000-000000000001");
+    let mut xml = String::new();
+    for (idx, &(x, z)) in corners.iter().enumerate() {
+        let g = format!("{base_guid_prefix}-0000-0000-0000-00000000001{}", idx + 1);
+        let next_g = format!("{base_guid_prefix}-0000-0000-0000-00000000001{}", (idx + 1) % 4 + 1);
+        let _ = write!(
+            xml,
+            "\t<instance guid=\"{g}\" type=\"GameSharedResources.AreaGeometryEntityData\">\n\
+             \t\t<complex name=\"Transform\">1/0/0/0/0/1/0/0/0/0/1/0/{x:.2}/0/{z:.2}</complex>\n\
+             \t\t<field name=\"Next\" ref=\"{next_g}\"/>\n\
+             \t</instance>\n"
+        );
+    }
+    let first_pt = format!("{base_guid_prefix}-0000-0000-0000-000000000011");
+    let _ = write!(
+        xml,
+        "\t<instance guid=\"{trig_guid}\" type=\"GameSharedResources.CombatAreaTriggerEntityData\">\n\
+         \t\t<field name=\"Name\">{name}</field>\n\
+         \t\t<field name=\"Enabled\">true</field>\n\
+         \t\t<field name=\"UseTeamRestriction\">false</field>\n\
+         \t\t<field name=\"SpawnHeight\">{spawn_height:.1}</field>\n\
+         \t\t<field name=\"InitalSpeed\">{initial_speed:.1}</field>\n\
+         \t\t<field name=\"Geometry\" ref=\"{first_pt}\"/>\n\
+         \t\t<array name=\"AllowedVehicles\">\n"
+    );
+    for v in allowed_vehicles {
+        let _ = writeln!(xml, "\t\t\t<item ref=\"{v}\"/>");
+    }
+    xml.push_str("\t\t</array>\n\t</instance>\n");
+    xml
 }
 
 /// Builds the 16 m altitude floor (`max(terrain_y, object_top_y) + clearance_m`).
@@ -466,5 +928,69 @@ mod tests {
         let back: AirWorldV3 = serde_json::from_str(&json).expect("deserialize");
         assert_eq!(back, world);
         assert_eq!((back.format.as_str(), back.version), ("bfbc2-traversal", 3));
+    }
+
+    #[test]
+    #[allow(clippy::expect_used, reason = "unit test")]
+    fn free_3d_envelope_strafe_arc_lzs_and_combat_area_xml() {
+        // 40 x 40 flat ground at 2 m pitch (80 x 80 m) with a 35 m radio tower at (40, 40)
+        let nx = 40usize;
+        let nz = 40usize;
+        let mut start = Vec::with_capacity(nx * nz + 1);
+        let mut y = Vec::with_capacity(nx * nz);
+        let mut normal = Vec::with_capacity(nx * nz);
+        for j in 0..nz {
+            for i in 0..nx {
+                start.push(y.len());
+                let wx = i as f64 * 2.0;
+                let wz = j as f64 * 2.0;
+                if (wx - 40.0).abs() <= 2.0 && (wz - 40.0).abs() <= 2.0 {
+                    y.push(35.0);
+                } else {
+                    y.push(5.0);
+                }
+                normal.push([0.0f32, 1.0, 0.0]);
+            }
+        }
+        start.push(y.len());
+        let s = Samples {
+            nx,
+            nz,
+            pitch: 2.0,
+            min_x: 0.0,
+            min_z: 0.0,
+            start: start.into(),
+            y: y.into(),
+            y_f32: false,
+            normal: Normals::F32(normal),
+            flags: vec![0; nx * nz],
+            hit: None,
+            header: [0.0; 6],
+        };
+        let env = build_air_envelope("test_air", &s, &[], 8.0, 450.0);
+        assert_eq!(env.profiles.len(), 4);
+        assert_eq!(env.air_portals.len(), 4);
+        assert!(!env.landing_zones.is_empty(), "flat ground should yield at least one LZ");
+
+        // Helicopter strafing dive over open flat ground (z=10, y=50 -> 20) clears 10 m floor (5 + 10 = 15 m).
+        assert!(env.floor.arc_clear([10.0, 50.0, 10.0], [70.0, 20.0, 10.0], 10.0, 16));
+        // Same low dive straight through the 35 m tower at (40, 40) MUST be rejected!
+        assert!(!env.floor.arc_clear([10.0, 50.0, 40.0], [70.0, 20.0, 40.0], 10.0, 16));
+        // High jet/bomber pass at y=100 over the 35 m tower clears 35 m clearance cleanly.
+        assert!(env.floor.arc_clear([10.0, 100.0, 40.0], [70.0, 100.0, 40.0], 35.0, 16));
+
+        let xml = air_combat_area_xml(
+            "AirCombatArea_All",
+            env.bounds.air_box,
+            180.0,
+            65.0,
+            &["Objects/Vehicles/Air/AH64/AH64", "Objects/Vehicles/Air/Zero/Zero"],
+            "AA110000",
+        );
+        assert!(xml.contains("GameSharedResources.AreaGeometryEntityData"));
+        assert!(xml.contains("GameSharedResources.CombatAreaTriggerEntityData"));
+        assert!(xml.contains("<field name=\"SpawnHeight\">180.0</field>"));
+        assert!(xml.contains("<field name=\"InitalSpeed\">65.0</field>"));
+        assert!(xml.contains("Objects/Vehicles/Air/AH64/AH64"));
     }
 }

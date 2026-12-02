@@ -8,6 +8,7 @@ use crate::pyproc::Tool;
 pub(crate) mod detailed;
 mod graphstats;
 mod hpdcheck;
+mod navair;
 mod navboundary;
 mod navnaval;
 mod navparity;
@@ -84,6 +85,12 @@ pub const TOOLS: &[Tool] = &[
         script: "bfbc2-auto-navkit\\tools\\navnaval.py",
         log: Some("navnaval"),
         run: navnaval::run,
+    },
+    Tool {
+        name: "navair",
+        script: "bfbc2-auto-navkit\\tools\\navair.py",
+        log: Some("navair"),
+        run: navair::run,
     },
     Tool {
         name: "navwalk",
