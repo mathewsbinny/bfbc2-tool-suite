@@ -819,8 +819,10 @@ pub(super) fn run_extract_names(opts: &ExtractOpts<'_>) -> Result<String, String
     // 2. symbols_795745.txt
     let syms_path = opts
         .suite
-        .join("bfbc2-automated-map-and-bot-test-harness")
-        .join("crash-reader")
+        .join("rust")
+        .join("bc2-cli")
+        .join("src")
+        .join("crash")
         .join("symbols_795745.txt");
     let sym_n = if syms_path.is_file() {
         scan_symbols(&mut entries, &syms_path, &ranges, r)

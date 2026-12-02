@@ -222,9 +222,7 @@ impl Proposal {
 fn params() -> &'static HashMap<String, HashMap<String, [f64; 5]>> {
     static P: OnceLock<HashMap<String, HashMap<String, [f64; 5]>>> = OnceLock::new();
     P.get_or_init(|| {
-        let v: serde_json::Value =
-            serde_json::from_str(include_str!("../../../bfbc2-map-editor/placement/l1_a1_params.json"))
-                .unwrap_or_default();
+        let v: serde_json::Value = serde_json::from_str(include_str!("../data/l1_a1_params.json")).unwrap_or_default();
         let mut out = HashMap::new();
         for (group, stats) in v.as_object().into_iter().flatten() {
             let mut m = HashMap::new();

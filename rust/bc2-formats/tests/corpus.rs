@@ -56,7 +56,7 @@ fn corpus_xml_matches_dbxedit() {
         return;
     };
     let golden: HashMap<String, String> =
-        std::fs::read_to_string(suite().join("bfbc2-dbx-tools/tests/fingerprints_795745.txt"))
+        std::fs::read_to_string(suite().join("rust/bc2-formats/tests/data/fingerprints_795745.txt"))
             .expect("the fingerprints file")
             .lines()
             .filter_map(|l| {

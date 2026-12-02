@@ -117,7 +117,7 @@ pub fn shaderview() -> Option<PathBuf> {
         .flat_map(|r| {
             [
                 r.join("build").join("shaderview.exe"),
-                r.join("bfbc2-shader-tools").join("native").join("shaderview.exe"),
+                r.join("tools").join("shaderview").join("shaderview.exe"),
             ]
         })
         .find(|p| p.is_file())

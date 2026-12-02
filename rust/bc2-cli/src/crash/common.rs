@@ -22,11 +22,11 @@ Image, null_operands, name_of, log_before_crash and its references.
 
 The game's own crash reporter writes the report; this module only reads it and the exe. Nothing is sent anywhere.""""#;
 
-/// The crash reader's folder, as `crashreader.HERE` (the suite's).
+/// The crash reader's data folder (`rust/bc2-cli/src/crash`, holding `symbols_795745.txt`).
 pub fn here() -> String {
     let root = suite_root();
     let root = abspath(&root.to_string_lossy());
-    join(&join(&root, "bfbc2-automated-map-and-bot-test-harness"), "crash-reader")
+    join(&join(&join(&join(&root, "rust"), "bc2-cli"), "src"), "crash")
 }
 
 /// `str.isspace()`.

@@ -877,12 +877,10 @@ pub(crate) struct L1Rule {
     pub range: Option<[f64; 2]>,
 }
 
-/// L1's placement rules, from the study's index (`bfbc2-map-editor/placement/l1_rules.json`, built in).
+/// L1's placement rules, from the study's index (`rust/bc2-levelwrite/data/l1_rules.json`, built in).
 pub(crate) fn l1_rules() -> &'static [L1Rule] {
     static L1: OnceLock<Vec<L1Rule>> = OnceLock::new();
-    L1.get_or_init(|| {
-        serde_json::from_str(include_str!("../../../bfbc2-map-editor/placement/l1_rules.json")).unwrap_or_default()
-    })
+    L1.get_or_init(|| serde_json::from_str(include_str!("../data/l1_rules.json")).unwrap_or_default())
 }
 
 /// Every rule: the XVAL rules, then L1's placement rules.

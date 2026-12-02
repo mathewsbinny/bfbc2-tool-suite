@@ -39,8 +39,8 @@ pub const PROJECTS: [&str; 4] = [
     "battlefield-opfor",
     "xenolith",
 ];
-/// The built-in registry (the suite's `core/bfbc2core/data_registry.json`).
-pub const BUILTIN: &str = include_str!("../../../../core/bfbc2core/data_registry.json");
+/// The built-in registry (`rust/bc2-gamefs/data/data_registry.json`).
+pub const BUILTIN: &str = include_str!("../../data/data_registry.json");
 
 /// The fixed categories, in the order reports list them.
 pub const KINDS: [&str; 7] = [
