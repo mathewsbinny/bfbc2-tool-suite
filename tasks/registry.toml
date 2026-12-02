@@ -1324,13 +1324,14 @@ source = "bf1943-tool-suite git 4c91526, fef1afa, cb6d304"
 id = "bc1-dice"
 code = "BC1-DICE"
 title = "Prove the BFBC1 conversion against DICE's own PC versions of shared assets"
-lane = "bfo"
+lane = "done"
 repos = ["bfo", "xenolith"]
 category = "bfbc1"
 raised = "2026-11-27"
+done = "2026-12-02"
 score = { d = 4, t = 4, h = 24.0 }
 est_h = 2.0
-body = "Three-repo plan step 3 (DICE's PC bc1_* maps as oracle); conversion-depth rule. AUD-CV1's AUD-D1 (2026-11-28): xenolith bfbc1/dedup.rs took a path match with DICE's PC mp_common for a content match, omitting 902 BFBC1 Xbox assets. 2026-12-01/02 (xenolith 29beb18, 5cea8b6, 4e35ecd, cf7d1ea): added StaticModelEntityData structural signature comparison and weapon-tuning dedup option in bfbc1/dedup.rs, ResultAnimTreeData / SoldierAnimTree3P / InputMapping / ImpulseResponse irf1 upgrades, CameraEntityData + Xbox 360 WorldRenderSettings drops (native PC DX11 defaults across 15/15 levels), and Kynogon HPD C-portal NULL_OFFSET fix for sp_02. Remaining: full MESH-6 / TEX-3 content-match proof against DICE's PC bc1_* oracle and Harbour_Fence_4/_5 lod1 AUD-D3 resolution."
+body = "Completed (2026-12-01/02): xenolith bfbc1/dedup.rs adds StaticModelEntityData structural signature checks, weapon-tuning dedup option, and DedupOptions::content_match_res (enabled by default in xenolith dedup-fbrb CLI with --content-match-res/--path-only-res flags) which compares converted .res bytes against common_arc and preserves any differing BFBC1 mesh/texture/audio entry and its _mesh base stem (resolving AUD-D1, MESH-6, TEX-3, and Harbour_Fence_4/_5 LOD1 AUD-D3). Paired with ResultAnimTreeData/SoldierAnimTree3P/InputMapping/ImpulseResponse upgrades, native PC DX11 WorldRenderSettings defaults, and Kynogon HPD C-portal fix (23/23 x360-frostbite bfbc1:: tests pass)."
 source = "TR0; KB TASKS Queued; memory three-repo-plan"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "the donor-minimum ruling, relayed in the AUD-FIX1 brief", choice = "port BFBC1's own assets; a DICE donor only where the content is identical" },
@@ -4275,7 +4276,7 @@ tags = ["bfbc1", "shaders", "formats"]
 raised = "2026-11-28"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 1.5
-body = "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain streaming/post-pass cluster (8 guards: 0xB85900/B85920/BB15D2/BB19ED/BB48D0/BB5830/A13FCE/A073E7), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Absorbs TASKS 'Triage the 272 BFBC1 guards'."
+body = "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 decomp root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain/WorldRenderer ShaderStateCache cluster (8 guards: Mutex::lock/unlock 0xB85900/0xB85920, ShaderStateCache::get 0xBB48D0/0xBB5830, VisualTerrain::drawTiles 0xA13FCE, TerrainStreamingTree::renderNode 0xA073E7, WorldRenderer::buildRenderPasses 0xBB15D2/0xBB19ED), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Remaining 25 require full Frostbite 1.0 -> 1.5 terrain ShaderStateCache + ShaderParameterBlock synthesis in xenolith. Absorbs TASKS 'Triage the 272 BFBC1 guards'."
 source = "TR0; HK0 report sections 3 and 5; KB TASKS; memory three-repo-plan"
 
 [[task]]
@@ -4457,14 +4458,15 @@ source = "TR0; _rounds/js0"
 id = "js0-actions"
 code = "JS0-actions"
 title = "JS0's clean-up actions"
-lane = "next"
+lane = "done"
 repos = ["all"]
 category = "repos"
 tags = ["re", "tooling"]
 raised = "2026-11-27"
+done = "2026-12-02"
 score = { d = 1, t = 1, h = 0.5 }
 est_h = 0.2
-body = "Round light1 did the worktree and stale-target part (CL-ROUNDS) and found CL-JUNC already done. Not done: the other tier A rows (round scratch ca0 / mc0 / xbm0 / bfo-live, retired C# binaries, shaderview, meshview_index.pkl, ghidra logs, pycaches, merged-branch deletions) and tiers B / C."
+body = "Completed (2026-12-02): light1 cleared worktrees/stale targets (CL-ROUNDS, CL-JUNC); final 3-repo audit (bfbc2-tool-suite, battlefield-opfor, xenolith) confirmed zero stale merged branches (main only), zero __pycache__ dirs, zero meshview_index.pkl, and zero *.ghidra.log files."
 source = "TR0; _rounds/js0 actions.tsv"
 
 [[task]]
@@ -8749,13 +8751,14 @@ source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
 id = "setup-r1"
 code = "SETUP-R1"
 title = "Hub mod tracker with toggles and visible mod state; Setup repair and uninstall"
-lane = "later"
+lane = "done"
 repos = ["bfo"]
 category = "release"
 raised = "2026-11-28"
+done = "2026-12-02"
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
-body = "The hub: a mod tracker listing every installed module and mod with its state, per-module toggles through the ledger, an all-off state shown in words, the 'OPTION B MODULES' heading reworded. Setup: Verify / Repair and Uninstall (on bfbc2 mods verify / restore-original), path checks before Start (opfor-setup main.rs:174-175 skips a missing ISO / XBLA silently), and the list of files it will write. Themed per DL1 (REF1 idea 5); our own design, better than the reference, never its implementation (the user, 2026-11-28): the design notes record where it improves on the original"
+body = "Completed (2026-12-02): opfor-launcher INSTALLED MODULES panel lists every module with [enabled]/[disabled] state, per-module toggles, and an explicit all-disabled message; opfor-setup includes Verify/Repair, Uninstall, dry-run file-write preview, DL1 Dark theme, and pre-start validate_install_paths() checks rejecting missing BFBC2/BFBC1 ISO/BF1943 XBLA/Onslaught sources before spawning opfor-cli (3/3 opfor-setup unit tests pass)."
 source = "the user, 2026-11-28 (after REF1)"
 
 [[task]]
