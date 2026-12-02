@@ -15505,19 +15505,15 @@
 "category": "release",
 "code": "WW2-OPTOUT",
 "contention": false,
-"date": "2026-11-15",
+"date": "2026-12-02",
 "decided": false,
 "depends": [],
 "id": "ww2-optout",
-"lane": "bfo",
-"note": "MV0: 'WW2 opt-out: partly'. Also the [dev] level auto-start into Wake becomes an explicit dev option, dropped at release.",
+"lane": "done",
+"note": "Completed: Setup.exe provides the Pacific War opt-out toggle (--no-bf1943), opfor-cli setup_bootstrap::toggle_bf1943 + install sync-cache atomically disable modules/bf1943/manifest.toml when opted out, and config/opfor.ini [dev] level='' / autostart=false keeps Wake auto-start strictly opt-in.",
 "onRoadmap": false,
 "repo": "bfo",
-"score": {
-"d": 2,
-"h": 0.5,
-"t": 1
-},
+"score": null,
 "tags": [
 "pacific",
 "editor"
