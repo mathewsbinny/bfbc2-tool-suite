@@ -264,20 +264,20 @@ pub fn build_sector_mesh(
             // it is recorded as an internal `D` detail line (`0x011B1F70`).
             let area_col_surf: BTreeMap<(i64, i64), usize> = a.cells.iter().map(|&(x, z, k)| ((x, z), k)).collect();
 
-            // Compute a single canonical Y per half-grid corner vertex `HalfPt` within this area so every
-            // outline, portal, and border-portal sharing a corner has identical 3-D `(x, y, z)` coordinates.
-            let mut corner_y_sum: BTreeMap<HalfPt, (f64, usize)> = BTreeMap::new();
+            // Compute a single canonical Y (max over incident cells) per half-grid corner vertex `HalfPt`
+            // within this area so every outline, portal, and border-portal sharing a corner has identical
+            // 3-D `(x, y, z)` coordinates without shaving peak heights.
+            let mut corner_y_max: BTreeMap<HalfPt, f64> = BTreeMap::new();
             for &(x, z, k) in &a.cells {
                 let y = level.y(k) + y_off;
                 for (ox, oz) in [(-1, -1), (1, -1), (1, 1), (-1, 1)] {
-                    let e = corner_y_sum.entry((2 * x + ox, 2 * z + oz)).or_insert((0.0, 0));
-                    e.0 += y;
-                    e.1 += 1;
+                    corner_y_max
+                        .entry((2 * x + ox, 2 * z + oz))
+                        .and_modify(|cur| *cur = cur.max(y))
+                        .or_insert(y);
                 }
             }
-            let corner_y = |pt: HalfPt, fallback: f64| -> f64 {
-                corner_y_sum.get(&pt).map_or(fallback, |&(sum, cnt)| sum / cnt as f64)
-            };
+            let corner_y = |pt: HalfPt, fallback: f64| -> f64 { corner_y_max.get(&pt).copied().unwrap_or(fallback) };
 
             let mut outline_segs: Vec<(HalfPt, HalfPt, f64, f64)> = Vec::new();
             let mut d_segs: Vec<(Vec3, Vec3)> = Vec::new();
@@ -303,7 +303,7 @@ pub fn build_sector_mesh(
                                 half_to_world(u, corner_y(u, y), grid, gi0, gj0),
                                 half_to_world(v, corner_y(v, y), grid, gi0, gj0),
                             ));
-                            if dy.abs() >= 0.40 {
+                            if dy.abs() >= 0.28 {
                                 blocked.insert((k, nk_same));
                                 blocked.insert((nk_same, k));
                             }
