@@ -1,6 +1,6 @@
 [package]
 name = "bc2-cli"
-description = "The BFBC2 Tool Suite's command lines in Rust: one binary, bfbc2, with the tools as subcommands"
+description = "The BFBC2 Tool Suite's command lines in Rust: one binary, bc2tools (with a forwarding bfbc2 shim), with the tools as subcommands"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,8 +9,12 @@ publish.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "bfbc2"
+name = "bc2tools"
 path = "src/main.rs"
+
+[[bin]]
+name = "bfbc2"
+path = "src/bin/bfbc2.rs"
 
 [dependencies]
 bc2-formats.workspace = true

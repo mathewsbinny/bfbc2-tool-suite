@@ -51,9 +51,11 @@ pub struct Session {
     pub lines: i64,
 }
 
-/// The literals every line a session reads holds (`ingame.LITERALS`).
-pub const LITERALS: [&str; 13] = [
+/// The literals every line a session reads holds (`ingame.LITERALS`, extended in `MV0-13` for `OPFOREngine.exe`).
+pub const LITERALS: [&str; 16] = [
     "opfor.dll loaded into PID ",
+    "[OPFOR-HOST] starting OPFOREngine",
+    "OPFOREngine PID ",
     "level='",
     "Session::updateState",
     "sector offsets",
@@ -65,6 +67,7 @@ pub const LITERALS: [&str; 13] = [
     "AI: Kynapse world",
     "AI: update (per frame)",
     "crashreport.xml",
+    "CRASH code=0x",
     "exit(0) called",
 ];
 
@@ -83,7 +86,9 @@ fn re(p: &str) -> Regex {
     Regex::new(p).expect("a fixed pattern")
 }
 
-static START: LazyLock<Regex> = LazyLock::new(|| re(r"---- opfor\.dll loaded into PID ([0-9]+) ----"));
+static START: LazyLock<Regex> = LazyLock::new(|| {
+    re(r"(?:---- opfor\.dll loaded into PID ([0-9]+) ----|(?:OPFOREngine|\[OPFOR-HOST\]).*?PID[= ]([0-9]+))")
+});
 static STAMP: LazyLock<Regex> = LazyLock::new(|| re(r"^\[([0-9][0-9]:[0-9][0-9]:[0-9][0-9])\.[0-9]+\]"));
 static LEVEL: LazyLock<Regex> =
     LazyLock::new(|| re(r"(?:queued hostMultiplayerLocal request|dev trigger): level='([^']+)'"));
@@ -125,7 +130,8 @@ fn facts(line: &str) -> Result<LineFacts, Refused> {
     let mut f = LineFacts::default();
     if let Some(m) = START.captures(line) {
         let stamp = STAMP.captures(line).map_or(String::new(), |t| group(&t, 1).to_string());
-        f.start = Some((group(&m, 1).to_string(), stamp));
+        let pid = m.get(1).or_else(|| m.get(2)).map_or("", |g| g.as_str()).to_string();
+        f.start = Some((pid, stamp));
         return Ok(f);
     }
     if let Some(m) = LEVEL.captures(line) {
@@ -148,7 +154,7 @@ fn facts(line: &str) -> Result<LineFacts, Refused> {
     if let Some(m) = COUNTERS.captures(line) {
         f.pathfinders = Some(int(group(&m, 2))?);
     }
-    f.crashed = line.contains("crashreport.xml");
+    f.crashed = line.contains("crashreport.xml") || line.contains("CRASH code=0x");
     f.exited = line.contains("exit(0) called");
     Ok(f)
 }

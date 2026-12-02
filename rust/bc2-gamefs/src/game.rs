@@ -65,9 +65,13 @@ pub fn find_game(path: &Path) -> Option<PathBuf> {
 
 // ------------------------------------------------------------------------------------------- Project OPFOR BFBC2
 
-/// Project OPFOR BFBC2's folder name beside the suite.
+/// `XM9`: battlefield-opfor's folder name beside the suite (replaces legacy `project-opfor-bfbc2`).
+pub const BFO_DIR: &str = "battlefield-opfor";
+/// `XM9`: The environment variable naming battlefield-opfor's folder (preferred over deprecated `OPFOR_ROOT`).
+pub const BFO_ENV: &str = "BFO_ROOT";
+/// Deprecated legacy Project OPFOR BFBC2 folder name beside the suite (`XM9`–`XM11`).
 pub const OPFOR_DIR: &str = "project-opfor-bfbc2";
-/// The environment variable naming Project OPFOR BFBC2's folder.
+/// Deprecated legacy environment variable naming Project OPFOR BFBC2's folder (`XM9`).
 pub const OPFOR_ENV: &str = "OPFOR_ROOT";
 
 /// Where Project OPFOR BFBC2 is looked for after the folder given and `OPFOR_ROOT` (round PR1b-2-rest: the one
@@ -127,12 +131,44 @@ pub struct OpforNotFound {
     pub looked: Vec<PathBuf>,
 }
 
-/// Project OPFOR BFBC2's folder: the first of [`opfor_candidates`] with a `game` folder
-/// (or battlefield-opfor's Option B `engine\` + `modules\` layout), made absolute.
+/// `XM9`: Resolve `battlefield-opfor` (`given`, `BFO_ROOT`, or `battlefield-opfor` beside/above `beside`),
+/// falling back to the deprecated `OPFOR_ROOT` / `project-opfor-bfbc2` candidates only if not found.
 ///
 /// # Errors
-/// None has one ([`OpforNotFound`] names them).
+/// Returns [`OpforNotFound`] if no valid `battlefield-opfor` or legacy OPFOR layout is found.
 pub fn find_opfor(given: Option<&str>, env: bool, beside: Beside<'_>) -> Result<PathBuf, OpforNotFound> {
+    if let Some(g) = given.filter(|s| !s.is_empty()) {
+        let p = PathBuf::from(g);
+        if is_bfo_layout(&p) || p.join("game").is_dir() {
+            return Ok(std::path::absolute(&p).unwrap_or(p));
+        }
+    }
+    if env
+        && let Some(v) = std::env::var_os(BFO_ENV).filter(|v| !v.is_empty())
+    {
+        let p = PathBuf::from(v);
+        if is_bfo_layout(&p) {
+            return Ok(std::path::absolute(&p).unwrap_or(p));
+        }
+    }
+    match beside {
+        Beside::Only(dir) => {
+            let dir = std::path::absolute(dir).unwrap_or_else(|_| dir.to_path_buf());
+            let bfo = dir.parent().unwrap_or(&dir).join(BFO_DIR);
+            if is_bfo_layout(&bfo) {
+                return Ok(bfo);
+            }
+        }
+        Beside::Above(starts) => {
+            for s in starts {
+                for c in walk_up(s, BFO_DIR) {
+                    if is_bfo_layout(&c) {
+                        return Ok(c);
+                    }
+                }
+            }
+        }
+    }
     let looked = opfor_candidates(given, env, beside);
     for c in &looked {
         if c.join("game").is_dir() || is_bfo_layout(c) {

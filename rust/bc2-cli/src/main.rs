@@ -246,7 +246,7 @@ const SOURCE_HASH: &str = match option_env!("BC2_SOURCE_HASH") {
 /// The file is one of the sources' fingerprint (`bfbc2core.native.sources`): a new version builds a new binary.
 const VERSION: &str = include_str!("../../../VERSION");
 
-const USAGE: &str = "usage: bfbc2 <tool> <arguments>\n  \
+const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      fbrbtool unpack|pack|list|big ...   FbrbTool's commands (bfbc2-fbrb-tool\\fbrbtool.py)\n  \
      dbxedit xml|edit|import|check|roundtrip|fixslots ...   DbxEdit's commands (bfbc2-dbx-tools\\dbxedit.py)\n  \
      leveldiff <a.dbx> <b.dbx> [options]   two .dbx files compared instance by instance (LevelDiff's)\n  \
@@ -381,7 +381,7 @@ fn main() -> ExitCode {
         return exit(0);
     }
     if first == "--version" && rest.is_empty() {
-        pystdio::emit(&format!("bfbc2 {}\n", VERSION.trim()), "");
+        pystdio::emit(&format!("bc2tools {}\n", VERSION.trim()), "");
         return exit(0);
     }
     if first == "leveldiff" {
@@ -450,7 +450,7 @@ fn main() -> ExitCode {
         return pyproc::run(t, rest);
     }
     let Some((log_name, runner)) = tool(first) else {
-        pystdio::emit("", &format!("bfbc2: unknown tool {first:?}\n{USAGE}"));
+        pystdio::emit("", &format!("bc2tools: unknown tool {first:?}\n{USAGE}"));
         return exit(2);
     };
     // as bfbc2core.dbxedit / fbrbtool.run: the day's log file first, the command, then its lines appended

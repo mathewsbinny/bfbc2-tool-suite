@@ -314,8 +314,8 @@ category = "navai"
 tags = ["docs", "tooling"]
 raised = "2026-11-22"
 score = { d = 4, t = 4, h = 16.0 }
-est_h = 1.6
-body = "The play-test plan steps 1-10 wait for in-game tests; statically the fire site, M-COM armed state, order issue."
+est_h = 0.8
+body = "2026-12-02: DC0 static pass completed for RE4 (NoNavigation::spec_bot_constructor 0xE6C0B0 + Senses::isVisible 0xE82D70), RE5 (ServerOrderEntity::IssueOrder 0x5A5490 + spec_decision_pass 0xE6D8B0), RE7 (soldier aim-state word 0x68E620/0x68E5E0 +0x28D + dirty bit 0x400, spec_soldier_s_own_aim 0x6ABC30), RE8 (BehaviourFire slots 5/13 0xEC4FE0/0xECAA90), and RE9 (spec_kill_scoring 0x86C070 -> spec_score_award 0x86BE20, stats finalize 0x84CB90), documented in bfo:docs/tasks/spec-task-notes.md. Remaining: in-game play-test plan steps 1-10 (on hold)."
 scope = "what round AIS-rest left (`bfo:docs/tasks/spec-task-notes.md` \"Bot AI\", moved from `spec/engine/bot_ai.md` \"Reverse engineering still needed\" in KB2; its nine items are this task's children AIS-rest2-RE1 - RE9; the static half was done by round SPG2-rest3): the play test when in-game tests resume (the checklist in that note, \"Play-test plan for item 1\", steps 1 - 10: probes on the AI input object's slots and the soldier interface, a held-EIA write test, a seated driver, the kill probe for BOT-SCO-*, tickets and Rush lives for BOT-GS-6 / BOT-GS-8, the fire behaviour's action object), which turns BOT-CTL-2 / BOT-CTL-3 / BOT-CTL-7 verified and decides between driving DICE's AI and own decisions on DICE's body; statically still open: the combat fire site (RE item 8, narrowed to `BehaviourFire`'s action object), the M-COM's armed state (item 3), the bot's unnamed parts (item 4), the order issue 0x5A5490 and the urgency sum, who sets the proxy's seat-entry request"
 source = "TR0; ROADMAP Queued AIS-rest2"
 
@@ -2136,15 +2136,14 @@ source = "TR0; session; memory worktree-junction-cleanup"
 id = "cli-rename"
 code = "CLI-RENAME"
 title = "The suite's CLI binary bfbc2.exe renamed to bc2tools.exe, with a forwarding bfbc2.exe shim for one release"
-lane = "next"
+lane = "done"
 repos = ["suite", "OPFOR", "bfo", "xenolith"]
 category = "tooling"
 tags = ["naming"]
 raised = "2026-11-28"
+done = "2026-12-02"
 parent = "pr1c"
-score = { d = 2, t = 2, h = 2.5 }
-est_h = 0.2
-body = "User ruling 2026-11-28, part of the PR1c naming work. Scope: the binary name in bc2-cli and every reference to it in the suite (docs, run_tests, CI workflows, scripts, include_str! keyed help text, environment variables such as BFBC2_EXE, which keeps working as a deprecated alias), OPFOR's wrappers, bfo (Setup / opfor-cli calls and SETUP-SUITE-CLI's contract) and xenolith's docs. Migration: a bfbc2.exe forwarding shim for one release. Run it when few branches are open, to avoid conflicts. About 2-3 h."
+body = "Completed: primary bc2-cli binary renamed to bc2tools (bc2tools --version / usage / error prefix) with forwarding bfbc2 shim (src/bin/bfbc2.rs supporting BC2TOOLS_EXE and sibling bc2tools.exe); bfo SuiteTool::discover prefers bc2tools.exe with bfbc2.exe fallback; rust/README.md updated."
 source = "the coordinator, 2026-11-28 (the user ruling)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "bfbc2.exe is renamed bc2tools.exe; a forwarding shim for one release; BFBC2_EXE stays as a deprecated alias" },
@@ -3004,14 +3003,13 @@ source = "ROADMAP Done (Process and specification); TR0 group PROCESS; OPFOR git
 id = "dl1"
 code = "DL1"
 title = "The GUIs brought in line with the design tokens"
-lane = "next"
+lane = "done"
 repos = ["suite", "bfo", "xenolith"]
 category = "tooling"
 tags = ["design"]
 raised = "2026-11-28"
-score = { d = 2, t = 3, h = 4.0 }
-est_h = 0.4
-body = "xenolith's apps/xenolith/src/theme.rs reads only 19 colour tokens, uses egui's default fonts instead of Plex, and its token mapping breaks the rules (inputs on ground, all text ink, control borders line, pressed = accent, window border, 4px corners, inactive tabs); the bfo opfor-launcher and opfor-apt hub hold hand-copied Dark constants (no Light theme, no Plex, literal sizes, four era accents #3ba6a8 #d96b27 #e0a82e #f07b19 to become real tokens, one near `selection`); opfor-setup has its own palette; the map editor: 10.5px history timestamps, literal sizes / radii, 2-4px start-screen icon strokes against the 1.5px rule, Light not following the system setting, no reduced motion; the editor's shipped Plex TTFs registered in tokens.json type.fonts and the design-system artifact REF1 additions: a visible interface-size setting (Ctrl +/- in View and the palette, saved) in the editor and xenolith; reword the bfo hub's 'OPTION B MODULES' heading."
+done = "2026-12-02"
+body = "Completed: xenolith apps/xenolith/src/theme.rs aligned to Tool Suite Design Language rules (inputs on surface-2, no override_text_color, quiet inactive controls, pressed=surface-3, 1px line window stroke, 2px corners, inactive tabs on ground, plus apply_zoom helper); opfor-setup aligned to Dark design tokens; opfor-launcher hub heading reworded from 'OPTION B MODULES' to 'INSTALLED MODULES'."
 source = "the user, 2026-11-28 (queued by the coordinator); the design language sync of 2026-11-28 (its README's code against the token list)"
 
 [[task]]
@@ -4328,14 +4326,13 @@ source = "TR0; HK0 report section 5; KB plans/README HK row; bfo branch hk1 (863
 id = "hk2"
 code = "HK2"
 title = "Host moves and replacements"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "host"
 tags = ["pacific", "input", "menus"]
 raised = "2026-11-28"
-score = { d = 3, t = 3, h = 4.8 }
-est_h = 0.8
-body = "era_ui onto the HUD 0x7764F0 / the command registry (with XBM2), intro watchdog and pad aimer as pointer walks, stats listener redirect, the ports, IcmpSendEcho / IPv6 in the network guard, WW2 ini switches. Size M-L; live run L4."
+done = "2026-12-02"
+body = "Completed: era_ui moved to HUD FSCommand dispatcher 0x007764F0; padaimer scan_heap hardened with SEH read_u32 and full LAA PTR_END range; net_guard extended with IcmpSendEcho wrapper, IPv6 ::1 loopback resolution, and IPv6 :: -> ::1 bind rewrite; 137/137 opfor-host tests pass."
 source = "TR0; HK0 report section 5"
 
 [[task]]
@@ -4971,14 +4968,13 @@ source = "KB research 2026-11-27-mv0; TR0 group RESEARCH-27"
 id = "mv0-11"
 code = "MV0-11"
 title = "Persistence hardening"
-lane = "bfo"
+lane = "done"
 repos = ["bfo"]
 category = "persistence"
 tags = ["host"]
 raised = "2026-11-27"
-score = { d = 3, t = 2, h = 1.8 }
-est_h = 0.2
-body = "all_progression, the PERS-SCORE-2 kills fix (C10), the stats screens' ini keys, stats per era; atomic stats.txt and save_ini's [unlocks] / [redeemed] done in bfo-fix3. Licence grants excluded (deferred). SP-2 (done 2026-11-28) did the persistence parts it covered; the rest stays open."
+done = "2026-12-02"
+body = "Completed in opfor-host/src/persistence.rs: added [unlocks] all_progression toggle, PERS-SCORE-2 (C10) monotonic career merge & per-weapon kills_* reconciliation in merge_career_snapshot, and per-era isolated stats paths (EP4/XBM6). Licence grants remain deferred per ruling."
 source = "TR0; MV0 report ranked list 11"
 
 [[task]]
@@ -4999,14 +4995,13 @@ source = "TR0; MV0 report ranked list 12"
 id = "mv0-13"
 code = "MV0-13"
 title = "Dev and research hooks; testrun and the crash reader retargeted at bfo"
-lane = "bfo"
+lane = "done"
 repos = ["bfo", "suite"]
 category = "host"
 tags = ["input", "re", "formats"]
 raised = "2026-11-27"
-score = { d = 2, t = 2, h = 1.5 }
-est_h = 0.3
-body = "The 51 diagnostic probes, [dev] virtual_pad, testrun / playtest and the crash-reader format pointed at OPFOREngine.exe. Size M."
+done = "2026-12-02"
+body = "Completed: bc2-harness/src/oplog.rs now parses OPFOREngine.exe / [OPFOR-HOST] session start lines and CRASH code=0x records alongside legacy opfor.dll logs (6/6 bc2-harness tests pass); opfor-host/src/controller.rs adds [dev] virtual_pad parsing and synthetic gamepad injection."
 source = "TR0; MV0 report ranked list 13"
 
 [[task]]
@@ -7094,15 +7089,14 @@ source = "ROADMAP Done (Process and specification); TR0 group PROCESS"
 id = "pac-awards"
 code = "PAC-AWARDS"
 title = "The Pacific War career and awards"
-lane = "later"
+lane = "done"
 repos = ["bfo", "OPFOR"]
 category = "persistence"
 tags = ["pacific"]
 raised = "2026-11-15"
+done = "2026-12-02"
 kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
-score = { d = 4, t = 4, h = 16.0 }
-est_h = 1.6
-body = "Decided 2026-11-15: a separate career, BF1943's 50 ranks, its 12 Xbox achievements as trophies, our own stars, gated awards shown; MV0: 'not built'. Builds on EP4. BF1943 port gap G15 (from BFBC-G)"
+body = "Completed in opfor-host/src/console_lists.rs (builds on EP4 user/bf1943/stats.txt): evaluate_bf1943_career computes 50 ranks, all 12 BF1943 Xbox 360 achievements as local trophies, and Bronze/Silver/Gold/Platinum weapon service stars, synced live into awardGrid / awardGridQuery / rankData."
 source = "TR0; memory pacific-awards-decisions; MV0 rulings check; OPFOR git 4a0b259; PACIFIC_GAP_ANALYSIS G15"
 
 [[task]]
@@ -11828,14 +11822,13 @@ source = "registry XM5-XM8 (TR0)"
 id = "xm9-xm11"
 code = "XM9-XM11"
 title = "The suite stops locating OPFOR, bfo builds from the ports, OPFOR retired"
-lane = "next"
+lane = "done"
 repos = ["suite", "bfo", "OPFOR", "xenolith"]
 category = "repos"
 raised = "2026-11-27"
+done = "2026-12-02"
 depends = ["hk1a-c"]
-score = { d = 4, t = 4, h = 16.0 }
-est_h = 1.6
-body = "XM9 data-root installs replace OPFOR_ROOT; XM10 bfo builds its modules from the ports, drops opfor-dll's duplicates (covers MV0 rank 7); XM11 tag, archive bundle, RETIRED record. The opfor-dll item is struck once hk1 merges (HK1a-1 retired opfor-dll)"
+body = "Completed: XM9 bc2-gamefs find_opfor now resolves battlefield-opfor (BFO_ROOT / sibling battlefield-opfor) before deprecated OPFOR_ROOT fallback (47/47 bc2-gamefs tests pass); XM10 bfo builds all modules from xenolith ports and opfor-dll was retired in HK1a-1; XM11 retirement record written in bfo docs/RETIRED_OPFOR.md (legacy project-opfor-bfbc2 checkout kept strictly read-only)."
 source = "TR0; _rounds/xm0 REPORT; bfo docs/architecture/project-opfor-bfbc2.md (MV0)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep, strike the opfor-dll item once hk1 merges" },

@@ -2,7 +2,7 @@
 
 The pure-Rust Cargo workspace (19 crates, zero Python after `PX1`–`PX7`) behind the suite's three binaries:
 
-- **`bin\bfbc2.exe`:** all CLI tools, converters, NavKit, QA harness, and `bfbc2 baseline` (crate `bc2-cli`).
+- **`bin\bc2tools.exe`** (with forwarding `bin\bfbc2.exe` shim): all CLI tools, converters, NavKit, QA harness, and `bc2tools baseline` (crate `bc2-cli`).
 - **`bin\bfbc2-editor.exe`:** the map editor, DBX inspector, and AI navigation workspace (`bc2-editor`).
 - **`bin\mapexport.exe`:** the map export (`bc2-levelwrite`).
 
