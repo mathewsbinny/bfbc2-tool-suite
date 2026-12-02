@@ -1390,6 +1390,17 @@ pub struct Run {
     pub features: crate::navfeat::Features,
 }
 
+/// Function signature for a registered default infantry navmesh builder (e.g. `k-navbuild`).
+pub type DefaultBuilderFn = fn(&Inputs, &Path, Run, &mut dyn crate::stage::Log) -> Result<Report, crate::NavError>;
+
+static DEFAULT_BUILDER: std::sync::OnceLock<DefaultBuilderFn> = std::sync::OnceLock::new();
+
+/// Register a default infantry navmesh builder used by [`run_build`] whenever `BFBC2_LEGACY_NAVBUILD` is
+/// unset and optional `navfeat` surveys are not requested.
+pub fn set_default_builder(builder: DefaultBuilderFn) {
+    let _ = DEFAULT_BUILDER.set(builder);
+}
+
 /// `navbuild.build(...)` with the level's inputs, its lines to `out` (two spaces before each).
 pub fn run_build(inp: &Inputs, path: &str, run: Run, out: &mut dyn Out, kept: Option<&mut Vec<String>>) -> Res<Report> {
     let t0 = now_seconds();
@@ -1399,15 +1410,20 @@ pub fn run_build(inp: &Inputs, path: &str, run: Run, out: &mut dyn Out, kept: Op
         kept,
         err: None,
     };
-    let got = build::build(
-        inp,
-        Path::new(path),
-        &settings_with(run.no_detail, run.features),
-        &Switches::default(),
-        &WalkSettings::navkit(40.0),
-        run.clock,
-        &mut lg,
-    );
+    let use_default = !run.features.surveys() && std::env::var_os("BFBC2_LEGACY_NAVBUILD").is_none();
+    let got = if use_default && let Some(builder) = DEFAULT_BUILDER.get() {
+        builder(inp, Path::new(path), run, &mut lg)
+    } else {
+        build::build(
+            inp,
+            Path::new(path),
+            &settings_with(run.no_detail, run.features),
+            &Switches::default(),
+            &WalkSettings::navkit(40.0),
+            run.clock,
+            &mut lg,
+        )
+    };
     if let Some(e) = lg.err {
         return Err(e);
     }

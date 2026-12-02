@@ -316,6 +316,15 @@ fn walk_samples(
     Ok((level, grid, ladder_pairs))
 }
 
+/// Register `k-navbuild` as the default infantry navmesh builder for `bc2_navbuild::inputs::run_build`
+/// (`bfbc2 navkit build|apply|all`, `stockmp`, and `bfbc2-editor`). Set `BFBC2_LEGACY_NAVBUILD=1` to
+/// fall back to the legacy `bc2_navbuild::build::build` pipeline.
+pub fn install_as_default() {
+    bc2_navbuild::inputs::set_default_builder(|inp, out, run, log| {
+        build_level(inp, out, &KynapseConfig::infantry(false), run.clock, log)
+    });
+}
+
 /// End-to-end native Kynapse `CMapBuilder` (`0x011460F0`) + walkable `Linker` (`0x010D6xxx`) build from `Inputs`,
 /// writing a complete `.hpd` file to `out`.
 ///
@@ -332,6 +341,9 @@ pub fn build_level(
     clock: (u32, u32),
     log: &mut dyn Log,
 ) -> Result<Report, NavError> {
+    if log.cancelled() {
+        return Err(NavError::Cancelled);
+    }
     let mut report = Report::default();
     let ws = WalkSettings::navkit(cfg.ground_slope_max);
     let anchors = build::anchors(inp);

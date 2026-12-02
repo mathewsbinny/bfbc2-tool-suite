@@ -289,15 +289,25 @@ fn build_level(py: &mut Py, r: &Root, lv: &str, out: &str) -> PyResult<()> {
         t0: std::time::Instant::now(),
         err: None,
     };
-    let got = bc2_navbuild::build::build(
-        &inp,
-        Path::new(out),
-        &inputs::settings(false),
-        &bc2_navbuild::stage::Switches::default(),
-        &bc2_navbuild::walk::WalkSettings::navkit(40.0),
-        build_clock(),
-        &mut lg,
-    );
+    let got = if std::env::var_os("BFBC2_LEGACY_NAVBUILD").is_none() {
+        k_navbuild::build_level(
+            &inp,
+            Path::new(out),
+            &k_navbuild::KynapseConfig::infantry(false),
+            build_clock(),
+            &mut lg,
+        )
+    } else {
+        bc2_navbuild::build::build(
+            &inp,
+            Path::new(out),
+            &inputs::settings(false),
+            &bc2_navbuild::stage::Switches::default(),
+            &bc2_navbuild::walk::WalkSettings::navkit(40.0),
+            build_clock(),
+            &mut lg,
+        )
+    };
     if let Some(e) = lg.err {
         return Err(e);
     }
