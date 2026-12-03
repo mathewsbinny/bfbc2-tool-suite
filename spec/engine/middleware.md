@@ -151,7 +151,7 @@ Status: **observed** · Variants: PC
 
 `BFBC2Game.exe` is compiled with MSVC 2005 (`MSVCR80.DLL`) and uses **EASTL** for core containers and memory
 allocation (`0x00420EB0` allocator, 12-byte `String` `{begin, end, capacity}`, 16-byte `Array<T>`, 20-byte
-`RefArray<T>`; `tools/decomp/README.md`, `engine/internals.md`).
+`RefArray<T>`; `tools/exedb/README.md`, `engine/internals.md`).
 
 [exe: BFBC2Game.exe 0x00420EB0 (EASTL allocator.h), imports MSVCR80.DLL]
 [doc: spec/engine/internals.md:72-88]

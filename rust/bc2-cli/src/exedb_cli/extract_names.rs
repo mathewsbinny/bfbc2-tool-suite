@@ -1,6 +1,6 @@
 //! Collect every named `BFBC2Game.exe` address from the spec, crash-reader symbols, private research,
 //! hook tables (OPFOR, `battlefield-opfor`, and WW2 DLL), and optional old Ghidra symbols (`index/names.json`).
-//! Port of `tools/decomp/extract_names.py` (DC0 / DC1).
+//! Port of `tools/exedb/extract_names.py` (DC0 / DC1).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -920,7 +920,7 @@ pub(super) fn run_extract_names(opts: &ExtractOpts<'_>) -> Result<String, String
         .collect();
 
     let doc = NamesDoc {
-        about: "Named BFBC2Game.exe (PC build 795745) addresses from the spec and Project OPFOR BFBC2; bfbc2 decomp extract-names. Facts only; kept beside the private database.",
+        about: "Named BFBC2Game.exe (PC build 795745) addresses from the spec and Project OPFOR BFBC2; bc2tools exedb extract-names. Facts only; kept beside the private database.",
         citations: counts.clone(),
         addresses: rows.len(),
         named,

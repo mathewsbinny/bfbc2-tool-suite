@@ -111,8 +111,8 @@ mod import;
 mod assetview_cli;
 // round PX7: functionality, performance, and accuracy baselines (`bfbc2 baseline`)
 mod baseline_cli;
-// round DC1: private decompiled database tools (`bfbc2 decomp`)
-mod decomp_cli;
+// round DC1: private decompiled database tools (`bc2tools exedb`)
+mod exedb_cli;
 // Standalone end-to-end Kynapse CMapBuilder + Linker pipeline (`bfbc2 knavbuild`)
 #[cfg(feature = "navtools")]
 mod knavbuild_cli;
@@ -417,8 +417,13 @@ fn main() -> ExitCode {
     if first == "baseline" {
         return baseline_cli::main(rest);
     }
+    if first == "exedb" {
+        return exedb_cli::main(rest);
+    }
     if first == "decomp" {
-        return decomp_cli::main(rest);
+        // the old name, forwarded for one release (renamed exedb 2026-12-03)
+        eprintln!("note: `decomp` is now `exedb` (bc2tools exedb ...); the old name will be removed");
+        return exedb_cli::main(rest);
     }
     #[cfg(feature = "navtools")]
     if first == "knavbuild" {

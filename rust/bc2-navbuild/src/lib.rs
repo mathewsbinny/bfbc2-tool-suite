@@ -924,7 +924,7 @@ impl Level {
                     }
                 }
             }
-            // Phase 2 (`FUN_011b31c0`, called at the end of `FUN_011b4050`): merge 4-connected compatible areas in the
+            // Phase 2 (`0x011B31C0`, called at the end of `0x011B4050`): merge 4-connected compatible areas in the
             // tile when they share no (x, z) column, respect above/below `0.9 * EntityHeight` clearance, and have no
             // unwalkable shared side between them.
             let n_areas = areas.len();

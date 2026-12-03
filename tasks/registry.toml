@@ -11126,7 +11126,7 @@ raised = "2026-11-30"
 done = "2026-11-30"
 depends = ["xbm-fonts"]
 score = { d = 2, t = 2, h = 2.0 }
-body = "Fix the caught main-loop __except fault in BFBC1 at 0x0041B07D (target=0x1B010104, 4-byte small-block pool during startBackgroundMovie -> FUN_00fa3410) so BFBC1 Gate 2 smoke passes with zero exceptions; resolve missing localization keys (SPLASH_PRESSTART, MENU_TITLE_ACHIEVE, MENU_TITLE_ARCADE) and wire BF1943 isTrial/isTrialExpired externs to clear the 'TRIAL EXPIRED.' badge."
+body = "Fix the caught main-loop __except fault in BFBC1 at 0x0041B07D (target=0x1B010104, 4-byte small-block pool during startBackgroundMovie -> 0x00FA3410) so BFBC1 Gate 2 smoke passes with zero exceptions; resolve missing localization keys (SPLASH_PRESSTART, MENU_TITLE_ACHIEVE, MENU_TITLE_ARCADE) and wire BF1943 isTrial/isTrialExpired externs to clear the 'TRIAL EXPIRED.' badge."
 source = "RenderDoc + Gate 2 live verification (2026-11-30)"
 
 [[task]]
@@ -11953,3 +11953,16 @@ source = "TR0; _rounds/xm0 REPORT; bfo docs/architecture/project-opfor-bfbc2.md 
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep, strike the opfor-dll item once hk1 merges" },
 ]
+
+[[task]]
+id = "tools-rs1"
+code = "TOOLS-RS1"
+title = "Rust replacements for the retired tasks/build.py, spec/trace.py and run_tests.py"
+lane = "next"
+repos = ["suite"]
+category = "tooling"
+tags = ["python-exit"]
+raised = "2026-12-03"
+score = { d = 3, t = 3, h = 6.0 }
+body = "PX2-PX7 (2026-12-01) deleted the suite's Python, including the task registry's generator and checker (tasks/build.py: ROADMAP's generated section, board.json, bfo's TASKS.md, --check, --fmt, merge, cut, next, stale, budget), the spec index and citation checker (spec/trace.py --emit / --check / --coverage) and the tiered test runner (run_tests.py: quick / game / full, -j, --plan). Nothing replaced them, so the generated trackers are hand-edited and the spec is unchecked. Port them as bc2tools subcommands (e.g. bc2tools tasks ..., bc2tools spec ..., bc2tools test <tier>), with the same outputs, and wire the checks into CI. Found by the 2026-12-03 audit."
+source = "the 2026-12-03 audit (the coordinator)"

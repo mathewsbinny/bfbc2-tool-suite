@@ -1,5 +1,5 @@
 //! Build and query the private decompiled database index (`<db>/index/decomp.bin`).
-//! Pure-Rust port of `tools/decomp/build_index.py` and `tools/decomp/decomp.py` (DC0 / DC1).
+//! Pure-Rust port of `tools/exedb/build_index.py` and `tools/exedb/decomp.py` (DC0 / DC1).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
@@ -556,7 +556,7 @@ impl Db {
         let bin_path = root.join("index").join("decomp.bin");
         if !bin_path.is_file() {
             return Err(format!(
-                "no index at {} (build it with: bfbc2 decomp index)",
+                "no index at {} (build it with: bc2tools exedb index)",
                 bin_path.display()
             ));
         }

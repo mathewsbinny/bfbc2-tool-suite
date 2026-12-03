@@ -1,5 +1,4 @@
-//! `k-navbuild`: end-to-end Rust reconstruction of Kynapse's `CMapBuilder` (`0x011460F0`) and `Linker`
-//! (`0x010D6xxx`) pipeline for BFBC2 `.hpd` path data.
+//! `k-navbuild`: a Rust navmesh builder producing BFBC2 `.hpd` path data.
 //!
 //! Runs all four Kynapse stages natively without delegating to `bc2-navbuild::build::build_graphs`:
 //! 1. [`udg`]: Uniform Discrete Grid walkability flood + `0x0114FE50` corner/diagonal mask cleanup + speck pruning.

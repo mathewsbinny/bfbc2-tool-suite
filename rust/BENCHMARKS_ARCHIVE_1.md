@@ -8185,7 +8185,7 @@ KYG-NODE-4 to KYG-PAR-1 and one open question added.
 
 **Method.**
 - **The executable.** `BFBC2Game.exe` (build 795745) read statically and read-only with capstone / pefile scratch
-  scripts (deleted): DICE's configuration writer (`FUN_00F194F0`), Kynapse's map-builder parameter reader
+  scripts (deleted): DICE's configuration writer (`0x00F194F0`), Kynapse's map-builder parameter reader
   (0x011483D0), its defaults (0x01146822) and info-file format (0x014C2EF8), and the HPD writer (0x011C5140). No
   Ghidra project, no game run.
 - **DICE's settings.** The four `AI/Pathfinding` partitions read out of `sp_common` / `mp_common` `level-00.fbrb`

@@ -276,14 +276,14 @@
     },
     {
       "budget_gb": 30,
-      "consumers": ["suite tools/decomp (BFBC2_DECOMP_DB; DOC1 moves its default here)", "spec citations with the private: prefix"],
+      "consumers": ["suite tools/exedb (BFBC2_DECOMP_DB; DOC1 moves its default here)", "spec citations with the private: prefix"],
       "kind": "private",
       "legacy": ["{projects}/battlefield-decomp-work/bfbc2-decomp", "{projects}/bfbc2-decomp-private"],
       "move": false,
       "name": "bfbc2-decomp",
       "path": "",
       "private": true,
-      "producer": "suite tools/decomp (round DC0): the database and a local-only git repository that never gets a remote",
+      "producer": "suite tools/exedb (round DC0): the database and a local-only git repository that never gets a remote",
       "regen_cost": "hours (Ghidra analysis)",
       "regenerable": "yes",
       "wait_for": ["DOC1"]

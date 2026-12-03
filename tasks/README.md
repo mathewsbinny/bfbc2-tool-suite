@@ -1,5 +1,13 @@
 # The task registry
 
+> **Status 2026-12-03:** `tasks/build.py`, `spec/trace.py`, `run_tests.py` and `rust/python_status.py` were
+> deleted with the rest of the suite's Python in PX2-PX7 (2026-12-01) and have no Rust replacement yet (task
+> TOOLS-RS1). Until it lands: the registry, `ROADMAP.md`'s generated section, `tasks/board.json` and
+> battlefield-opfor's `docs/tasks/TASKS.md` are kept in step by hand; spec rule ids and citations are not
+> machine-checked; the checks before a push are CI's (`.github/workflows/checks.yml`: `cargo fmt --check`,
+> `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`). The commands below describe the
+> retired tools.
+
 `tasks/registry.toml` is the one source of truth for every task of the project: the suite's rounds, battlefield-opfor's,
 xenolith's, Project OPFOR BFBC2's and the retired BF1943 projects', done or not (round TK0, 2026-11-28, seeded from round
 TR1's whole-history list and the user's 46 review decisions). The trackers people read are generated from it by

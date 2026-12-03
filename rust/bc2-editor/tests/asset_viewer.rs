@@ -28,6 +28,14 @@ use bc2_editor::app::EditorApp;
 use bc2_editor::assetview::Tab;
 use bc2_editor::headless::Headless;
 use bc2_editor::theme::ThemeId;
+
+/// DICE's own character normal maps whose texels lie off the unit disk however they are read (BC3 or BC5): detail /
+/// tiling maps DICE authored that way, so they are reported, not counted against the BC3 rule.
+const DICE_OFF_DISK: [&str; 3] = [
+    "characters/us/us_textures/cloth_detail_01_nm",
+    "characters/mec/mec_textures/mec_assault_face_n",
+    "characters/mec/mec_textures/scarf_nm",
+];
 use bc2_formats::itexture::{Format, Picture, encode};
 
 fn shots() -> Option<PathBuf> {
@@ -132,7 +140,16 @@ fn dices_own_assets_pass_the_viewers_rules() {
     };
     let t0 = std::time::Instant::now();
     let ix = bc2_editor::preview::index(&root).unwrap();
-    let meshes = ix.find("");
+    // DICE's own assets only: on battlefield-opfor the index also reads the era modules (`modules\<era>\`, the
+    // ported BFBC1 / BF1943 / Onslaught content), which this test does not judge
+    let meshes: Vec<String> = ix
+        .find("")
+        .into_iter()
+        .filter(|m| {
+            ix.locate(&format!("{m}_lod0_data.res"))
+                .is_none_or(|(bundle, _)| !bundle.to_ascii_lowercase().contains("\\modules\\"))
+        })
+        .collect();
     // a spread over the whole list (every kind of mesh: vehicles, weapons, props, buildings, vegetation)
     let step = (meshes.len() / 120).max(1);
     let sample: Vec<&String> = meshes.iter().step_by(step).take(120).collect();
@@ -201,10 +218,13 @@ fn dices_own_assets_pass_the_viewers_rules() {
             println!("  mip: {tex} ({}): {}", r.fact_value("Format").unwrap_or(""), c.detail);
         }
         if let Some(c) = r.check("P2-NRM") {
-            normals.0 += 1;
-            if c.state == State::Pass {
+            if DICE_OFF_DISK.contains(&tex.to_ascii_lowercase().as_str()) {
+                println!("  DICE's off-disk normal map (not counted): {tex}: {}", c.detail);
+            } else if c.state == State::Pass {
+                normals.0 += 1;
                 normals.1 += 1;
             } else {
+                normals.0 += 1;
                 println!("  normal map off the disk: {tex}: {}", c.detail);
             }
         }

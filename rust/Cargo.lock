@@ -475,6 +475,7 @@ dependencies = [
  "egui_dock",
  "embed-resource",
  "flate2",
+ "k-navbuild",
  "png",
  "pollster",
  "serde",

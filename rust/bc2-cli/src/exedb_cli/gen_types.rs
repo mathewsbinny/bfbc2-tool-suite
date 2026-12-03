@@ -1,5 +1,5 @@
 //! Turn `spec/typeinfo.json` into a Ghidra type plan (`index/types_plan.json`) for `ApplyTypes.java`.
-//! Port of `tools/decomp/gen_types.py` (DC0 / DC1).
+//! Port of `tools/exedb/gen_types.py` (DC0 / DC1).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -325,7 +325,7 @@ pub(super) fn build_plan(records: &serde_json::Map<String, Value>) -> Result<Typ
 
     let ordered: Vec<TypeEntry> = order.into_iter().filter_map(|n| types.remove(&n)).collect();
     Ok(TypePlan {
-        about: "Ghidra type plan from spec/typeinfo.json (bfbc2 decomp gen-types); facts only.",
+        about: "Ghidra type plan from spec/typeinfo.json (bc2tools exedb gen-types); facts only.",
         count: ordered.len(),
         types: ordered,
     })

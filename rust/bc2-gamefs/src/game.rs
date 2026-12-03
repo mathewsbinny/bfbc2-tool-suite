@@ -134,6 +134,11 @@ pub struct OpforNotFound {
 /// `XM9`: Resolve `battlefield-opfor` (`given`, `BFO_ROOT`, or `battlefield-opfor` beside/above `beside`),
 /// falling back to the deprecated `OPFOR_ROOT` / `project-opfor-bfbc2` candidates only if not found.
 ///
+/// An explicit choice always wins over discovery: `given`, then `BFO_ROOT`, then a set `OPFOR_ROOT` that holds a
+/// game copy (`game\`) or the Option B layout, and only then the folders found beside / above `beside`. (Before
+/// 2026-12-03 a set `OPFOR_ROOT` lost to an auto-discovered `battlefield-opfor`, so tools that still read
+/// `project-opfor-bfbc2`'s `game\` and `work\` could not be pointed back at it.)
+///
 /// # Errors
 /// Returns [`OpforNotFound`] if no valid `battlefield-opfor` or legacy OPFOR layout is found.
 pub fn find_opfor(given: Option<&str>, env: bool, beside: Beside<'_>) -> Result<PathBuf, OpforNotFound> {
@@ -146,6 +151,12 @@ pub fn find_opfor(given: Option<&str>, env: bool, beside: Beside<'_>) -> Result<
     if env && let Some(v) = std::env::var_os(BFO_ENV).filter(|v| !v.is_empty()) {
         let p = PathBuf::from(v);
         if is_bfo_layout(&p) {
+            return Ok(std::path::absolute(&p).unwrap_or(p));
+        }
+    }
+    if env && let Some(v) = std::env::var_os(OPFOR_ENV).filter(|v| !v.is_empty()) {
+        let p = PathBuf::from(v);
+        if p.join("game").is_dir() || is_bfo_layout(&p) {
             return Ok(std::path::absolute(&p).unwrap_or(p));
         }
     }

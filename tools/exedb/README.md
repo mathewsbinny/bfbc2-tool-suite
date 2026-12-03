@@ -1,4 +1,4 @@
-# tools/decomp: the decompiled database of BFBC2Game.exe
+# tools/exedb: the decompiled database of BFBC2Game.exe (`bc2tools exedb`)
 
 Round DC0 (2026-11-27). A Ghidra database of `BFBC2Game.exe` (PC, build 795745, 32-bit x86, 19,322,816 bytes),
 with the spec's types and names applied, every function decompiled to pseudo-C, and an index to query it.
@@ -8,23 +8,23 @@ first `battlefield-decomp-work\bfbc2-decomp\` in the folder holding the suite or
 (`bfbc2core.paths.decomp_root`; `bfbc2-decomp-private` until round DOC1): the
 Ghidra project, the pseudo-C, the index. That folder is the private git repository (no remote, ever):
 the database folders stay untracked by its .gitignore, and `opfor-research\` holds Project OPFOR BFBC2's
-decompiler-derived research (moved there in round DOC1; the spec cites it as `private:`). `run_dc.py` writes
+decompiler-derived research (moved there in round DOC1; the spec cites it as `private:`). `bc2tools exedb run` writes
 into no other git checkout.
 Only the scripts in this folder are committed. Never copy pseudo-C, strings or Ghidra output into a repo; cite
 **addresses** and rule ids instead (spec/README.md, "The decompiled database").
 
-## Looking things up (`decomp.py`)
+## Looking things up (`bc2tools exedb`)
 
 ```
-python tools\decomp\decomp.py 0x5B33C0            the function containing the address: facts, then its pseudo-C
-python tools\decomp\decomp.py Session::setState   a function by name (also by its Ghidra name)
-python tools\decomp\decomp.py --info 5B33C0       facts only: range, signature, class, callers, callees, strings, citing rules
-python tools\decomp\decomp.py --callers 5B33C0    callers (--callees: callees), one per line
-python tools\decomp\decomp.py --name Soldier      functions whose name or class contains the text
-python tools\decomp\decomp.py --string GameSettings   functions referencing a string containing the text
-python tools\decomp\decomp.py --rule AI-START-2   the addresses a spec rule cites and their functions
-python tools\decomp\decomp.py --stats             the database's counts (functions, coverage, gaps)
-python tools\decomp\decomp.py --unconfirmed       the functions nothing confirms (below)
+bc2tools exedb 0x5B33C0            the function containing the address: facts, then its pseudo-C
+bc2tools exedb Session::setState   a function by name (also by its Ghidra name)
+bc2tools exedb --info 5B33C0       facts only: range, signature, class, callers, callees, strings, citing rules
+bc2tools exedb --callers 5B33C0    callers (--callees: callees), one per line
+bc2tools exedb --name Soldier      functions whose name or class contains the text
+bc2tools exedb --string GameSettings   functions referencing a string containing the text
+bc2tools exedb --rule AI-START-2   the addresses a spec rule cites and their functions
+bc2tools exedb --stats             the database's counts (functions, coverage, gaps)
+bc2tools exedb --unconfirmed       the functions nothing confirms (below)
 ```
 
 Addresses are hex, with or without `0x`. `--db <folder>` picks another database; `--limit N` caps the lists;
@@ -68,23 +68,23 @@ sample.
   words picked from a sentence give `spec_<words>`. Every cited address carries a `[DC0]` comment naming its rules
   and sources.
 
-## Building or refreshing it (`run_dc.py`)
+## Building or refreshing it (`bc2tools exedb run`)
 
 Needs Ghidra 12.1.4 (`BFBC2_GHIDRA`, default `C:\Tools\ghidra_12.1.4_PUBLIC`) and a JDK (`JAVA_HOME`). The exe is only
 read; the script refuses a database folder inside a git checkout.
 
 ```
-python tools\decomp\run_dc.py all --heap 7G --threads 4     import + analyse (about 25 min), plan, apply, discover,
+bc2tools exedb run all --heap 7G --threads 4     import + analyse (about 25 min), plan, apply, discover,
                                                             confirm, export, index
-python tools\decomp\run_dc.py plan                          names (extract_names.py) + type plan (gen_types.py)
-python tools\decomp\run_dc.py apply                         ApplyTypes.java, ApplyNames.java (saved into the project)
-python tools\decomp\run_dc.py discover                      DiscoverFunctions.java (saved): orphan code, prologues
-python tools\decomp\run_dc.py confirm                       ConfirmFunctions.java: index\provenance.jsonl
-python tools\decomp\run_dc.py export --threads 4            ExportDb.java: pseudo-C + raw index + measure.json
-python tools\decomp\run_dc.py export --range 01250000-FFFFFFFF --timeout 4    a part again (64 KiB boundaries;
+bc2tools exedb run plan                          names (exedb extract-names) + type plan (exedb gen-types)
+bc2tools exedb run apply                         ApplyTypes.java, ApplyNames.java (saved into the project)
+bc2tools exedb run discover                      DiscoverFunctions.java (saved): orphan code, prologues
+bc2tools exedb run confirm                       ConfirmFunctions.java: index\provenance.jsonl
+bc2tools exedb run export --threads 4            ExportDb.java: pseudo-C + raw index + measure.json
+bc2tools exedb run export --range 01250000-FFFFFFFF --timeout 4    a part again (64 KiB boundaries;
                                                             its functions_<FIRST>.jsonl wins over the whole run's)
-python tools\decomp\run_dc.py measure                       measure.json and gaps.jsonl only
-python tools\decomp\run_dc.py index                         build_index.py: index\decomp.sqlite
+bc2tools exedb run measure                       measure.json and gaps.jsonl only
+bc2tools exedb run index                         the index: index\decomp.sqlite
 ```
 
 After a spec change, `plan`, `apply`, `export`, `index` bring the names up to date (apply is safe to repeat;
@@ -94,16 +94,16 @@ decompiler out.
 
 | File | Does |
 |---|---|
-| `extract_names.py` | every exe address the spec (`spec/**/*.md`, with its rule id), the crash reader's symbols, OPFOR's research notes and hook tables, and an older Ghidra project name; names, conflicts |
-| `gen_types.py` | `spec/typeinfo.json` as a Ghidra type plan (structures, enums, arrays) |
+| `bc2tools exedb extract-names` | every exe address the spec (`spec/**/*.md`, with its rule id), the crash reader's symbols, OPFOR's research notes and hook tables, and an older Ghidra project name; names, conflicts |
+| `bc2tools exedb gen-types` | `spec/typeinfo.json` as a Ghidra type plan (structures, enums, arrays) |
 | `ghidra_scripts/ApplyTypes.java` | classes from RTTI and the reflection, functions into classes, the types |
 | `ghidra_scripts/ApplyNames.java` | the names and `[DC0]` comments; where each address landed |
 | `ghidra_scripts/ExportDb.java` | the pseudo-C (`pseudo\XXXX.c`, one file per 64 KiB), `index\functions.jsonl`, `index\measure.json` and `index\gaps.jsonl` (regions outside functions, unresolved jumps; threads 0: measure only) |
 | `ghidra_scripts/DiscoverFunctions.java` | functions from orphan code and from prologues; `index\discovered.jsonl` |
 | `ghidra_scripts/ConfirmFunctions.java` | how each function was found, the doubtful ones' references; `index\provenance.jsonl` |
 | `ghidra_scripts/ExportSymbols.java` | the user and imported names of any Ghidra project, as JSON lines |
-| `build_index.py` | `index\decomp.sqlite` (functions, calls, strings, cites, meta) |
-| `decomp.py` | the lookup |
+| `bc2tools exedb index` | `index\decomp.sqlite` (functions, calls, strings, cites, meta) |
+| `bc2tools exedb <addr|name>` | the lookup |
 
 The private folder's layout: `ghidra\` (the project `BFBC2`), `pseudo\`, `index\` (decomp.sqlite, names.json,
 names_applied.jsonl, types_plan.json, types_report.json, discovered.jsonl, provenance.jsonl, measure.json, gaps.jsonl), `logs\`, `README.md`.

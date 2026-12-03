@@ -27,7 +27,7 @@ pub struct KynapseConfig {
     pub over_connection_ratio: f64,
     /// `OverSimplify` (`+0x584`: true by default).
     pub over_simplify: bool,
-    /// `this[0x596]` strict seam mode in `FUN_011b31c0` (`0x0114.c:5796` initializes to `false`).
+    /// `this[0x596]` strict seam mode in `0x011B31C0` (initialized to `false`).
     pub strict_area_seams: bool,
     /// Maximum in-place local map binary record size (`+0x598`: 32767 bytes triggers `0x011B4BB0` midline cut).
     pub max_local_map_binary_size: usize,

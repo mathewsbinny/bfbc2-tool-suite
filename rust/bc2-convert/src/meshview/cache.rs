@@ -54,12 +54,35 @@ fn walk(top: &str, visit: &mut dyn FnMut(&str, &[String]) -> bool) {
         walk(&join(top, &[&d]), visit);
     }
 }
-/// `meshview._bundles(root)`: (level-relative folder, bundle path) of the stock bundles, Package before Dist.
+/// The folders the index reads, in order: the game copy's `Package` then `Dist\win32` (battlefield-opfor's Option B
+/// layout: under `engine\` instead of `game\`, [`bc2_gamefs::game::game_dir`]), then on battlefield-opfor each era
+/// module `modules\<era>\` (its `levels\`, `async\` ... laid out as `Package` is), in name order.
+fn tops(root: &str) -> Vec<String> {
+    let base = bc2_gamefs::game::game_dir(std::path::Path::new(root));
+    let base = base.to_string_lossy().into_owned();
+    let mut out = vec![join(&base, &["Package"]), join(&base, &["Dist\\win32"])];
+    if bc2_gamefs::game::is_bfo_layout(std::path::Path::new(root)) {
+        let modules = join(root, &["modules"]);
+        let mut mods: Vec<String> = Vec::new();
+        if let Ok(rd) = std::fs::read_dir(&modules) {
+            mods.extend(
+                rd.flatten()
+                    .filter(|e| e.path().is_dir())
+                    .map(|e| e.file_name().to_string_lossy().into_owned()),
+            );
+        }
+        mods.sort();
+        out.extend(mods.iter().map(|m| join(&modules, &[m])));
+    }
+    out
+}
+
+/// `meshview._bundles(root)`: (level-relative folder, bundle path) of the stock bundles, Package before Dist (and on
+/// battlefield-opfor, the era modules after them).
 #[must_use]
 pub fn bundles(root: &str) -> Vec<(String, String)> {
     let mut out = Vec::new();
-    for w in ["Package", "Dist\\win32"] {
-        let top = join(root, &["game", w]);
+    for top in tops(root) {
         let n = top.chars().count();
         walk(&top, &mut |dp, files| {
             let rel = if dp == top {
@@ -94,9 +117,14 @@ pub fn bundles(root: &str) -> Vec<(String, String)> {
     out
 }
 
-/// The index's cache file: `<root>\work\tools_out\meshview_index.bin` ([`meshindex::CACHE_NAME`]).
+/// The index's cache file: `<root>\work\tools_out\meshview_index.bin` ([`meshindex::CACHE_NAME`]); on
+/// battlefield-opfor's Option B layout, which has no `work\`, `<root>\cache\meshview_index.bin` beside its
+/// `package.mft`.
 #[must_use]
 pub fn cache_path(root: &str) -> String {
+    if bc2_gamefs::game::is_bfo_layout(std::path::Path::new(root)) {
+        return join(root, &["cache", meshindex::CACHE_NAME]);
+    }
     join(root, &["work", "tools_out", meshindex::CACHE_NAME])
 }
 

@@ -16219,7 +16219,7 @@
 ],
 "id": "xbm-polish",
 "lane": "done",
-"note": "Fix the caught main-loop __except fault in BFBC1 at 0x0041B07D (target=0x1B010104, 4-byte small-block pool during startBackgroundMovie -> FUN_00fa3410) so BFBC1 Gate 2 smoke passes with zero exceptions; resolve missing localization keys (SPLASH_PRESSTART, MENU_TITLE_ACHIEVE, MENU_TITLE_ARCADE) and wire BF1943 isTrial/isTrialExpired externs to clear the 'TRIAL EXPIRED.' badge.",
+"note": "Fix the caught main-loop __except fault in BFBC1 at 0x0041B07D (target=0x1B010104, 4-byte small-block pool during startBackgroundMovie -> 0x00FA3410) so BFBC1 Gate 2 smoke passes with zero exceptions; resolve missing localization keys (SPLASH_PRESSTART, MENU_TITLE_ACHIEVE, MENU_TITLE_ARCADE) and wire BF1943 isTrial/isTrialExpired externs to clear the 'TRIAL EXPIRED.' badge.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {

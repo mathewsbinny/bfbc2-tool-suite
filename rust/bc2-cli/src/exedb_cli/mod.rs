@@ -1,4 +1,4 @@
-//! `bfbc2 decomp`: pure-Rust port of `tools/decomp/` (`decomp.py`, `run_dc.py`, `extract_names.py`,
+//! `bc2tools exedb`: pure-Rust port of `tools/exedb/` (`decomp.py`, `run_dc.py`, `extract_names.py`,
 //! `gen_types.py`, `build_index.py`; rounds DC0 / DC1).
 
 mod extract_names;
@@ -14,13 +14,13 @@ use crate::pystdio;
 
 const USAGE: &str = "\
 Usage:
-  bfbc2 decomp <addr|name> [--info] [--callers] [--callees] [--all] [--db <dir>] [--limit N]
-  bfbc2 decomp --name <part> | --string <text> | --rule <RULE-ID> | --stats | --unconfirmed [--db <dir>] [--limit N]
-  bfbc2 decomp plan [--db <dir>] [--opfor <dir>] [--bfopfor <dir>] [--old-symbols <file>] [--exe <file>]
-  bfbc2 decomp extract-names --out <file> [--opfor <dir>] [--bfopfor <dir>] [--private <dir>] [--old-symbols <file>] [--exe <file>]
-  bfbc2 decomp gen-types --out <file> [--typeinfo <file>]
-  bfbc2 decomp index [--db <dir>]
-  bfbc2 decomp run <all|import|plan|apply|discover|confirm|dc1|export|measure|index> [--db <dir>] [--exe <file>] [--heap 9G] [--threads 4] [--timeout 90] [--skip FIRST-LAST] [--range FIRST-LAST]";
+  bc2tools exedb <addr|name> [--info] [--callers] [--callees] [--all] [--db <dir>] [--limit N]
+  bc2tools exedb --name <part> | --string <text> | --rule <RULE-ID> | --stats | --unconfirmed [--db <dir>] [--limit N]
+  bc2tools exedb plan [--db <dir>] [--opfor <dir>] [--bfopfor <dir>] [--old-symbols <file>] [--exe <file>]
+  bc2tools exedb extract-names --out <file> [--opfor <dir>] [--bfopfor <dir>] [--private <dir>] [--old-symbols <file>] [--exe <file>]
+  bc2tools exedb gen-types --out <file> [--typeinfo <file>]
+  bc2tools exedb index [--db <dir>]
+  bc2tools exedb run <all|import|plan|apply|discover|confirm|dc1|export|measure|index> [--db <dir>] [--exe <file>] [--heap 9G] [--threads 4] [--timeout 90] [--skip FIRST-LAST] [--range FIRST-LAST]";
 
 const PROJECT: &str = "BFBC2";
 const PROGRAM: &str = "BFBC2Game.exe";
@@ -29,14 +29,14 @@ const WRITTEN: &[&str] = &["ghidra", "pseudo", "index", "logs"];
 fn suite_root() -> PathBuf {
     if let Ok(exe) = env::current_exe() {
         for anc in exe.ancestors() {
-            if anc.join("spec").join("typeinfo.json").is_file() && anc.join("tools").join("decomp").is_dir() {
+            if anc.join("spec").join("typeinfo.json").is_file() && anc.join("tools").join("exedb").is_dir() {
                 return anc.to_path_buf();
             }
         }
     }
     if let Ok(cwd) = env::current_dir() {
         for anc in cwd.ancestors() {
-            if anc.join("spec").join("typeinfo.json").is_file() && anc.join("tools").join("decomp").is_dir() {
+            if anc.join("spec").join("typeinfo.json").is_file() && anc.join("tools").join("exedb").is_dir() {
                 return anc.to_path_buf();
             }
         }
@@ -256,7 +256,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
     check_db_safety(&db)?;
     let idx = db.join("index");
     fs::create_dir_all(&idx).map_err(|e| format!("mkdir {}: {e}", idx.display()))?;
-    let scripts = suite.join("tools").join("decomp").join("ghidra_scripts");
+    let scripts = suite.join("tools").join("exedb").join("ghidra_scripts");
 
     let steps: Vec<&str> = if step == "all" {
         vec!["import", "plan", "apply", "discover", "confirm", "export", "index"]

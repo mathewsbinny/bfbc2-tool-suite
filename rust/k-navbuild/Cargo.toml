@@ -1,6 +1,6 @@
 [package]
 name = "k-navbuild"
-description = "End-to-end Rust reconstruction of Kynapse's CMapBuilder (0x011460F0) and Linker pipeline for BFBC2 .hpd path data"
+description = "Rust navmesh builder producing BFBC2 .hpd path data"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

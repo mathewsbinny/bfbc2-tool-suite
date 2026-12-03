@@ -6,7 +6,7 @@ This page indexes every document in the repository: what kind of document lives 
 
 - **This repository** holds documents about the suite itself: how to use each tool, how the code is built, and the normative rules the code implements (`spec/`).
 - **battlefield-opfor's knowledge base** (`docs/`) holds the narrative: plans, goals, decisions, research write-ups and task lists. The suite cites it as `bfo:docs/...` and it cites the spec by rule id.
-- **Decompiler-derived research is private.** It lives in the private decompilation repository, which the suite cites as `private:...` (`spec/README.md`, "The decompiled database"; `tools/decomp/README.md`).
+- **Decompiler-derived research is private.** It lives in the private decompilation repository, which the suite cites as `private:...` (`spec/README.md`, "The decompiled database"; `tools/exedb/README.md`).
 
 A plan, a decision or a research narrative written here belongs in the knowledge base. Leave a one-line pointer here.
 Round KB2 (2026-11-28) moved the editor record's rulings and plans, the L1 report, NavKit's research sections, the
@@ -61,7 +61,7 @@ specification's history, plans, task lists and its network study there; each pla
 | `bfbc2-shader-tools/` | `README.md`, `FORMAT.md`, `XENOS.md` |
 | `bfbc2-stockmp-ai/` | `README.md` |
 | `core/` | `README.md` (the `bfbc2core` package) |
-| `tools/decomp/` | `README.md` |
+| `tools/exedb/` | `README.md` |
 
 **`rust/`:** `README.md`, `bc2-xma/README.md`, `BENCHMARKS.md`, `BENCHMARKS_ARCHIVE_1.md`.
 

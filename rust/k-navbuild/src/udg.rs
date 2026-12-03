@@ -71,7 +71,7 @@ pub struct UdgSector {
     pub tiles: Vec<UdgTile>,
 }
 
-/// Kynapse's 8-neighbour corner/diagonal mask cleanup (`Kaim::CMapBuilder::FUN_0114fe50`, NKM3):
+/// Kynapse's 8-neighbour corner/diagonal mask cleanup (`0x0114FE50`, NKM3):
 /// operates on the 8-bit reachability mask at `CUdgVertex+0x0C` (bits 0..3 cardinal, bits 4..7 diagonal) to
 /// mark blocked diagonal corners when adjacent cardinal passages are absent.
 #[must_use]

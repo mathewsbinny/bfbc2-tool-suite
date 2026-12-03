@@ -769,6 +769,8 @@ input; they are small next to the path data caches capped above.
 ## Tests
 
 ```
+(retired 2026-12-01, task TOOLS-RS1: run `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings` and
+`cargo test --workspace` in `rust\` instead; game-tier tests run when a game copy is found)
 python run_tests.py quick      before every commit: no whole levels (see "The Rust tiers" below)
 python run_tests.py game       before every push: uses Project OPFOR BFBC2's game copy, the whole-level Rust tests too
 python run_tests.py full       after changing a format reader: every unpacked file and NavKit's regression on all 15 levels, about 5 hours with -j 2

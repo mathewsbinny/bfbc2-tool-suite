@@ -1,5 +1,5 @@
 //! `bfbc2 knavbuild <level> [--out <path>] [--opfor <dir>] [--no-linker] [--strict-seams] [--compare]`:
-//! CLI entry point for `k-navbuild` (the standalone end-to-end Kynapse `CMapBuilder` + `Linker` pipeline).
+//! CLI entry point for `k-navbuild` (a Rust navmesh builder producing BFBC2 `.hpd` path data).
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -16,7 +16,7 @@ use crate::pystdio;
 const USAGE: &str = "\
 Usage: bfbc2 knavbuild <level> [--out <path>] [--opfor <dir>] [--no-linker] [--strict-seams] [--compare]
 
-Builds <level> with k-navbuild (end-to-end Kynapse CMapBuilder 0x011460F0 + walkable Linker),
+Builds <level> with k-navbuild (the Rust navmesh builder),
 writes work\\navkit\\knavbuild\\<level>.hpd (or --out), runs hpdcheck, and with --compare prints
 the DICE navparity metrics.
 ";

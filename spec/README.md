@@ -1,5 +1,13 @@
 # The Frostbite 1 / Battlefield: Bad Company 2 specification
 
+> **Status 2026-12-03:** `tasks/build.py`, `spec/trace.py`, `run_tests.py` and `rust/python_status.py` were
+> deleted with the rest of the suite's Python in PX2-PX7 (2026-12-01) and have no Rust replacement yet (task
+> TOOLS-RS1). Until it lands: the registry, `ROADMAP.md`'s generated section, `tasks/board.json` and
+> battlefield-opfor's `docs/tasks/TASKS.md` are kept in step by hand; spec rule ids and citations are not
+> machine-checked; the checks before a push are CI's (`.github/workflows/checks.yml`: `cargo fmt --check`,
+> `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`). The commands below describe the
+> retired tools.
+
 A formal description of the Frostbite 1 engine's data, as Battlefield: Bad Company 2 (BFBC2) ships and loads it,
 and as the BFBC2 tool suite reads, writes and transforms it. Its purpose is the suite's quality: every reader and
 writer is held to a rule written down here, every rule names the code that implements it and the test that checks
@@ -141,11 +149,11 @@ After editing rules: `python spec/trace.py --emit`, then `--check`.
 A Ghidra database of `BFBC2Game.exe` (PC build 795745) with every function decompiled to pseudo-C lives **outside
 every public repo**, in `battlefield-decomp-work\bfbc2-decomp` beside the checkouts (`BFBC2_DECOMP_DB`; the private repository,
 which never has a remote; `bfbc2-decomp-private` until round DOC1). It is EA-derived and private. Its
-build scripts and the lookup tool are `tools/decomp/` (README there):
+build scripts and the lookup tool are `tools/exedb/` (README there):
 
 ```
-python tools/decomp/decomp.py 0x5B33C0          the function containing an address, with its pseudo-C
-python tools/decomp/decomp.py --rule AI-START-2  the addresses a rule cites, each with its function
+bc2tools exedb 0x5B33C0          the function containing an address, with its pseudo-C
+bc2tools exedb --rule AI-START-2  the addresses a rule cites, each with its function
 ```
 
 How rules use it:

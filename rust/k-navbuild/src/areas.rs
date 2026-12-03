@@ -229,7 +229,7 @@ fn partition_tile(tile: &UdgTile, level: &Level, gi0: i64, gj0: i64, cfg: &Kynap
                             s.insert(a);
                         }
                     } else if cardinal && (cfg.strict_area_seams || (v.y - nv.y).abs() >= seam_dy) {
-                        // `0x011B31C0` (`011B.c:2035-2540` for `this[0x596] == 0`): allow merge if a 2-step
+                        // `0x011B31C0`: allow merge if a 2-step
                         // cardinal walk-around exists on either perpendicular side of the seam.
                         let has_walkaround = !cfg.strict_area_seams && {
                             let perp: [(i64, i64); 2] = if dx != 0 { [(0, 1), (0, -1)] } else { [(1, 0), (-1, 0)] };
