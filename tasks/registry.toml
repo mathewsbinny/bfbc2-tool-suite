@@ -5545,6 +5545,34 @@ decisions = [
 ]
 
 [[task]]
+id = "nav-hpd-2"
+code = "NAV-HPD-2"
+title = "NAV-HPD-FIX follow-ups: path data per level at level start, side-file sector units, off-mesh snapping, planning off the game thread"
+lane = "next"
+repos = ["bfo"]
+category = "navai"
+tags = ["nemesis"]
+raised = "2026-12-03"
+depends = ["nav-hpd-fix"]
+score = { d = 3, t = 3, h = 5.0 }
+body = "Left by NAV-HPD-FIX: (1) the path data is picked once at start-up from [dev] nemesis_hpd / [dev] level, so levels started from the menu still get the flat grid: re-pick at each level start; (2) bfo reads only the global config/nemesis_traversal_v3.txt, not the suite's per-level <lv>.traversal.json, and the side-file loader still adds SectorOffsets as metres; (3) only 163 of 200 positions 1-4 m off a node snap onto the mesh, and in 6 m cell mode 1 of 20 MP_006 plans picked the wrong overlapping cell: snap to the nearest reachable point; (4) planning runs on the game thread (worst 161 ms): time-slice or move it off. Superseded by causeway's CW12 NavWorld where that lands first."
+source = "round NAV-HPD-FIX (2026-12-03)"
+
+[[task]]
+id = "nav-hpd-fix"
+code = "NAV-HPD-FIX"
+title = "Nemesis bots plan on the level's pathdata.hpd route graph at real heights when no side file exists"
+lane = "done"
+repos = ["bfo"]
+category = "navai"
+tags = ["nemesis"]
+raised = "2026-12-03"
+done = "2026-12-03"
+score = { d = 2, t = 2, h = 2.0 }
+body = "Stopgap until causeway (CW0's early fix, approved by the user). bfo had decoded pathdata.hpd but never used it, so without a side file the bots planned on a flat 2 m grid at height 0. Fixed three decoder bugs (the node position starts 4 bytes in; SectorOffsets are 100 m sector-grid units and node positions are already world space; sector-border nodes merged so routes cross sector lines) in crates/opfor-host/src/hpd_nav.rs, which agrees with the suite's reader on 8 real files; the graph becomes a Nemesis NavMesh (node for node up to 50,000 nodes per layer, else 6 m cells). Offline: nodes about 0.95 m above the terrain, 79 of 80 plans found, worst plan 161 ms. bfo merge ce0d472."
+source = "round NAV-HPD-FIX (2026-12-03)"
+
+[[task]]
 id = "nav-islands"
 code = "NAV-ISLANDS"
 title = "Edge / under-deck island class: follow-up investigation"
