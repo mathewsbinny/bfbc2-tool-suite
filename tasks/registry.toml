@@ -316,7 +316,7 @@ source = "ROADMAP Done (Process and specification); TR0 group SPEC"
 [[task]]
 id = "ais-rest2"
 code = "AIS-rest2"
-title = "What the bot AI spec left (play test and static items)"
+title = "What the bot AI spec left: the static items Nemesis still needs (M-COM state, kill scoring); the DICE-AI play-test dropped"
 lane = "later"
 repos = ["suite"]
 category = "navai"
@@ -324,9 +324,12 @@ tags = ["docs", "tooling"]
 raised = "2026-11-22"
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 0.8
-body = "2026-12-02: DC0 static pass completed for RE4 (NoNavigation::spec_bot_constructor 0xE6C0B0 + Senses::isVisible 0xE82D70), RE5 (ServerOrderEntity::IssueOrder 0x5A5490 + spec_decision_pass 0xE6D8B0), RE7 (soldier aim-state word 0x68E620/0x68E5E0 +0x28D + dirty bit 0x400, spec_soldier_s_own_aim 0x6ABC30), RE8 (BehaviourFire slots 5/13 0xEC4FE0/0xECAA90), and RE9 (spec_kill_scoring 0x86C070 -> spec_score_award 0x86BE20, stats finalize 0x84CB90), documented in bfo:docs/tasks/spec-task-notes.md. Remaining: in-game play-test plan steps 1-10 (on hold)."
+body = "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (documented in bfo:docs/tasks/spec-task-notes.md). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped."
 scope = "what round AIS-rest left (`bfo:docs/tasks/spec-task-notes.md` \"Bot AI\", moved from `spec/engine/bot_ai.md` \"Reverse engineering still needed\" in KB2; its nine items are this task's children AIS-rest2-RE1 - RE9; the static half was done by round SPG2-rest3): the play test when in-game tests resume (the checklist in that note, \"Play-test plan for item 1\", steps 1 - 10: probes on the AI input object's slots and the soldier interface, a held-EIA write test, a seated driver, the kill probe for BOT-SCO-*, tickets and Rush lives for BOT-GS-6 / BOT-GS-8, the fire behaviour's action object), which turns BOT-CTL-2 / BOT-CTL-3 / BOT-CTL-7 verified and decides between driving DICE's AI and own decisions on DICE's body; statically still open: the combat fire site (RE item 8, narrowed to `BehaviourFire`'s action object), the M-COM's armed state (item 3), the bot's unnamed parts (item 4), the order issue 0x5A5490 and the urgency sum, who sets the proxy's seat-entry request"
 source = "TR0; ROADMAP Queued AIS-rest2"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "AIS-rest2 retargeted: the in-game play-test that decided between DICE's AI and own decisions is moot (Nemesis); only the static items Nemesis needs (RE3, kill scoring) stay. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "ais-rest2-re1"
@@ -423,18 +426,23 @@ source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-t
 id = "ais-rest2-re6"
 code = "AIS-rest2-RE6"
 title = "Who sets the seat-entry request"
-lane = "later"
+lane = "dropped"
 repos = ["suite"]
 category = "navai"
 tags = ["re", "bots"]
 raised = "2026-11-28"
 parent = "ais-rest2"
+merged_into = ["ais-rest2"]
 kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-CTL-8"]
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
+reason = "Obsolete for MP: it finds how DICE's AI code sets the proxy's seat-entry request (BOT-CTL-8); Nemesis virtual players enter seats through player input (the user, 2026-12-03)"
 body = "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "AIS-rest2-RE6 dropped: seat entry for MP bots is Nemesis player input, not DICE's AI proxy. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "ais-rest2-re7"
@@ -493,7 +501,7 @@ source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-t
 [[task]]
 id = "aiw"
 code = "AIW"
-title = "The AI behaviour simulator, bot AI debugger and tactical map authoring as editor workspaces"
+title = "The AI behaviour simulator, Nemesis bot debugger and tactical map authoring as editor workspaces"
 lane = "later"
 repos = ["suite", "OPFOR"]
 category = "navai"
@@ -501,8 +509,11 @@ tags = ["editor"]
 raised = "2026-11-16"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 8.0
-body = "Named in the ROADMAP's priority text and EDITOR_ARCHITECTURE section 10, but no queued row. Includes OPFOR's planned suite milestones M6 / M7 (bot AI debugger with OPFOR telemetry, tactical authoring, raised 2026-10-26)."
+body = "Named in the ROADMAP's priority text and EDITOR_ARCHITECTURE section 10, but no queued row. Now built on Nemesis replays and causeway's data: the bot debugger reads Nemesis telemetry and recorded nav events (CW12), tactical authoring edits causeway's tactical layer (cover points, visibility clusters, CW11). Includes OPFOR's planned suite milestones M6 / M7 (raised 2026-10-26)."
 source = "TR0; ROADMAP Priority order 2 (GUIs); bfo docs/architecture/opfor-readme.md Status"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "AIW retargeted to Nemesis replays and causeway's tactical layer (CW11 / CW12) instead of DICE AI telemetry. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "apt-ap1"
@@ -1892,17 +1903,20 @@ source = "bfo 911dea4"
 [[task]]
 id = "bot-gate1"
 code = "BOT-GATE1"
-title = "The BOT-MEAS1 gate per level in Setup, logged and shown"
+title = "The causeway navigation gate per level in Setup (BOT-MEAS1's gate idea), logged and shown"
 lane = "later"
 repos = ["bfo"]
 category = "release"
 raised = "2026-11-28"
 parent = "setup-aud0"
-depends = ["bot-meas1", "bot-setup1", "setup-suite-cli"]
+depends = ["bot-meas1", "bot-setup1", "setup-suite-cli", "cw14"]
 score = { d = 3, t = 2, h = 1.5 }
 est_h = 0.2
-body = "the BOT-MEAS1 gate per level in Setup, logged and shown"
+body = "Setup runs the navigation measurement gate per level on the baked causeway data (CW14's gates; routes found, islands, walkable area, bake time and size) before installing it, logged and shown. The .hpd gate stays only for the frozen campaign / Onslaught path."
 source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "BOT-GATE1 retargeted: Setup's per-level gate runs on causeway's baked data (CW14); the .hpd gate remains for the frozen campaign / Onslaught path only. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "bot-meas1"
@@ -1974,20 +1988,21 @@ decisions = [
 [[task]]
 id = "botm-mm1"
 code = "BOTM-MM1"
-title = "botmeasure: multimodal routes (carrier to objective by craft) and their gate"
+title = "botmeasure on causeway: multimodal routes (carrier to objective by craft) and their gate"
 lane = "later"
 repos = ["suite"]
 category = "navai"
 tags = ["bots", "navigation", "gate", "pacific"]
 raised = "2026-11-28"
 parent = "bot-meas1"
-depends = ["ww2-plan1"]
+depends = ["cw9"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 2.5
-body = "Plans list side-file worlds beside the .hpd; per team carrier spawn x objective: found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %)."
+body = "The BOTM-GATE idea kept, measured on causeway's .cwnav and multimodal planner (CW9, folded into CW14's gate): per team carrier spawn x objective, found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %). No .hpd side-file worlds."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "BOTM-MM1 retargeted: same gate, measured on causeway's multimodal planner (CW9 / CW14) instead of .hpd plus side-file worlds. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -4754,8 +4769,11 @@ raised = "2026-11-20"
 kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
 score = { d = 3, t = 5, h = 36.0 }
 est_h = 3.6
-body = "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0, bot AI playtest steps 1-10 (absorbs AIS-rest2-RE1/RE2), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1)."
+body = "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with AIS-rest2's retarget; Nemesis bot live runs are CW13 / WW2-LIVE1."
 source = "TR0; ROADMAP On hold; BENCHMARKS Left sections; PACIFIC_GAP_ANALYSIS 2 'Built, waiting for a human check'; DEVELOPMENT_NOTES section 4 status per map; STOCK_MP_AI_PLAN 14; DEVELOPMENT_NOTES section 7; DEVELOPMENT_NOTES where to resume 2026-10-26"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "INGAME: the bot AI playtest steps 1-10 dropped from the backlog (MP bots are Nemesis); Nemesis live runs are CW13 / WW2-LIVE1. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "inp0-inp6"
@@ -5374,18 +5392,20 @@ source = "TR0; MV0 report ranked list 9, Missing (c)"
 [[task]]
 id = "nam-bots"
 code = "NAM-BOTS"
-title = "Bots on every Vietnam map, and the maps restored to playability"
+title = "Nemesis bots on every Vietnam map (causeway bake), and the maps restored to playability"
 lane = "later"
 repos = ["suite", "bfo"]
 category = "navai"
 tags = ["eras"]
 raised = "2026-11-28"
+depends = ["cw4", "cw13"]
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 1.6
-body = "NavKit builds and stock-MP AI layers for the Vietnam expansion's maps, with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling)"
+body = "Bots on every Vietnam map: causeway bakes the Vietnam levels through bc2-causeway (CW4) and Nemesis plays them in the host (CW13), with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling). No NavKit builds or stock-MP Kynapse layers for them."
 source = "KB1 contradiction K15"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (K15) and chat, 2026-11-28", choice = "Yes: bots on every Vietnam map (NavKit builds and stock-MP AI layers for them)", note = "Vietnam's maps also get bots and restoration to playability" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "NAM-BOTS retargeted: Vietnam bots via causeway bakes and Nemesis, not NavKit builds and stock-MP AI layers (the 2026-11-28 'yes, bots on every Vietnam map' stands). (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -5576,16 +5596,21 @@ source = "round NAV-HPD-FIX (2026-12-03)"
 id = "nav-islands"
 code = "NAV-ISLANDS"
 title = "Edge / under-deck island class: follow-up investigation"
-lane = "later"
+lane = "dropped"
 repos = ["suite"]
 category = "navai"
 tags = ["bots", "navkit"]
 raised = "2026-11-28"
 parent = "nav-joingap"
 depends = ["nav-joingap"]
+merged_into = ["cw14"]
 est_h = 3.0
+reason = "NavKit frozen for DICE's campaign and Onslaught AI: no further DICE-parity island work; the under-deck / edge points go to CW14's gates (the user, 2026-12-03)"
 body = "Spawn / objective points on lower layers or under decks (mp_005gr (-2.4, 322.2), M-COM (176.8, 467.5)) that the plain flood joins to main; follow-up to NAV-JOINGAP."
 source = "_rounds/nav-gaps0/findings.json"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "NAV-ISLANDS dropped: NavKit's .hpd island class is frozen; the listed spawn / objective points are test material for causeway's CW14 gates. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "nav-joingap"
@@ -5920,16 +5945,20 @@ source = "ROADMAP Done (The Rust core (`bc2_native`) and retiring the Python); T
 id = "nk5-rest2"
 code = "NK5-rest2"
 title = "NavKit build memory if a level outgrows the budget"
-lane = "later"
+lane = "dropped"
 repos = ["suite"]
 category = "navai"
 tags = ["editor"]
 raised = "2026-11-22"
 score = { d = 3, t = 2, h = 1.8 }
 est_h = 0.2
+reason = "NavKit frozen for DICE's campaign and Onslaught AI (the user, 2026-12-03): no further build-memory work unless a campaign level breaks, which would be a new task"
 body = "Conditional round: stage a reduced, stage b traced in sector chunks."
 scope = "if a level grows past the memory budget (`rust/BENCHMARKS.md` \"NK5\", \"What is left\" item 3; NK5-rest retired `navbuild.py`): stage a reduced to what the merge reads before stage b, stage b's tracing in chunks of sectors"
 source = "TR0; ROADMAP Queued NK5-rest2"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "NK5-rest2 dropped: NavKit build memory work stopped with the freeze. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "nk6"
@@ -9660,18 +9689,18 @@ source = "OPFOR git c094e5e"
 [[task]]
 id = "stockmp-next"
 code = "STOCKMP-NEXT"
-title = "The battlefield-opfor bot family: the stock-MP AI's next layers, with BOTS-SCOREBOARD, BOTS-KITS, BOTS-BREACH and BOTS-COMMAND"
+title = "The battlefield-opfor Nemesis bot family: the next layers (squads, Conquest re-targeting, patrols, named bots on the scoreboard, random MP kits, runtime breach links)"
 lane = "bfo"
 repos = ["bfo"]
 category = "navai"
 raised = "2026-10-26"
-depends = ["ais-rest2"]
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 1.6
-body = "Next layers of battlefield-opfor stock-MP bots: Conquest re-targeting on capture, squads, vehicles, and patrols. Absorbs BOTS-SCOREBOARD (named bots on both teams' scoreboards), BOTS-KITS (randomized 4-class MP kits), BOTS-BREACH (runtime breach-link activation on wall destruction; offline k-navbuild wiring done), and BOTS-COMMAND (runtime native AI order injection)."
+body = "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers remain only for the campaign / Onslaught path."
 source = "STOCK_MP_AI_PLAN 13.4"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rehome as a bfo bot family (with the BOTS-* cards)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "STOCKMP-NEXT retargeted to the Nemesis bot family: BOTS-COMMAND obsolete, BOTS-BREACH to causeway CW5 / CW13; the dependency on AIS-rest2 (the DICE AI play-test) removed. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -10186,16 +10215,20 @@ source = "TR0; memory bc2-offline-skirmish-project; PACIFIC_GAP_ANALYSIS G2; DEV
 [[task]]
 id = "veh-ai-heli"
 code = "VEH-AI-HELI"
-title = "Helicopter bots for BFBC2 and Vietnam"
+title = "Helicopter bots for BFBC2 and Vietnam as Nemesis air controllers on causeway's air domain"
 lane = "later"
 repos = ["OPFOR", "bfo", "suite"]
 category = "navai"
 tags = ["bots"]
 raised = "2026-11-28"
 parent = "veh-ai"
+depends = ["cw8", "cw10", "cw13"]
 est_h = 10.0
-body = "Clear DICE's InvalidForAI / Forbidden driver-seat flags, set HasFlyingAI per level and generate an AerialHeightmap per level; after the BFBC2 bots core. Hours a placeholder."
+body = "Nemesis virtual players fly the helicopters (AH60, AH64, Mi28, Huey) through player input, on causeway's air layer (CW8 flight floor and helicopter A*, CW10 steering, CW13 host events). No seat-flag route: DICE's InvalidForAI / Forbidden driver-seat flags, HasFlyingAI and a per-level AerialHeightmap only matter for DICE's own AI and are not touched. Per-level data is causeway's baked air field. After the BFBC2 bots on causeway (CW13). Hours a placeholder."
 source = "_rounds/botm-air0/findings.json"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "VEH-AI-HELI retargeted from the seat-flag / HasFlyingAI route for DICE's helicopter AI to Nemesis air controllers on causeway's domains (CW8 / CW10 / CW13). (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
 
 [[task]]
 id = "viet-default"
@@ -10653,22 +10686,23 @@ decisions = [
 [[task]]
 id = "ww2-bots1"
 code = "WW2-BOTS1"
-title = "WW2 decision layer in the host: roles, seat claims, cradle release, pilot missions and damage policy"
+title = "WW2 bot behaviour as Nemesis controllers in the host: roles, seat claims, cradle release, pilot missions and damage policy"
 lane = "later"
 repos = ["bfo"]
 category = "navai"
 tags = ["pacific", "bots", "host"]
 raised = "2026-11-28"
 parent = "veh-ai"
-depends = ["ww2-plan1", "ww2-drive1", "ww2-flight1", "ww2-re1"]
+depends = ["cw9", "cw6", "cw8", "cw13", "ww2-re1"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 4.5
-body = "Role allocator (pilot / AA gunner / boat crew / infantry) over the BFBC2 bots core; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release; pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; offline simulator."
+body = "Role allocator (pilot / AA gunner / boat crew / infantry) as Nemesis decision layers over virtual ServerPlayers, planning through causeway's multimodal planner and seat reservations (CW9) and driving legs with CW6 / CW8 / CW10; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release (WW2-RE1); pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; headless nemesis-sim scenarios instead of a separate offline simulator."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Pilot bail-out / return-to-repair thresholds fixed per difficulty first; the learning layer (WW2-LEARN1) may tune them per map later" },
     { date = "2026-11-28", by = "the coordinator", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Landing-craft driver waits for up to 4 passengers or 20 s, configurable" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-BOTS1 retargeted: the WW2 decision layer is Nemesis controllers on causeway (CW9 / CW6 / CW8 / CW13) instead of Rust followers behind DICE's ground driver and side files; WW2-BOT0's design assumption replaced. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -10745,19 +10779,22 @@ source = "OPFOR git 1c05ead"
 id = "ww2-drive1"
 code = "WW2-DRIVE1"
 title = "Run-time vehicle followers in Rust: hybrid A*, pure pursuit, stuck recovery"
-lane = "later"
+lane = "dropped"
 repos = ["suite", "bfo"]
 category = "navai"
 tags = ["pacific", "bots"]
 raised = "2026-11-28"
 parent = "veh-ai"
 depends = ["ww2-sea1"]
+merged_into = ["cw6", "cw7", "cw10"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 4.0
+reason = "Superseded by CW6 (ground vehicles and boats: lattice hybrid A*, port of rsnvhybrid), CW7 and CW10 (steering); Nemesis controllers drive them (the user, 2026-12-03)"
 body = "Port of the user's rsnav_hybrid / rsnav_vehicle (16-heading lattice, per-kind primitives: car 4.5 m, boat 8 m, tanks pivot; corner speed planning; stuck recovery) with its kinematic simulator: LCVP 96/96 including cradle drops, jeep / tank 120/120; outputs as BOT-VEH-5 analog levels through AI input slot 3."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-DRIVE1 superseded by CW6 / CW7 / CW10: the vehicle followers are causeway's hybrid A* and steering consumed by Nemesis domain controllers. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -10786,15 +10823,17 @@ source = "OPFOR git 7019aed"
 id = "ww2-flight1"
 code = "WW2-FLIGHT1"
 title = "Run-time flight follower in Rust: take-off, patrol, strafe / bomb, bail-out, landing"
-lane = "later"
+lane = "dropped"
 repos = ["suite", "bfo"]
 category = "navai"
 tags = ["pacific", "bots"]
 raised = "2026-11-28"
 parent = "veh-ai"
 depends = ["ww2-air1"]
+merged_into = ["cw8", "cw10"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 5.0
+reason = "Superseded by CW8 (air: flight floor, helicopter A*, Dubins-airplane, take-off / landing) and CW10; Nemesis air controllers fly (the user, 2026-12-03)"
 body = "Port of rsnav_flight (65 KB C) and its point-mass simulator (374/374 runs): phases take-off, cruise, patrol, attack (guns, bomb release), bail-out over a drop point, return and land on a repair pad; outputs bank / climb / heading / speed mapped to the ported planes' seat input (WW2-RE1)."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28); _rounds/nap-ai0/findings.json (REG2 evidence)"
 decisions = [
@@ -10802,6 +10841,7 @@ decisions = [
     { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (REG2 / NAP-AI0, merged from the dropped WW2-AIR)", choice = "Napisal's AI / Settings raises are a measured starting point only; keep DICE's 2.5 m vehicle-radius check" },
     { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (REG2 / NAP-AI0, merged from the dropped WW2-AIR)", choice = "Helicopter AI on a jet analysed on paper: poor; build our own air controller instead (reusable from the nap-ai0 analysis: target / threat evaluation, the Evasive trigger, turret AI, the heightmap, the analog input path)" },
     { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (REG2 / NAP-AI0, merged from the dropped WW2-AIR)", choice = "Napisal's mods are open to reuse with credit", note = "agent_rules.md exception" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-FLIGHT1 superseded by CW8 / CW10; the flight phases (take-off, patrol, attack, bail-out, landing) and the rsnav_flight / simulator facts carry over as CW8's inputs and Nemesis pilot behaviour. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -10900,7 +10940,7 @@ source = "OPFOR git 295b7a4, a990d62"
 id = "ww2-kyboat"
 code = "WW2-KYBOAT"
 title = "Experiment: a third Kynapse world for boats"
-lane = "hold"
+lane = "dropped"
 repos = ["suite", "bfo"]
 category = "navai"
 tags = ["pacific", "bots", "navkit"]
@@ -10910,30 +10950,33 @@ depends = ["ww2-sea1"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 needs_slot = true
 est_h = 2.0
+reason = "Obsolete: boats get causeway's water layer (CW7) driven by Nemesis, so an experiment with a third Kynapse world for DICE's driver is no longer wanted (the user, 2026-12-03)"
 body = "The runtime builds one database per PathfindingTypes entry (0xF2EFF0 / 0xF1B980 loop the list), but no behaviour drives a boat by Kynapse (PBL is NTNone). One live check whether a boat PathfindingType plus a PBL-like NTGround behaviour makes DICE's driver use it; not the plan."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Stays on hold (an experiment, not the plan)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-KYBOAT dropped: boats are CW7; no further DICE-AI experiments for MP. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
 id = "ww2-learn1"
 code = "WW2-LEARN1"
-title = "Per-map learning for WW2 bots (landing zones, AA danger, craft stuck spots)"
+title = "Per-map learning for WW2 bots (landing zones, AA danger, craft stuck spots) on causeway data"
 lane = "later"
 repos = ["bfo"]
 category = "navai"
 tags = ["pacific", "bots"]
 raised = "2026-11-28"
 parent = "ww2-nav"
-depends = ["ww2-live1"]
+depends = ["ww2-live1", "cw13"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 3.0
-body = "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on .hpd and side-file nodes, read as leg cost multipliers."
+body = "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on causeway nav nodes / tiles (not .hpd or side-file nodes), read by Nemesis as leg cost multipliers."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "May tune the pilot bail-out / return-to-repair thresholds per map, starting from the fixed per-difficulty values" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-LEARN1 retargeted: statistics live on causeway's nav data and feed Nemesis leg costs, not .hpd / side-file nodes. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -10951,7 +10994,7 @@ source = "OPFOR git 3522bad"
 [[task]]
 id = "ww2-live1"
 code = "WW2-LIVE1"
-title = "WW2 bots live block: carrier to beach by LCVP, pilots, AA"
+title = "WW2 bots live block (Nemesis on causeway): carrier to beach by LCVP, pilots, AA"
 lane = "later"
 repos = ["bfo"]
 category = "navai"
@@ -10962,11 +11005,12 @@ depends = ["ww2-bots1"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 needs_slot = true
 est_h = 3.0
-body = "Needs the user's approval. Wake: bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage."
+body = "Needs the user's approval. Wake: Nemesis bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Still needs the user's live-run approval before it runs" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-LIVE1 retitled for Nemesis bots on causeway; pass lines and the live-run approval requirement unchanged. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -10992,10 +11036,11 @@ tags = ["pacific", "navai", "formats"]
 raised = "2026-10-30"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 8.0
-body = "The original WW2 side goal (Zero, Kurogane, Corsair, Chi-Ha, Bofors, B-25); now an editor job (E-rounds, TG, CM0); includes its navmesh and bots. The acceptance project for the editor's WW2 mode; see CM0 and TG5"
+body = "The original WW2 side goal (Zero, Kurogane, Corsair, Chi-Ha, Bofors, B-25); now an editor job (E-rounds, TG, CM0); includes its causeway nav bake and Nemesis bots (no NavKit build). The acceptance project for the editor's WW2 mode; see CM0 and TG5"
 source = "TR0; memory ww2-map-side-goal; PACIFIC_GAP_ANALYSIS 3.1"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep as the WW2 acceptance project" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-MAP: its navmesh and bots are a causeway bake plus Nemesis, not NavKit and DICE's AI. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]
@@ -11201,21 +11246,24 @@ source = "OPFOR git 8cebad3..247d16b; bfo docs/plans/opfor/WW2_PORT_PLAN.md"
 id = "ww2-plan1"
 code = "WW2-PLAN1"
 title = "Multimodal planner in Rust: foot + land + boat + air, nearest capable vehicle, seat ledger"
-lane = "later"
+lane = "dropped"
 repos = ["suite"]
 category = "navai"
 tags = ["pacific", "bots", "navigation"]
 raised = "2026-11-28"
 parent = "ww2-nav"
 depends = ["ww2-sea1"]
+merged_into = ["cw9"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 4.0
+reason = "Superseded by CW9 (causeway's multimodal planner: transition nodes, seat reservations) - bots are Nemesis players on causeway, not a Rust side-file planner (the user, 2026-12-03)"
 body = "navdomains (hierarchical, exact) + rsnvtrip into bc2_navbuild::domains: per-domain transition tables, availability, choice of the nearest available vehicle able to cross to the objective's island, seat-claim API (driver exclusive, passengers, gunners, AA seats), replanning on claim loss / vehicle destroyed or taken / objective change; exactness test against flat Dijkstra."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Coral Sea: bots use planes only (no boats between the ships)" },
     { date = "2026-11-28", by = "the coordinator", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Side file: extend the existing bfbc2-traversal format to v3 (one format, no separate domains.json)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-PLAN1 superseded by CW9: the multimodal planner (nearest capable vehicle, seat ledger, replanning) is causeway's; R1 and R2 above. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
 ]
 
 [[task]]

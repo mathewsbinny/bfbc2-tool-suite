@@ -307,11 +307,11 @@
 "code": "AIS-rest2",
 "contention": false,
 "date": "2026-11-22",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "ais-rest2",
 "lane": "later",
-"note": "2026-12-02: DC0 static pass completed for RE4 (NoNavigation::spec_bot_constructor 0xE6C0B0 + Senses::isVisible 0xE82D70), RE5 (ServerOrderEntity::IssueOrder 0x5A5490 + spec_decision_pass 0xE6D8B0), RE7 (soldier aim-state word 0x68E620/0x68E5E0 +0x28D + dirty bit 0x400, spec_soldier_s_own_aim 0x6ABC30), RE8 (BehaviourFire slots 5/13 0xEC4FE0/0xECAA90), and RE9 (spec_kill_scoring 0x86C070 -> spec_score_award 0x86BE20, stats finalize 0x84CB90), documented in bfo:docs/tasks/spec-task-notes.md. Remaining: in-game play-test plan steps 1-10 (on hold).",
+"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (documented in bfo:docs/tasks/spec-task-notes.md). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -323,7 +323,7 @@
 "docs",
 "tooling"
 ],
-"title": "What the bot AI spec left (play test and static items)",
+"title": "What the bot AI spec left: the static items Nemesis still needs (M-COM state, kill scoring); the DICE-AI play-test dropped",
 "version": ""
 },
 {
@@ -451,10 +451,10 @@
 "code": "AIS-rest2-RE6",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "ais-rest2-re6",
-"lane": "later",
+"lane": "dropped",
 "note": "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
 "onRoadmap": true,
 "repo": "suite",
@@ -547,11 +547,11 @@
 "code": "AIW",
 "contention": false,
 "date": "2026-11-16",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "aiw",
 "lane": "later",
-"note": "Named in the ROADMAP's priority text and EDITOR_ARCHITECTURE section 10, but no queued row. Includes OPFOR's planned suite milestones M6 / M7 (bot AI debugger with OPFOR telemetry, tactical authoring, raised 2026-10-26).",
+"note": "Named in the ROADMAP's priority text and EDITOR_ARCHITECTURE section 10, but no queued row. Now built on Nemesis replays and causeway's data: the bot debugger reads Nemesis telemetry and recorded nav events (CW12), tactical authoring edits causeway's tactical layer (cover points, visibility clusters, CW11). Includes OPFOR's planned suite milestones M6 / M7 (raised 2026-10-26).",
 "onRoadmap": true,
 "repo": "suite · OPFOR",
 "score": {
@@ -562,7 +562,7 @@
 "tags": [
 "editor"
 ],
-"title": "The AI behaviour simulator, bot AI debugger and tactical map authoring as editor workspaces",
+"title": "The AI behaviour simulator, Nemesis bot debugger and tactical map authoring as editor workspaces",
 "version": ""
 },
 {
@@ -2681,15 +2681,16 @@
 "code": "BOT-GATE1",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
+"decided": true,
 "depends": [
 "bot-meas1",
 "bot-setup1",
-"setup-suite-cli"
+"setup-suite-cli",
+"cw14"
 ],
 "id": "bot-gate1",
 "lane": "later",
-"note": "the BOT-MEAS1 gate per level in Setup, logged and shown",
+"note": "Setup runs the navigation measurement gate per level on the baked causeway data (CW14's gates; routes found, islands, walkable area, bake time and size) before installing it, logged and shown. The .hpd gate stays only for the frozen campaign / Onslaught path.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2698,7 +2699,7 @@
 "t": 2
 },
 "tags": [],
-"title": "The BOT-MEAS1 gate per level in Setup, logged and shown",
+"title": "The causeway navigation gate per level in Setup (BOT-MEAS1's gate idea), logged and shown",
 "version": ""
 },
 {
@@ -2793,11 +2794,11 @@
 "date": "2026-11-28",
 "decided": true,
 "depends": [
-"ww2-plan1"
+"cw9"
 ],
 "id": "botm-mm1",
 "lane": "later",
-"note": "Plans list side-file worlds beside the .hpd; per team carrier spawn x objective: found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %).",
+"note": "The BOTM-GATE idea kept, measured on causeway's .cwnav and multimodal planner (CW9, folded into CW14's gate): per team carrier spawn x objective, found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %). No .hpd side-file worlds.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -2807,7 +2808,7 @@
 "gate",
 "pacific"
 ],
-"title": "botmeasure: multimodal routes (carrier to objective by craft) and their gate",
+"title": "botmeasure on causeway: multimodal routes (carrier to objective by craft) and their gate",
 "version": ""
 },
 {
@@ -6934,11 +6935,11 @@
 "code": "INGAME",
 "contention": false,
 "date": "2026-11-20",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "ingame",
 "lane": "hold",
-"note": "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0, bot AI playtest steps 1-10 (absorbs AIS-rest2-RE1/RE2), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1).",
+"note": "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with AIS-rest2's retarget; Nemesis bot live runs are CW13 / WW2-LIVE1.",
 "onRoadmap": true,
 "repo": "all · OPFOR · bfo · suite",
 "score": {
@@ -7894,10 +7895,13 @@
 "contention": false,
 "date": "2026-11-28",
 "decided": true,
-"depends": [],
+"depends": [
+"cw4",
+"cw13"
+],
 "id": "nam-bots",
 "lane": "later",
-"note": "NavKit builds and stock-MP AI layers for the Vietnam expansion's maps, with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling)",
+"note": "Bots on every Vietnam map: causeway bakes the Vietnam levels through bc2-causeway (CW4) and Nemesis plays them in the host (CW13), with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling). No NavKit builds or stock-MP Kynapse layers for them.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -7908,7 +7912,7 @@
 "tags": [
 "eras"
 ],
-"title": "Bots on every Vietnam map, and the maps restored to playability",
+"title": "Nemesis bots on every Vietnam map (causeway bake), and the maps restored to playability",
 "version": ""
 },
 {
@@ -8178,12 +8182,12 @@
 "code": "NAV-ISLANDS",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
+"decided": true,
 "depends": [
 "nav-joingap"
 ],
 "id": "nav-islands",
-"lane": "later",
+"lane": "dropped",
 "note": "Spawn / objective points on lower layers or under decks (mp_005gr (-2.4, 322.2), M-COM (176.8, 467.5)) that the plain flood joins to main; follow-up to NAV-JOINGAP.",
 "onRoadmap": true,
 "repo": "suite",
@@ -8660,10 +8664,10 @@
 "code": "NK5-rest2",
 "contention": false,
 "date": "2026-11-22",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "nk5-rest2",
-"lane": "later",
+"lane": "dropped",
 "note": "Conditional round: stage a reduced, stage b traced in sector chunks.",
 "onRoadmap": true,
 "repo": "suite",
@@ -14205,12 +14209,10 @@
 "contention": false,
 "date": "2026-10-26",
 "decided": true,
-"depends": [
-"ais-rest2"
-],
+"depends": [],
 "id": "stockmp-next",
 "lane": "bfo",
-"note": "Next layers of battlefield-opfor stock-MP bots: Conquest re-targeting on capture, squads, vehicles, and patrols. Absorbs BOTS-SCOREBOARD (named bots on both teams' scoreboards), BOTS-KITS (randomized 4-class MP kits), BOTS-BREACH (runtime breach-link activation on wall destruction; offline k-navbuild wiring done), and BOTS-COMMAND (runtime native AI order injection).",
+"note": "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers remain only for the campaign / Onslaught path.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -14219,7 +14221,7 @@
 "t": 4
 },
 "tags": [],
-"title": "The battlefield-opfor bot family: the stock-MP AI's next layers, with BOTS-SCOREBOARD, BOTS-KITS, BOTS-BREACH and BOTS-COMMAND",
+"title": "The battlefield-opfor Nemesis bot family: the next layers (squads, Conquest re-targeting, patrols, named bots on the scoreboard, random MP kits, runtime breach links)",
 "version": ""
 },
 {
@@ -14987,18 +14989,22 @@
 "code": "VEH-AI-HELI",
 "contention": false,
 "date": "2026-11-28",
-"decided": false,
-"depends": [],
+"decided": true,
+"depends": [
+"cw8",
+"cw10",
+"cw13"
+],
 "id": "veh-ai-heli",
 "lane": "later",
-"note": "Clear DICE's InvalidForAI / Forbidden driver-seat flags, set HasFlyingAI per level and generate an AerialHeightmap per level; after the BFBC2 bots core. Hours a placeholder.",
+"note": "Nemesis virtual players fly the helicopters (AH60, AH64, Mi28, Huey) through player input, on causeway's air layer (CW8 flight floor and helicopter A*, CW10 steering, CW13 host events). No seat-flag route: DICE's InvalidForAI / Forbidden driver-seat flags, HasFlyingAI and a per-level AerialHeightmap only matter for DICE's own AI and are not touched. Per-level data is causeway's baked air field. After the BFBC2 bots on causeway (CW13). Hours a placeholder.",
 "onRoadmap": true,
 "repo": "OPFOR · bfo · suite",
 "score": null,
 "tags": [
 "bots"
 ],
-"title": "Helicopter bots for BFBC2 and Vietnam",
+"title": "Helicopter bots for BFBC2 and Vietnam as Nemesis air controllers on causeway's air domain",
 "version": ""
 },
 {
@@ -15683,14 +15689,15 @@
 "date": "2026-11-28",
 "decided": true,
 "depends": [
-"ww2-plan1",
-"ww2-drive1",
-"ww2-flight1",
+"cw9",
+"cw6",
+"cw8",
+"cw13",
 "ww2-re1"
 ],
 "id": "ww2-bots1",
 "lane": "later",
-"note": "Role allocator (pilot / AA gunner / boat crew / infantry) over the BFBC2 bots core; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release; pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; offline simulator.",
+"note": "Role allocator (pilot / AA gunner / boat crew / infantry) as Nemesis decision layers over virtual ServerPlayers, planning through causeway's multimodal planner and seat reservations (CW9) and driving legs with CW6 / CW8 / CW10; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release (WW2-RE1); pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; headless nemesis-sim scenarios instead of a separate offline simulator.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -15699,7 +15706,7 @@
 "bots",
 "host"
 ],
-"title": "WW2 decision layer in the host: roles, seat claims, cradle release, pilot missions and damage policy",
+"title": "WW2 bot behaviour as Nemesis controllers in the host: roles, seat claims, cradle release, pilot missions and damage policy",
 "version": ""
 },
 {
@@ -15816,7 +15823,7 @@
 "ww2-sea1"
 ],
 "id": "ww2-drive1",
-"lane": "later",
+"lane": "dropped",
 "note": "Port of the user's rsnav_hybrid / rsnav_vehicle (16-heading lattice, per-kind primitives: car 4.5 m, boat 8 m, tanks pivot; corner speed planning; stuck recovery) with its kinematic simulator: LCVP 96/96 including cradle drops, jeep / tank 120/120; outputs as BOT-VEH-5 analog levels through AI input slot 3.",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -15872,7 +15879,7 @@
 "ww2-air1"
 ],
 "id": "ww2-flight1",
-"lane": "later",
+"lane": "dropped",
 "note": "Port of rsnav_flight (65 KB C) and its point-mass simulator (374/374 runs): phases take-off, cruise, patrol, attack (guns, bomb release), bail-out over a drop point, return and land on a repair pad; outputs bank / climb / heading / speed mapped to the ported planes' seat input (WW2-RE1).",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -16030,7 +16037,7 @@
 "ww2-sea1"
 ],
 "id": "ww2-kyboat",
-"lane": "hold",
+"lane": "dropped",
 "note": "The runtime builds one database per PathfindingTypes entry (0xF2EFF0 / 0xF1B980 loop the list), but no behaviour drives a boat by Kynapse (PBL is NTNone). One live check whether a boat PathfindingType plus a PBL-like NTGround behaviour makes DICE's driver use it; not the plan.",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -16050,11 +16057,12 @@
 "date": "2026-11-28",
 "decided": true,
 "depends": [
-"ww2-live1"
+"ww2-live1",
+"cw13"
 ],
 "id": "ww2-learn1",
 "lane": "later",
-"note": "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on .hpd and side-file nodes, read as leg cost multipliers.",
+"note": "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on causeway nav nodes / tiles (not .hpd or side-file nodes), read by Nemesis as leg cost multipliers.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -16062,7 +16070,7 @@
 "pacific",
 "bots"
 ],
-"title": "Per-map learning for WW2 bots (landing zones, AA danger, craft stuck spots)",
+"title": "Per-map learning for WW2 bots (landing zones, AA danger, craft stuck spots) on causeway data",
 "version": ""
 },
 {
@@ -16095,7 +16103,7 @@
 ],
 "id": "ww2-live1",
 "lane": "later",
-"note": "Needs the user's approval. Wake: bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage.",
+"note": "Needs the user's approval. Wake: Nemesis bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -16104,7 +16112,7 @@
 "bots",
 "live"
 ],
-"title": "WW2 bots live block: carrier to beach by LCVP, pilots, AA",
+"title": "WW2 bots live block (Nemesis on causeway): carrier to beach by LCVP, pilots, AA",
 "version": ""
 },
 {
@@ -16136,7 +16144,7 @@
 "depends": [],
 "id": "ww2-map",
 "lane": "later",
-"note": "The original WW2 side goal (Zero, Kurogane, Corsair, Chi-Ha, Bofors, B-25); now an editor job (E-rounds, TG, CM0); includes its navmesh and bots. The acceptance project for the editor's WW2 mode; see CM0 and TG5",
+"note": "The original WW2 side goal (Zero, Kurogane, Corsair, Chi-Ha, Bofors, B-25); now an editor job (E-rounds, TG, CM0); includes its causeway nav bake and Nemesis bots (no NavKit build). The acceptance project for the editor's WW2 mode; see CM0 and TG5",
 "onRoadmap": true,
 "repo": "suite · OPFOR · bfo",
 "score": {
@@ -16462,7 +16470,7 @@
 "ww2-sea1"
 ],
 "id": "ww2-plan1",
-"lane": "later",
+"lane": "dropped",
 "note": "navdomains (hierarchical, exact) + rsnvtrip into bc2_navbuild::domains: per-domain transition tables, availability, choice of the nearest available vehicle able to cross to the objective's island, seat-claim API (driver exclusive, passengers, gunners, AA seats), replanning on claim loss / vehicle destroyed or taken / objective change; exactness test against flat Dijkstra.",
 "onRoadmap": true,
 "repo": "suite",
