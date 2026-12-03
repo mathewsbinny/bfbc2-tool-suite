@@ -220,21 +220,28 @@ reason = "Folded into A3 (auto-layout leftovers combined into A3)"
 body = "A sculpted terrain sampled from the stage, NavKit for Package-only (WW2) levels, the stock-MP AI layer for a staged level, a later Rush stage's vehicles, engine limits."
 scope = "what rounds A2 and NK6 left (`rust/BENCHMARKS.md` \"A2\", \"NK6\"; ~~NavKit's build in process with the project's spawns and objectives~~, ~~its navigation edits~~, ~~the stage sampled offline~~ (a Python step), ~~OPFOR's install of the staged `path_data`~~: NK6): the offline sampler in Rust, a sculpted terrain sampled from the stage, NavKit for Package-only levels (the WW2 levels), the stock-MP AI layer for the staged level (HasAI, PathfindingTypes, SectorOffsets, AI spawners, orders; `stockmp` takes a stock level's name today), the rest of the export's install (IN1: `bc2_install::mapedit` since OR6); a later Rush stage's vehicles (their stage events); A1's other leftovers: engine limits (instances, spawns, connections: RE first), the level's memory against the stock levels', Xbox 360 meshes in a stage, L1-HT-001"
 source = "TR0; ROADMAP Queued A2-rest"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; A2-rest stays dropped (its leftovers went to A3, now dropped too)" },
+]
 
 [[task]]
 id = "a3"
 code = "A3"
 title = "Auto layout from 'valid' to 'plays like DICE'"
-lane = "later"
+lane = "dropped"
 repos = ["suite"]
 category = "editor"
 tags = ["navai"]
 raised = "2026-11-22"
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 15.0
+reason = "DICE-parity work stopped: NavKit / k-navbuild frozen for DICE's campaign and Onslaught AI; MP bots move to causeway (the user, 2026-12-03)"
 body = "Auto-layout generator from structurally valid to DICE-quality gameplay balance (travel-time balance, Rush flow, sightlines, cover, held-out score against DICE layouts). Absorbs A2-rest (sculpted terrain sampled from stage, NavKit for Package-only WW2 levels, stock-MP AI layer for staged levels, later Rush stage vehicles, engine limits)."
 scope = "after A2 and NK5, once real path data exists (the user, 2026-11-22): proposals from \"valid\" to \"plays like DICE\" - a real generator instead of a transformed donor layer (objectives anchored on the level's own structures: buildings, compounds, hilltops, bridges, choke points; combat areas shaped from the terrain: coastline, ridges); balance by travel time over the path data (foot and vehicle, each team's spawns to each objective), not straight-line distance; Rush flow (stages moving forward with growing areas, attackers' spawns close enough, defenders not on the next M-COM, an M-COM height-difference statistic); sightlines and cover (line of sight from bases and spawns to objectives, a cover score along approaches, a spawn-camping warning, from the scene's collision and HG1's ray grid); engine limits once reverse-engineered (V1's leftovers), WW2 kit and faction rules, Air Superiority and Onslaught; a held-out score against DICE's actual layouts (anchor distance, area overlap, travel-time balance) tracked over time"
 source = "TR0; ROADMAP Queued A3"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; A3 dropped" },
+]
 
 [[task]]
 id = "ae1"
@@ -2926,6 +2933,12 @@ done = "2026-12-03"
 score = { d = 4, t = 3, h = 8.0 }
 body = "Design and feasibility round for causeway, the Rust replacement of NavKit / k-navbuild for OPFOR's Nemesis bots: nemesis analysis, integration design (causeway standalone; a NavWorld trait in nemesis-nav implemented by a causeway-nemesis bridge; BFBC2 adapter bc2-causeway in the suite, event feed in bfo's host), technique spec (Recast-style tiled voxel navmesh per agent class, part-tagged tile cache for destruction, HPA*, lattice hybrid A* from the user's BF1943 rsnvhybrid, 2.5-D flight field before any SVO, Dubins-airplane, multimodal transition graph with seat reservations, ORCA, tactical layer), BFBC2 measurements on 3 levels with a throwaway voxel prototype, and the phased plan CW1-CW15 + CW-RE1. Docs committed in the causeway repo (local only)."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "licence MIT OR Apache-2.0 for causeway (LICENSE-MIT, LICENSE-APACHE, workspace license field)" },
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "layout as proposed: standalone causeway repo, causeway-nemesis bridge, bc2-causeway in the suite, the bfo host feeds events; crate names causeway-format / -build / -runtime / -steer / -nemesis" },
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; drop the DICE-parity rounds NKG-rest, NKM0-NKMn, A2-rest, A3" },
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "approved: CW12 may change nemesis (NavWorld trait, agent manager on it, recorded nav events); rayon allowed in the offline build crate; the early bfo bot-pathing fix runs as its own small round" },
+]
 
 [[task]]
 id = "cw1"
@@ -2940,6 +2953,9 @@ depends = ["cw0"]
 score = { d = 3, t = 3, h = 16.0 }
 body = "The Rust workspace (causeway-format, -build, -runtime, -steer, -nemesis), the versioned chunked formats of docs/02-integration.md, a synthetic test corpus (stairs, multi-storey house, bridge, destructible wall, pier, ladder, carrier deck), byte-identical bake goldens with a one-way ratchet, CI for x86_64 and i686."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "licence MIT OR Apache-2.0; rayon allowed in causeway-build only (run-time crates zero dependencies); crate names as proposed" },
+]
 
 [[task]]
 id = "cw10"
@@ -2982,6 +2998,9 @@ depends = ["cw9", "cw10"]
 score = { d = 4, t = 3, h = 24.0 }
 body = "Needs the user's approval for the nemesis changes: NavWorld in nemesis-nav, TacticalAgentManager on a dyn NavWorld, legs driving SeatCommand / JUMP / DEPLOY_CHUTE / domain-controller swaps, a recorded nav-event variant in nemesis-proto; headless nemesis-sim scenarios (destruction reroute, board and dismount, beach landing)."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "approved: CW12 may add the NavWorld trait to nemesis-nav, put TacticalAgentManager on it and add a recorded nav-event variant to nemesis-proto" },
+]
 
 [[task]]
 id = "cw13"
@@ -3022,8 +3041,11 @@ tags = ["causeway", "nav", "retire"]
 raised = "2026-12-03"
 depends = ["cw13", "cw14"]
 score = { d = 2, t = 2, h = 8.0 }
-body = "Per the retired-tools policy: bc2-navbuild's builder and k-navbuild leave the MP bot path; whether to keep them frozen for the campaign / Onslaught DICE AI (.hpd) or delete them is the user's decision (docs/05-plan.md open questions)."
+body = "Per the retired-tools policy for the MP path only: bfo's HPD and traversal-v3 loaders and the stock-MP Kynapse layers leave the MP bot path once CW14 passes. bc2-navbuild's builder and k-navbuild stay frozen as-is for DICE's campaign and Onslaught AI (.hpd), by the user's 2026-12-03 decision."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; CW15 removes only the MP bot path's use of them" },
+]
 
 [[task]]
 id = "cw2"
@@ -5911,6 +5933,7 @@ scope = "what rounds NKG2 and NKG3 left (`rust/BENCHMARKS.md` \"NKG2\", \"NKG3\"
 source = "TR0; ROADMAP Queued NKG-rest"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge the static part into NKM0-NKMn and the sampling into INGAME" },
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; NKG-rest stays dropped, nothing of it is to be picked up" },
 ]
 
 [[task]]
@@ -5965,6 +5988,9 @@ done = "2026-12-01"
 body = "Completed in rust/k-navbuild (suite a02a04bf, c96433aa..18b7d3ce): NKM0-NKM6 specs landed and k-navbuild reconstructs Kynapse's CMapBuilder (0x011460F0) Stage 1-4 + dual-grid/pitch-aware Linker (0 hpdcheck errors, verified across all 13 BFBC2 SP levels), switched default infantry (navkit, navregress, bc2-editor) and native vehicle (navvehicle) pipelines to k-navbuild, wired navfeat doors/breaches (59f6e391), added naval water navmesh domain + vehicle convoy/combat traversal (d7a4c1d5), and added airnav free-3D obstacle floor / 4 aircraft profiles / LZs / Air CombatArea XML expander (18b7d3ce). Clean-room rule removed; nothing translated from Kynapse is published; FLEXnet not bypassed."
 scope = "after DC0 (the user, 2026-11-27; the clean-room rule is removed): **NKM0** reads Kynapse's map builder in BFBC2Game.exe end to end on DC0's database (sector set-up and margins, seeding, node propagation, the linking stage, area records and the midline cut, edge costs, the walkability / slope test, D / F lines, portals) and explains, measure by measure, why NavKit is off (extra_ground 8.3 %, over_connection 15.7 %, ai_pairwise 95.9 %, nodes_paired 23 %, edges_paired ~5 %, costs_paired ~2 %, portals ~6 %, D / F recall ~24 / 33 %); then **NKM1 ...** implement the stages in the builder's own order in bc2-navbuild (our own code; nothing translated from Kynapse is published), each measured on all 35 DICE files and kept only if no measure gets worse; the FLEXnet licence check is not bypassed and the licence-locked generator is not run"
 source = "TR0; ROADMAP Queued NKM0 - NKMn; memory navkit-dice-parity-goal"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; NKM0-NKMn is done (2026-12-01) and gets no follow-up rounds" },
+]
 
 [[task]]
 id = "nks"

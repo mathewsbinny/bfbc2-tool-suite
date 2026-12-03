@@ -158,7 +158,7 @@
 "code": "A2-rest",
 "contention": false,
 "date": "2026-11-22",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "a2-rest",
 "lane": "dropped",
@@ -183,10 +183,10 @@
 "code": "A3",
 "contention": false,
 "date": "2026-11-22",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "a3",
-"lane": "later",
+"lane": "dropped",
 "note": "Auto-layout generator from structurally valid to DICE-quality gameplay balance (travel-time balance, Rush flow, sightlines, cover, held-out score against DICE layouts). Absorbs A2-rest (sculpted terrain sampled from stage, NavKit for Package-only WW2 levels, stock-MP AI layer for staged levels, later Rush stage vehicles, engine limits).",
 "onRoadmap": true,
 "repo": "suite",
@@ -4117,8 +4117,8 @@
 "repo": "bfo · private",
 "score": {
 "d": 3,
-"t": 2,
-"h": 10.0
+"h": 10.0,
+"t": 2
 },
 "tags": [
 "causeway",
@@ -4133,7 +4133,7 @@
 "code": "CW0",
 "contention": false,
 "date": "2026-12-03",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "cw0",
 "lane": "done",
@@ -4142,8 +4142,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 3,
-"h": 8.0
+"h": 8.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4158,7 +4158,7 @@
 "code": "CW1",
 "contention": false,
 "date": "2026-12-03",
-"decided": false,
+"decided": true,
 "depends": [
 "cw0"
 ],
@@ -4169,8 +4169,8 @@
 "repo": "causeway",
 "score": {
 "d": 3,
-"t": 3,
-"h": 16.0
+"h": 16.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4195,8 +4195,8 @@
 "repo": "causeway",
 "score": {
 "d": 3,
-"t": 3,
-"h": 20.0
+"h": 20.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4221,8 +4221,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 3,
-"h": 24.0
+"h": 24.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4237,7 +4237,7 @@
 "code": "CW12",
 "contention": false,
 "date": "2026-12-03",
-"decided": false,
+"decided": true,
 "depends": [
 "cw9",
 "cw10"
@@ -4249,8 +4249,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 3,
-"h": 24.0
+"h": 24.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4277,8 +4277,8 @@
 "repo": "bfo · causeway",
 "score": {
 "d": 4,
-"t": 4,
-"h": 30.0
+"h": 30.0,
+"t": 4
 },
 "tags": [
 "causeway",
@@ -4305,8 +4305,8 @@
 "repo": "suite · causeway",
 "score": {
 "d": 3,
-"t": 3,
-"h": 20.0
+"h": 20.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4321,20 +4321,20 @@
 "code": "CW15",
 "contention": false,
 "date": "2026-12-03",
-"decided": false,
+"decided": true,
 "depends": [
 "cw13",
 "cw14"
 ],
 "id": "cw15",
 "lane": "later",
-"note": "Per the retired-tools policy: bc2-navbuild's builder and k-navbuild leave the MP bot path; whether to keep them frozen for the campaign / Onslaught DICE AI (.hpd) or delete them is the user's decision (docs/05-plan.md open questions).",
+"note": "Per the retired-tools policy for the MP path only: bfo's HPD and traversal-v3 loaders and the stock-MP Kynapse layers leave the MP bot path once CW14 passes. bc2-navbuild's builder and k-navbuild stay frozen as-is for DICE's campaign and Onslaught AI (.hpd), by the user's 2026-12-03 decision.",
 "onRoadmap": false,
 "repo": "suite · bfo",
 "score": {
 "d": 2,
-"t": 2,
-"h": 8.0
+"h": 8.0,
+"t": 2
 },
 "tags": [
 "causeway",
@@ -4360,8 +4360,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 4,
-"h": 40.0
+"h": 40.0,
+"t": 4
 },
 "tags": [
 "causeway",
@@ -4386,8 +4386,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 3,
-"h": 30.0
+"h": 30.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4412,8 +4412,8 @@
 "repo": "suite · causeway",
 "score": {
 "d": 3,
-"t": 3,
-"h": 24.0
+"h": 24.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4439,8 +4439,8 @@
 "repo": "causeway",
 "score": {
 "d": 5,
-"t": 4,
-"h": 30.0
+"h": 30.0,
+"t": 4
 },
 "tags": [
 "causeway",
@@ -4466,8 +4466,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 3,
-"h": 30.0
+"h": 30.0,
+"t": 3
 },
 "tags": [
 "causeway",
@@ -4494,8 +4494,8 @@
 "repo": "causeway · suite",
 "score": {
 "d": 3,
-"t": 2,
-"h": 16.0
+"h": 16.0,
+"t": 2
 },
 "tags": [
 "causeway",
@@ -4521,8 +4521,8 @@
 "repo": "causeway",
 "score": {
 "d": 4,
-"t": 4,
-"h": 36.0
+"h": 36.0,
+"t": 4
 },
 "tags": [
 "causeway",
@@ -4551,8 +4551,8 @@
 "repo": "causeway",
 "score": {
 "d": 5,
-"t": 4,
-"h": 36.0
+"h": 36.0,
+"t": 4
 },
 "tags": [
 "causeway",
@@ -8729,7 +8729,7 @@
 "code": "NKM0-NKMn",
 "contention": false,
 "date": "2026-12-01",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "nkm0-nkmn",
 "lane": "done",
