@@ -67,7 +67,7 @@ comments, because the canonical form drops them: put the words in a field.
 | `code` | the round code people use. It can be renamed (the old code goes in `renamed_from` or `aliases`) |
 | `title` | one line |
 | `lane` | `run` (in progress), `merge` (ready to merge), `next`, `bfo` (queued for battlefield-opfor's phase), `later`, `hold`, `done`, `dropped` |
-| `repos` | `suite`, `bfo`, `OPFOR`, `xenolith`, `bf1943`, `private`, `all` |
+| `repos` | `suite`, `bfo`, `OPFOR`, `xenolith`, `bf1943`, `private`, `causeway` (the navmesh tool's own local repo, CW0 2026-12-03; the Rust generator's repository list needs it too), `all` |
 | `category` | one of the `[[category]]` ids at the top of the file |
 | `tags` | free words, used for filtering |
 | `raised`, `started`, `done` | dates, `YYYY-MM-DD`. A done task has `done` |

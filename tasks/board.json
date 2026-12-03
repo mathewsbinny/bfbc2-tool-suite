@@ -4102,6 +4102,467 @@
 "version": ""
 },
 {
+"category": "re",
+"code": "CW-RE1",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw0"
+],
+"id": "cw-re1",
+"lane": "later",
+"note": "Static RE on the exedb database for causeway's event feed: where a destructible part changes health state (from the part damage paths 0x722990 / 0x8D6730 / 0x6A19A0) so the host can report PartState / ObjectCollapsed events, and whether a crater (DSTR-TERR-3) changes the height field's collision or only its look (DSTR open questions). Addresses and facts only in public text.",
+"onRoadmap": false,
+"repo": "bfo · private",
+"score": {
+"d": 3,
+"t": 2,
+"h": 10.0
+},
+"tags": [
+"causeway",
+"nav",
+"destruction"
+],
+"title": "Destruction at run time, statically: the part-state change site and whether craters deform collision",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW0",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [],
+"id": "cw0",
+"lane": "done",
+"note": "Design and feasibility round for causeway, the Rust replacement of NavKit / k-navbuild for OPFOR's Nemesis bots: nemesis analysis, integration design (causeway standalone; a NavWorld trait in nemesis-nav implemented by a causeway-nemesis bridge; BFBC2 adapter bc2-causeway in the suite, event feed in bfo's host), technique spec (Recast-style tiled voxel navmesh per agent class, part-tagged tile cache for destruction, HPA*, lattice hybrid A* from the user's BF1943 rsnvhybrid, 2.5-D flight field before any SVO, Dubins-airplane, multimodal transition graph with seat reservations, ORCA, tactical layer), BFBC2 measurements on 3 levels with a throwaway voxel prototype, and the phased plan CW1-CW15 + CW-RE1. Docs committed in the causeway repo (local only).",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 3,
+"h": 8.0
+},
+"tags": [
+"causeway",
+"nav",
+"nemesis"
+],
+"title": "causeway: design and feasibility of a new navmesh tool, and the nemesis integration (design docs in the causeway repo)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW1",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw0"
+],
+"id": "cw1",
+"lane": "next",
+"note": "The Rust workspace (causeway-format, -build, -runtime, -steer, -nemesis), the versioned chunked formats of docs/02-integration.md, a synthetic test corpus (stairs, multi-storey house, bridge, destructible wall, pier, ladder, carrier deck), byte-identical bake goldens with a one-way ratchet, CI for x86_64 and i686.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 3,
+"t": 3,
+"h": 16.0
+},
+"tags": [
+"causeway",
+"nav"
+],
+"title": "causeway: workspace, .cwscene / .cwnav containers, synthetic corpus, golden ratchet, i686 build",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW10",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw3"
+],
+"id": "cw10",
+"lane": "later",
+"note": "causeway-steer; vehicle velocity-obstacle checks that slow or stop only; outputs desired velocities / poses that Nemesis's controllers turn into input axes through a per-vehicle input model calibrated in the host.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 3,
+"t": 3,
+"h": 20.0
+},
+"tags": [
+"causeway",
+"nav"
+],
+"title": "causeway: steering - ORCA with navmesh edges for infantry, pure pursuit / Stanley for vehicles and boats, trajectory tracking for aircraft",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW11",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw5"
+],
+"id": "cw11",
+"lane": "later",
+"note": "Half / full cover along navmesh boundaries tagged by the part that provides them, sparse visibility sets per tile pair within 300 m, voxel line of sight at run time; queries for Nemesis's cover, perch and flank logic.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 3,
+"h": 24.0
+},
+"tags": [
+"causeway",
+"nav",
+"tactics"
+],
+"title": "causeway: tactical layer - cover points, visibility clusters, exposure from the voxels, destruction-aware",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW12",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw9",
+"cw10"
+],
+"id": "cw12",
+"lane": "later",
+"note": "Needs the user's approval for the nemesis changes: NavWorld in nemesis-nav, TacticalAgentManager on a dyn NavWorld, legs driving SeatCommand / JUMP / DEPLOY_CHUTE / domain-controller swaps, a recorded nav-event variant in nemesis-proto; headless nemesis-sim scenarios (destruction reroute, board and dismount, beach landing).",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 3,
+"h": 24.0
+},
+"tags": [
+"causeway",
+"nav",
+"nemesis"
+],
+"title": "causeway + nemesis: NavWorld trait (a nemesis round, the user's repo), causeway-nemesis bridge, leg executor, nav events in replays",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW13",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw12",
+"cw-re1"
+],
+"id": "cw13",
+"lane": "later",
+"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_006 Conquest with boats).",
+"onRoadmap": false,
+"repo": "bfo · causeway",
+"score": {
+"d": 4,
+"t": 4,
+"h": 30.0
+},
+"tags": [
+"causeway",
+"nav",
+"bots"
+],
+"title": "battlefield-opfor host on causeway: load .cwnav, feed part / vehicle / seat events, replace the HPD, traversal-v3 and flat-grid paths; live test",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW14",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw4",
+"cw9"
+],
+"id": "cw14",
+"lane": "later",
+"note": "The baseline must meet or beat NavKit's navmp1 baseline on routes found, islands and walkable area; bake time and size budgets; byte-identical rebakes; one-way ratchet like the goldens.",
+"onRoadmap": false,
+"repo": "suite · causeway",
+"score": {
+"d": 3,
+"t": 3,
+"h": 20.0
+},
+"tags": [
+"causeway",
+"nav",
+"gates"
+],
+"title": "causeway validation gates: botmeasure on causeway for all 73 levels, routes vs NavKit and DICE, multimodal scenarios, perf and determinism ratchet",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW15",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw13",
+"cw14"
+],
+"id": "cw15",
+"lane": "later",
+"note": "Per the retired-tools policy: bc2-navbuild's builder and k-navbuild leave the MP bot path; whether to keep them frozen for the campaign / Onslaught DICE AI (.hpd) or delete them is the user's decision (docs/05-plan.md open questions).",
+"onRoadmap": false,
+"repo": "suite · bfo",
+"score": {
+"d": 2,
+"t": 2,
+"h": 8.0
+},
+"tags": [
+"causeway",
+"nav",
+"retire"
+],
+"title": "Retire NavKit / k-navbuild from OPFOR's multiplayer path (after CW14), freeze the DICE-parity rounds",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW2",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw1"
+],
+"id": "cw2",
+"lane": "next",
+"note": "Our own implementation of Recast's stages (docs/03-techniques.md 3.2) with per-span part tags, layer regions for stacked floors, infantry 0.25 m cells (0.2 m detailed tiles), vehicle classes at 0.5 m sharing one rasterisation; deterministic integer outputs; parallel per tile with identical single-threaded bytes.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 4,
+"h": 40.0
+},
+"tags": [
+"causeway",
+"nav"
+],
+"title": "causeway: ground voxel pipeline per agent class (rasterise, filters, compact, erode, regions, contours, polys, detail, tiles)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW3",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw2"
+],
+"id": "cw3",
+"lane": "later",
+"note": "causeway-runtime: loading .cwnav tiles, point location, polygon A* with deterministic tie-breaks, string pulling, on-mesh raycast, the abstract HPA* graph per class with intra-tile costs, cost overlays (Nemesis learning layers), version stamps on plans; zero external dependencies, i686.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 3,
+"h": 30.0
+},
+"tags": [
+"causeway",
+"nav"
+],
+"title": "causeway: run-time queries (tile mesh, BV tree, A* + funnel, nearest, raycast) and HPA* over tile portals",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW4",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw2"
+],
+"id": "cw4",
+"lane": "next",
+"note": "A new suite crate on bc2-scene / bc2-formats / bc2-navbuild's readers writing causeway's source scene (Frostbite Y-up to Z-up once), bfbc2 causeway bake <level>, and the editor (Sandtable) baking in process; all 73 levels NavKit builds today.",
+"onRoadmap": false,
+"repo": "suite · causeway",
+"score": {
+"d": 3,
+"t": 3,
+"h": 24.0
+},
+"tags": [
+"causeway",
+"nav"
+],
+"title": "bc2-causeway: the BFBC2 adapter (level -> source scene: collision, parts and states, terrain, water, ladders, vehicle seats, spawns) and the bake command",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW5",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw3",
+"cw4"
+],
+"id": "cw5",
+"lane": "later",
+"note": "docs/03-techniques.md 3.4: compressed pre-filter spans with part tags and later-state spans, exact local rebuilds without rasterisation, path invalidation by tile version, Breach links for deliberate route opening, dynamic blockers for wrecks and bangers, crater patches if CW-RE1 finds deformation.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 5,
+"t": 4,
+"h": 30.0
+},
+"tags": [
+"causeway",
+"nav",
+"destruction"
+],
+"title": "causeway: dynamic layer - part-tagged tile cache, PartState / collapse / blocker events, budgeted tile rebuilds, breach links",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW6",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw3"
+],
+"id": "cw6",
+"lane": "later",
+"note": "Car / tracked (pivot) / boat kinds with BF1943's parameters as the start, receding 60-100 m horizon along the class corridor, analytic Reeds-Shepp / Dubins shots, curvature and slope speed limits; parity tests against rsnvhybrid's made-up strips.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 3,
+"h": 30.0
+},
+"tags": [
+"causeway",
+"nav",
+"vehicles"
+],
+"title": "causeway: ground vehicles - lattice hybrid A* (Rust port of the user's rsnvhybrid) with Reeds-Shepp expansion in a navmesh corridor, speed profiles",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW7",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw4",
+"cw6"
+],
+"id": "cw7",
+"lane": "later",
+"note": "BF1943 seanav's rules in causeway: navigable where water depth >= draft and no collision in the waterline band, eroded by the hull; landing zones every 25 m of beachable shore, docks; the boat hybrid kind.",
+"onRoadmap": false,
+"repo": "causeway · suite",
+"score": {
+"d": 3,
+"t": 2,
+"h": 16.0
+},
+"tags": [
+"causeway",
+"nav",
+"vehicles"
+],
+"title": "causeway: boats - water layer from the WaterMesh with draft and waterline collision, beach / dock transitions",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW8",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw3"
+],
+"id": "cw8",
+"lane": "later",
+"note": "docs/03-techniques.md 3.7; SVO only if a measured map needs free-space obstacles (decided in this round with numbers); landing spots, helipads, carrier decks; BF1943 airnav's lane search and envelope rule.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 4,
+"t": 4,
+"h": 36.0
+},
+"tags": [
+"causeway",
+"nav",
+"air"
+],
+"title": "causeway: air - 2.5-D flight floor field, helicopter A* on altitude bands, Dubins-airplane for fixed wing, take-off / landing lanes, parachute links",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW9",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw5",
+"cw6",
+"cw7",
+"cw8"
+],
+"id": "cw9",
+"lane": "later",
+"note": "Search over (node, mode, vehicle) on the abstract graphs, dynamic board nodes on predicted vehicle poses, reservations with deadlines and deterministic arbitration, lazy leg refinement, invalidation by tile versions and reservations.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 5,
+"t": 4,
+"h": 36.0
+},
+"tags": [
+"causeway",
+"nav",
+"multimodal"
+],
+"title": "causeway: the multimodal planner - transition nodes (board, dismount, beach, dock, take-off, land, parachute, ladder, breach), seat reservations, time-aware legs, replanning",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "D1",
 "contention": false,
