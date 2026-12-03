@@ -8,11 +8,11 @@
      "ref": "rust/bc2-convert/src/havokport.rs:1-40"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::mopp_check"
     },
     {
@@ -37,46 +37,50 @@
      "ref": "rust/bc2-convert/src/meshport.rs:27-45"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_meshport.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_meshport.py::renamed_port"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_meshport.py::rigid_sets"
     }
    ],
    "file": "spec/transforms/ww2.md",
    "id": "XWW2-MESH-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Meshes: BF1943 weapons BFBC2 shipped port to BFBC2's files",
    "variants": "BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_ports_native.py::game"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_ports_native.py::quick_havok"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_ports_native.py::quick_mesh"
     },
     {
      "kind": "doc",
      "ref": "rust/BENCHMARKS_ARCHIVE_1.md:1598-1606"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/ww2.md",
    "id": "XWW2-PAR-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "The Rust ports give the reference's bytes",
    "variants": "BF1943"
   },
@@ -87,7 +91,7 @@
      "ref": "the user's BF1943 and game copy, 2026-11-22: 2,353 partitions and 16,249 instances compared, 173 partitions predicted, 148 models (147 ported) - every report, JSON and console line the same SHA-256 as dbxparity.py / portparity.py at 0434c22; the 147 ports' LODs, mesh sets and textures identical to meshport.Porter's"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_parity_reports.py::main"
     },
     {
@@ -141,17 +145,21 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_dbxport.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_dbxport_ranking.py::quick"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/ww2.md",
    "id": "XWW2-DBX-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "DBX ports take BFBC2's schema of the same class",
    "variants": "BF1943"
   },
@@ -258,11 +266,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-model-tools/tests/test_decimate.py::parity"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-model-tools/tests/test_decimate.py::shapes_parity"
     },
     {
@@ -299,7 +307,7 @@
      "ref": "rust/bc2-convert/src/pictures/weapon.rs:213-278"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-model-tools/tests/test_pictures_native.py::renderer"
     },
     {
@@ -309,7 +317,7 @@
    ],
    "file": "spec/transforms/ww2.md",
    "id": "XWW2-PIC-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "The loadout pictures' renderer is NumPy's float64 order, its dgemv written out",
    "variants": "PC"
   },
@@ -324,7 +332,7 @@
      "ref": "rust/bc2-convert/src/pictures/resample.rs:177-206"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-model-tools/tests/test_pictures_native.py::resize_vs_pillow"
     },
     {
@@ -334,7 +342,7 @@
    ],
    "file": "spec/transforms/ww2.md",
    "id": "XWW2-PIC-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Pictures are scaled as Pillow scales them",
    "variants": "PC"
   },
@@ -349,13 +357,13 @@
      "ref": "rust/bc2-convert/src/pictures/mod.rs:97-164"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-model-tools/tests/test_pictures_native.py::loading"
     }
    ],
    "file": "spec/transforms/ww2.md",
    "id": "XWW2-PIC-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The written pictures are checked against DICE's form",
    "variants": "PC"
   },
@@ -366,7 +374,7 @@
      "ref": "rust/bc2-convert/src/meshview/page.rs:223-270"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-model-tools/tests/test_pictures_native.py::page"
     },
     {
@@ -450,7 +458,7 @@
     },
     {
      "kind": "test",
-     "ref": "bfbc2-bf1943-import/tests/test_ports_native.py::quick_templates"
+     "ref": "rust/bc2-convert/src/effectport.rs::level_copies_the_levels_own_else_the_first_other"
     },
     {
      "kind": "data",

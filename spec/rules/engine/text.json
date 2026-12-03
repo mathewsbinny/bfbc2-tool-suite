@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/engine/text.md",
    "id": "TEXT-FONT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Fonts are pre-rendered glyph sheets per language, size and style",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -35,14 +35,14 @@
    ],
    "file": "spec/engine/text.md",
    "id": "TEXT-DB-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The text databases and the localization asset",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -52,14 +52,14 @@
    ],
    "file": "spec/engine/text.md",
    "id": "TEXT-ATL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "UI texture atlases",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -69,7 +69,7 @@
    ],
    "file": "spec/engine/text.md",
    "id": "TEXT-SUB-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Subtitles map a voice line's wave to timed strings, per language",
    "variants": "PC"
   }

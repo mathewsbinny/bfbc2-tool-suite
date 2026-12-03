@@ -313,7 +313,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::persistence"
     },
     {
@@ -338,7 +338,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::persistence"
     },
     {
@@ -352,14 +352,14 @@
    ],
    "file": "spec/engine/persistence.md",
    "id": "PERS-AWD-8",
-   "status": "verified",
+   "status": "observed",
    "title": "The award listener makes one criterion object per award criterion, its class by CriteriaType",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::persistence"
     },
     {
@@ -373,7 +373,7 @@
    ],
    "file": "spec/engine/persistence.md",
    "id": "PERS-AWD-7",
-   "status": "verified",
+   "status": "observed",
    "title": "Every award code's two stats are Final value templates",
    "variants": "PC"
   },

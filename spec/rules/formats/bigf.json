@@ -9,22 +9,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/bigf.rs::members"
+     "ref": "xenolith:engines/frostbite-core/src/bigf.rs::members"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_bc2loc_native.py::bigf_checks"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/bigf.rs:13-18"
+     "ref": "xenolith:engines/frostbite-core/src/bigf.rs:13-18"
     },
     {
      "kind": "code",
      "ref": "rust/bc2-tools/src/fbrbtool.rs:966-980"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:100-101"
     }
    ],
@@ -38,11 +38,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/bigf.rs::members"
+     "ref": "xenolith:engines/frostbite-core/src/bigf.rs::members"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/bigf.rs:19-30"
+     "ref": "xenolith:engines/frostbite-core/src/bigf.rs:19-30"
     }
    ],
    "file": "spec/formats/bigf.md",
@@ -66,7 +66,7 @@
      "ref": "1,027 of 1,027 SwfMovies: member offsets ascending and multiples of 4, the last member ending at the archive's end"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:100-101"
     }
    ],

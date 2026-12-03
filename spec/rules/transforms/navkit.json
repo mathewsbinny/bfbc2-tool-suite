@@ -4,61 +4,73 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navbuild_native.py::quick"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navbuild_native.py::game"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navbuild_native.py::e3h"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-BLD-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "Deterministic, and the retired generator's bytes"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/navkit.py:886-888"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_pathdata_native.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_apply.py::main"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-BLD-2",
-   "status": "verified",
+   "status": "inferred",
    "title": "The output reads back exactly and is structurally DICE's"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/tools/navregress.py:191-206"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/tools/navregress.py:268-270"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-auto-navkit/README.md:81"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-BLD-3",
-   "status": "implemented",
+   "status": "inferred",
    "title": "Builds may only get closer to DICE's"
   },
   {
@@ -80,7 +92,7 @@
      "ref": "rust/bc2-navbuild/src/walk_tests.rs::python_modulo_and_rounding"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navedits.py::matplotlib_agreement"
     },
     {
@@ -124,7 +136,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/tools/navdiff.py:288-353"
     },
     {
@@ -132,7 +144,7 @@
      "ref": "rust/bc2-navbuild/src/measures.rs:454-555"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navtools_native.py::quick"
     }
    ],
@@ -144,43 +156,51 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/navkit.py:836-897"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navkit_offline.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navedits.py::main"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-APP-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "Region edits need a NavKit base; DICE's base takes graph edits only"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/navkit.py:884-888"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_apply.py::main"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-APP-2",
-   "status": "verified",
+   "status": "inferred",
    "title": "What the edits guarantee"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/navkit.py:836-883"
     },
     {
@@ -188,23 +208,23 @@
      "ref": "rust/bc2-cli/src/navkit/driver.rs:153-226"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navkit_offline.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::cross"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-INS-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Install keeps the file it replaces once, in the install ledger, and writes whole"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/navkit.py:886-922"
     },
     {
@@ -212,23 +232,23 @@
      "ref": "rust/bc2-cli/src/navkit/driver.rs:228-281"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_navkit_offline.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::cross"
     }
    ],
    "file": "spec/transforms/navkit.md",
    "id": "XNAV-INS-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Restore gives the level the path data from before NavKit back"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/navkit.py:77-108"
     },
     {
@@ -240,12 +260,12 @@
      "ref": "rust/bc2-editor/src/navdata.rs:871-886"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::python_twin"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::ds1_sequence_keeps_dices_file"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::ds1_sequence_keeps_dices_file"
     }
    ],
    "file": "spec/transforms/navkit.md",

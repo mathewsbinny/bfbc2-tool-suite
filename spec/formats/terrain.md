@@ -63,7 +63,7 @@ file holds, is not a height field.
 [code: rust/bc2-formats/src/terrain.rs:163-195]
 [test: rust/bc2-formats/src/terrain.rs::refuses_what_the_reference_refuses]
 [test: rust/bc2-formats/src/terrain.rs::tails]
-[test: core/tests/test_geometry_native.py::main]
+[test: retired: core/tests/test_geometry_native.py::main]
 [data: game copy: 527 height fields, header words (n, 0x1C, 0x20, 0x24, 0x26, 0x28, 0x2C) = (64, 3, 0, 0, 0, 0, 0) x 312, (128, 4, 0, 0, 0, 0, 0) x 132, (256, 5, 0, 0, 0, 0, 0) x 12, (1024, 7, 8, 0, 4, 0, 0) x 26, (2048, 8, 9, 0, 8, 0, 0) x 41; 4 exceptions in TERR-HF-6]
 
 ### TERR-HF-2: Heights
@@ -78,20 +78,22 @@ The suite computes the height in f64 and rounds to f32 (its retired NumPy refere
 
 [code: rust/bc2-formats/src/terrain.rs:220-251]
 [test: rust/bc2-formats/src/terrain.rs::heights_mesh_and_lookup]
-[test: core/tests/test_terrain.py::check]
+[test: retired: core/tests/test_terrain.py::check]
 [data: game copy: grid squares of 1 m on all 71 main blocks; 4, 8, 16, 32, 64 and 128 m on sub-terrains]
 
 ### TERR-HF-3: Triangulation along the (i, j)-(i+1, j+1) diagonal
 
-Status: **verified**
+Status: **implemented**
 
 Each grid square is split along its (i, j)-(i+1, j+1) diagonal; the height at a point inside it is linear on the
 half it falls in. The suite's terrain matches the game's in-game samples within 0.1 m on at least 99.97 % of
 samples per level only with this split.
 
 [code: rust/bc2-formats/src/terrain.rs:257-278]
-[test: core/tests/test_terrain.py::check]
+[test: retired: core/tests/test_terrain.py::check]
 [doc: DESIGN.md:511]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TERR-HF-4: Main block tail: the depth map, a min / max tree, a lower envelope
 
@@ -117,7 +119,7 @@ tree re-encode from the depth map and the heights byte for byte; the envelope is
 [code: rust/bc2-formats/src/terrain.rs:198-216]
 [code: rust/bc2-formats/src/terrain.rs:61]
 [test: rust/bc2-formats/src/terrain.rs::tails]
-[test: core/tests/test_spec_probes.py::height_field_tails]
+[test: retired: core/tests/test_spec_probes.py::height_field_tails]
 [data: game copy: 71 of 71 main blocks (26 at 1024, 45 at 2048) have exactly this tail's length]
 [data: spec/probes/terrain.py, 2026-11-22: DICE's 30 main blocks: offsets, runs, padding and tree re-encoded byte for byte on 30 of 30; A = 4n + runs + padding on 30]
 
@@ -146,7 +148,7 @@ is not known (Open questions).
 
 ### TERR-HF-7: Xbox 360 height field
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 The Xbox 360 height field has the PC layout big-endian: each field is swapped by its width (f32 / u32 by 4, u16 by
 2, the byte at 0x2C as it is). The Xbox sub-terrains have 128 samples where DICE's PC copies of the same level have
@@ -154,13 +156,15 @@ The Xbox 360 height field has the PC layout big-endian: each field is swapped by
 
 [code: rust/bc2-convert/src/terrain.rs:146-188]
 [code: rust/bc2-convert/src/terrain.rs:114-139]
-[test: bfbc2-console-convert/tests/test_terrain.py::main]
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::main]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
 [data: BFBC2's Xbox / PC twins: the converted Xbox height field equals the PC file byte for byte on 7 levels; on 13 others the heights differ where DICE edited the PC terrain, the structure is the same]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TERR-HF-8: BF1943 height field header
 
-Status: **verified** · Variants: BF1943
+Status: **implemented** · Variants: BF1943
 
 BF1943's height field header has no A field: the heights start at 0x2D, not 0x31. Its 0x28 and 0x2C hold other
 values than BFBC2's (Wake Island: 707 and 0x40). Converting to BFBC2 computes A from the tail and writes 0x28 and
@@ -168,12 +172,14 @@ values than BFBC2's (Wake Island: 707 and 0x40). Converting to BFBC2 computes A 
 games).
 
 [code: rust/bc2-convert/src/terrain.rs:154-182]
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::heightfield_x]
-[doc: bfbc2-console-convert/terrain.py:24-26]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::heightfield_x]
+[doc: retired: bfbc2-console-convert/terrain.py:24-26]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TERR-HF-9: The depth map: one byte per sample, run-length coded by rows
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The tail's first part is an n x n map of bytes over the main block's samples (rows along z, as the heights), stored
 row by row as runs: each run is two u16, (count, value), with count 1 - n and value 0 - 255; a row's runs add up to n
@@ -185,13 +191,15 @@ SP_01 100 %, NAM_MP_006 66 %), with soft edges; on MP_005 the 0 cells are the to
 value limits (presumably how deep a crater may cut, `DefaultFullDepthEnable` being TerrainData's default for it,
 DSTR-TERR-4) is not traced in the executable.
 
-[test: core/tests/test_spec_probes.py::height_field_tails]
+[test: retired: core/tests/test_spec_probes.py::height_field_tails]
 [data: spec/probes/terrain.py, 2026-11-22: 30 main blocks: every row's runs sum to n, maximal on 30 of 30; share of 255 / 0 per terrain as printed; DepthFiles one DepthMap.png per main TerrainHeightfieldData on 30 terrains]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the meaning, from the editor field's name, MP_005's footprints and DSTR-TERR-4; nothing read in the executable]
 
 ### TERR-HF-10: The main block's min / max tree
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 After the padding comes a min / max tree of the heights, as a sub-terrain's (TERR-HF-5) but over the main block:
 (min u16, max u16) per node, the root first, then each level's nodes row by row (rows along z), down to cells of 16
@@ -200,12 +208,14 @@ and the row and column after them (the next cell's first, where the block has on
 one sample and bound the triangles between them. A writer computes it from the heights: on 30 of 30 DICE terrains the
 computed tree equals the file's.
 
-[test: core/tests/test_spec_probes.py::height_field_tails]
+[test: retired: core/tests/test_spec_probes.py::height_field_tails]
 [data: spec/probes/terrain.py, 2026-11-22: computed trees equal the stored ones on 30 of 30 main blocks]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TERR-HF-11: The lower envelope: grids of 2 to n / 8 + 1 vertices a side
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The tail ends with grids of u16 heights (the same scale as TERR-HF-2), the coarsest first: sides 2, 3, 5, 9, ...,
 n / 8 + 1 (2 - 129 at n = 1024, 22,363 values; 2 - 257 at 2048, 88,412), vertex (i, j) at sample (i, j) times
@@ -218,8 +228,10 @@ samples (each square's overshoot taken off its corners) matches only 17 - 24 % o
 traced either; a lower bound of this kind is what a terrain occluder or a coarse collision test needs. A writer of a
 new main block (E7) writes any surface that stays under the heights (TEDIT-HF-3).
 
-[test: core/tests/test_spec_probes.py::height_field_tails]
+[test: retired: core/tests/test_spec_probes.py::height_field_tails]
 [data: spec/probes/terrain.py, 2026-11-22: sizes 22,363 / 88,412 values on 30 of 30; share of samples at or under each grid per terrain as printed; the finest grid under all samples on 15]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: stale envelopes from edited heights; the use from the shape of the data (a conservative lower surface per level of detail)]
 
 ### TERR-HF-12: A single ring: twelve blocks around the main block, stitched to it
@@ -260,14 +272,14 @@ BFBC2's `0x31`-byte little-endian layout and byte-swaps both the `n x n` u16 hei
 Whether BFBC2's PC engine accepts a `512 x 512` sub-terrain block directly without downsampling remains an open
 question (round `TERR-BC1`).
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/terrain.rs:54-120]
-[code: ../xenolith/engines/frostbite/src/bfbc1/mod.rs:53-58]
+[code: xenolith:engines/frostbite/src/bfbc1/terrain.rs:54-120]
+[code: xenolith:engines/frostbite/src/bfbc1/mod.rs:53-58]
 
 ## 3. TerrainMaterialMap
 
 ### TERR-MM-1: Layout
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **implemented** · Variants: PC, Xbox 360, BF1943
 
 | Part | Type | Content |
 |---|---|---|
@@ -281,14 +293,16 @@ The names section ends exactly at the end of the file. The Xbox 360 file swaps t
 
 [code: rust/bc2-convert/src/terrain.rs:208-240]
 [code: rust/bc2-convert/src/terrain.rs:246]
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::material_map_x]
-[test: bfbc2-console-convert/tests/test_terrain.py::main]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::material_map_x]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::main]
 [data: game copy: (width, blocks) = (4096, 128) x 41, (2048, 32) x 12; all 20 BFBC2 Xbox / PC twin levels convert byte for byte; BF1943's Wake Island, Iwo Jima, Guadalcanal read the same way]
 [data: spec/probes/terrain.py, 2026-11-22: DICE's 30 material maps: the row lengths add up to each block's length on 30 of 30]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### TERR-MM-2: A row: pairs of 4-bit cells, a repeated byte starts a run
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A block is 512 x 256 cells: 256 rows of 512 cells, each row coded on its own. Each byte holds two neighbouring cells'
 material indices, the first (lower x) in the low four bits. A byte equal to the byte just before it is not a cell
@@ -297,12 +311,14 @@ most 256, a whole row); after a run the next byte starts afresh. DICE writes eve
 pairs as `X X c` (longer than 256 pairs split into such runs) and a single pair as its byte, which re-encodes all 30
 DICE maps byte for byte.
 
-[test: core/tests/test_spec_probes.py::material_maps]
+[test: retired: core/tests/test_spec_probes.py::material_maps]
 [data: spec/probes/terrain.py, 2026-11-22: 30 of 30 DICE material maps decode to 256 pairs on every row and re-encode byte for byte]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TERR-MM-3: The cells cover the main block, rows along z
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The blocks tile a width x width map row by row (width / 512 blocks a row: 8 x 16 blocks at 4,096, 4 x 8 at 2,048);
 cell rows run along z and columns along x like the heights (TERR-HF-2), and the map covers the main block's bounds
@@ -311,13 +327,15 @@ exactly, so a cell is n / width metres: 0.5 m on 27 of DICE's 30 terrains (4,096
 sea-bed material lies where the ground is low: on six terrains the correlation of SeaBed cells with height is -0.55 to
 -0.89 so, against -0.21 to +0.60 transposed or spread over twice the area.
 
-[test: core/tests/test_spec_probes.py::material_maps]
+[test: retired: core/tests/test_spec_probes.py::material_maps]
 [data: spec/probes/terrain.py, 2026-11-22: (width, rows) (4096, 4096) x 22, (2048, 2048) x 8; cells per metre 2 x 27, 4 x 3]
 [data: SPG2-rest scratch measurement, 2026-11-22: SeaBed against height on mp_001, MP_002, MP_004, MP_005, MP_008, MP_009, for the four placements]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### TERR-MM-4: Indices name materials of the level's grid by name
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A cell's index is a position in the map's own names list (the resource's names, the same list as the editor partition
 `Terrains/<T>/<T>-MaterialMap`'s `TerrainMaterialMapAsset.MaterialNames`, whose `MaterialMapFileName` names the
@@ -329,8 +347,10 @@ names are 146 of the Terrain category (grass, dirt, sand, tarmac, gravel, seabed
 (`defaultmaterial`), 25 Construction (stone 22, concrete 3). Painting a material (TEDIT-MM-1) writes its index; a material the map lacks is
 added to the names, and must be in the grid of every level that uses the terrain.
 
-[test: core/tests/test_spec_probes.py::material_maps]
+[test: retired: core/tests/test_spec_probes.py::material_maps]
 [data: spec/probes/terrain.py and SPG2-rest's scratch scan, 2026-11-22: 30 maps, 1 - 10 names, defaultmaterial first on 30; 31 paired grids hold all names, same indices on 0; the 201 names' categories in DICE's grids as given]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. VisualTerrain
 
@@ -352,7 +372,7 @@ The file ends exactly after the last patch map.
 [code: rust/bc2-render/src/terrain.rs:164-275]
 [code: rust/bc2-convert/src/terrain.rs:396-468]
 [test: rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads]
-[test: bfbc2-console-convert/tests/test_terrain.py::visual_terrain]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_terrain]
 [data: game copy: 97 visual terrains, N = 1 x 43, 13 x 43, 25 x 6, 37 x 4, 49 x 1]
 
 ### TERR-VT-2: Road blocks
@@ -365,7 +385,7 @@ vertices of 28 bytes (5 x f32, 4 x f16); I x u32 indices. An empty block is 16 b
 
 [code: rust/bc2-render/src/terrain.rs:164-205]
 [test: rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads]
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::visual_terrain_x]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::visual_terrain_x]
 
 ### TERR-VT-3: Patch shaders
 
@@ -458,7 +478,7 @@ renamed patch shaders, TGEN-VIS-1) writes everything else as DICE did. Names are
 
 ### TERR-VT-6: PC and Xbox 360 visual terrain differ only where DICE edited the PC
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **implemented** · Variants: PC, Xbox 360
 
 The converted Xbox visual terrain equals the PC file byte for byte on MP_003, MP_005 and MP_005SR; elsewhere every
 part equals it but DICE's PC edits (rebuilt roads with patches reordered on MP_001, MP_004, MP_006, MP_008,
@@ -466,7 +486,9 @@ MP_012; MP_008's patch shaders; the sub-terrain patch maps, 4 x 4 on the PC agai
 converter keeps the Xbox's 8 x 8 sub-terrain maps, which match the Xbox's 128-sample sub-terrain height fields.
 
 [code: rust/bc2-convert/src/terrain.rs:461-468]
-[test: bfbc2-console-convert/tests/test_terrain.py::visual_terrain]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_terrain]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. The other terrain-family resources
 
@@ -479,7 +501,7 @@ soot mesh is the 16-byte header alone. Its full grammar is not part of this file
 
 [code: rust/bc2-convert/src/terrain.rs:645]
 [test: rust/bc2-convert/src/terrain.rs::empty_soot]
-[test: bfbc2-console-convert/tests/test_soot.py::main]
+[test: retired: bfbc2-console-convert/tests/test_soot.py::main]
 
 ## Open questions
 

@@ -11,7 +11,7 @@ list the members DICE's instances carry, less `Name`, `MemoryReportGroup`, `Comp
 
 ### SGR-WIRE-1: A sound is a node graph wired by ports and connections
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Every sound partition under `Sound/` (weapons, vehicles, ambients, character, music ...) is a graph of nodes. A node
 exposes `SoundNodePort`s (59,593: a port type, a wire index, the value used when unconnected); a
@@ -29,12 +29,14 @@ parameters into the graph. These graphs are what the engine's sound event code d
 | ReceiveNode (Audio) | 2,759 | 1,312 | `sound/ambients`, `sound/weapons`, `sound/character` | EffectDescCachedIndex, Entries |
 | ReceiveEntry (Audio) | 3,265 | 1,312 | `sound/weapons`, `sound/ambients`, `sound/vehicles` | Out, Parameter, SavedValue, Source |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SGR-NODE-1: Samplers play waves; processing nodes shape them
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A `SamplerNode` (2,357) holds `SamplerGroup`s (2,373: the waves or a wave map, pitch, amplitude, delay, random
 variation, trigger and release, channel count) and their `SamplerWaveMapEntry`s (9,801: a wave with base pitch and
@@ -85,12 +87,14 @@ engine models (`CarNode`, `SimpleCarNode`, `TankNode`), the user-music arbiter, 
 | DebugValueInput (Audio) | 57 | 17 | `sound/vehicles`, `sound/weapons`, `sound/beach_sfx` | Max, Min, RenderType, V |
 | ValueDebugNode (Audio) | 18 | 17 | `sound/vehicles`, `sound/weapons`, `sound/maoism` | EffectDescCachedIndex, Values |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SGR-OUT-1: Outputs and emitters place the sound in the world
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An `OutputNode` (1,312) sends the graph's signal to `SoundOutput`s (1,829, via `OutputEntry`s) on `SoundSource`s (1,312),
 each with emitters: a cone (`SoundSourceConeEmitter`, 1,032), a flat / unpositioned one (`SoundSourceFlatEmitter`,
@@ -110,14 +114,16 @@ optional post-effects (a brightness / contrast flash).
 | SoundSourceDialogEmitter (Audio) | 12 | 12 | `sound/vo`, `sound/character`, `sound/action_bubbles` | AttenuationType, DialogLoudness, DistanceSlope, Gain, HFDampingAngle, HFDampingDistance, HFDampingObstruction, HFDampingOcclusion, MinDistance, Solo |
 | SoundEntityData (Audio) | 661 | 586 | `effects/weapons`, `fx/ambient`, `fx/vietnam` | CullDistance, MaxInstanceCount, PostEffectBrightnessOffset, PostEffectContrastOffset, PostEffectDistanceFallof, PostEffectFadeInTime, PostEffectFadeOutTime, PostEffectSizeScale, ResetInstanceWhenStarted, SoundTemplate, TriggerPostEffect |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Voice-over
 
 ### SGR-VO-1: Voice-over trees, dialog lines and the trigger tables
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The spoken lines are eight `VoiceOverTree`s under `Sound/VO` (per language: sound templates for talk, radio, scream
 and scripted lines) of `DialogLineNode`s (15,734: a node name, priority, children, talk times). `Sound/VO_Triggers`'
@@ -149,14 +155,16 @@ constants are `AI/Settings`' `VOConstantData`.
 | VoiceOverLineAsset (GameSharedResources) | 5,221 | 74 | `levels/` | DialogLineNode, OverRadio, Soldier |
 | VOConstantData (GameSharedResources) | 1 | 1 | `ai/settings.dbx` | EnemyBehindPlayerArc, EnemyBehindPlayerRadius, LoiterActivityDistance, LoiterAllowedEnemyDistance, LoiterDistanceSquadToFriendlies, LoiterHumanActivityTime, LoiterMemberActivityTime, LoiterPauseTime, MaxEnemyBehindPlayerHeightDiff, MaxPlayerHurtDistance, MinTimeAfterInterludeBeforeLookAtPlayer, PlayerHurtThreshold, TimeBeforeFirstLookAtPlayerMax, TimeBeforeFirstLookAtPlayerMin, TimeBetweenLookAtPlayersMax, TimeBetweenLookAtPlayersMin |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. The mix and the sound system
 
 ### SGR-MIX-1: Sound states, the HDR mix, mixer groups, stream pools, master settings
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Sound/SoundStates` and `Sound/Nam_SoundStates` hold a `SoundStateSettingsAsset` each (scream and impaired-hearing
 thresholds) with their `SoundState`s (11: fades, a low-pass cutoff, an HDR setting: the shell-shock and menu states)
@@ -188,12 +196,14 @@ categories to sounds per level.
 | IndoorDampingSetting (GameSharedResources) | 85 | 28 | `levels/<level>` | Damping, MaxArea |
 | AnimationSoundMapData (GameSharedResources) | 74 | 74 | `levels/<level>` | Categories |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SGR-NODE-2: Each node data class has a factory; the enumerations' numbers
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 At run time a graph's node is made by a factory per node data class, as the entities are (RTTI-FAC-1): the factory's
 slot 1 returns the data class's class info and its slot 2 allocates and constructs the node object.
@@ -208,9 +218,11 @@ slot 1 returns the data class's class info and its slot 2 allocates and construc
 generators can only be random and uniform. The evaluation (how a node reads its input ports each update, the
 formulas) is not traced: the names give each operation's meaning, the code does not yet prove it.
 
-[test: core/tests/test_spec_probes.py::run_time]
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::run_time]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [exe: BFBC2Game.exe SimpleTransformNode's factory vtable 0x14B3DA8: slot 1 0xFE5CC0 `mov eax, 0x1C101E4; ret`, slot 2 0xFEDE70 allocates 0x20 bytes and stores the node vtable 0x14B3E70 (0xFEDE83)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

@@ -13,8 +13,8 @@ video partition first); the reader tries 0x0, 0x0FD90000, 0x02080000 and 0x18300
 first whose sector 32 starts with `MICROSOFT*XBOX*MEDIA`. That volume descriptor holds, after the 20-byte magic, the
 root directory's sector (u32) and size in bytes (u32). Sector numbers count from the partition's start.
 
-[test: rust/bc2-formats/src/xiso.rs::walks_a_disc] [test: bfbc2-console-readers/tests/test_console_readers.py::main] [code: rust/bc2-formats/src/xiso.rs:13-17] [code: rust/bc2-formats/src/xiso.rs:61-79]
-[doc: bfbc2-console-readers/xiso/xisolib.py:4-8]
+[test: xenolith:platform/x360-containers/src/xiso.rs::walks_a_disc] [test: retired: bfbc2-console-readers/tests/test_console_readers.py::main] [code: retired: rust/bc2-formats/src/xiso.rs:13-17] [code: retired: rust/bc2-formats/src/xiso.rs:61-79]
+[doc: retired: bfbc2-console-readers/xiso/xisolib.py:4-8]
 
 ### XISO-DIR-1: Directory tables are binary trees
 
@@ -37,8 +37,8 @@ marks padding). The reader walks left, node, right, and descends into a director
 files in that order.
 
 [data: BFBC2's Xbox 360 disc image: 693 files listed in the reference's order (BENCHMARKS F0)]
-[test: rust/bc2-formats/src/xiso.rs::walks_a_disc] [test: rust/bc2-formats/src/xiso.rs::a_looping_folder_is_left_to_the_reference] [test: bfbc2-console-readers/tests/test_console_readers_native.py::main] [code: rust/bc2-formats/src/xiso.rs:125-160]
-[doc: bfbc2-console-readers/xiso/xisolib.py:5-8]
+[test: xenolith:platform/x360-containers/src/xiso.rs::walks_a_disc] [test: xenolith:platform/x360-containers/src/xiso.rs::a_looping_folder_is_left_to_the_reference] [test: retired: bfbc2-console-readers/tests/test_console_readers_native.py::main] [code: retired: rust/bc2-formats/src/xiso.rs:125-160]
+[doc: retired: bfbc2-console-readers/xiso/xisolib.py:5-8]
 
 ## Open questions
 

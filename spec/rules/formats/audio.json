@@ -9,22 +9,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::wave_round_trip"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::wave_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_wave_native.py::main"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:97-105"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:97-105"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:153-164"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:153-164"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:30-39"
     }
    ],
@@ -42,22 +42,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::wave_round_trip"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::wave_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_wave_native.py::main"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:85-96"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:85-96"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:134-151"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:134-151"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:56-66"
     }
    ],
@@ -75,18 +75,18 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::wave_round_trip"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::wave_round_trip"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:107-132"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:107-132"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:12"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:12"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:40-49"
     }
    ],
@@ -103,7 +103,7 @@
      "ref": "PC loop segments 34,038 streamed / 94 streamed with information / 1,618 in memory / 61 in memory with information; BF1943 streamed: 1,536 voice-over and 27 other files (audio.py's surveys)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:41-55"
     }
    ],
@@ -120,7 +120,7 @@
      "ref": "the observed first bytes on both platforms (audio.py)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:45-46"
     }
    ],
@@ -134,18 +134,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::wave_round_trip"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::wave_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_audio_native.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:168-205"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:168-205"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:101-102"
     }
    ],
@@ -159,18 +159,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::sps_round_trip"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::sps_round_trip"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::snr"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::snr"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:210-223"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:210-223"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:68-79"
     }
    ],
@@ -184,18 +184,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::sps_round_trip"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::sps_round_trip"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:239-271"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:239-271"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:323-337"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:323-337"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:73-74"
     }
    ],
@@ -209,14 +209,14 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/wave.rs::snr"
+     "ref": "xenolith:engines/frostbite/src/wave.rs::snr"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/wave.rs:276-321"
+     "ref": "xenolith:engines/frostbite/src/wave.rs:276-321"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:75-77"
     }
    ],
@@ -234,22 +234,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/audioframe.rs::parts_padded_per_stream"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs::parts_padded_per_stream"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/audioframe.rs::riff_layout"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs::riff_layout"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/audioframe.rs:70-101"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs:70-101"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/audioframe.rs:109-143"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs:109-143"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:80-86"
     }
    ],
@@ -267,26 +267,26 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-xma/src/mdct.rs::imdct_matches_the_definition"
+     "ref": "xenolith:platform/x360-xma/src/mdct.rs::imdct_matches_the_definition"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-xma/src/lib.rs::random_packets_do_not_panic"
+     "ref": "xenolith:platform/x360-xma/src/lib.rs::random_packets_do_not_panic"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-xma/src/lib.rs::s16_rounds_half_to_even_and_saturates"
+     "ref": "xenolith:platform/x360-xma/src/lib.rs::s16_rounds_half_to_even_and_saturates"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-xma/src/lib.rs::packet_size_follows_the_pcm_rule"
+     "ref": "xenolith:platform/x360-xma/src/lib.rs::packet_size_follows_the_pcm_rule"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-xma/src/wmapro.rs:1-40"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-xma/src/lib.rs:180-240"
     }
    ],
@@ -311,7 +311,7 @@
      "ref": "rust/bc2-convert/src/audio.rs:124-128"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:87-88"
     }
    ],
@@ -336,7 +336,7 @@
      "ref": "rust/bc2-convert/src/audio.rs:276-303"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:89-91"
     }
    ],
@@ -365,7 +365,7 @@
      "ref": "rust/bc2-convert/src/audio.rs:56-58"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:91-93"
     }
    ],
@@ -394,7 +394,7 @@
      "ref": "rust/bc2-convert/src/audio_tests.rs::rint_is_half_to_even"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_audio_native.py::shift_rule"
     },
     {
@@ -402,7 +402,7 @@
      "ref": "rust/bc2-convert/src/audio.rs:157-195"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:97-100"
     }
    ],
@@ -420,18 +420,18 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/audioframe.rs::blocks_of_dice"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs::blocks_of_dice"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_audio.py::dice_layout"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/audioframe.rs:147-181"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs:147-181"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/audio.py:94-96"
     }
    ],
@@ -453,7 +453,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/audioframe.rs:158-181"
+     "ref": "xenolith:engines/frostbite/src/audioframe.rs:158-181"
     },
     {
      "kind": "inferred",
@@ -469,7 +469,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -483,18 +483,18 @@
    ],
    "file": "spec/formats/audio.md",
    "id": "IR-HDR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A big-endian `irf1` header and FFT partitions",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
@@ -508,7 +508,7 @@
    ],
    "file": "spec/formats/audio.md",
    "id": "IR-PART-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A partition is two channel blocks: a block-scale head and 1,024 spectrum bins",
    "variants": "PC"
   }

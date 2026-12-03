@@ -65,11 +65,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/model.rs:185-190"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/model.rs:185-190"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/editor.rs:59-61"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/editor.rs:59-61"
     },
     {
      "kind": "code",
@@ -77,7 +77,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/model.rs::lookups"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/model.rs::lookups"
     }
    ],
    "file": "spec/model/references.md",
@@ -173,7 +173,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:310-316"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:310-316"
     },
     {
      "kind": "data",
@@ -209,18 +209,18 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:315"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:315"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:345-347"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:345-347"
     },
     {
      "kind": "code",
      "ref": "rust/bc2-levelwrite/src/export.rs:1591-1603"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     }
    ],
@@ -253,16 +253,16 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:333-343"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:333-343"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     }
    ],
    "file": "spec/model/references.md",
    "id": "REF-RES-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Local references resolve in the partition"
   },
   {
@@ -281,7 +281,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1108-1112"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1108-1112"
     }
    ],
    "file": "spec/model/references.md",
@@ -301,7 +301,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1110-1112"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1110-1112"
     }
    ],
    "file": "spec/model/references.md",
@@ -341,7 +341,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:171-172"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:171-172"
     }
    ],
    "file": "spec/model/references.md",
@@ -353,7 +353,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/editor.rs:59-94"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/editor.rs:59-94"
     },
     {
      "kind": "code",
@@ -364,12 +364,12 @@
      "ref": "rust/bc2-levelwrite/src/write.rs::move_delete_duplicate_set"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:95-98"
+     "ref": "docs/formats/dbx.md:95-98"
     }
    ],
    "file": "spec/model/references.md",
@@ -381,10 +381,10 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:317-331"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:317-331"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
@@ -394,7 +394,7 @@
    ],
    "file": "spec/model/references.md",
    "id": "REF-DEL-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "A null in a list the game reads unchecked crashes"
   }
  ]

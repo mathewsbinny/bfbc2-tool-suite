@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -22,13 +22,13 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-PART-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "The level partition and its primary instance"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -41,18 +41,18 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1059-1061"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1059-1061"
     }
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-PART-2",
-   "status": "verified",
+   "status": "observed",
    "title": "No layers or sub-worlds"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -66,13 +66,13 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-PART-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Instances in the level partition"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -86,7 +86,7 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-DATA-1",
-   "status": "verified",
+   "status": "observed",
    "title": "LevelData's members"
   },
   {
@@ -105,7 +105,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1055-1056"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1055-1056"
     }
    ],
    "file": "spec/model/level.md",
@@ -121,7 +121,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1019-1024"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1019-1024"
     }
    ],
    "file": "spec/model/level.md",
@@ -141,7 +141,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1037-1041"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1037-1041"
     },
     {
      "kind": "code",
@@ -161,7 +161,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1704"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1704"
     }
    ],
    "file": "spec/model/level.md",
@@ -172,7 +172,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -190,7 +190,7 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-OBJ-1",
-   "status": "verified",
+   "status": "observed",
    "title": "What is listed"
   },
   {
@@ -201,44 +201,44 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:317-343"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:317-343"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:165-166"
+     "ref": "docs/formats/dbx.md:165-166"
     }
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-OBJ-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "No null or dangling item"
   },
   {
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:253-258"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:253-258"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:370-412"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:370-412"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:171-172"
+     "ref": "docs/formats/dbx.md:171-172"
     }
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-OBJ-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "World objects must be listed to load"
   },
   {
@@ -264,7 +264,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -282,13 +282,13 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-EVT-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Where and what"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -302,7 +302,7 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-EVT-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Connection ends"
   },
   {
@@ -325,14 +325,14 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:64-69"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:64-69"
     },
     {
      "kind": "code",
      "ref": "rust/bc2-levelwrite/src/culltree.rs:5-10"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
@@ -342,13 +342,13 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-SLOT-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Enumeration is the static cull slot"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -361,7 +361,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:415-440"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:415-440"
     },
     {
      "kind": "doc",
@@ -370,27 +370,27 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-SLOT-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Nonzero slots are unique"
   },
   {
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:143-221"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:143-221"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:182-189"
+     "ref": "docs/formats/dbx.md:182-189"
     }
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-SLOT-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "Slots belong to a tree"
   },
   {
@@ -432,7 +432,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -446,7 +446,7 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-MG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Groups and members"
   },
   {
@@ -477,10 +477,10 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:247-259"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:247-259"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::cases"
     },
     {
@@ -490,7 +490,7 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-MG-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "Null PhysicsData or MeshEntityType crashes"
   },
   {
@@ -612,7 +612,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -626,7 +626,7 @@
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-ENV-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The static environment map"
   },
   {
@@ -637,7 +637,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1007-1018"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1007-1018"
     }
    ],
    "file": "spec/model/level.md",

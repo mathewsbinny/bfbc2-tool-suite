@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-DATA-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's ten GameModeData partitions",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -35,14 +35,14 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-DATA-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Where the mode partitions live; mode levels delete their map's other modes",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -52,7 +52,7 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-DATA-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The descriptions name the mode, the content set and the licence",
    "variants": "PC"
   },
@@ -76,7 +76,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -90,7 +90,7 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-SW-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The executable compares ModeID with five literals at 26 sites",
    "variants": "PC"
   },
@@ -114,7 +114,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -128,7 +128,7 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-SW-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The matchmaking id: the stats category and the fixed list of four",
    "variants": "PC"
   },
@@ -165,7 +165,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -179,14 +179,14 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-PERS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The persistence template is chosen by campaign or multiplayer only",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -196,14 +196,14 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "GMD-MM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's matchmaking data names the modes by query id, Onslaught included",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -221,7 +221,7 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "ERA-MOD-1",
-   "status": "verified",
+   "status": "observed",
    "title": "33 instructions use the game mod, 8 the requested one",
    "variants": "PC"
   },
@@ -249,7 +249,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -263,7 +263,7 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "ERA-MOD-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Only 0 and 1 exist in the code",
    "variants": "PC"
   },
@@ -287,7 +287,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -297,7 +297,7 @@
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "ERA-RES-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The Vietnam patch adds the era's half of UISharedConfigAsset",
    "variants": "PC"
   },
@@ -431,13 +431,17 @@
   {
    "evidence": [
     {
-     "kind": "inferred",
-     "ref": "from the code of battlefield-opfor read on 2026-11-27 (gamemode.rs detour_parse_game_mod returns the active mode's engine_mode) against ERA-MOD-2"
+     "kind": "code",
+     "ref": "bfo:crates/opfor-host/src/era_table.rs:367-456"
+    },
+    {
+     "kind": "code",
+     "ref": "bfo:crates/opfor-host/src/hooks.rs:1117-1139"
     }
    ],
    "file": "spec/engine/gamemodes.md",
    "id": "ERA-OPF-2",
-   "status": "inferred",
+   "status": "implemented",
    "title": "battlefield-opfor's host, and its gaps",
    "variants": "PC"
   }

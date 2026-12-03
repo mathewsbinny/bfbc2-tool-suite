@@ -13,7 +13,7 @@ grows on: [transforms/terrain_edit.md](../transforms/terrain_edit.md).
 
 ### VEG-CLS-1: Forest, middlegrowth and undergrowth
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 | System | Data | DICE's levels |
 |---|---|---|
@@ -24,8 +24,10 @@ Status: **verified** · Variants: PC
 Forest and middlegrowth members point at blueprints under `vegetation/` (293 tree and 284 middlegrowth member types),
 `objects/` (89, 41) and `terrains/` (14, 16).
 
-[test: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's): ForestEntityData 74 in 74, TreeMemberData 396 (InstanceCount sum 97,199), TreeMeshEntityData 737, MiddlegrowthModelGroupEntityData 93 in 71, MiddlegrowthModelGroupMemberData 341 (82,916); the member folders as listed (the table's 97,190 and 82,908 are the Dist copies'); the undergrowth row is VEG-UG-1's check] [test: core/tests/test_spec_probes.py::visual_terrains]
+[test: retired: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's): ForestEntityData 74 in 74, TreeMemberData 396 (InstanceCount sum 97,199), TreeMeshEntityData 737, MiddlegrowthModelGroupEntityData 93 in 71, MiddlegrowthModelGroupMemberData 341 (82,916); the member folders as listed (the table's 97,190 and 82,908 are the Dist copies'); the undergrowth row is VEG-UG-1's check] [test: retired: core/tests/test_spec_probes.py::visual_terrains]
 [data: spec/probes/terrain.py, 2026-11-22: 74 DICE level partitions: ForestEntityData 74, TreeMemberData 396 (InstanceCount sum 97,190), TreeMeshEntityData 737, MiddlegrowthModelGroupEntityData 93 (in 71 partitions), MiddlegrowthModelGroupMemberData 341 (82,908); member types by the MemberType's first folder as listed]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### VEG-CLS-2: Forests and middlegrowth are model groups and keep the group rules
 
@@ -54,7 +56,7 @@ far form a billboard (`BillboardShader`, `BillboardResolutionX` / `Y`), with win
 conversion of 2026-11-08).
 
 [data: spec/probes/terrain.py, 2026-11-22: 92 TreeMeshSet resources, 737 TreeMeshEntityData; TreeMeshAsset's 50 fields as listed]
-[doc: bfbc2-console-convert/FORMAT.md:221-223]
+[doc: docs/formats/console_convert.md:221-223]
 
 ## 2. Undergrowth
 
@@ -70,7 +72,7 @@ its mask shader entry and mesh entries with it. The meshes are `RigidMeshSet`s i
 resources; 142 distinct meshes named by DICE's terrains), drawn instanced only: no partition references them, so a
 level's closure finds them only through the visual terrain.
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: rust/bc2-render/tests/visual_terrains.rs::every_dice_visual_terrain_reads_with_its_undergrowth]
 [data: spec/probes/terrain.py, 2026-11-22: 1,515 patch shaders: (UgMaskShaders named, meshes) 1,068, (neither) 447; mesh entries per patch shader 0 - 12 (0: 447, 1: 372, 4: 231, 2: 182, 5: 99); 142 distinct meshes; 149 RigidMeshSet in undergrowth folders]
 [code: rust/bc2-render/src/terrain.rs:245-280]
 [doc: opfor:src/tools/ww2/wake_audit.py:107]
@@ -90,14 +92,14 @@ visual-terrain walk (the Xbox / BF1943 conversion and `visual_terrain_parts`; co
 through it) read the same one byte until round SPG2-rest2 and reads the string now: its Xbox and BF1943 inputs all
 have the empty string, so their output is unchanged, and the PC walk reaches the end of NAM_MP_003 too.
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string] [test: rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string]
 [test: rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string]
 [test: rust/bc2-render/tests/visual_terrains.rs::every_dice_visual_terrain_reads_with_its_undergrowth]
 [data: spec/probes/terrain.py, 2026-11-22: 3,069 entries, tail 01 00 on all; second string set on 30, all in NAM_MP_003 (Package nam_common); shader name on 1,091]
 [data: SPG2-rest, 2026-11-22: old and new reader over the game copy's 34 visual terrains: the same shaders, maps and roads on 33, NAM_MP_003 refused before ("runs past the end at 0x2f65c") and read now; Terrain::load of nam_mp_003cq prepares its 53 patch shaders]
 [code: rust/bc2-render/src/terrain.rs:245-280]
 [test: rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string]
-[test: bfbc2-console-convert/tests/test_terrain.py::pc_visual_terrains]
+
 [data: SPG2-rest2, 2026-11-22: bc2-convert's walk over DICE's 30 PC visual terrains: main's 29 (NAM_MP_003 refused, "runs past the end at 0x2f65c"), this round's 30; the console twins (20 levels) and BF1943's Wake, Iwo Jima, Guadalcanal convert as before]
 [code: rust/bc2-convert/src/terrain.rs:427-436]
 
@@ -121,7 +123,7 @@ has `MinAltitude`, `MaxAltitude`, `MinSlope`, `MaxSlope`. The render settings sc
 
 ### VEG-UG-5: The 12 numbers' fields
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The visual terrain's loader (VEG-UG-6) reads an entry's 12 floats one by one into a 0x50-byte run-time record, in file
 order, and the code that uses them names each one (VEG-UG-7):
@@ -147,9 +149,11 @@ makes the mask a near step); an entry with the two equal gets the factor 1.0, so
 MinMask, not a step. A port that uses another level's undergrowth mesh copies that level's 12 numbers for it (OPFOR:
 VEG-OPF-1); a new entry starts from the values DICE uses most for a similar mesh.
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: retired: core/tests/test_spec_probes.py::visual_terrains]
 [data: spec/probes/terrain.py, 2026-11-22: the 12 positions' ranges, most frequent values and orderings over 3,069 entries; round SPG2-rest4: MaxMask - MinMask > 0 on 3,069 of 3,069, smallest 0.0001]
 [exe: BFBC2Game.exe loader 0xA2BA20: the entry's strings 0xA2BC2A / 0xA2BC39 (0x5144F0) and 0xA2BC95 (0x506A00, into a 0x200-byte buffer; a reference to record +0x38 when not empty), the floats 0xA2BD8E - 0xA2BE49 (stream vtable +0x1C into +0x00 - +0x2C, the pairs by two-step loops), the bytes 0xA2BE4B - 0xA2BE6B (vtable +0x24 into +0x34, +0x35), +0x30 = 1 / (+0x0C - +0x08) or 1.0 (0x14D94F0) at 0xA2BE6D - 0xA2BEA3; record stride 0x50 at 0xA2BEE2]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### VEG-UG-6: The entry is read by the visual terrain's factory, not by the class's slots
 
@@ -243,7 +247,7 @@ changes nothing at run time.
 
 ### VEG-UG-10: The undergrowth vertex programs sway each vertex sideways by its height
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Every DICE vertex program with a `windParams` constant (the undergrowth's) moves the mesh's vertex, in the mesh's own
 space and before the instance's transform, by
@@ -267,9 +271,11 @@ with w = `windParams` = (clock, `UndergrowthWindSpeed`, `WindScale`, 0) (VEG-UG-
 A port that draws undergrowth with another level's mesh keeps the donor's `WindScale` (VEG-OPF-1); a mesh whose origin
 is not at its base sways from wherever y = 0 lies.
 
-[test: core/tests/test_spec_probes.py::undergrowth_sway]
+[test: retired: core/tests/test_spec_probes.py::undergrowth_sway]
 [data: spec/probes/terrain.py, 2026-11-27: DICE's 74 Dx9 / 74 Dx10 / 74 Dx11 level shader databases (all of each) hold vertex programs whose parameter block has a `windParams` constant (Dx11 780 programs, 25 distinct; the constant at register 9, 21 or 25); 25 of 25 distinct Dx11 programs carry the instruction sequence above (dp3 of the position with (1, 1, 1), mad by 1000.0 plus w.x, mul by w.y, sincos, max(y, 0), mul by w.z, mad into x and z)]
 [exe: BFBC2Game.exe "windParams" 0x144F5B4 registered as a named constant 0xA0156F (vtable 0x1572B18 +0x58); written per type at the draw 0xA0F112 (VEG-UG-9)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### VEG-UG-11: UndergrowthMaxHeight is the height of a cell's bounding box above its highest instance
 

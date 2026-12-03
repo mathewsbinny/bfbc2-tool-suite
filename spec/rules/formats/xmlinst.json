@@ -9,14 +9,14 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/xmlinst.rs::either_attribute_order"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs::either_attribute_order"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_xmlinst_native.py::quick"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "core/bfbc2core/xmlinst.py:4-8"
     }
    ],
@@ -29,19 +29,19 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/xmlinst.rs::either_attribute_order"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs::either_attribute_order"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_xmlinst_native.py::quick"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_xmlinst_native.py::game"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/xmlinst.rs:62-94"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs:62-94"
     }
    ],
    "file": "spec/formats/xmlinst.md",
@@ -53,19 +53,19 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/xmlinst.rs::either_attribute_order"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs::either_attribute_order"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_xmlinst_native.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/xmlinst.rs:99-130"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs:99-130"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/xmlinst.rs:26-54"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs:26-54"
     }
    ],
    "file": "spec/formats/xmlinst.md",
@@ -77,7 +77,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/xmlinst.rs:10-21"
+     "ref": "xenolith:engines/frostbite-core/src/xmlinst.rs:10-21"
     }
    ],
    "file": "spec/formats/xmlinst.md",

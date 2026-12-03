@@ -30,30 +30,38 @@ screen-position input ...), which keep their programs and are reported; hand-hel
 
 ### XSH-SCOPE-2: The translation runs in the suite's Rust core
 
-Status: **verified** · Variants: BF1943
+Status: **inferred** · Variants: BF1943
 
 `xenos_hlsl.translate(shader, interface)` turns a decoded Xenos shader into HLSL with an entry point `main`, in
 `rust/bc2-shader` (round E3f); the Python twin was retired on 2026-11-18 and its recorded results are the oracle
 (`xenos_golden.json`, `xenos_golden_game.json`). The interface says what the PC side provides: vertex inputs,
 interpolators, material constant values, per-sampler fix-ups, the block constants the engine writes by name.
 
-[code: bfbc2-shader-tools/xenos_hlsl.py:1-22]
-[test: bfbc2-shader-tools/tests/test_xenos_native.py::main]
+[code: retired: bfbc2-shader-tools/xenos_hlsl.py:1-22]
+[test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::main]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. The code
 
 ### XSH-ALU-1: Multiplication follows Direct3D 9: 0 times anything is 0
 
-Status: **verified** · Variants: BF1943
+Status: **inferred** · Variants: BF1943
 
 Xenos multiplies as Direct3D 9 does: 0 x anything is 0, also 0 x infinity and 0 x NaN; IEEE gives NaN. Every
 translated `mul` and `mad` goes through `xmul`, which returns 0 when either factor is 0. Without it BF1943's shaders
 produced NaN where they multiply an unused infinite or undefined value by a zero weight: black surfaces and white
 bloom in game.
 
-[code: rust/bc2-shader/src/hlsl.rs:61-64]
-[code: rust/bc2-shader/src/hlsl.rs:556-563]
-[test: bfbc2-shader-tools/tests/test_xenos_native.py::main]
+[code: retired: rust/bc2-shader/src/hlsl.rs:61-64]
+[code: retired: rust/bc2-shader/src/hlsl.rs:556-563]
+[test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::main]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XSH-ALU-2: Alpha test moves from render state into the pixel shader
 
@@ -96,11 +104,11 @@ interpolator, each if / else's first jump taken by 17 to 356 vertices and not ta
 hand-built if / else of plain (unpredicated) execs, where the jumps alone decide what runs, is exact as a pixel and a
 vertex shader, and a translation with a jump's target moved by one block differs.
 
-[code: rust/bc2-shader/src/hlsl.rs:1013-1115]
-[code: rust/bc2-shader/src/hlsl.rs:1135-1139]
+[code: retired: rust/bc2-shader/src/hlsl.rs:1013-1115]
+[code: retired: rust/bc2-shader/src/hlsl.rs:1135-1139]
 [data: 20 of 8,320 distinct Xbox programs take the forward emitter (all vertex shaders, one if / else shape); their 20 translations exact against xenos_exec on 512 vertices, both sides of each if / else run]
-[test: bfbc2-shader-tools/tests/test_xdiff.py::forward_jumps]
-[test: bfbc2-shader-tools/tests/test_xdiff.py::forward_programs]
+[test: retired: bfbc2-shader-tools/tests/test_xdiff.py::forward_jumps]
+[test: retired: bfbc2-shader-tools/tests/test_xdiff.py::forward_programs]
 [test: rust/bc2-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter]
 [test: rust/bc2-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before]
 
@@ -108,7 +116,7 @@ vertex shader, and a translation with a jump's target moved by one block differs
 
 ### XSH-BIND-1: Binding tables are generated from the compiled code
 
-Status: **implemented** · Variants: PC
+Status: **inferred** · Variants: PC
 
 The binding table (SHDB-BIND-1) of a translated shader is built from the compiled shader's own constants: each engine
 constant the HLSL keeps by name gets its id (`viewProjMatrix` 2, `worldViewProjMatrix` 6, `worldMatrix` 8,
@@ -118,13 +126,17 @@ their constant tables), its register and count (bone arrays divided by the mesh 
 and `first` is the first register after them. Resource tables come from the compiled resource bindings, never a
 donor's (SHDB-REG-1).
 
-[code: bfbc2-shader-tools/pcbuild.py:26-34]
-[code: bfbc2-shader-tools/pcbuild.py:472-482]
-[test: bfbc2-shader-tools/tests/test_pcbuild_batch.py::quick]
+[code: retired: bfbc2-shader-tools/pcbuild.py:26-34]
+[code: retired: bfbc2-shader-tools/pcbuild.py:472-482]
+[test: retired: bfbc2-shader-tools/tests/test_pcbuild_batch.py::quick]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XSH-BIND-2: The terrain's named constants stay named
 
-Status: **implemented** · Variants: PC
+Status: **inferred** · Variants: PC
 
 Block constants the engine writes by name at draw time (the terrain's `heightmapScaleAndOffsetXZ`,
 `heightmapDecalOffsetY`, `heightmapWorldScaleY`, `posScale`, `posOffset`, the dynamic mask's parameters: 13 names)
@@ -133,8 +145,12 @@ textures (`heightmap`, `dynamicMaskTileMap`, `dynamicMaskIndirectionMap`, `maskT
 Baked as the Xbox block's placeholders (0) every strip vertex lay at the decal offset 0 and every patch vertex at the
 origin.
 
-[code: bfbc2-shader-tools/pcbuild.py:36-55]
+[code: retired: bfbc2-shader-tools/pcbuild.py:36-55]
 [test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XSH-KEY-1: A program's key: the part's own layout and BF1943's mesh kind
 
@@ -206,10 +222,10 @@ export uses it to add the entries a level reaches (SHDB-LVL-2); OPFOR's installs
 
 [code: rust/bc2-formats/src/shaderdb/merge.rs:1-6]
 [code: rust/bc2-formats/src/shaderdb/merge.rs:359-370]
-[code: bfbc2-shader-tools/shaderdb.py:1003-1010]
-[code: bfbc2-shader-tools/shaderdb.py:1128-1130]
+[code: retired: bfbc2-shader-tools/shaderdb.py:1003-1010]
+[code: retired: bfbc2-shader-tools/shaderdb.py:1128-1130]
 [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
-[test: bfbc2-shader-tools/tests/test_shaderdb_native.py::run_merges]
+[test: retired: bfbc2-shader-tools/tests/test_shaderdb_native.py::run_merges]
 
 ### XSH-MERGE-2: A cloned entry must cover its parts' layouts, or the install re-clones it
 

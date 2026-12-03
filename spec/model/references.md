@@ -47,8 +47,8 @@ Status: **implemented**
 Every comparison of GUIDs ignores case: instance GUIDs are stored upper case and local references lower case
 (REF-FORM-2), so a case-sensitive comparison finds nothing.
 
-[code: rust/bc2-formats/src/dbx/model.rs:185-190] [code: rust/bc2-formats/src/dbxedit/editor.rs:59-61]
-[code: rust/bc2-levelwrite/src/export.rs:1403-1408] [test: rust/bc2-formats/src/dbx/model.rs::lookups]
+[code: xenolith:engines/frostbite-core/src/dbx/model.rs:185-190] [code: xenolith:engines/frostbite-core/src/dbxedit/editor.rs:59-61]
+[code: rust/bc2-levelwrite/src/export.rs:1403-1408] [test: xenolith:engines/frostbite-core/src/dbx/model.rs::lookups]
 
 ### INST-GUID-5: New GUIDs the suite makes
 
@@ -103,7 +103,7 @@ Status: **implemented**
 A reference is an element (a `field` or an `item`) with a `ref` attribute. The element is text with empty text;
 the attribute's value is the target. Tools find references by the attribute name `ref`, wherever it is.
 
-[code: rust/bc2-levelwrite/src/export.rs:1389-1401] [code: rust/bc2-formats/src/dbxedit/check.rs:310-316]
+[code: rust/bc2-levelwrite/src/export.rs:1389-1401] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:310-316]
 [data: level corpus: 5,907,174 field and 2,015,781 item elements with ref, all kind 2 with empty text]
 
 ### REF-FORM-2: Three forms
@@ -131,8 +131,8 @@ A value is local when it is 36 characters long and has no `/`; external when it 
 character. The partition path is everything before the **last** `/`, the GUID everything after it (paths have
 slashes of their own: `objects/vehicles/m1a2/m1a2/<guid>`).
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:315] [code: rust/bc2-formats/src/dbxedit/check.rs:345-347]
-[code: rust/bc2-levelwrite/src/export.rs:1591-1603] [test: core/tests/test_dbxedit.py::cases]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:315] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:345-347]
+[code: rust/bc2-levelwrite/src/export.rs:1591-1603] [test: retired: core/tests/test_dbxedit.py::cases]
 
 ### REF-FORM-4: The partition path is the entry name
 
@@ -149,12 +149,14 @@ name; a partition does not name itself (TYPE-ATTR-1).
 
 ### REF-RES-1: Local references resolve in the partition
 
-Status: **verified**
+Status: **implemented**
 
 A local reference names an instance of its own partition. The game reads a local reference without checking it
 (LEVEL-OBJ-2); a dangling one is a defect.
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:333-343] [test: core/tests/test_dbxedit.py::cases]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:333-343] [test: retired: core/tests/test_dbxedit.py::cases]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### REF-RES-2: External references resolve through the bundle stack
 
@@ -167,7 +169,7 @@ a new level (8,578 references into 777 partitions on SP_01).
 
 [code: rust/bc2-levelwrite/src/export.rs:1572-1631] [code: rust/bc2-levelwrite/src/export.rs:254-273]
 [test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1108-1112]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1108-1112]
 
 ### REF-RES-3: Stock data has dangling external references
 
@@ -178,7 +180,7 @@ DICE's own partitions contain external references to partitions that no bundle o
 the stock source partition has the same reference.
 
 [data: level corpus: 89,974 external references name a partition path outside the 41 level bundles (they may resolve in ingame, loader, startup or async bundles, or nowhere); SP_01 export: 2 partitions no bundle of the game copy has, both named by DICE's own source]
-[code: rust/bc2-levelwrite/src/export.rs:1631-1671] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1110-1112]
+[code: rust/bc2-levelwrite/src/export.rs:1631-1671] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1110-1112]
 
 ### REF-RES-4: Two-step blueprint references
 
@@ -201,7 +203,7 @@ does not create it, and the placement reads a null blueprint during the level ch
 Island's first load).
 
 [exe: BFBC2Game.exe 0x6EFCA4, null blueprint read in the level checksum]
-[code: rust/bc2-install/src/levelbuild/closure.rs:167-177] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:171-172]
+[code: rust/bc2-install/src/levelbuild/closure.rs:167-177] [doc: docs/editor/EDITOR_ARCHITECTURE.md:171-172]
 
 ## 5. Removing a target
 
@@ -214,20 +216,22 @@ instance with GUID G is removed; an `item` whose `ref` is G or ends in `/G` (any
 any other element with such a `ref` gets `null` in every `ref` attribute it has. Before that, the level writer
 removes every event connection whose `Source` or `Target` names G (LEVEL-EVT-3).
 
-[code: rust/bc2-formats/src/dbxedit/editor.rs:59-94] [code: rust/bc2-levelwrite/src/write.rs:225-244]
-[test: rust/bc2-levelwrite/src/write.rs::move_delete_duplicate_set] [test: core/tests/test_dbxedit.py::cases]
-[doc: bfbc2-dbx-tools/FORMAT.md:95-98]
+[code: xenolith:engines/frostbite-core/src/dbxedit/editor.rs:59-94] [code: rust/bc2-levelwrite/src/write.rs:225-244]
+[test: rust/bc2-levelwrite/src/write.rs::move_delete_duplicate_set] [test: retired: core/tests/test_dbxedit.py::cases]
+[doc: docs/formats/dbx.md:95-98]
 
 ### REF-DEL-2: A null in a list the game reads unchecked crashes
 
-Status: **verified**
+Status: **implemented**
 
 A `null` item, or a local item naming no instance, in `LevelData.Objects` crashes the game (LEVEL-OBJ-2); a null
 `PhysicsData` or `MeshEntityType` on a model group, group member, forest or tree member crashes the model-group
 set-up (LEVEL-MG-3). This is why removing a target removes array items rather than nulling them.
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:317-331] [test: core/tests/test_dbxedit.py::cases]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:317-331] [test: retired: core/tests/test_dbxedit.py::cases]
 [exe: BFBC2Game.exe 0x006EFBC0 reads Objects, faults at 0x006EFF8A; 0x00AF7144 model-group set-up]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

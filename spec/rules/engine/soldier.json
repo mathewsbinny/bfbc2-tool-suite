@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-PHYS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "One character physics per soldier family, a state per movement mode",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
@@ -39,7 +39,7 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-PHYS-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The controller's nine states: their ids, how they are built, their transitions",
    "variants": "PC"
   },
@@ -75,7 +75,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -85,14 +85,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-SPR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Sprint is a power budget and a field-of-view change",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -102,14 +102,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-COL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The head and bone collision, fake springs, the soldier's sounds",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -119,14 +119,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-RAG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Ragdoll settings",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -136,14 +136,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-CAM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The first-person camera and its springs",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -157,14 +157,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-FOV-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The field of view: a level default, an infantry multiplier, the sprint and zoom changes",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -174,14 +174,14 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-CAM-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Vehicle and turret cameras: chase, static, alternate views",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -191,7 +191,7 @@
    ],
    "file": "spec/engine/soldier.md",
    "id": "SOLD-AIM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Auto-aim, the halo aimer and the aiming constraints",
    "variants": "PC"
   },

@@ -9,7 +9,7 @@ is `model/types.md`.
 
 ### ENG-TI-1: The `typeinfo` section: one 24-byte record per reflected type
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Frostbite's reflection lives in two sections of the executable: `typeinfo` (VA 0x1BF0000, 0x22D18 bytes) and
 `fieldinf` (VA 0x1C13000, 0x34E60 bytes: the members' descriptors, `{name, 0, type record, 0, offset, 0}` records of
@@ -36,13 +36,15 @@ both lead to identifiers: 1,900 records. Every one of the 630 DBX instance class
 (630 of 630), so the type information is a superset of the data's classes: 1,270 records are types the data never
 instantiates (run-time entities, interfaces, value types and enumerations).
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/probes/census.py --measure, 2026-11-23 (spec/census.json engine): 1,900 records; 630 of 630 DBX classes among them]
 [exe: BFBC2Game.exe section table: typeinfo VA 0x1BF0000 size 0x22D18, fieldinf VA 0x1C13000 size 0x34E60; e.g. GameEntityData's record 0x1BFAF98, CapturePointEntityData's 0x1BFD8C4 with its field table 0x1C256F0]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ENG-TI-2: Kinds: classes, value types, enumerations, arrays, primitives
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A record's kind is (flags >> 4) & 0x1F: 3 a class (flags 0x35, or 0x2035 for the client / world-render entity classes
 with a run-time part), 2 a value type (0x29; the math types `Vec2` - `Vec4`, `Quat`, `LinearTransform` carry 0xD029),
@@ -52,12 +54,14 @@ fourteen other records each have a kind of their own and are the primitives `Boo
 231 enumerations, 3 arrays, 14 primitives, 1 void. A DBX field's kind (TYPE-VAL-1) is its member's record's kind: an
 enumeration is stored by name (TYPE-VAL-4), a value type is a `complex`, a class reference a `ref`.
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: kinds class 1,362, value type 289, enumeration 231, array 3, primitive 14, void 1]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ENG-TI-3: Twenty-two modules
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The records name 22 modules (the engine's libraries and the game's): `GameSharedResources` 777 records (350 of them
 DBX classes), `GameDll` 262 (the game's run-time entities: `Server*` / `Client*`), `Render` 128, `Audio` 125,
@@ -66,8 +70,10 @@ DBX classes), `GameDll` 262 (the game's run-time entities: `Server*` / `Client*`
 `OvergrowthRender` 2, `Overgrowth` 2. `spec/CENSUS.md` section 4 lists them with their kinds and which records the
 specification names; the census fails when a module has no record any rule names.
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the modules and their record counts]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Memory and jobs
 
@@ -105,7 +111,7 @@ one code base, the other platforms' settings inert on PC (inferred).
 
 ### ENG-SCENE-1: The menu background is a scene, not a level
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Scenes/UIBackground` is the front end's 3D background: a `SceneData` (the `Scene` module's level-like root: objects,
 parts, event and data connections, a camera and an input controller, its own static cull tree) with `SceneSettings`
@@ -122,8 +128,10 @@ types (`SceneObjectData`, `WorldBuildView`, `WorldSubSection`) have no instance.
 | OutdoorLightEntityData (WorldRender) | 1 | 1 | `scenes/uibackground.dbx` | BillboardBottomColor, BottomColor, BottomColorIntensity, CloudShadowIntensity, CloudShadowScale, DiffuseEnvmap, EnlightenSkyColor, EnlightenSkyColorIntensity, HemisphereLightAngleFactor, KeyColor, KeyColorIntensity, KeySpecularColor, KeySpecularColorIntensity, ReflectionEnvmap, ShCoefficientsLight, ShCoefficientsLightDelta, ShCoefficientsShadow, TopColor, TopColorIntensity, Visible |
 | ShaderDatabaseCollection (Render) | 75 | 75 | `scenes/uibackground`, `levels/<level>` | Groups |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes above; the Scene module's records SceneData, SceneObjectData, SceneSettings, WorldBuildView, WorldSubSection]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ENG-REND-1: Effect rendering and overgrowth settings records
 

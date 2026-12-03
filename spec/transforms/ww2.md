@@ -28,31 +28,37 @@ re-exported, pair all but subparts DICE merged. Converted MOPP code keeps BF1943
 what brute force over every triangle hits. Every byte of the WW2 side project's converted physics is accounted for by
 a 5.5.0 field.
 
-[code: rust/bc2-convert/src/havokport.rs:1-40] [test: bfbc2-bf1943-import/tests/test_havokport.py::main] [test: bfbc2-bf1943-import/tests/test_havokport.py::mopp_check]
+[code: rust/bc2-convert/src/havokport.rs:1-40] [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::mopp_check]
 [test: rust/bc2-convert/src/havokport.rs::refusals] [test: rust/bc2-convert/src/mopp.rs::ray_hits]
 
 ### XWW2-MESH-1: Meshes: BF1943 weapons BFBC2 shipped port to BFBC2's files
 
-Status: **verified** · Variants: BF1943
+Status: **implemented** · Variants: BF1943
 
 BF1943 weapon models that BFBC2 also shipped (Type 100, Nambu, M1911A1, Mk 2 grenade, Shin Gunto) port to BFBC2's
 own files: the same parts, counts, offsets, index buffer and bone palettes, every position exact and every normal
 within 0.01 on LOD 0; at least 37 rigid mesh sets BFBC2 shipped write as its files. A port under a new namespace
 (`Characters/WW2/`) gives the same LOD bytes and renames every name the mesh set holds.
 
-[code: rust/bc2-convert/src/meshport.rs:27-45] [test: bfbc2-bf1943-import/tests/test_meshport.py::main] [test: bfbc2-bf1943-import/tests/test_meshport.py::renamed_port]
-[test: bfbc2-bf1943-import/tests/test_meshport.py::rigid_sets]
+[code: rust/bc2-convert/src/meshport.rs:27-45] [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::renamed_port]
+[test: retired: bfbc2-bf1943-import/tests/test_meshport.py::rigid_sets]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XWW2-PAR-1: The Rust ports give the reference's bytes
 
-Status: **verified** · Variants: BF1943
+Status: **inferred** · Variants: BF1943
 
 Every mesh, physics and effect port gives the same bytes (or the same refusal) through the Rust core as through the
 reference recorded before the change: 273 of 273 mesh ports, 202 of 202 physics ports, 713 of 713 effect outputs,
 and seeded built inputs (console meshes, random packfiles cut short or changed, layout searches).
 
-[test: bfbc2-bf1943-import/tests/test_ports_native.py::game] [test: bfbc2-bf1943-import/tests/test_ports_native.py::quick_havok] [test: bfbc2-bf1943-import/tests/test_ports_native.py::quick_mesh]
+[test: retired: bfbc2-bf1943-import/tests/test_ports_native.py::game] [test: retired: bfbc2-bf1943-import/tests/test_ports_native.py::quick_havok] [test: retired: bfbc2-bf1943-import/tests/test_ports_native.py::quick_mesh]
 [doc: rust/BENCHMARKS_ARCHIVE_1.md:1598-1606]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XWW2-PAR-2: The parity tools measure the importer against DICE's own ports, in Rust
 
@@ -68,7 +74,7 @@ Porter's layouts, mesh data, mesh set and textures) and compares it with DICE's 
 and JSON are the retired Python tools' byte for byte (round PR1b-1d).
 
 [data: the user's BF1943 and game copy, 2026-11-22: 2,353 partitions and 16,249 instances compared, 173 partitions predicted, 148 models (147 ported) - every report, JSON and console line the same SHA-256 as dbxparity.py / portparity.py at 0434c22; the 147 ports' LODs, mesh sets and textures identical to meshport.Porter's]
-[test: bfbc2-bf1943-import/tests/test_parity_reports.py::main] [test: rust/bc2-cli/src/bf1943/argp.rs::every_recorded_answer] [test: rust/bc2-convert/src/meshconv.rs::converts_as_mesh_convert]
+[test: retired: bfbc2-bf1943-import/tests/test_parity_reports.py::main] [test: rust/bc2-cli/src/bf1943/argp.rs::every_recorded_answer] [test: rust/bc2-convert/src/meshconv.rs::converts_as_mesh_convert]
 [code: rust/bc2-cli/src/bf1943/dbxparity.rs:151-260] [code: rust/bc2-cli/src/bf1943/portparity.rs:252-360] [code: rust/bc2-convert/src/meshport.rs:450-560]
 
 ### XWW2-PAR-3: A float2 vertex element is compared as two singles
@@ -85,13 +91,17 @@ so the reports did not change.
 
 ### XWW2-DBX-1: DBX ports take BFBC2's schema of the same class
 
-Status: **verified** · Variants: BF1943
+Status: **inferred** · Variants: BF1943
 
 A BF1943 partition is ported onto a BFBC2 partition of the same class as its template: BFBC2's fields in BFBC2's
 order, BFBC2-only fields added from the template, BF1943's values kept; DbxEdit reads the result and writes it back
 unchanged. The template ranking read from an index makes the reference scan's choice and score on every call.
 
-[test: bfbc2-bf1943-import/tests/test_dbxport.py::main] [test: bfbc2-bf1943-import/tests/test_dbxport_ranking.py::quick]
+[test: retired: bfbc2-bf1943-import/tests/test_dbxport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_dbxport_ranking.py::quick]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. The rebuild
 
@@ -164,13 +174,13 @@ as `((0 + x0) + x1) + x2`; every product is added to a zeroed output, so a zero 
 are kept (`*_reference`) and compared bit for bit where NumPy runs those kernels; elsewhere the recorded digests are
 the check.
 
-[test: bfbc2-model-tools/tests/test_decimate.py::parity] [test: bfbc2-model-tools/tests/test_decimate.py::shapes_parity]
+[test: retired: bfbc2-model-tools/tests/test_decimate.py::parity] [test: retired: bfbc2-model-tools/tests/test_decimate.py::shapes_parity]
 [test: rust/bc2-convert/src/decimate.rs::blas_forms] [code: rust/bc2-convert/src/decimate.rs:54-68] [code: rust/bc2-convert/src/shapes.rs:33-62]
 [data: 200,000 ddot and 100,000 quadric costs, 3,000 dgemv vectors, dgemm rows of n = 2 ... 1,000: all equal to NumPy on the reference machine]
 
 ### XWW2-PIC-1: The loadout pictures' renderer is NumPy's float64 order, its dgemv written out
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 The WW2 weapons' loadout pictures (OPFOR's `pictures.py`, the Rust core since round OR4: `bc2_convert::pictures::weapon`)
 are drawn in `float64` in NumPy's order of operations: per triangle the barycentric weights of the box's pixel centres,
@@ -182,12 +192,14 @@ then added from +0); the colour bled into the transparent texels six times over 
 `np.roll`). The DXT5 encoding stays `texwrite`'s.
 
 [code: rust/bc2-convert/src/pictures/weapon.rs:65-73] [code: rust/bc2-convert/src/pictures/weapon.rs:213-278]
-[test: bfbc2-model-tools/tests/test_pictures_native.py::renderer]
+[test: retired: bfbc2-model-tools/tests/test_pictures_native.py::renderer]
 [data: round OR4: 34 loadout pictures x 3 sizes and 30 seeded part sets identical to the retired NumPy renderer (Project OPFOR test_ww2_pictures_parity, its recorded digests)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XWW2-PIC-2: Pictures are scaled as Pillow scales them
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 The loading and map pictures and the weapon icons are scaled as Pillow 12's `resize` (`Resample.c`) scales them: per
 output sample the filter's weights (Lanczos of 3 lobes, box of 0.5) over `[center - support, center + support)`
@@ -196,12 +208,14 @@ clips `>> 22` to 0 - 255; the horizontal pass first, over the rows the vertical 
 (`MULDIV255`) and divided back after (`255 c / a`, kept where `a` is 0 or 255).
 
 [code: rust/bc2-convert/src/pictures/resample.rs:64-102] [code: rust/bc2-convert/src/pictures/resample.rs:177-206]
-[test: bfbc2-model-tools/tests/test_pictures_native.py::resize_vs_pillow]
+[test: retired: bfbc2-model-tools/tests/test_pictures_native.py::resize_vs_pillow]
 [data: round OR4: 700 seeded pictures of 1, 3 and 4 channels and the four levels' loading and map pictures identical to Pillow's]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XWW2-PIC-3: The written pictures are checked against DICE's form
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 A loading picture is read back as DICE's: version 3, DXT1, flags 1, 1280 x 720, one level, 460,956 bytes wrapped, and
 at least 30 dB against its source; a map picture DXT5, flags 1, 512 x 256, one level, 131,228 bytes wrapped, at least
@@ -209,7 +223,9 @@ at least 30 dB against its source; a map picture DXT5, flags 1, 512 x 256, one l
 pairwise sum of the squared differences.
 
 [code: rust/bc2-convert/src/pictures/loading.rs:114-188] [code: rust/bc2-convert/src/pictures/mod.rs:97-164]
-[test: bfbc2-model-tools/tests/test_pictures_native.py::loading]
+[test: retired: bfbc2-model-tools/tests/test_pictures_native.py::loading]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XWW2-PIC-4: The preview pages' textures are PNG files of the same pixels
 
@@ -221,7 +237,7 @@ crate encodes them instead of Pillow, so their bytes differ and their pixels do 
 a rebuild output (the oracle leaves `work\ww2\preview` out), so no DICE rule decides it: the pixels are the rule.
 
 [code: rust/bc2-convert/src/meshview/page.rs:223-270]
-[test: bfbc2-model-tools/tests/test_pictures_native.py::page]
+[test: retired: bfbc2-model-tools/tests/test_pictures_native.py::page]
 [data: round OR4: the attachments page of 13 textures under two titles: the text identical, every texture's pixels identical]
 
 ### XWW2-PIC-5: A vehicle's side silhouette is Pillow's polygon fill, equal depths drawn in face order
@@ -278,7 +294,7 @@ set the WW2 builds port gave the retired Python's files, report lines and record
 
 [code: rust/bc2-convert/src/effectport.rs:229-243] [code: rust/bc2-convert/src/effectport.rs:880-965]
 [test: rust/bc2-convert/src/effectport.rs::level_copies_the_levels_own_else_the_first_other]
-[test: bfbc2-bf1943-import/tests/test_ports_native.py::quick_templates]
+[test: rust/bc2-convert/src/effectport.rs::level_copies_the_levels_own_else_the_first_other]
 [data: round OR8: bf1943_fx's 29 effects, the 4 material grids' 44 / 47 / 47 / 38, the 3 level builds' effects, the vehicles' 2: 1,361 files, every report line and record identical to the Python twin; 50 walks at 2 levels identical]
 
 ### XWW2-FX-2: A template partition the game copy lacks is named

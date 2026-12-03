@@ -18,7 +18,7 @@ and OPFOR's Wake Island build (`bfo:docs/research/opfor/EMITTER_ATLAS.md`). Noth
 
 ### FX-CLS-1: An effect is an EffectAsset; an emitter is an EmitterDocument
 
-Status: **verified** · Variants: PC, BF1943
+Status: **implemented** · Variants: PC, BF1943
 
 An effect partition's primary instance is an `Entity.EffectAsset` whose object is an `EffectEntityData`; its
 components are `EmitterEntityData` (each naming an emitter partition through `Emitter`, at its own `Transform` in the
@@ -29,9 +29,11 @@ Distinct partitions over the game copy: 2,882 emitter documents, 998 effect asse
 templates beside them (the effects' sounds), and a few meshes and blueprints (5 rigid meshes: factory and background
 smoke).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py emitters on the game copy, 2026-11-22: 4,285 partitions; primary classes EmitterDocument 2,882, EffectAsset 998, WaveAsset 322, SoundTemplate 69, RigidMeshAsset 5, ObjectBlueprint 5, MeshShaderSetAsset 3; 2,882 EmitterTemplateData]
 [code: rust/bc2-editor/src/overlays.rs:568-600]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-CLS-2: An emitter's spawn volume is its SpawnPositionData's evaluator
 
@@ -46,14 +48,16 @@ transform times the emitter entity's). The editor's Effects overlay draws these 
 
 ### FX-CLS-3: Effect instance and culling settings
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An `EffectEntityData` caps its live instances with `MaxInstanceCount` (1 - 100 over DICE's 998 effects: 10 x 237,
 50 x 214, 30 x 172, 20 x 147) and culls by `CullDistance` (0, no distance cull, on 977; 300 m on 11, 350 m on 3).
 What the cap does when more placements are alive than it allows is open (LIGHT-PT-7).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py emitters: MaxInstanceCount and CullDistance over 998 EffectEntityData]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Emitters belong to a level
 
@@ -74,7 +78,7 @@ streak emitter are the same 11,417 bytes because the two levels' atlases place t
 
 ### FX-ATL-1: Two atlases per level: L8 alpha and format-20 normals
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Every particle of a level is drawn from two per-level textures, `Levels/<level>/emittertexturealpha.res` (format 10,
 L8) and `Levels/<level>/emittertexturenormals.res` (format 20: DXT5 / BC3 blocks as the game reads them, TEX-FMT-1;
@@ -84,12 +88,14 @@ are each the rounded 2 x 2 mean of the level above (`(a + b + c + d + 2) // 4`, 
 BC1 Harvest Day's 11 levels), down to a shorter side of 2; empty normal blocks are all zero.
 
 [data: spec/probes/lighting.py emitters on the game copy, 2026-11-22: 83 alpha and 83 normals atlases, (format, width, height) as given]
-[code: bfbc2-bf1943-import/emitteratlas.py:16-30]
-[test: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
+[code: retired: bfbc2-bf1943-import/emitteratlas.py:16-30]
+[test: retired: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-ATL-2: An emitter's TextureInfo places its image in the atlases
 
-Status: **verified** · Variants: PC, BF1943
+Status: **inferred** · Variants: PC, BF1943
 
 An emitter names its image by the `TextureInfo` of its `Emitter.UpdateTextureCoordsData`: `TextureOriginU` / `V` (the
 top left of frame 0 in the alpha atlas, 0 - 1), `AnimationStepU` / `V` (one frame's size; frame f at column
@@ -98,8 +104,12 @@ f % `AnimationFrameColumnCount`, row f // it), the `Nm...` equivalents in the no
 enabled `SpawnAnimationFrameData` picks the first frame, else frame 0 only. Nothing else in an emitter names an atlas
 position. DICE's atlas images sit in slots on an 8-texel grid, sampled 3 or 6 texels inside the slot.
 
-[code: bfbc2-bf1943-import/emitteratlas.py:16-30] [code: bfbc2-bf1943-import/emitteratlas.py:185-232]
-[test: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
+[code: retired: bfbc2-bf1943-import/emitteratlas.py:16-30] [code: retired: bfbc2-bf1943-import/emitteratlas.py:185-232]
+[test: retired: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-ATL-3: An emitter moved to another level must be re-pointed into that level's atlas
 
@@ -113,7 +123,7 @@ the emitters re-pointed into it, proved image for image: OPFOR's Wake build merg
 into one 2048 x 2048 alpha (82 % used) and one 1024 x 1024 normals atlas; 801 of 801 alpha images equal texel for
 texel, 780 of 780 normal images pass (602 exactly, the rest correlating at least 0.9999).
 
-[test: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
+[test: retired: bfbc2-bf1943-import/tests/test_emitteratlas.py::main]
 [test: opfor:src/tools/tests/test_emitter_atlas.py::test_install_swaps_the_atlases_and_emitters]
 [code: opfor:src/tools/ww2/emitter_atlas.py:136-195]
 [doc: bfo:docs/research/opfor/EMITTER_ATLAS.md:27-49] [doc: bfo:docs/research/opfor/EMITTER_ATLAS.md:136-154]
@@ -134,15 +144,17 @@ target's atlas where it has room), and register the new partitions in the level'
 
 ### FX-PLACE-1: Effects are placed with GameEffectEntityData
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A level places an effect with a `GameEffectEntityData` (in its level partition or a sub-blueprint) naming the effect
 blueprint: 13,083 placements in 82 of the game copy's 83 level partitions. `IsCameraProximityTriggered` true (3,024 in
 62 levels: rain and snow grids, dust, ambient smoke and insects) makes the effect play only while the camera is near
 it; false (DICE's night lamps) plays it everywhere.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py lights on the game copy, 2026-11-22: 13,083 placed GameEffectEntityData in 82 level partitions; 3,024 camera-proximity in 62]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-PLACE-2: A weather grid is many camera-proximity area effects
 
@@ -157,20 +169,22 @@ multiplayer level) until a playtest measures the cost.
 
 ### FX-PLACE-3: Emitters can act as point lights
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 35 of the 2,882 emitter templates act as point lights (LIGHT-PT-2): 25 light-source effects (`fx/misc/lightsource/`),
 3 muzzle flashes, detonations and ambient fires; 8 of the 35 are `Emissive`. `MaxCount` (live particles) on them is 1 -
 201 (6 x 22).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py emitters on the game copy, 2026-11-22: 35 point-light templates by folder; Emissive true x 8; MaxCount 1 .. 201]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. The processor chain
 
 ### FX-PROC-1: One linked chain per emitter, spawn processors first, from SpawnRateData
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An emitter's behaviour is a linked list of processors (`Emitter.*Data`, each naming the next through
 `NextProcessor`). The template's `RootProcessor` is a `SpawnRateData` in every DICE emitter; the chain runs through the
@@ -183,12 +197,14 @@ every spawn processor before every update processor (55,904 of 55,904 chains tha
 whole chain on 3,095); 1,216 start from a `BaseEmitterData` outside it. Template chains are 6 - 26 processors long
 (most 18 - 21). `SpawnRateData`, `UpdateAgeData` and `UpdateBoundingBoxData` are on every emitter.
 
-[test: core/tests/test_spec_probes.py::emitters]
+[test: retired: core/tests/test_spec_probes.py::emitters]
 [data: spec/probes/effects_chain.py, 2026-11-22: 50,141 emitter documents (the fx partitions of DICE's bundles, each per-level name once); template root SpawnRateData on 50,141; the document chain the same chain 3,095, inside the template chain 45,830, other 1,216; 31 processor classes; spawn before update on 55,904 of 55,904]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-PROC-2: A processor is its class, a type tag, an enable flag and Pre / Post evaluators
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Every processor carries `ProcessorType` = `Pt` + its class name without `Data` (966,139 of 966,139), `Enable` (false
 on 4,228: 2,694 turbulences, 1,182 base emitters, 303 rotations ...), `Deprecated` (never true), `EvaluatorInput`
@@ -198,18 +214,22 @@ over the particle's life comes from its `Pre` evaluator: `PolynomialData` (189,1
 `RandomXYZEvaluatorData` (17,733), `SphereEvaluatorData` (10,679: the spawn volumes of FX-CLS-2), `SampleTextureData`
 (15); no processor uses `Post`. A particle previewer therefore needs these 31 processors and 8 evaluators.
 
-[test: core/tests/test_spec_probes.py::emitters]
+[test: retired: core/tests/test_spec_probes.py::emitters]
 [data: spec/probes/effects_chain.py, 2026-11-22: the counts as listed over 966,139 chained processors]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-PROC-3: What an emitter draws
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The template's `EmittableType` is `ScreenAlignedQuad` (30,443 emitters), `DirectionAlignedQuad` (7,830),
 `ParticleMesh` (7,339: a `Mesh`, with `CompositeMeshPartNames`) or `Quad` (4,529).
 
-[test: core/tests/test_spec_probes.py::emitters]
+[test: retired: core/tests/test_spec_probes.py::emitters]
 [data: spec/probes/effects_chain.py, 2026-11-22: EmittableType over 50,141 templates]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-PROC-4: The executable's processor and evaluator types
 
@@ -304,7 +324,7 @@ writer keeps `GradientData` at least `TextureDimensions`.x entries long.
 
 ### FX-PROC-7: The evaluator's inputs: the particle's age, and one of four emitter parameters
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `EvaluatorInput` takes its values from the enumeration `EmittableField`, the particle record's fields (FX-PROC-8):
 `EfSpawnAnimationSpeed` 0x48, `EfSpawnAnimationFrameIndex` 0x4C, `EfVelocity` 0x50, `EfParameters` 0x60,
@@ -319,9 +339,11 @@ of the particle's `Parameters` (record +0x60, copied from the emitter when the p
 code sets on an emitter, such as a vehicle's speed), `EmitterParameterNone` gives 1.0. DICE's evaluators:
 `EmitterParameterNone` 442,864, `EmitterParameter4` 20,478, `EmitterParameter1` 6,120, `EmitterParameter2` 506.
 
-[test: core/tests/test_spec_probes.py::emitters]
+[test: retired: core/tests/test_spec_probes.py::emitters]
 [data: spec/probes/effects_chain.py, round SPG2-rest5 2026-11-27: EfVelocity on 40 processors, all TurbulanceData without Pre; EmitterParameter over the template chains' evaluators as listed]
 [exe: BFBC2Game.exe EmittableField's records from 0x1BF99C0 (EvaluatorInput's type); the dispatcher's evaluator test 0xB268EC (no evaluator: DefaultValues at 0xB26E8E) and the component switch from evaluator +0x10 minus 1 (0xB2690C - 0xB26947); the update 0xB2C1A0 passes the age vector [esp+0x80] (+0x70 plus the step, 0xB2DCB2 - 0xB2DD17) and the particle's +0x60 (0xB2DD23) to every evaluation (0xB2DE52 - 0xB2DE6B and the calls after it)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### FX-PROC-8: The particle record and what the processors write
 

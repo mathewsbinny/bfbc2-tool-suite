@@ -13,7 +13,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1038-1040"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1038-1040"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -46,7 +46,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -64,7 +64,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-DLG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A class defined in several movies is the first-loaded movie's",
    "variants": "PC"
   },
@@ -75,7 +75,7 @@
      "ref": "BFBC2Game.exe movie unload 0x1304690, fault at 0x13046DA (the first Pacific War menu install, 2026-11-06)"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:1094-1104"
     },
     {
@@ -92,7 +92,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -102,14 +102,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "91 distinct movies under 55 names, each with a UI asset",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -119,14 +119,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Opcode frequencies",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -136,14 +136,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Constants and constant pools",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -157,14 +157,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-4",
-   "status": "verified",
+   "status": "observed",
    "title": "In DICE's movies a PushData reads one register",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -174,14 +174,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-5",
-   "status": "verified",
+   "status": "observed",
    "title": "Classes are `__Packages` exports registered once, guarded",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -191,14 +191,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-6",
-   "status": "verified",
+   "status": "observed",
    "title": "Imports name nine library movies",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -206,20 +206,20 @@
      "ref": "spec/probes/menus.py, 2026-11-22: 198 externs, 15 parameterised, writes chId and chZA, 133 FSCommands, 148 events; names missing from the exe table: 9 extern, 0 parameterised, 6 FSCommand"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptrefslib.py:105-177"
     }
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-7",
-   "status": "verified",
+   "status": "observed",
    "title": "The engine names the movies use",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -233,14 +233,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-AS-8",
-   "status": "verified",
+   "status": "observed",
    "title": "Which movie loads which",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -258,14 +258,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-LOAD-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A level's loading picture is a Bink video its description names",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -279,14 +279,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-LOAD-2",
-   "status": "verified",
+   "status": "observed",
    "title": "A screen's root is a virtual; the loading and HUD roots are the game mode's LoaderName and HudRootName",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -300,14 +300,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-RT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "One opcode byte, a 185-entry handler table, no bound check",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -321,7 +321,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-RT-2",
-   "status": "verified",
+   "status": "observed",
    "title": "132 opcodes have a handler; no other may run",
    "variants": "PC"
   },
@@ -341,7 +341,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -355,7 +355,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-RT-4",
-   "status": "verified",
+   "status": "observed",
    "title": "FSCommands and movie loads go through GetURL and GetURL2",
    "variants": "PC"
   },
@@ -379,7 +379,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -393,14 +393,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-RT-6",
-   "status": "verified",
+   "status": "observed",
    "title": "The FSCommand callback answers ten commands itself and passes the rest to the screen",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -414,7 +414,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-RT-7",
-   "status": "verified",
+   "status": "observed",
    "title": "Each screen answers its own FSCommands; the rest go to the UI manager's shared handler",
    "variants": "PC"
   },
@@ -438,7 +438,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -452,7 +452,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-EVT-2",
-   "status": "verified",
+   "status": "observed",
    "title": "An event is a call of the root's gameEvent, passed to the listeners",
    "variants": "PC"
   },
@@ -471,7 +471,7 @@
      "ref": "opfor:src/dll/gamemode.cpp:623-634"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptrefslib.py:11-14"
     }
    ],
@@ -484,7 +484,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -498,7 +498,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-EVT-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Queued events are delivered once a frame, delayed ones deduplicated",
    "variants": "PC"
   },
@@ -531,7 +531,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -541,14 +541,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-HUD-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The game mode names the HUD's five movies",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -562,14 +562,14 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-HUD-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The HUD root loads the four layers the engine lists",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -579,7 +579,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-HUD-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The HUD states",
    "variants": "PC"
   },
@@ -665,7 +665,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::menus"
     },
     {
@@ -679,22 +679,22 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-ED-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Written code uses only opcodes with a handler",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:2231-2238"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:2962-2972"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_aptgraft.py::quick"
     },
     {
@@ -704,35 +704,39 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-ED-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Grafted extern reads must be names the PC engine answers",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:1949-1957"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:1081-1089"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_aptgraft.py::quick"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-ED-4",
-   "status": "verified",
+   "status": "inferred",
    "title": "Imported characters stay imports of the same movie and symbol",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:2912-2919"
     },
     {
@@ -820,7 +824,7 @@
      "ref": "rust/bc2-menu/src/pacific.rs:1-60"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/parity_pacific_menu.py"
     },
     {
@@ -830,7 +834,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-ED-9",
-   "status": "verified",
+   "status": "implemented",
    "title": "The Pacific War mode is main_nav's third mode, built on Vietnam's",
    "variants": "PC"
   },
@@ -841,7 +845,7 @@
      "ref": "rust/bc2-menu/src/loc.rs:30-150"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/parity_pacific_menu.py"
     },
     {
@@ -851,7 +855,7 @@
    ],
    "file": "spec/engine/menus.md",
    "id": "MENU-ED-10",
-   "status": "verified",
+   "status": "implemented",
    "title": "The localization file keeps DICE's texts where they were and appends new ones",
    "variants": "PC"
   }

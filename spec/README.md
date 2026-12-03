@@ -70,12 +70,27 @@ Evidence: [test: rust/bc2-formats/src/fbrb/header.rs::read_header_refuses] [code
 
   | Item | Meaning |
   |---|---|
-  | `[test: path::name]` | the test: a Python `def` / `class` or a Rust `fn` named `name` in `path` |
+  | `[test: path::name]` | the test: a Rust `fn` named `name` in `path` (a Python `def` / `class` in a file that still exists) |
   | `[code: path:line]` or `[code: path:first-last]` | the reader or writer that implements the rule |
   | `[data: ...]` | what was observed on real files, with counts (structure only: never content) |
   | `[exe: ...]` | a `BFBC2Game.exe` address or function (PC retail executable) |
   | `[inferred: ...]` | the reasoning |
   | `[doc: path:line]` | a document recording the finding (supporting; counts toward no status) |
+
+  `xenolith:` before a path is the xenolith checkout (`BFBC2_XENOLITH_ROOT`, else beside the suite): the format
+  libraries the suite builds on (`frostbite-core`'s fbrb / dbx / apt readers and writers, round XM3B) live there, with
+  their tests; like `bfo:` it is checked only when the checkout is there, so public CI skips it. Line numbers of an
+  `xenolith:` citation are those of that checkout's working tree.
+
+  **Historical citations.** The suite's Python (tests, modules, tool manuals) was deleted in rounds PX2 - PX7 and
+  its documents moved or retired. A citation of something that no longer exists, and that no Rust test or code
+  replaced, is kept as a record in the form `[test: retired: old/path.py::name]` (likewise `[code: retired: ...]`,
+  `[doc: retired: ...]`): `bc2tools spec` does not look for the path and the item counts toward no status, so a rule
+  whose only test is retired is **lowered** (verified to implemented, observed or inferred, whichever its remaining
+  evidence supports; a "Status note" line says so) until a Rust test is cited. Round SPEC-CITES1 (2026-12-03) did
+  this for every citation of the deleted Python. A citation whose file moved is repointed instead (a Rust test of the
+  same name, or one that cites the rule with `// spec: ID`; a renamed document at its new path, its line numbers
+  followed through the file's history).
 
   Paths are relative to the suite's root. `opfor:` before a path is Project OPFOR BFBC2's checkout
   (`opfor:src/dll/probes.cpp`); `bfo:` is the battlefield-opfor checkout (`BFBC2_BFO_ROOT`, else beside the suite),

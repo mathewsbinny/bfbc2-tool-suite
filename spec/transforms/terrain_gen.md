@@ -22,7 +22,7 @@ Day); BF1943's WW2 maps (OPFOR's conversions) are a sixth, **pacific**, outside 
 
 ### TGEN-REQ-1: A level's terrain is eight kinds of data, most of them in the terrain bundle
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 | Part | Where | Rules | A generator |
 |---|---|---|---|
@@ -39,12 +39,14 @@ On all 30 DICE terrains the terrain bundle holds the main block, the material ma
 together (30 of 30 water meshes). Everything else a level places on the ground -
 forests, middlegrowth, rocks, buildings, gameplay - is the level partition's, not the terrain's (TGEN-VEG-1).
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
 [data: spec/probes/terrain_shape.py, 2026-11-23: 30 DICE terrains, each with a main block, a material map, a visual terrain and a water mesh read from the same bundle; terrain_edit.md's corpus counts for the rest (TEDIT-SRC-1, TEDIT-BLK-1)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-REQ-2: DICE's limits: 1 or 2 km squares of 1 m samples, centred on the origin, heights from 0
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 Every DICE main block is n = 1,024 (11 terrains) or 2,048 (19) samples of 1 m, its bounds centred on the origin
 (-n / 2 .. n / 2 along x and z) with min y 0; the height range is 395 - 1,700 m (TEDIT-HF-2: 500 m on 16). The
@@ -54,9 +56,11 @@ inside these limits: no other main size, spacing or placement is known to load (
 the Create Level form already refuses other sizes: `bc2-editor/src/heightmap.rs`). The import form's `map_size_m`
 (`TerrainImport`) must therefore be 1,024 or 2,048 m until a playtest shows another spacing loads.
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
 [data: spec/probes/terrain_shape.py, 2026-11-23: sizes (n, spacing) (1024, 1 m) x 11, (2048, 1 m) x 19; 30 of 30 bounds -n/2 .. n/2 with min y 0]
 [code: rust/bc2-editor/src/heightmap.rs:26-27]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-REQ-3: Generated, derived, reused, or the engine's
 
@@ -141,7 +145,7 @@ Status: **inferred** · Variants: PC
   places are new objects and get cull-tree leaves through the export's reslot (XCULL-RES-1 - 3).
 
 [inferred: COLL-TERR-1, WATER-MESH-1, CULL-LVL-1, XCULL-RES-1; bfbc2-auto-navkit/tools/navsample_offline.py's `stage` command (round NK6)]
-[doc: bfbc2-auto-navkit/tools/navsample_offline.py:19-21]
+[doc: retired: bfbc2-auto-navkit/tools/navsample_offline.py:19-21]
 
 ### TGEN-REQ-7: Lighting: one map to generate, nothing to re-bake
 
@@ -162,7 +166,7 @@ generated map takes the donor map's own values, placed by the terrain's sky visi
 
 ### TGEN-BIOME-1: A terrain's biome is its levels' vegetation set
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A terrain's biome is the `vegetation/<set>/` folder (jungle, autumn, snow, nam) its levels' forest and middlegrowth
 members come from, by instances, when that set holds at least a fifth of them; a terrain whose levels use no set that
@@ -177,9 +181,11 @@ terrain names `snow`, no other does, and no arid one is mostly grass or forest.
 | temperate (5) | MP_003, MP_004, SP_005, SP_005_B, BC1_Harvest_Day |
 | vietnam (5) | NAM_MP_002R, NAM_MP_003, NAM_MP_005, NAM_MP_006, NAM_MP_007 |
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
-[code: spec/probes/terrain_shape.py:48-63]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
+[code: retired: spec/probes/terrain_shape.py:48-63]
 [data: spec/probes/terrain_shape.py, 2026-11-23: biomes {arid 5, jungle 9, snow 6, temperate 5, vietnam 5}; materials agree on 30 of 30]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-BIOME-2: What each biome offers a generator
 
@@ -364,7 +370,7 @@ All measured on the main blocks at 1 m (slopes from central differences) or on a
 
 ### TGEN-SHAPE-1: Elevation: low basins and a long upper tail
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Per biome (medians over its terrains, then the range of the terrains):
 
@@ -380,9 +386,11 @@ Over all 30 the hypsometric integral is 0.12 - 0.57 (most under 0.45): the groun
 with a long tail of ridges. The range has headroom: the 99th height percentile uses 2 - 90 % of it (median 48 %). A
 generator's height remapping must reproduce the skew (a plain fractal surface sits near 0.5).
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
-[code: spec/probes/terrain_shape.py:107-138]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
+[code: retired: spec/probes/terrain_shape.py:107-138]
 [data: spec/probes/terrain_shape.py, 2026-11-23: per terrain elevation percentiles, hypsometric integral, slope percentiles and shares, relief, beta, water level, under-water share, coastline, border minus centre; per biome medians and ranges as tabled; 99th height percentile over the range 0.02 - 0.90, median 0.48]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-SHAPE-2: Slopes: a flat floor and a heavy steep tail
 
@@ -395,12 +403,12 @@ median slope exactly and its spectrum within 0.1 but reaches a 99th-percentile s
 biomes' DICE medians are 53 - 75, and half or less of DICE's 66 m relief (TGEN-GEN-3 names the fix; round TG1's
 generator reaches 52 - 76 degrees and 70 - 100 % of the relief on four biomes: TGEN-GEN-4).
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
+[test: rust/bc2-terragen/tests/generated.rs::every_biome_lands_on_its_dice_medians]
 [data: spec/probes/terrain_shape.py, 2026-11-23: median of median slopes 20.4; per terrain p10 / p90 / p99 as printed; biome medians of the 99th percentile arid 52.8, jungle 75.0, snow 71.1, temperate 75.1, vietnam 64.6; the prototype's five biomes (seed 7, n 1,024): p99 20.1 / 45.9 / 56.1 / 48.3 / 33.5 degrees, 66 m relief 0.87 / 2.46 / 3.23 / 2.80 / 1.52 m]
 
 ### TGEN-SHAPE-3: The spectrum is steep and the same in every biome
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The radially averaged power spectrum of the heights (plane removed, Hann window, wavelengths 16 - 256 m) falls as
 k^-beta with beta 3.2 - 4.6 over the 30 terrains (medians 3.7 - 4.4 by biome): smoother than the beta 2 of white
@@ -409,9 +417,11 @@ generator synthesises at its biome's beta (spectral synthesis takes it as a para
 erosion and terracing (TGEN-GEN-3); the 10 m relief (0.03 - 7.8 m RMS) separates rough ground (temperate MP_003,
 MP_004, SP_005, SP_005_B 2.7 - 7.8 m, jungle SP_007 4.6 m) from smooth sculpted fields (25 of 30 under 1.5 m).
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
-[code: spec/probes/terrain_shape.py:79-96]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
+[code: retired: spec/probes/terrain_shape.py:79-96]
 [data: spec/probes/terrain_shape.py, 2026-11-23: beta 3.16 (SP_005) - 4.56 (SP_004_B, SP_04); 10 m relief per terrain as printed]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-SHAPE-4: Water and the border
 
@@ -430,7 +440,7 @@ islands). A generator writes one of those two edges, chosen by biome and the use
 
 ### TGEN-PLAY-1: Combat areas are 1 - 22 % of the terrain, roughly convex, near the middle
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The union of a level's combat-area outlines (LEVEL-ENT-2) on DICE's 61 multiplayer levels:
 
@@ -447,14 +457,16 @@ reserves a playable region of a fifth of the square or less, near (not at) the c
 surroundings, and spends the rest on the closing border (TGEN-SHAPE-4). The Conquest median agrees with the placement
 study L1 (99 k m2 with the WW2 levels).
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
-[code: spec/probes/terrain_shape.py:286-344]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
+[code: retired: spec/probes/terrain_shape.py:286-344]
 [data: spec/probes/terrain_shape.py, 2026-11-23: 61 levels (modes from OPFOR's maps.ini); per mode as tabled; inside flatter than outside on 14 / 14 / 10 / 14 levels by mode; under-water share inside, median 0.17 / 0.17 / 0.12 / 0.15]
-[doc: bfbc2-map-editor/placement/l1_distributions.md:42]
+[doc: docs/editor/placement/l1_distributions.md:42]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-PLAY-2: Conquest flags stand on flat ground at any height
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's 50 Conquest flags whose entity stands on the ground (within 5 m) lie on slopes of 0 / 1.5 / 7.7 degrees (10th
 / 50th / 90th percentile; 92 % under 10), at any height of their combat area (height percentile 0.2 / 0.5 / 0.9:
@@ -464,8 +476,10 @@ the ground on most levels; L1 and A3 measure them from their spawners and M-COMs
 objective site rather than choosing sites by height; where the sites go is A3's (structures, travel time), which the
 generated terrain must leave room for.
 
-[test: core/tests/test_spec_probes.py::terrain_shapes]
+[test: retired: core/tests/test_spec_probes.py::terrain_shapes]
 [data: spec/probes/terrain_shape.py, 2026-11-23: 50 flags of 16 Conquest levels: slope, height percentile, relief against 100 m and distance to water percentiles as given; 92 % under 10 degrees]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TGEN-PLAY-3: The generator flattens objective pads
 

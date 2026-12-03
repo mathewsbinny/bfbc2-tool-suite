@@ -1,0 +1,83 @@
+{
+ "about": "The rules of spec/engine/ui_3d_scenes.md: one shard of the BFBC2 tool suite specification's rule index, written by bc2tools spec --emit; checked by bc2tools spec --check.",
+ "rules": [
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/ui_3d_scenes.md",
+   "id": "UI3D-SYS-1",
+   "status": "inferred",
+   "title": "`UI3DSystemAsset` scene container",
+   "variants": "PC, Xbox 360 (BFBC1)"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/ui_3d_scenes.md",
+   "id": "UI3D-GRK-1",
+   "status": "inferred",
+   "title": "Gunrack scene lighting (`GunrackLighting`)",
+   "variants": "PC (BFBC1 era)"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/ui_3d_scenes.md",
+   "id": "UI3D-GRK-2",
+   "status": "inferred",
+   "title": "Redeem-code visibility default (`REDEEM_VISIBLE_DEFAULT`)",
+   "variants": "PC (BFBC1 era)"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/ui_3d_scenes.md",
+   "id": "UI3D-MMAP-1",
+   "status": "inferred",
+   "title": "Suppressing 2D minimap texture fallback on 3D minimap levels",
+   "variants": "PC (BFBC1 SP & MP)"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/ui_3d_scenes.md",
+   "id": "UI3D-MMAP-2",
+   "status": "inferred",
+   "title": "3D minimap bundle integrity",
+   "variants": "PC (BFBC1 SP & MP)"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/ui_3d_scenes.md",
+   "id": "UI3D-HUD-1",
+   "status": "inferred",
+   "title": "Console `minimapSize` scalar setter guard",
+   "variants": "PC (BFBC1 / BF1943 HUD movies)"
+  }
+ ]
+}

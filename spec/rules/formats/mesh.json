@@ -5,14 +5,14 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:117-155"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:117-155"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_header_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_meshdata_native.py::main"
     },
     {
@@ -21,7 +21,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:162-171"
+     "ref": "docs/formats/console_convert.md:162-171"
     },
     {
      "kind": "doc",
@@ -59,11 +59,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:142-146"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:142-146"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_header_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip"
     },
     {
      "kind": "data",
@@ -84,11 +84,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:192-194"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:192-194"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:197-198"
+     "ref": "docs/formats/console_convert.md:197-198"
     },
     {
      "kind": "test",
@@ -109,15 +109,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:123-135"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:123-135"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_header_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:166-167"
+     "ref": "docs/formats/console_convert.md:166-167"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -134,7 +134,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:167"
+     "ref": "docs/formats/console_convert.md:167"
     },
     {
      "kind": "test",
@@ -167,7 +167,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:173-181"
+     "ref": "docs/formats/console_convert.md:173-181"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -204,7 +204,7 @@
      "ref": "rust/bc2-convert/src/meshconv.rs::strips"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_trees.py::quick"
     },
     {
@@ -213,7 +213,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:173-181"
+     "ref": "docs/formats/console_convert.md:173-181"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -233,12 +233,12 @@
      "ref": "rust/bc2-convert/src/meshconv.rs::strips"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_trees.py::game"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:177-180"
+     "ref": "docs/formats/console_convert.md:177-180"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -251,11 +251,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:136-141"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:136-141"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_header_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip"
     },
     {
      "kind": "data",
@@ -272,14 +272,14 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:170-198"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:170-198"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_header_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_meshdata_native.py::main"
     }
    ],
@@ -305,7 +305,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:185-187"
+     "ref": "docs/formats/console_convert.md:185-187"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -325,12 +325,12 @@
      "ref": "rust/bc2-convert/src/meshconv.rs:132-150"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::texcoords"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:187-190"
+     "ref": "docs/formats/console_convert.md:187-190"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -347,7 +347,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:191-192"
+     "ref": "docs/formats/console_convert.md:191-192"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -409,12 +409,12 @@
      "ref": "rust/bc2-convert/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_mesh_decode.py::bfbc2_xbox"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:194-200"
+     "ref": "docs/formats/console_convert.md:194-200"
     },
     {
      "kind": "doc",
@@ -431,14 +431,14 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:277-351"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:277-351"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_sets_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_meshdata_native.py::main"
     },
     {
@@ -447,7 +447,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:206-216"
+     "ref": "docs/formats/console_convert.md:206-216"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -460,11 +460,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:285-345"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:285-345"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_sets_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip"
     },
     {
      "kind": "data",
@@ -472,7 +472,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:206-216"
+     "ref": "docs/formats/console_convert.md:206-216"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -489,7 +489,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:218-219"
+     "ref": "docs/formats/console_convert.md:218-219"
     },
     {
      "kind": "test",
@@ -510,24 +510,24 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:278"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:278"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:296-302"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:296-302"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_meshdata_native.py::main"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:211"
+     "ref": "docs/formats/console_convert.md:211"
     }
    ],
    "file": "spec/formats/mesh.md",
    "id": "MSET-LOD-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The flag byte by game",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -585,7 +585,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:221-223"
+     "ref": "docs/formats/console_convert.md:221-223"
     }
    ],
    "file": "spec/formats/mesh.md",
@@ -598,19 +598,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/meshdata.rs:366-420"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs:366-420"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/meshdata.rs::mesh_sets_round_trip"
+     "ref": "xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_trees.py::game"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:219-223"
+     "ref": "docs/formats/console_convert.md:219-223"
     }
    ],
    "file": "spec/formats/mesh.md",

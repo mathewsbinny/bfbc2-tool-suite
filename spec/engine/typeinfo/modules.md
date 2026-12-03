@@ -11,7 +11,7 @@ run-time offsets. The tables are generated (do not edit them by hand). A class r
 
 ### RTTI-ENT-1: `Entity`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The entity model's 74 records: `GameObjectData` and `EntityData` (every placed object's root: `Name`, `Components`,
 `Enumeration`, the `Transform`), the event and data connections (`EventConnection`, `DataConnection`) and their specs, the sequences and their property tracks, the logic and effect entities'
@@ -101,12 +101,14 @@ bases, the world and its parts (`WorldData`, `WorldPartData`), the material grid
 | WorldPartData | class | EntityBusData | 160 | EnabledPlatforms: WorldPartPlatform[] @80, Parent: WorldPartData @96, ObjectLists: WorldObjectListData[] @100, Parts: WorldPartData[] @120, GameModes: GameModeTypes[] @140, Enabled: Boolean @156 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Entity 74 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-AI-1: `Aidll`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The AI library's 24 run-time classes (no data class: the AI's data lives in `GameSharedResources`): the orders
 (`Order` and the eleven `Order...` kinds a squad or soldier receives, AIO-*), the order receivers, the navigation
@@ -142,12 +144,14 @@ The AI library's 24 run-time classes (no data class: the AI's data lives in `Gam
 | SquadMember | class | IOrderReceiver | 128 | - |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Aidll 24 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GAME-1: `Game`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The game's settings objects (SET-ENG-1: `GameSettings`, `ServerSettings`, `ClientSettings`, `NetworkSettings`,
 `PhysicsSettings`, `DemoSettings`, `MonitoringSettings`, `GameRenderSettings`, `GameSootSettings`), `BundleMountPoint`,
@@ -175,12 +179,14 @@ The game's settings objects (SET-ENG-1: `GameSettings`, `ServerSettings`, `Clien
 | ServerSettings | class | DataContainer | 204 | DropSpikeChance: Float32 @12, PacketDrops: Float32 @16, MaxDropDuration: Float32 @20, MinDropDuration: Float32 @24, MaxLatency: Float32 @28, DifficultyMode: String @32, TimeoutTime: Float32 @44, MinLatency: Float32 @48, PlayerCountNeededForMultiplayer: Uint32 @52, ReorderingChance: Float32 @56, DedicatedServerCpu: Int32 @60, Playlist: String @64, FilterStatUploads: Uint32 @76, RemoteAdminPassword: String @80, OutgoingFrequency: Float32 @92, GameConfigurationTimeout: Float32 @96, DuplicationChance: Float32 @100, IngameTimeout: Float32 @104, LoadingTimeout: Float32 @108, SavePoint: String @112, Level: String @124, CorruptionChance: Float32 @136, DesertingAllowed: Boolean @140, DisableTelemetry: Boolean @141, DisableCheckpoints: Boolean @142, FilterProfanity: Boolean @143, AutoBalance: Boolean @144, IsHardcore: Boolean @145, UseNewVoip: Boolean @146, InstantSpawn: Boolean @147, ForcePlaylist: Boolean @148, IsGodMode: Boolean @149, IsReconfigurable: Boolean @150, IsWaterPhysicsEnabled: Boolean @151, RegulatedAIThrottle: Boolean @152, AutokillSoldiers: Boolean @153, AutoUnspawnBangers: Boolean @154, DisableGlobalStats: Boolean @155, DisableFinalize: Boolean @156, ThirdPersonVehicleCameras: Boolean @157, DisableGeneralStats: Boolean @158, IsFastStartupEnabled: Boolean @159, UseFakeAnimatedCollision: Boolean @160, DisableClientStats: Boolean @161, MinimapSpotting: Boolean @162, RemoteAdministration: Boolean @163, FriendlyFireEnabled: Boolean @164, IsRenderPhysicsWater: Boolean @165, KillCam: Boolean @166, ThreeDSpotting: Boolean @167, Crosshair: Boolean @168, Minimap: Boolean @169, IsJesusMode: Boolean @170, IsSpotWhenZoomedEnabled: Boolean @171, AllowDestructionOutsideCombatArea: Boolean @172, ShowHoldGroundFailures: Boolean @173, IsInternetSimulationEnabled: Boolean @174, IsTreeDestructionEnabled: Boolean @175, IsFragalyzerLogEnabled: Boolean @176, IsFragalyzerLocalLogEnabled: Boolean @177, AILooksIntoCamera: Boolean @178, HavokCaptureToFile: Boolean @179, HavokVisualDebugger: Boolean @180, DisableCutscenes: Boolean @181, ShowTriggerDebugText: Boolean @182, IsStaticModelsIterable: Boolean @183, LoadSavePoint: Boolean @184, TimeoutGame: Boolean @185, IsDestructionEnabled: Boolean @186, DrawActivePhysicsObjects: Boolean @187, LoopDuringLoadingJobEnable: Boolean @188, RunAfterClientEnable: Boolean @189, UnrestrictedUnlocks: Boolean @190, IsRenderDamageEvents: Boolean @191, HasUnlimitedAmmo: Boolean @192, ScoringLogEnabled: Boolean @193, JobEnable: Boolean @194, IsStatsEnabled: Boolean @195, IsNetworkStatsEnabled: Boolean @196, IsAiEnabled: Boolean @197, RespawnOnDeathPosition: Boolean @198, ThreadedLoadingEnable: Boolean @199, PreloadingEnabled: Boolean @200, HasUnlimitedMags: Boolean @201 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Game 12 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-SCENE-1: `Scene` and `World`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The scene (ENG-SCENE-1: `SceneData`, `SceneSettings`, `SceneObjectData` ...) and the world's static cull tree
 (`StaticCullNode`, `StaticCullSettings`, CULL-*).
@@ -213,14 +219,16 @@ The scene (ENG-SCENE-1: `SceneData`, `SceneSettings`, `SceneObjectData` ...) and
 | StaticCullTreeData | class | DataContainer | 32 | EnumOffset: Uint32 @12, Nodes: StaticCullNode[] @16 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Scene 5, World 3 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Simulation
 
 ### RTTI-PHYS-1: `Physics`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The physics module's 85 records: the character's physics (`CharacterPhysicsData`, its poses and its states:
 `CharacterStateData` and its kinds, SOLD-PHYS-2), the vehicles' physics parts (engine, wheels, hull and float
@@ -322,12 +330,14 @@ sets and the node trees.
 | WingPhysicsData | class | DataContainer | 56 | InputForFlap: Int32 @12, BaseAngleOfAttack: Float32 @16, FlapTurnSpeed: Float32 @20, MaxFlapAngleScaleFactor: Curve2D @24, VisualFlapTurnSpeed: Float32 @28, DragCoefficient: Curve2D @32, FlapLift: Float32 @36, Lift: Float32 @40, LiftCoefficient: Curve2D @44, FlapDrag: Float32 @48, Drag: Float32 @52 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Physics 85 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-ANIM-1: `Animation`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The animation module's 124 records: the anim tree's node data classes (the 26 node types of ATREE-NODE-1 are their
 run-time side), its groups and parameters, the skeletons and animation assets, the aim and hand IK data, the
@@ -467,14 +477,16 @@ movement blend nodes, the expressions.
 | XorSelectorNodeData | class | BaseNodeData | 108 | ElseNode: BaseNodeData @84, Nodes: BoolNodeGroupData[] @88 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Animation 124 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Sound
 
 ### RTTI-AUDIO-1: `Audio`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The sound module's 125 records: the sound graph's node classes and their port groups (SGR-*: the nodes' data; the
 run-time side is SGR-NODE-2), the voice-over tree's nodes, the waves and their metadata, the impulse
@@ -616,14 +628,16 @@ responses, the sound areas and the mixer's buses. The enumerations fix the numbe
 | WaveProperty | class | DataContainer | 28 | StreamPool: StreamPool @12, Name: String @16 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Audio 125 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. Rendering and effects
 
 ### RTTI-REND-1: `Render`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The renderer's 128 records: the shader assets, databases and their enumerations (render path, skinning, shadow map
 method, instancing), the meshes (`MeshSet`, `RigidMesh`, `SkinnedMesh`, `CompositeMesh`, `OccluderMesh`), the
@@ -768,12 +782,14 @@ interfaces, the post-processing and the CRT screen effects.
 | VertexShaderFragmentAsset | class | Asset | 48 | Function: String @24, SourceFile: FileRef @36 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Render 128 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-WREND-1: `WorldRender`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The world renderer's 30 records: the light entities and their data (directional, point, projector, environment map,
 ground map, outdoor), the mesh entities (rigid, composite, animated), the static environment map, the world render
@@ -819,12 +835,14 @@ settings and view modes. RTTI-FAC-1: the client's factories make the light and m
 | WorldRenderSettings | class | DataContainer | 256 | ClearColor: Vec3 @16, DrawDebugDynamicCubemapMipLevel: Int32 @32, MaxPointLightCount: Uint32 @36, OnlyShadowmapSlice: Int32 @40, MemoryBufferSize: Uint32 @44, ViewMode: WorldViewMode @48, GenericEntityMaxStaticEntityCount: Uint32 @52, GenericEntityMaxDynamicEntityCount: Uint32 @56, MultisampleCount: Uint32 @60, ReflectionCubemapSize: Uint32 @64, MultisampleQuality: Uint32 @68, DynamicCubemapFilterWidth: Float32 @72, Ps3ZPassSlopeScaleBias: Float32 @76, Dx9ShadowSlopeScaleBias: Float32 @80, Ps3ZPassDepthBias: Float32 @84, Ps3ShadowDepthBias: Float32 @88, Ps3ShadowSlopeScaleBias: Float32 @92, DynamicCubemapSidesPerFrameCount: Uint32 @96, DynamicCubemapFilterMode: MipmapFilterMode @100, ScopeFilterColorScale: Float32 @104, Dx9ZPassDepthBias: Float32 @108, Dx9ZPassSlopeScaleBias: Float32 @112, XenonFastHdrColorScale: Float32 @116, XenonFixedHdrColorScale: Float32 @120, ShadowmapHeight: Uint32 @124, ShadowmapSliceSchemeWeight: Float32 @128, ShadowmapSliceCount: Uint32 @132, ShadowmapWidth: Uint32 @136, ShadowViewportScale: Float32 @140, ShadowmapMinFov: Float32 @144, ViewportScale: Float32 @148, MinScreenArea: Float32 @152, ShadowMinScreenArea: Float32 @156, ShadowmapExtrusionLength: Float32 @160, ShadowmapMinScreenArea: Float32 @164, ShadowmapSizeZScale: Float32 @168, ShadowmapViewDistance: Float32 @172, ShadowmapFirstSliceScale: Float32 @176, ShadowmapSliceOverlapFactor: Float32 @180, ForegroundEnable: Boolean @184, BackgroundEnable: Boolean @185, ForegroundZPassEnable: Boolean @186, ForegroundBlurEnable: Boolean @187, BilateralHalfResCompositeEnable: Boolean @188, ForegroundDepthClearEnable: Boolean @189, ForegroundBlurFilterEnable: Boolean @190, ScopeFilterEnable: Boolean @191, GenericEntityRendererEnable: Boolean @192, JobsEnable: Boolean @193, FogEnable: Boolean @194, ColoredTilingEnable: Boolean @195, DynamicCullZBufferTestEnable: Boolean @196, DynamicCullSpuJobEnable: Boolean @197, ManualTilingEnable: Boolean @198, DynamicCubemapUpdateEnable: Boolean @199, DynamicCubemapEnable: Boolean @200, ZBufferShadowTestEnable: Boolean @201, TilePredicationEnable: Boolean @202, IrradianceVolumeEnable: Boolean @203, DynamicCubemapMipmapGenEnable: Boolean @204, DynamicCullDrawOccludedBoxesEnable: Boolean @205, WeatherSystemHalfResEnable: Boolean @206, HdrEnable: Boolean @207, XenonFastHdrEnable: Boolean @208, ColoredShadowmapSlicesEnable: Boolean @209, Enable: Boolean @210, XenonFastHdrResolveScaleEnable: Boolean @211, Ps3SCullEnable: Boolean @212, LinearZ: Boolean @213, Ps3TilingEnable: Boolean @214, Ps3ZCullEnable: Boolean @215, Ps3Shadowmap16BitEnable: Boolean @216, Ps3ShadowmapTilingEnable: Boolean @217, ShadowmapFixedMovementEnable: Boolean @218, ShadowmapFixedDepthEnable: Boolean @219, CascadedBoxShadowmapEnable: Boolean @220, GenerateShadowmapsEnable: Boolean @221, SimpleShadowmapsEnable: Boolean @222, CascadedBoxShadowmapClipMethodEnable: Boolean @223, ApplyShadowmapsEnable: Boolean @224, DrawDebugShadowmaps: Boolean @225, DrawDebugDynamicCubemap: Boolean @226, DrawFrustums: Boolean @227, DrawShadowFrustums: Boolean @228, DrawDebugLUT: Boolean @229, DrawDebugVisibleEntityTypes: Boolean @230, WireframeEnable: Boolean @231, DrawDebugZBufferEnable: Boolean @232, DrawDebugHalfRes: Boolean @233, TonemapEnable: Boolean @234, ShadowExtrusionCullingEnable: Boolean @235, GammaCorrectionEnable: Boolean @236, ShadowmapsEnable: Boolean @237, DrawLightSources: Boolean @238, DrawLineBoundingBoxes: Boolean @239, DrawBoundingSpheres: Boolean @240, DrawPointLightInfo: Boolean @241, DrawSolidBoundingBoxes: Boolean @242 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: WorldRender 30 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-EMIT-1: `Emitter` and `EmitterRender`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The particle system's records (FX-*): the emitter documents, templates and their processor and evaluator data, the
 expression components, the emitter constants and vertex semantics, and the client's emitter entity.
@@ -923,12 +941,14 @@ expression components, the emitter constants and vertex semantics, and the clien
 | EmitterSystemSettings | class | DataContainer | 120 | QuadHalfResSlice1ThresholdLow: Float32 @12, QuadZOcclusionBias: Float32 @16, QuadHalfResSlice1ThresholdHigh: Float32 @20, FreezeAtEmittableCount: Uint32 @24, MinScreenArea: Float32 @28, QuadTechnique: Int32 @32, QuadPs3CullingFactorMultiplier: Float32 @36, QuadKeptParticlesAlphaBoost: Float32 @40, QuadProjectionScaleRampEnd: Float32 @44, QuadProjectionScaleRampStart: Float32 @48, DrawBoundingBoxes: Uint32 @52, MeshStreamingPriorityMultiplier: Float32 @56, MeshDrawCountLimit: Uint32 @60, GlobalResetStartTimeInterval: Float32 @64, QuadHalfResSlice2ThresholdHigh: Float32 @68, TimeScale: Float32 @72, MeshCullingDistance: Float32 @76, DrawStats: Uint32 @80, DebugOverdrawCount: Int32 @84, QuadHalfResSlice2ThresholdLow: Float32 @88, QuadGroupsJoinNone: Boolean @92, MeshDrawCullStats: Boolean @93, QuadGroupsJoinNiceAndSimple: Boolean @94, MeshDrawBoundingBoxes: Boolean @95, MeshShadowEnable: Boolean @96, MeshViewCullingEnable: Boolean @97, MeshDrawTransforms: Boolean @98, QuadVertexShadowsEnable: Boolean @99, MeshRenderingEnable: Boolean @100, MeshHavokRenderingEnable: Boolean @101, QuadGroupsJoinAll: Boolean @102, EnableRendering: Boolean @103, EnableRealtimeTweaks: Boolean @104, QuadNiceRenderingEnable: Boolean @105, QuadEnableRendering: Boolean @106, EnableFixedTimeStep: Boolean @107, Enable: Boolean @108, EnableJobs: Boolean @109, EnableFixedDelta: Boolean @110, QuadSimpleRenderingEnable: Boolean @111, QuadEnableProjectionScaleCulling: Boolean @112, QuadEnableWireframe: Boolean @113, QuadHalfResEnable: Boolean @114, QuadEnableZOcclusion: Boolean @115, QuadEnableOverdrawRendering: Boolean @116, QuadEnableOpaque: Boolean @117, QuadEnableSorting: Boolean @118, QuadColorShaderCostsEnable: Boolean @119 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Emitter 76, EmitterRender 3 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-DECAL-1: `Decal`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The decals and the soot (DSTR-*, SOOT-*): decal templates and sets, the soot templates and material data, the
 `SootMesh` resource object.
@@ -948,14 +968,16 @@ The decals and the soot (DSTR-*, SOOT-*): decal templates and sets, the soot tem
 | SootTemplateData | class | SootTemplateAsset | 76 | RandomRadius: Float32 @24, Rotation: Float32 @28, RandomRotation: Float32 @32, Radius: Float32 @36, Name: String @40, ShaderAsset: String @52, TextureAsset: String @64 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Decal 10 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. Terrain, vegetation and weather
 
 ### RTTI-TERR-1: `Terrain` and `TerrainRender`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The terrain's records (TERR-*): the terrain data and its layers, the height field and material map resources, the
 decals and spline planes, the water, the mask textures; the visual terrain entity and its view modes.
@@ -1022,12 +1044,14 @@ decals and spline planes, the water, the mask textures; the visual terrain entit
 | VisualWater | class | - | 96 | - |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Terrain 34, TerrainRender 8 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-OVG-1: `Overgrowth` and `OvergrowthRender`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The trees' records (VEG-*): the tree mesh entity data, its dummy, the overgrowth's settings and run-time tree
 mesh entity.
@@ -1046,12 +1070,14 @@ mesh entity.
 | TreeMeshEntity | class | Entity | 96 | - |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Overgrowth 2, OvergrowthRender 2 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-WEATH-1: `Weather`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The weather's records (WTH-*): the sky, sun, cloud layers (static and dynamic, plane, volume, panoramic), lens
 flares, the weather states and their interpolation, the weather system entity.
@@ -1097,14 +1123,16 @@ flares, the weather states and their interpolation, the weather system entity.
 | WeatherSystemState | class | Asset | 132 | Wind: Vec2 @24, TerrainShadowFrustumExtrusion: Float32 @32, FadeTransparentStart: Float32 @36, YOffset: Float32 @40, FadeTransparentEnd: Float32 @44, FadeTransparentClamp: Float32 @48, TerrainShadowFrustumTranslation: Float32 @52, SootTransparentFadeStart: Float32 @56, SootTransparentFadeEnd: Float32 @60, OvergrowthLodDistanceScale: Float32 @64, LowResShadowViewDistanceMultiplier: Float32 @68, LodDistanceScale: Float32 @72, MinScreenAreaScale: Float32 @76, OutdoorLight: DynamicOutdoorLightData @80, Fog: DynamicFogData @84, PostProcess: DynamicPostProcessData @88, Sky: DynamicSkyData @92, Sun: DynamicSunData @96, Clouds: DynamicCloudLayerData @100, WorldViewDistance: Float32 @104, Zmin: Float32 @108, Zmax: Float32 @112, ShadowViewDistance: Float32 @116, LensFlare: DynamicLensFlareData @120, ViewDistance: Float32 @124, ApplyFog: Boolean @128 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Weather 31 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 6. Interface
 
 ### RTTI-UI-1: `UI`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The UI module's 45 records (MENU-*, HUD-*): the Flash movie interface, the minimap's configuration, shapes and zoom
 states, the HUD icons, the 3D camera and geometry animations of the menus, the character sets, the text anchors.
@@ -1164,5 +1192,7 @@ states, the HUD icons, the 3D camera and geometry animations of the menus, the c
 | UITextureAtlasInfo | class | DataContainer | 48 | MaxU: Float32 @12, MinV: Float32 @16, MaxV: Float32 @20, MinU: Float32 @24, TextureFile: String @28, TextureWidth: Int32 @40, TextureHeight: Int32 @44 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: UI 45 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

@@ -12,7 +12,7 @@
      "ref": "rust/bc2-scene/src/collision.rs::index_and_aliases"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_geometry_native.py::main"
     },
     {
@@ -121,7 +121,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:166-169"
+     "ref": "docs/formats/dbx.md:166-169"
     }
    ],
    "file": "spec/formats/collision.md",
@@ -133,7 +133,7 @@
    "evidence": [
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:171-172"
+     "ref": "docs/formats/dbx.md:171-172"
     },
     {
      "kind": "inferred",
@@ -152,7 +152,7 @@
      "ref": "no HavokPhysicsData names a terrain; DbxEdit's check exempts terrain from the PhysicsData rule because its collision comes from elsewhere; the in-game samples match the height field (TERR-HF-3)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_terrain.py::check"
     }
    ],
@@ -168,7 +168,7 @@
      "ref": "rust/bc2-formats/src/water.rs:128-151"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_water.py::main"
     }
    ],

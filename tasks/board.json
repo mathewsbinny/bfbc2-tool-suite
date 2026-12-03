@@ -13721,7 +13721,7 @@
 "decided": false,
 "depends": [],
 "id": "spec-cites1",
-"lane": "next",
+"lane": "done",
 "note": "Found by TOOLS-RS1: bc2tools spec --check (spec/trace.py's port, the same answers) reports 1,472 problems on today's spec, nearly all citations of files PX2-PX7 deleted (783 test files, 332 code files, 276 doc files), plus 31 rules missing from spec/rules/, 3 stale shards and 22 status / evidence gaps. Re-point each citation at the Rust code and tests that replaced the Python (or the recorded answers in tests/goldens/), or mark the rule's status down where nothing replaced it; then bc2tools spec --emit and make the CI step a gate (drop continue-on-error in checks.yml).",
 "onRoadmap": true,
 "repo": "suite",

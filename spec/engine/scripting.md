@@ -38,7 +38,7 @@ award engine, the landing gear).
 
 ### SCR-EVT-1: DICE's event graphs use 77 classes and 186 event names
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Across DICE's 74 level partitions the 57,667 event connections (LEVEL-EVT-1) start at instances of 56 classes and
 end at 72, 77 classes in all; 1,739 ends are another partition's instance (an external reference, LEVEL-EVT-2). They
@@ -50,12 +50,14 @@ modes' entities (`CapturePointEntityData`, `TicketCounterEntityData`, `LifeCount
 `MissionObjectiveEntityData`) and the AI's orders (AIO-EVT-1) are among the rest. An event is matched by its name's
 hash (BOT-GS-3), so a new event name means something only to a class whose code compares that hash.
 
-[test: core/tests/test_spec_probes.py::event_graph]
+[test: retired: core/tests/test_spec_probes.py::event_graph]
 [data: spec/probes/scripting.py, 2026-11-23: 74 levels, 57,667 connections, 1,739 external ends, 56 source and 72 target classes (77), 82 + 104 event names (186), the eight classes above by connection ends]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SCR-EVT-2: 180 entity data classes exist; DICE's graphs use 73 of them
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The executable names 180 classes ending in `EntityData` (its type names), among them the generic logic DICE's
 graphs hardly use (`LogicEntityData`, `CounterEntityData`, `EventGateEntityData`, `EventMemoryEntityData`,
@@ -65,12 +67,14 @@ the 77 classes in DICE's graphs are among them; the other four are not entity da
 DICE's levels show, but each one's events and fields must be read from the executable (its event-hash compares,
 BOT-GS-3) before it is used: what an unused class does is unproven.
 
-[test: core/tests/test_spec_probes.py::event_graph]
+[test: retired: core/tests/test_spec_probes.py::event_graph]
 [data: spec/probes/scripting.py, 2026-11-23: 180 `...EntityData` type names in the exe; 73 of the graphs' 77 classes]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SCR-EVT-3: The 107 classes DICE's graphs do not use: which make an entity, and the events they take
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A placed entity data object makes an entity only through a factory registered for its exact class: the server's
 registry (0x71C7F0, 148 registrations) and the client's (0x8B6AC0, 100) map a data class to a factory, and the lookup
@@ -114,13 +118,15 @@ the emitter, the effect, sound and weather entities, the mesh and banger classes
 `StaticEnvmap`, `WeaponCallback`) were not followed to a handler that names its events. A class missing from DICE's
 graphs is not unused: the static models, pickups and vehicles are placed and driven by other data.
 
-[test: core/tests/test_spec_probes.py::event_graph]
+[test: retired: core/tests/test_spec_probes.py::event_graph]
 [exe: BFBC2Game.exe server registry 0x0157041C filled in 0x71C7F0 (`mov ecx, 0x157041C; call 0x71C790` x 148), client registry 0x01572768 in 0x8B6AC0 (`call 0x8B6A60` x 100); factory slot 1 `mov eax, <data class info>; ret`; data class infos from the static initialisers `push <type record>; mov ecx, <info>; call 0x500880`; lookup 0x71DD00 -> 0x716BF0 (exact class: lower bound and equality, 0 when absent); handlers: static models 0x714C90 (client 0x8DD7F0), ammo box / medic bag 0x6FB890, pickups 0x6C73B0, disable team 0x673870, event memory 0x66D9B0, event sequence trigger 0x724FC0, speed event gate 0x674EB0, continue 0x6C3F10, tactical objective 0x674F90, projectile impulse test 0x6987E0, game test 0x681290, game setting 0x67A400, console command 0x68EFF0, debug text 0x698790, base 0xFFE580]
 [data: spec/probes/scripting.py, 2026-11-27: 148 and 100 registrations, 123 data classes with a factory, of the 107 unused 62 with and 45 without; each named event's hash in its handler's first 0x300 bytes]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### SCR-CMD-1: Entities that set a setting or run a command; the debug menu in DICE's data
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The executable defines `GameSettingEntityData` (with `ChangeGameSettingType`), `ConsoleCommandEntityData` and a
 server class `ServerConsoleCommandEntity`: data entities that, from an event, change a game setting or run an engine
@@ -129,13 +135,15 @@ instances, in 8 multiplayer and 13 campaign levels), `DebugMenuSubMenuEntityData
 wired into the graphs (450 connection ends on the menu items) - development leftovers, whose menu the retail menus do
 not show (`enableDevOpts`, SCR-DEV-1). `DebugTestEntityData` is never placed.
 
-[test: core/tests/test_spec_probes.py::event_graph]
+[test: retired: core/tests/test_spec_probes.py::event_graph]
 [exe: BFBC2Game.exe type records: ConsoleCommandEntityData 0x01C05DC0, DebugMenuSubMenuEntityData 0x01C05DD8, GameSettingEntityData 0x01BFDF0C, ChangeGameSettingType 0x01BFDEF0, ServerConsoleCommandEntity 0x01BF1DD8]
 [data: spec/probes/scripting.py, 2026-11-23: instance counts of the six classes in DICE's 74 level partitions; DebugMenuItemEntityData in mp_002, mp_004, mp_005gr, mp_006, mp_007gr, mp_008, mp_009gr, mp_012gr and 13 campaign levels]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### SCR-CMD-2: The game setting entity inverts the look axis; the console command entity does nothing
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `GameSettingEntityData` makes a server entity (`ServerGameSettingEntity`, no client side). On `ChangeSetting`, while
 the entity is enabled (bit 3 of +0x26), it sends a `ChangeGameSetting` network message (id 0x13, the data's
@@ -149,9 +157,11 @@ every player's vertical look, nothing else.
 of its own, no client side) whose event handler is a bare `ret 4`: it ignores every event, even `Enable` and
 `Disable`, and its `Commands` (+0x80) are never read. In the retail build it does nothing.
 
-[test: core/tests/test_spec_probes.py::event_graph]
+[test: retired: core/tests/test_spec_probes.py::event_graph]
 [exe: BFBC2Game.exe factories 0x6FCC80 (GameSettingEntityData, class info 0x1BFECB0 -> constructor 0x6690A0, vtable 0x141EA98) and 0x6FDE10 (ConsoleCommandEntityData, 0x1C05EFC -> 0x698680, vtable 0x14230A0); ServerGameSettingEntity handler 0x67A400 (`cmp [edi+0xC], 0x5A257055` "ChangeSetting" at 0x67A418) -> 0x673CD0: for each player of the game's list (+0x208) 0x64E8C0 -> message 0x839D20 (vtable 0x1432EB4: id 0x13 at 0x839D40, 2-bit write 0x839D60), sent at 0x64E90C when the connection's state is 4; client message vtable 0x141CEA0 (read 2 bits 0x63C2E0 -> +4, run 0x642F90: `cmp [ecx+4], 1`, then 0x80D2E0 / 0x82FAB0 on "Scheme1FlipY", "Scheme2FlipY", "Scheme4FlipY"); ServerConsoleCommandEntity handler 0x68EFF0 (`C2 04 00`); enumeration CGSNone 0, CGSInvertVerticalLookAxis 1, CGSCount 2 (0x01C251C8 - 0x01C251F8)]
 [data: spec/probes/scripting.py, 2026-11-27: "ChangeSetting" hashed into 0x67A400's bytes; 0x68EFF0 is `ret 4`]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Consoles, developer options, server administration
 
@@ -176,7 +186,7 @@ MOPP error); a hidden one is not ruled out. What remains:
 
 ### SCR-DEV-2: The debug document server is never made
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The engine's debug pages are document providers: the settings manager (`/settings`, `/settings/*`: the settings
 objects and their values), the type registry (`/types`, `/types/classes`), the core database (`/db`,
@@ -188,9 +198,11 @@ server, 0x4D07D0, is named by no call, jump or stored pointer. So no document se
 pages are registered with nothing, no page is served and no socket is opened for them. The HTML writer (0x4BADD0,
 `<html xmlns=...>`, a 5-second refresh) stays unused with them.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe provider registration 0x4D06B0 (callers 0x43BFEA, 0x43C022, 0x4A9885, 0x4D09CA, 0x4F7076, 0x4FEDB9 in the settings manager's constructor 0x4FED50, vtable 0x1411CBC = {0x501BF0}); provider set getter 0x4D05D0, server set getter 0x4D0640 (globals 0x155CF3C - 0x155CF5C, referenced only there and in the destructor 0x1381130); add server 0x4D07D0 (no E8 / E9 site, no stored pointer); "/types" 0x140FDF8 (0x4AF5D0), "/db" 0x140FE10, "/stats" 0x1411DA4 (0x5002F0), "/settings" 0x14123A0 (0x501BF0); HTML head writer 0x4BADD0]
 [data: spec/probes/options.py, 2026-11-27: 6 provider registrations, 0 references to the add]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SCR-SRV-1: Server administration: traces only; the server build is not on this PC
 

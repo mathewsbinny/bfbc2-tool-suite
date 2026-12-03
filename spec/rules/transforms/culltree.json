@@ -8,13 +8,13 @@
      "ref": "rust/bc2-levelwrite/src/culltool.rs:2188-2249"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     }
    ],
    "file": "spec/transforms/culltree.md",
    "id": "XCULL-ADD-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Only slot-0 objects, only with a known shape"
   },
   {
@@ -24,37 +24,41 @@
      "ref": "rust/bc2-levelwrite/src/culltool.rs:2070-2186"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_native.py::built_add"
     }
    ],
    "file": "spec/transforms/culltree.md",
    "id": "XCULL-ADD-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Result: the tree keeps its invariants, the level changes only in slots"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_native.py::run_add"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_e3m.py::three_ways"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_e3m.py::quick"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/culltree.md",
    "id": "XCULL-ADD-3",
-   "status": "verified",
+   "status": "inferred",
    "title": "The Rust core gives the retired Python tool's files"
   },
   {
@@ -64,7 +68,7 @@
      "ref": "rust/bc2-levelwrite/tests/culltool_ct1.rs::streamed_readers_answer_as_the_whole_document"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_native.py::run_corpus"
     }
    ],
@@ -137,7 +141,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1176"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1176"
     }
    ],
    "file": "spec/transforms/culltree.md",

@@ -310,14 +310,14 @@ So DICE's award criteria (MP_Awards: 315 all-time, 47 per round, 6 per life; SP_
 need two resets the game makes offline as online; an `IAD_InADeathStreak` criterion would never reset, and DICE has
 none. The criterion objects and their maker are PERS-AWD-8.
 
-[test: core/tests/test_spec_probes.py::persistence]
+[test: retired: core/tests/test_spec_probes.py::persistence]
 [data: spec/probes/persistence.py, round SPG2-rest5 2026-11-27: CriteriaType over DICE's MP_Awards (GLOBAL 315, IAR 47, IAS 6) and SP_Awards (GLOBAL 30, IAR 40), Dist/win32/async/startup-00.fbrb]
 [exe: BFBC2Game.exe the parking after a grant 0x853240 (called at 0x85F67F; off the event map 0x853270 - 0x8532D1 with 0x8493E0; CriteriaType at criterion +0x10 through the tables 0x853360 / 0x853374: 0 -> +0x28 / +0x4C, 1 -> +0x40 / +0x64, 4 -> +0x34 / +0x58, 2 and 3 none; the append 0x85331E - 0x853355); the reset 0x85F3E0 (the parked lists by the table 0x85F504, each back into its event map by 0x85F330 (lookup 0x844CB0, insert 0x85B610), the type's list by 0x85F518, the parked nodes freed 0x85F4B0 - 0x85F4C6); its callers 0x85F777 (events 2 and 0x51, type 1), 0x86196E (type 0), 0x861A4A (type 1); the listener's vtable 0x1433780 (+0 0x8618B0, +4 0x85F530); CriteriaType's records 0x1C03364]
 [exe: BFBC2Game.exe round SPG2-rest6: StatEvent's field descriptors (its record 0x1C03348, the table 0x1C312E8: 105 values, 2 `StatEvent_DeathAs_X_By_Y`, 0x51 `StatEvent_Suicide`); the kill handler 0x86DC90's calls of 0x8584D0 with the pushes 0x86DF3E (0), 0x86DF6E (0xB), 0x86DFA5 (2), 0x86DFD9 (0xD), 0x86E07C (1), 0x86E0D5 (0xC), 0x86E135 (3), 0x86E18E (0xE), 0x86E2D2 (0x51; the branch 0x86DECC - 0x86DEDC, the flag 0x86E2AF)]
 
 ### PERS-AWD-8: The award listener makes one criterion object per award criterion, its class by CriteriaType
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 When the award listener (PERS-AWD-5) is set up (0x866DC0, from 0x86BEB0 and 0x90BC30), it makes a 0x50-byte state
 per award (0x863DB0), which copies the award's record and, for each of its criteria, calls the criterion factory
@@ -344,13 +344,15 @@ progress writes an all-time criterion's progress into the stats object under its
 (0x83B920) and nothing for the others (0x83B7D0 / 0x83C0B0). So only all-time progress reaches the career save; a
 round's or a life's progress lives in the listener and starts again at 0.
 
-[test: core/tests/test_spec_probes.py::persistence]
+[test: retired: core/tests/test_spec_probes.py::persistence]
 [data: spec/probes/persistence.py, round SPG2-rest6 2026-11-27: the factory's type tests and the seven constructors' vtable stores read from the executable; the ownerless met slot's bytes]
 [exe: BFBC2Game.exe factory 0x8430E0 (`cmp esi, 2` 0x8430E5, `test esi, esi` 0x843163, `cmp esi, 3` 0x8431BD, 0x24 bytes from 0x420DB0; the stores 0x843142, 0x83BE59, 0x83BECF, 0x83BF39, 0x83C09F, 0x83BFAF, 0x83C029); its callers 0x863E2A (in 0x863DB0, per award, from 0x866E78), 0x861BBA, 0x8617D0, 0x8489C6; the arming 0x8618D0 (slot +0x18 with the stats 0x8618E6, slot +0x08 0x8618EF, the events of +0x04 or 0x157146C into 0x85F330 0x861903 - 0x86192F, the type's list 0x861940 - 0x861956); the slots 0x83B8C0, 0x83BE70, 0x83B8F0, 0x83B910, 0x83BEE0, 0x83C0E0, 0x83B920, 0x83B7D0, 0x83C0B0]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### PERS-AWD-7: Every award code's two stats are Final value templates
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A grant writes `<Code>_00` and `<Code>_01` with the plain set, which writes names the stats object already has
 (PERS-AWD-5). DICE's templates have them: in `MP_Template` every one of MP_Awards' 380 distinct codes has both
@@ -360,9 +362,11 @@ stats object and the commit (PERS-SAVE-1) hands it on; for OPFOR's local career 
 when the award evaluator runs (PERS-AWD-4: with the scoring patch). A port that adds awards (the Pacific War career)
 must add both templates for each new code, or its grants are dropped.
 
-[test: core/tests/test_spec_probes.py::persistence]
+[test: retired: core/tests/test_spec_probes.py::persistence]
 [data: spec/probes/persistence.py, round SPG2-rest5 2026-11-27: DICE's Dist/win32/async/startup-00.fbrb (2010): MP 384 awards, 380 codes, 380 / 380 with _00 / _01 in Final; SP 73 awards, 70 codes, 70 / 70; the game copy's patched Package set (rewritten by OPFOR's install) 446 / 446 of 446 codes]
 [exe: BFBC2Game.exe the grant's formats "%s_00" 0x141D918 and "%s_01" 0x14333AC (probe-checked)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### PERS-SCORE-1: With the scoring patch, bots' deaths are scored in the round
 

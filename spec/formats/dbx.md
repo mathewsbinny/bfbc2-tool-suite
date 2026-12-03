@@ -39,7 +39,7 @@ A binary DBX starts with the eight ASCII bytes `{binary}` and is longer than 24 
 not binary: the suite reads it as plain XML (DbxEdit's own text) or refuses it. In the game every `.dbx` entry is
 binary.
 
-Evidence: [code: rust/bc2-formats/src/dbx/strings.rs:9-15] [code: rust/bc2-formats/src/dbx/tree.rs:111-113] [test: rust/bc2-formats/src/dbx/strings.rs::is_binary_needs_magic_and_header] [test: rust/bc2-formats/src/dbx/reader.rs::errors] [data: 156,533 of 156,533 `.dbx` entries binary]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/strings.rs:9-15] [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:111-113] [test: xenolith:engines/frostbite-core/src/dbx/strings.rs::is_binary_needs_magic_and_header] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::errors] [data: 156,533 of 156,533 `.dbx` entries binary]
 
 ### DBX-HDR-2: An empty file is a marker, not a partition
 
@@ -48,7 +48,7 @@ Status: **verified**
 A `.dbx` of zero bytes is not a damaged partition: it is a `*deleted*` marker's data or an emptied file
 (`model/bundles.md`, PART-EMPTY-1). The reader answers it with its own error (`Deleted`), distinct from damage.
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:108-110] [test: rust/bc2-formats/src/dbx/reader.rs::read_from_disk] [test: rust/bc2-formats/src/dbx/reader.rs::errors]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:108-110] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::read_from_disk] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::errors]
 
 ### DBX-HDR-3: The body offset
 
@@ -57,7 +57,7 @@ Status: **verified**
 The word at 8 is 24 + *A*, the body's offset. The suite's reader does not read it - it starts the body at 24 + *A*
 from the word at 16 - and both writers write it as 24 + *A*.
 
-Evidence: [data: word 8 = 24 + word 16 in 156,533 of 156,533 files] [code: rust/bc2-formats/src/dbx/strings.rs:32-54] [code: rust/bc2-formats/src/dbx/writer.rs:207-214] [code: rust/bc2-formats/src/dbxedit/file.rs:255-255] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_headers_and_strings] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: word 8 = 24 + word 16 in 124,458 of 124,458 `.dbx` entries]
+Evidence: [data: word 8 = 24 + word 16 in 156,533 of 156,533 files] [code: xenolith:engines/frostbite-core/src/dbx/strings.rs:32-54] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:207-214] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:255] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_headers_and_strings] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: word 8 = 24 + word 16 in 124,458 of 124,458 `.dbx` entries]
 
 ### DBX-HDR-4: The kept word
 
@@ -66,7 +66,7 @@ Status: **verified**
 The word at 12 is 0 in every file. Its meaning is unknown; DbxEdit keeps it as it is and the suite's own writer
 writes 0.
 
-Evidence: [data: 0 in 156,533 of 156,533 files] [code: rust/bc2-formats/src/dbxedit/file.rs:246-246] [code: rust/bc2-formats/src/dbx/writer.rs:209] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_headers_and_strings] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 0 in 124,458 of 124,458]
+Evidence: [data: 0 in 156,533 of 156,533 files] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:246] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:209] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_headers_and_strings] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 0 in 124,458 of 124,458]
 
 ## 2. String table
 
@@ -78,7 +78,7 @@ String *i* starts at 24 + 4*N* + offset *i* and runs to its zero byte. Strings a
 invalid byte with U+FFFD. The reader refuses a string without a zero before the end of the file; the XML export
 tolerates one and reads it to the end of the file.
 
-Evidence: [code: rust/bc2-formats/src/dbx/strings.rs:31-55] [test: rust/bc2-formats/src/dbx/strings.rs::reads_strings_and_body_offset] [test: rust/bc2-formats/src/dbx/strings.rs::missing_terminator] [test: rust/bc2-formats/src/dbx/strings.rs::invalid_utf8_replaced] [data: every string of the 156,533 files valid UTF-8]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/strings.rs:31-55] [test: xenolith:engines/frostbite-core/src/dbx/strings.rs::reads_strings_and_body_offset] [test: xenolith:engines/frostbite-core/src/dbx/strings.rs::missing_terminator] [test: xenolith:engines/frostbite-core/src/dbx/strings.rs::invalid_utf8_replaced] [data: every string of the 156,533 files valid UTF-8]
 
 ### DBX-STR-2: String 0 is the empty string
 
@@ -87,7 +87,7 @@ Status: **verified**
 String 0 is the empty string in every file. It must be: a tag index of 0 closes the open container (DBX-ELEM-2), so
 string 0 cannot name an element, and a writer starts its table with `""`.
 
-Evidence: [data: 156,533 of 156,533 files] [code: rust/bc2-formats/src/dbx/writer.rs:86-90] [code: rust/bc2-formats/src/dbxedit/file.rs:246-254] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_headers_and_strings] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 124,458 of 124,458]
+Evidence: [data: 156,533 of 156,533 files] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:86-90] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:246-254] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_headers_and_strings] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 124,458 of 124,458]
 
 ### DBX-STR-3: DICE's tables are packed but not deduplicated
 
@@ -107,7 +107,7 @@ Status: **verified**
 Every string index the tree uses (tag, attribute name and value, text value) is less than *N*; an index past the
 table is damage and the reader refuses the file.
 
-Evidence: [code: rust/bc2-formats/src/dbx/reader.rs:10-16] [test: rust/bc2-formats/src/dbx/reader.rs::errors]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/reader.rs:10-16] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::errors]
 
 ## 3. Element tree
 
@@ -134,7 +134,7 @@ Varints are unsigned LEB128. DICE's files always use the shortest form; the suit
 The reader takes any length; a value past 64 bits saturates and then fails as an index or count. (DbxEdit's own model
 reads a varint as a C# 32-bit `int`, shifts wrapping, as DbxEdit.cs did.)
 
-Evidence: [code: rust/bc2-formats/src/dbx/cursor.rs:49-72] [code: rust/bc2-formats/src/dbx/writer.rs:23-25] [code: rust/bc2-formats/src/dbxedit/file.rs:27-40] [test: rust/bc2-formats/src/dbx/writer.rs::varints] [test: rust/bc2-formats/src/dbxedit/file.rs::varints_as_dbxedit] [data: no varint of the 156,533 files has a redundant trailing group]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/cursor.rs:49-72] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:23-25] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:27-40] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::varints] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::varints_as_dbxedit] [data: no varint of the 156,533 files has a redundant trailing group]
 
 ### DBX-ELEM-1: The head byte
 
@@ -144,7 +144,7 @@ The head byte's high nibble is the kind, its low nibble the attribute count (so 
 refuses an element with more than 15 attributes, a kind above 15, or the empty tag. In the game an element has 0 to
 3 attributes.
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:136-143] [code: rust/bc2-formats/src/dbx/writer.rs:125-134] [test: rust/bc2-formats/src/dbx/writer.rs::refuses_unwritable_elements] [data: attribute counts over 81.3 million elements: 0 3,349,462; 1 60,398,557; 2 17,231,281; 3 313,065]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:136-143] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:125-134] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::refuses_unwritable_elements] [data: attribute counts over 81.3 million elements: 0 3,349,462; 1 60,398,557; 2 17,231,281; 3 313,065]
 
 ### DBX-ELEM-2: Containers and the closing zero
 
@@ -154,7 +154,7 @@ A container's head is followed by one byte (DbxEdit keeps it; 0 in every file an
 then a varint 0 that closes it. Children keep their file order. A container left open at the end of the file is
 damage.
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:126-149] [code: rust/bc2-formats/src/dbx/tree.rs:186-188] [test: rust/bc2-formats/src/dbx/reader.rs::nested_containers_keep_order] [test: rust/bc2-formats/src/dbx/reader.rs::errors] [data: container byte 0 in all 10,056,595 containers]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:126-149] [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:186-188] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::nested_containers_keep_order] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::errors] [data: container byte 0 in all 10,056,595 containers]
 
 ### DBX-ELEM-3: One root, then the end
 
@@ -163,7 +163,7 @@ Status: **verified**
 The body holds one root element, the `partition` container; a 0 where a tag would start at the top level ends the
 tree, and bytes after it are kept by DbxEdit as a trailer. DICE's files end exactly at the partition's closing 0.
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:127-129] [code: rust/bc2-formats/src/dbxedit/file.rs:255] [test: rust/bc2-formats/src/dbx/reader.rs::stops_at_a_zero_tag_with_nothing_open] [data: one root, `partition`, in 156,533 of 156,533 files; no bytes after the tree in any]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:127-129] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:255] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::stops_at_a_zero_tag_with_nothing_open] [data: one root, `partition`, in 156,533 of 156,533 files; no bytes after the tree in any]
 
 ### DBX-ELEM-4: Text values
 
@@ -172,7 +172,7 @@ Status: **verified**
 A text element (kind 2) stores a varint string index; the empty string is a valid value. References, enum names,
 names and paths are text values (`model/types.md`).
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:151] [test: rust/bc2-formats/src/dbx/reader.rs::tree] [data: 26,812,339 text elements]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:151] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::tree] [data: 26,812,339 text elements]
 
 ### DBX-ELEM-5: Scalars
 
@@ -182,7 +182,7 @@ Every kind other than 0xA, 2 and 7 is a two-byte scalar; the value is the second
 is 6 (booleans and bytes), its first byte is always 1, and its second is 0 or 1 except for 2,992 byte values of 2
 or more. A file whose last element is a scalar with fewer than two bytes left is damage.
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:168-175] [test: rust/bc2-formats/src/dbx/reader.rs::tree] [test: rust/bc2-formats/src/dbx/writer.rs::bodies_follow_the_kind] [data: 11,796,795 kind-6 scalars: first byte 1 in all; second byte 0 7,242,287, 1 4,551,516, 2 or more 2,992; no other scalar kind]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:168-175] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::tree] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::bodies_follow_the_kind] [data: 11,796,795 kind-6 scalars: first byte 1 in all; second byte 0 7,242,287, 1 4,551,516, 2 or more 2,992; no other scalar kind]
 
 ### DBX-ELEM-6: Only four kinds occur
 
@@ -198,7 +198,7 @@ Status: **verified**
 
 The game's partitions nest at most 9 containers deep (3 in most). DbxEdit's model refuses nesting past 256.
 
-Evidence: [data: deepest container per file: 2 29,767 files, 3 99,141, 4 14,651, 5 9,655, 6 3,311, 7-9 8] [code: rust/bc2-formats/src/dbxedit/file.rs:21] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: deepest container per file: 2 22,648; 3 80,799; 4 10,852; 5 7,478; 6 2,678; 7, 8 and 9 one each]
+Evidence: [data: deepest container per file: 2 29,767 files, 3 99,141, 4 14,651, 5 9,655, 6 3,311, 7-9 8] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:21] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: deepest container per file: 2 22,648; 3 80,799; 4 10,852; 5 7,478; 6 2,678; 7, 8 and 9 one each]
 
 ## 4. Numbers
 
@@ -209,7 +209,7 @@ Status: **verified**
 A numbers element (kind 7) stores a varint count *n*, a varint size *s* and *n* × *s* bytes; every value is
 big-endian, on the PC as on the consoles. *n* may be 0. A list that passes the end of the file is damage.
 
-Evidence: [code: rust/bc2-formats/src/dbx/tree.rs:152-167] [code: rust/bc2-formats/src/dbx/number.rs:244-255] [test: rust/bc2-formats/src/dbx/reader.rs::errors] [test: rust/bc2-formats/src/dbx/reader.rs::huge_counts_are_errors] [data: 32,626,636 number lists; 186,480 with count 0]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/tree.rs:152-167] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:244-255] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::errors] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::huge_counts_are_errors] [data: 32,626,636 number lists; 186,480 with count 0]
 
 ### DBX-NUM-2: Sizes 4, 2 and 8
 
@@ -219,7 +219,7 @@ Values are 4 bytes (a 32-bit float or integer: the bytes do not say which, `mode
 (a 16-bit integer) or 8 bytes (a 64-bit value, printed as a double). Size 4 is on `field`, `complex` and `array`
 elements, sizes 2 and 8 only on `field`s.
 
-Evidence: [data: values of size 4 in 24,578,687 lists, size 2 in 8,047,646, size 8 in 303; size 4 on field 20,298,193, complex 3,963,739, array 316,755] [code: rust/bc2-formats/src/dbx/number.rs:189-213] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: size 4 on field 16,882,127, complex 3,273,333, array 104,332; size 2 on field 6,766,214; size 8 on field 240; no other]
+Evidence: [data: values of size 4 in 24,578,687 lists, size 2 in 8,047,646, size 8 in 303; size 4 on field 20,298,193, complex 3,963,739, array 316,755] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:189-213] [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: size 4 on field 16,882,127, complex 3,273,333, array 104,332; size 2 on field 6,766,214; size 8 on field 240; no other]
 
 ### DBX-NUM-3: Floats are IEEE 754, big-endian
 
@@ -228,7 +228,7 @@ Status: **verified**
 A 4-byte float is an IEEE 754 single, an 8-byte value a double, both big-endian. Vectors and transforms are lists of
 4-byte floats (`model/types.md` TYPE-CPLX-1, TYPE-CPLX-2).
 
-Evidence: [code: rust/bc2-formats/src/dbx/number.rs:286-296] [test: rust/bc2-formats/src/dbx/number.rs::values_and_floats] [test: rust/bc2-formats/src/dbx/number.rs::singles_and_doubles]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:286-296] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::values_and_floats] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::singles_and_doubles]
 
 ## 5. The XML form
 
@@ -245,7 +245,7 @@ line indented by one tab per open container: `<tag` and ` name="value"` per attr
 line, `<tag ...>value</tag>`, or `<tag ... />` for an empty text. `&`, `<`, `>` and `"` are escaped as `&amp;`,
 `&lt;`, `&gt;`, `&quot;` in attribute values and text.
 
-Evidence: [code: rust/bc2-formats/src/dbx/xml.rs:12-27] [code: rust/bc2-formats/src/dbx/xml.rs:54-140] [test: rust/bc2-formats/src/dbx/xml.rs::escaping] [test: rust/bc2-formats/tests/corpus.rs::corpus_xml_matches_dbxedit] [test: core/tests/test_dbx_native.py::run_corpus]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/xml.rs:12-27] [code: xenolith:engines/frostbite-core/src/dbx/xml.rs:54-140] [test: xenolith:engines/frostbite-core/src/dbx/xml.rs::escaping] [test: rust/bc2-formats/tests/corpus.rs::corpus_xml_matches_dbxedit] [test: retired: core/tests/test_dbx_native.py::run_corpus]
 
 ### DBX-XML-2: Values
 
@@ -254,7 +254,7 @@ Status: **verified**
 A text element shows its string; a scalar `false` (0), `true` (1) or its second byte as a number; a number list its
 values joined by `/` (an empty list shows nothing between the tags).
 
-Evidence: [code: rust/bc2-formats/src/dbx/xml.rs:98-133] [code: rust/bc2-formats/src/dbx/number.rs:230-236] [test: rust/bc2-formats/tests/robustness.rs::xml_shows_the_values] [test: rust/bc2-formats/src/dbx/number.rs::number_texts]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/xml.rs:98-133] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:230-236] [test: rust/bc2-formats/tests/robustness.rs::xml_shows_the_values] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts]
 
 ### DBX-XML-3: A 4-byte value prints as an integer or a float
 
@@ -267,7 +267,7 @@ Otherwise it prints as a single in .NET's round-trip form: `G7`, or `G9` when 7 
 single. An 8-byte value prints as a double in round-trip form (`G15`, else `G17`; `NaN`, `Infinity`, `-Infinity`).
 Any other size prints its first two bytes as an unsigned 16-bit number.
 
-Evidence: [code: rust/bc2-formats/src/dbx/number.rs:9-18] [code: rust/bc2-formats/src/dbx/number.rs:188-213] [code: rust/bc2-formats/src/dbx/number.rs:91-172] [test: rust/bc2-formats/src/dbx/number.rs::number_texts] [test: rust/bc2-formats/src/dbx/number.rs::g_formatting] [test: rust/bc2-formats/src/dbx/number.rs::ties_and_near_ties]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:9-18] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:188-213] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:91-172] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::g_formatting] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::ties_and_near_ties]
 
 ### DBX-XML-4: The XML loses information
 
@@ -279,7 +279,7 @@ duplicates. A tiny float (top byte 0: magnitudes below about 2.4e-38, denormals 
 `7.3e-40` reads back as `524288`; a 4-byte integer with an exponent pattern prints as a float. A tool that needs
 exact values reads the binary; DbxEdit's import recovers types from a reference file (DBX-IMP-1).
 
-Evidence: [code: rust/bc2-formats/src/dbx/number.rs:195-200] [test: rust/bc2-formats/src/dbx/number.rs::number_texts] [test: rust/bc2-formats/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml] [doc: bfbc2-dbx-tools/FORMAT.md:126-137]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:195-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts] [test: rust/bc2-formats/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml] [doc: docs/formats/dbx.md:126-137]
 
 ## 6. Writing
 
@@ -292,7 +292,7 @@ first uses it (tag, attribute names and values, text), each once; header word 12
 not DICE's string order (DBX-STR-3), so its bytes differ from a game file's, but `parse(write(f))` gives `f`'s tree
 back for any tree it accepts.
 
-Evidence: [code: rust/bc2-formats/src/dbx/writer.rs:1-7] [code: rust/bc2-formats/src/dbx/writer.rs:96-107] [code: rust/bc2-formats/src/dbx/writer.rs:203-219] [test: rust/bc2-formats/src/dbx/writer.rs::round_trip_keeps_the_tree] [test: rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree] [test: rust/bc2-formats/tests/writers.rs::writer_calls_agree] [test: core/tests/test_dbx_write_native.py::edge_trees]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:1-7] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:96-107] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:203-219] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::round_trip_keeps_the_tree] [test: rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree] [test: rust/bc2-formats/tests/writers.rs::writer_calls_agree] [test: retired: core/tests/test_dbx_write_native.py::edge_trees]
 
 ### DBX-WR-2: The byte-keeping writers
 
@@ -304,7 +304,7 @@ word, each container's byte, every value's bytes, and the trailer. When the tabl
 string in table order (unused ones included) with its zero, offsets from the start of the string bytes. A string an
 edit needs reuses the first identical entry or is appended.
 
-Evidence: [code: rust/bc2-formats/src/dbxedit/file.rs:255-255] [code: rust/bc2-formats/src/dbxedit/file.rs:208-211] [test: rust/bc2-formats/src/dbxedit/file.rs::empty_file_round_trips] [test: rust/bc2-formats/src/dbxedit/file.rs::interning_reuses_the_first_entry] [test: rust/bc2-formats/src/dbx/edit.rs::unchanged_files_come_back] [test: core/tests/test_dbx_write_native.py::check_dbxedit] [doc: bfbc2-dbx-tools/FORMAT.md:73-84]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:255] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:208-211] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::empty_file_round_trips] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::interning_reuses_the_first_entry] [test: xenolith:engines/frostbite-core/src/dbx/edit.rs::unchanged_files_come_back] [test: retired: core/tests/test_dbx_write_native.py::check_dbxedit] [doc: docs/formats/dbx.md:73-84]
 
 ### DBX-WR-3: What the game requires of a written file
 
@@ -331,7 +331,7 @@ file byte for byte. A changed 4-byte token is read as the integer or the float t
 token; when both would, the reference value's reading decides. New elements take kind and size from the same field
 in the reference or the `--types` files, else the XML's shape decides and the guess is reported (exit code 3).
 
-Evidence: [code: rust/bc2-formats/src/dbxedit/import.rs:1-8] [test: rust/bc2-formats/src/dbxedit/import.rs::reader_keeps_what_dbxedit_keeps] [test: core/tests/test_dbxedit.py::quick] [test: core/tests/test_dbxedit.py::golden_edits] [doc: bfbc2-dbx-tools/FORMAT.md:124-159]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/import.rs:1-8] [test: xenolith:engines/frostbite-core/src/dbxedit/import.rs::reader_keeps_what_dbxedit_keeps] [test: retired: core/tests/test_dbxedit.py::quick] [test: retired: core/tests/test_dbxedit.py::golden_edits] [doc: docs/formats/dbx.md:124-159]
 
 ### DBX-IMP-2: New files' defaults
 
@@ -340,7 +340,7 @@ Status: **verified**
 A file imported without a reference gets header word 12 = 0, container bytes 0, scalar first bytes 1 and no trailer:
 the values every game file has (DBX-HDR-4, DBX-ELEM-2, DBX-ELEM-5, DBX-ELEM-3).
 
-Evidence: [code: rust/bc2-formats/src/dbxedit/file.rs:246-254] [test: rust/bc2-formats/src/dbxedit/file.rs::empty_file_round_trips] [doc: bfbc2-dbx-tools/FORMAT.md:157]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:246-254] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::empty_file_round_trips] [doc: docs/formats/dbx.md:157]
 
 ## Worked example
 

@@ -21,7 +21,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/pcbuild.py:36-52"
     },
     {
@@ -59,7 +59,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_partitions"
     },
     {
@@ -73,14 +73,14 @@
    ],
    "file": "spec/engine/decals.md",
    "id": "DECAL-SRC-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The terrain partition's decals are editor sources",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -94,7 +94,7 @@
    ],
    "file": "spec/engine/decals.md",
    "id": "DECAL-SRC-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The level partition's terrain splines",
    "variants": "PC"
   },

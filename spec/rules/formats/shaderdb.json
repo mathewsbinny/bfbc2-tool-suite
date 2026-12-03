@@ -21,7 +21,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:20-24"
+     "ref": "docs/formats/shaderdb.md:20-24"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -46,7 +46,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:26-39"
+     "ref": "docs/formats/shaderdb.md:26-39"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -75,11 +75,15 @@
     },
     {
      "kind": "test",
-     "ref": "tests/test_sd1_native.py::area_parse"
+     "ref": "rust/bc2-formats/src/shaderdb/open.rs::opens_as_shaderdb_py"
+    },
+    {
+     "kind": "test",
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:276-283"
+     "ref": "docs/formats/shaderdb.md:276-283"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -107,12 +111,12 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs::blocks"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::quick"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:41-91"
+     "ref": "docs/formats/shaderdb.md:41-91"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -129,7 +133,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:72-73"
+     "ref": "docs/formats/shaderdb.md:72-73"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -154,7 +158,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:93-110"
+     "ref": "docs/formats/shaderdb.md:93-110"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -175,7 +179,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:112-124"
+     "ref": "docs/formats/shaderdb.md:112-124"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -200,7 +204,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:127-150"
+     "ref": "docs/formats/shaderdb.md:127-150"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -225,7 +229,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:139-145"
+     "ref": "docs/formats/shaderdb.md:139-145"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -254,7 +258,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:152-164"
+     "ref": "docs/formats/shaderdb.md:152-164"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -287,7 +291,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:166-175"
+     "ref": "docs/formats/shaderdb.md:166-175"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -311,21 +315,21 @@
      "ref": "rust/bc2-convert/src/meshconv.rs:383-444"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::xbox"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:218-221"
+     "ref": "docs/formats/shaderdb.md:218-221"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:183-185"
+     "ref": "docs/formats/console_convert.md:183-185"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-LAY-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Vertex layouts (section 7)",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -337,7 +341,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:345-351"
+     "ref": "docs/formats/shaderdb.md:345-351"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -390,12 +394,12 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs::md5_vectors"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::game"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:225-232"
+     "ref": "docs/formats/shaderdb.md:225-232"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -411,17 +415,17 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs:533-546"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::quick"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:233-234"
+     "ref": "docs/formats/shaderdb.md:233-234"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-NAME-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Fragments (section 8.2)",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -432,21 +436,21 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs:547-560"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::xbox"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:235-238"
+     "ref": "docs/formats/shaderdb.md:235-238"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:345-351"
+     "ref": "docs/formats/shaderdb.md:345-351"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-NAME-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "Mesh parts (section 8.3)",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -465,17 +469,17 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs:493-531"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::quick"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:240-242"
+     "ref": "docs/formats/shaderdb.md:240-242"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-GRP-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Entry groups",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -490,16 +494,16 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs::needed_and_coverage"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::quick"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb_native.py::main"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:259-274"
+     "ref": "docs/formats/shaderdb.md:259-274"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -519,16 +523,16 @@
      "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::xbox"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::wake"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:9-13"
+     "ref": "docs/formats/shaderdb.md:9-13"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -606,7 +610,7 @@
      "ref": "rust/bc2-formats/src/shaderdb/merge.rs::clone_entry_refusals_add_nothing"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb_merge.py::main"
     }
    ],
@@ -693,7 +697,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb_merge.py::main"
     },
     {
@@ -727,7 +731,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:177-216"
+     "ref": "docs/formats/shaderdb.md:177-216"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -752,7 +756,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:188"
+     "ref": "docs/formats/shaderdb.md:188"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -802,7 +806,11 @@
     },
     {
      "kind": "test",
-     "ref": "tests/test_sd1_native.py::area_parse"
+     "ref": "rust/bc2-formats/src/shaderdb/open.rs::opens_as_shaderdb_py"
+    },
+    {
+     "kind": "test",
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py"
     },
     {
      "kind": "test",
@@ -810,7 +818,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:318-333"
+     "ref": "docs/formats/shaderdb.md:318-333"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -830,24 +838,24 @@
      "ref": "rust/bc2-formats/src/shaderdb/query.rs:420-423"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb.py::xbox"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/FORMAT.md:324-327"
+     "ref": "docs/formats/shaderdb.md:324-327"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-X-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "GUIDs have big-endian fields",
    "variants": "Xbox 360, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/xenos.rs:1914-1975"
     },
     {
@@ -855,7 +863,7 @@
      "ref": "rust/bc2-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xenos_native.py::quick"
     },
     {
@@ -864,7 +872,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/XENOS.md:11-23"
+     "ref": "docs/formats/xenos.md:11-23"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -876,28 +884,32 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/xenos.rs:1105"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/XENOS.md:25-50"
+     "ref": "docs/formats/xenos.md:25-50"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "XENOS-CON-2",
-   "status": "implemented",
+   "status": "inferred",
    "title": "Constant and literal tables",
    "variants": "Xbox 360, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/xenos.rs:1237"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xenos_native.py::game"
     },
     {
@@ -906,23 +918,23 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/XENOS.md:52-80"
+     "ref": "docs/formats/xenos.md:52-80"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/XENOS.md:178-187"
+     "ref": "docs/formats/xenos.md:178-187"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "XENOS-HDR-1",
-   "status": "implemented",
+   "status": "observed",
    "title": "The shader header",
    "variants": "Xbox 360, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/xenos.rs:1448"
     },
     {
@@ -930,12 +942,12 @@
      "ref": "rust/bc2-shader/tests/robust.rs::random_microcode"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xenos_native.py::game"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-shader-tools/XENOS.md:82-110"
+     "ref": "docs/formats/xenos.md:82-110"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -947,7 +959,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -957,7 +969,7 @@
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-TYPE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Nine shader resource types",
    "variants": "PC"
   }

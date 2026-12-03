@@ -192,7 +192,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_botmeasure.py::game"
     },
     {
@@ -202,7 +202,7 @@
    ],
    "file": "spec/transforms/botmeasure.md",
    "id": "BOTM-PAR-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Round BOT0's numbers come out again"
   },
   {
@@ -221,7 +221,7 @@
     },
     {
      "kind": "test",
-     "ref": "tests/test_botmeasure.py::quick"
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses"
     }
    ],
    "file": "spec/transforms/botmeasure.md",
@@ -236,13 +236,13 @@
      "ref": "rust/bc2-navbuild/src/botmeasure.rs:1243-1364"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_botmeasure.py::quick"
     }
    ],
    "file": "spec/transforms/botmeasure.md",
    "id": "BOTM-GATE-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "The quick tier's synthetic level"
   },
   {
@@ -264,6 +264,66 @@
    "id": "BOTM-GATE-3",
    "status": "verified",
    "title": "The stored baseline's format, with build records"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:428-436"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:461-523"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::botm_air_excludes_parachute_orphans_and_sdm_markers"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-AIR-1",
+   "status": "verified",
+   "title": "Air-drop spawns are left out"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:428-436"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:461-523"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::botm_air_excludes_parachute_orphans_and_sdm_markers"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-AIR-2",
+   "status": "verified",
+   "title": "Orphan alternate spawns are left out"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:451-455"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-navbuild/src/botmeasure.rs:525-531"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-navbuild/src/botmeasure_tests.rs::botm_air_excludes_parachute_orphans_and_sdm_markers"
+    }
+   ],
+   "file": "spec/transforms/botmeasure.md",
+   "id": "BOTM-AIR-3",
+   "status": "verified",
+   "title": "SDM capture points are markers, not objectives"
   }
  ]
 }

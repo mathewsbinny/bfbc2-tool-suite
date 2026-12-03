@@ -5,22 +5,22 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/stfs.rs::reads_a_package"
+     "ref": "xenolith:platform/x360-containers/src/stfs.rs::reads_a_package"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/stfs.rs::refusals"
+     "ref": "xenolith:platform/x360-containers/src/stfs.rs::refusals"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-readers/tests/test_console_readers.py::main"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/stfs.rs:150-176"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/stfs/stfs.py:7-16"
     }
    ],
@@ -34,18 +34,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/stfs.rs::reads_a_package"
+     "ref": "xenolith:platform/x360-containers/src/stfs.rs::reads_a_package"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-readers/tests/test_console_readers_native.py::main"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/stfs.rs:196-231"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/stfs.rs:239-255"
     }
    ],
@@ -59,14 +59,14 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/stfs.rs::reads_a_package"
+     "ref": "xenolith:platform/x360-containers/src/stfs.rs::reads_a_package"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/stfs.rs:233-260"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/stfs.rs:262-273"
     }
    ],
@@ -84,22 +84,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/stfs.rs::reads_a_package"
+     "ref": "xenolith:platform/x360-containers/src/stfs.rs::reads_a_package"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/stfs.rs::names"
+     "ref": "xenolith:platform/x360-containers/src/stfs.rs::names"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-readers/tests/test_console_readers_native.py::main"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/stfs.rs:275-310"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/stfs/stfs.py:14-16"
     }
    ],

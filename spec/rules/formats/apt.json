@@ -8,21 +8,21 @@
      "ref": "all 1,027 SwfMovie entries of the game copy (105 bundles: 99 in Package, 6 in Dist) have exactly these three members in this order, every member offset a multiple of 4, gaps of 0 - 3 bytes, the last member ending at the archive's end; 92 distinct movies (aptgraft.py's 2026-10-29 count, 982 entries then)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-readers/tests/test_console_readers.py::apt_checks"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-console-readers/apt/apt.py:174-191"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:100-101"
     }
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-RES-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A SwfMovie resource is a BIGF archive of .apt, .const and .geo",
    "variants": "PC, Xbox 360"
   },
@@ -34,14 +34,14 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::parse_and_write_back"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_aptgraft.py::quick"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:25-28"
     }
    ],
@@ -54,19 +54,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-console-readers/apt/apt.py:229-235"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:1776-1784"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:1776-1784"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:305-316"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:305-316"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:107-108"
     }
    ],
@@ -84,11 +84,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::refuses_what_python_raises"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::refuses_what_python_raises"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:1773-1775"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:1773-1775"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -101,18 +101,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:409-413"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:409-413"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:941-952"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:941-952"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:93-94"
     }
    ],
@@ -130,15 +130,15 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:409-440"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:409-440"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:383-391"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:383-391"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -154,7 +154,7 @@
      "ref": "aptgraft.py writes .const packed after grafting \"the shape of the game's own constant files\"; the game copy's .const files place the entry table before the strings, and no game file is known whose strings precede the table"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:120-124"
     }
    ],
@@ -172,11 +172,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::refuses_what_python_raises"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::refuses_what_python_raises"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:920-933"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:920-933"
     }
    ],
    "file": "spec/formats/apt.md",
@@ -188,21 +188,21 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_aptgraft.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:1095-1100"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:1095-1100"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:69"
     }
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-HDR-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Every pointer is a file offset into its own member",
    "variants": "PC, Xbox 360"
   },
@@ -214,18 +214,18 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:821-833"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:821-833"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:572-588"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:572-588"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:14-20"
     }
    ],
@@ -243,18 +243,18 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:797-834"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:797-834"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:946-949"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:946-949"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:70-72"
     }
    ],
@@ -268,14 +268,14 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:578-626"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:578-626"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:835-858"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:835-858"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:76-81"
     }
    ],
@@ -293,22 +293,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_apt_e3n.py::game"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:718-795"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:718-795"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:630-668"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:630-668"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:73-76"
     }
    ],
@@ -339,18 +339,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:657-708"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:657-708"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:74-207"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:74-207"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:21-24"
     }
    ],
@@ -368,22 +368,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_apt_e3n.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:513-646"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:513-646"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:216-231"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:216-231"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:82-87"
     }
    ],
@@ -396,21 +396,21 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_apt_e3n.py::game"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:524-526"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:524-526"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:21-24"
     }
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-CODE-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "Differences from Flash",
    "variants": "PC, Xbox 360"
   },
@@ -418,14 +418,14 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/apt.rs::dump_and_records"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs::dump_and_records"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:624-645"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:624-645"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:88-91"
     }
    ],
@@ -442,23 +442,23 @@
      "ref": "every movie of the game copy's movie sets (128) and the Xbox 360 menus pass; patched menus that broke these crashed while loading (OPFOR DEVELOPMENT_NOTES (private research notes) section 3)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_menu_tools.py::quick"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptscan.rs::findings_sorted"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs::findings_sorted"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptscan.rs:120-130"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs:120-130"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptscan.rs:199-209"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs:199-209"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/README.md:56-65"
     }
    ],
@@ -471,20 +471,20 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_menu_tools.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:540-555"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:540-555"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/apt.rs:590-603"
+     "ref": "xenolith:engines/frostbite-core/src/apt.rs:590-603"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptscan.rs:140-165"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs:140-165"
     },
     {
      "kind": "doc",
@@ -493,24 +493,24 @@
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-CODE-6",
-   "status": "verified",
+   "status": "implemented",
    "title": "Constant indices: global lists and the constant pool",
    "variants": "PC, Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_menu_tools.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptscan.rs:131-139"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs:131-139"
     }
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-CODE-7",
-   "status": "verified",
+   "status": "implemented",
    "title": "Branches land on an instruction of their own stream",
    "variants": "PC, Xbox 360"
   },
@@ -538,7 +538,7 @@
      "ref": "BFBC2Game.exe 0x1309880 (byte code offsets to pointers), 0x1319730 (character walk and its inverse)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:37-39"
     }
    ],
@@ -555,12 +555,12 @@
      "ref": "OPFOR's menu patches crashed the menus when two PushData shared a list (DEVELOPMENT_NOTES.md (private research notes) section 3); no movie of the game copy shares one"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_menu_tools.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptscan.rs:170-184"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs:170-184"
     },
     {
      "kind": "doc",
@@ -569,7 +569,7 @@
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-LOAD-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Every PushData list has exactly one user",
    "variants": "PC, Xbox 360"
   },
@@ -580,15 +580,15 @@
      "ref": "BFBC2Game.exe build 795745: name table 0x0143C898; main menu getter 0x76EC30; UI manager getter 0x95A1B0; HUD getter 0x777B30"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_menu_tools.py::game"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptscan.rs:296"
+     "ref": "xenolith:engines/frostbite-core/src/aptscan.rs:296"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/README.md:71-94"
     }
    ],
@@ -606,14 +606,14 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::parse_and_write_back"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:959-975"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:959-975"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:95-99"
     }
    ],
@@ -627,14 +627,14 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:959-980"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:959-980"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:95-99"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:29-33"
     }
    ],
@@ -647,21 +647,25 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-menu-tools/aptgraft.py:1983"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/apt/apt.py:33-36"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:109-115"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/formats/apt.md",
    "id": "APT-ATL-1",
-   "status": "implemented",
+   "status": "inferred",
    "title": "Image pixels are in the menu's texture atlas",
    "variants": "PC, Xbox 360"
   },
@@ -673,10 +677,10 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::parse_and_write_back"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_apt_e4c.py::game"
     }
    ],
@@ -690,14 +694,14 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::grown_node_moves_in_keep"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::grown_node_moves_in_keep"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:1131-1146"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:1131-1146"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:61-64"
     }
    ],
@@ -711,18 +715,18 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/aptmodel.rs::parse_and_write_back"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-menu-tools/tests/test_aptgraft.py::quick"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/aptmodel.rs:1147-1160"
+     "ref": "xenolith:engines/frostbite-core/src/aptmodel.rs:1147-1160"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:65"
     }
    ],
@@ -739,7 +743,7 @@
      "ref": "4 of OPFOR's installed movies with dead data, their 4 pristine copies with none (aptgraft.py roundtrip, 2026-10-29)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-menu-tools/aptgraft.py:103-106"
     }
    ],

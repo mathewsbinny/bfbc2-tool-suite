@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/squads.md",
    "id": "SQD-TEAM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A team is a faction with its kits and player caps",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -31,7 +31,7 @@
    ],
    "file": "spec/engine/squads.md",
    "id": "SQD-SQ-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Squad types, formations and the campaign's squad ghosts",
    "variants": "PC"
   },
@@ -55,7 +55,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
@@ -69,7 +69,7 @@
    ],
    "file": "spec/engine/squads.md",
    "id": "SQD-PLAY-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Spawning on a squad mate: the request's checks and the 13 positions",
    "variants": "PC"
   }

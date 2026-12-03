@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/formats/soot.md",
    "id": "SOOT-HDR-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Header, boxes, buffer sizes, buffers, a 256-byte tail",
    "variants": "PC, Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -39,14 +39,14 @@
    ],
    "file": "spec/formats/soot.md",
    "id": "SOOT-VTX-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Two vertex forms: half positions or float positions",
    "variants": "PC, Xbox 360, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -56,18 +56,18 @@
    ],
    "file": "spec/formats/soot.md",
    "id": "SOOT-TAIL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The tail: the box count, the triangle count, 60 words",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
@@ -81,14 +81,14 @@
    ],
    "file": "spec/formats/soot.md",
    "id": "SOOT-FLAG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The two flag words pick the soot vertex declaration",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -102,7 +102,7 @@
    ],
    "file": "spec/formats/soot.md",
    "id": "SOOT-SLOT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Each vertex names a box and a part slot; the trailer maps slots to parts",
    "variants": "PC"
   }

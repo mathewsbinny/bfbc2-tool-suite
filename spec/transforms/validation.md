@@ -656,7 +656,7 @@ Error (round GR4); checked live in the editor and by `mapexport validate`; by th
 LevelData.Objects holds an empty (null) entry: the game reads the list without a check and crashes. Rests on LEVEL-
 OBJ-2, REF-DEL-2.
 
-[code: rust/bc2-levelwrite/src/rules.rs:678] [code: rust/bc2-formats/src/dbxedit/check.rs:296]
+[code: rust/bc2-levelwrite/src/rules.rs:678] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:296]
 [test: rust/bc2-levelwrite/tests/export_rules.rs::each_edit_rule_has_a_broken_project_that_raises_it]
 
 ### XVAL-OBJ-2: A world object keeps its physics and mesh
@@ -666,7 +666,7 @@ Status: **verified**
 Error (round GR4); checked live in the editor and by `mapexport validate`; by the DBX inspector's Level > Check. A
 world object without its PhysicsData or MeshEntityType crashes the model-group set-up. Rests on LEVEL-MG-3.
 
-[code: rust/bc2-levelwrite/src/rules.rs:687] [code: rust/bc2-formats/src/dbxedit/check.rs:296]
+[code: rust/bc2-levelwrite/src/rules.rs:687] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:296]
 [test: rust/bc2-levelwrite/tests/export_rules.rs::each_edit_rule_has_a_broken_project_that_raises_it]
 
 ### XVAL-OBJ-3: World objects are in the level's object list
@@ -677,7 +677,7 @@ Warning (round GR4); checked live in the editor and by `mapexport validate`; by 
 object not in LevelData.Objects is not loaded: missing terrain or buildings in the game. Rests on LEVEL-OBJ-3, LEVEL-
 OBJ-4.
 
-[code: rust/bc2-levelwrite/src/rules.rs:696] [code: rust/bc2-formats/src/dbxedit/check.rs:296]
+[code: rust/bc2-levelwrite/src/rules.rs:696] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:296]
 [test: rust/bc2-levelwrite/tests/export_rules.rs::each_edit_rule_has_a_broken_project_that_raises_it]
 
 ### XVAL-CULL-5: No cull slot shared by two objects
@@ -688,7 +688,7 @@ Warning (round GR4); checked by the DBX inspector's Level > Check. Objects shari
 together (see-through objects). The export gives moved and placed objects slots of their own; the DBX inspector's
 Level > Fix slots repairs a hand-edited file. Rests on CULL-SLOT-3, LEVEL-SLOT-2.
 
-[code: rust/bc2-levelwrite/src/rules.rs:705] [code: rust/bc2-levelwrite/src/validate.rs:138] [code: rust/bc2-formats/src/dbxedit/check.rs:296]
+[code: rust/bc2-levelwrite/src/rules.rs:705] [code: rust/bc2-levelwrite/src/validate.rs:138] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:296]
 [test: rust/bc2-levelwrite/tests/export_rules.rs::each_edit_rule_has_a_broken_project_that_raises_it]
 
 ### XVAL-CULL-6: Slots agree with the level whose cull trees are used
@@ -699,7 +699,7 @@ Warning (round GR4); checked by the DBX inspector's Level > Check. Objects with 
 the cull trees' level are see-through: Level > Fix slots in the DBX inspector gives each the slot of its counterpart.
 Rests on CULL-SLOT-2, LEVEL-SLOT-3.
 
-[code: rust/bc2-levelwrite/src/rules.rs:715] [code: rust/bc2-levelwrite/src/validate.rs:138] [code: rust/bc2-formats/src/dbxedit/check.rs:296]
+[code: rust/bc2-levelwrite/src/rules.rs:715] [code: rust/bc2-levelwrite/src/validate.rs:138] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:296]
 [test: rust/bc2-levelwrite/tests/export_rules.rs::each_edit_rule_has_a_broken_project_that_raises_it]
 
 ### XVAL-PLACE-1: Vehicle spawners do not stand on each other

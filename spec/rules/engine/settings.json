@@ -29,7 +29,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -47,7 +47,7 @@
    ],
    "file": "spec/engine/settings.md",
    "id": "SET-INI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "settings.ini: four sections, 29 keys",
    "variants": "PC"
   },
@@ -71,7 +71,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -81,14 +81,14 @@
    ],
    "file": "spec/engine/settings.md",
    "id": "SET-GS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The game settings' defaults are the GameSettings partition",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -98,7 +98,7 @@
    ],
    "file": "spec/engine/settings.md",
    "id": "SET-GS-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Nine categories, one INI section each",
    "variants": "PC"
   },
@@ -139,7 +139,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -157,7 +157,7 @@
    ],
    "file": "spec/engine/settings.md",
    "id": "SET-BIN-1",
-   "status": "verified",
+   "status": "observed",
    "title": "GameSettings.bin holds the settings the INI does not: a typed list per category",
    "variants": "PC"
   },
@@ -207,7 +207,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -221,14 +221,14 @@
    ],
    "file": "spec/engine/settings.md",
    "id": "SET-CLI-2",
-   "status": "verified",
+   "status": "observed",
    "title": "No command-line option sets an engine setting by name",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -242,7 +242,7 @@
    ],
    "file": "spec/engine/settings.md",
    "id": "SET-UI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The options pages talk to the engine by name: getters per category, commands, events",
    "variants": "PC"
   },

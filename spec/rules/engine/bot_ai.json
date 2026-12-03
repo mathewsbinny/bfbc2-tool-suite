@@ -691,7 +691,7 @@
      "ref": "spec/probes/modes.py, 2026-11-22: the hashes are `OnShowObjective`, `OnSuccess`, `Success`, `ShowObjective`, `Enable`, `Disable` (each found in the function named); DICE's mission objectives' connections: in `ShowObjective` 200, `Success` 97, `Disable` 19, `Enable` 1, out `OnShowObjective` 53, `OnSuccess` 74; kill counters out `OnMaxKillCount` 300"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::modes"
     }
    ],
@@ -725,7 +725,7 @@
      "ref": "spec/probes/modes.py, 2026-11-22: DICE's ticket counters' connections: out `OnTeamWins` 125, `OnReachTicketPercentage` 129, no inputs; `OnReachZero` (0xDE2783FB) is no event name of DICE's PC level bundles, named from the game copy's other graphs (GAME-TKT-3)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::modes"
     }
    ],
@@ -759,7 +759,7 @@
      "ref": "spec/probes/modes.py, 2026-11-22: DICE's life counters' connections: in `DestructBase` 87, `IncreaseReinforce` 78, `Winner` 60, out `OnTeamLoss` 457, `OnFightHarder` 61; 30 counters with `Attacker` true (`StartingLifeCount` 20 - 100) and 30 without (`BaseCount` 2 - 5); `DecreaseLife` is no event name of DICE's PC level bundles (named from the game copy's other graphs)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::modes"
     }
    ],

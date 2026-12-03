@@ -1,0 +1,237 @@
+{
+ "about": "The rules of spec/engine/frostbite_evolution.md: one shard of the BFBC2 tool suite specification's rule index, written by bc2tools spec --emit; checked by bc2tools spec --check.",
+ "rules": [
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe strings SpuJobEnable, CullSpuJobEnable, XenonJobThread0Enable, XenonDispatchJobCount"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/internals.md:58-100"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-EVO-1",
+   "status": "observed",
+   "title": "Single multi-platform codebase from Frostbite 1.0 through 1.5",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/bf1943.md:1-18"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/formats/shaderdb.md:1-30"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-EVO-2",
+   "status": "inferred",
+   "title": "PC port added in Frostbite 1.5 (BFBC2)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/mod.rs:92-105"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/formats/bf1943.md:44-67"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/formats/bink.md:1-40"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-FMT-1",
+   "status": "implemented",
+   "title": "FBRB container invariant; registration and movie wrappers changed",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/mod.rs:53-58"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/terrain.rs:54-120"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/formats/terrain.md:43-120"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-FMT-2",
+   "status": "implemented",
+   "title": "Terrain heightfield header growth (`0x29` -> `0x2D` -> `0x31`) and `512` tiles",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/mod.rs:14-16"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/terrain.rs:1-21"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/transforms/console.md:33-58"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-FMT-3",
+   "status": "implemented",
+   "title": "Mesh vertex streams, textures, and shaders (console -> PC)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/havok.rs:11-55"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/formats/bf1943.md:111-120"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-FMT-4",
+   "status": "implemented",
+   "title": "Havok physics upgrade (`4.6.1-r1` -> `5.5.0-r1`)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/hpd.rs:20-34"
+    },
+    {
+     "kind": "doc",
+     "ref": "bfo:docs/engine/ai-navkit.md:77-80"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-FMT-5",
+   "status": "implemented",
+   "title": "Kynapse path data upgrade (HPD v1 -> HPD v2)",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/audio.md:1-60"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/transforms/console.md:70-80"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-FMT-6",
+   "status": "inferred",
+   "title": "Audio framing evolution (`SNR`/`SNS` v0 -> `SPS` v1)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/dbx.rs:55-80"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/mod.rs:5-10"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-SCH-1",
+   "status": "implemented",
+   "title": "BFBC1 (Frostbite 1.0) -> BFBC2 (Frostbite 1.5) DBX schema migrations",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/bf1943.md:94-110"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-SCH-2",
+   "status": "inferred",
+   "title": "BF1943 -> BFBC2 DBX schema deltas",
+   "variants": "PC, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/engine/destruction.md:1-30"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/gameplay.md:1-30"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-SYS-1",
+   "status": "inferred",
+   "title": "Destruction 1.0 -> 2.0 and game modes",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/engine/ui_3d_scenes.md:1-30"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/menus.md:1-30"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/frostbite_evolution.md",
+   "id": "FB-SYS-2",
+   "status": "inferred",
+   "title": "3D UI scenes (BFBC1) vs 2D APT + background level (BFBC2)",
+   "variants": "PC, Xbox 360"
+  }
+ ]
+}

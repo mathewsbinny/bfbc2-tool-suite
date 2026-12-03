@@ -45,7 +45,7 @@ so the base game's settings are never touched (the user-data redirect, MOD-IMP-1
 
 ### SET-INI-1: settings.ini: four sections, 29 keys
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `settings.ini` is a Windows INI file read and written through `GetPrivateProfileStringA` /
 `WritePrivateProfileStringA`. Its section and key names are one static table of 33 strings (12-byte string records
@@ -60,10 +60,12 @@ from 0x1570FA8, filled by the static initialisers at 0x1372AA0 - 0x13735C0):
 
 A file the game wrote holds exactly these sections and keys, in this order.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe key table 0x1570FA8 - 0x1571134 (33 records of {begin, end, capacity}); initialisers 0x1372AA0 - 0x13735C0 ("RefreshRate", "Overgrowth" and "MSAA" through records whose push the probe reads as lengths); GetPrivateProfileStringA IAT 0x14051D8, WritePrivateProfileStringA IAT 0x14051D4]
 [data: spec/probes/options.py, 2026-11-23: every section and key name a C string of the exe, the table 33 records]
 [data: the key names of one settings.ini the game wrote (read only, no value read): the four sections and 29 keys above, in this order]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SET-INI-2: settings.ini is read at start-up and written by the options and the recommended settings
 
@@ -81,7 +83,7 @@ and `setRecomendedSettings` (0x960946). The item levels are the words `low`, `me
 
 ### SET-GS-1: The game settings' defaults are the GameSettings partition
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The defaults of `GameSettings.ini` are the startup bundle's `Settings/GameSettings` partition: one
 `GameSettingsAsset` whose `Categories` are complexes of a `Category` name and four typed lists (`Floats`, `Ints`,
@@ -91,12 +93,14 @@ and 59 settings: 14 floats, 34 ints, 11 strings, no binary. 45 are `UserExposed`
 `AimAssist`, `AlternativeHeliControls`, `CameraBobbing`, `Crouch`, `ELO`, `FlashValues`, `highestRankDialog`,
 `Scheme1FlipY`, `Scheme1Sensitivity`, `ThemeInstalled` and `GstMenuTracker`'s four `UIMenuTrackerPage_*`.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [data: spec/probes/options.py, 2026-11-23: DICE's startup bundle, Settings/GameSettings: the categories, 14 / 34 / 11 / 0 settings per type, 45 UserExposed, the 14 names above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SET-GS-2: Nine categories, one INI section each
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A setting's category is an enumeration whose section names the switch at 0x80D970 gives: 0 `GstAudio`, 1
 `GstGraphics`, 2 `GstRender`, 3 `GstInput`, 4 `GstAI`, 5 `GstGameplay`, 6 `GstPlayerProfile`, 7 `GstPersistence`, 8
@@ -104,8 +108,10 @@ A setting's category is an enumeration whose section names the switch at 0x80D97
 `settingsAudio` 0 ... `settingsInput` 3). `GstMenuTracker`, a category of the partition (SET-GS-1), has no name in
 the switch.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe 0x80D970 (`cmp eax, 8`, jump table 0x80D9E0; "unknown" 0x1431B88)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SET-GS-3: GameSettings.ini is read setting by setting, typed, and written whole with GameSettings.bin
 
@@ -143,7 +149,7 @@ exists from its first use (inferred) and is then saved.
 
 ### SET-BIN-1: GameSettings.bin holds the settings the INI does not: a typed list per category
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `GameSettings.bin` is written by the same save as the INI (0x833FD0 -> 0x815940) and read after it (0x815870), both
 through the file system's asynchronous jobs. The serializer 0x80DA10 writes, for each of the 11 categories in
@@ -171,10 +177,12 @@ the campaign save, the two names the single-player code uses, among others 0x55D
 `onStartLoadingSP`, and 0x951E00), `GstMenuTracker` 4, `GstStatsCache` 701 strings; the other categories 0. The
 campaign save's own layout is CAMP-SAVE-1.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe category enumeration 0x01C38890 - 0x01C38998 (GstAudio 0 ... GstStatsCache 10, GstCount 11); serializer 0x80DA10 (`mov [esp+0x24], 11` at 0x80DA2E, `cmp byte [esi+0x28], 0` at 0x80DA8F, type 4 at 0x80DAE4 -> 0x80D660, else 0x80D4B0); write 0x815940 (caller 0x83449E, job id +0xB18); read 0x815870 (caller 0x832191, job id +0xB14); reader 0x832270 (`mov [esp+0x28], 11` at 0x832292, type 4 at 0x832309 -> 0x82FFA0, else 0x82FCF0; caller 0x834A8F in the job completion 0x8345A0, checks 0x834A48 / 0x834A5B); INI writer 0x833FD0 (`cmp eax, 11` at 0x83431C); "header" 0x141841C / "body" 0x1418414 read by 0x55D250, 0x75FFA0, 0x6E5900 and the binary getter 0x80D660's other callers]
 [data: spec/probes/options.py, 2026-11-27: the enumeration (12 names, GstCount 11) and the code bytes cited]
 [data: one GameSettings.bin the game wrote (`<Documents>\BFBC2`, 242,795 bytes; a second in OPFOR's user folder, 159,208 bytes), walked by this layout to its last byte; structure, names and sizes only, no value read: the counts above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SET-PARSE-1: What a bad value does: a number that does not parse becomes 0
 
@@ -241,7 +249,7 @@ adds `-noAsync` and `-host <name>` to its own list (0x501F86, 0x5022A8). The eng
 
 ### SET-CLI-2: No command-line option sets an engine setting by name
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `-<Object>.<Field> <value>` (for example `-VisualTerrain.UndergrowthDensityScale 2`) changes nothing in the retail
 client. The argument list (SET-CLI-1) is read in two places only: the finder 0x4F4CF0, whose 41 call sites each push
@@ -267,15 +275,17 @@ Dx10 / Dx11 twins, `Render.Renderer`: SET-PARSE-1), `Network.Version` (`"ROMEPC7
 `Core.DiskLayoutEmulation`. OPFOR's DLL writes the objects' fields directly (SET-ENG-1). So VEG-UG-8's render settings,
 like every other engine setting, are out of the user's reach without the DLL.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe finder 0x4F4CF0 (41 E8 sites, each with a `push imm32` naming a string within 16 bytes before it); 0x4FDD10 (one caller, 0x56EF29: the log line); registry text reader 0x5017C0 (`cmp cl, 0x23 / 0x3B / 0x2F` at 0x501859 - 0x50186B, the pending list +0x44, then 0x4F6EC0), adder 0x501AB0, thunks 0x501CF0 / 0x501D10 (no E8 / E9 site, no stored pointer); apply 0x4F4A00 ("." 0x140BA68), 0x4F3FA0; field parser 0x4EB0F0 ("Field '%s' not found in class '%s'" 0x14117D4, "Parse error '%s.%s', value = '%s'" 0x14117B0); OptionDescriptor type record 0x1BF0638 (its only reference the static initialiser at 0x13865D1); value setter thunk 0x4F4C00 -> 0x4F41E0 (callers 0x5595AE and 0x7DA82E - 0x7DA9AE, the latter from the settings.ini reader 0x7DBD60 and 0x7DE0D4); "Network.Version" set through 0x4F4BD0 at 0x5658E2, 0x5659C2, 0x565B29]
 [data: spec/probes/options.py, 2026-11-27: 41 finder call sites, 41 with a pushed name; the reader and the adder reached only from their thunks, the thunks from nothing]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. The options screens
 
 ### SET-UI-1: The options pages talk to the engine by name: getters per category, commands, events
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The options pages read and write the game settings through the menu name table (APT-LOAD-3) only:
 
@@ -296,9 +306,11 @@ movies (`main_root`, `hud_root`, `nam_hud_root`, the loading and stats movies: t
 the `settings` movie (the in-game options, `Menu/Settings` in each `*_common` in-game bundle) itself names
 `_settings`, `resetSettings`, `changeResolution` and `adapterResolutions`.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe name table 0x0143C898 (ids as above); command dispatcher 0x95E680 (`id - 0xB`, byte table 0x963F24, jump table 0x963DA4: 0x5B -> 0x9607C5 ... 0x60 -> 0x960934); extern switch in 0x95A1B0 (`id - 1`, byte table 0x95DB68, jump table 0x95D98C: 0x9C - 0xA1 -> 0x95B325 - 0x95B36B, each 0x9430C0(n)); setSetting 0x9607F6 (split at ",") -> 0x929D30]
 [data: round SPG3's scan of DICE's 91 movies (spec/probes/menus.py's corpus): the settings names in 11 movies' constants; `settings` names _settings, resetSettings, changeResolution, adapterResolutions, confirmKeySwitch and cancelKeySwitch]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SET-UI-2: Graphics pages set items; the controls pages save at once
 

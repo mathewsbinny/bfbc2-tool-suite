@@ -16,7 +16,7 @@ modules).
 
 ### RTTI-REG-1: Every record is registered by a static initialiser, five ways
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Each of the 1,900 records (ENG-TI-1) is registered once, by a static initialiser of the form `push <arguments>; push
 <record>; mov ecx, <class info>; call <register>`. The class info is a second, run-time object per type (in the
@@ -37,13 +37,15 @@ which ENG-TI-1 found no pointer to, is its registration's argument: `CapturePoin
 pushes its table 0x1C256F0, its creator 0xB4A890 and `GameEntityData`'s class info 0x1BFB2A4; `ServerSoldierEntity`'s
 0x13710A0 pushes 0, 0 and `ServerControllableEntity`'s class info 0x1BF23C8.
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/probes/typeinfo.py --measure, 2026-11-27 (spec/typeinfo.json): 1,900 of 1,900 records registered: data class 961, class 400, value type 289, enumeration 231, built-in 19]
 [exe: BFBC2Game.exe register functions 0x500880, 0x500660, 0x43C390, 0x5008E0, 0x4FE260 (templates 0x5007C0); CapturePointEntityData's initialiser 0x13ACAA0 (record 0x1BFD8C4, class info 0x1BFE0FC), ServerSoldierEntity's 0x13710A0 (record 0x1BF1D90, class info 0x1BF2390), CharacterPoseType's 0x13D1220 (0x5008E0), Vec3's 0x136F3D0 (0x43C390)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### RTTI-MEM-1: A member is a 24-byte descriptor; a record lists only its own
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A member table is an array of 24-byte descriptors, as many as the record's member count (its byte 13, ENG-TI-1):
 
@@ -63,13 +65,15 @@ none of the 7,087 members breaks either. 564 members are arrays; the 231 enumera
 4,565 primitives, 1,002 class references, 646 value types, 310 enumerations. A primitive's size is its record's
 (`Boolean` 1, `Int32` / `Float32` 4, `Float64` / `Int64` 8, `String` and `FileRef` 12, `Guid` 16).
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/probes/typeinfo.py, 2026-11-27: 7,087 members (564 arrays), 1,952 enumeration values; offset + size inside the record 7,087 of 7,087; own members at or past the parent's size in every class]
 [exe: BFBC2Game.exe `fieldinf` VA 0x1C13000: CapturePointEntityData's table 0x1C256F0 (35 descriptors), SoldierWeaponDispersion's 0x1C205A8, CharacterPoseType's 0x1C36610]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### RTTI-DBX-1: The run-time members are DICE's DBX fields, less the pipeline's
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A DBX instance class's fields (TYPE-ATTR-3, as DICE's partitions hold them) against its run-time members (its own and
 its parents'): the same in 398 of the 630 classes; in 230 the DBX holds more; 2 differ both ways. The 118 field names
@@ -82,12 +86,14 @@ impulse-response import settings (`Normalize`, `RemixToQuad`, `FrequencyCut`, `C
 has two members DICE's data does not set, `UnlocksDataVietnam` and `WeaponDataVietnam` (in this corpus: the Vietnam
 patch's startup bundle, which OPFOR's installers replaced, sets both, ERA-RES-2).
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/probes/typeinfo.py --dbx against spec/census.json (DICE's partitions), 2026-11-27: 630 classes: the same 398, DBX more 230, differ 2; 118 DBX-only names]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-DBX-2: The pathfinding switches and the AI's sensing template are pipeline-only
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Of RTTI-DBX-1's pipeline fields, these change what a map editor, NavKit or the bots might expect the game to read:
 
@@ -105,15 +111,17 @@ Of RTTI-DBX-1's pipeline fields, these change what a map editor, NavKit or the b
 - `GameModeData`'s `HudRoot`, `InGameMenu`, `Loader`, `Crosshairs`, `PrimaryLogicLayer`, `SecondaryLogicLayer`: the
   run-time uses the name members instead (`LoaderName`, `HudRootName`, MENU-LOAD-2).
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/probes/typeinfo.py --dbx, 2026-11-27: the fields above in the DBX classes and in no run-time member of the class or its parents; instances from spec/census.json]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: a member the run-time class lacks cannot be read by the loader, which fills objects through the member tables (RTTI-MEM-1)]
 
 ## 2. Core
 
 ### RTTI-CORE-1: `Core`'s records
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The engine core's 40 records: the built-ins (RTTI-REG-1), the math value types (`Vec2` - `Vec4`, `Quat`,
 `LinearTransform`, `Mat4`, `AxisAlignedBox`, `Plane`), `DataContainer` (the root of every data class: 12 bytes, no
@@ -166,5 +174,7 @@ resource manager's settings. `Int16`, `Int32`, `Uint16`, `Uint32` and `Undefined
 | Void | void | - | 0 | - |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: Core 40 records]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

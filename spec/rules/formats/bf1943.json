@@ -4,33 +4,37 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "core/bfbc2core/paths.py:56-57"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "core/bfbc2core/paths.py:154-161"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/bf1943import.py:17-18"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/bf1943import.py:79-82"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/bf1943import.py:35"
     },
     {
      "kind": "doc",
      "ref": "bfo:docs/research/opfor/BF1943_WW2_ASSETS.md:9-23"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/formats/bf1943.md",
    "id": "B43-SRC-1",
-   "status": "implemented",
+   "status": "inferred",
    "title": "The suite reads BF1943 from the user's extracted copy, read only",
    "variants": "BF1943"
   },
@@ -113,7 +117,7 @@
      "ref": "OPFOR's port audit (2026-11): BFBC2's and BF1943's copies of the shared weapon and soldier partitions compared: the renamed fields, the 24 BoneFakePhysicsData (15 BoneIds differ), the moved aimer partition with its GUIDs"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-bf1943-import/bf1943import.py:31-33"
     }
    ],

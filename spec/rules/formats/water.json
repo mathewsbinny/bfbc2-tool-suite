@@ -16,7 +16,7 @@
      "ref": "rust/bc2-formats/src/water.rs::damaged_meshes"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_water.py::main"
     },
     {
@@ -57,7 +57,7 @@
      "ref": "rust/bc2-convert/src/terrain.rs::water_mesh_swaps_words"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_console_f2a_native.py::quick"
     }
    ],
@@ -82,7 +82,7 @@
      "ref": "rust/bc2-formats/src/water.rs::damaged_visuals"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_terrain.py::visual_water"
     },
     {
@@ -90,7 +90,7 @@
      "ref": "game copy: 52 visual waters, (format, stride) = (10, 36) on all 52"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/terrain.py:59-68"
     }
    ],
@@ -115,7 +115,7 @@
      "ref": "rust/bc2-convert/src/terrain.rs::dec3n_zero_vector"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_terrain.py::visual_water"
     },
     {
@@ -156,7 +156,7 @@
      "ref": "rust/bc2-formats/src/water.rs::shaders_per_triangle"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_water.py::main"
     }
    ],

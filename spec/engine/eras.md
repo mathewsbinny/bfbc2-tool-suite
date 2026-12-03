@@ -100,7 +100,7 @@ The thunks read the era from `[0x19A4CA8] + 0xC8C8C` themselves, so no site has 
 
 ### ERA-NAT-3: The parser 0x8FF330 learns the era tags
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 0x8FF330 (49 bytes, then 15 bytes of `int3`) is `cdecl int(eastl::string*)`. It compares the string with `BC2` (0)
 and `VIETNAM` (1) through 0x5084F0, which is case-insensitive through the table 0x1502D00, and returns 0 otherwise. Its
@@ -116,13 +116,15 @@ never the active session's era.
 **battlefield-opfor's detour is wrong (ERA-OPF-2).** It returns the active era for every call. With native eras that
 would load every level in the session's era, whatever its content.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch range `parser` 0x8FF330+49 (digest recorded), on an instruction boundary]
 [exe: BFBC2Game.exe 0x8FF330 - 0x8FF360 (`push 0x142B6B4` `BC2`, `push 0x142B6C0` `VIETNAM`, `call 0x5084F0`); 0x5084F0 (bytes through 0x1502D00 on both sides); callers 0x77331D, 0x775D02 (no other call, jump or pointer)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ERA-NAT-4: The setter's sign-in gate: eras 2 and 3 switch at once, era 1 is unchanged
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 **The gate today.** The setter 0x75FCB0 starts with the gate at 0x75FCC0 - 0x75FCCE:
 
@@ -160,14 +162,16 @@ jmp 0x75FCCF         ; era 1 without one: the sign-in, as before
 becomes a host flag that sends era 1 to 0x75FCEE. It stays opt-in and stays era 1's own: no patch for eras 2 and 3
 depends on it.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch ranges `setter.entry` 0x75FCB0+8 and `setter.gate` 0x75FCC0+15]
 [exe: BFBC2Game.exe 0x75FCC0 - 0x75FCEE; 0x920C00 - 0x920C61 (stores its argument to +0xC8C90 at 0x920C0E, posts message 0x25 when +0xC38D4 is 0); 0x94EB2E - 0x94EB3F]
 [code: opfor:src/dll/patches.cpp:87-109]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ERA-NAT-5: The setter's labels and the redeem pop-up
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 **The labels today.** After the switch, the setter picks the `gameModChange` label from ebp (the new mod):
 
@@ -188,15 +192,17 @@ The label and the event name go to the menus through 0x9299B0. Then `cmp ebp, 1;
   `lea ecx, [esp+0x18]` follows at 0x75FDC1.
 - **The redeem pop-up is not patched.** It stays era 1's (ERA-LIC-2).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch ranges `setter.label_test` 0x75FDB2+5, `setter.label_push` 0x75FDB7+10; kept range `redeem` 0x75FE32+5]
 [exe: BFBC2Game.exe 0x75FD8C - 0x75FE42]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. The decision table
 
 ### ERA-SITE-1: Every reader of the game mod, with its decision and patch
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 All 33 instructions on +0xC8C8C and 8 on +0xC8C90 (ERA-MOD-1), grouped by function. "Patch" names the probe's range
 (each ends on an instruction boundary; its digest is recorded) and the change. **Function** corrects GM0 in one place:
@@ -234,13 +240,15 @@ All 33 instructions on +0xC8C8C and 8 on +0xC8C90 (ERA-MOD-1), grouped by functi
 The table settles 41 instructions and the derived values of the setter, the tracker and the level list. None of them
 indexes memory by the game mod (ERA-RISK-2).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: 45 patch ranges with their digests, none ragged; the 33 + 8 sites as ERA-MOD-1]
 [exe: BFBC2Game.exe every address in the table; 0x93D120 (after `C2 04 00 CC` at 0x93D11C; calls at 0x944EB3, 0x944F93 in 0x944D50, called at 0x76F853, the main-menu getter's case for id 0xD2 `playerStats`)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ERA-SITE-2: Named resources: one name table per resource
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Four resources are picked by name. Each gets a four-entry host table indexed by the era. Entries 0 and 1 are DICE's
 own string pointers, so BFBC2 and Vietnam load exactly what they load today.
@@ -262,13 +270,15 @@ own string pointers, so BFBC2 and Vietnam load exactly what they load today.
 one in the common bundle they stack on (ERA-RISK-1). A name with no loaded asset is not a safe fallback: the tips path
 calls through the looked-up object (0x751C10 - 0x751C19) without a null check on the handle found.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch ranges `menucfg.*`, `hudcfg.*`, `tips.hud`, `tips.loading`, `icons`]
 [exe: BFBC2Game.exe 0x75AEA1 - 0x75AF15; 0x7584A2 - 0x758510; 0xF7A310 (`lea eax, [ecx+0x823F8]`); 0x751BC2 - 0x751C19; 0x7776EA - 0x77771A; 0x775D16 - 0x775D54 (0x150A270 - 0x150A27C: `icons0`, `icons_data`, `icons_nam0`, `icons_nam_data`)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ERA-SITE-3: The one-slot resources: a UISharedConfigAsset per era, chosen by host getters at the slot reads
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 **What reads the slots.** `UISharedConfigAsset` (272 bytes; one live instance `Menu/shared_config`, returned by
 0x920860 and cached at UI +0xC8990) has one Vietnam slot each for the unlock tree (+0x90; BFBC2's at +0xB0) and the
@@ -306,14 +316,16 @@ return it at the slot reads only:
 A typed clone keeps every reader on real engine objects, and keeps the 20 callers of 0x920860 for the other members
 (HUD render config, kill messages, input schemes) on DICE's asset.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch ranges `unlocks.*`, `grid.*`, `weapons.*`; ERA-RES-2's Vietnam half 2 + 26 items]
 [exe: BFBC2Game.exe 0x920860 (`/shared_config`, cache +0xC8990); 0x13D30C0 / 0x13D3440 (+0xE0) / 0x13D34C0 (+0x80); 0x94C5A3 - 0x94C5C0 and 0x957574 - 0x957588 (`asset+0x90`, `asset+0xB0` to 0x946330); 0x946389 / 0x94638F (+0x134, +0x138); 0x9381F0 (guard +0xC89A8, maps +0xC899C, +0xC89BC at 0x93838F / 0x938536; the +0x80 list from 0x9385C0); 0x93D198 - 0x93D1AB]
 [data: spec/engine/typeinfo/game_shared.md, UISharedConfigAsset row: 272 bytes, WeaponDataVietnam @128, UnlocksDataVietnam @144, UnlocksData @176, WeaponData @224]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ERA-SITE-4: The tag sites: the `BC2` and `VIETNAM` branches carry four tags
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Three builders turn the era into an engine string. Each has a `BC2` branch (alloc 4, copy 3, end +3) and a `VIETNAM`
 branch (alloc 8, copy 7, end +7). Eras 0 and 3 take the first and eras 1 and 2 the second (ERA-NAT-1). Only the branch
@@ -332,9 +344,11 @@ with a network, which this project never opens; it is patched for consistency. R
 (ERA-N-13): unpatched, every era other than 1 sends `BC2`, which keeps an unknown tag out of EA's matchmaking. A tag
 of neither 3 nor 7 characters needs ERA-N-5's builder cave.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch ranges `maps.*`, `search.*`]
 [exe: BFBC2Game.exe 0x942211 (`mov ecx, 1`), 0x942247 - 0x942324 (0x942302's else branch: an empty string, `push 0x14D68C8`); 0x77C994 - 0x77CA2B, 0x77CA55 - 0x77CA77; 0x77D0C3 - 0x77D146, 0x77D186 - 0x77D194]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ERA-SITE-5: The new-item tracker: tag = era + 1 (the tag's writer still to trace)
 
@@ -470,7 +484,7 @@ For the UI rounds and GM3's movies:
 
 ### ERA-LIC-2: No native-era patch touches Vietnam's checks
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 **The kept ranges.** These are the bytes of Vietnam's ownership checks, which stay DICE's under GM2:
 
@@ -494,9 +508,11 @@ The probe records a digest of each and checks that no patch range overlaps one.
 OPFOR's opt-in `[patches] vietnam` (0x75FCC9, 0x75FE35) is the user's separate choice for Vietnam owners. GM2 neither
 widens it nor makes eras 2 and 3 depend on it.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: 10 kept ranges with digests, none ragged, no overlap with the 45 patch ranges]
 [exe: BFBC2Game.exe 0x649ED0 and the callers listed (ERA-LIC-1)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ERA-LIC-3: Eras 2 and 3 carry no entitlement gate, which is a data rule
 

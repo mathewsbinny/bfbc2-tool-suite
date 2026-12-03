@@ -35,7 +35,7 @@ from its constant buffer, not bake the database's placeholders (0: every strip v
 shader cloned from an entry of another vertex layout (an eyeball's, an undergrowth mask's, a terrain patch's) draws
 its strips as sheets across the sky.
 
-[code: bfbc2-shader-tools/pcbuild.py:36-52]
+[code: retired: bfbc2-shader-tools/pcbuild.py:36-52]
 [code: opfor:src/tools/ww2/wake_shaders.py:298-320]
 [test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts]
 [data: OPFOR's Wake Island, 2026-11-12: 60 quad-decal strips cloned from shaders of other layouts drew as sheets across the sky until the strip donors were chosen by layout]
@@ -55,7 +55,7 @@ own source (the strips' vertices as the base, or a spline of its own).
 
 ### DECAL-SRC-1: The terrain partition's decals are editor sources
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The terrain partition (`Terrains/<T>/<T>.dbx`) holds DICE's decal tree: `TerrainGroupDecal`s (80: folders, `Decals`
 lists, the root "Root decal group") over `TerrainFullDecal`s (314: the paint layers, TEDIT-SRC-1), `TerrainSplineDecal`s
@@ -64,13 +64,15 @@ lists, the root "Root decal group") over `TerrainFullDecal`s (314: the paint lay
 references); `TerrainData.RootDecal` is null on all 30. The game draws what was baked from them (DECAL-STRIP-1). OPFOR
 keeps BF1943's the same way (not remapped, not nulled).
 
-[test: core/tests/test_spec_probes.py::terrain_partitions]
+[test: retired: core/tests/test_spec_probes.py::terrain_partitions]
 [data: spec/probes/terrain.py, 2026-11-22: 30 terrain partitions: the class counts and references as listed; Enable true on every group, spline and quad decal, 280 of 314 full decals]
 [doc: opfor:src/tools/ww2/wake_install.py:390-398]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### DECAL-SRC-2: The level partition's terrain splines
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's level partitions hold `TerrainSplineData` objects (1,360 splines, 14,449 `TerrainSplinePointData` points,
 1,372 `TerrainSplinePlaneData` planes, 44,132 `TerrainSplinePlanePointData`), with water-surface fields on the planes
@@ -78,8 +80,10 @@ DICE's level partitions hold `TerrainSplineData` objects (1,360 splines, 14,449 
 the road decals' splines (those are in `levels/<LV>/roads`, which does not ship). What the game uses them for is not
 traced.
 
-[test: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions: TerrainSplineData 1,360, TerrainSplinePointData 14,449, TerrainSplinePlaneData 1,372 (all with the water fields), TerrainSplinePlanePointData 44,132 (all with WaterSpeed)]
+[test: retired: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions: TerrainSplineData 1,360, TerrainSplinePointData 14,449, TerrainSplinePlaneData 1,372 (all with the water fields), TerrainSplinePlanePointData 44,132 (all with WaterSpeed)]
 [data: spec/probes/terrain.py, 2026-11-22: 74 DICE level partitions: the four spline classes' counts and fields as listed]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Impact decals
 

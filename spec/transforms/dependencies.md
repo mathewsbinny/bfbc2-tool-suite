@@ -31,7 +31,7 @@ game loads is the precedence rules' business (PREC-ORD-1 - PREC-ORD-4), not the 
 
 ### XDEP-REF-1: Partition edges are the external references in the string table
 
-Status: **verified**
+Status: **observed**
 
 An edge runs from a partition to every partition it names in an external reference (`<partition path>/<guid>`,
 REF-FORM-2, REF-FORM-3). Every reference is a string of the partition's string table (DBX-STR-1), so a tool lists a
@@ -41,12 +41,14 @@ distinct partitions) this gives 266,618 distinct edges; 5,254 partitions name no
 by none (level partitions, blueprints only a level places, the assets of other eras). The most named is
 `characters/skeletons/ske01` (6,596 partitions).
 
-[test: core/tests/test_spec_probes.py::asset_graph]
+[test: retired: core/tests/test_spec_probes.py::asset_graph]
 [data: spec/probes/dependencies.py, 2026-11-23: 1,021 bundles, 124,458 .dbx entries, 84,641 partitions, 266,618 edges, 5,254 without an out-edge, 60,372 without an in-edge]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XDEP-REF-2: Two edges in five point at no partition the game ships
 
-Status: **verified**
+Status: **observed**
 
 113,597 of the 266,618 edges (43 %) name one of 7,652 partitions that is in no bundle - DICE's build stripped them
 (REF-RES-3). By the target's top folder: `textures` 87,427 edges (texture partitions: the textures the engine uses are
@@ -55,12 +57,14 @@ the material partitions), `sound` 4,111, `animations` 2,062. A dependency tool m
 reference as normal stock data - reported, never an error - and a closure must not try to copy what DICE never
 shipped (XEXP-CLO-1: "listed, never filled").
 
-[test: core/tests/test_spec_probes.py::asset_graph]
+[test: retired: core/tests/test_spec_probes.py::asset_graph]
 [data: spec/probes/dependencies.py, 2026-11-23: 113,597 dangling edges to 7,652 names; by top folder as above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XDEP-REF-3: The graph has eleven small cycles
 
-Status: **verified**
+Status: **observed**
 
 The resolved graph is almost acyclic: 11 strongly connected components of more than one partition, the largest of
 10 (the soldier skeleton `characters/skeletons/ske01` and the nine influence maps that name it and each other); the
@@ -68,12 +72,14 @@ others are weapon blueprints and their kit variants naming each other (`bu_sni_m
 objective objects, the AA and plain BMD-3, two rock meshes, a level's ambient sounds and its big-world sound, and two
 CAV partitions. A closure walk must keep a visited set; a topological order exists after collapsing these 11.
 
-[test: core/tests/test_spec_probes.py::asset_graph]
+[test: retired: core/tests/test_spec_probes.py::asset_graph]
 [data: spec/probes/dependencies.py, 2026-11-23: 11 components, sizes 10, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XDEP-RES-1: A resource belongs to a partition by name
 
-Status: **verified**
+Status: **observed**
 
 Resources are not referenced; a partition owns the resources its name leads to (PART-NAME-2). Over DICE's 80,991
 distinct `.res` names, tried in this order:
@@ -92,12 +98,14 @@ distinct `.res` names, tried in this order:
 So a dependency tool adds resource edges by these name rules, and textures, shader databases and voice-over as
 by-name lookups of their own.
 
-[test: core/tests/test_spec_probes.py::asset_graph]
+[test: retired: core/tests/test_spec_probes.py::asset_graph]
 [data: spec/probes/dependencies.py, 2026-11-23: 80,991 resources, the counts per rule above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XDEP-RES-2: References held inside resources
 
-Status: **verified**
+Status: **observed**
 
 The string-table listing (XDEP-REF-1) sees only partitions. Eight resource types also name assets in their own bytes
 (a C string holding a `/`). Over DICE's resources of those types, each once, the distinct names per resource by what
@@ -133,9 +141,11 @@ XDEP-RES-1: mesh set -> LOD settings and mesh instance partitions, mesh set and 
 database (by name), shader database -> textures, visual terrain -> height fields, mesh sets and its atlas, movie ->
 image partitions, line bank -> its waves.
 
-[test: core/tests/test_spec_probes.py::asset_graph]
+[test: retired: core/tests/test_spec_probes.py::asset_graph]
 [data: spec/probes/dependencies.py, 2026-11-27: the counts above; a name is a C string of 4 - 200 characters of `[A-Za-z0-9_-. /]` holding a `/`, after a control byte; voice-over waves 41,393 named by a bank, 70 not]
 [data: round SPG3-rest's one-off comparison, 2026-11-27: of the visual terrains' 3,182 distinct names 338 are strings of a Dx9 shader database, of the mesh sets' none (their entries are `<mesh>/<shader>`); 3,964 of the mesh sets' 4,303 other names are targets of DICE's partitions' unresolved references]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the edges' meaning from MSET-LOD-4, SHDB-NAME-1, SHDB-PB-1, SND-VO-1 and the names' folders]
 
 ### XDEP-REG-1: Bundle and registry edges

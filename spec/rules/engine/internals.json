@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/engine/internals.md",
    "id": "ENG-TI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The `typeinfo` section: one 24-byte record per reflected type",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -35,14 +35,14 @@
    ],
    "file": "spec/engine/internals.md",
    "id": "ENG-TI-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Kinds: classes, value types, enumerations, arrays, primitives",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -52,7 +52,7 @@
    ],
    "file": "spec/engine/internals.md",
    "id": "ENG-TI-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Twenty-two modules",
    "variants": "PC"
   },
@@ -89,7 +89,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -99,7 +99,7 @@
    ],
    "file": "spec/engine/internals.md",
    "id": "ENG-SCENE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The menu background is a scene, not a level",
    "variants": "PC"
   },

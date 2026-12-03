@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -16,13 +16,13 @@
      "ref": "37 of 37 stock levels have both partitions and a null ClientTreeStaticCullTree"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:61-66"
     }
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-LVL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A level's two trees"
   },
   {
@@ -36,7 +36,7 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs:454-490"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -48,7 +48,7 @@
      "ref": "the type's field table: Right +0, Max +4, SphereKeyX..W +8..+0xE"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:68-74"
     }
    ],
@@ -72,7 +72,7 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -92,7 +92,7 @@
      "ref": "rust/bc2-levelwrite/src/culltool.rs:837-873"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -102,7 +102,7 @@
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-NODE-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Leaf numbering"
   },
   {
@@ -120,7 +120,7 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs:462"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -130,7 +130,7 @@
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-NODE-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "Spare nodes"
   },
   {
@@ -140,7 +140,7 @@
      "ref": "rust/bc2-levelwrite/src/culltool.rs:2196-2213"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -150,7 +150,7 @@
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-NODE-4",
-   "status": "verified",
+   "status": "implemented",
    "title": "Max"
   },
   {
@@ -180,7 +180,7 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs:63-103"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-culltree/culltreelib.py:258-276"
     },
     {
@@ -188,7 +188,7 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs::keys_round_trip_and_contain"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -204,7 +204,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -220,19 +220,19 @@
      "ref": "Linux MP_008, 2,782 leaves: centre in the object's space within 0.14 m of the blueprint's median, 99 % within 0.105 m"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:102-113"
     }
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-SPH-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Leaf spheres"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -244,13 +244,13 @@
      "ref": "stock trees: 38 % of child spheres stick out of their parent's decoded sphere, at most 1.1 m"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:114-116"
     }
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-SPH-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Internal spheres"
   },
   {
@@ -260,7 +260,7 @@
      "ref": "0x0056C4E0, with 0x0056BE40, 0x0056C820 and 0x00593700 reading the tree the same way"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:118-125"
     }
    ],
@@ -276,7 +276,7 @@
      "ref": "MP_008: 5,726 members, leaves 1..5,726 each once; all 37 stock pairs"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:83-84"
     }
    ],
@@ -297,10 +297,10 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:66"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:66"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
@@ -310,7 +310,7 @@
    ],
    "file": "spec/formats/culltree.md",
    "id": "CULL-SLOT-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Exclusive tree and an object's slot"
   },
   {
@@ -320,12 +320,12 @@
      "ref": "Napisal's ONS_MP_008 port left 14 console-only objects at slot 0, fixed by culltree add (slots 8,611..8,637)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:1-5"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:173-177"
+     "ref": "docs/formats/dbx.md:173-177"
     }
    ],
    "file": "spec/formats/culltree.md",
@@ -348,15 +348,15 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_native.py::main"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:127-141"
     }
    ],
@@ -372,7 +372,7 @@
      "ref": "one console exclusive tree installed on the PC crashed at load; the Onslaught ports run on PC / Linux-server trees"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-culltree/README.md:150-151"
     }
    ],
@@ -404,7 +404,7 @@
      "ref": "rust/bc2-formats/src/culltree.rs::document_writes_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-culltree/tests/test_culltree_native.py::main"
     },
     {

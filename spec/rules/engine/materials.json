@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -14,7 +14,7 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-1",
-   "status": "verified",
+   "status": "observed",
    "title": "One grid partition per level",
    "variants": "PC, BF1943"
   },
@@ -22,7 +22,7 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::spg_materials"
+     "ref": "rust/bc2-levelwrite/tests/terrain_layers.rs::dice_paint_layers"
     },
     {
      "kind": "data",
@@ -45,7 +45,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -53,7 +53,7 @@
      "ref": "spec/probes/materials.py, 2026-11-22: Hash equal to the 33-xor hash of the lower-case Name on 5,746 of 5,746 MaterialData instances of DICE's grids; categories Construction 1,771, Projectiles 1,135, Explosions 692, Vehicles 677, Terrain 573, Vegetation 395, Soldier 355, Default 148"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:587-591"
     },
     {
@@ -63,13 +63,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-3",
-   "status": "verified",
+   "status": "observed",
    "title": "MaterialData and its Hash"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -79,13 +79,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-4",
-   "status": "verified",
+   "status": "observed",
    "title": "The flags belong to the name"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -95,13 +95,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-5",
-   "status": "verified",
+   "status": "observed",
    "title": "Relations: two materials and their data"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -111,13 +111,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-6",
-   "status": "verified",
+   "status": "observed",
    "title": "Two damage items per relation, one per source material"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -127,7 +127,7 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-7",
-   "status": "verified",
+   "status": "observed",
    "title": "The damage fields and their ranges"
   },
   {
@@ -149,7 +149,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -159,13 +159,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-GRID-9",
-   "status": "verified",
+   "status": "observed",
    "title": "Material properties DICE leaves at constants"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -179,7 +179,7 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-SLOT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The wrapper's material hashes are the names' 33-xor hashes"
   },
   {
@@ -205,7 +205,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -219,13 +219,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-SLOT-3",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's part materials"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -235,7 +235,7 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-SLOT-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Face lists"
   },
   {
@@ -402,7 +402,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:779-782"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:779-782"
     }
    ],
    "file": "spec/engine/materials.md",
@@ -453,7 +453,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -467,13 +467,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Camouflage is a texture, not a parameter"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -483,13 +483,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-5",
-   "status": "verified",
+   "status": "observed",
    "title": "The dirt and material-mask slots hold shared textures"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -507,13 +507,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-6",
-   "status": "verified",
+   "status": "observed",
    "title": "DirtColor and DirtFactor are per-instance values the engine writes"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -531,13 +531,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-7",
-   "status": "verified",
+   "status": "observed",
    "title": "Terrain materials carry the dirt trigger"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -551,13 +551,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-8",
-   "status": "verified",
+   "status": "observed",
    "title": "A mesh's shader sets and who picks one"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -567,13 +567,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-9",
-   "status": "verified",
+   "status": "observed",
    "title": "Vehicle camouflage is shader set 1 (desert) or 2 (snow), picked per level"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -587,13 +587,13 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-10",
-   "status": "verified",
+   "status": "observed",
    "title": "Soldier camouflage is bound per level in the level's shader database"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::grime"
     },
     {
@@ -603,7 +603,7 @@
    ],
    "file": "spec/engine/materials.md",
    "id": "MAT-TEX-11",
-   "status": "verified",
+   "status": "observed",
    "title": "Weapons' camouflage is a tiled detail layer, also bound per level"
   },
   {

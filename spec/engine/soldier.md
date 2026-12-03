@@ -12,7 +12,7 @@ bots' use of these classes is `engine/bot_ai.md`.
 
 ### SOLD-PHYS-1: One character physics per soldier family, a state per movement mode
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `SoldierEntityData.CharacterPhysics` names a `CharacterPhysicsData` (DICE has two, in two partitions under
 `Objects/Soldiers/`, one of them `Objects/Soldiers/Common/DefaultSoldierPhysics`). It holds the body (`Mass`,
@@ -43,13 +43,15 @@ The executable's poses and transitions are named `Stand`/`Crouch`/`Prone` with `
 `ProneToStand`, `ProneToStandOnJump` and the input concepts `ConceptCrouch`, `ToggleCrouch`, `ConceptSprint`
 (engine/input.md).
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes' instances, partitions and members above]
 [exe: BFBC2Game.exe typeinfo module Physics: CharacterPhysicsData, CharacterPoseData, CharacterStatePoseInfo and the nine *StateData classes; strings StandToCrouch, CrouchToProne, ProneToCrouch, ProneToStand, ProneToStandOnJump, StandToProne, CrouchToStand]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### SOLD-PHYS-2: The controller's nine states: their ids, how they are built, their transitions
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The character's state manager is built from `CharacterPhysicsData.States` (+0x6C, RTTI-PHYS-1) by 0xB08CE0: each
 entry is matched by its class (its type against each state's data class, `isKindOf` 0x4E6100; the first test pushes
@@ -78,9 +80,11 @@ Each of DICE's two `CharacterPhysicsData` lists all nine state classes once. For
 patch: a `States` array may be in any order, a missing state class is simply absent (its transitions then find no
 state; not traced), and a tenth class would be ignored.
 
-[test: core/tests/test_spec_probes.py::run_time]
+[test: retired: core/tests/test_spec_probes.py::run_time]
 [data: spec/probes/runtime.py on DICE's partitions, 2026-11-27: the nine state classes 2 each among the States of DICE's 2 CharacterPhysicsData]
 [exe: BFBC2Game.exe state builder 0xB08CE0 (`push 0x1BF90D8` at 0xB08D5C), state ids at 0xAB7B70 (`xor eax, eax; ret`), 0xA9D590, 0xA9D580, 0xA9D150, 0xA9D570, 0xA9DAC0, 0xA9DAE0, 0xA9CCC0, 0xA9DAD0 (`mov eax, 1` - `8; ret`); factories 0xAB7B00, 0xAB7A90, 0xAB7A20, 0xAB7920, 0xAB79B0, 0xAB8310, 0xAB83F0, 0xABA950, 0xAB8380; context setState 0xD40B80, character setState 0xB095C0]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SOLD-PHYS-3: What OnGround, InAir and Falling test before they change state
 
@@ -114,7 +118,7 @@ names a transition into each).
 
 ### SOLD-SPR-1: Sprint is a power budget and a field-of-view change
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Sprinting draws on a power that drains and recovers per second (`CharacterSprintData`, inside the character physics:
 `SprintMinimumPower`, `SprintPowerDecreasePerSecond`, `SprintPowerIncreasePerSecond`); the soldier's
@@ -128,14 +132,16 @@ whether throttle input is required and which actions interrupt a sprint. The per
 | CharacterSprintData (Physics) | 2 | 2 | `objects/soldiers` | SprintMinimumPower, SprintPowerDecreasePerSecond, SprintPowerIncreasePerSecond |
 | SoldierSprintSettingsData (GameSharedResources) | 2 | 2 | `objects/soldiers` | Fov, FovInDelay, FovInTime, FovOutDelay, FovOutTime, InterruptingActions, RecoverTime, ThrottleInputRequired |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: CharacterSprintData 2, SoldierSprintSettingsData 2 (soldiers and Vietnam soldiers)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Collision, sound and the ragdoll
 
 ### SOLD-COL-1: The head and bone collision, fake springs, the soldier's sounds
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Hits are tested against a head sphere per pose (`SoldierHeadCollisionData`: `HeadRadius`, `PoseStates`) and bone
 collision volumes (`SoldierBoneCollisionData`, and for animated stand-ins `FakeAnimatedSoldierCollisionData`); the
@@ -152,12 +158,14 @@ SOLD-RAG-1.
 | FakeSpringData (Physics) | 106 | 29 | `objects/soldiers`, `objects/vehicles`, `objects/weapons` | Acceleration, ChildFakePhysics, Damping, Direction, EndDampening, GravityModifier, Length, Mass, MaxSpeed, MinSpeed, ProgressiveExponent, StartDampening, StartSpeed |
 | SoldierSoundData (GameSharedResources) | 3 | 3 | `objects/soldiers` | BreathSound, BulletImpactSound, BulletImpactsOnLocalSoldiersOnly, BulletImpactsPauseTime, ChangePoseSound, ClimbSound, ClothesSound, DeathSound, FootStepAnimTrigPositions3P, FreeFallingSound, HealingFinishedSound, HealingSound, JumpSound, ParachuteActiveSound, SprintRecoverySound, SprintSound, SprintTimeForRecovery, SwimSound, TimeBetweenTriggers, VegetationCollisionPauseTime, VegetationCollisionSound, VegetationCollisionVelocityThreshold, WeaponDeploySound, WeaponZoomSound |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SOLD-RAG-1: Ragdoll settings
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `SoldierEntityData.RagdollSettings` names a `SoldierRagdollSettingsData` (one, shared) and the animated soldiers an
 `AnimatedSoldierRagdollSettingsData`; both point at the one ragdoll (ANIM-RAG-1, HAVOK-RAG-1). The bots' animation
@@ -169,14 +177,16 @@ states are an `AIStateAnimationData` per family (no members set: a marker the AI
 | AnimatedSoldierRagdollSettingsData (GameSharedResources) | 1 | 1 | `objects/soldiers` | InstantRagdollImpulseThreshold, InstantRagdollSpeedThreshold, Ragdoll, RagdollMaterial |
 | AIStateAnimationData (GameSharedResources) | 2 | 2 | `objects/soldiers` |  |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Cameras and view recoil
 
 ### SOLD-CAM-1: The first-person camera and its springs
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A hand-held weapon's first-person camera (`FirstPersonCameraData`, 4: one per weapon family's camera partition under
 `Objects/Weapons/Handheld/Common/`) moves and rotates the view with the soldier's movement and turning, separately
@@ -192,25 +202,29 @@ weapons'), separate from the weapon's own recoil (WPN-SWAY). The soldier's straf
 | WeaponLagSpringEffectData (GameSharedResources) | 8 | 4 | `objects/weapons` | JumpForceZoomModifier, JumpForces, LandForceZoomModifier, LandForces, OffsetSprings, PoseDownForces, PoseUpForces, RotationSprings |
 | CameraRecoilData (GameSharedResources) | 82 | 82 | `objects/weapons`, `objects/vehicles` | SpringConstant, SpringDamping, SpringMinThresholdAngle |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SOLD-FOV-1: The field of view: a level default, an infantry multiplier, the sprint and zoom changes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The view's field of view is the level's `LevelData.DefaultFOV` scaled for infantry by `InfantryFOVMultiplier`, then
 changed by sprint (SOLD-SPR-1's `Fov`), by a weapon's zoom (ANIM-ZOOM-2's specialisations) and by a vehicle camera's
 alternate view (`AlternateCameraViewData.FieldOfView`, SOLD-CAM-2). The user's own FOV is `settings.ini`'s
 `[Graphics] Fov` (SET-INI-1). How the engine combines them is not traced.
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: LevelData members DefaultFOV and InfantryFOVMultiplier; SoldierSprintSettingsData member Fov; AlternateCameraViewData member FieldOfView]
 [exe: BFBC2Game.exe strings DefaultFOV, InfantryFOVMultiplier, FovModifier, ForceFov, RenderFov, ZoomRenderFov, FovInDelay, FovOutDelay, FovOutTime]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### SOLD-CAM-2: Vehicle and turret cameras: chase, static, alternate views
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A vehicle seat's or a stationary weapon's view is a `ChaseCameraData` (third person: distance, angle, collision pill,
 fades, target offset; 294 instances) or a `StaticCameraData` (a mounted view with yaw / pitch limits and curves, input
@@ -224,14 +238,16 @@ a seat's second view (a gunner's optics: field of view, mesh, fades; 72). The UA
 | StaticCameraData (GameSharedResources) | 161 | 89 | `objects/vehicles`, `objects/weapons`, `levels/` | AccumulateInput, AverageFilterFrames, CriticalHudFx, DownCurve, DownPitchAngle, FadeDuringJump, FadeTime, FadeWaitTime, Hud, HudFx, ImpactHudFxInfo, ImpulseSettings, LeftCurve, LeftYawAngle, LoosePartPhysicsArray, MirrorCurve, OcclusionRayOffset, PitchInputAction, PitchSensitivityNonZoomed, PitchSensitivityZoomed, PreFadeTime, ResetAccumulatedInputOnViewChange, RightCurve, RightYawAngle, ShadowViewDistance, SoundOcclusion, SoundShakeFactor, StayFadedWhileStreaming, UpCurve, UpPitchAngle, YawInputAction, YawSensitivityNonZoomed, YawSensitivityZoomed |
 | AlternateCameraViewData (GameSharedResources) | 72 | 52 | `objects/vehicles`, `objects/weapons` | BlackDuration, FadeInDuration, FadeOutDuration, FadeToBlack, FieldOfView, FovTransitionTime, Hud, InputSuppression, Mesh, MeshOffset, ToggleViewChange |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. Aim assistance and switching
 
 ### SOLD-AIM-1: Auto-aim, the halo aimer and the aiming constraints
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Aim assistance is two layers: `SoldierAutoAimData` (per pose) and the `HaloAimerData` stick aimer (7: snap, sticky and
 "suck" zones, input polynomials, yaw / pitch speeds, its zoomed multipliers), the pad's aim assist that OPFOR's
@@ -246,8 +262,10 @@ from the menus (SET-GS-1).
 | SoldierAimingConstraintsData (GameSharedResources) | 1 | 1 | `objects/soldiers` | SwimmingConstraints |
 | WeaponSwitchingData (GameSharedResources) | 1 | 1 | `objects/soldiers` | SwitchMap, SwitchToGadgetCooldownTime |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. Spotting
 

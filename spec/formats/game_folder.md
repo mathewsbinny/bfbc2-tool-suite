@@ -9,7 +9,7 @@ OPFOR's changed files are recognised by their `.opfor-orig` backups, which hold 
 
 ### GFILE-KIND-1: Sixteen kinds of file
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's game folder holds 1,317 files of 16 kinds (`spec/probes/census.py`'s FILE_KINDS):
 
@@ -36,15 +36,17 @@ the executable or `binkw32.dll`); `Support` is EA's help pages, the EULA, the un
 Windows Game Explorer resource (`GDFBinary.dll`, `GL.ini`). The game tier re-measures the kinds and fails on a new
 one (`census` checks); the quick tier fails when a kind has neither a rule nor an out-of-scope entry.
 
-[test: core/tests/test_spec_probes.py::census]
-[test: spec/probes/census.py::check]
+[test: retired: core/tests/test_spec_probes.py::census]
+[test: retired: spec/probes/census.py::check]
 [data: spec/probes/census.py --measure on the game copy, 2026-11-23 (spec/census.json): the kinds and counts above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Files with a format here
 
 ### GFILE-AHM-1: The aerial height map: a 28-byte header and 16-bit heights
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A level whose `LevelData.HasFlyingAI` is set gets `Output/win32/levels/<level>/AerialHeightmap.res` beside its
 NavKit data: the flying AI's height and line-of-sight grid (the executable's `AerialHeightmap::getGroundHeight`,
@@ -64,13 +66,15 @@ partitions keep 4 / 1 or 2 / 4 and no file). No RES header; little-endian:
 The loader 0x59A140 builds `<level folder>/AerialHeightmap.res` and opens it through the file system's open call; it
 runs from 0x5AF6D3 only when a flag of its owner (+0x3AD) is set (inferred: `HasFlyingAI`).
 
-[test: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::resources]
 [data: spec/probes/resources.py, 2026-11-23: 1 file, cell 8.0, 512 x 512, origin (-2,048, -2,048), 28 + 2 x 512 x 512 = 524,316 bytes; DICE's 74 LevelData: HasFlyingAI true only in SP_006 (cell size 8, quality 1)]
 [exe: BFBC2Game.exe 0x59A140: push "/AerialHeightmap.res" (0x1419CB8), concatenate (0x45AEC0), open through [0x154C444] vtable +0x80; caller 0x5AF6D3 behind `cmp byte [edi+0x3AD], 0`; strings AerialHeightmapCellSize 0x1460EE0, AerialHeightmapQuality 0x1460EF8]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### GFILE-DBM-1: `database.dbmanifest` is DICE's editor database manifest
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The game root's `database.dbmanifest` (1,868 bytes, XML, UTF-8) is byte for byte the `<non-resource>` entry of the
 same name in both `build_overlay` bundles (RES-NAME-2). It describes DICE's content database, not the game's data:
@@ -80,9 +84,11 @@ source tree), seven `Domain` elements, an `Import`, a `TypeMap` of six `Type`s, 
 0x4A8810, kept at +0xA0); whether that object reads the content is not traced. The suite copies the file and never
 writes it.
 
-[test: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::resources]
 [data: spec/probes/resources.py, 2026-11-23: root element Database; the root file equal to build_overlay's entry in 2 of 2 bundles]
 [exe: BFBC2Game.exe "database.dbmanifest" 0x14100BC, pushed at 0x4BA015 for 0x4A8810]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GFILE-DFE-1: `dfe` is 1,000 opaque bytes no game file names
 
@@ -94,13 +100,13 @@ bytes allow: encrypted or random), dated with DICE's files. No file of the game 
 inferred to belong to EA's distribution (the download / activation client that installed the copy). The suite leaves
 it alone.
 
-[test: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::resources]
 [data: spec/probes/resources.py, 2026-11-23: 1,000 bytes, entropy above 7.5 bits per byte; no `dfe` name in BFBC2Game.exe, binkw32.dll, winui.dll or the Support executables (round SPG4 search)]
 [inferred: a 1,000-byte random-looking file in the root that the game never opens is a distribution client's token or key]
 
 ### GFILE-INST-1: `InstallationData.xml` and `UpdateHistory.log` are the patcher's record
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `InstallationData.xml` holds one `InstallationData` element with `CurrentVersion` (795745: the build of
 `BFBC2Game.exe`, NET-VER-1's `ROMEPC795745`), `PatcherVersion`, `EulaVersion`, `PbEulaVersion` (PunkBuster's EULA),
@@ -109,18 +115,22 @@ Status: **verified** · Variants: PC
 executable: they are written and read by EA's patcher (not in the game folder), so the game's own version check is
 the network one (NET-VER-1 - 3). A tool that reports the installed version reads `CurrentVersion`.
 
-[test: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::resources]
 [data: spec/probes/resources.py, 2026-11-23: InstallationData's six elements, CurrentVersion 795745; UpdateHistory one patch line 515195 -> 795745; neither name in BFBC2Game.exe]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GFILE-LOGO-1: `dialoglogo128x128.jpg` is a 128 x 128 JPEG nothing in the folder names
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A 128 x 128 baseline JPEG (21,369 bytes) in the root. The executable does not name it (inferred: the EA patcher's or
 launcher's dialog logo, like GFILE-INST-1's files).
 
-[test: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::resources]
 [data: spec/probes/resources.py, 2026-11-23: JPEG 128 x 128; "dialoglogo" not in BFBC2Game.exe]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

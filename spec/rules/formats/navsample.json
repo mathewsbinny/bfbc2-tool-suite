@@ -4,11 +4,11 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/tools/navsample.py:36"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/tools/navsample.py:84-88"
     },
     {
@@ -24,7 +24,7 @@
      "ref": "rust/bc2-navbuild/src/navsample.rs::version_3_written_and_read"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_f3_native.py::area_navsample"
     },
     {
@@ -40,7 +40,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-auto-navkit/tools/navsample.py:71-76"
     },
     {
@@ -65,7 +65,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:383-394"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:383-394"
     }
    ],
    "file": "spec/formats/navsample.md",
@@ -96,7 +96,7 @@
      "ref": "rust/bc2-navbuild/src/navsample.rs::version_3_written_and_read"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_f3_native.py::area_navsample"
     }
    ],
@@ -197,7 +197,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:168-184"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:168-184"
     }
    ],
    "file": "spec/formats/navsample.md",

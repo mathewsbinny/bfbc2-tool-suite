@@ -91,10 +91,8 @@ jobs:
         run: ./target/release/bc2tools.exe tasks --check
 
       - name: The specification's rule index and citations (bc2tools spec --check)
-        # round TOOLS-RS1; private: citations are skipped here (the private repository is never on CI).
-        # Not yet a gate: the spec still cites about 1,400 files deleted with the suite's Python (PX2-PX7),
-        # task SPEC-CITES1; remove continue-on-error when that task lands.
-        continue-on-error: true
+        # round TOOLS-RS1, a gate since SPEC-CITES1; private:, bfo:, opfor: and xenolith: citations are skipped here
+        # (those checkouts are not on CI)
         run: ./target/release/bc2tools.exe spec --check
 
   mit-only:

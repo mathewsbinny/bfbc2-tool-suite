@@ -24,16 +24,16 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:38"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:213-217"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::reads_meshes_and_boxes"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::reads_meshes_and_boxes"
     },
     {
      "kind": "data",
@@ -57,11 +57,11 @@
      "ref": "rust/bc2-convert/src/havok.rs:745-794"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::part_materials"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_havok.py::main"
     },
     {
@@ -71,7 +71,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-WRAP-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Layout",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -82,11 +82,11 @@
      "ref": "rust/bc2-convert/src/havok.rs:745-794"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_havok.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_console_f2a_native.py::wrapper_x"
     },
     {
@@ -96,7 +96,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-WRAP-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Xbox 360 -> PC wrapper",
    "variants": "Xbox 360"
   },
@@ -111,11 +111,11 @@
      "ref": "rust/bc2-convert/src/havokport.rs:1015-1034"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::part_materials"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::material_slots"
     },
     {
@@ -125,7 +125,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-RUN-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Part run, index form",
    "variants": "PC, BF1943"
   },
@@ -182,11 +182,11 @@
      "ref": "rust/bc2-convert/src/havokport.rs:1037-1060"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::part_materials"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::material_slots"
     },
     {
@@ -226,7 +226,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:218-230"
     },
     {
@@ -235,7 +235,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::classes_are_read"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::classes_are_read"
     },
     {
      "kind": "data",
@@ -251,12 +251,12 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:231-256"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::refusals_and_damage"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::refusals_and_damage"
     },
     {
      "kind": "data",
@@ -272,12 +272,12 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:261-284"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::reads_meshes_and_boxes"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::reads_meshes_and_boxes"
     },
     {
      "kind": "test",
@@ -301,7 +301,7 @@
      "ref": "rust/bc2-convert/src/havokport.rs:276-286"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::compare"
     },
     {
@@ -311,7 +311,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-PF-4",
-   "status": "verified",
+   "status": "implemented",
    "title": "Class names section",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -343,21 +343,21 @@
      "ref": "rust/bc2-convert/src/hkclasses.rs:120-190"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_havok_classes_native.py::build_pe"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_havok.py::main"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:44-56"
+     "ref": "docs/formats/console_convert.md:44-56"
     }
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-CLS-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Class layouts come from the executable",
    "variants": "PC"
   },
@@ -392,7 +392,7 @@
      "ref": "rust/bc2-convert/src/havok_tests.rs::a_byte_converted_as_two_widths_is_refused"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_havok.py::main"
     },
     {
@@ -409,23 +409,23 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/havok.rs:472-535"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::reads_meshes_and_boxes"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::reads_meshes_and_boxes"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::subparts_with_indices_out_of_range_are_skipped"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::subparts_with_indices_out_of_range_are_skipped"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/havok.rs::index_groups_must_be_whole"
+     "ref": "xenolith:middleware/havok/src/packfile.rs::index_groups_must_be_whole"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_geometry_native.py::main"
     }
    ],
@@ -441,11 +441,11 @@
      "ref": "rust/bc2-convert/src/havokport.rs:663-719"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::havok_model_group"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::model_group_w"
     },
     {
@@ -459,7 +459,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-AABBW-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Model-group w lanes",
    "variants": "PC"
   },
@@ -482,7 +482,7 @@
      "ref": "rust/bc2-convert/src/havokport.rs:513-536"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::compare"
     },
     {
@@ -492,7 +492,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-V461-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "The 4.6.1 packfile",
    "variants": "BF1943"
   },
@@ -520,13 +520,13 @@
      "ref": "rust/bc2-convert/src/mopp.rs:202-218"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::mopp_vm"
     }
    ],
    "file": "spec/formats/havok.md",
    "id": "MOPP-SPACE-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Quantized space",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -545,7 +545,7 @@
      "ref": "rust/bc2-convert/src/mopp.rs::errors_and_refusals"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_converter_units.py::mopp_vm"
     },
     {
@@ -566,7 +566,7 @@
      "ref": "rust/bc2-convert/src/mopp.rs:231-262"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_havokport.py::mopp_check"
     },
     {
@@ -587,7 +587,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -597,7 +597,7 @@
    ],
    "file": "spec/formats/havok.md",
    "id": "HAVOK-RAG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The ragdoll is a bare 5.5.0 packfile",
    "variants": "PC"
   }

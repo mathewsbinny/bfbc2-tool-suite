@@ -17,7 +17,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/reader.rs::huge_counts_are_errors"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/reader.rs::huge_counts_are_errors"
     },
     {
      "kind": "test",
@@ -33,50 +33,50 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/xml.rs:54"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/xml.rs:54"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/batch.rs:31"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/batch.rs:31"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbx_native.py::run_corpus"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbx_native.py::built_files"
     }
    ],
    "file": "spec/transforms/dbx.md",
    "id": "XDBX-RD-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "The XML is the reference reader's"
   },
   {
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/writer.rs:268"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/writer.rs:268"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/writer.rs::round_trip_keeps_the_tree"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/writer.rs::round_trip_keeps_the_tree"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/writer.rs::refuses_unwritable_elements"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/writer.rs::refuses_unwritable_elements"
     },
     {
      "kind": "test",
      "ref": "rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbx_write_native.py::edge_trees"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbx_write_native.py::random_trees"
     },
     {
@@ -93,18 +93,18 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/edit.rs:942"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/edit.rs:944"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/edit.rs::unchanged_files_come_back"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/edit.rs::unchanged_files_come_back"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/edit.rs::edits_and_clones"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/edit.rs::edits_and_clones"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbx_write_native.py::check_dbxedit"
     }
    ],
@@ -124,11 +124,11 @@
      "ref": "rust/bc2-formats/tests/dbxedit_robustness.rs::any_text_imports_or_fails"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::game"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::quick"
     }
    ],
@@ -144,53 +144,53 @@
      "ref": "rust/bc2-tools/src/dbxedit.rs:91-109"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::quick"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::golden_edits"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::game"
     }
    ],
    "file": "spec/transforms/dbx.md",
    "id": "XDBX-CMD-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "In process, DbxEdit.exe's answers"
   },
   {
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/editor.rs:121-130"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/editor.rs:121-130"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/editor.rs:151-183"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/editor.rs:151-183"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/editor.rs:251-271"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/editor.rs:251-271"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/editor.rs:418-433"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/editor.rs:418-433"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::quick"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_dbxedit.py::battery"
     }
    ],
    "file": "spec/transforms/dbx.md",
    "id": "XDBX-CMD-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "What each edit does"
   },
   {
@@ -201,11 +201,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/atomic.rs::a_lasting_lock_is_returned"
+     "ref": "xenolith:platform/xenolith-ledger/src/atomic.rs::a_lasting_lock_is_returned"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/atomic.rs::other_errors_are_not_retried"
+     "ref": "xenolith:platform/xenolith-ledger/src/atomic.rs::other_errors_are_not_retried"
     }
    ],
    "file": "spec/transforms/dbx.md",

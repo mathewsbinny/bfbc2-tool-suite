@@ -16,36 +16,48 @@ code is the retired Python generator, recorded before deletion (`tests/navbuild_
 
 ### XNAV-BLD-1: Deterministic, and the retired generator's bytes
 
-Status: **verified**
+Status: **inferred**
 
 A build with the build clock fixed is a function of its inputs: the grid walks, walkability rules, areas, tracing,
 route graphs and whole sector stages give the answers the retired Python generator gave (recorded as SHA-1 per
 answer on seeded random levels), and whole builds of recorded levels give the recorded path data's SHA-1; a changed
 input is reported as such, not as a regression.
 
-[test: bfbc2-auto-navkit/tests/test_navbuild_native.py::quick] [test: bfbc2-auto-navkit/tests/test_navbuild_native.py::game]
-[test: bfbc2-auto-navkit/tests/test_navbuild_native.py::e3h]
+[test: retired: bfbc2-auto-navkit/tests/test_navbuild_native.py::quick] [test: retired: bfbc2-auto-navkit/tests/test_navbuild_native.py::game]
+[test: retired: bfbc2-auto-navkit/tests/test_navbuild_native.py::e3h]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XNAV-BLD-2: The output reads back exactly and is structurally DICE's
 
-Status: **verified**
+Status: **inferred**
 
 Every file NavKit writes parses and writes back to the same bytes (the path-data writer and the runtime-mesh writer
 are byte-exact, KYM-REC-1), in DICE's layout order (KYM-ORD-1); the Rust and the reference reader and writer agree
 on every path data file of the game copy, its kept originals and 1,500 damaged copies.
 
-[code: bfbc2-auto-navkit/navkit.py:886-888] [test: bfbc2-auto-navkit/tests/test_pathdata_native.py::main] [test: bfbc2-auto-navkit/tests/test_apply.py::main]
+[code: retired: bfbc2-auto-navkit/navkit.py:886-888] [test: retired: bfbc2-auto-navkit/tests/test_pathdata_native.py::main] [test: retired: bfbc2-auto-navkit/tests/test_apply.py::main]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XNAV-BLD-3: Builds may only get closer to DICE's
 
-Status: **implemented**
+Status: **inferred**
 
 `navregress` rebuilds a fixed set of levels with the current code and compares each with a saved reference run on
 the parity measures against DICE's own path data (coverage of the AI's order positions, the main network, pairwise
 routes, structure); it exits 1 when a measure got worse beyond its tolerance or a level failed to build.
 
-[code: bfbc2-auto-navkit/tools/navregress.py:191-206] [code: bfbc2-auto-navkit/tools/navregress.py:268-270]
-[doc: bfbc2-auto-navkit/README.md:81]
+[code: retired: bfbc2-auto-navkit/tools/navregress.py:191-206] [code: retired: bfbc2-auto-navkit/tools/navregress.py:268-270]
+[doc: retired: bfbc2-auto-navkit/README.md:81]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XNAV-BLD-4: Walkability decides in the sample run's own precision, with no iteration order
 
@@ -66,7 +78,7 @@ vertices contain nothing).
 [code: rust/bc2-navbuild/src/walk.rs:105] [code: rust/bc2-navbuild/src/walk.rs:674]
 [test: rust/bc2-navbuild/src/walk_tests.rs::polygon_crossings_as_matplotlib]
 [test: rust/bc2-navbuild/src/walk_tests.rs::python_modulo_and_rounding]
-[test: bfbc2-auto-navkit/tests/test_navedits.py::matplotlib_agreement]
+[test: retired: bfbc2-auto-navkit/tests/test_navedits.py::matplotlib_agreement]
 [data: the 15 regression levels' 30 walkability stages give the retired Python's run, kept flags, gradients and stair flags bit for bit, and the same path data (rust/parity_nk4_walk.py, round NK4)]
 
 ### XNAV-BLD-5: The terrain under a sampling hole (a switch, off)
@@ -114,14 +126,14 @@ beside the old exact-match measures (0.05 m: `nodes_same`, `edges_same`, `costs`
 when they change, never failing (the test harness's parity directions, `testharness/runs.py` and `harness/runs.rs`,
 take the same lists).
 
-[code: bfbc2-auto-navkit/tools/navdiff.py:288-353] [code: rust/bc2-navbuild/src/measures.rs:454-555]
-[test: bfbc2-auto-navkit/tests/test_navtools_native.py::quick]
+[code: retired: bfbc2-auto-navkit/tools/navdiff.py:288-353] [code: rust/bc2-navbuild/src/measures.rs:454-555]
+[test: retired: bfbc2-auto-navkit/tests/test_navtools_native.py::quick]
 
 ## 2. Apply
 
 ### XNAV-APP-1: Region edits need a NavKit base; DICE's base takes graph edits only
 
-Status: **verified**
+Status: **inferred**
 
 `navkit apply` refuses without a side file, with a side file that does not load, with walkability (region) edits on
 a DICE base, and with a DICE base on a level without DICE path data. On a NavKit base the walkability edits go into
@@ -129,23 +141,31 @@ the build; links and route edges go into the result's route graph afterwards (ea
 its reason); on a DICE base a copy of DICE's file takes the graph edits, for this PC only. Traversal annotations go
 to `<level>.traversal.json` beside it, never into the route graph.
 
-[code: bfbc2-auto-navkit/navkit.py:836-897] [test: bfbc2-auto-navkit/tests/test_navkit_offline.py::main] [test: bfbc2-auto-navkit/tests/test_navedits.py::main]
+[code: retired: bfbc2-auto-navkit/navkit.py:836-897] [test: retired: bfbc2-auto-navkit/tests/test_navkit_offline.py::main] [test: retired: bfbc2-auto-navkit/tests/test_navedits.py::main]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XNAV-APP-2: What the edits guarantee
 
-Status: **verified**
+Status: **inferred**
 
 With no edits, apply gives the regression build's sector meshes and route graphs (only build times differ); an
 unwalkable region leaves no walkable ground inside it; an unseed removes its island; a walkable region loses no
 walkable ground inside it; the result reads back exactly or apply fails ("not usable").
 
-[code: bfbc2-auto-navkit/navkit.py:884-888] [test: bfbc2-auto-navkit/tests/test_apply.py::main]
+[code: retired: bfbc2-auto-navkit/navkit.py:884-888] [test: retired: bfbc2-auto-navkit/tests/test_apply.py::main]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Install and restore
 
 ### XNAV-INS-1: Install keeps the file it replaces once, in the install ledger, and writes whole
 
-Status: **verified**
+Status: **implemented**
 
 Install refuses while the game runs (or while `tasklist` does not answer in 30 s) or before a build. It is one
 journalled commit of the owner `navkit:<lv>` in the game copy's install ledger (XINST-GL-1): the file there before
@@ -155,12 +175,14 @@ flushed and moved over it. Traversal annotations are installed in the same commi
 (its SHA-1); stale ones nobody installed are removed. NavKit's markers from before the ledger (`.opfor-orig`,
 `.opfor-new`) are adopted into it first; another tool's are refused in words.
 
-[code: bfbc2-auto-navkit/navkit.py:836-883] [code: rust/bc2-cli/src/navkit/driver.rs:153-226]
-[test: bfbc2-auto-navkit/tests/test_navkit_offline.py::main] [test: core/tests/test_gameledger.py::cross]
+[code: retired: bfbc2-auto-navkit/navkit.py:836-883] [code: rust/bc2-cli/src/navkit/driver.rs:153-226]
+[test: retired: bfbc2-auto-navkit/tests/test_navkit_offline.py::main] [test: retired: core/tests/test_gameledger.py::cross]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XNAV-INS-2: Restore gives the level the path data from before NavKit back
 
-Status: **verified**
+Status: **implemented**
 
 Restore takes `navkit:<lv>` out of the ledger: the file from before NavKit is written back, or, for a level that had
 none, the installed file removed; when another tool installed over NavKit since, NavKit's layer is taken out from
@@ -168,8 +190,10 @@ under it (that tool's file stays, and its revert now gives back what was there b
 traversal annotations go with it. With nothing installed it says so and changes nothing; it refuses while the game
 runs.
 
-[code: bfbc2-auto-navkit/navkit.py:886-922] [code: rust/bc2-cli/src/navkit/driver.rs:228-281]
-[test: bfbc2-auto-navkit/tests/test_navkit_offline.py::main] [test: core/tests/test_gameledger.py::cross]
+[code: retired: bfbc2-auto-navkit/navkit.py:886-922] [code: rust/bc2-cli/src/navkit/driver.rs:228-281]
+[test: retired: bfbc2-auto-navkit/tests/test_navkit_offline.py::main] [test: retired: core/tests/test_gameledger.py::cross]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XNAV-INS-3: DICE's original is the bottom of the ledger's stack
 
@@ -180,9 +204,9 @@ by its sha256); a file an install put where there was none is reported as instal
 no ledger owner holds is answered by the markers of before the ledger (the earliest backup). The three readers (the
 NavKit driver, its Rust twin, the map editor) answer alike.
 
-[code: bfbc2-auto-navkit/navkit.py:77-108] [code: rust/bc2-navbuild/src/inputs.rs:168-234]
+[code: retired: bfbc2-auto-navkit/navkit.py:77-108] [code: rust/bc2-navbuild/src/inputs.rs:168-234]
 [code: rust/bc2-editor/src/navdata.rs:871-886]
-[test: core/tests/test_gameledger.py::python_twin] [test: rust/bc2-gamefs/src/ledger_tests.rs::ds1_sequence_keeps_dices_file]
+[test: retired: core/tests/test_gameledger.py::python_twin] [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::ds1_sequence_keeps_dices_file]
 
 ## 4. OPFOR's optional features (round NAV-FEAT)
 

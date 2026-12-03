@@ -789,7 +789,7 @@ bases): BOT-GS-8. A bot module can find every one of these objects by its vtable
 
 [exe: BFBC2Game.exe constructors 0x66E880 (vtables 0x66E8C1 - 0x66E8D4; channels 0x11 / 0x10 subscribed at 0x66E8F1 / 0x66E903), 0x67A4B0 (vtables 0x67A4F9 - 0x67A513; channels 0x16 / 0x10), 0x66E190 (0x68FB90 x 4: 0x87ADD7E8, 0xBB06A967, 0x7F3E7106, 0xD0488C09), 0x6740D0 (+0x84 = data +0x80; listener 0x67D680: death (0x10, 0x11) of the other team by its team -> 0x67D620(1), revive (0x10, 0x21) -> 0x67D620(-1), clamped to 0 .. +0x84); name functions 0x66A250 / 0x6695D0 / 0x669AF0 at 0x0141FEF8 / 0x0142042C / 0x0141FDC4 (slot 2 of 0x0141FEF0, 0x01420424, 0x0141FDBC), "SvKillCounter" at slot 2 of 0x0141FCB0; 0x67A030 writes 0x01420320 and +0x58 0x014202E8; 0xFFE580 (0x8BA423E4 -> +0x7C, 0xF90216B1 -> +0x80); field descriptors KillCounterEntityData `MaxKillCount` +0x80, `TeamId` +0x84, MissionObjectiveEntityData `ObjectiveType` +0xF0]
 [data: spec/probes/modes.py, 2026-11-22: the hashes are `OnShowObjective`, `OnSuccess`, `Success`, `ShowObjective`, `Enable`, `Disable` (each found in the function named); DICE's mission objectives' connections: in `ShowObjective` 200, `Success` 97, `Disable` 19, `Enable` 1, out `OnShowObjective` 53, `OnSuccess` 74; kill counters out `OnMaxKillCount` 300]
-[test: core/tests/test_spec_probes.py::modes]
+[test: retired: core/tests/test_spec_probes.py::modes]
 
 ### BOT-GS-5: Bots in a capture point's area count like humans
 
@@ -850,7 +850,7 @@ without a player costs nothing.
 
 [exe: BFBC2Game.exe constructor 0x66E880 (+0x98 = 1.0 from 0x14D94F0; channels 0x11 / 0x10); init (data +0x94 -> +0x94 and +0x80 at 0x66E907 - 0x66E920); reset 0x66EA50; handler 0x684050 (message (0x10, 0x11): msg +0x20 +0xA8 against data +0xA0 -> 0x681AD0(1.0) at 0x68413A; (0x10, 0x21) -> 0x681A70(+0x80 + 1.0, 0x14D94D8); (0x11, 0x17) sender +0x7C, (0x11, 0x18) sender +0x94 -> 0x711CD0 into +0x84); update 0x686830 (+0x84 = 0x675170(team) once, then 0x684150, 0x684320); bleed 0x684150 (0x6751D0, 0x675270, 0x675330, 0x6753B0, 0x680620; constants 0.01 at 0x1409E40, 1.0 at 0x14D94D8, 60.0 at 0x1412C48); 0x681AD0, 0x681A70, 0x6805B0 (hash 0xDE2783FB), 0x6752D0, 0x67E3F0 (hash 0x59CE0E1A); field descriptors TicketCounterEntityData 0x1C255D0 - 0x1C256A8]
 [data: spec/probes/modes.py, 2026-11-22: DICE's ticket counters' connections: out `OnTeamWins` 125, `OnReachTicketPercentage` 129, no inputs; `OnReachZero` (0xDE2783FB) is no event name of DICE's PC level bundles, named from the game copy's other graphs (GAME-TKT-3)]
-[test: core/tests/test_spec_probes.py::modes]
+[test: retired: core/tests/test_spec_probes.py::modes]
 
 ### BOT-GS-7: A soldier's death and a revive are server messages on channel 0x10
 
@@ -911,7 +911,7 @@ life** like a human's. DICE's data: 30 attacker and 30 defender counters, attack
 
 [exe: BFBC2Game.exe constructor 0x67A4B0 (+0x84 / +0x98 = data +0xD8, +0x9C = data +0x94, +0xA4 = data +0x90; channels 0x16 / 0x10 at 0x67A539 / 0x67A54B); handler 0x689320 (victim msg +0x20, killer +0x24, team data +0xD4, attacker flag data +0xDC; 0x689200, 0x67D740, 0x67D890, 0x669690; channel 0x16: msg +0x28 / +0x30); event slot 6 0x6897D0 (`Winner` 0xBE6EE0AC, 0x27BECF7C, `IncreaseReinforce` 0x2CFC2C6C, `DestructBase` 0x324B3FE6 with message 0x46 and 0x6696B0, `DecreaseLife` 0xC14750A1, 0xE5A091E9); 0x689200 (`OnTeamLoss` 0x59D3259A, `OnFightHarder` 0x2CE6F2B8, message (0x11, 0x20)); 0x67D740 (data +0x98, the table through 0x13AA630 / 0x13AA650); field descriptors LifeCounterEntityData 0x1C25390 - 0x1C25498]
 [data: spec/probes/modes.py, 2026-11-22: DICE's life counters' connections: in `DestructBase` 87, `IncreaseReinforce` 78, `Winner` 60, out `OnTeamLoss` 457, `OnFightHarder` 61; 30 counters with `Attacker` true (`StartingLifeCount` 20 - 100) and 30 without (`BaseCount` 2 - 5); `DecreaseLife` is no event name of DICE's PC level bundles (named from the game copy's other graphs)]
-[test: core/tests/test_spec_probes.py::modes]
+[test: retired: core/tests/test_spec_probes.py::modes]
 
 ### BOT-GS-9: An M-COM's arming is a game interaction entity
 

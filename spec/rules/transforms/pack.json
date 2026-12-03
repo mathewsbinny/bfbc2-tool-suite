@@ -20,11 +20,11 @@
      "ref": "rust/bc2-tools/src/unpack.rs::unusual_bundles_as_fbrbtool_unpacks_them"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrbtool.py::damaged"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_unpack_native.py::check_built"
     }
    ],
@@ -40,11 +40,11 @@
      "ref": "rust/bc2-tools/src/fbrbtool.rs:801-917"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_unpack_native.py::run_bundles"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_unpack_native.py::check_built"
     },
     {
@@ -54,33 +54,33 @@
    ],
    "file": "spec/transforms/pack.md",
    "id": "XPACK-UNP-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "Output: FbrbTool's files and manifest"
   },
   {
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:788-804"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:788-804"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:825-859"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:825-859"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::safe_names"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::safe_names"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::files_that_change_size"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::files_that_change_size"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::too_large"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::too_large"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::check_built"
     }
    ],
@@ -93,11 +93,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:575-599"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:575-599"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::size2_rules"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::size2_rules"
     }
    ],
    "file": "spec/transforms/pack.md",
@@ -109,31 +109,31 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:899-926"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:899-926"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/zlib.rs:924-932"
+     "ref": "xenolith:engines/frostbite-core/src/zlib.rs:924-932"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::check_built"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::check_zlib"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/zlib.rs::known_outputs"
+     "ref": "xenolith:engines/frostbite-core/src/zlib.rs::known_outputs"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/zlib.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-core/src/zlib.rs::round_trips"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::padded_layouts"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::padded_layouts"
     }
    ],
    "file": "spec/transforms/pack.md",
@@ -148,23 +148,23 @@
      "ref": "rust/bc2-gamefs/src/bundles.rs:1190-1210"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/atomic.rs:227-229"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/atomic.rs::a_moments_lock_is_waited_out"
+     "ref": "xenolith:platform/xenolith-ledger/src/atomic.rs::a_moments_lock_is_waited_out"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/atomic.rs::a_real_file_is_replaced"
+     "ref": "xenolith:platform/xenolith-ledger/src/atomic.rs::a_real_file_is_replaced"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::streamed_files_as_from_memory"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::streamed_files_as_from_memory"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::check_built"
     }
    ],
@@ -180,13 +180,13 @@
      "ref": "rust/bc2-gamefs/src/bundles.rs:1212-1215"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::check_built"
     }
    ],
    "file": "spec/transforms/pack.md",
    "id": "XPACK-PCK-5",
-   "status": "verified",
+   "status": "implemented",
    "title": "Packing many keeps order and isolates failures"
   },
   {
@@ -200,11 +200,11 @@
      "ref": "rust/bc2-formats/tests/writers.rs::packed_entries_come_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::run_bundles"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb.py::roundtrip"
     }
    ],
@@ -216,11 +216,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::run_bundles"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::same_but_gzip_headers"
     },
     {

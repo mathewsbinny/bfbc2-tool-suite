@@ -17,7 +17,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::event_graph"
     },
     {
@@ -27,14 +27,14 @@
    ],
    "file": "spec/engine/scripting.md",
    "id": "SCR-EVT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's event graphs use 77 classes and 186 event names",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::event_graph"
     },
     {
@@ -44,14 +44,14 @@
    ],
    "file": "spec/engine/scripting.md",
    "id": "SCR-EVT-2",
-   "status": "verified",
+   "status": "observed",
    "title": "180 entity data classes exist; DICE's graphs use 73 of them",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::event_graph"
     },
     {
@@ -65,14 +65,14 @@
    ],
    "file": "spec/engine/scripting.md",
    "id": "SCR-EVT-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The 107 classes DICE's graphs do not use: which make an entity, and the events they take",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::event_graph"
     },
     {
@@ -86,14 +86,14 @@
    ],
    "file": "spec/engine/scripting.md",
    "id": "SCR-CMD-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Entities that set a setting or run a command; the debug menu in DICE's data",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::event_graph"
     },
     {
@@ -107,7 +107,7 @@
    ],
    "file": "spec/engine/scripting.md",
    "id": "SCR-CMD-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The game setting entity inverts the look axis; the console command entity does nothing",
    "variants": "PC"
   },
@@ -127,7 +127,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -141,7 +141,7 @@
    ],
    "file": "spec/engine/scripting.md",
    "id": "SCR-DEV-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The debug document server is never made",
    "variants": "PC"
   },

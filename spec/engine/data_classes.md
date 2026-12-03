@@ -12,7 +12,7 @@ system moves the classes into its own file's rules with their semantics.
 
 ### DATA-FX-1: The emitter update processors
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 After FX-PROC-1's spawn processors an emitter's chain holds its update processors, one class per property the
 processor animates over the particle's life (each with FX-PROC-2's `ProcessorType`, `Enable`, `Pre` / `Post`
@@ -45,14 +45,16 @@ and `EffectComponentData` (68: an effect with start and stop triggers). The run-
 | SpawnableEffectComponentData (GameSharedResources) | 239 | 40 | `objects/vietnam`, `objects/buildings`, `objects/objects` | Effects, LinkToHealthState, SpawnProbabilityFactor |
 | EffectComponentData (GameSharedResources) | 68 | 43 | `objects/vehicles`, `objects/buildings` | Effect, StartTrigger, StopTrigger |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Animation
 
 ### DATA-ANIM-1: Tree parameters, expressions and specific trees
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An animation tree's inputs are typed parameters - `FloatParameter` (6,833, most in the cutscenes' generated trees),
 `BoolParameter`, `IntParameter`, `Vec3Parameter`, `Mat4Parameter` (each a data index and an initial value) - and
@@ -78,12 +80,14 @@ replacement animations, result trees, blend times and priority, compiled to an `
 | StrafePreprocessorData (Animation) | 1 | 1 | `characters/animtree` | FrontParameter, LeftBackAngle, LeftFrontAngle, MovementAngleParameter, RightBackAngle, RightFrontAngle |
 | SpecificAnimTreeData (Animation) | 310 | 310 | `objects/weapons`, `objects/vehicles`, `characters/animtree` | AnimTree, BlendInTime, BlendOutTime, Priority, ReplacmentAnimations, ResultAnimTrees, Skeleton |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### DATA-ANIM-2: Influence maps, aim bones and the AI's animations
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Which bones an animation layer drives is an influence map (`InfluenceMapData`, 54, under
 `Characters/InfluenceMaps` and `Animations/Settings/ExportMaps`: per-bone weights `InfluenceMapBoneData`, 8,559,
@@ -100,14 +104,16 @@ mostly weapons' third-person trees: AIM-HDR-1's aim animations). `AI/Animations`
 | AnimationData (GameSharedResources) | 31 | 1 | `ai/animations.dbx` | Animation, Duration, EndAngle, EndState, Fire, Index, Movement, NodeName, ObstacleDistance, ObstacleHeight, Readiness, StartState |
 | AnimationMovementAsset (GameSharedResources) | 1 | 1 | `ai/animations.dbx` | Animations |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Vehicles
 
 ### DATA-VEH-1: Vehicle physics components beyond the chassis
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 VEH-PHYS-1's chassis is completed by: wheels (`WheelConfigData`, 66), anti-roll bars (`AntiRollBar`), stabilisers
 (`StabilizerData`, 64), motion damping (`MotionDampingData`, 39), aerodynamics (`AeroDynamicPhysicsData`, 30; wings
@@ -136,12 +142,14 @@ VEH-PHYS-1's chassis is completed by: wheels (`WheelConfigData`, 66), anti-roll 
 | NetworkableLoosePartPhysicsData (GameSharedResources) | 185 | 31 | `objects/vehicles` | FakePhysics, Networked |
 | BangerSpawnImpulseParams (GameSharedResources) | 44 | 33 | `objects/vehicles`, `objects/objects`, `terrains/bc1_oasis` | MaxHorizontalAngle, MaxStrength, MaxVerticalAngle, MinHorizontalAngle, MinStrength, MinVerticalAngle, WaterStrengthModifier |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### DATA-VEH-2: Vehicle components: effects, weapons routing, remote entries
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A vehicle's other components: `WorldInteractionComponentData` (41: `MiddlegrowthSpeedThreshold`, inferred: the speed above which it pushes middle-growth aside),
 `VehicleWaterEffectData` (22), `WeaponEffectsData` (21) and `LockingWeaponEffectsData` (24: a weapon's spotting /
@@ -159,14 +167,16 @@ the vehicle, VEH-SEAT-1's entry with a remote dummy).
 | SkinnedMeshComponentData (GameSharedResources) | 17 | 11 | `objects/vehicles` | BoneFakePhysics, Mesh, Skeleton |
 | RemoteEntryComponentData (GameSharedResources) | 2 | 2 | `objects/vehicles`, `objects/weapons` | AIData, AnimationOffset, AnimationParametersFromEntry, Dummy, EnterImpulse, EntryClass, EntryOrderNumber, EntryRadius, HasDeathAnimation, HudData, InputConceptDefinition, InputMapping, IsAllowedToExitInAir, IsShielded, LockSoldierAimingToEntry, PoseConstraints, RagdollCollideWithVehicles, ShowSoldierGearInEntry, ShowSoldierInEntry, ShowSoldierWeaponInEntry, SoldierOffset, VOTypes |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. Weapons and gadgets
 
 ### DATA-WPN-1: Gadgets, thrown objects and the weapon effects that hold the spot cones
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The deployables are projectile entities of their own: `AmmoBoxEntityData` and `MedicBagEntityData` (2 each:
 resupply / healer, health, attach sound), `MotionSensorEntityData` (5: shown on the minimap) and
@@ -192,14 +202,16 @@ strike values.
 | BinocularsWeaponEffectsData (GameSharedResources) | 2 | 2 | `objects/weapons` | ActiveSpotConeAngle, CanSpotAndOrder, FOV, FocusConeAngle, MaxDistance, OrderConeAngle |
 | PowerToolWeaponEffectsData (GameSharedResources) | 2 | 2 | `objects/weapons` | ActiveSpotConeAngle, CanSpotAndOrder, DamageSound, FocusConeAngle, OrderConeAngle, RepairCompletedSound, RepairMaterial, RepairSound |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. The AI's constants
 
 ### DATA-AI-1: `AI/Settings`' constants, vehicle types and the path data's sector offsets
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `AI/Settings` holds one partition of tuning constants: look (eye targeter offsets, look-around angles), turret, tank
 and car control, search and destroy, position evaluation (front line search), environment (banger distance) and
@@ -223,14 +235,16 @@ sector count, and each campaign level's `Precomputed/<infantry|vehicle>/SectorOf
 | PathfindingZoneSettings (GameSharedResources) | 1 | 1 | `ai/pathfinding` | GraphAccuracy, NbSectors, Pitch |
 | PathdataSectorOffsets (GameSharedResources) | 25 | 25 | `levels/<level>` | XOffset, ZOffset |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 6. Matchmaking
 
 ### DATA-MM-1: The match maker's parameters
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Awards/MatchMakerParams` holds the `MatchMakerAsset`: ELO parameters, the maps (`MatchMakingMap`, 20), playlists
 (4: maps, rounds per map, a rule), sessions (6: type, filters, string and integer preferences, the player pool's
@@ -247,14 +261,16 @@ thresholds and time-out, server listing limits), filters and preferences. It is 
 | MatchMakingStringPreference (GameSharedResources) | 8 | 1 | `awards/matchmakerparams.dbx` | DefaultValues, Fit, FitThresholds, HideOnRuleVisible, Labels, Match, MatchingOption, Rule, SkipIfDefault, Variant, VotingMethod, Weight |
 | MatchMakingIntegerPreference (GameSharedResources) | 2 | 1 | `awards/matchmakerparams.dbx` | DefaultValue, FitThresholds, HideOnRuleVisible, Match, MatchingOption, Rule, Scale, SkipIfDefault, Weight |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 7. Destruction, vegetation, decals, meshes
 
 ### DATA-DSTR-1: Edge models, tree health, decal templates, the mesh asset's build settings
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A destructible building's broken edges are edge models: `Objects/Edge_Models/`' `EdgeModelMeshData` (26: a mesh and
 settings) placed along the building by its `EdgeModelGenerationSettings` (22: orientation volumes, a volume map) and
@@ -274,14 +290,16 @@ and the PS3's edge and soot switches.
 | DecalTemplateData (Decal) | 16 | 16 | `decals/metal`, `decals/concrete`, `decals/scorchmark` | IsStatic, RandomRotation, RandomSize, Rotation, ShaderAssets, Size, TimeToLive |
 | MeshAsset (Render) | 1 | 1 | `levels/` | CompressPositionsEnable, CulledOcclusionTextureShaders, ExcludeZOnlyMaterials, GenerateOcclusionTexture, HighPriorityOccluderMesh, IrradianceVolumeEnable, KeepZOnlyVertexElements, LodCount, LodSettings, ManualDrawOrderEnable, OccluderMeshEnable, OccluderMeshNode, OcclusionContrast, OcclusionFallOff, OcclusionMaxDistance, OcclusionTexture, OcclusionTextureQuality, OcclusionTextureResolution, Ps3EdgeEnable, Ps3EdgeScoreErrorWorkaroundEnable, Ps3SootEdgeEnable, Ps3SootEdgeScoreErrorWorkaroundEnable, RadiosityAlbedoTexture, RadiosityMesh, RootNode, ShaderSets, SourceFile, StreamInstancingEnable, StreamingEnable, SurfaceShaders, TangentSpaceBasisEnable, ZOnlyMesh |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 8. The level
 
 ### DATA-LVL-1: Transform modifiers, award entities, the level list query, the empty input mapping
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Objects that sway or spin without physics carry visual transform modifiers (`PingPongRotationVisualTransformModifierData`,
 303, most in Vietnam's levels; `RotationVisualTransformModifierData`, 13; `LinearMovementVisualTransformModifierData`,
@@ -299,5 +317,7 @@ INP-DATA-2's mapping classes).
 | FileQueryData (GameSharedResources) | 1 | 1 | `levellistquery.dbx` | IncludeDirectories, IncludeFiles, Path, Recursive, Results |
 | InputActionMappingData (GameSharedResources) | 1 | 1 | `input/inputmappings` |  |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

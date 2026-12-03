@@ -262,7 +262,7 @@ During the AI's start Kynapse waits for each resource it asks for (0x010074E0); 
 sub-files under another level's name, LOAD-PART-5) is a hang there rather than a crash.
 
 [exe: BFBC2Game.exe Kynapse wait-ready 0x010074E0 (probe "AI: Kynapse wait-ready"; the crash reader's symbol table)]
-[doc: opfor:src/dll/probes.cpp:113] [doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:47]
+[doc: opfor:src/dll/probes.cpp:113] [doc: rust/bc2-cli/src/crash/symbols_795745.txt:47]
 
 ### AI-CRASH-3: An AI level needs the server's static-group physics
 
@@ -274,7 +274,7 @@ Linux dedicated server's level (R34) has them, and OPFOR's console Nelson Bay is
 `materials_linux`) and loads to state 3.
 
 [exe: BFBC2Game.exe static-model-group part set-up 0x8F4720 (physics-part lookup 0xA9E6A0)]
-[doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:269-273] [doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:30]
+[doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:269-273] [doc: rust/bc2-cli/src/crash/symbols_795745.txt:30]
 
 ### AI-CRASH-4: Unsorted path data crashes the game on exit (0x401090)
 
@@ -288,7 +288,7 @@ the original path data).
 
 [exe: BFBC2Game.exe purecall handler 0x401090 from 0x01046AB3 (Kynapse release 0x01046AA0, from 0x010A248A in the container destructor 0x010A2450), at exit after a NavKit play test, 2026-10-19]
 [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:450-461] [doc: opfor:src/dll/probes.cpp:118-119]
-[doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:48]
+[doc: rust/bc2-cli/src/crash/symbols_795745.txt:48]
 
 ## Open questions
 

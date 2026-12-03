@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-HDR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A 20-byte header and three blocks",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -35,14 +35,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-PTR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Pointers are absolute in the compiler's image",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -56,14 +56,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-BLK-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Block A is a node table and typed nodes",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -77,14 +77,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-BLK-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Block B is flat data behind one pointer",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -98,14 +98,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-BLK-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Block C is a table of 0x60-byte records",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -119,14 +119,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-NODE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The 26 node types are the executable's NodeInfo classes",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -136,14 +136,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-BLK-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Blocks B and C hold one entry per animation node",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -157,14 +157,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-NODE-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Every node starts with a 0x20-byte header",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -182,14 +182,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-NODE-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The animation node's fields",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -203,14 +203,14 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-NODE-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Each type's fields; child nodes are u16 indices",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -231,7 +231,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -249,7 +249,7 @@
    ],
    "file": "spec/formats/animtree.md",
    "id": "ATREE-BLK-6",
-   "status": "verified",
+   "status": "observed",
    "title": "A block C record is the animation node's five property curves",
    "variants": "PC"
   }

@@ -24,7 +24,7 @@ The byte order is the one in which the first word reads 10. The table's length i
 where the words that follow parse as a string table; a reader that cannot tell looks for the string table's first
 string, the 6-byte `<file>`, behind its u16 length.
 
-Evidence: [code: rust/bc2-formats/src/granny.rs:316-346] [test: rust/bc2-formats/src/granny.rs::refuses_what_is_not_granny] [test: bfbc2-anim-tools/tests/test_granny_native.py::quick] [doc: bfbc2-anim-tools/granny.py:30-34]
+Evidence: [code: retired: rust/bc2-formats/src/granny.rs:316-346] [test: xenolith:middleware/granny/src/format.rs::refuses_what_is_not_granny] [test: retired: bfbc2-anim-tools/tests/test_granny_native.py::quick] [doc: retired: bfbc2-anim-tools/granny.py:30-34]
 
 ### GRANNY-WRAP-2: The per-bone table
 
@@ -41,7 +41,7 @@ The words between the version and the string table, by resource kind:
 Bone indices are in the skeleton's order. A port onto another skeleton must renumber them by bone name, each list
 sorted by the new index.
 
-Evidence: [code: rust/bc2-formats/src/granny.rs:776-821] [code: rust/bc2-formats/src/granny.rs:823] [test: rust/bc2-formats/src/granny.rs::tables] [test: bfbc2-anim-tools/tests/test_granny_native.py::quick]
+Evidence: [code: retired: rust/bc2-formats/src/granny.rs:776-821] [code: retired: rust/bc2-formats/src/granny.rs:823] [test: xenolith:middleware/granny/src/format.rs::tables] [test: retired: bfbc2-anim-tools/tests/test_granny_native.py::quick]
 
 ### GRANNY-WRAP-3: Names are string-table indices
 
@@ -51,7 +51,7 @@ DICE stores every name in the Granny data - member names of type definitions and
 wrapper's string table, not a pointer. An index past the table reads as no string. New strings an edit needs are
 appended to the table.
 
-Evidence: [code: rust/bc2-formats/src/granny.rs:337-346] [code: rust/bc2-convert/src/granny_edit.rs:1] [doc: bfbc2-anim-tools/granny.py:35-36]
+Evidence: [code: retired: rust/bc2-formats/src/granny.rs:337-346] [code: rust/bc2-convert/src/granny_edit.rs:1] [doc: retired: bfbc2-anim-tools/granny.py:35-36]
 
 ### GRANNY-FILE-1: The Granny 2 file
 
@@ -71,7 +71,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 A relocation is 12 bytes: offset in its section, target section, target offset. The CRC covers the file from 32 +
 the section table offset; a writer recomputes it.
 
-Evidence: [code: rust/bc2-formats/src/granny.rs:38-45] [code: rust/bc2-formats/src/granny.rs:347-381] [test: rust/bc2-formats/src/granny.rs::refuses_what_is_not_granny] [test: bfbc2-anim-tools/tests/test_granny.py::crc_ok] [doc: bfbc2-anim-tools/granny.py:30-34]
+Evidence: [code: retired: rust/bc2-formats/src/granny.rs:38-45] [code: retired: rust/bc2-formats/src/granny.rs:347-381] [test: xenolith:middleware/granny/src/format.rs::refuses_what_is_not_granny] [test: retired: bfbc2-anim-tools/tests/test_granny.py::crc_ok] [doc: retired: bfbc2-anim-tools/granny.py:30-34]
 
 ### GRANNY-TYPE-1: Member types
 
@@ -83,11 +83,11 @@ references (8), 5 variant reference (type, pointer: 8), 7 reference to variant a
 (68: flags, position 3, orientation 4, scale / shear 9 floats), 10 real32 (4), 11 - 14 8-bit (1), 15 - 18 16-bit (2),
 19 - 20 32-bit integers (4), 21 real16 (2), 22 empty reference (4).
 
-Evidence: [code: rust/bc2-formats/src/granny.rs:89-106] [test: rust/bc2-formats/src/granny.rs::halves] [test: bfbc2-anim-tools/tests/test_granny_native.py::game] [doc: bfbc2-anim-tools/granny.py:34-38]
+Evidence: [code: retired: rust/bc2-formats/src/granny.rs:89-106] [test: xenolith:middleware/granny/src/format.rs::halves] [test: retired: bfbc2-anim-tools/tests/test_granny_native.py::game] [doc: retired: bfbc2-anim-tools/granny.py:34-38]
 
 ### GRANNY-CURVE-1: Animation curves
 
-Status: **implemented** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 A track group's transform tracks hold orientation, position and scale-shear curves, each a variant whose type name
 gives its encoding: identity, constant (3 or 4 floats), float knots and controls, quantized knots and controls (value =
@@ -96,7 +96,11 @@ knot for three components, and quaternions with 3 stored components of 15 or 7 b
 and its sign in the top bits; scales and offsets from a 16-entry table chosen by a u16 selector). The suite evaluates
 curves at their knots.
 
-Evidence: [code: bfbc2-anim-tools/granny.py:401-458] [code: bfbc2-anim-tools/granny.py:601] [test: bfbc2-anim-tools/tests/test_granny.py::tracks] [doc: bfbc2-anim-tools/granny.py:46-53]
+Evidence: [code: retired: bfbc2-anim-tools/granny.py:401-458] [code: retired: bfbc2-anim-tools/granny.py:601] [test: retired: bfbc2-anim-tools/tests/test_granny.py::tracks] [doc: retired: bfbc2-anim-tools/granny.py:46-53]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GRANNY-CONV-1: Xbox 360 -> PC
 
@@ -107,17 +111,19 @@ table optionally renumbered onto another skeleton), the Granny header, section t
 lists as u32, each section's 32-bit part as u32 and its 16-bit part as u16, then every object of the mixed-marshalling
 list member by member by its type (8-bit members as they are); the CRC recomputed.
 
-Evidence: [code: rust/bc2-convert/src/granny.rs:103-196] [test: rust/bc2-convert/src/granny.rs::minimal_resource] [test: rust/bc2-convert/src/granny.rs::swaps_like_python_slices] [test: bfbc2-anim-tools/tests/test_granny.py::big_endian] [data: all 2,654 resources of BFBC2's Xbox 360 mp_common / sp_common with a same-size PC twin: the table, strings and every object value match the PC file, Granny's unused padding members aside (doc)] [doc: bfbc2-anim-tools/granny.py:22-27]
+Evidence: [code: rust/bc2-convert/src/granny.rs:103-196] [test: rust/bc2-convert/src/granny.rs::minimal_resource] [test: rust/bc2-convert/src/granny.rs::swaps_like_python_slices] [test: retired: bfbc2-anim-tools/tests/test_granny.py::big_endian] [data: all 2,654 resources of BFBC2's Xbox 360 mp_common / sp_common with a same-size PC twin: the table, strings and every object value match the PC file, Granny's unused padding members aside (doc)] [doc: retired: bfbc2-anim-tools/granny.py:22-27]
 
 ### GRANNY-EDIT-1: Adding tracks to a PC animation
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 New objects are appended to the sections, so no pointer or marshalling entry moves; the track group gets a new,
 name-ordered transform-track array; curve objects and type definitions the file lacks are copied from a donor PC
 animation (their strings into the string table); the sections are laid out again and the CRC recomputed.
 
-Evidence: [code: rust/bc2-convert/src/granny_edit.rs:1] [test: bfbc2-anim-tools/tests/test_granny.py::add_tracks] [doc: bfbc2-anim-tools/granny.py:40-44]
+Evidence: [code: rust/bc2-convert/src/granny_edit.rs:1] [test: retired: bfbc2-anim-tools/tests/test_granny.py::add_tracks] [doc: retired: bfbc2-anim-tools/granny.py:40-44]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GRANNY-EDIT-2: Writing values in place
 
@@ -133,7 +139,7 @@ finding a place outside the section, and read later trees from per-section copie
 another would not share; no DICE file has overlapping sections, so the trees are the same on all of them. A
 resource whose object tree does not read (damaged) is a GrannyError saying why.
 
-Evidence: [code: rust/bc2-py/src/granny.rs:159] [code: rust/bc2-formats/src/granny.rs:399] [test: rust/bc2-formats/src/granny.rs::member_offsets_and_another_copy] [test: bfbc2-anim-tools/tests/test_granny_native.py::writes] [test: bfbc2-anim-tools/tests/test_granny_f2a_native.py::edits]
+Evidence: [code: retired: rust/bc2-py/src/granny.rs:159] [code: retired: rust/bc2-formats/src/granny.rs:399] [test: xenolith:middleware/granny/src/format.rs::member_offsets_and_another_copy] [test: retired: bfbc2-anim-tools/tests/test_granny_native.py::writes] [test: retired: bfbc2-anim-tools/tests/test_granny_f2a_native.py::edits]
 
 ## Open questions
 

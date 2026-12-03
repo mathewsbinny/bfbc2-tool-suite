@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-ENT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Entity`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -31,14 +31,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-AI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Aidll`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -48,14 +48,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-GAME-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Game`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -65,14 +65,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-SCENE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Scene` and `World`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -82,14 +82,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-PHYS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Physics`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -99,14 +99,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-ANIM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Animation`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -116,14 +116,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-AUDIO-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Audio`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -133,14 +133,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-REND-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Render`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -150,14 +150,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-WREND-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`WorldRender`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -167,14 +167,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-EMIT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Emitter` and `EmitterRender`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -184,14 +184,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-DECAL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Decal`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -201,14 +201,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-TERR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Terrain` and `TerrainRender`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -218,14 +218,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-OVG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Overgrowth` and `OvergrowthRender`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -235,14 +235,14 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-WEATH-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Weather`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -252,7 +252,7 @@
    ],
    "file": "spec/engine/typeinfo/modules.md",
    "id": "RTTI-UI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`UI`",
    "variants": "PC"
   }

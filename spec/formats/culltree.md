@@ -23,15 +23,17 @@ a console exclusive tree installed whole on the PC crashed the traversal at load
 
 ### CULL-LVL-1: A level's two trees
 
-Status: **verified**
+Status: **observed**
 
 `LevelData` refers to two cull-tree partitions: `ExclusiveStaticCullTree` (`levels/<level>/staticculltree_exclusive`)
 and `ClientStaticCullTree` (`levels/<level>/staticculltree_client`). A third field, `ClientTreeStaticCullTree`, is null
 in every stock level. Each partition holds one `World.StaticCullTreeData` instance.
 
-[test: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22: DICE's 74 level partitions name both trees, each a partition of the level's own bundle holding one World.StaticCullTreeData (148); ClientTreeStaticCullTree null on 74]
+[test: retired: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22: DICE's 74 level partitions name both trees, each a partition of the level's own bundle holding one World.StaticCullTreeData (148); ClientTreeStaticCullTree null on 74]
 [data: 37 of 37 stock levels have both partitions and a null ClientTreeStaticCullTree]
-[doc: bfbc2-culltree/README.md:61-66]
+[doc: retired: bfbc2-culltree/README.md:61-66]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-FLD-1: Fields
 
@@ -50,9 +52,9 @@ A node is 16 bytes at run time (the offsets are the type's field table in `BFBC2
 big-endian (`dbx.md`).
 
 [code: rust/bc2-levelwrite/src/culltree.rs:164-201] [code: rust/bc2-levelwrite/src/culltree.rs:454-490]
-[test: bfbc2-culltree/tests/test_culltree.py::main] [test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree]
+[test: retired: bfbc2-culltree/tests/test_culltree.py::main] [test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree]
 [exe: the type's field table: Right +0, Max +4, SphereKeyX..W +8..+0xE]
-[doc: bfbc2-culltree/README.md:68-74]
+[doc: retired: bfbc2-culltree/README.md:68-74]
 
 ## 2. The node array
 
@@ -66,38 +68,44 @@ right child at *i* + `Right`, with `Right` = 1 + the size of the left subtree (s
 nodes: no loop, no node reached twice, none left over.
 
 [code: rust/bc2-levelwrite/src/culltree.rs:205-260] [code: rust/bc2-levelwrite/src/culltool.rs:2300-2309]
-[test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree] [test: bfbc2-culltree/tests/test_culltree.py::main]
+[test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree] [test: retired: bfbc2-culltree/tests/test_culltree.py::main]
 [data: 37 of 37 stock tree pairs]
 
 ### CULL-NODE-2: Leaf numbering
 
-Status: **verified**
+Status: **implemented**
 
 The leaf indices run 1 .. L, each exactly once, and the used nodes number 2 x L - 1 (every internal node has two
 children).
 
 [code: rust/bc2-levelwrite/src/culltool.rs:837-873]
-[test: bfbc2-culltree/tests/test_culltree.py::main] [data: 37 of 37 stock tree pairs]
+[test: retired: bfbc2-culltree/tests/test_culltree.py::main] [data: 37 of 37 stock tree pairs]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-NODE-3: Spare nodes
 
-Status: **verified**
+Status: **implemented**
 
 After the used nodes come **256 all-zero nodes** (`Right` 0, `Max` 0, keys 0). A reader finds the used nodes by
 dropping trailing all-zero nodes; a writer appends 256 again.
 
 [code: rust/bc2-levelwrite/src/culltree.rs:30] [code: rust/bc2-levelwrite/src/culltree.rs:196-201] [code: rust/bc2-levelwrite/src/culltree.rs:462]
-[test: bfbc2-culltree/tests/test_culltree.py::main] [data: 256 spare nodes in every stock tree]
+[test: retired: bfbc2-culltree/tests/test_culltree.py::main] [data: 256 spare nodes in every stock tree]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-NODE-4: Max
 
-Status: **verified**
+Status: **implemented**
 
 A leaf's `Max` is its object's unquantized bounding radius (a float, the same for every instance of a blueprint); an
 internal node's `Max` is the largest `Max` of its subtree, which equals the larger of its two children's.
 
-[code: rust/bc2-levelwrite/src/culltool.rs:2196-2213] [test: bfbc2-culltree/tests/test_culltree.py::main]
+[code: rust/bc2-levelwrite/src/culltool.rs:2196-2213] [test: retired: bfbc2-culltree/tests/test_culltree.py::main]
 [data: 263,653 internal nodes of the stock trees, no exception]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-NODE-5: Depth
 
@@ -120,33 +128,37 @@ step 6.25 cm), radius = `SphereKeyW` / 4 m (step 25 cm). The game decodes them w
 so the decoded sphere contains the sphere it encodes (and whatever it must contain); a centre outside +-2048 m or a
 radius over 8191.75 m cannot be stored.
 
-[code: rust/bc2-levelwrite/src/culltree.rs:63-103] [code: bfbc2-culltree/culltreelib.py:258-276]
-[test: rust/bc2-levelwrite/src/culltree.rs::keys_round_trip_and_contain] [test: bfbc2-culltree/tests/test_culltree.py::main]
+[code: rust/bc2-levelwrite/src/culltree.rs:63-103] [code: retired: bfbc2-culltree/culltreelib.py:258-276]
+[test: rust/bc2-levelwrite/src/culltree.rs::keys_round_trip_and_contain] [test: retired: bfbc2-culltree/tests/test_culltree.py::main]
 [exe: divisors 16.0 at 0x1416D28 and 4.0 at 0x14D943C in the traversal]
 
 ### CULL-SPH-2: Leaf spheres
 
-Status: **verified**
+Status: **observed**
 
 A leaf's sphere is the bounding sphere of its object's whole model in world space (models built away from their origin
 have spheres far from the object's position). Its quantized radius is always larger than `Max`: `W >= 4 x Max + 0.5`.
 
-[test: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22: 516,718 of 516,718 leaves of DICE's 148 trees with W >= 4 x Max + 0.5; above 1.5 m W - ceil(4 x Max) = 0 on 84,356, 1 on 314,876]
+[test: retired: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22: 516,718 of 516,718 leaves of DICE's 148 trees with W >= 4 x Max + 0.5; above 1.5 m W - ceil(4 x Max) = 0 on 84,356, 1 on 314,876]
 [data: 123,585 of 123,585 stock leaves satisfy W >= 4 x Max + 0.5; W - ceil(4 x Max) is 0 or 1 above 1.5 m]
 [data: Linux MP_008, 2,782 leaves: centre in the object's space within 0.14 m of the blueprint's median, 99 % within 0.105 m]
-[doc: bfbc2-culltree/README.md:102-113]
+[doc: retired: bfbc2-culltree/README.md:102-113]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-SPH-3: Internal spheres
 
-Status: **verified**
+Status: **observed**
 
 An internal node's sphere bounds its children's **unquantized** spheres; decoded, it does not always contain the
 children's decoded spheres in DICE's trees (38 % of child spheres stick out, median 0.08 m, at most 1.1 m). The suite
 always writes internal spheres that contain the decoded spheres below them.
 
-[test: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22: 395,342 of 1,033,140 child spheres (38 %) stick out of their parent's decoded sphere, at most 1.10 m]
+[test: retired: core/tests/test_spec_probes.py::level_partitions] [data: spec/probes/level.py, round SPV1 2026-11-22: 395,342 of 1,033,140 child spheres (38 %) stick out of their parent's decoded sphere, at most 1.10 m]
 [data: stock trees: 38 % of child spheres stick out of their parent's decoded sphere, at most 1.1 m]
-[doc: bfbc2-culltree/README.md:114-116]
+[doc: retired: bfbc2-culltree/README.md:114-116]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-TRV-1: Traversal
 
@@ -160,7 +172,7 @@ registered, skipped) and a 16-bit value at +8 that must lie in a range the query
 every ancestor below the root passes its test, and a leaf with no object registered on it is harmless.
 
 [exe: 0x0056C4E0, with 0x0056BE40, 0x0056C820 and 0x00593700 reading the tree the same way]
-[doc: bfbc2-culltree/README.md:118-125]
+[doc: retired: bfbc2-culltree/README.md:118-125]
 
 ## 4. Slots
 
@@ -172,11 +184,11 @@ The client tree has `EnumOffset` 0 and one leaf per member of the world's model 
 tree): each member's `SpawnDatas[].Enumeration` is its leaf index.
 
 [data: MP_008: 5,726 members, leaves 1..5,726 each once; all 37 stock pairs]
-[doc: bfbc2-culltree/README.md:83-84]
+[doc: retired: bfbc2-culltree/README.md:83-84]
 
 ### CULL-SLOT-2: Exclusive tree and an object's slot
 
-Status: **verified**
+Status: **implemented**
 
 The exclusive tree holds the placed objects (`Entity.ReferenceObjectData`). Its `EnumOffset` is the client tree's leaf
 count. A placed object's `Enumeration` (a single 4-byte number) is `EnumOffset` + the index of its first leaf, so slots
@@ -185,9 +197,11 @@ pallets). An object owns the consecutive leaves from its slot: two leaves with t
 for some (distant scenery); the count belongs to the blueprint.
 
 [code: rust/bc2-levelwrite/src/culltool.rs:2353-2360] [code: rust/bc2-levelwrite/src/culltree.rs:442-447]
-[code: rust/bc2-formats/src/dbxedit/check.rs:66]
-[test: bfbc2-culltree/tests/test_culltree.py::main]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:66]
+[test: retired: bfbc2-culltree/tests/test_culltree.py::main]
 [data: stock trees: 57,308 instances with two leaves (the same sphere in 96 %), 8,337 with one; EnumOffset = client leaf count in 37 of 37 pairs]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CULL-SLOT-3: Slots are unique; slot 0 is a defect for static objects
 
@@ -197,7 +211,7 @@ Objects that share a slot are shown and hidden together. A static placed object 
 and treated as indestructible (it is in no cull tree), which is why objects added to a level need leaves.
 
 [data: Napisal's ONS_MP_008 port left 14 console-only objects at slot 0, fixed by culltree add (slots 8,611..8,637)]
-[doc: bfbc2-culltree/README.md:1-5] [doc: bfbc2-dbx-tools/FORMAT.md:173-177]
+[doc: retired: bfbc2-culltree/README.md:1-5] [doc: docs/formats/dbx.md:173-177]
 
 ## 5. Adding objects
 
@@ -220,9 +234,9 @@ The level partition changes only in the objects' `Enumeration` values. A deleted
 in the tree with nothing registered on them.
 
 [code: rust/bc2-levelwrite/src/culltree.rs:370-447] [code: rust/bc2-levelwrite/src/culltree.rs:543-597]
-[test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree] [test: bfbc2-culltree/tests/test_culltree.py::main]
-[test: bfbc2-culltree/tests/test_culltree_native.py::main]
-[doc: bfbc2-culltree/README.md:127-141]
+[test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree] [test: retired: bfbc2-culltree/tests/test_culltree.py::main]
+[test: retired: bfbc2-culltree/tests/test_culltree_native.py::main]
+[doc: retired: bfbc2-culltree/README.md:127-141]
 
 ### CULL-PLAT-1: Trees are per platform
 
@@ -233,7 +247,7 @@ traversal at load. PC levels keep PC trees; console objects are added to them (O
 MP_008 tree with its objects' slots).
 
 [data: one console exclusive tree installed on the PC crashed at load; the Onslaught ports run on PC / Linux-server trees]
-[doc: bfbc2-culltree/README.md:150-151]
+[doc: retired: bfbc2-culltree/README.md:150-151]
 
 ## 6. The DBX element stream as the cull tools read it
 
@@ -252,7 +266,7 @@ these rules: string indexes kept as stored and checked where they are read, ever
 kept; `bfbc2.exe culltree`'s model (`bc2_levelwrite::culltool`) reads and writes its trees and levels with it.
 
 [code: rust/bc2-formats/src/culltree.rs:166-236] [code: rust/bc2-formats/src/culltree.rs:332-386] [test: rust/bc2-formats/src/culltree.rs::reads_a_stream]
-[test: rust/bc2-formats/src/culltree.rs::edges] [test: rust/bc2-formats/src/culltree.rs::document_writes_back] [test: bfbc2-culltree/tests/test_culltree_native.py::main]
+[test: rust/bc2-formats/src/culltree.rs::edges] [test: rust/bc2-formats/src/culltree.rs::document_writes_back] [test: retired: bfbc2-culltree/tests/test_culltree_native.py::main]
 [data: 1,269 trees and level partitions of the game copy and OPFOR's work folders read the same by the Rust and the Python]
 
 ## Open questions

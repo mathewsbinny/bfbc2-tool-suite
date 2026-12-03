@@ -57,7 +57,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1030-1034"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1030-1034"
     }
    ],
    "file": "spec/model/bundles.md",
@@ -68,7 +68,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "core/bfbc2core/dbx.py:135-141"
     },
     {
@@ -84,7 +84,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::registries"
     },
     {
@@ -98,13 +98,13 @@
    ],
    "file": "spec/model/bundles.md",
    "id": "BNDL-KIND-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "A level's bundles"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::registries"
     },
     {
@@ -114,7 +114,7 @@
    ],
    "file": "spec/model/bundles.md",
    "id": "BNDL-LOC-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Dist and Package"
   },
   {
@@ -140,7 +140,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::registries"
     },
     {
@@ -149,27 +149,27 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1044-1045"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1044-1045"
     }
    ],
    "file": "spec/model/bundles.md",
    "id": "BNDL-LOC-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Registered bundles may be absent"
   },
   {
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:11-12"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:11-12"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:32-37"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:32-37"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::names_skip_markers_and_later_wins"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::names_skip_markers_and_later_wins"
     },
     {
      "kind": "data",
@@ -196,7 +196,7 @@
      "ref": "rust/bc2-editor/tests/g3.rs::stand_in_package_levels"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-fbrb-tool/README.md:33-35"
     },
     {
@@ -233,7 +233,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1062-1063"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1062-1063"
     },
     {
      "kind": "test",
@@ -296,7 +296,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "core/bfbc2core/level.py:146-161"
     },
     {
@@ -313,11 +313,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:61-71"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:61-71"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::names_skip_markers_and_later_wins"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::names_skip_markers_and_later_wins"
     }
    ],
    "file": "spec/model/bundles.md",

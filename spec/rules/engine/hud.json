@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-CFG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Two HUD configurations and the shared UI configuration",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -31,14 +31,14 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-MENU-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The menu configuration, movies, tips and the 3D menu scene",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -52,14 +52,14 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-MAP-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The minimap: the level's settings, the icon atlas and the zoom states",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -69,14 +69,14 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-MARK-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Map markers, tooltips, counters and objective cameras",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -86,14 +86,14 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-FX-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Camera screen effects: CRT views, scope filters, level screen effects",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -107,7 +107,7 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-SPEC-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The spectator is a level entity with camera indices per target kind",
    "variants": "PC"
   },
@@ -131,7 +131,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
@@ -145,7 +145,7 @@
    ],
    "file": "spec/engine/hud.md",
    "id": "HUD-KILL-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The kill cam is the level's spectate entities, gated by `Server.KillCam` and hardcore",
    "variants": "PC"
   }

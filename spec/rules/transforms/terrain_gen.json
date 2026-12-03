@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-REQ-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A level's terrain is eight kinds of data, most of them in the terrain bundle",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
@@ -35,7 +35,7 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-REQ-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "DICE's limits: 1 or 2 km squares of 1 m samples, centred on the origin, heights from 0",
    "variants": "PC"
   },
@@ -105,7 +105,7 @@
      "ref": "COLL-TERR-1, WATER-MESH-1, CULL-LVL-1, XCULL-RES-1; bfbc2-auto-navkit/tools/navsample_offline.py's `stage` command (round NK6)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-auto-navkit/tools/navsample_offline.py:19-21"
     }
    ],
@@ -131,11 +131,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/terrain_shape.py:48-63"
     },
     {
@@ -145,7 +145,7 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-BIOME-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A terrain's biome is its levels' vegetation set",
    "variants": "PC"
   },
@@ -321,11 +321,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/terrain_shape.py:107-138"
     },
     {
@@ -335,7 +335,7 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-SHAPE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Elevation: low basins and a long upper tail",
    "variants": "PC"
   },
@@ -343,7 +343,7 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::terrain_shapes"
+     "ref": "rust/bc2-terragen/tests/generated.rs::every_biome_lands_on_its_dice_medians"
     },
     {
      "kind": "data",
@@ -359,11 +359,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/terrain_shape.py:79-96"
     },
     {
@@ -373,7 +373,7 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-SHAPE-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The spectrum is steep and the same in every biome",
    "variants": "PC"
   },
@@ -393,11 +393,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/terrain_shape.py:286-344"
     },
     {
@@ -406,19 +406,19 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/placement/l1_distributions.md:42"
+     "ref": "docs/editor/placement/l1_distributions.md:42"
     }
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-PLAY-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Combat areas are 1 - 22 % of the terrain, roughly convex, near the middle",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_shapes"
     },
     {
@@ -428,7 +428,7 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-PLAY-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Conquest flags stand on flat ground at any height",
    "variants": "PC"
   },

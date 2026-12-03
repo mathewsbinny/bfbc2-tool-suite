@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-FX-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The emitter update processors",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -31,14 +31,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-ANIM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Tree parameters, expressions and specific trees",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -48,14 +48,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-ANIM-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Influence maps, aim bones and the AI's animations",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -65,14 +65,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-VEH-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Vehicle physics components beyond the chassis",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -82,14 +82,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-VEH-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Vehicle components: effects, weapons routing, remote entries",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -99,14 +99,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-WPN-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Gadgets, thrown objects and the weapon effects that hold the spot cones",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -116,14 +116,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-AI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`AI/Settings`' constants, vehicle types and the path data's sector offsets",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -133,14 +133,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-MM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The match maker's parameters",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -150,14 +150,14 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-DSTR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Edge models, tree health, decal templates, the mesh asset's build settings",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -167,7 +167,7 @@
    ],
    "file": "spec/engine/data_classes.md",
    "id": "DATA-LVL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Transform modifiers, award entities, the level list query, the empty input mapping",
    "variants": "PC"
   }

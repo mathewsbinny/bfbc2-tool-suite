@@ -24,8 +24,8 @@ Status: **verified** · Variants: Xbox 360
 
 A header shorter than 0x399 bytes is refused.
 
-[test: rust/bc2-formats/src/stfs.rs::reads_a_package] [test: rust/bc2-formats/src/stfs.rs::refusals] [test: bfbc2-console-readers/tests/test_console_readers.py::main] [code: rust/bc2-formats/src/stfs.rs:150-176]
-[doc: bfbc2-console-readers/stfs/stfs.py:7-16]
+[test: xenolith:platform/x360-containers/src/stfs.rs::reads_a_package] [test: xenolith:platform/x360-containers/src/stfs.rs::refusals] [test: retired: bfbc2-console-readers/tests/test_console_readers.py::main] [code: retired: rust/bc2-formats/src/stfs.rs:150-176]
+[doc: retired: bfbc2-console-readers/stfs/stfs.py:7-16]
 
 ### STFS-BLK-1: Data blocks and interleaved hash tables
 
@@ -38,7 +38,7 @@ copies of each table (each block of tables is doubled): the live copy of the top
 separation bit 0x02, that of a lower table by status bit 0x40 of its entry in the table above. A data block number
 maps to a file offset by adding the tables before it.
 
-[test: rust/bc2-formats/src/stfs.rs::reads_a_package] [test: bfbc2-console-readers/tests/test_console_readers_native.py::main] [code: rust/bc2-formats/src/stfs.rs:196-231] [code: rust/bc2-formats/src/stfs.rs:239-255]
+[test: xenolith:platform/x360-containers/src/stfs.rs::reads_a_package] [test: retired: bfbc2-console-readers/tests/test_console_readers_native.py::main] [code: retired: rust/bc2-formats/src/stfs.rs:196-231] [code: retired: rust/bc2-formats/src/stfs.rs:239-255]
 
 ### STFS-HASH-1: Hash entries chain fragmented files
 
@@ -47,7 +47,7 @@ Status: **verified** · Variants: Xbox 360
 A hash entry is 0x18 bytes: SHA-1 of the block (20 bytes), a status byte (bit 0x40: which copy of the table below is
 live), the next block (u24 BE) of the file. A file whose blocks are not consecutive is read by following the chain.
 
-[test: rust/bc2-formats/src/stfs.rs::reads_a_package] [code: rust/bc2-formats/src/stfs.rs:233-260] [code: rust/bc2-formats/src/stfs.rs:262-273]
+[test: xenolith:platform/x360-containers/src/stfs.rs::reads_a_package] [code: retired: rust/bc2-formats/src/stfs.rs:233-260] [code: retired: rust/bc2-formats/src/stfs.rs:262-273]
 
 ### STFS-FT-1: File table entries
 
@@ -68,8 +68,8 @@ is 0 ends it.
 A path is the names from the root down, joined by `/`.
 
 [data: the 3 BFBC2 Xbox 360 update packages (2,533 MB, every entry read) and the 4 built packages, plus 1,500 damaged ones, give the reference's entries and bytes (BENCHMARKS F0)]
-[test: rust/bc2-formats/src/stfs.rs::reads_a_package] [test: rust/bc2-formats/src/stfs.rs::names] [test: bfbc2-console-readers/tests/test_console_readers_native.py::main] [code: rust/bc2-formats/src/stfs.rs:275-310]
-[doc: bfbc2-console-readers/stfs/stfs.py:14-16]
+[test: xenolith:platform/x360-containers/src/stfs.rs::reads_a_package] [test: xenolith:platform/x360-containers/src/stfs.rs::names] [test: retired: bfbc2-console-readers/tests/test_console_readers_native.py::main] [code: retired: rust/bc2-formats/src/stfs.rs:275-310]
+[doc: retired: bfbc2-console-readers/stfs/stfs.py:14-16]
 
 ## Open questions
 

@@ -17,11 +17,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny.py::main"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-anim-tools/tests/test_granny.py:147-157"
     },
     {
@@ -29,30 +29,34 @@
      "ref": "DICE's bundles, 2026-11-22: ske01 147 bones (root grannyRootBone, 19 jntWpn_*, 28 FJ_*), skevehicle 4; 2 SkeletonAsset in characters/skeletons with the values listed"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/bf1943import.py:21-23"
     }
    ],
    "file": "spec/engine/animation.md",
    "id": "ANIM-SKEL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "One soldier skeleton, ske01, of 147 bones",
    "variants": "PC, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-anim-tools/granny.py:688-693"
     },
     {
      "kind": "doc",
      "ref": "bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:76-82"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/engine/animation.md",
    "id": "ANIM-SKEL-2",
-   "status": "implemented",
+   "status": "inferred",
    "title": "BF1943's animations port by bone name, with no retargeting",
    "variants": "BF1943"
   },
@@ -198,21 +202,25 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_bf1943import.py::undeploys"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/bf1943import.py:636-711"
     },
     {
      "kind": "doc",
      "ref": "bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:89-93"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/engine/animation.md",
    "id": "ANIM-UNDEP-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "DICE added 25 tracks to every third-person undeploy",
    "variants": "PC, BF1943"
   },

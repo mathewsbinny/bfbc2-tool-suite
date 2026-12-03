@@ -18,7 +18,7 @@ partitions). Counted 2026-11-22.
 
 ### TEDIT-SRC-1: The terrain partition is DICE's editor source; the game draws the baked resources
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A terrain's partition `Terrains/<T>/<T>.dbx` holds DICE's editor sources, not what the game draws: its paint layers
 are `TerrainFullDecal` instances whose masks are editor PNG files (`MaskTextures` items naming
@@ -29,9 +29,11 @@ partition no bundle holds. The game draws the baked resources of the terrain bun
 and the patch shaders of the level's databases. So an edit is written into the resources; the partition's decals may
 stay as DICE has them (OPFOR's Wake Island keeps BF1943's the same way).
 
-[test: core/tests/test_spec_probes.py::terrain_partitions]
+[test: retired: core/tests/test_spec_probes.py::terrain_partitions]
 [data: spec/probes/terrain.py, 2026-11-22: 30 terrain partitions: TerrainData 30, TerrainHeightfieldData 53, TerrainHeightfieldGridCellInfo 43, TerrainFullDecal 314 (MaskTextureType TmttStandard 194, TmttArea 69, TmttNone 51), TerrainGroupDecal 80, TerrainSplineDecal 416, TerrainQuadDecal 40; every decal material / spline reference in no bundle]
 [doc: opfor:src/tools/ww2/wake_install.py:390-398]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TEDIT-SRC-2: What an edit writes, and what the game makes itself
 
@@ -51,14 +53,16 @@ What the game does with a stale part is not known: no edited terrain has been lo
 
 ### TEDIT-HF-1: DICE's main blocks are 1,024 or 2,048 samples of 1 m, starting at height 0
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Every DICE main block is n = 1,024 (11) or 2,048 (19) samples per side at 1 m spacing, with min y = 0. A new terrain
 (E7) takes one of these sizes (formats/terrain.md: no other main size is known to load) and its heights from 0
 upwards.
 
-[test: core/tests/test_spec_probes.py::height_fields]
+[test: retired: core/tests/test_spec_probes.py::height_fields]
 [data: spec/probes/terrain.py, 2026-11-22: 30 main blocks: n 1,024 x 11, 2,048 x 19; grid spacing 1 m on 30; min y 0 on 30]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TEDIT-HF-2: The height range is per level; DICE's are 395 - 1,700 m
 
@@ -77,7 +81,7 @@ and envelope rebuilt over the whole block, a ring's blocks rescaled with it (TED
 single-ring terrains of `Dist\win32` a range of 1.5 times DICE's keeps every sample within 0.0038 - 0.0076 m (less than
 one stored unit of the new range) and reads back (XVAL-TERR-2).
 
-[test: core/tests/test_spec_probes.py::height_fields]
+[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks] [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_rings_stitched_after_a_sculpt]
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_rings_stitched_after_a_sculpt]
 [code: rust/bc2-levelwrite/src/terrainedit.rs:47-64]
 [data: spec/probes/terrain.py, 2026-11-22: per main block (terrain, n, range) as listed; TerrainHeightfieldData.SizeY counts as listed]
@@ -107,7 +111,7 @@ edit recomputes the tree's nodes and lowers the envelope's vertices over the edi
 vertex at or under every sample of the grid squares it is a corner of; nothing edited writes DICE's bytes. On MP_005
 and SP_01 a raised hill and a dug pit write blocks whose edited samples all lie over the envelope.
 
-[test: core/tests/test_spec_probes.py::height_field_tails]
+[test: rust/bc2-editor/tests/terrain_tools.rs::terrain_brushes_through_the_interface] [test: rust/bc2-levelwrite/tests/terrain_edits.rs::terrain_resources_written_from_strokes]
 [test: rust/bc2-formats/tests/terrain_corpus.rs::dice_terrains_round_trip]
 [test: rust/bc2-levelwrite/tests/terrain_edits.rs::terrain_resources_written_from_strokes]
 [code: rust/bc2-formats/src/terrain_codec.rs:1-40]
@@ -124,7 +128,7 @@ range (TEDIT-HF-2) needs no shader database change, and a donor level's patch sh
 range: Wake Island (1,000 m) draws with patch shaders cloned from Isla Inocentes (500 m).
 
 [inferred: RNDR-TERR-5; pcbuild.ENGINE_NAMED lists the constant among those the engine writes by name]
-[code: bfbc2-shader-tools/pcbuild.py:47-52]
+[code: retired: bfbc2-shader-tools/pcbuild.py:47-52]
 [data: OPFOR's Wake Island install, 2026-11-07 onward: its patch shaders cloned from mp_009cq (range 500 m) draw its 1,000 m terrain; spec/probes/terrain.py: MP_009 500 m]
 
 ## 3. Painting: the patch map, the atlas and the patch shaders
@@ -142,7 +146,7 @@ E5-rest's visual paint writes every cell it rewrites so (`bc2_levelwrite::terrai
 maps have W = 64 or 128 cells a side (a cell is 16 m of a 1,024 or 2,048 m terrain); sub-terrain maps 4, 8 or 16 and
 carry no tiles (one exception: 139 flags of 4 on W = 4 maps).
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks] [test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
 [data: spec/probes/terrain.py, 2026-11-22: (W, non-zero flags = tiled count): (128, yes) 305,154, (128, no) 6,142, (64, yes) 41,608, (64, no) 3,448, (16 / 8 / 4, yes) 3,072 / 5,376 / 3,072; every mismatch a rule-only shader (tiled 0) with 1 flag (MP_002 343, SP_009 4,804, NAM_MP_002R 3,000 ...)]
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
 
@@ -179,7 +183,7 @@ Round E5-rest writes a paint's tiles into slots no cell outside the painted bloc
 paint that needs more is refused) and gives each tile a border of its nearest inside texel, as 94.9 % of DICE's border
 texels are (270,434 of 284,928 over the 7 terrains of TEDIT-VT-2; the rest follow the neighbouring block).
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_paint_layers]
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_paint_layers]
 [code: rust/bc2-levelwrite/src/terrainpaint.rs:289-300]
 [data: spec/probes/terrain.py, 2026-11-22: 30 visual terrains, 1 atlas each; atlas (size, format, mips) against the header: 2048 x 1024 fmt 10 1 mip / (31, 15) x 5, 1024 x 512 / (15, 7) x 13, 1024 x 1024 / (15, 15) x 12, each = size / 64 - 1]
@@ -197,7 +201,7 @@ block may share one tile. Round E5-rest's paint uses the map's most common flag 
 MP_005), makes one tile per block and layer from the old masks resampled with the paint laid over them, and writes equal
 tiles (the empty one) once.
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
 [data: spec/probes/terrain.py and a per-terrain count (SPG2 scratch), 2026-11-22: 94,603 tiled masks, 79,973 in their tile's one block; per terrain the flags and the one shared tile as listed]
 [code: rust/bc2-render/src/terrain.rs:800-811]
 
@@ -281,7 +285,7 @@ are construction materials), appended after the base's names (the log's `materia
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_paint_layers]
 [code: rust/bc2-levelwrite/src/terrainedit.rs:135-180]
 
-[test: core/tests/test_spec_probes.py::material_maps]
+[test: rust/bc2-editor/tests/terrain_tools.rs::terrain_brushes_through_the_interface] [test: rust/bc2-levelwrite/tests/terrain_edits.rs::terrain_resources_written_from_strokes]
 [test: rust/bc2-formats/tests/terrain_corpus.rs::dice_terrains_round_trip]
 [test: rust/bc2-levelwrite/tests/terrain_edits.rs::terrain_resources_written_from_strokes]
 [code: rust/bc2-formats/src/terrain_codec.rs:1-40]
@@ -305,15 +309,17 @@ layer brush's "Paired material" paints the pair's cells under its layer in the s
 
 ### TEDIT-BLK-1: Main block, then a ring of 12 per ring
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A visual terrain has N blocks: 1 (14 terrains, no sub-terrains) or 1 + 12k (13: 12 terrains, 25: 1, 37: 2, 49: 1),
 each with its road blocks and its patch map in the same order; patch maps name their block's height field
 (`Terrains/...`, 318 of 318) and the atlas. A new terrain (E7) without a sub-terrain ring writes N = 1, as 14 of
 DICE's do.
 
-[test: core/tests/test_spec_probes.py::visual_terrains]
+[test: retired: core/tests/test_spec_probes.py::visual_terrains]
 [data: spec/probes/terrain.py, 2026-11-22: blocks per terrain {1: 14, 13: 12, 25: 1, 37: 2, 49: 1}; 318 patch maps]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### TEDIT-RING-1: A sculpt that reaches the ring is stitched as DICE stitches its rings
 

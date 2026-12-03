@@ -16,37 +16,45 @@ Both keep the invariants of CULL-ADD-1; this file states their inputs, refusals 
 
 ### XCULL-ADD-1: Only slot-0 objects, only with a known shape
 
-Status: **verified**
+Status: **implemented**
 
 `add` refuses an object that already has a slot (`Enumeration` not 0), and an object whose blueprint has no slotted
 instance in the tree's own level or in the reference levels to take its shape (its leaves' spheres relative to the
 object) from; it names the object and the fix (add a `--ref` level that has one). A shape resting on fewer than three
 instances with no other level agreeing is used and reported as a warning.
 
-[code: rust/bc2-levelwrite/src/culltool.rs:2188-2249] [test: bfbc2-culltree/tests/test_culltree.py::main]
+[code: rust/bc2-levelwrite/src/culltool.rs:2188-2249] [test: retired: bfbc2-culltree/tests/test_culltree.py::main]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XCULL-ADD-2: Result: the tree keeps its invariants, the level changes only in slots
 
-Status: **verified**
+Status: **implemented**
 
 After `add`, the tree holds the objects' new leaves at the end of the numbering, each object's `Enumeration` is
 `EnumOffset` + its first new leaf, its leaves are its shape moved and turned with its transform, every ancestor's
 sphere contains them and its `Right` and `Max` are updated, the 256 spare nodes follow, and the level partition
 differs from the input only in those `Enumeration` values (CULL-ADD-1).
 
-[code: rust/bc2-levelwrite/src/culltool.rs:2070-2186] [test: bfbc2-culltree/tests/test_culltree.py::main] [test: bfbc2-culltree/tests/test_culltree_native.py::built_add]
+[code: rust/bc2-levelwrite/src/culltool.rs:2070-2186] [test: retired: bfbc2-culltree/tests/test_culltree.py::main] [test: retired: bfbc2-culltree/tests/test_culltree_native.py::built_add]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XCULL-ADD-3: The Rust core gives the retired Python tool's files
 
-Status: **verified**
+Status: **inferred**
 
 The tree, level and report `add` writes are those of the retired Python `culltree.py` (recorded before deletion):
 on built trees and levels, and on OPFOR's Onslaught MP_005 with every `work\levels` folder as reference (console
 conversion's run); with the reference-row cache cold, warm, and absent, and a reference level changed after the
 cache was made read again.
 
-[test: bfbc2-culltree/tests/test_culltree_native.py::run_add] [test: bfbc2-culltree/tests/test_culltree_e3m.py::three_ways]
-[test: bfbc2-culltree/tests/test_culltree_e3m.py::quick]
+[test: retired: bfbc2-culltree/tests/test_culltree_native.py::run_add] [test: retired: bfbc2-culltree/tests/test_culltree_e3m.py::three_ways]
+[test: retired: bfbc2-culltree/tests/test_culltree_e3m.py::quick]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XCULL-RD-1: Reading trees and levels: whole or streamed, the same answer
 
@@ -56,7 +64,7 @@ The tree and level readers answer the same whether the partition is read whole o
 level partition of the game copy and OPFOR's work folders; a damaged tree is an error (a `CullTreeError`), never a
 wrong tree; an unchanged tree or level is written back byte for byte.
 
-[test: rust/bc2-levelwrite/tests/culltool_ct1.rs::streamed_readers_answer_as_the_whole_document] [test: bfbc2-culltree/tests/test_culltree_native.py::run_corpus]
+[test: rust/bc2-levelwrite/tests/culltool_ct1.rs::streamed_readers_answer_as_the_whole_document] [test: retired: bfbc2-culltree/tests/test_culltree_native.py::run_corpus]
 
 ## 2. Sphere keys
 
@@ -113,7 +121,7 @@ objects share a slot and every slot names a leaf of the tree (CULL-SLOT-3). On t
 objects got slots 8,248 and 8,250 (leaves 4,612 -> 4,615) and no slot was shared.
 
 [code: rust/bc2-levelwrite/src/export.rs:2608-2654] [test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1176]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1176]
 
 ## Open questions
 

@@ -9,11 +9,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:17-23"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:17-23"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:34-44"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:34-44"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -33,11 +33,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:383-394"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:383-394"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:846-852"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:846-852"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -112,7 +112,7 @@
      "ref": "rust/bc2-formats/src/hpd.rs::round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_pathdata_native.py::main"
     },
     {
@@ -196,11 +196,11 @@
      "ref": "rust/bc2-formats/src/hpd.rs::round_trip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_pathdata_native.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdtool.py::main"
     }
    ],
@@ -236,7 +236,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py::check"
     },
     {
@@ -249,16 +249,16 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:559-565"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:559-565"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:587-590"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:587-590"
     }
    ],
    "file": "spec/formats/hpd.md",
    "id": "HPD-NODE-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Node order"
   },
   {
@@ -273,7 +273,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:444"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:444"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -289,11 +289,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:440"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:440"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:601-607"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:601-607"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -313,10 +313,10 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:566-570"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:566-570"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py:14-15"
     }
    ],
@@ -333,7 +333,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:445-450"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:445-450"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -349,7 +349,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:367-368"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:367-368"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -368,7 +368,7 @@
      "ref": "rust/bc2-formats/src/hpd.rs:212-223"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py::check"
     },
     {
@@ -392,12 +392,12 @@
      "ref": "1,694,058 of 1,694,066 edges exact, 8 differ by one unit (float rounding of the length)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py::check"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:448"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:448"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -413,7 +413,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:532-542"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:532-542"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -436,7 +436,7 @@
      "ref": "rust/bc2-formats/src/hpdlayout.rs::walks_a_record"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_f3_native.py::area_hpd"
     },
     {
@@ -489,11 +489,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:470"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:470"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:713-727"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:713-727"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -516,7 +516,7 @@
      "ref": "rust/bc2-formats/src/kymesh.rs::writes_what_it_reads"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_e3o_native.py::quick_kymesh"
     },
     {
@@ -525,7 +525,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:478-482"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:478-482"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -548,16 +548,16 @@
      "ref": "rust/bc2-formats/src/kymesh.rs::reads_the_record"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_pathdata_native.py::main"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:484-495"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:484-495"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:1069-1084"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:1069-1084"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -593,7 +593,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:686-692"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:686-692"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -604,7 +604,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py::check"
     },
     {
@@ -613,12 +613,12 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:296-342"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:296-342"
     }
    ],
    "file": "spec/formats/hpd.md",
    "id": "KYM-AREA-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Areas are single-layer and closed"
   },
   {
@@ -661,7 +661,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:819-824"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:819-824"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -684,7 +684,7 @@
      "ref": "rust/bc2-formats/src/kymesh.rs::writes_what_it_reads"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py::check"
     }
    ],
@@ -704,7 +704,7 @@
      "ref": "rust/bc2-formats/src/kymesh.rs:506-521"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tools/hpdcheck.py::check"
     },
     {
@@ -713,7 +713,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:951-963"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:951-963"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -733,7 +733,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:917-1014"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:917-1014"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -789,11 +789,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:497-499"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:497-499"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:1083"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:1083"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -832,7 +832,7 @@
      "ref": "rust/bc2-formats/src/kymesh.rs::writes_what_it_reads"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-auto-navkit/tests/test_pathdata_native.py::main"
     },
     {
@@ -853,7 +853,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:582-595"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:582-595"
     }
    ],
    "file": "spec/formats/hpd.md",
@@ -869,7 +869,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:356-361"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:356-361"
     }
    ],
    "file": "spec/formats/hpd.md",

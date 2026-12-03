@@ -47,7 +47,7 @@ build of BFBC2 (`BFBC2Game.exe` build 795745), the job system retains the PS3 SP
 
 ### FB-EVO-2: PC port added in Frostbite 1.5 (BFBC2)
 
-Status: **observed** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 BFBC1 (Frostbite 1.0) and BF1943 (early Frostbite 1.5) shipped exclusively on Xbox 360 and PS3 with big-endian
 resources, Xenos/RSX tiled textures, and console-packed vertex streams. BFBC2 (2010) introduced the Windows PC
@@ -56,6 +56,10 @@ layouts (TEX-HDR-2), EA-XAS audio on PC (XAS-FRM-1), and `package.mft` mount reg
 
 [doc: spec/formats/bf1943.md:1-18]
 [doc: spec/formats/shaderdb.md:1-30]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from observed; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ---
 
@@ -76,7 +80,7 @@ FBRB-HDR-1, FBRB-HDR-2) is unchanged across BFBC1, BF1943, and BFBC2. Packaging 
   prefix before the `BIKi` header; BFBC2 ships bare `BinkMemory` resources inside bundles (BINK-RES-1) or
   out-of-bundle `.bik` files with zero-length `RES` headers (BINK-OUT-1).
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/mod.rs:92-105]
+[code: xenolith:engines/frostbite/src/bfbc1/mod.rs:92-105]
 [doc: spec/formats/bf1943.md:44-67]
 [doc: spec/formats/bink.md:1-40]
 
@@ -93,8 +97,8 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 - **Frostbite 1.5 (`0x31` bytes, BFBC2):** 49-byte header (`0x2D` holds `A`, the byte length of the main-block
   RLE depth map + padding) followed by the min/max quadtree and lower envelope (TERR-HF-4, TERR-HF-9–11).
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/mod.rs:53-58]
-[code: ../xenolith/engines/frostbite/src/bfbc1/terrain.rs:54-120]
+[code: xenolith:engines/frostbite/src/bfbc1/mod.rs:53-58]
+[code: xenolith:engines/frostbite/src/bfbc1/terrain.rs:54-120]
 [doc: spec/formats/terrain.md:43-120]
 
 ### FB-FMT-3: Mesh vertex streams, textures, and shaders (console -> PC)
@@ -109,8 +113,8 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 - **Shaders:** BF1943 ships `ShaderDatabase` version 117 containing Xbox 360 Xenos microcode (SHDB-X-1); BFBC2
   PC ships separate Dx9, Dx10, and Dx11 shader databases (SHDB-HDR-3).
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/mod.rs:14-16]
-[code: ../xenolith/engines/frostbite/src/bfbc1/terrain.rs:1-21]
+[code: xenolith:engines/frostbite/src/bfbc1/mod.rs:14-16]
+[code: xenolith:engines/frostbite/src/bfbc1/terrain.rs:1-21]
 [doc: spec/transforms/console.md:33-58]
 
 ### FB-FMT-4: Havok physics upgrade (`4.6.1-r1` -> `5.5.0-r1`)
@@ -122,7 +126,7 @@ class reflection (B43-HK-1, HAVOK-V461-1). BFBC2 upgraded to **`Havok-5.5.0-r1`*
 reflection compiled into `BFBC2Game.exe` (HAVOK-CLS-1). Porting BFBC1/BF1943 physics to BFBC2 requires
 structural layout conversion (`x360_havok::port` -> `convert` -> `finish`) and SDK banner patching.
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/havok.rs:11-55]
+[code: xenolith:engines/frostbite/src/bfbc1/havok.rs:11-55]
 [doc: spec/formats/bf1943.md:111-120]
 
 ### FB-FMT-5: Kynapse path data upgrade (HPD v1 -> HPD v2)
@@ -135,12 +139,12 @@ Kynogon **HPD v2** (`0x9C`-byte header, 36-byte nodes, **12-byte compacted edges
 `KynogonRuntimeMesh\0\0` with `0x50`-byte header and `0x50`-byte area records; HPD-HDR-1, KYM-REC-1). BF1943
 ships no path data (no bot AI).
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/hpd.rs:20-34]
+[code: xenolith:engines/frostbite/src/bfbc1/hpd.rs:20-34]
 [doc: bfo:docs/engine/ai-navkit.md:77-80]
 
 ### FB-FMT-6: Audio framing evolution (`SNR`/`SNS` v0 -> `SPS` v1)
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 BFBC1 and BF1943 use **version 0** Wave headers with **`SNR`/`SNS`** stream framing carrying EA-XMA blocks on
 Xbox 360 (WAVE-HDR-2, WAVE-STR-3). BFBC2 upgraded to **version 1** Wave headers with **`SPS`** stream framing
@@ -148,6 +152,10 @@ Xbox 360 (WAVE-HDR-2, WAVE-STR-3). BFBC2 upgraded to **version 1** Wave headers 
 
 [doc: spec/formats/audio.md:1-60]
 [doc: spec/transforms/console.md:70-80]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ---
 
@@ -173,12 +181,12 @@ build 795745 `typeinfo`):
   lightmaps and `StaticEnvmapEntityData`), and PC BFBC2 build 795745 has no `EnlightenEntityData` class (only a
   zero-field `Render.EnlightenSystem` stub).
 
-[code: ../xenolith/engines/frostbite/src/bfbc1/dbx.rs:55-80]
-[code: ../xenolith/engines/frostbite/src/bfbc1/mod.rs:5-10]
+[code: xenolith:engines/frostbite/src/bfbc1/dbx.rs:55-80]
+[code: xenolith:engines/frostbite/src/bfbc1/mod.rs:5-10]
 
 ### FB-SCH-2: BF1943 -> BFBC2 DBX schema deltas
 
-Status: **observed** · Variants: PC, BF1943
+Status: **inferred** · Variants: PC, BF1943
 
 Between BF1943 (mid-2009 Frostbite 1.5) and BFBC2 (2010 Frostbite 1.5), DICE applied the same `Mesh1p`/`Mesh3p`
 -> `Meshes1p`/`Meshes3p` rename, stripped embedded persistent-weapon instances from weapon partitions, moved
@@ -189,13 +197,17 @@ animation trees into `AnimTreeInfo` (B43-DBX-1). BF1943-only gameplay classes (`
 
 [doc: spec/formats/bf1943.md:94-110]
 
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from observed; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ---
 
 ## 4. Gameplay, destruction, and UI evolution
 
 ### FB-SYS-1: Destruction 1.0 -> 2.0 and game modes
 
-Status: **observed** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 - **Destruction:** Frostbite 1.0 (BFBC1) supported wall/facade damage with persistent structural frames;
   Frostbite 1.5 (BFBC2) expanded `CompositeMeshSet` health states, bangers, and full building collapse
@@ -207,9 +219,13 @@ Status: **observed** · Variants: PC, Xbox 360, BF1943
 [doc: spec/engine/destruction.md:1-30]
 [doc: spec/engine/gameplay.md:1-30]
 
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from observed; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### FB-SYS-2: 3D UI scenes (BFBC1) vs 2D APT + background level (BFBC2)
 
-Status: **observed** · Variants: PC, Xbox 360
+Status: **inferred** · Variants: PC, Xbox 360
 
 BFBC1 renders interactive 3D UI scenes inside its front end and HUD — notably the weapon Gunrack and 3D minimap
 (`engine/ui_3d_scenes.md`, `UI3D-*`). BFBC2 relies on 2D APT Flash movies (`engine/menus.md`, `formats/apt.md`)
@@ -217,6 +233,10 @@ over a single 3D menu background level (`engine/internals.md`).
 
 [doc: spec/engine/ui_3d_scenes.md:1-30]
 [doc: spec/engine/menus.md:1-30]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from observed; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ---
 

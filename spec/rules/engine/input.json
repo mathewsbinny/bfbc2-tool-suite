@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-ENUM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Fifty entry input actions",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -31,7 +31,7 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-ENUM-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Seventy-seven input concepts",
    "variants": "PC"
   },
@@ -55,7 +55,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -69,14 +69,14 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-DATA-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Concept partitions: device bindings per concept",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -86,14 +86,14 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-DATA-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Mapping partitions: concept to entry input action, per player entry",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -103,7 +103,7 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-CFG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The input configuration: four user maps and the controls screen's layout",
    "variants": "PC"
   },
@@ -131,7 +131,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -141,7 +141,7 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-UI-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The controls screen's names",
    "variants": "PC"
   },
@@ -165,7 +165,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::options"
     },
     {
@@ -179,7 +179,7 @@
    ],
    "file": "spec/engine/input.md",
    "id": "INP-SET-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Which control writes which input setting",
    "variants": "PC"
   },

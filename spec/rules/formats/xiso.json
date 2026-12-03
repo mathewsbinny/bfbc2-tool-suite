@@ -5,22 +5,22 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/xiso.rs::walks_a_disc"
+     "ref": "xenolith:platform/x360-containers/src/xiso.rs::walks_a_disc"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-readers/tests/test_console_readers.py::main"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/xiso.rs:13-17"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/xiso.rs:61-79"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/xiso/xisolib.py:4-8"
     }
    ],
@@ -38,22 +38,22 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/xiso.rs::walks_a_disc"
+     "ref": "xenolith:platform/x360-containers/src/xiso.rs::walks_a_disc"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/xiso.rs::a_looping_folder_is_left_to_the_reference"
+     "ref": "xenolith:platform/x360-containers/src/xiso.rs::a_looping_folder_is_left_to_the_reference"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-readers/tests/test_console_readers_native.py::main"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/xiso.rs:125-160"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-readers/xiso/xisolib.py:5-8"
     }
    ],

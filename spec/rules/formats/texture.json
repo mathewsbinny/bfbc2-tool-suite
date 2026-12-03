@@ -29,7 +29,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:77-81"
+     "ref": "docs/formats/console_convert.md:77-81"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -141,7 +141,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:93-100"
+     "ref": "docs/formats/console_convert.md:93-100"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -162,7 +162,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:147-149"
+     "ref": "docs/formats/console_convert.md:147-149"
     },
     {
      "kind": "test",
@@ -195,7 +195,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:83-91"
+     "ref": "docs/formats/console_convert.md:83-91"
     },
     {
      "kind": "test",
@@ -227,12 +227,12 @@
      "ref": "rust/bc2-convert/src/texcheck.rs::levels_of_a_header"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_texture_helpers_native.py::main"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:104-105"
+     "ref": "docs/formats/console_convert.md:104-105"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -256,11 +256,11 @@
      "ref": "rust/bc2-convert/src/texcheck.rs::dxt1_block"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-convert/src/texcheck.rs::bc5_and_l8"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_texture_helpers_native.py::main"
     }
    ],
@@ -303,7 +303,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:79-81"
+     "ref": "docs/formats/console_convert.md:79-81"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -332,7 +332,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:105-106"
+     "ref": "docs/formats/console_convert.md:105-106"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -353,7 +353,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:107-115"
+     "ref": "docs/formats/console_convert.md:107-115"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -373,7 +373,7 @@
      "ref": "rust/bc2-convert/src/texture_tests.rs::tiling_as_the_reference"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_texture_helpers_native.py::main"
     }
    ],
@@ -403,7 +403,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:110-114"
+     "ref": "docs/formats/console_convert.md:110-114"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -423,11 +423,11 @@
      "ref": "rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_texture_native.py::quick"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_texture.py::test_argb8_console_texels_become_pc_bgra"
     },
     {
@@ -478,7 +478,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:120-133"
+     "ref": "docs/formats/console_convert.md:120-133"
     }
    ],
    "file": "spec/formats/texture.md",

@@ -21,7 +21,7 @@ RE of `BFBC2Game.exe` (`bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md`, 2026-11-0
 
 ### MAT-GRID-1: One grid partition per level
 
-Status: **verified** · Variants: PC, BF1943
+Status: **observed** · Variants: PC, BF1943
 
 A level's materials are one partition `Levels/<LV>/Materials_Win32` (BF1943's levels: `materials_xenon`) holding one
 `Entity.MaterialGridData` instance: `Name`, `Materials` (references to `Entity.MaterialData`), `MaterialRelations`
@@ -29,8 +29,10 @@ A level's materials are one partition `Levels/<LV>/Materials_Win32` (BF1943's le
 `LevelData.MaterialGrid` (LEVEL-DATA-1). A level bundle may also hold its other modes' grids (MP_001's bundle holds
 MP_001SR's, MP_006's those of MP_006CQ and MP_006SDM).
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py on the game copy, 2026-11-22: 81 materials_win32 grid partitions (74 from DICE bundles), 51 - 92 materials and 953 - 3,160 relations each; 4 materials_xenon partitions (OPFOR's WW2 levels), 104 - 111 materials, 4,049 - 4,706 relations; MaterialGridLayers items over all grids 0]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-GRID-2: A grid holds only the level's materials, in its own order
 
@@ -41,14 +43,14 @@ between them, and 114 of the 121 sit at different indices of `Materials` in diff
 (the low part of its runtime id, HAVOK-MAT-2) is therefore per level; across levels a material is the same only by
 its name and `Hash` (MAT-GRID-3).
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_paint_layers]
 [data: spec/probes/materials.py, 2026-11-22: 121 distinct MaterialData names in DICE's 74 grids; 114 of them at more than one index of MaterialGridData.Materials]
 [exe: the runtime material id (grid index plus flag bits) is built at 0x10029E0]
 [doc: bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:25-29]
 
 ### MAT-GRID-3: MaterialData and its Hash
 
-Status: **verified**
+Status: **observed**
 
 An `Entity.MaterialData` has `DebugColor` (4 floats), `Category` (`Construction`, `Projectiles`, `Explosions`,
 `Vehicles`, `Terrain`, `Vegetation`, `Soldier`, `Default`), `Name`, five flags (`Penetrable`, `ClientDestructible`,
@@ -56,14 +58,16 @@ An `Entity.MaterialData` has `DebugColor` (4 floats), `Category` (`Construction`
 of the lower-case name: `h = h * 33 ^ byte` from 5381, the function the physics wrapper uses for part names
 (`bc2_formats::havok::part_hash`). The same name has the same hash in BFBC2 and BF1943.
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: Hash equal to the 33-xor hash of the lower-case Name on 5,746 of 5,746 MaterialData instances of DICE's grids; categories Construction 1,771, Projectiles 1,135, Explosions 692, Vehicles 677, Terrain 573, Vegetation 395, Soldier 355, Default 148]
-[code: rust/bc2-formats/src/havok.rs:587-591]
+[code: retired: rust/bc2-formats/src/havok.rs:587-591]
 [doc: rust/bc2-install/src/levelbuild/materialgrid.rs:634-643]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-GRID-4: The flags belong to the name
 
-Status: **verified**
+Status: **observed**
 
 No material's flags differ between DICE's grids. 23 of the 121 materials are `Penetrable`, 9 `SeeThrough`, 9
 `ClientDestructible`, 3 `NoCollisionResponse` (glass_breakable, the two tree branch materials), 5
@@ -73,12 +77,14 @@ razorwire, water, water_pool, wood_seethrough). The other Penetrable ones: fabri
 the four soldier body / head materials, transport_helo, the two tree branch materials, wood, wood_banger,
 wood_fragile. Brick, concrete, metal and stone are not penetrable.
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: 0 of 121 names with differing flags; Penetrable 23, SeeThrough 9 (all 9 also Penetrable), ClientDestructible 9, NoCollisionResponse 3, NoCollisionResponseCombined 5]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-GRID-5: Relations: two materials and their data
 
-Status: **verified**
+Status: **observed**
 
 A `MaterialRelationData` names `Material1` and `Material2` (a `null` side stands for any material) and a `Data`
 array of 1 - 4 items, each a relation data instance of the same partition:
@@ -94,23 +100,27 @@ array of 1 - 4 items, each a relation data instance of the same partition:
 
 Every data item has a `SourceMaterial` reference (set on 64,361 of 323,018 items).
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: DICE's grids: relations with a null side 3,494; data items per relation 1 x 66,833, 2 x 49,068, 3 x 34,283, 4 x 13,800; the class counts above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-GRID-6: Two damage items per relation, one per source material
 
-Status: **verified**
+Status: **observed**
 
 A relation holds no, one or two `MaterialRelationDamageData` items; where it holds two, both name a
 `SourceMaterial` (27,728 of 27,749), so one relation carries the damage in both directions of the pair, each item
 for one side as the source.
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: DICE's relations by damage items: 0 x 28,783, 1 x 107,452, 2 x 27,749; of the 27,749, every item with SourceMaterial set in 27,728]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-GRID-7: The damage fields and their ranges
 
-Status: **verified**
+Status: **observed**
 
 `MaterialRelationDamageData` holds six floats and two booleans; DICE's values (all instances of DICE's grids):
 
@@ -127,8 +137,10 @@ Status: **verified**
 
 Values are read from the binary numbers, not the XML text (the XML misprints denormals, DBX's number rules).
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: 162,950 MaterialRelationDamageData instances of DICE's 74 grids, the ranges above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-GRID-8: Damage is multiplied by the relation and cut by its threshold
 
@@ -145,7 +157,7 @@ against Brick "1/290"); `CollisionDamageMultiplier` / `Threshold` play the same 
 
 ### MAT-GRID-9: Material properties DICE leaves at constants
 
-Status: **verified**
+Status: **observed**
 
 The material property data (the `MaterialProperty*` classes among a relation's data) is nearly constant in DICE's
 grids:
@@ -156,22 +168,26 @@ grids:
 `MaterialSoldierSoundSettings` with `FootStepSound` (2,067 set) and `LandSound` (all 2,167); `ProneSound` is null on
 all.
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: DICE's grids, the counts above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Material slots
 
 ### MAT-SLOT-1: The wrapper's material hashes are the names' 33-xor hashes
 
-Status: **verified**
+Status: **observed**
 
 The u32 material hashes at the end of a physics wrapper (HAVOK-WRAP-1, HAVOK-MAT-1) are the 33-xor hashes
 (MAT-GRID-3) of the HavokAsset partition's `MaterialMappings` names, in order. A material can therefore be appended
 to a file's list with its hash computed from its name; no donor file is needed for the hash.
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: 1,183 of 1,183 DICE physics assets: wrapper hashes equal to the hashes of MaterialMappings in order]
 [doc: opfor:src/tools/ww2/bf1943_vehicles.py:360-374]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-SLOT-2: A part's byte and its PartInfoData material agree
 
@@ -190,7 +206,7 @@ disagree.
 
 ### MAT-SLOT-3: DICE's part materials
 
-Status: **verified**
+Status: **observed**
 
 DICE's 4,454 parts use 65 materials, every one in some DICE grid. The most used: brick 898, metal 425,
 wood_furniture 350, glass_breakable 332, wood 190, wood_fragile 182, concrete 174, defaultmaterial 167,
@@ -198,20 +214,24 @@ tree_banger_branch 125, concrete_indestructible 122. 1,264 parts are on a Penetr
 one, 427 on a ClientDestructible one. Brick is DICE's standard material for destructible building walls, whatever
 their faces show (hangar walls: Brick parts, metal_light faces).
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: PartInfoDatas of the 1,183 DICE physics assets: 4,454 parts, 65 distinct materials, none outside DICE's grids]
 [doc: bfo:docs/research/opfor/PHYSICS_MATERIALS.md:149-153]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MAT-SLOT-4: Face lists
 
-Status: **verified**
+Status: **observed**
 
 A physics asset's `FaceMaterials` (the face materials its mesh subparts use) holds 1 - 9 names (1 in 532 files, 2 in
 337, 3 in 183); in 525 of 1,183 files it equals `MaterialMappings`, in the rest the part materials and face materials
 differ (the list in the wrapper and the packfile's `HavokMaterials` are `MaterialMappings`, HAVOK-MAT-1).
 
-[test: core/tests/test_spec_probes.py::spg_materials]
+[test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: FaceMaterials items per file 1 - 9 over 1,183 files; equal to MaterialMappings in 525]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-SLOT-5: Damage reads the part material; an object without parts its default material
 
@@ -336,7 +356,7 @@ DICE names a texture by its role with a suffix: colour `_C` / `_D` / `_Df` / `_C
 [data: spec/probes/materials.py, 2026-11-22: 2,852 distinct DICE ITexture names; _C 375, _D 253, _N 219, _RGB 127, _Nm 123, _Oc 118, _S 73, _Df 45, _OcRGB 43, _M 27, _Occ 27, _RGBM 24, _Occlusion 23, _RGBmask 22, _Mask 20, _AO 15, _SkyOc 14, _CM 14; no suffix 445; names containing dt_ 113, dirt 45, camo 20, rust 8, msk_ 7, grime 1]
 [code: rust/bc2-formats/src/shaderdb/query.rs:211-226]
 [test: rust/bc2-formats/src/shaderdb/query.rs::kinds]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:779-782]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:779-782]
 
 ### MAT-TEX-2: Grime and dirt are shader layers over the asset's maps
 
@@ -371,7 +391,7 @@ extra texture-coordinate sets. The green channel is thus a material mask, not oc
 
 ### MAT-TEX-4: Camouflage is a texture, not a parameter
 
-Status: **verified**
+Status: **observed**
 
 Camouflage patterns are textures (`Camo_*`, `Dt_Camo_*`, `DesertCamo_01_D`, `Ghillie_Camo_C`, the vehicles'
 `*_C_Desert` / `*_Snow_C` liveries) bound in generic slots (`texture_Texture<N>`) like any colour or detail layer:
@@ -380,13 +400,15 @@ one of two ways: another shader set of the same mesh (vehicles, MAT-TEX-9), or a
 entry by the level's shader database (soldiers and weapons, MAT-TEX-10, MAT-TEX-11). No variant is a separate mesh
 or blueprint.
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/materials.py, 2026-11-22: 20 distinct DICE ITexture names containing camo]
 [data: spec/probes/grime.py, 2026-11-22: every (entry, camo texture) binding over the 74 databases is in a texture_Texture<N> slot (texture_Texture6 86, texture_Texture2 41, texture_Texture3 37, texture_Texture8 25, texture_Texture 18, the rest 72); no pixel shader texture name and no parameter-block constant of the 74 databases contains camo]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MAT-TEX-5: The dirt and material-mask slots hold shared textures
 
-Status: **verified**
+Status: **observed**
 
 Where a shader names a dirt or material-mask slot, the texture in it is one of three shared tiles: every
 `texture_DirtMask`, `texture_DirtMask2` and `texture_DirtMask3` holds `Textures/Vehicles/Dirt/DirtMaskRGB` (but two
@@ -396,12 +418,14 @@ are the vehicles', weapons' and soldiers' (`DirtMask2` mostly weapons'); the mat
 plaster wear over the facade). No per-asset texture is ever bound in these slots: an asset's own dirt is a layer in a
 generic slot (MAT-TEX-2).
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: of 9,747 distinct entries (terrain 3,592, objects 2,936, buildings 997, weapons 859, soldiers 627, vehicles 364, vegetation 314, other 58): texture_DirtMask 26 entries (vehicles 10, weapons 10, objects 6; DirtMaskRGB 24, Huey_Rotors_01_A 2; in 69 databases), texture_DirtMask2 51 (weapons 41, soldiers 8, objects 2; in 54), texture_DirtMask3 9 (weapons 8, soldiers 1), texture_Dirt 7 (objects 4, soldiers 3), texture_Dirt2 3 (soldiers), texture_MaterialMask 60 (buildings 59, objects 1), texture_MaterialMask2 55 (buildings 47, objects 7, terrain 1), texture_MaterialMask3 7 (objects)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-TEX-6: DirtColor and DirtFactor are per-instance values the engine writes
 
-Status: **verified**
+Status: **observed**
 
 The dirt constants are not a material's setting: in every parameter block that carries them `DirtFactor` (and
 `DirtFactor2`) is 0 and `DirtColor` black (one entry grey 0.334), as `Destruction_factor` is 0 everywhere. The
@@ -410,14 +434,16 @@ executable lists `dirtColor` and `dirtFactor` at the end of its run of per-insta
 drawn object over the block's placeholder. The entries that carry them are vehicles' and objects' (one terrain
 entry). How an instance's dirt grows is MAT-TEX-7.
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: DirtColor and DirtFactor in 16 distinct entries (objects 8, vehicles 7, terrain 1), DirtColor2 4, DirtFactor2 2, Destruction_factor 23 (vehicles 11, objects 9, weapons 2, terrain 1); block values DirtFactor / DirtFactor2 0 in all, DirtColor (0, 0, 0) 15 and (0.334, 0.334, 0.334) 1, DirtColor2 (0, 0, 0) 4, Destruction_factor 0 in all]
 [exe: BFBC2Game.exe string table, file offsets 0x101AF78 - 0x101B1A2: destruction_factor, PickupSpec, LightMap, edgeModelSize, edgeModelPos, edgeModelDir, statModPrimDraw, statModPrimBuil, weaponSpecialization, cameraRoll, cameraPitch, compassRotation, turretRotation, lockWarning, healthWarning, reloadPercentage, weaponHeat, isReloading, lightPower, trackOffset, dirtColor, dirtFactor (each once in the file); the run is looked up by 0x5BF470 and set per drawn instance (MAT-TEX-20)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the run's other names are values only the game knows per object (a turret's angle, a weapon's heat, a track's scroll), so the run is the per-instance constants the renderer fills; the zero block values are then placeholders]
 
 ### MAT-TEX-7: Terrain materials carry the dirt trigger
 
-Status: **verified**
+Status: **observed**
 
 Every DICE grid gives its ground materials a `MaterialPropertyTerrainData` on the relation of that material with any
 material (the relation's other side null): `DirtTriggerFactor` 0.1 (grass 0.001) and a `DirtTriggerColor`, a dull
@@ -427,14 +453,16 @@ padding: read the binary values (the XML prints it as a large integer). That a v
 takes on the colour at the factor's rate (`dirtColor` / `dirtFactor`, MAT-TEX-6) is the code's (round SPG2-rest2,
 MAT-TEX-20).
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: 363 MaterialPropertyTerrainData in all 74 DICE materials_win32 grids, every one on a relation with one side null; per material Gravel 58, Rock 54, Dirt 44, Grass 42, Tarmac 40, SeaBed 40, Sand 37, Mud 24, Snow 15, Field 9; DirtTriggerFactor 0.1 x 321, 0.001 x 42 (Grass, every one); DirtTriggerColor 7 - 9 distinct values per channel]
 [exe: BFBC2Game.exe names MaterialPropertyTerrainData's fields DirtTriggerFactor, DirtTriggerColor and DestructionEffect beside the other material property classes (MaterialPropertyHealthData, MaterialPropertySootData, MaterialPropertyAIData ...), file offsets 0x1071ACC - 0x1071AF4]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the names (DirtTrigger*, dirtColor / dirtFactor) and the per-instance dirt constants on vehicle entries]
 
 ### MAT-TEX-8: A mesh's shader sets and who picks one
 
-Status: **verified**
+Status: **observed**
 
 A mesh asset (`Render.RigidMeshAsset`, `SkinnedMeshAsset`, `CompositeMeshAsset`, `TreeMeshAsset`) lists its
 `ShaderSets`: `Render.MeshShaderSetAsset` items, each a list of (surface name, shader) in `SurfaceShaders`; set 0 is
@@ -446,13 +474,15 @@ the soldier and its weapons (`SoldierEntityData.MeshShaderSetNumberOverride`,
 `ReferenceObjectData`, `StaticModelEntityData`, `DynamicModelEntityData`, `VehicleEntityData` ...: the colour
 variants of containers, crates and car wrecks, the level's own building variants).
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: mesh assets by ShaderSets count: objects 1 set 1,090, 2 - 11 sets 193; buildings 1 set 59, 2 - 16 sets 23, none 14; vehicles 1 set 86, 2 - 4 sets 14; soldiers 1 set 29, 2 - 5 sets 34; weapons 1 set 155, 2 - 3 sets 13, none 68; terrain 1 set 423, 2 - 5 sets 45; vegetation 1 set 115, 2 - 5 sets 4. VehicleSpawnEntityData.MeshShaderSetNumber 0 x 1,226, 1 x 99, 2 x 83; SoldierSpawnEntityData.MeshShaderSetNumber 0 x 1,910, 1 x 15, 2 x 20; SoldierEntityData.MeshShaderSetNumberOverride -1 x 71, 1 x 12, 0 x 1; SoldierWeaponData.MeshShaderSetNumberOverride -1 x 337, 1 x 22; MeshShaderSet set on ReferenceObjectData 24,177 of 141,724, StaticModelEntityData 6 of 1,407, DynamicModelEntityData 7 of 61, VehicleEntityData 5 of 98, null on every other class]
 [exe: BFBC2Game.exe names MeshShaderSet, MeshShaderSetAsset, MeshShaderSetIndex, MeshShaderSetNumber, MeshShaderSetNumberOverride, ParachuteMeshShaderSet, ShaderSets and UseTeamShaderSet]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MAT-TEX-9: Vehicle camouflage is shader set 1 (desert) or 2 (snow), picked per level
 
-Status: **verified**
+Status: **observed**
 
 A vehicle with liveries keeps one mesh: its shader set 1 is the desert livery and set 2 the snow livery, each set's
 shaders binding the livery textures (`M1A2_C_Desert`, `M3Bradley_Snow` + `M3Bradley_Snowmask`, `Humvee_C_Desert`
@@ -461,12 +491,14 @@ the same on every vehicle. The level's vehicle spawners choose: number 1 on the 
 The Cobra's and Mi28's set 1 is a `_merc` set and the campaign's AH-60 has its own; the M1A2's and M48's set 3 is
 empty.
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: 14 vehicle meshes with more than one set; set 1 desert on 6 (Cav, Humvee, M1A2, M3A3, M48, QuadBike), the same as set 0 on 5 (AA-BMD3, BMD3, T90, Truck, Vodnik), merc 2 (Cobra, Mi28), other 1 (AH60_Sp); set 2 snow on 9; set 3 empty on 2. Vehicle entries binding a _Desert / _Snow / snow-mask texture: 8 desert and 18 snow, each entry's shader name naming the same livery. MeshShaderSetNumber 1 on 13 levels (bc1_oasis cq / gr / sdm, mp_001, mp_001sdm, mp_005, mp_005gr, mp_006, mp_006cq, mp_006sdm, sp_006, sp_02, sp_04), 2 on 13 (mp_003, mp_007, mp_007gr, mp_007sdm, mp_008, mp_008sdm, mp_012cq, mp_012gr, mp_sp_002gr, mp_sp_002sdm, sp_004_b, sp_02, sp_04)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-TEX-10: Soldier camouflage is bound per level in the level's shader database
 
-Status: **verified**
+Status: **observed**
 
 A soldier's mesh and shader set are the same on every level; its camouflage is not. The same database entry (soldier
 mesh / shader) binds another `Camo_*` texture in another level's database, in matched pairs: woodland
@@ -476,13 +508,15 @@ databases. Vietnam's databases bind their own `US_Camo_02` / `US_Camo_detail`. T
 the kit-upgrade appearance (`*_KitUpgrade_01` shaders, presumably what `MeshShaderSetNumberOverride` 1 picks), and
 the Russian heads' and bodies' set 2 an `all_white` set; the campaign's spawners use sets 1 and 2 on four levels.
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: 58 soldier entries bind a camo texture, 38 of them another one in another database; per database the (US, RUS) pair its soldier entries bind most: woodland 22, snow 15, desert 14, woodland without RUS 2, RUS_03 only 1, none of the six 20 (Vietnam); DBX partitions referencing a Camo_* soldier texture: 0; soldier sets beyond 0: set 1 kitupgrade 20, empty 8, snow 3 (campaign headgear), other 3; set 2 all_white 4, empty 8; SoldierSpawnEntityData.MeshShaderSetNumber 1 on sp_003_b, sp_006, sp_007, 2 on sp_005]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the level's camo choice is made when the content build compiles the level's database (a per-level texture substitution); the game only sees the result; the kit-upgrade reading is from the set's shader names and the override's values (-1, 0, 1)]
 
 ### MAT-TEX-11: Weapons' camouflage is a tiled detail layer, also bound per level
 
-Status: **verified**
+Status: **observed**
 
 Weapons carry camouflage as a tiled detail texture in a generic slot (`Dt_Camo_Wood`, `Dt_Camo_Desert`,
 `Dt_Camo_Snow`; Vietnam's weapons a fixed `DesertCamo_01_D`): the sniper rifles' shaders and some rifles',
@@ -493,8 +527,10 @@ soldiers. The quad bike instead swaps `Dt_Camo_Wood` / `_Desert` / `_Snow` throu
 (MAT-TEX-9), and the camouflage net is an OcRGB prop with `Dt_Camonet_RGB_01` as its detail (MAT-TEX-3). No weapon
 spawner picks a camo set: weapon pickups never use the team's set.
 
-[test: core/tests/test_spec_probes.py::grime]
+[test: retired: core/tests/test_spec_probes.py::grime]
 [data: spec/probes/grime.py, 2026-11-22: 26 weapon entries bind a Dt_Camo_* tile, 17 of them another tile in another database; per database the tile its weapons bind most: Dt_Camo_Wood 28, Dt_Camo_Desert 13, Dt_Camo_Snow 12; against the US soldiers' camo of the same database: 49 agree, 4 differ (sp_004_b, sp_02, sp_04: wood with Camo_Snow_1; sp_006: wood with Camo_Digital); distinct entries over every database binding DesertCamo_01_D: weapons 68, vehicles 1; Dt_Camonet_RGB_01 objects 4, vehicles 1; Camonet_Oc_RGB objects 7; DynamicWeaponPickupEntityData / WeaponPickupEntityData.UseTeamShaderSet false on all 115]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MAT-TEX-12: OPFOR weathers clean colour maps up to DICE's class median
 

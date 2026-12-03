@@ -49,7 +49,7 @@ for texel (the E5 paint layer's ratio method keeps DICE's painting: LIGHT-BAKE-6
 
 ### LIGHT-BAKE-3: Objects carry occlusion textures by DICE's suffixes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Objects' baked lighting is per asset, shared by every level that places the asset, and named by suffix: `_Oc` (red:
 ambient occlusion, multiplying diffuse and key light alike; green: a material mask, MAT-TEX-3), `_OcRGB`,
@@ -58,9 +58,11 @@ multiplying only the hemisphere ambient term through `texture_OcclusionTexture`)
 over the game copy: `_Oc` 65, `_OcRGB` 43, `_Occlusion` 31, `_AO` 20, `_SkyOc` 14, `_Envmap` 13 (reflection cubes,
 LIGHT-ENV-1), `_AmbientOcclusion` 6, `_Lightmap` 1, `_LightmapColor` 1 (LIGHT-BAKE-5).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py baked on the game copy, 2026-11-22: distinct ITexture names by suffix as listed]
 [data: research round WX0: 267 `_Oc` shader-parameter uses (70 MB of texture), 44 `_SkyOc` uses, 256-512 texels, DXT1; MP_005's 587 textures by suffix]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-BAKE-4: There are no classic lightmaps and no Enlighten data
 
@@ -100,27 +102,31 @@ irradiance volumes: 90 % of voxels within 8 of DICE's byte).
 
 ### LIGHT-IRR-1: An IrradianceVolume is a 36-byte header and one byte per voxel
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An `IrradianceVolume` resource (`<mesh>_Irradiance.res`) is a little-endian header - the box's minimum and maximum
 (6 x f32), then the voxel counts nx, ny, nz (3 x u32) - followed by nx x ny x nz bytes, nothing else. Voxels are
 about 0.5 m apart (extent / (n - 1) 0.506 - 1.49 m, most within 0.52 m; the larger steps are thin axes of small
 volumes).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py baked on the game copy, 2026-11-22: 25 distinct IrradianceVolume resources, 25 of 25 exactly 36 + nx x ny x nz bytes; 8 .. 612,256 voxels a volume; cell size 0.506 .. 1.489 m]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-IRR-2: The voxels are scalar sky visibility, 51 .. 255
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Each voxel byte is a sky visibility from 51 (0.2, the floor: inside walls) to 255 (open sky); no colour and no
 direction. The 25 volumes belong to buildings (houses, factories, hangars, the lighthouse) and are shared by every
 level that places the building.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py baked: 1,703,118 voxels, minimum 51 (152,495 voxels), maximum 255 (979,692 voxels)]
 [data: research round WX0: the 25 volumes' owners]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-IRR-3: Objects inside a volume read it as the hemisphere visibility
 
@@ -132,13 +138,13 @@ ambient and the reflection cube by it. Which objects read which volume (the buil
 inside its box) is the engine's.
 
 [inferred: no shader samples a volume texture; the only per-draw scalar visibility input is the .w of parameter 33, which the object pixel shaders multiply into the ambient and envmap terms (WX0's disassembly)]
-[code: bfbc2-shader-tools/pcbuild.py:29-35]
+[code: retired: bfbc2-shader-tools/pcbuild.py:29-35]
 
 ## 3. Reflection cubes
 
 ### LIGHT-ENV-1: One StaticEnvmapEntityData per level names its reflection cube
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 A level's reflection cube is a `WorldRender.StaticEnvmapEntityData` in its level partition: `StaticEnvmap` names a
 cube texture (`mp05_envmap`, `mp02_envmap`; 64 KB) captured from the day sky; `InfluenceRadiusInner` /
@@ -146,9 +152,11 @@ cube texture (`mp05_envmap`, `mp02_envmap`; 64 KB) captured from the day sky; `I
 level partitions have one (70 one, 3 three); 7 of the 79 name no texture. The engine binds it as
 `outdoorLightReflectionEnvmap`. The suite's game-accurate view reads it from the placement.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py lights on the game copy, 2026-11-22: 79 StaticEnvmapEntityData in 73 of 83 level partitions; InfluenceRadiusInner 5,000 x 62, 20 x 6, 20,000 x 4, 10,000 x 3; InfluenceRadiusOuter 10,000 x 66, 25 x 6, 30,000 x 4, 20,000 x 2; StaticEnvmap null x 7]
 [code: rust/bc2-render/src/placement.rs:117-118]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-ENV-2: The cube is sampled at level 5, faded by the key light and the state's scale
 
@@ -168,7 +176,7 @@ re-rendering a cube (RNDR-WTHR-9).
 
 ### LIGHT-OUT-1: The outdoor light reaches the shaders as engine parameters 30 - 37
 
-Status: **implemented** · Variants: PC, BF1943
+Status: **observed** · Variants: PC, BF1943
 
 The sun or moon (`outdoorLightDir`, `outdoorLightKeyColor`), the hemisphere ambient (`outdoorLightHemisphereDir`,
 `outdoorLightTopColor`, `outdoorLightBottomColor`), the key specular colour with the hemisphere visibility, and the
@@ -176,8 +184,10 @@ shadow transforms (parameter 36, indexed by cascade) are engine parameters 30 - 
 filled per frame from the active weather state (RNDR-WTHR-1, RNDR-WTHR-2) and the engine's sun direction
 (RNDR-WTHR-4). The suite's shader translation binds BF1943's programs to the same ids.
 
-[code: bfbc2-shader-tools/pcbuild.py:29-35]
+[code: retired: bfbc2-shader-tools/pcbuild.py:29-35]
 [data: BFBC2's Dx11 databases: the binding tables' engine parameter ids, decoded in OPFOR's Xenos translation (2026-11-07)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-OUT-2: Hemisphere ambient by the normal, key light by N.L and the shadow
 
@@ -206,7 +216,7 @@ not add: the engine picks one, by a rule not yet known (LIGHT-PT-8). DICE spaced
 radius 10 m.
 
 [data: research round WX0: MP_005's Dx11 database, 1,648 of 1,714 entries with the pointLight0 permutation, none with a second light; WX1: the permutation on 40 of MP_002's 68 terrain patches and on the WW2 entries]
-[code: bfbc2-shader-tools/pcbuild.py:29-35]
+[code: retired: bfbc2-shader-tools/pcbuild.py:29-35]
 
 ### LIGHT-PT-2: An emitter acts as a point light through its template
 
@@ -255,7 +265,7 @@ the post. `IsCameraProximityTriggered` is false on all of them, so every lamp pl
 
 ### LIGHT-PT-5: WorldRender.PointLightEntityData exists, on the Vietnam levels only
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A point light can also be a `WorldRender.PointLightEntityData` placed in the level partition: `Color`, `Intensity`
 (1 x 60, 0.5 x 8), `Radius` 4 - 20 m (5 x 20, 8 x 20, 10 x 16), `FadeStartDistance` 5 - 25 m, `FadeEndDistance` 10 -
@@ -264,8 +274,10 @@ A point light can also be a `WorldRender.PointLightEntityData` placed in the lev
 all in the Vietnam levels (NAM_MP_002 2, NAM_MP_003 10, NAM_MP_005 5, in each of their mode levels), as fill lights in
 trenches and tunnels. No other level has one, and the editor's Lights overlay does not show them yet (VW2e-2).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py lights on the game copy, 2026-11-22: 68 PointLightEntityData in 12 of 83 level partitions, the field values as given]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-PT-6: Lamp glass is self-lit and glows in every state
 
@@ -310,34 +322,38 @@ The game-accurate view fills the point-light constants with an out-of-reach plac
 origin, colour 0, radius 0.001), so no draw is lit by a point light; the Lights overlay shows where lights are. A night
 preview therefore shows lamp glass glowing (LIGHT-PT-6) without light pools.
 
-[code: rust/bc2-render/src/weather.rs:523-525] [code: bfbc2-shader-tools/renderqa.py:121-122]
+[code: rust/bc2-render/src/weather.rs:523-525] [code: retired: bfbc2-shader-tools/renderqa.py:121-122]
 
 ## 6. Sky props and DICE's night rules
 
 ### LIGHT-SKY-1: The moon is a mesh prop, MP_008's
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **observed** · Variants: PC, Xbox 360
 
 BFBC2 draws no moon from the weather state (the sun disc is switched off with `Sun.Gain` 0 at night: 35 of DICE's 348
 sun partitions). The moon is a placed mesh prop, `terrains/mp_008/props/moon/moon`: placed on PC only in MP_008 and
 MP_008SDM, and reused by DICE in the Xbox ONS_MP_002 night at (-1851, 2166, -1662), about 3.3 km from the map's
 centre.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py lights on the game copy, 2026-11-22: moon placements in mp_008 and mp_008sdm only]
 [data: spec/probes/lighting.py weather: DynamicSunData Gain 0 x 35 of 348]
 [data: research round WX1: the Xbox ONS_MP_002 placement]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### LIGHT-SKY-2: God rays are props, removed for a night
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **observed** · Variants: PC, Xbox 360
 
 Daylight shafts are placed god-ray meshes (`sp11_godrays` and kin): 40 placements in 7 level partitions of the game
 copy. DICE's night removed MP_002's 4.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py lights: 40 god-ray placements in 7 levels]
 [data: research round WX1: the Xbox ONS_MP_002 partition lacks MP_002's 4 sp11_godrays]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LIGHT-SKY-3: DICE's night recipe is data only
 

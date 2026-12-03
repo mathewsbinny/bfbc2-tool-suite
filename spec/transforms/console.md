@@ -26,9 +26,9 @@ layouts come from the user's `BFBC2Game.exe` (HAVOK-CLS-1); a byte the layouts w
 class the executable lacks, is refused.
 
 [code: rust/bc2-convert/src/havok.rs:577-645] [code: rust/bc2-convert/src/havok.rs:745]
-[test: bfbc2-console-convert/tests/test_havok.py::main] [test: rust/bc2-convert/src/havok_tests.rs::a_byte_converted_as_two_widths_is_refused] [test: rust/bc2-convert/src/havok_tests.rs::refusals_and_the_reference]
+[test: retired: bfbc2-console-convert/tests/test_havok.py::main] [test: rust/bc2-convert/src/havok_tests.rs::a_byte_converted_as_two_widths_is_refused] [test: rust/bc2-convert/src/havok_tests.rs::refusals_and_the_reference]
 [data: 400 HavokPhysicsData shared by the four Onslaught builds and the PC: all equivalent; all 594 of the four console levels convert]
-[doc: bfbc2-console-convert/FORMAT.md:58-73]
+[doc: docs/formats/console_convert.md:58-73]
 
 ### XCONS-TEX-1: Textures: the layout's length, the twin's picture, the console's flags
 
@@ -40,9 +40,9 @@ compressed separately, TEX-X-8); its mip chain is no worse than the PC file's ow
 flags (TEX-FLAG-1). Formats the converter does not know are refused with the reference's message (TEX-X-7).
 
 [code: rust/bc2-convert/src/texture.rs:272-310]
-[test: bfbc2-console-convert/tests/test_texture.py::main] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages]
+[test: retired: bfbc2-console-convert/tests/test_texture.py::main] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages]
 [data: 420 console textures of the Onslaught builds convert; of their PC twins of the same size and format 4 byte-identical, 188 the same picture re-encoded, 1 different art]
-[doc: bfbc2-console-convert/FORMAT.md:118-134]
+[doc: docs/formats/console_convert.md:118-134]
 
 ### XCONS-MESH-1: Meshes and mesh sets: values swapped, strips unrolled
 
@@ -54,7 +54,7 @@ vertex windows zeroed; a mesh set is rewritten by the PC writer (MSET-WRITE-1). 
 convert is refused.
 
 [code: rust/bc2-convert/src/mesh.rs:236] [test: rust/bc2-convert/src/mesh_tests.rs::swaps_by_value_width] [test: rust/bc2-convert/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert]
-[test: rust/bc2-convert/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: bfbc2-console-convert/tests/test_console_f2a_native.py::meshes]
+[test: rust/bc2-convert/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::meshes]
 
 ### XCONS-TERR-1: Terrain, water and soot: the twin's bytes
 
@@ -64,7 +64,7 @@ Height fields, material maps, visual terrain, water meshes and visual water conv
 width with the quadtree's node count recomputed; a converted soot mesh equals its PC twin byte for byte.
 
 [code: rust/bc2-convert/src/terrain.rs:146-245] [code: rust/bc2-convert/src/terrain.rs:645]
-[test: bfbc2-console-convert/tests/test_terrain.py::main] [test: bfbc2-console-convert/tests/test_soot.py::main] [test: rust/bc2-convert/src/terrain.rs::quadtree]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::main] [test: retired: bfbc2-console-convert/tests/test_soot.py::main] [test: rust/bc2-convert/src/terrain.rs::quadtree]
 [data: soot: 30 of 30 BFBC2 twins byte for byte; BF1943 404 of 406 (16-byte vertices refused)]
 
 ### XCONS-SND-1: Sounds: EA-XMA in, EA-XAS out, the PC wrapper
@@ -76,18 +76,22 @@ DICE's block layout (XAS-BLK-1), held in memory in a PC Wave (WAVE-WR-1); its st
 sample counts) is that of the PC twins.
 
 [code: rust/bc2-convert/src/wavport.rs:147-190] [code: rust/bc2-convert/src/audio.rs:85-97]
-[test: bfbc2-console-convert/tests/test_audio.py::main] [test: rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference] [test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames]
+[test: retired: bfbc2-console-convert/tests/test_audio.py::main] [test: rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference] [test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames]
 [data: 35,811 BFBC2 twins' wrappers compared]
 
 ### XCONS-PAR-1: The Rust converters give the retired Python's bytes
 
-Status: **verified**
+Status: **inferred**
 
 Every converter in `bc2-convert` gives, for every console and BF1943 resource of the game copy and OPFOR's work
 folders and for built and damaged inputs, the bytes (or the refusal) the retired Python converters gave, recorded
 before their deletion (`f0_*_replay*.json`, `f2a_console_replay*.json`).
 
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::quick] [test: bfbc2-console-convert/tests/test_console_f2a_native.py::textures_game]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick] [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::textures_game]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XCONS-DET-1: Console platform and byte-order detection
 
@@ -100,7 +104,7 @@ silently misconverted (round `TERR-BC1`).
 
 [code: rust/bc2-convert/src/terrain.rs:146-245]
 [doc: spec/formats/apt.md:20-35]
-[test: bfbc2-console-convert/tests/test_texture_native.py::game]
+[test: retired: bfbc2-console-convert/tests/test_texture_native.py::game]
 
 ### XCONS-PAR-2: Recorded measures are the same bits on every machine
 
@@ -117,11 +121,11 @@ re-recorded where only the correlation differed), and `navpath.route`'s straight
 formula (`navpath.distance`: np.linalg.norm's bits on the recording PC, so the recorded routes stand). The quick
 tier passes with `OPENBLAS_CORETYPE=Haswell` (the runner's kernel) as without.
 
-[code: rust/bc2-convert/src/texcheck.rs:162-196] [code: core/bfbc2core/navpath.py:89-93]
+[code: rust/bc2-convert/src/texcheck.rs:162-196] [code: retired: core/bfbc2core/navpath.py:89-93]
 [code: rust/bc2-navbuild/src/astar.rs:26-33]
 [test: rust/bc2-convert/src/texcheck.rs::correlation_exact]
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
-[test: tests/test_e3o_native.py::quick_navpath]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
+[test: retired: tests/test_e3o_native.py::quick_navpath]
 
 ## 2. Levels: the Onslaught port's stages
 

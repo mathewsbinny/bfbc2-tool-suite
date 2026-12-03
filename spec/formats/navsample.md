@@ -50,9 +50,9 @@ Status: **verified**
 
 A reader refuses another magic or version.
 
-[code: bfbc2-auto-navkit/tools/navsample.py:36] [code: bfbc2-auto-navkit/tools/navsample.py:84-88]
+[code: retired: bfbc2-auto-navkit/tools/navsample.py:36] [code: retired: bfbc2-auto-navkit/tools/navsample.py:84-88]
 [code: rust/bc2-navbuild/src/navsample.rs:12] [code: rust/bc2-navbuild/src/navsample.rs:240-251]
-[test: rust/bc2-navbuild/src/navsample.rs::version_3_written_and_read] [test: tests/test_f3_native.py::area_navsample]
+[test: rust/bc2-navbuild/src/navsample.rs::version_3_written_and_read] [test: retired: tests/test_f3_native.py::area_navsample]
 [data: 165 of 165 files have the magic, a known version and reserved 0]
 
 ### NAVS-HDR-2: Grid
@@ -63,7 +63,7 @@ Column (i, j) is the vertical line at (min x + i x pitch, min z + j x pitch); mi
 pitch (to f32 precision), as DICE's generator samples at whole multiples of the pitch so that outlines run halfway
 between samples. Columns are stored **j-major**: column index = j x nx + i.
 
-[code: bfbc2-auto-navkit/tools/navsample.py:71-76] [code: opfor:src/dll/navsample.cpp:292-296]
+[code: retired: bfbc2-auto-navkit/tools/navsample.py:71-76] [code: opfor:src/dll/navsample.cpp:292-296]
 [data: 165 of 165 files have min x / pitch and min z / pitch within 0.001 of an integer]
 
 ### NAVS-HDR-3: Run settings
@@ -75,7 +75,7 @@ top 1.9 (the soldier's EntityHeight), bottom 0.28 (StepMax: the "normal" run) or
 landings), ray radius 0.05. Other radii (0.2-0.3) come from experiments with narrower capsules.
 
 [data: 165 files: (0.8, 0.4, 0.28) 42, (0.2, 0.4, 0.28) 41, (0.8, 0.4, 0.6) 40, (0.2, 0.4, 0.6) 38, 4 experimental radii; top 1.9 and ray radius 0.05 in all]
-[doc: bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:383-394]
+[doc: docs/navkit/research/KYNAPSE_SPEC.md:383-394]
 
 ### NAVS-REC-1: Surface record
 
@@ -96,7 +96,7 @@ writer stores zeros for the hit words when it has none.
 [code: opfor:src/dll/navsample.cpp:178-190] [code: rust/bc2-navbuild/src/navsample.rs:252-273]
 [code: rust/bc2-navbuild/src/navsample.rs:304-338]
 [test: rust/bc2-navbuild/src/navsample.rs::records_and_an_interrupted_run] [test: rust/bc2-navbuild/src/navsample.rs::version_3_written_and_read]
-[test: tests/test_f3_native.py::area_navsample]
+[test: retired: tests/test_f3_native.py::area_navsample]
 
 ### NAVS-COL-1: Columns in version 1 and 2
 
@@ -150,7 +150,7 @@ replaced (`navsample_offline.py`'s sampling, now a call into it).
 [test: rust/bc2-navbuild/src/sampler/geom.rs::the_interval_against_brute_force]
 [test: rust/bc2-navbuild/src/sampler/tests.rs::the_file_is_write_v3s]
 [data: round NKS-deep C: the Rust sampler's files against the Python's (NumPy) on the 15 regression levels at pitch 0.8, both capsule runs: 30 of 30 byte-identical; at pitch 0.2 over the detailed sectors (sp_009, sp_004_b, ons_mp_004): 6 of 6; on the in-game files' grids (`like`; sp_009, sp_004_b, 0.8 and 0.2, both runs): 8 of 8]
-[doc: bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:168-184]
+[doc: docs/navkit/research/KYNAPSE_SPEC.md:168-184]
 
 ### NAVS-SMP-2: The offline geometry covers every square a run samples
 

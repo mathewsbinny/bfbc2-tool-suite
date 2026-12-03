@@ -30,7 +30,7 @@ No EA game data or decompiled source is included.
 
 ### MW-HK-1: Havok SDK versions (`4.6.1-r1` -> `5.5.0-r1`) and packfile reflection
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **implemented** · Variants: PC, Xbox 360, BF1943
 
 Frostbite embeds Havok for rigid-body dynamics, raycasts, character controllers, vehicle physics, and MOPP
 triangle-mesh collision (`HavokPhysicsData`: DICE wrapper + `hkPackfile`, HAVOK-RES-2, HAVOK-PF-1).
@@ -42,8 +42,10 @@ triangle-mesh collision (`HavokPhysicsData`: DICE wrapper + `hkPackfile`, HAVOK-
   HAVOK-CLS-1) plus the `hkUFloat8` lookup table.
 
 [code: rust/bc2-convert/src/havok.rs:577-645]
-[code: ../xenolith/engines/frostbite/src/bfbc1/havok.rs:11-55]
+[code: xenolith:engines/frostbite/src/bfbc1/havok.rs:11-55]
 [doc: spec/formats/havok.md:1-60]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ---
 
@@ -85,7 +87,7 @@ do not ship (`AI-KY-2`). The suite never bypasses FLEXnet and never runs the lic
 
 ### MW-GRN-1: RAD Granny 3D (`GrannyModel`, `GrannyAnimation`)
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **implemented** · Variants: PC, Xbox 360, BF1943
 
 Skeletal rigs and animation clips are stored as Granny 2 (`.gr2`) payloads inside DICE's per-bone wrapper
 (`GRANNY-WRAP-1`..`GRANNY-FILE-1`). Platform endianness is carried by the `.gr2` magic and converted cleanly
@@ -94,9 +96,11 @@ between Xbox 360 and PC (`GRANNY-CONV-1`).
 [doc: spec/formats/granny.md:1-60]
 [code: rust/bc2-convert/src/granny.rs:1-40]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MW-BINK-1: RAD Bink Video (`binkw32.dll`, `BinkMemory`)
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 Pre-rendered cutscenes and menu loops use Bink 1 revision `i` (`BIKi`; BINK-HDR-1). On PC, `BFBC2Game.exe` loads
 RAD's `binkw32.dll` (BINK-DLL-1). Resources are either bare `BinkMemory` payloads inside bundles (BINK-RES-1) or
@@ -104,9 +108,13 @@ out-of-bundle `.bik` / `.res` streams wrapped in a `RES` header (BINK-OUT-1, FB-
 
 [doc: spec/formats/bink.md:1-45]
 
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MW-ANT-1: EA ANT compiled animation trees (`AnimTreeInfo`)
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **inferred** · Variants: PC, Xbox 360
 
 BFBC2 ships compiled animation trees (`AnimTreeInfo`: 20-byte header + three blocks A/B/C with 26 `NodeInfo`
 classes and baked hand IK; ATREE-HDR-1, ATREE-NODE-1, `engine/animation.md`).
@@ -114,13 +122,17 @@ classes and baked hand IK; ATREE-HDR-1, ATREE-NODE-1, `engine/animation.md`).
 [doc: spec/formats/animtree.md:1-50]
 [doc: spec/engine/animation.md:1-40]
 
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ---
 
 ## 4. UI and Audio: EA APT and EA Audio
 
 ### MW-APT-1: EA APT Flash UI (`SwfMovie`, `BIGF`, `Apt*` exports)
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 Front-end menus and HUD overlays run on EA's APT ActionScript VM (`Apt*` exported symbols in `BFBC2Game.exe`).
 Each `SwfMovie` resource is a `BIGF` archive containing `.apt`, `.const`, and `.geo` members in the target
@@ -129,9 +141,13 @@ platform's byte order (APT-RES-1..APT-RES-3, `engine/menus.md`).
 [doc: spec/formats/apt.md:1-50]
 [doc: spec/engine/menus.md:1-40]
 
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MW-AUD-1: EA Audio (EA-XMA, EA-XAS, `SNR`/`SNS` and `SPS`, impulse responses)
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 Sound assets (`Wave`) use EA's audio codec stack: EA-XMA (Xbox 360 hardware XMA2, decoded in `bc2-xma`;
 XMA-DEC-1) and EA-XAS (PC ADPCM, 128 samples/channel per 76-byte frame; XAS-FRM-1), packaged in `SNR`/`SNS` v0
@@ -140,6 +156,10 @@ streams (BFBC1/BF1943) or `SPS` v1 streams (BFBC2), driven by DICE's sound graph
 
 [doc: spec/formats/audio.md:1-60]
 [doc: spec/engine/sound_graph.md:1-30]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ---
 
@@ -158,7 +178,7 @@ allocation (`0x00420EB0` allocator, 12-byte `String` `{begin, end, capacity}`, 1
 
 ### MW-NET-1: EA Plasma / Theater / FESL and PunkBuster
 
-Status: **observed** · Variants: PC
+Status: **inferred** · Variants: PC
 
 Online matchmaking, authentication, persistence, and server browsing use EA's **Plasma / Theater / FESL**
 backend, while PC multiplayer anti-cheat integrates Even Balance's **PunkBuster** (`engine/network.md`). Offline
@@ -166,9 +186,13 @@ single-player and local hosting (`hostMultiplayerLocal`) bypass both.
 
 [doc: spec/engine/network.md:1-50]
 
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from observed; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MW-GFX-1: Direct3D 9 / 10 / 11 (PC) and Xenos (Xbox 360)
 
-Status: **verified** · Variants: PC, Xbox 360, BF1943
+Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
 The renderer (`engine/rendering.md`) targets Xbox 360 Xenos microcode (`ShaderDatabase` v117 in BF1943,
 `XENOS-*`) and three Windows graphics APIs in BFBC2 PC — **Direct3D 9**, **Direct3D 10**, and **Direct3D 11** —
@@ -176,6 +200,10 @@ each with its own compiled `ShaderDatabase` and vertex-layout tables (`SHDB-HDR-
 
 [doc: spec/formats/shaderdb.md:1-50]
 [doc: spec/engine/rendering.md:1-40]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ---
 

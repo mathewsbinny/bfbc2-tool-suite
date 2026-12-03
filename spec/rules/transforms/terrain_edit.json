@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_partitions"
     },
     {
@@ -18,7 +18,7 @@
    ],
    "file": "spec/transforms/terrain_edit.md",
    "id": "TEDIT-SRC-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The terrain partition is DICE's editor source; the game draws the baked resources",
    "variants": "PC"
   },
@@ -38,7 +38,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::height_fields"
     },
     {
@@ -48,7 +48,7 @@
    ],
    "file": "spec/transforms/terrain_edit.md",
    "id": "TEDIT-HF-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's main blocks are 1,024 or 2,048 samples of 1 m, starting at height 0",
    "variants": "PC"
   },
@@ -56,7 +56,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::height_fields"
+     "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/tests/terrain_layers.rs::dice_rings_stitched_after_a_sculpt"
     },
     {
      "kind": "test",
@@ -81,7 +85,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::height_field_tails"
+     "ref": "rust/bc2-editor/tests/terrain_tools.rs::terrain_brushes_through_the_interface"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::terrain_resources_written_from_strokes"
     },
     {
      "kind": "test",
@@ -117,7 +125,7 @@
      "ref": "RNDR-TERR-5; pcbuild.ENGINE_NAMED lists the constant among those the engine writes by name"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/pcbuild.py:47-52"
     },
     {
@@ -135,7 +143,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::visual_terrains"
+     "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written"
     },
     {
      "kind": "data",
@@ -177,7 +189,7 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::visual_terrains"
+     "ref": "rust/bc2-levelwrite/tests/terrain_layers.rs::dice_paint_layers"
     },
     {
      "kind": "test",
@@ -202,7 +214,7 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::visual_terrains"
+     "ref": "rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written"
     },
     {
      "kind": "data",
@@ -310,7 +322,11 @@
     },
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::material_maps"
+     "ref": "rust/bc2-editor/tests/terrain_tools.rs::terrain_brushes_through_the_interface"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::terrain_resources_written_from_strokes"
     },
     {
      "kind": "test",
@@ -359,7 +375,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::visual_terrains"
     },
     {
@@ -369,7 +385,7 @@
    ],
    "file": "spec/transforms/terrain_edit.md",
    "id": "TEDIT-BLK-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Main block, then a ring of 12 per ring",
    "variants": "PC"
   },

@@ -9,7 +9,7 @@ DICE's instances carry, less `Name`, `MemoryReportGroup`, `Components`, `Enabled
 
 ### HUD-CFG-1: Two HUD configurations and the shared UI configuration
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Menu/HudConfig` and `Menu/Nam_HudConfig` (Vietnam's) are the HUD's `HudConfigAsset`s: the victory / defeat sounds per
 faction, objective sounds, vignettes and health vignette states, the artillery and laser-designator aiming states,
@@ -27,12 +27,14 @@ offsets, fade and maximum distances, text colours with colour-blind variants `Te
 | UIInputNodeDescription (GameSharedResources) | 338 | 1 | `menu/shared_config.dbx` | DescriptionSID, Input |
 | UINametag (UI) | 84 | 2 | `menu/hud_root.dbx`, `menu/nam_hud_root.dbx` | HealthFadeDistance, HealthMaxDistance, HealthbarOffset, Icon, IconFadeDistance, IconMaxDistance, IconOffset, TextColor, TextColor_CB, TextFadeDistance, TextMaxDistance, TextOffset |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### HUD-MENU-1: The menu configuration, movies, tips and the 3D menu scene
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Menu/MenuConfig`'s `MenuConfigAsset` names the front end's movies (intro, multiplayer intro, attract movie and idle
 time, game-over and pre-game-over movies, extra movies), the background music, credits, EULAs, the award grid and the
@@ -50,14 +52,16 @@ shaders. In a level, `MenuEntityData` (288, campaign levels mostly) opens a menu
 | UIShaderAsset (UI) | 1 | 1 | `systems/ui` |  |
 | MenuEntityData (GameSharedResources) | 288 | 74 | `levels/` | BodySid, HeaderSid, MenuId |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. The minimap and markers
 
 ### HUD-MAP-1: The minimap: the level's settings, the icon atlas and the zoom states
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A level's minimap is `LevelData.MinimapSettings`; its icons are `Menu/Minimap`'s two `UIAnimatedTextureManagerAsset`s
 (each builds an output atlas from `Groups`): 526 `UIAnimatedTextureGroup`s (an icon: size, colours, rotation, blink
@@ -74,13 +78,15 @@ when `ShowOnMinimap` is set and draws its `MapMarker` (GAME-CQ).
 | UIAnimatedTextureFrame (UI) | 952 | 4 | `menu/minimap` | Delay, Texture, Time, UVRect |
 | UIAnimatedTextureData (UI) | 2 | 2 | `menu/minimap` | Groups |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above; LevelData member MinimapSettings; CapturePointEntityData members MapMarker, ShowOnMinimap]
 [exe: BFBC2Game.exe strings UIMinimapZoomState_None ... UIMinimapZoomState_Artillery, UIMinimapShapeType_Circle ... _Square, enableMinimap, hideMinimap, setMinimapState, zoomMinimap, MinimapCameraOffsetData]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### HUD-MARK-1: Map markers, tooltips, counters and objective cameras
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `MapMarkerEntityData` (653, almost all in the campaign) is a 3D / minimap marker: its HUD icon, marker type, colour,
 radius, the team that sees it, blink time and whether it is a focus point; a `MissionObjectiveEntityData` lists its
@@ -94,14 +100,16 @@ markers (`MapMarkers`). A `TooltipEntityData` (44) shows a hint string with an i
 | HudCounterEntityData (GameSharedResources) | 1 | 1 | `levels/` | CounterType, DecreaseStep, IncreaseStep, MaxValue, MinValue, Position, StartValue |
 | MissionObjectiveHudData (GameSharedResources) | 2 | 1 | `levels/` | CameraDistance, CameraFov, CameraLookDistance, CameraPosition, CameraRotation, HorizontalBoundaries, VerticalBoundaries |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above; MissionObjectiveEntityData member MapMarkers]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Screen effects
 
 ### HUD-FX-1: Camera screen effects: CRT views, scope filters, level screen effects
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The UAV, TOW and helicopter gunner views draw through `CrtHudFxData` (scan lines, noise, a rolling bar, colour tint,
 brightness; 33) and the analog-link variant `CrtAnalogLinkHudFxData` (21); sniper scopes through
@@ -121,14 +129,16 @@ effect texture, blend mode, fades; 23) and fades through `ScreenFadeEntityData` 
 | RadarSweepComponentData (GameSharedResources) | 27 | 27 | `objects/vehicles` | OnlyShowEnemies, PulseDelay, Radius, ShowExplosives, ShowSoldiers, ShowVehicles, SoldierVehicleMinSpeed, SpottingSound, TimeToActivate, TimeToShowEnemies |
 | LockingControllerData (GameSharedResources) | 28 | 28 | `objects/vehicles`, `objects/weapons` | HoldStillThreshold, LockOnVisibleTargetsOnly, LockOnWorldSpacePos, LockTime, MinimumLockTime, PositionOnly, RayLength, ReleaseOnNewTargetTime, ReleaseTime, SampleRate, ZoomLevelLock |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. Spectator and kill cam
 
 ### HUD-SPEC-1: The spectator is a level entity with camera indices per target kind
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Each multiplayer level places `SpectateEntityData` (227 in DICE's levels: 4 - 5 per mode layer): a mode, a target,
 whether to target a controllable, its `Cameras` and which of them to use for a soldier, a vehicle, an air vehicle and
@@ -140,9 +150,11 @@ and `UseInHardcoreMode`. The executable has `ClientSpectateEntity` / `ServerSpec
 |---|---|---|---|---|
 | SpectateEntityData (GameSharedResources) | 227 | 62 | `levels/` | AirVehicleCameraIndex, Cameras, CapturePointCameraIndex, Mode, ShouldTargetControllable, SoldierCameraIndex, Target, UseInHardcoreMode, VehicleCameraIndex |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: SpectateEntityData 227 instances]
 [exe: BFBC2Game.exe strings ClientSpectateEntity, ServerSpectateEntity, doSpectate, MieSpectate]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### HUD-KILL-1: The kill cam has no camera class of its own
 
@@ -159,7 +171,7 @@ withdrawn: the death view is a `SpectateEntityData` camera chosen by HUD-KILL-2'
 
 ### HUD-KILL-2: The kill cam is the level's spectate entities, gated by `Server.KillCam` and hardcore
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `ServerSettings.KillCam` (module `Game`, a `Boolean` at 166; the setting `Server.KillCam`) switches the kill cam. The
 server publishes it to the server browser with `AutoBalance`, `Minimap`, `Crosshair` and the spotting switches
@@ -180,9 +192,11 @@ true 104. So the kill cam proper is the `StOwnKiller` and vehicle-ragdoll entiti
 hardcore server unless the entity says otherwise, and off everywhere with `Server.KillCam` off. Which of the
 entity's cameras the client then uses (`SoldierCameraIndex` ...: `ClientSpectateEntity`) is not traced.
 
-[test: core/tests/test_spec_probes.py::run_time]
+[test: retired: core/tests/test_spec_probes.py::run_time]
 [data: spec/probes/runtime.py on DICE's partitions, 2026-11-27: SpectateEntityData Target, Mode and UseInHardcoreMode as above (227)]
 [exe: BFBC2Game.exe ServerSpectateEntity's test 0x67AEE0: `cmp byte [eax+0xAC], 0` at 0x67AF22, `push "Server.KillCam"` (0x141DC68) at 0x67AF44, `mov eax, [edx+0x94]` at 0x67AF56; callers 0x67E26E, 0x681987; the browser's publish 0x84FE22 - 0x84FF3B and read 0x603BA6]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

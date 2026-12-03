@@ -6,7 +6,7 @@ SCR-EVT-3 followed to the constructors they call. The tables are generated (do n
 
 ### RTTI-FAC-1: Which run-time class each data class makes, from the factories' constructors
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A factory of the server's registry (148 registrations) or the client's (100, SCR-EVT-3) is a small object whose
 vtable's slot 1 returns the data class's class info (`mov eax, <info>; ret`), slot 3 the size of the entity it makes
@@ -37,13 +37,15 @@ entities make; their run-time classes are the `...Component` rows of RTTI-GDLL-1
 three banger factories (`BangerEntityData`, `TreeBangerEntityData`, `DetailedTreeBangerEntityData`: their
 constructors store no vtable this walk recognises; `ClientBangerEntity` and `ClientTreeBangerEntity` by name).
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/probes/typeinfo.py --measure, 2026-11-27: factories server 148, client 100; resolved pairs server 110, client 75; 173 classes made]
 [exe: BFBC2Game.exe factory registries 0x157041C (register 0x71C790) and 0x1572768 (0x8B6A60); the server's create 0x711740 calls slot 4 (e.g. the factory vtable 0x1427568: slot 3 `mov eax, 0x30; ret 4`, slot 4 0x6FBDA0 allocates 0x30 and jumps to the constructor 0x586AC0), the client's create 0x8A07F0 calls slot 6 (`call [eax+0x18]` at 0x8A08ED)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### RTTI-GDLL-1: The server's run-time classes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The hierarchy: `Entity` -> `LogicEntity` -> `GameEntity` -> `ServerEntity` (115 descendants in `GameDll`; 44 bytes),
 `LogicEntity` -> `Component` -> `ServerComponent` (24), and `WeaponFiringEffects` -> `ServerWeaponFiringEffects` (the
@@ -221,12 +223,14 @@ entity makes (`ServerSpawnEntity`'s soldiers, `ServerOrderEntity`).
 | WeaponFiringEffects | - | 208 | - |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: GameDll records not named Client* 163]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GDLL-2: The client's run-time classes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `GameEntity` -> `ClientEntity` (65 descendants), `Component` -> `ClientComponent` (24) and `WeaponFiringEffects` ->
 `ClientWeaponFiringEffects`; `ClientSoldierEntity` is 1,600 bytes against the server's 976. The client makes fewer kinds than the server: no logic, trigger or order entities (those run on the server and reach the
@@ -337,5 +341,7 @@ gameplay entities.
 | ClientWingComponent | ClientPartComponent | 240 | - |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: GameDll records named Client* 99]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

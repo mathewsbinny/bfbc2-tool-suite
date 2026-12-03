@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -14,13 +14,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-STATE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A destructible part is a PartComponentData with health states"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -30,7 +30,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-STATE-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Two states per part, stored lowest health first"
   },
   {
@@ -60,7 +60,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -70,7 +70,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-STATE-4",
-   "status": "verified",
+   "status": "observed",
    "title": "The last state shows nothing and plays the destruction effects"
   },
   {
@@ -92,7 +92,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -102,7 +102,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-STATE-6",
-   "status": "verified",
+   "status": "observed",
    "title": "Object collapse settings"
   },
   {
@@ -120,7 +120,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -130,13 +130,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-PART-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Part flags and links"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -146,7 +146,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-PART-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Bangers"
   },
   {
@@ -192,7 +192,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -202,13 +202,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-MESH-2",
-   "status": "verified",
+   "status": "observed",
    "title": "State naming"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -218,13 +218,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-MESH-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Wrecks and debris are blueprints of their own"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -234,13 +234,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-MESH-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Soot"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -250,7 +250,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-TERR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Destruction is a rule layer of the patch shaders",
    "variants": "PC"
   },
@@ -278,7 +278,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_materials"
     },
     {
@@ -288,13 +288,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-TERR-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Crater size per material pair"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::terrain_partitions"
     },
     {
@@ -304,13 +304,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-TERR-4",
-   "status": "verified",
+   "status": "observed",
    "title": "TerrainData's destruction fields"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -320,7 +320,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-MG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Most static group members are destructible"
   },
   {
@@ -350,7 +350,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -360,13 +360,13 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-MG-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The members' health-state arrays are empty in the files"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_destruction"
     },
     {
@@ -376,7 +376,7 @@
    ],
    "file": "spec/engine/destruction.md",
    "id": "DSTR-MG-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Collapse kill zones"
   }
  ]

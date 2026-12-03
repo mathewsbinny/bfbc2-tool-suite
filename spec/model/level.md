@@ -13,48 +13,54 @@ counts of some rules cover the first 28 of them), 2026-11-19; structure only.
 
 ### LEVEL-PART-1: The level partition and its primary instance
 
-Status: **verified**
+Status: **implemented**
 
 The level `<LV>` is the partition `Levels/<LV>.dbx` of the bundle `levels/<lv>/level-00.fbrb`. Its primary
 instance is its only `LevelData` instance, it is the partition's first instance, and its `id` is `<LV>`.
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): 74 of 74 with one LevelData, the primary and first instance, id = the level's name]
 [data: 28 level partitions: primary instance type LevelData in 28, at index 0 in 28, id equal to the level name in 28, exactly one LevelData in 28]
 [code: rust/bc2-levelwrite/src/write.rs:143-145]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### LEVEL-PART-2: No layers or sub-worlds
 
-Status: **verified**
+Status: **observed**
 
 A Frostbite 1 / BFBC2 level has no layer or sub-world partitions: the level partition holds the level's entities
 directly, and the only other partitions it owns are its model-group placements (LEVEL-MG-2) and the root files
 found by name (PART-NAME-3). Game-mode content is not a separate layer either; a mode layout is a whole level of
 its own (`MP_005GR`) that loads its base level's bundles.
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): no instance type containing SubWorld or Layer]
 [data: 32 level partitions: no instance type containing SubWorld or Layer; the World-named types are WorldObjectListData 159 and BigWorldSetting 6]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1059-1061]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1059-1061]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-PART-3: Instances in the level partition
 
-Status: **verified**
+Status: **observed**
 
 The level partition holds every placed entity of the level (placed objects, spawns, triggers, areas, orders, sounds,
 effects, event logic), the model groups and their members, the terrain, environment map and forests, the terrain
 splines and their points, and helper data (area geometry points, voice-over lines, object sets). It holds 1,500 to
 8,500 `Objects` items per level.
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): Objects items per level 1,690 - 8,419]
 [data: 28 level partitions: Objects items per level between 1,500 and 8,500; top listed types ReferenceObjectData 58,054, AreaGeometryEntityData 14,621, GameEffectEntityData 6,089]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. LevelData
 
 ### LEVEL-DATA-1: LevelData's members
 
-Status: **verified**
+Status: **observed**
 
 `LevelData` has, in every level partition, these members among others: `Name` (text), `Objects` (array),
 `EventConnections` (array), `LevelDescription` (complex), `MaterialGrid`, `ExclusiveStaticCullTree`,
@@ -63,9 +69,11 @@ Status: **verified**
 `DefaultFOV`, `InfantryFOVMultiplier`, `FriendlyDamageModifier` (floats), `MinimapSettings`,
 `EmitterSystemMetrics` (complexes), `VoiceOvers`, `VoiceOverLines` (arrays).
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): every member present in 74 of 74 LevelData instances with the kind listed]
 [data: 28 level partitions: each of these members present in 28 of 28 LevelData instances, with the same kind in all]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-DATA-2: LevelData.Name is the level's path
 
@@ -76,7 +84,7 @@ description's `LevelName` to the new name.
 
 [code: rust/bc2-levelwrite/src/mpconvert.rs:1062-1075] [code: rust/bc2-levelwrite/src/export.rs:885-886]
 [test: rust/bc2-levelwrite/src/mpconvert.rs::names_follow_the_level_and_case]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1055-1056]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1055-1056]
 
 ### LEVEL-DATA-3: Campaign and multiplayer values
 
@@ -87,7 +95,7 @@ A campaign level sets `HasAI` true, `StartLevelFadedToBlack`, a `SubtitleAsset`,
 empty and 1.
 
 [data: DICE's MP_SP_005CQ against SP_005, SP_01, MP_005 and MP_009CQ, instance type by instance type (round E3)]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1019-1024]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1019-1024]
 
 ### LEVEL-DESC-1: The level's description
 
@@ -101,7 +109,7 @@ loads: `GameMode` (a reference to `gamemodes/<mode>/<guid>`), `FactionTeam1` / `
 
 [exe: state 13 crash, _stricmp in the name table 0xBD2D30 (OPFOR BFBC2_NAPISAL_RESEARCH.md (private research notes))]
 [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:180-181]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1037-1041] [code: rust/bc2-levelwrite/src/export.rs:49-50]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1037-1041] [code: rust/bc2-levelwrite/src/export.rs:49-50]
 
 ### LEVEL-DESC-2: A GameMode that does not resolve crashes
 
@@ -109,13 +117,13 @@ Status: **observed**
 
 A description whose `GameMode` reference does not resolve crashes the game at 0x74EAB3 (Coral Sea).
 
-[exe: BFBC2Game.exe 0x74EAB3] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1704]
+[exe: BFBC2Game.exe 0x74EAB3] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1704]
 
 ## 3. The Objects list
 
 ### LEVEL-OBJ-1: What is listed
 
-Status: **verified**
+Status: **observed**
 
 `LevelData.Objects` is a reference array of **local** items: the level's top-level entities. Placed objects,
 spawns, triggers, orders, effects, sounds, event logic, the terrain, model groups, forests and the static
@@ -123,31 +131,37 @@ environment map are listed. Not listed: model-group and tree members, mesh entit
 area geometry points that only belong to an area, voice-over lines, object sets, and `LevelData` itself; they are
 reached through the listed ones.
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): 230,818 Objects items, all local; 445 world objects, all listed; LevelData never listed]
 [data: 28 level partitions: 103,749 Objects items, all local; unlisted types include TerrainSplinePlanePointData 17,847, StaticModelGroupMemberData 1,240, ObjectSet 1,154, HavokAsset 129, LevelData 28]
 [data: world objects in 32 level partitions: TerrainEntityData 32, StaticModelGroupEntityData 54, MiddlegrowthModelGroupEntityData 44, RigidModelGroupEntityData 16, ForestEntityData 32, StaticEnvmapEntityData 28, all listed]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### LEVEL-OBJ-2: No null or dangling item
 
-Status: **verified**
+Status: **implemented**
 
 Every `Objects` item must name an instance of the partition. The game reads the list without a check
 (Md5Buffer, 0x6EFBC0): a `null` item, or one naming no instance, crashes it at 0x006EFF8A.
 
 [exe: BFBC2Game.exe 0x6EFBC0 (Md5Buffer), fault at 0x006EFF8A]
-[code: rust/bc2-formats/src/dbxedit/check.rs:317-343] [test: core/tests/test_dbxedit.py::cases]
-[doc: bfbc2-dbx-tools/FORMAT.md:165-166]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:317-343] [test: retired: core/tests/test_dbxedit.py::cases]
+[doc: docs/formats/dbx.md:165-166]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-OBJ-3: World objects must be listed to load
 
-Status: **verified**
+Status: **implemented**
 
 Terrain, model groups, forests and the static environment map that are not in `Objects` are not loaded (missing
 terrain or buildings in game). DbxEdit's `check` warns about them.
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:253-258] [code: rust/bc2-formats/src/dbxedit/check.rs:370-412]
-[test: core/tests/test_dbxedit.py::cases] [doc: bfbc2-dbx-tools/FORMAT.md:171-172]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:253-258] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:370-412]
+[test: retired: core/tests/test_dbxedit.py::cases] [doc: docs/formats/dbx.md:171-172]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-OBJ-4: A new instance gets an Objects item
 
@@ -163,28 +177,32 @@ instance whose original has one, and removes the item of a deleted instance (REF
 
 ### LEVEL-EVT-1: Where and what
 
-Status: **verified**
+Status: **implemented**
 
 A level's event connections are one array, `LevelData.EventConnections`, of unnamed `complex` elements; no other
 instance of the level partition has `EventConnections`. Each connection has four members in this order: `Source`
 and `Target` (references), `SourceEvent` and `TargetEvent` (complexes, each a `Name` text and an `Id` 4-byte
 number): "when Source fires SourceEvent, send TargetEvent to Target".
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): EventConnections only on LevelData; 57,667 connections, all with Source, Target, SourceEvent, TargetEvent; 115,334 event complexes, all Name (text), Id (numbers)]
 [data: 28 level partitions: EventConnections only on LevelData (28), 26,892 connections, every one with the members Source, Target, SourceEvent, TargetEvent; all 53,784 event complexes are Name (text), Id (numbers)]
 [code: rust/bc2-levelwrite/src/write.rs:200-218]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### LEVEL-EVT-2: Connection ends
 
-Status: **verified**
+Status: **observed**
 
 A connection's ends are local references, except that a `Target` (rarely a `Source`) may be an external
 reference to an instance of another partition (a shared entity).
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): Source local 57,661, external 6; Target local 55,934, external 1,733; no null end]
 [data: 28 level partitions: Source local 26,889, external 3; Target local 26,517, external 375; no null end]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-EVT-3: Deleting an entity deletes its connections
 
@@ -200,38 +218,44 @@ re-pointed.
 
 ### LEVEL-SLOT-1: Enumeration is the static cull slot
 
-Status: **verified**
+Status: **implemented**
 
 A placed object's (`ReferenceObjectData`) `Enumeration` is a one-value 4-byte number: its slot in the level's static
 cull trees (the trees `LevelData` names). It is `EnumOffset` + the object's first leaf in the exclusive tree, and the
 object owns consecutive leaves from there. 0 means the object is not in the trees (dynamic props).
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:64-69] [code: rust/bc2-levelwrite/src/culltree.rs:5-10]
-[test: core/tests/test_dbxedit.py::cases]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:64-69] [code: rust/bc2-levelwrite/src/culltree.rs:5-10]
+[test: retired: core/tests/test_dbxedit.py::cases]
 [data: 32 level partitions: 66,633 placed objects, 7,986 with slot 0]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-SLOT-2: Nonzero slots are unique
 
-Status: **verified**
+Status: **implemented**
 
 Within a level no two placed objects have the same nonzero slot. Objects that share one are shown and hidden
 together (see-through houses and cars when moving); an object at slot 0 draws see-through and cannot be destroyed.
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): duplicate nonzero placed-object slots 0]
 [data: 32 level partitions: duplicate nonzero slots 0]
-[code: rust/bc2-formats/src/dbxedit/check.rs:415-440] [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:282-286]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:415-440] [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:282-286]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-SLOT-3: Slots belong to a tree
 
-Status: **verified**
+Status: **implemented**
 
 Slots are only meaningful against the cull trees they were built for. Moving a level's objects to another level's
 cull trees requires every object to take the slot of the same object in that level: by GUID, else by blueprint and
 position to 0.1 m, else the nearest unused same-blueprint object within 50 m, else 0 (DbxEdit `fixslots`).
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:143-221] [test: core/tests/test_dbxedit.py::cases]
-[doc: bfbc2-dbx-tools/FORMAT.md:182-189]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:143-221] [test: retired: core/tests/test_dbxedit.py::cases]
+[doc: docs/formats/dbx.md:182-189]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-ENT-1: Teams are enumerations
 
@@ -257,7 +281,7 @@ open.
 
 ### LEVEL-MG-1: Groups and members
 
-Status: **verified**
+Status: **observed**
 
 A model group (`StaticModelGroupEntityData`, `RigidModelGroupEntityData`, `MiddlegrowthModelGroupEntityData`,
 `ForestEntityData`) is a listed instance of the level partition with a `Transform`, an `Enumeration`, a local
@@ -267,9 +291,11 @@ member (`StaticModelGroupMemberData`, `RigidModelGroupMemberData`, `Middlegrowth
 its mesh by `MeshEntityType` (local: `RigidMeshEntityData`, `CompositeMeshEntityData` or `TreeMeshEntityData`), and
 counts `InstanceCount`, `FirstPhysicsPart`, `PhysicsPartCount`, `PhysicsPartCountPerInstance`.
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): 299 groups, all with Transform, Enumeration, MemberDatas and a local PhysicsEntityData; 3,352 members, all local and unlisted, with a local mesh entity, an external MemberType under objects/, vegetation/ or terrains/, and the four counts]
 [data: 32 level partitions: 146 groups, 1,676 members; PhysicsData local PhysicsEntityData on all 146; MeshEntityType local on all members; MemberType external on all members]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-MG-2: Placements live in `_HavokAsset` partitions
 
@@ -285,14 +311,16 @@ order). The suite places one group member per `Assets` item.
 
 ### LEVEL-MG-3: Null PhysicsData or MeshEntityType crashes
 
-Status: **verified**
+Status: **implemented**
 
 A `null` `PhysicsData` or `MeshEntityType` on a model group, group member, forest or tree member crashes the
 model-group set-up at 0x00AF7144. Terrain is exempt: its `PhysicsData` is `null` in every level, its collision comes
 from the height field.
 
-[exe: BFBC2Game.exe 0x00AF7144] [code: rust/bc2-formats/src/dbxedit/check.rs:247-259]
-[test: core/tests/test_dbxedit.py::cases] [data: 32 of 32 TerrainEntityData with PhysicsData null]
+[exe: BFBC2Game.exe 0x00AF7144] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:247-259]
+[test: retired: core/tests/test_dbxedit.py::cases] [data: 32 of 32 TerrainEntityData with PhysicsData null]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### LEVEL-MG-4: The group's part counts must match the member's physics
 
@@ -369,16 +397,18 @@ found by name (`Terrains/<Name>/<Name>.Heightfield-000.res`, PART-NAME-2) in the
 
 ### LEVEL-ENV-1: The static environment map
 
-Status: **verified**
+Status: **observed**
 
 `StaticEnvmapEntityData` names its environment map texture by `StaticEnvmap`, an external reference under
 `terrains/`, and must be listed in `Objects` (LEVEL-OBJ-3). DICE's levels hold one, except 6 with none (MP_002,
 MP_002SR, MP_007, MP_007GR, MP_007SDM, SP_008_B) and MP_004 / MP_004SDM with three, two of them with a null
 `StaticEnvmap` (corrected 2026-11-22, round SPV1: the earlier text said one per level).
 
-[test: core/tests/test_spec_probes.py::level_partitions]
+[test: retired: core/tests/test_spec_probes.py::level_partitions]
 [data: spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's, else Dist's): 72 StaticEnvmapEntityData in 68 levels (66 with one, 2 with three, 6 with none), all listed; StaticEnvmap external under terrains/ on 68, null on 4]
 [data: 28 StaticEnvmapEntityData in 32 level partitions, all listed, StaticEnvmap external under terrains/]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 8. The multiplayer layer
 
@@ -392,7 +422,7 @@ filters), ticket counters, `PreRound`, `Spectate`, squads, messages, the announc
 between them. Without it a campaign level hosted as a match stalls in session state 14.
 
 [data: the Conquest layer is the same set of types on every stock Conquest level; OPFOR's SP_005 hosting test stalled in state 14]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1007-1018]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1007-1018]
 
 ## Open questions
 

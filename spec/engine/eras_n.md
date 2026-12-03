@@ -53,7 +53,7 @@ four GM1 found dead or never compared stay so (ERA-N-7).
 
 ### ERA-N-2: The menu tracker keeps four pages, and DICE's page 3 is the Store
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 This is the "new item" tracker of ERA-SITE-5 (UI +0xC8A38). Its outer map's key, node +0x10, is a **page** of the
 compiled enum `UIMenuTrackerPage`: Awards 0, MenuUnlocks 1, MenuUnlocksVietnam 2, Store 3, Count 4. Each page holds a
@@ -90,14 +90,16 @@ the loader never reads back. The rule for N eras:
   address (the node step: 0x920D86, 0x920ED6, 0x921016, 0x921166). The boolean `sete` (GM1's `seen.*`) is then dead
   and needs no patch.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: `tracker_pages` 4 (the immediate at 0x9573D1); ranges `tracker.bound`, `tracker.writer`, `seen.a.key` - `seen.d.key` with their digests, on instruction boundaries]
 [data: spec/engine/typeinfo/game_shared.md, UIMenuTrackerPage: Awards 0, MenuUnlocks 1, MenuUnlocksVietnam 2, Store 3, Count 4]
 [exe: BFBC2Game.exe 0x9573F0 - 0x957743 (state 7 -> 15 at 0x95741E - 0x957428; page 0 loop 0x957460 - 0x9574BA; page 1 0x9574F1 - 0x95754B; page 2 0x9575CD - 0x957627); 0x957140 - 0x9573EE (0x9571DD - 0x9571F2 the name, 0x95720A the getter 0x80D4B0, `;` 0x140A434, bound 0x9573D1); 0x932CB0 - 0x932E6B (`:%d` 0x14183E0, 0x82FCF0, 0x9205A0); 0x94D440 (byte flag: +0x138 or +0x134); 0x920D24 - 0x920D86; callers of 0x955520 and 0x921200 (all in 0x957140 / 0x9573F0)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### ERA-N-3: The N-era patch ranges beyond GM1's
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The probe records a digest of each of these. Each range ends on an instruction boundary, and none overlaps a range
 ERA-LIC-2 keeps.
@@ -113,8 +115,10 @@ ERA-LIC-2 keeps.
 
 GM1's other ranges stand. The online `search.*` ranges are not patched (ERA-N-13).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: `n_sites` 9 digests, `n_ragged` none, `n_keep_overlap` none]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ERA-N-4: Two immediates bound N; every other site reads the table
 

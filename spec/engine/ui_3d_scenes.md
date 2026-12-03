@@ -8,7 +8,11 @@ topographical minimap, together with the conversion and host-runtime invariants 
 
 ### UI3D-SYS-1: `UI3DSystemAsset` scene container
 
-Status: **verified** · Variants: PC, Xbox 360 (BFBC1)
+Status: **inferred** · Variants: PC, Xbox 360 (BFBC1)
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 `UI3DSystemAsset` defines an isolated 3D scene rendered inside a Flash/APT UI viewport (separate from the main world
 renderer). Each scene pairs a camera rig, geometry/mesh references (`RigidMeshSet` / `SkinnedMeshSet`), per-scene
@@ -21,7 +25,11 @@ lighting state, and optional camera/mesh animation tracks driven by UI ActionScr
 
 ### UI3D-GRK-1: Gunrack scene lighting (`GunrackLighting`)
 
-Status: **verified** · Variants: PC (BFBC1 era)
+Status: **inferred** · Variants: PC (BFBC1 era)
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 The BFBC1 Gunrack renders unlocked weapons inside the Weapons & Gadgets menu using a dedicated lighting rig
 (`GunrackLighting`). Without explicit Gunrack key/fill/ambient light state, ported Xbox 360 weapon meshes render dark
@@ -32,7 +40,11 @@ or unlit under the PC menu renderer because the front-end UI viewport has no wor
 
 ### UI3D-GRK-2: Redeem-code visibility default (`REDEEM_VISIBLE_DEFAULT`)
 
-Status: **verified** · Variants: PC (BFBC1 era)
+Status: **inferred** · Variants: PC (BFBC1 era)
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 BFBC1's Weapons & Gadgets menu includes a "Find All Five" / Redeem Code slot that queries EA online services on
 console. In offline PC operation, the slot is governed by `REDEEM_VISIBLE_DEFAULT` so menu navigation remains
@@ -44,7 +56,11 @@ consistent without triggering dead online prompts.
 
 ### UI3D-MMAP-1: Suppressing 2D minimap texture fallback on 3D minimap levels
 
-Status: **verified** · Variants: PC (BFBC1 SP & MP)
+Status: **inferred** · Variants: PC (BFBC1 SP & MP)
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 BFBC1 levels use a 3D mesh-based minimap rather than BFBC2's flat 2D `MinimapTexture` asset. If a BFBC1
 `LevelDescriptionAsset` retains a stale or placeholder 2D `MinimapTexture` reference, the PC HUD binds the 2D texture
@@ -57,7 +73,11 @@ layer over the 3D minimap viewport.
 
 ### UI3D-MMAP-2: 3D minimap bundle integrity
 
-Status: **verified** · Variants: PC (BFBC1 SP & MP)
+Status: **inferred** · Variants: PC (BFBC1 SP & MP)
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 Each BFBC1 level's 3D minimap bundle must contain valid PC-converted mesh set, LOD `MeshData`, and shader database
 entries so the UI 3D renderer can draw the terrain silhouette without missing-mesh or donor-shader faults.
@@ -67,7 +87,11 @@ entries so the UI 3D renderer can draw the terrain silhouette without missing-me
 
 ### UI3D-HUD-1: Console `minimapSize` scalar setter guard
 
-Status: **verified** · Variants: PC (BFBC1 / BF1943 HUD movies)
+Status: **inferred** · Variants: PC (BFBC1 / BF1943 HUD movies)
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 Console HUD Flash movies may pass a single scalar value to HUD setter case `0x61` (`minimapSize`) where PC
 `BFBC2Game.exe` (`0x0142B7C8` / `0x00758590`) expects a structured value.

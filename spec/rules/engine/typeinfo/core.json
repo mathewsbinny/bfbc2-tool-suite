@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/engine/typeinfo/core.md",
    "id": "RTTI-REG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Every record is registered by a static initialiser, five ways",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -39,14 +39,14 @@
    ],
    "file": "spec/engine/typeinfo/core.md",
    "id": "RTTI-MEM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A member is a 24-byte descriptor; a record lists only its own",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -56,14 +56,14 @@
    ],
    "file": "spec/engine/typeinfo/core.md",
    "id": "RTTI-DBX-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The run-time members are DICE's DBX fields, less the pipeline's",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -77,14 +77,14 @@
    ],
    "file": "spec/engine/typeinfo/core.md",
    "id": "RTTI-DBX-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The pathfinding switches and the AI's sensing template are pipeline-only",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -94,7 +94,7 @@
    ],
    "file": "spec/engine/typeinfo/core.md",
    "id": "RTTI-CORE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`Core`'s records",
    "variants": "PC"
   }

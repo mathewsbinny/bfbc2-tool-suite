@@ -45,11 +45,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/model.rs:171-183"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/model.rs:171-183"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/model.rs::lookups"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/model.rs::lookups"
     },
     {
      "kind": "data",
@@ -97,7 +97,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:134"
+     "ref": "docs/formats/dbx.md:134"
     }
    ],
    "file": "spec/model/types.md",
@@ -149,15 +149,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/model.rs:165-169"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/model.rs:165-169"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:261-288"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:261-288"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/model.rs::lookups"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/model.rs::lookups"
     }
    ],
    "file": "spec/model/types.md",
@@ -185,7 +185,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:261-263"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:261-263"
     }
    ],
    "file": "spec/model/types.md",
@@ -249,7 +249,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:134"
+     "ref": "docs/formats/dbx.md:134"
     }
    ],
    "file": "spec/model/types.md",
@@ -317,11 +317,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/number.rs:9-18"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/number.rs:9-18"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/number.rs::number_texts"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts"
     }
    ],
    "file": "spec/model/types.md",
@@ -333,15 +333,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/number.rs:189-200"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/number.rs:189-200"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/dbx/number.rs::number_texts"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-dbx-tools/FORMAT.md:126-137"
+     "ref": "docs/formats/dbx.md:126-137"
     }
    ],
    "file": "spec/model/types.md",
@@ -397,11 +397,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:77-81"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:77-81"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbx/edit.rs:795-799"
+     "ref": "xenolith:engines/frostbite-core/src/dbx/edit.rs:797-801"
     },
     {
      "kind": "test",

@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-FLOW-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Objectives and saves",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -35,14 +35,14 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-FLOW-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Fades, input restrictions, videos and scripted fire",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -52,14 +52,14 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-TRIG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The trigger entities",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -69,14 +69,14 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-CUT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A cutscene is an entity with soldier, vehicle, object and camera tracks",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -86,14 +86,14 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-WORLD-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Waypoints, animated soldiers, ambient models and fire targets",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -103,14 +103,14 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-DESC-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Level descriptions and rich presence",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
@@ -124,7 +124,7 @@
    ],
    "file": "spec/engine/campaign.md",
    "id": "CAMP-SAVE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The campaign save: a `header` and a `body` stream in `GameSettings.bin`",
    "variants": "PC"
   },

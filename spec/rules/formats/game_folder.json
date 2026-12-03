@@ -4,11 +4,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "spec/probes/census.py::check"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/formats/game_folder.md",
    "id": "GFILE-KIND-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Sixteen kinds of file",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -39,14 +39,14 @@
    ],
    "file": "spec/formats/game_folder.md",
    "id": "GFILE-AHM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The aerial height map: a 28-byte header and 16-bit heights",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -60,14 +60,14 @@
    ],
    "file": "spec/formats/game_folder.md",
    "id": "GFILE-DBM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`database.dbmanifest` is DICE's editor database manifest",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -88,7 +88,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -98,14 +98,14 @@
    ],
    "file": "spec/formats/game_folder.md",
    "id": "GFILE-INST-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`InstallationData.xml` and `UpdateHistory.log` are the patcher's record",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -115,7 +115,7 @@
    ],
    "file": "spec/formats/game_folder.md",
    "id": "GFILE-LOGO-1",
-   "status": "verified",
+   "status": "observed",
    "title": "`dialoglogo128x128.jpg` is a 128 x 128 JPEG nothing in the folder names",
    "variants": "PC"
   }

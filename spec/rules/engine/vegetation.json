@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::level_partitions"
     },
     {
@@ -12,7 +12,7 @@
      "ref": "spec/probes/level.py, round SPV1 2026-11-22, DICE's 74 level partitions (Package's copy where DICE's): ForestEntityData 74 in 74, TreeMemberData 396 (InstanceCount sum 97,199), TreeMeshEntityData 737, MiddlegrowthModelGroupEntityData 93 in 71, MiddlegrowthModelGroupMemberData 341 (82,916); the member folders as listed (the table's 97,190 and 82,908 are the Dist copies'); the undergrowth row is VEG-UG-1's check"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::visual_terrains"
     },
     {
@@ -22,7 +22,7 @@
    ],
    "file": "spec/engine/vegetation.md",
    "id": "VEG-CLS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Forest, middlegrowth and undergrowth",
    "variants": "PC"
   },
@@ -59,7 +59,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:221-223"
+     "ref": "docs/formats/console_convert.md:221-223"
     }
    ],
    "file": "spec/engine/vegetation.md",
@@ -72,7 +72,7 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::visual_terrains"
+     "ref": "rust/bc2-render/tests/visual_terrains.rs::every_dice_visual_terrain_reads_with_its_undergrowth"
     },
     {
      "kind": "data",
@@ -97,7 +97,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "core/tests/test_spec_probes.py::visual_terrains"
+     "ref": "rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string"
     },
     {
      "kind": "test",
@@ -122,10 +126,6 @@
     {
      "kind": "test",
      "ref": "rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string"
-    },
-    {
-     "kind": "test",
-     "ref": "bfbc2-console-convert/tests/test_terrain.py::pc_visual_terrains"
     },
     {
      "kind": "data",
@@ -158,7 +158,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::visual_terrains"
     },
     {
@@ -172,7 +172,7 @@
    ],
    "file": "spec/engine/vegetation.md",
    "id": "VEG-UG-5",
-   "status": "verified",
+   "status": "observed",
    "title": "The 12 numbers' fields",
    "variants": "PC"
   },
@@ -235,7 +235,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::undergrowth_sway"
     },
     {
@@ -249,7 +249,7 @@
    ],
    "file": "spec/engine/vegetation.md",
    "id": "VEG-UG-10",
-   "status": "verified",
+   "status": "observed",
    "title": "The undergrowth vertex programs sway each vertex sideways by its height",
    "variants": "PC"
   },

@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -14,14 +14,14 @@
    ],
    "file": "spec/engine/sound_graph.md",
    "id": "SGR-WIRE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A sound is a node graph wired by ports and connections",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -31,14 +31,14 @@
    ],
    "file": "spec/engine/sound_graph.md",
    "id": "SGR-NODE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Samplers play waves; processing nodes shape them",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -48,14 +48,14 @@
    ],
    "file": "spec/engine/sound_graph.md",
    "id": "SGR-OUT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Outputs and emitters place the sound in the world",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -65,14 +65,14 @@
    ],
    "file": "spec/engine/sound_graph.md",
    "id": "SGR-VO-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Voice-over trees, dialog lines and the trigger tables",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::census"
     },
     {
@@ -82,18 +82,18 @@
    ],
    "file": "spec/engine/sound_graph.md",
    "id": "SGR-MIX-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Sound states, the HDR mix, mixer groups, stream pools, master settings",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::run_time"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::typeinfo"
     },
     {
@@ -103,7 +103,7 @@
    ],
    "file": "spec/engine/sound_graph.md",
    "id": "SGR-NODE-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Each node data class has a factory; the enumerations' numbers",
    "variants": "PC"
   }

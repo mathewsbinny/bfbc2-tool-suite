@@ -25,7 +25,7 @@ DICE's AI writes the last stage directly (BOT-CTL-2, BOT-CTL-3): bots have no co
 
 ### INP-ENUM-1: Fifty entry input actions
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `EntryInputActionEnum` (field table 0x01C27C58, records of 0x18 bytes, name at +0, value at +0x10) has 50 values:
 0 `EiaThrottle`, 1 `EiaStrafe`, 2 `EiaBrake`, 3 `EiaHandBrake`, 4 `EiaYaw`, 5 `EiaPitch`, 6 `EiaRoll`, 7
@@ -38,20 +38,24 @@ Status: **verified** · Variants: PC
 `EiaSayAllChat`, `EiaSayTeamChat`, `EiaSaySquadChat`, `EiaSayLeaderChat`, 49 `EiaUndefined`. An entry's input state
 holds the 49 actions 0 - 48 (the AI clears exactly these, BOT-CTL-3).
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe EntryInputActionEnum field table 0x01C27C58 (50 records, EiaThrottle 0 ... EiaUndefined 49)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### INP-ENUM-2: Seventy-seven input concepts
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A binding names a **concept**, not an action: the concept enumeration (field table from 0x01C2F140) has 77 values, 0
 `ConceptMoveFB` ... 75 `ConceptPushToTalk`, 76 `ConceptUndefined`. Concepts are finer than actions (`ConceptMoveFB`
 and the halves `ConceptMoveForward` / `ConceptMoveBackward`, `ConceptCrouch` / `ConceptChangePose` / `ConceptLie`,
 nine `ConceptSelectInventoryItem*`, map and menu concepts the server never sees).
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe the concept enumeration's field table from 0x01C2F140 (77 records)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### INP-ENUM-3: The device enumerations
 
@@ -72,7 +76,7 @@ build's control names `IntStart` ... `IntRightThumbYDownNormalized` (46, `IntUnd
 
 ### INP-DATA-1: Concept partitions: device bindings per concept
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A concept partition (`Input/<Name>InputConcepts`, in the startup bundle) is one `EntryInputActionMapsData`
 (`ActionMapSettingsScheme`, `DefaultInputActionMap`, `InputActionMaps`) holding `EntryInputActionMapData` maps
@@ -97,13 +101,15 @@ A concept partition (`Input/<Name>InputConcepts`, in the startup bundle) is one 
 land and 11 of 42 air, CONTROLLER_PLAN 2.1. The `Venice*` partitions are the campaign's WWII prologue's, `sp_01`: its
 soldier, tank and missile.)
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [data: spec/probes/options.py, 2026-11-23: DICE's startup bundle, the eight concept partitions' instance counts above]
 [doc: bfo:docs/plans/opfor/CONTROLLER_PLAN.md:51-78]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### INP-DATA-2: Mapping partitions: concept to entry input action, per player entry
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A mapping partition (`Input/InputMappings/<Name>InputMapping`, in the commons' level bundles) is one
 `InputActionMappingsData` whose `Mappings` are `EntryInputActionMappingData` pairs (`ConceptIdentifier`,
@@ -112,12 +118,14 @@ A mapping partition (`Input/InputMappings/<Name>InputMapping`, in the commons' l
 `BFBC2VehicleInputMapping` 42, `BFBC2AirInputMapping` 40, `BFBC2GunnerInputMapping` 38, `BFBC2UAVInputMapping` 19
 (`mp_common`'s level bundle).
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [data: spec/probes/options.py, 2026-11-23: mp_common's level-00 bundle, the five mapping partitions' pairs]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### INP-CFG-1: The input configuration: four user maps and the controls screen's layout
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Game.InputConfiguration` (SET-ENG-1) names the startup bundle's `Input/InputConfiguration`: one
 `InputConfigurationAsset` with a `DefaultInputConceptDefinition` (`BFBC2DefaultInputConcepts`), stance options
@@ -137,8 +145,10 @@ A row is a `OneOptionAxisEditableAction` (33 instances) or a `OneOptionButtonEdi
 `Header` (its label's localisation key) and, for an axis, `Invert`. 81 of the 82 are listed; one is defined and in no
 layout.
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [data: spec/probes/options.py, 2026-11-23: Input/InputConfiguration: 4 maps, 36 / 18 / 15 / 12 rows, 33 + 49 editable actions, 81 listed]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. The user's bindings
 
@@ -165,7 +175,7 @@ confirmed or cancelled and on a reset (0x5B1810, 0x5B1920, 0x5B325E). The names 
 
 ### INP-UI-1: The controls screen's names
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The controls page uses the menu name table (APT-LOAD-3):
 
@@ -181,8 +191,10 @@ The controls page uses the menu name table (APT-LOAD-3):
 | `controlsSliderMoved`, `controlInvertToggle` | 0xCC, 0xCD | command | a slider or an invert switch (SET-UI-2) |
 | `setActiveInputScheme` | 0xAA | command | the control scheme (no DICE movie names it) |
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe name table 0x0143C898; dispatcher 0x95E680 cases 0xC6 -> 0x9633DA (0x5B1810), 0xC7 -> 0x9633F1 (0x5B1920), 0xC8 -> 0x963408, 0xC9 -> 0x9631BC, 0xCC -> 0x962F37, 0xCD -> 0x962D45, 0xAA -> 0x962B2C; extern switch 0x13C -> 0x95AF2E, 0x10A -> 0x95C93F, 0x13D -> 0x95A63B, 0x13E -> 0x95A558]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### INP-SET-1: The input game settings
 
@@ -203,7 +215,7 @@ object (SET-ENG-1).
 
 ### INP-SET-2: Which control writes which input setting
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The controls page's slider command `controlsSliderMoved` (0xCC) takes `"<value>,<slider>"`: the value through
 `atof`, the slider by its name, stored as a float with no clamp (SET-PARSE-1) and saved at once (SET-UI-2):
@@ -221,9 +233,11 @@ So the three mouse sliders are one sensitivity and two axis factors, not one per
 `controlInvertToggle` (0xCD) takes `"<switch>,<true|false>"`: `look` sets `Scheme0FlipY` and `Scheme1FlipY`, `fly`
 `Scheme2FlipY`, `wheel` `InvertScrollWheel`, `accelerate` `InputAcceleration` (1 for `true`, else 0).
 
-[test: core/tests/test_spec_probes.py::options]
+[test: retired: core/tests/test_spec_probes.py::options]
 [exe: BFBC2Game.exe controlsSliderMoved 0x962F37 (split at "," 0x5175F0; `atof` IAT 0x14054EC at 0x962FDE; name compares 0x963002 - 0x9630C1; float setter 0x82F860 at 0x9630E4); controlsSliderValues 0x95A63B ("Sensitivity%d" 0x1440BB8, `sprintf`, getter 0x80D0C0, 6 values); controlInvertToggle 0x962D45 ("look" 0x1440E24, "fly" 0x1440E20, "wheel" 0x1440E18, "accelerate" 0x1440E0C; int setter 0x82FAB0 at 0x962E0B - 0x962EC9)]
 [data: spec/probes/options.py, 2026-11-27: the pushed names of the two commands' compares, in code order]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. Devices
 

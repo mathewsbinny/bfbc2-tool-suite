@@ -1245,7 +1245,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:296"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:296"
     },
     {
      "kind": "test",
@@ -1265,7 +1265,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:296"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:296"
     },
     {
      "kind": "test",
@@ -1285,7 +1285,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:296"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:296"
     },
     {
      "kind": "test",
@@ -1309,7 +1309,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:296"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:296"
     },
     {
      "kind": "test",
@@ -1333,7 +1333,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/dbxedit/check.rs:296"
+     "ref": "xenolith:engines/frostbite-core/src/dbxedit/check.rs:296"
     },
     {
      "kind": "test",

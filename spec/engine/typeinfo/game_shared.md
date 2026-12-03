@@ -12,7 +12,7 @@ the code reads (the offsets `engine/*.md` cite are these).
 
 ### RTTI-GSR-1: The 131 enumerations and their values
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's DBX stores an enumeration field by its value's name (TYPE-VAL-4); the number is what the run-time object holds
 and what the code compares. The values are not always 0..n-1 in declaration order: in 20 enumerations of the executable they are not
@@ -158,12 +158,14 @@ cam, HUD-KILL-2).
 | ZoomTypeEnum | ztHoldButtonToZoom 0, ztPressButtonToSwitchZoomLevel 1 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: GameSharedResources enumerations 131]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GSR-2: The 182 value types
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A value type is stored inline in its owner (a DBX `complex`, TYPE-VAL-1): the gun sway's stance blocks
 (`GunSwayStandData`, `GunSwayCrouchProneData`, `GunSwayStanceTransition` ...), the matchmaking rules, the scoring
@@ -357,14 +359,16 @@ its members' offsets inside it.
 | ZoomLevelLockData | value type | - | 8 | LockType: LockType @0, OutlineTaggedDistance: Float32 @4 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: GameSharedResources value types 182]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Classes
 
 ### RTTI-GSR-3: The entity data classes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The 188 `GameSharedResources` classes below `EntityData` (`Entity` module: `GameObjectData` -> `EntityData`, the
 `Transform` at 48): what a level places. A placed one makes an entity only through a factory for its exact class
@@ -565,12 +569,14 @@ The 188 `GameSharedResources` classes below `EntityData` (`Entity` module: `Game
 | WorldInteractionComponentData | class | ComponentData | 144 | MiddlegrowthSpeedThreshold: Float32 @128 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27: GameSharedResources classes below EntityData 188]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GSR-4: Weapons, firing and damage
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The weapon's data outside the entities: firing (`FiringFunctionData` and its parts), the gun sway (`GunSwayData`:
 stand, crouch, prone and the six transitions), the effects per weapon kind (`...WeaponEffectsData`), ammunition,
@@ -617,12 +623,14 @@ zoom, overheating, the projectiles' data, damage. `engine/weapons.md` is what th
 | ZoomLevelData | class | DataContainer | 116 | FadeFromBlackDuration: Float32 @12, TransitionTime: Float32 @16, FovDelayTime: Float32 @20, StartFadeToBlackAtTime: Float32 @24, FadeToBlackDuration: Float32 @28, StartFadeFromBlackAtTime: Float32 @32, FovTransitionTime: Float32 @36, SpottingConeFov: Float32 @40, SpottingConeLength: Float32 @44, SpottingConeFalloff: Float32 @48, ForegroundBlurFilter: BlurFilter @52, ForegroundBlurFilterDeviation: Float32 @56, ForegroundBlurViewDistance: Float32 @60, SwayPitchMultiplier: Float32 @64, SwayYawMultiplier: Float32 @68, FieldOfView: Float32 @72, LookSpeedMultiplier: Float32 @76, SprintLookSpeedMultiplier: Float32 @80, MoveSpeedMultiplier: Float32 @84, RecoilFovMultiplier: Float32 @88, CameraImpulseMultiplier: Float32 @92, TimePitchMultiplier: Float32 @96, DispersionMultiplier: Float32 @100, TimeYawMultiplier: Float32 @104, RecoilMultiplier: Float32 @108, FadeToBlackInZoomTransition: Boolean @112, UseFovSpecialisation: Boolean @113 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GSR-5: AI, cover, squads and voice-over
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The bots' data: behaviours and their urgency, cover, the path data's generator settings, the sensing limits, the
 readiness levels, the squads, the voice-over rows and parameters. RTTI-DBX-2 lists the fields of these classes the
@@ -691,12 +699,14 @@ game does not read.
 | WaypointAnimationData | class | DataContainer | 56 | AnimTrees: AnimTreeData[] @12, WeightParamName: String @32, LoopParamName: String @44 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GSR-6: The HUD, menus and screen effects
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The UI's data in this module (the `UI` module's own types are RTTI-UI-1): HUD data, menu trees, credits, loading
 screens, subtitles, screen effects (vignette, blur, colour transform).
@@ -725,12 +735,14 @@ screens, subtitles, screen effects (vignette, blur, colour transform).
 | VersionData | class | Asset | 68 | DateTime: String @24, BranchId: String @36, disclaimer: String @48, Version: Int32 @60, BuildSucceeded: Boolean @64, FinalBundles: Boolean @65 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GSR-7: Persistence, online, settings and modes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Awards, stats, scoring, unlocks, achievements, matchmaking, rich presence, the settings objects and the game modes
 (`engine/persistence.md`, `network.md`, `settings.md`).
@@ -793,12 +805,14 @@ Awards, stats, scoring, unlocks, achievements, matchmaking, rich presence, the s
 | UnlockTokenData | class | Asset | 44 | Tokens: UnlockToken[] @24 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### RTTI-GSR-8: The rest of the module
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Everything else of the module that is not an entity: assets (teams, levels, materials, kits), cameras, the soldier's
 and the vehicles' data parts, input actions, physics helpers, sound maps.
@@ -918,5 +932,7 @@ and the vehicles' data parts, input actions, physics helpers, sound maps.
 | VoiceOverLineAsset | class | DataContainer | 24 | DialogLineNode: DialogLineNode @12, Soldier: SoldierSpawnBaseEntityData @16, OverRadio: Boolean @20 |
 <!-- /typeinfo -->
 
-[test: core/tests/test_spec_probes.py::typeinfo]
+[test: retired: core/tests/test_spec_probes.py::typeinfo]
 [data: spec/typeinfo.json, 2026-11-27]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

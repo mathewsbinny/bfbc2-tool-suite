@@ -33,7 +33,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1337-1350"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1337-1350"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -149,7 +149,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1347-1350"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1347-1350"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -201,7 +201,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1367-1375"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1367-1375"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -217,7 +217,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1007-1018"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1007-1018"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -622,7 +622,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1377-1379"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1377-1379"
     }
    ],
    "file": "spec/engine/gameplay.md",

@@ -23,7 +23,7 @@ mode key. The menus' level lists, the server browser's rows (NET-SB-1) and the m
 is in no `LevelListQuery` item is in no menu (LEVEL-DESC-1).
 
 [exe: BFBC2Game.exe catalogue builder 0x951480 into UiManager+0xC3F34; mode keys CONQUEST, RUSH, SQRUSH, SQDM]
-[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:131-133] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1038-1040]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:131-133] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1038-1040]
 
 ### MENU-EVT-1: The engine talks to the movies by events and extern getters
 
@@ -41,7 +41,7 @@ the engine through the generic command entry (0x753540) and the main-menu dispat
 
 ### MENU-DLG-1: A class defined in several movies is the first-loaded movie's
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `dice.Dialog` is defined in `main_root`, `main_nav` and `main_popups`; whichever movie registers it first defines it
 for all (every class registration is guarded, MENU-AS-5). A change to the dialog must be made in all three movies.
@@ -49,10 +49,12 @@ for all (every class registration is guarded, MENU-AS-5). A change to the dialog
 dice.Dialog is copied into 23 of DICE's 91 movies in all, 13 of them in the main-menu bundles - pages loaded later,
 which find it defined - and 10 HUD, in-game and loading movies. The rule for every shared class is MENU-ED-1.)
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: dice.Dialog's definition found in main_root, main_nav and main_popups; OPFOR's dialog patches]
 [data: spec/probes/menus.py, 2026-11-22: __Packages.dice.Dialog exported by 23 of the 91 distinct movies]
 [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:146-147]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-UNL-1: A sprite's frames pointer must be 0 when it has no frames (0x13046DA)
 
@@ -64,7 +66,7 @@ to the next node) crashed the menu unload at 0x13046DA (the Pacific War `main_na
 movie patcher attaches a frames node only when it adds frames.
 
 [exe: BFBC2Game.exe movie unload 0x1304690, fault at 0x13046DA (the first Pacific War menu install, 2026-11-06)]
-[code: bfbc2-menu-tools/aptgraft.py:1094-1104] [doc: bfo:docs/research/opfor/WW2_MENU.md:21-24]
+[code: retired: bfbc2-menu-tools/aptgraft.py:1094-1104] [doc: bfo:docs/research/opfor/WW2_MENU.md:21-24]
 
 ## The action script DICE ships
 
@@ -73,7 +75,7 @@ movie" is a movie name, its versions together. Identifiers only: opcode, class, 
 
 ### MENU-AS-1: 91 distinct movies under 55 names, each with a UI asset
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's bundles of the game copy hold 898 `SwfMovie` entries in 93 bundles: 91 distinct movies under 55 names (36 names
 in two versions: the Dist and Package copies, or mp_common's and mp2_common's). Every movie has one `UI.UIAsset`
@@ -83,12 +85,14 @@ main_root's (with `UI.UIMenuConfig` and `UI.UIMovieData`) and hud_root's and nam
 and the nametag list) - the root movies the engine starts itself (MENU-AS-8, MENU-HUD-1). The main-menu bundles hold
 32 of the movies, among them all nine library movies (MENU-AS-6).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 898 entries in 93 DICE bundles, 91 distinct movies, 55 names; 55 UI.UIAsset partitions, 54 with their own source file; UI.UIConfig in main_root, hud_root, nam_hud_root]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-AS-2: Opcode frequencies
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The 91 movies decode to 1,854,963 instructions with 91 distinct opcodes and none unknown. The ten most frequent:
 PushData (0x96) 320,102, EA_GetNamedMember (0xAF) 241,870, EA_PushConstant (0xA2) 178,923, SetMember (0x4F) 87,505,
@@ -99,24 +103,28 @@ DefineFunction. Of the opcodes the suite names (`apt.NAMES`), 36 never occur: 04
 2A 2C 3B 45 46 4D 56 57 58 5C 62 65 68 8A 8B 8D 8F 94 9E A7 B8 B9 - among them EA_BranchIfFalse (0xB8: DICE's compiler
 branches with Not and BranchIfTrue) and EA_PushRegister (0xB9: registers are read through PushData, MENU-AS-4).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 1,854,963 instructions, 91 opcodes, 0 unknown; DefineFunction 5,392, DefineFunction2 28,108; per-opcode counts in the report]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-AS-3: Constants and constant pools
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The movies' `.const` tables hold 480,628 entries: 160,526 strings and 320,102 registers, no other type (APT-CONST-3).
 There are 3,563 ConstantPool instructions; pool sizes have a median of 19 and a maximum of 804, and 64 pools have more
 than 256 entries, past the reach of the u8 pool forms (0xA2, 0xAE, 0xAF, 0xB0 - 0xB3): the u16 form EA_PushWordConstant
 (0xA3) occurs 27,247 times. Strings are otherwise pushed by EA_PushString (0xA1, an inline pointer, 18,886 times).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: const entries 160,526 string and 320,102 register; 3,563 ConstantPool, largest 804; 27,247 EA_PushWordConstant]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-AS-4: In DICE's movies a PushData reads one register
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Each of the 320,102 PushData instructions has a list of exactly one item, every item is a register constant (type 4),
 and every register constant is the item of exactly one PushData: the 320,102 register constants and the 320,102
@@ -125,13 +133,15 @@ string. APT-LOAD-2 (one PushData per list) therefore holds in DICE's movies by c
 register read adds a constant and a list of its own (the suite's model copies, APT-LOAD-2), and OPFOR's in-place
 patches re-point a list's one entry at another register constant rather than share a list.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: PushData lists of more than one item 0; register items 320,102; register constants used by other than exactly one PushData 0]
 [doc: opfor:src/menus/main_root.patch:14]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MENU-AS-5: Classes are `__Packages` exports registered once, guarded
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An ActionScript 2 class is a sprite exported as `__Packages.<package>.<Class>` whose init action (APT-FRM-1, item type
 8) defines it. The 91 movies define 53 classes: 22 under `dice` (dice.Dialog, dice.EventManager, dice.ImageManager,
@@ -143,12 +153,14 @@ run a class's init action defines it, and later copies leave it alone. Classes a
 into 38 movies, dice.UISound 37, each caurina class 35, dice.ImageManager 34, se.river.rome.CommonUtils 32,
 dice.EventDispatcher and dice.Joystick 26, dice.Dialog 23, se.river.rome.backend.Engine 11, dice.EventManager 8.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 53 classes; 1,285 registrations guarded, 0 unguarded; dice.Dialog in 23 movies]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-AS-6: Imports name nine library movies
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Movies share characters by import (APT-MOV-1) from nine library movies: textmanagercomponent (its one symbol, the
 TextManager text component, imported by 47 movies), sharedgraphics (23 symbols, 32 movies), weaponicon (6 symbols, 15
@@ -158,12 +170,14 @@ names differ in case from the resource names (`TextManagerComponent`, `sharedGra
 without case (inferred), and an importing movie needs its library loaded where it runs; the main-menu bundles hold all
 nine.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 9 import sources; imports naming a symbol the source does not export: none]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-AS-7: The engine names the movies use
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 By the suite's aptrefs scan the movies read 198 `extern.<name>` properties, 15 parameterised ones (`<name>$<param>`),
 write 2 (`chId` and `chZA`, hud_crosshair), send 133 FSCommands and handle 148 engine events (`gameEventListener.<name>`
@@ -174,13 +188,15 @@ missing (EORWasAttacker, EORWasWinning, deathLocalPlayerMessage, eulaOS, eulaPun
 levelList$singleplayer, popupElorank, popupRankup) and 6 FSCommands (assert, clearLocalDeathMessages, g, loadTexture,
 playSound, unloadTexture).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 198 externs, 15 parameterised, writes chId and chZA, 133 FSCommands, 148 events; names missing from the exe table: 9 extern, 0 parameterised, 6 FSCommand]
-[code: bfbc2-menu-tools/aptrefslib.py:105-177]
+[code: retired: bfbc2-menu-tools/aptrefslib.py:105-177]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-AS-8: Which movie loads which
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 By literal name: main_root loads main_nav.swf into `menuMC` and holds main_popups.swf (loaded into `popupsMC`);
 main_nav names its 12 pages (add_friend, compare, devmenu, leaderboards, mp_stats, mp_your_stats, rank_unlock,
@@ -195,13 +211,15 @@ the same 34 that send the loadTexture / unloadTexture FSCommands and handle the 
 engine starts a root (main_root, the mode's HUD root, a loading root), the root loads its children, children load
 their pages when opened; library movies come with the bundles.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: <name>.swf constants all name corpus movies; loadMovie literal targets per movie; loadClip, dice.ImageManager, loadTexture and asyncF in the same 34 movies]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: dice.ImageManager asks the engine for a texture by FSCommand, waits for asyncF and loads it with a MovieClipLoader: the four always occur together]
 
 ### MENU-LOAD-1: A level's loading picture is a Bink video its description names
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `LevelData.LevelDescription` carries the loading screen's video: `LoadingMovie` (+0x100, a reference to a
 `Render.BinkMemoryAsset` in the level's own `Levels/<level>/UI/` folder: `MP05_CQ`, `MP05_Rush` ... per mode, or
@@ -217,14 +235,16 @@ other movie gets. A screen names its root through a virtual (MENU-LOAD-2), and t
 the events `onStartLoading` / `onStartLoadingSP` (0x7373A0 picks one by a flag; also sent at 0x77BDEB, 0x788D44 and
 0x9523D9) through the root's `gameEvent` (MENU-EVT-2).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [exe: BFBC2Game.exe 0x7373A0 ("onStartLoading" 0x142A71C, "onStartLoadingSP" 0x142A708, sent through 0x929A70)]
 [data: spec/probes/menus.py, 2026-11-22: LoadingMovie set on 40 of 74 DICE level partitions, all under Levels/<level>/UI/; the two read by hand (MP05_CQ, SP_02's LoadingMovie) are Render.BinkMemoryAsset with a BinkMemory resource]
 [exe: BFBC2Game.exe LevelDescription's field descriptors 0x1C23758 - 0x1C23848 (Name +0xF4, Description +0xE8, LoadingScreens +0x104, LoadingMovie +0x100, LoadingMovieTopLeft / LoadingMovieDimensions +0x8 / +0x0, LoopBeginFrame +0xD4, LoopEndFrame +0xD0, AttackerTeam +0xE4, LoadingTime +0xD8, Music +0x114); 0xFDBE30 (substring test 0x50E8E0 with "_loading" 0x14B2710)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MENU-LOAD-2: A screen's root is a virtual; the loading and HUD roots are the game mode's LoaderName and HudRootName
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The UI's screens are objects with several bases; slot 4 (+0x10) of a screen's main vtable returns its root movie's
 name and slot 5 (+0x14) the level it loads into (`_level0`). Three screen classes have it:
@@ -243,15 +263,17 @@ movie by `LoaderName` as it picks its HUD by `HudRootName` (MENU-HUD-1), and an 
 either. Round SPG2-rest4's "slot 12 of vtable 0x142B4C8" is the same function seen through the main menu's third
 vtable (0x142B4C8 is the object's +0x30 base; the main vtable 0x142B4E8 is at +0).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, round SPG2-rest5 2026-11-27: LoaderName of the 10 DICE GameModeData (loading_mp 8, loading_sp 1, loading_sp01 1), all movie names of the corpus; the three root slots' bytes and the vtables' slot 4]
 [exe: BFBC2Game.exe vtables 0x142B4E8 (+0x10 0x753660 `push 0x142AEA0` "main_root"; set at 0x77334B with 0x142B4D4 at +0x2C and 0x142B4C8 at +0x30), 0x142B210 (+0x10 0x74EA90; set at 0x75F627), 0x142B7A0 (+0x10 0x74D860; set at 0x782E98); 0x74EA90 / 0x74D860: 0x920750, then +0x20 (GameMode), then +0x30 / +0x90 (GameModeData's LoaderName / HudRootName descriptors); 0x920750 (in a level 0x7FF060 -> +0x38 -> +0x44 -> +0x84, LevelData's LevelDescription; else "_description" 0x1425AC0 -> the asset's +0x18); the "_level0" slots 0x753690, 0x753510, 0x751B70]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## The interpreter
 
 ### MENU-RT-1: One opcode byte, a 185-entry handler table, no bound check
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The action interpreter (0x1310F90) runs a stream through a context holding the program counter: it reads the opcode
 byte (0x1311041), steps past it and calls `handler(vm, &context)` from the table at 0x1545B00 (0x1311056) with no
@@ -259,13 +281,15 @@ bound check. The table has 185 entries, opcodes 0x00 - 0xB8. A handler reads its
 so APT-CODE-2's layouts are the handlers'. End (0x00, handler 0x13043E0) sets the context's stop flag; a top-level
 stream runs until the flag is set, a function body also stops when its next opcode would be fetched past its end.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [exe: BFBC2Game.exe build 795745: interpreter 0x1310F90; movzx of the opcode at 0x1311041; mov edx, dword (edi*4 + 0x1545B00) at 0x1311056, call edx at 0x1311063; End handler 0x13043E0 writes context +0x14]
 [data: spec/probes/menus.py, 2026-11-22: the dispatch bytes at 0x1311041 and 0x1311056 as recorded; 185 table entries before the first word that is neither 0 nor code]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MENU-RT-2: 132 opcodes have a handler; no other may run
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 132 of the 185 entries hold a handler; 53 hold 0: 01 - 03, 16, 19 - 1B, 1E, 1F, 2D - 2F, 38, 39, 57, 5F, 68, 6A - 6F,
 78 - 80, 82, 84 - 86, 89, 8D, 90 - 93, 95, 97, 98, 9C, A0, A8 - AD. Executing an opcode whose entry is 0, or one at or
@@ -275,9 +299,11 @@ WaitForFrame2 (0x8D) and EA_PushRegister (0xB9) have no handler; 08, 09, 31 - 33
 StopSounds and multibyte string opcodes), 5E and 77 have handlers and no suite name; Try (0x8F) and CallFrame (0x9E)
 have handlers and no operand layout in the suite's reader.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [exe: BFBC2Game.exe build 795745: handler table 0x1545B00, 185 entries, 53 of them 0]
 [data: spec/probes/menus.py, 2026-11-22: 132 opcodes with a handler; opcodes DICE's movies use without one: none]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-RT-3: The handlers read the operands as the suite does
 
@@ -293,7 +319,7 @@ APT-CODE-6 as the PC runtime reads them.
 
 ### MENU-RT-4: FSCommands and movie loads go through GetURL and GetURL2
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Both handlers compare the start of the URL with the prefix the pointer at 0x1545AA4 names (`FSCommand:`, 0x14CE540;
 a byte compare of its 10 characters, so the case matters). On a match the rest of the URL (the command name) and the
@@ -301,9 +327,11 @@ target (its argument) go to the host's FSCommand callback (the pointer at 0x1BEA
 (0x14CF31C) is loaded into the target as a movie (0x131F160). DICE's movies send FSCommands both ways: GetURL with a
 constant `FSCommand:<name>` (2,270 instructions) and GetURL2 with the name pushed (1,921).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [exe: BFBC2Game.exe build 795745: prefix pointer 0x1545AA4 -> 0x14CE540; FSCommand callback pointer 0x1BEAAF8; ".swf" 0x14CF31C; movie load 0x131F160]
 [data: spec/probes/menus.py, 2026-11-22: the prefix as read is 10 characters; GetURL 2,270 and GetURL2 1,921 instructions]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-RT-5: The live display tree
 
@@ -320,7 +348,7 @@ OPFOR's pad reads this tree for its focus ring, every read guarded: the tree cha
 
 ### MENU-RT-6: The FSCommand callback answers ten commands itself and passes the rest to the screen
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The UI's start-up (0xFA6BC0) installs the host callback MENU-RT-4 calls (the pointer at 0x1BEAAF8 := 0xFA5380) and
 fills its command table, a map at UiManager+0x82418 from a name to a number: `loadTexture` 0, `unloadTexture` 1,
@@ -340,13 +368,15 @@ This answers four of the six FSCommands MENU-AS-7 found missing from the name ta
 `playSound`, `unloadTexture`): they are the callback's, not the screens'. The other two (`clearLocalDeathMessages`,
 `g`) reach the screen like any other.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-23: the callback's install bytes at 0xFA71AD; its table as the start-up's code gives it (ten names and numbers); 4 of the 6 FSCommands missing from the name table are in it]
 [exe: BFBC2Game.exe start-up 0xFA6BC0 (`mov [0x1BEAAF8], 0xFA5380` at 0xFA71AD; the names 0x14AF4F8 - 0x14AF560 pushed and their numbers stored 0xFA6C27 - 0xFA7045, insert 0xFA23F0); callback 0xFA5380 -> 0xFA4930 (lookup 0xF8B6D0 in UiManager+0x82418, number at node +0x1C, table 0xFA4B4C; the screen's vtable +0x30 at 0xFA4B3E; the comma 0x140EB9C)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MENU-RT-7: Each screen answers its own FSCommands; the rest go to the UI manager's shared handler
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A command the callback does not take (MENU-RT-6) goes to the current screen's slot 12 (+0x30). The handler turns the
 command into its id with the UI manager's name table (0x929C40, the table of APT-LOAD-3) and switches on it; an id its
@@ -364,9 +394,11 @@ main menu's), 4 by the callback (MENU-RT-6) and 4 by nothing: `cancelJoinServer`
 `showAchivementBlade` go through the chain and are dropped. A menu edit that sends a new FSCommand needs a handler
 case for it, which DICE's handlers do not have.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, round SPG2-rest5 2026-11-27: the handlers' switch maps against the name table and the movies' 133 FSCommands: main menu 28, HUD 29, shared 69; answered by none: cancelJoinServer, clearLocalDeathMessages, g, showAchivementBlade]
 [exe: BFBC2Game.exe the callback's screen call 0xFA4B30 - 0xFA4B3E (UiManager +0x14, vtable +0x30); main menu 0x77BC10 (0x929C40, id - 7 against 0xDD, byte map 0x77D964, jumps 0x77D8B0, default 0x77D88C -> 0x95E680); HUD 0x7764F0 (id - 1 against 0xBA, 0x7772F4, 0x777234, default 0x777210 -> 0x95E680); loading 0x753540 (0x929C40, ids 0 and 0xF dropped, else 0x95E680 at 0x7535AD); shared 0x95E680 (id - 0xB against 0xD7, 0x963F24, 0x963DA4, default 0x963D97)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-RT-8: What each FSCommand case does
 
@@ -475,7 +507,7 @@ the client's dispatcher (the server browser, presence, friends), level-load requ
 
 ### MENU-EVT-2: An event is a call of the root's gameEvent, passed to the listeners
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The engine's event record names the function `_root.gameEvent` (the string at 0x143C1E0, stored by the queue 0x9299B0
 and by the simple send 0x929A70) and the frame it was queued in (UiManager+0x82CF8, the drain's frame counter:
@@ -485,9 +517,11 @@ nam_hud_root with 8 (the event name and up to 5 or 7 values); each hands them to
 `gameEventListener.<name> = function`; the HUD layers register `_root.catchEvent(name, handler)`, which hud_root defines
 with one handler per name (a second registration replaces the first, with a trace message).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [exe: BFBC2Game.exe build 795745: 0x9299C3 and 0x929AB7 store the name 0x143C1E0 - 0x143C1EF; the frame stamp from UiManager+0x82CF8 into record +4 (0x9299D9, 0x929AC9); queue UiManager+0x82CEC (0x929A39)]
 [data: spec/probes/menus.py, 2026-11-22: gameEvent defined by hud_root (8 params), nam_hud_root (8), main_root (6), loading_mp (6); the event function string as read]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-EVT-3: An extern read reaches the screen's getter by name
 
@@ -502,11 +536,11 @@ menu, MOD-MODE-1) and, offline, the stats screens' `playerStats`, `unlockGrid`, 
 
 [exe: BFBC2Game.exe build 795745: getters 0x76EC30, 0x777B30, 0x76E780, 0x95A1B0]
 [code: opfor:src/dll/stats_screens.cpp:604-606] [code: opfor:src/dll/gamemode.cpp:623-634]
-[doc: bfbc2-menu-tools/aptrefslib.py:11-14]
+[doc: retired: bfbc2-menu-tools/aptrefslib.py:11-14]
 
 ### MENU-EVT-4: Queued events are delivered once a frame, delayed ones deduplicated
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 An event record is 0x68 bytes from a reusable pool (UiManager+0x82CE0; 0x9202D0 takes a free one or makes one): +0x00
 in use, +0x01 delayed, +0x02 the frame parity it waits for, +0x04 the frame it was queued in, +0x08 the frames to
@@ -525,9 +559,11 @@ runs from the screens' updates (0x743640, 0x764790, 0x785140) and only while a m
 So an event is seen by the movie in the frame it was sent, and a burst of the same delayed event reaches it once.
 MENU-EVT-2's "target movie" at +0x82CF8 is this counter.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-23: the counter's increments as read, `add dword [ebx+0x82CF8], 1` at 0x918FC2 and 0x918FCE]
 [exe: BFBC2Game.exe drain 0x918E50 (callers 0x74364A, 0x7647ED, 0x7851BB; 0xF7A320; first pass 0x918E66 - 0x918ED4, the delayed pass 0x918ED6 - 0x918F80 with the name compare 0x42EA40, the free pass 0x918F86 - 0x918FC0); pool 0x9202D0 (`push 0x68`, the fields cleared 0x9202E5 - 0x92030F); senders 0x929A70, 0x9299B0; the value constructors 0xF7C5C0 -> 0x12F1F90, 0xF7C5D0, 0xF7C5E0 -> 0x12F1EE0 (a float at +8), 0xF7C620 (the value at 0x1BE9234), counted over the 84 call sites of 0x9299B0]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-EVT-5: No code sets an event's delay: every queued event is delivered in the frame it is sent
 
@@ -562,7 +598,7 @@ shares the Garand's `Name`).
 
 ### MENU-HUD-1: The game mode names the HUD's five movies
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `GameSharedResources.GameModeData` (`GameModes/<mode>.dbx`, 10 in DICE's bundles) names the HUD in five name fields,
 each beside a reference to the movie's UI asset: `HudRootName`, `PrimaryLogicLayerName`, `SecondaryLogicLayerName`,
@@ -571,12 +607,14 @@ primary layer hudlayer_shared always; secondary layer hudlayer_mp_flagcapture (C
 and Squad Rush), hudlayer_mp_tdm (the deathmatch modes) or hudlayer_sp (single player); crosshairs hud_crosshair
 always; in-game menu igm_mp or igm_sp. Every name is a movie of the corpus.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 10 GameModeData partitions; every HUD name a corpus movie]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-HUD-2: The HUD root loads the four layers the engine lists
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 hud_root and nam_hud_root define MOVIE_HUD_SHARED = 0, MOVIE_HUD_GAMEMODE = 1, MOVIE_HUD_CROSSHAIR = 2 and
 MOVIE_HUD_MENU = 3; their `getMovieResource(i)` returns `extern.hudMovies[i] + ".swf"`, and the root loads the four
@@ -585,13 +623,15 @@ answers extern.hudMovies through the HUD getter (not read): by the ids' names it
 secondary layer, crosshairs and in-game menu, so a HUD layer is chosen by the mode's GameModeData and needs no code to
 load it.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: MOVIE_HUD_SHARED 0, MOVIE_HUD_GAMEMODE 1, MOVIE_HUD_CROSSHAIR 2, MOVIE_HUD_MENU 3; hud_root's getMovieResource and its four loadMovie calls (apt.py dump)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the four ids pair one to one with GameModeData's four layer fields; the root itself is HudRootName]
 
 ### MENU-HUD-3: The HUD states
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 hud_root defines 16 HUD states, ids 2 to 19: SPAWN_MENU 2, RESULTS_MENU 3, PLAYING 4, SPECTATE 5, KILLED_MENU 6,
 END_OF_ROUND 7, ZOOM_MAP 8, PRE_SPAWN 9, POST_SPAWN 10, DEATH 11, VICTORY_SCREEN 12, LETTER_BOX 13, MOVIE 14,
@@ -599,8 +639,10 @@ MISSION_FAILED 15, VOID 16, PLAYING_NO_MINIMAP 19 (each `HUD_STATE_<name>`). The
 extern.hudState (read by 14 movies), and the layers move their timelines to frame labels by it (hudlayer_shared's
 playing, killed, menu ..., which aptgraft's Onslaught timer places itself on).
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: 16 HUD_STATE ids from 2 to 19; extern.hudState read by 14 movies]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-HUD-4: What OPFOR's DLL changes in the HUD at run time
 
@@ -652,7 +694,7 @@ the order.
 
 ### MENU-ED-2: Written code uses only opcodes with a handler
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Code an edit writes may hold only opcodes with a handler (MENU-RT-2): OPFOR's filler `59 17` (EA_PushZero, Pop) is.
 Code translated from another build or game (the Xbox 360 HUD, BF1943) must be checked against the PC's table: the
@@ -660,33 +702,41 @@ suite's readers decode WaitForFrame2 (0x8D) and EA_PushRegister (0xB9), which th
 and aptcheck flags an operand opcode the reader does not know and a written 0x00 (APT-CODE-5), not an opcode without
 a handler.
 
-[test: core/tests/test_spec_probes.py::menus]
+[test: retired: core/tests/test_spec_probes.py::menus]
 [exe: BFBC2Game.exe build 795745: handler table 0x1545B00 (MENU-RT-1)]
 [data: spec/probes/menus.py, 2026-11-22: opcodes DICE's movies use without a handler: none]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### MENU-ED-3: Grafted extern reads must be names the PC engine answers
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 aptgraft refuses grafted code that reads an extern no code of the target movie reads, and replaces the two the
 console HUD reads that the PC does not answer (coopOldBestRoundTime by undefined, isScreenHD by true). The first timer
 graft read extern.coopOldBestRoundTime and crashed when the undefined value was dereferenced in the handler at
 0x1311570 - by the handler table (MENU-RT-1) GetMember's (0x4E), not a binary operator's as aptgraft's comment says.
 
-[code: bfbc2-menu-tools/aptgraft.py:2231-2238] [code: bfbc2-menu-tools/aptgraft.py:2962-2972]
-[test: bfbc2-menu-tools/tests/test_aptgraft.py::quick]
+[code: retired: bfbc2-menu-tools/aptgraft.py:2231-2238] [code: retired: bfbc2-menu-tools/aptgraft.py:2962-2972]
+[test: retired: bfbc2-menu-tools/tests/test_aptgraft.py::quick]
 [exe: BFBC2Game.exe build 795745: handler table 0x1545B00 entry 0x4E = 0x1311570]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-ED-4: Imported characters stay imports of the same movie and symbol
 
-Status: **verified** · Variants: PC
+Status: **inferred** · Variants: PC
 
 A grafted character that its source movie imports is mapped to the target's import of the same movie (compared without
 case) and symbol, or a new import is added; it is never copied in. The target must then run where that library movie
 is loaded (MENU-AS-6).
 
-[code: bfbc2-menu-tools/aptgraft.py:1949-1957] [code: bfbc2-menu-tools/aptgraft.py:1081-1089]
-[test: bfbc2-menu-tools/tests/test_aptgraft.py::quick]
+[code: retired: bfbc2-menu-tools/aptgraft.py:1949-1957] [code: retired: bfbc2-menu-tools/aptgraft.py:1081-1089]
+[test: retired: bfbc2-menu-tools/tests/test_aptgraft.py::quick]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-ED-5: Event handlers are registered by code that runs, one per name
 
@@ -699,7 +749,7 @@ one handler per name (MENU-EVT-2), so a graft must not register a name the layer
 send the name: coopRoundTime and coopOldBestRoundTime are not in the PC executable, OPFOR's DLL sends them
 (MENU-HUD-4).
 
-[code: bfbc2-menu-tools/aptgraft.py:2912-2919] [code: opfor:src/dll/onslaught_hud.cpp:62-75]
+[code: retired: bfbc2-menu-tools/aptgraft.py:2912-2919] [code: opfor:src/dll/onslaught_hud.cpp:62-75]
 
 ### MENU-ED-6: OPFOR's menus are rebuilt from DICE's pristine bundle, patches first
 
@@ -749,7 +799,7 @@ cache `work\import\onslaught_mode.png` is compared by its pixels: Pillow's and t
 
 ### MENU-ED-9: The Pacific War mode is main_nav's third mode, built on Vietnam's
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 OPFOR's Pacific War main-menu mode (`menu_install.py`; its movie edits the Rust core's since round OR14:
 `bc2_menu::pacific`) gives `main_nav` three image characters and textured quads (the background at Vietnam's base's
@@ -764,12 +814,14 @@ kept in place, `.const` packed). The Rust makes each node, constant and instruct
 movies are the same bytes; a movie of another shape is refused with the Python's words.
 
 [code: rust/bc2-menu/src/pacific.rs:1-60]
-[test: rust/parity_pacific_menu.py]
+[test: retired: rust/parity_pacific_menu.py]
 [data: round OR14: rust/parity_pacific_menu.py - the menu step's movies at the step's and 40 random label / logo sizes, damaged movies and the dumps identical to menu_install.py's Python on aptgraft.py; menu_install.build old against new: every file and printed line identical]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### MENU-ED-10: The localization file keeps DICE's texts where they were and appends new ones
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 `language_<lang>_normal.bin` as OPFOR writes it (`names.py`'s WW2 texts; `bc2loc set`; since round OR14 through
 `bc2_native.LocFile`, `bc2_menu::loc`): the header (`0x39000`, size, count, table and strings offsets, the 16-byte
@@ -780,8 +832,10 @@ under 0x80 are themselves in every language's encoding); anything else is refuse
 as it was read.
 
 [code: rust/bc2-menu/src/loc.rs:30-150]
-[test: rust/parity_pacific_menu.py]
+[test: retired: rust/parity_pacific_menu.py]
 [data: round OR14: rust/parity_pacific_menu.py - every language of the game copy: names.py's texts set, written and read back, every lookup, damaged files and random keys and texts identical to bc2loc.py's]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

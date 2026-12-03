@@ -30,8 +30,8 @@ A file whose magic differs, that is shorter than 36 bytes, whose size field is n
 would pass its end is not read.
 
 [data: 17 text files of the game copy (8 languages x normal / huge, 1 numbers): every size field = length - 8, table offset 28 (the table right after the name), string offset = table offset + 8n, the file ending with a zero byte]
-[test: rust/bc2-formats/src/loc.rs::reads_and_writes] [test: bfbc2-menu-tools/tests/test_bc2loc_native.py::main] [code: rust/bc2-formats/src/loc.rs:98-131]
-[doc: bfbc2-menu-tools/bc2loc.py:16-20]
+[test: rust/bc2-formats/src/loc.rs::reads_and_writes] [test: retired: bfbc2-menu-tools/tests/test_bc2loc_native.py::main] [code: rust/bc2-formats/src/loc.rs:98-131]
+[doc: retired: bfbc2-menu-tools/bc2loc.py:16-20]
 
 ### LOC-ENT-1: Entries: hash and text offset, sorted by hash
 
@@ -52,7 +52,7 @@ A key's hash is `h = 0xFFFFFFFF`, then `h = h * 33 + byte` for each byte of the 
 characters as Latin-1 bytes).
 
 [test: rust/bc2-formats/src/loc.rs::hashes] [code: rust/bc2-formats/src/loc.rs:53-56]
-[doc: bfbc2-menu-tools/bc2loc.py:20-21]
+[doc: retired: bfbc2-menu-tools/bc2loc.py:20-21]
 
 ### LOC-KEY-2: PC texts are stored under WIN32_ keys
 
@@ -62,8 +62,8 @@ A PC-specific text is stored under `WIN32_<key>`, the others under the key itsel
 `WIN32_` form first.
 
 [data: the PC files hold WIN32_ forms of the controller and server browser texts; bc2loc's get finds them first as the PC game shows them]
-[code: bfbc2-menu-tools/bc2loc.py:205]
-[doc: bfbc2-menu-tools/bc2loc.py:20-21]
+[code: retired: bfbc2-menu-tools/bc2loc.py:205]
+[doc: retired: bfbc2-menu-tools/bc2loc.py:20-21]
 
 ## The histogram and the text encoding
 
@@ -75,7 +75,7 @@ Little-endian: u32 magic 0x00039001, u32 file size - 8, u32 count, then u16 tabl
 
 [data: 8 histograms of the game copy, each 3,072 u16 entries; the count word 256 in 7 and 1,490 in the Japanese one]
 [test: rust/bc2-formats/src/loc.rs::decodes] [code: rust/bc2-formats/src/loc.rs:137-142]
-[doc: bfbc2-menu-tools/bc2loc.py:22-23]
+[doc: retired: bfbc2-menu-tools/bc2loc.py:22-23]
 
 ### LOC-ENC-1: Text decoding
 
@@ -85,8 +85,8 @@ A text is a byte string. A byte below 0x80 is ASCII. A byte c >= 0x80: if `table
 otherwise it starts a two-byte character, `table[table[c] * 128 + (next byte & 0x7F)]` (Japanese); an entry of 0 there
 is not a character. Without a histogram, bytes >= 0x80 cannot be decoded.
 
-[test: rust/bc2-formats/src/loc.rs::decodes] [test: bfbc2-menu-tools/tests/test_bc2loc_native.py::main] [code: rust/bc2-formats/src/loc.rs:147-180]
-[doc: bfbc2-menu-tools/bc2loc.py:22-25]
+[test: rust/bc2-formats/src/loc.rs::decodes] [test: retired: bfbc2-menu-tools/tests/test_bc2loc_native.py::main] [code: rust/bc2-formats/src/loc.rs:147-180]
+[doc: retired: bfbc2-menu-tools/bc2loc.py:22-25]
 
 ## Writing
 
@@ -100,7 +100,7 @@ and its entry pointing there. Unchanged texts keep their bytes; with nothing cha
 New texts are ASCII only (those bytes mean the same in every language's encoding).
 
 [data: every language file of the game copy written back identical (test_bc2loc_write, game tier); 59,177 texts of 25 files identical in Rust and Python]
-[test: rust/bc2-formats/src/loc.rs::reads_and_writes] [test: bfbc2-menu-tools/tests/test_bc2loc_write.py::main] [code: rust/bc2-formats/src/loc.rs:188-221]
+[test: rust/bc2-formats/src/loc.rs::reads_and_writes] [test: retired: bfbc2-menu-tools/tests/test_bc2loc_write.py::main] [code: rust/bc2-formats/src/loc.rs:188-221]
 
 ## Open questions
 

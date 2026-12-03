@@ -21,19 +21,21 @@ string index out of range, a value cut short, a varint past 32 bits, a nesting p
 errors (DBX-HDR-1 to DBX-ELEM-7), every truncation of a valid file is an error or a tree, and no input panics.
 
 [test: rust/bc2-formats/tests/robustness.rs::any_bytes_never_panic] [test: rust/bc2-formats/tests/robustness.rs::damaged_copies_never_panic]
-[test: rust/bc2-formats/tests/robustness.rs::every_truncation_of_a_file_is_an_error_or_a_tree] [test: rust/bc2-formats/src/dbx/reader.rs::huge_counts_are_errors]
+[test: rust/bc2-formats/tests/robustness.rs::every_truncation_of_a_file_is_an_error_or_a_tree] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::huge_counts_are_errors]
 [test: rust/bc2-formats/tests/dbxedit_robustness.rs::deep_nesting_is_refused]
 
 ### XDBX-RD-2: The XML is the reference reader's
 
-Status: **verified**
+Status: **implemented**
 
 For every distinct `.dbx` of the corpus (48,120 files of OPFOR's `work\levels`, `work\navkit\common` and `work\ww2`)
 the Rust reader gives the retired Python reader's XML text and element tree, and refuses the same files; on the
 31,404 files DbxEdit's fingerprints cover, the XML is DbxEdit's.
 
-[code: rust/bc2-formats/src/dbx/xml.rs:54] [code: rust/bc2-formats/src/dbx/batch.rs:31]
-[test: core/tests/test_dbx_native.py::run_corpus] [test: core/tests/test_dbx_native.py::built_files]
+[code: xenolith:engines/frostbite-core/src/dbx/xml.rs:54] [code: xenolith:engines/frostbite-core/src/dbx/batch.rs:31]
+[test: retired: core/tests/test_dbx_native.py::run_corpus] [test: retired: core/tests/test_dbx_native.py::built_files]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Writing
 
@@ -46,9 +48,9 @@ writer's for every corpus file as read and after seeded random edits, for 2,000 
 a tree it cannot write (an element kind or value it has no encoding for) is an error naming the element, where the
 Python writer raised one.
 
-[code: rust/bc2-formats/src/dbx/writer.rs:268] [test: rust/bc2-formats/src/dbx/writer.rs::round_trip_keeps_the_tree]
-[test: rust/bc2-formats/src/dbx/writer.rs::refuses_unwritable_elements] [test: rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree]
-[test: core/tests/test_dbx_write_native.py::edge_trees] [test: core/tests/test_dbx_write_native.py::random_trees]
+[code: xenolith:engines/frostbite-core/src/dbx/writer.rs:268] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::round_trip_keeps_the_tree]
+[test: xenolith:engines/frostbite-core/src/dbx/writer.rs::refuses_unwritable_elements] [test: rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree]
+[test: retired: core/tests/test_dbx_write_native.py::edge_trees] [test: retired: core/tests/test_dbx_write_native.py::random_trees]
 [doc: rust/BENCHMARKS_ARCHIVE_1.md:331-333]
 
 ### XDBX-WR-2: The byte-keeping writers return an unchanged file exactly
@@ -59,8 +61,8 @@ Status: **verified**
 the edit did not touch is kept: string indexes, the header word, container bytes and the trailer; new strings are
 appended. DbxEdit's `roundtrip` leaves files written by `dbx::write` unchanged too (3,000 corpus files checked).
 
-[code: rust/bc2-formats/src/dbx/edit.rs:942] [test: rust/bc2-formats/src/dbx/edit.rs::unchanged_files_come_back]
-[test: rust/bc2-formats/src/dbx/edit.rs::edits_and_clones] [test: core/tests/test_dbx_write_native.py::check_dbxedit]
+[code: xenolith:engines/frostbite-core/src/dbx/edit.rs:944] [test: xenolith:engines/frostbite-core/src/dbx/edit.rs::unchanged_files_come_back]
+[test: xenolith:engines/frostbite-core/src/dbx/edit.rs::edits_and_clones] [test: retired: core/tests/test_dbx_write_native.py::check_dbxedit]
 
 ## 3. XML back to binary
 
@@ -74,13 +76,13 @@ result is a valid file with the XML's tree. The precondition is the reference: t
 kinds, number sizes or tiny floats (DBX-XML-4), so a tool that needs exact values reads the binary.
 
 [test: rust/bc2-formats/tests/dbxedit_robustness.rs::built_files_round_trip_and_import_back] [test: rust/bc2-formats/tests/dbxedit_robustness.rs::any_text_imports_or_fails]
-[test: core/tests/test_dbxedit.py::game] [test: core/tests/test_dbxedit.py::quick]
+[test: retired: core/tests/test_dbxedit.py::game] [test: retired: core/tests/test_dbxedit.py::quick]
 
 ## 4. DbxEdit's edit commands
 
 ### XDBX-CMD-1: In process, DbxEdit.exe's answers
 
-Status: **verified**
+Status: **implemented**
 
 `bc2_tools::dbxedit::run` (the `bfbc2.exe dbxedit` command and `bfbc2core.dbxedit`) answers every command as DbxEdit.exe
 did: the same files written byte for byte, the same messages and exit codes, for DbxEdit's own unit-test cases, the
@@ -88,11 +90,13 @@ usage, option and damaged-file errors, every edit fingerprint of the 795745 corp
 corpus files through `xml`, `roundtrip`, `import` and an edit battery.
 
 [code: rust/bc2-tools/src/dbxedit.rs:91-109]
-[test: core/tests/test_dbxedit.py::quick] [test: core/tests/test_dbxedit.py::golden_edits] [test: core/tests/test_dbxedit.py::game]
+[test: retired: core/tests/test_dbxedit.py::quick] [test: retired: core/tests/test_dbxedit.py::golden_edits] [test: retired: core/tests/test_dbxedit.py::game]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XDBX-CMD-2: What each edit does
 
-Status: **verified**
+Status: **implemented**
 
 - `drop=<guid>` removes the instance; array items referring to it are removed, single references become null
   (REF-DEL-1);
@@ -105,8 +109,10 @@ Status: **verified**
 
 An edit that names a guid or field the file does not have changes nothing and says so.
 
-[code: rust/bc2-formats/src/dbxedit/editor.rs:121-130] [code: rust/bc2-formats/src/dbxedit/editor.rs:151-183] [code: rust/bc2-formats/src/dbxedit/editor.rs:251-271] [code: rust/bc2-formats/src/dbxedit/editor.rs:418-433]
-[test: core/tests/test_dbxedit.py::quick] [test: core/tests/test_dbxedit.py::battery]
+[code: xenolith:engines/frostbite-core/src/dbxedit/editor.rs:121-130] [code: xenolith:engines/frostbite-core/src/dbxedit/editor.rs:151-183] [code: xenolith:engines/frostbite-core/src/dbxedit/editor.rs:251-271] [code: xenolith:engines/frostbite-core/src/dbxedit/editor.rs:418-433]
+[test: retired: core/tests/test_dbxedit.py::quick] [test: retired: core/tests/test_dbxedit.py::battery]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### XDBX-CMD-3: Output files are written atomically
 
@@ -115,7 +121,7 @@ Status: **verified**
 DbxEdit writes each output beside its target (`<path>.tmp-<process>-<n>`), flushed, then moved over it, waiting out
 a moment's lock; an error removes the temporary file and leaves the target as it was.
 
-[code: rust/bc2-tools/src/dbxedit.rs:54-66] [test: rust/bc2-gamefs/src/atomic.rs::a_lasting_lock_is_returned] [test: rust/bc2-gamefs/src/atomic.rs::other_errors_are_not_retried]
+[code: rust/bc2-tools/src/dbxedit.rs:54-66] [test: xenolith:platform/xenolith-ledger/src/atomic.rs::a_lasting_lock_is_returned] [test: xenolith:platform/xenolith-ledger/src/atomic.rs::other_errors_are_not_retried]
 
 ## Open questions
 

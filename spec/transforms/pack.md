@@ -23,19 +23,21 @@ had written by then are the ones FbrbTool left behind. It refuses an entry name 
 
 [code: rust/bc2-tools/src/fbrbtool.rs:275-295] [code: rust/bc2-tools/src/fbrbtool.rs:586-633]
 [test: rust/bc2-tools/src/fbrbtool.rs::round_trip_and_damage] [test: rust/bc2-tools/src/unpack.rs::unusual_bundles_as_fbrbtool_unpacks_them]
-[test: core/tests/test_fbrbtool.py::damaged] [test: core/tests/test_fbrb_unpack_native.py::check_built]
+[test: retired: core/tests/test_fbrbtool.py::damaged] [test: retired: core/tests/test_fbrb_unpack_native.py::check_built]
 
 ### XPACK-UNP-2: Output: FbrbTool's files and manifest
 
-Status: **verified**
+Status: **implemented**
 
 For every bundle, the folder unpack writes is FbrbTool's: the same file names with their case, the same bytes, the
 same `fbrb.manifest` (entry order, markers, layout tokens). Markers (`*deleted*`) get a manifest line and no file;
 two entries of one name leave the later one's bytes in the file (FBRB-ENT-9).
 
 [code: rust/bc2-tools/src/fbrbtool.rs:801-917]
-[test: core/tests/test_fbrb_unpack_native.py::run_bundles] [test: core/tests/test_fbrb_unpack_native.py::check_built]
+[test: retired: core/tests/test_fbrb_unpack_native.py::run_bundles] [test: retired: core/tests/test_fbrb_unpack_native.py::check_built]
 [data: every bundle of the game copy whose payload is at most 300 MB, against fbrbtool_golden_game.json by SHA-1 (test_fbrb_unpack_native.py --game)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Pack
 
@@ -49,9 +51,9 @@ a file is expected, an unsafe name (XPACK-UNP-1's rule), a manifest it cannot pa
 (no size column) whose size2 differs from the file's length, and a payload past 4 GB (`ValueError`). These are the
 folders FbrbTool refused.
 
-[code: rust/bc2-formats/src/fbrb/pack.rs:788-804] [code: rust/bc2-formats/src/fbrb/pack.rs:825-859]
-[test: rust/bc2-formats/src/fbrb/pack.rs::safe_names] [test: rust/bc2-formats/src/fbrb/pack.rs::files_that_change_size] [test: rust/bc2-formats/src/fbrb/pack.rs::too_large]
-[test: core/tests/test_fbrb_pack_native.py::check_built]
+[code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:788-804] [code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:825-859]
+[test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::safe_names] [test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::files_that_change_size] [test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::too_large]
+[test: retired: core/tests/test_fbrb_pack_native.py::check_built]
 
 ### XPACK-PCK-2: size2 of an edited entry
 
@@ -61,7 +63,7 @@ An entry keeps the manifest's size2 while its file has the size unpack wrote; an
 new size, except in a `size2=minus64` bundle, where an edited entry of at least 64 bytes gets size - 64 (FBRB-LAY-4).
 Markers keep 0.
 
-[code: rust/bc2-formats/src/fbrb/pack.rs:575-599] [test: rust/bc2-formats/src/fbrb/pack.rs::size2_rules]
+[code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:575-599] [test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::size2_rules]
 
 ### XPACK-PCK-3: Output: FbrbTool's bytes
 
@@ -73,9 +75,9 @@ a byte-exact port of zlib 1.3.1's levels 4-9 (`bc2_formats::zlib`), used at leve
 winning: a zipped bundle whose payload is empty ends with DICE's 20-byte empty gzip member, where FbrbTool wrote
 nothing (FBRB-DEL-2; round SPV1-fix re-recorded those records as FbrbTool's bytes + the 20, each checked so).
 
-[code: rust/bc2-formats/src/fbrb/pack.rs:899-926] [code: rust/bc2-formats/src/zlib.rs:924-932]
-[test: core/tests/test_fbrb_pack_native.py::check_built] [test: core/tests/test_fbrb_pack_native.py::check_zlib]
-[test: rust/bc2-formats/src/zlib.rs::known_outputs] [test: rust/bc2-formats/src/zlib.rs::round_trips] [test: rust/bc2-formats/src/fbrb/pack.rs::padded_layouts]
+[code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:899-926] [code: xenolith:engines/frostbite-core/src/zlib.rs:924-932]
+[test: retired: core/tests/test_fbrb_pack_native.py::check_built] [test: retired: core/tests/test_fbrb_pack_native.py::check_zlib]
+[test: xenolith:engines/frostbite-core/src/zlib.rs::known_outputs] [test: xenolith:engines/frostbite-core/src/zlib.rs::round_trips] [test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::padded_layouts]
 
 ### XPACK-PCK-4: The write is atomic
 
@@ -85,18 +87,20 @@ Pack writes `<bundle>.tmp-<process id>` beside the target and moves it over the 
 a moment's lock by another process for about three seconds); on any error the temporary file is removed and the old
 bundle is untouched. The payload is streamed: memory stays about 10 MB whatever the bundle's size.
 
-[code: rust/bc2-gamefs/src/bundles.rs:1190-1210] [code: rust/bc2-gamefs/src/atomic.rs:227-229]
-[test: rust/bc2-gamefs/src/atomic.rs::a_moments_lock_is_waited_out] [test: rust/bc2-gamefs/src/atomic.rs::a_real_file_is_replaced]
-[test: rust/bc2-formats/src/fbrb/pack.rs::streamed_files_as_from_memory] [test: core/tests/test_fbrb_pack_native.py::check_built]
+[code: rust/bc2-gamefs/src/bundles.rs:1190-1210] [code: retired: rust/bc2-gamefs/src/atomic.rs:227-229]
+[test: xenolith:platform/xenolith-ledger/src/atomic.rs::a_moments_lock_is_waited_out] [test: xenolith:platform/xenolith-ledger/src/atomic.rs::a_real_file_is_replaced]
+[test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::streamed_files_as_from_memory] [test: retired: core/tests/test_fbrb_pack_native.py::check_built]
 
 ### XPACK-PCK-5: Packing many keeps order and isolates failures
 
-Status: **verified**
+Status: **implemented**
 
 `pack_many` packs each (folder, bundle) pair in parallel and returns the results in input order; a folder that
 cannot be packed gives its error in its place and does not stop the others.
 
-[code: rust/bc2-gamefs/src/bundles.rs:1212-1215] [test: core/tests/test_fbrb_pack_native.py::check_built]
+[code: rust/bc2-gamefs/src/bundles.rs:1212-1215] [test: retired: core/tests/test_fbrb_pack_native.py::check_built]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. The round trip
 
@@ -108,7 +112,7 @@ For a bundle FbrbTool or the suite wrote, and for DICE's stored (padded) bundles
 the same bytes. Every bundle the suite writes reads back to the entries it was given.
 
 [test: rust/bc2-tools/src/unpack.rs::unpacks_and_packs_back] [test: rust/bc2-formats/tests/writers.rs::packed_entries_come_back]
-[test: core/tests/test_fbrb_pack_native.py::run_bundles] [test: core/tests/test_fbrb.py::roundtrip]
+[test: retired: core/tests/test_fbrb_pack_native.py::run_bundles] [test: retired: core/tests/test_fbrb.py::roundtrip]
 
 ### XPACK-RT-2: DICE's zipped bundles come back but for the gzip headers
 
@@ -121,7 +125,7 @@ bytes (FBRB-DEL-2; since round SPV1-fix, 2026-11-22, before which it wrote none,
 comes back but for its header member's two bytes. Every deflate stream DICE wrote is zlib level 6, so the
 compressed bytes themselves agree.
 
-[test: core/tests/test_fbrb_pack_native.py::run_bundles] [test: core/tests/test_fbrb_pack_native.py::same_but_gzip_headers]
+[test: retired: core/tests/test_fbrb_pack_native.py::run_bundles] [test: retired: core/tests/test_fbrb_pack_native.py::same_but_gzip_headers]
 [test: rust/bc2-formats/tests/spec_corpus.rs::fbrb_entries]
 [data: all 1,086 bundles of the game copy (2026-11-16): 62 identical, 919 identical but for the gzip headers, 105 also but for the marker-only empty payload member]
 [data: round SPV1-fix 2026-11-22: DICE's 105 zipped bundles with an empty payload, unpacked and packed again: DICE's bytes but for the header member's xfl / os, the 20-byte member byte for byte]

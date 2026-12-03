@@ -38,7 +38,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1442-1444"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1442-1444"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -55,11 +55,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1030-1034"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1030-1034"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1405-1413"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1405-1413"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -101,7 +101,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1207-1213"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1207-1213"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -126,11 +126,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1226-1232"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1226-1232"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1707"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1707"
     }
    ],
    "file": "spec/engine/levels.md",

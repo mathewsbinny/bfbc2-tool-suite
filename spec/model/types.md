@@ -44,7 +44,7 @@ Status: **implemented**
 A partition file has exactly one root element, tagged `partition`, and every child of the partition is an
 `instance`. Readers take the first root as the partition and its `instance` children as the instances.
 
-[code: rust/bc2-formats/src/dbx/model.rs:171-183] [test: rust/bc2-formats/src/dbx/model.rs::lookups]
+[code: xenolith:engines/frostbite-core/src/dbx/model.rs:171-183] [test: xenolith:engines/frostbite-core/src/dbx/model.rs::lookups]
 [data: level corpus: 79,526 of 79,526 files have one root; in every one the partition's children are all instance]
 
 ### TYPE-ELEM-4: Element kinds by tag
@@ -73,7 +73,7 @@ A container element's value byte (`formats/dbx.md`) carries no meaning in game d
 Writers write 0.
 
 [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: the container byte 0 on all 8,222,821 containers of 124,458 files]
-[data: dbx-tools FORMAT.md section 6: 0 on all 43,289 game files of that count] [doc: bfbc2-dbx-tools/FORMAT.md:134]
+[data: dbx-tools FORMAT.md section 6: 0 on all 43,289 game files of that count] [doc: docs/formats/dbx.md:134]
 
 ### TYPE-ELEM-6: Empty instances
 
@@ -116,8 +116,8 @@ A member's field name is its `name` attribute. Members are looked up by the firs
 equals the field name (exact case). A structure that is an array element has no name and is addressed by its
 position.
 
-[code: rust/bc2-formats/src/dbx/model.rs:165-169] [code: rust/bc2-formats/src/dbxedit/check.rs:261-288]
-[test: rust/bc2-formats/src/dbx/model.rs::lookups]
+[code: xenolith:engines/frostbite-core/src/dbx/model.rs:165-169] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:261-288]
+[test: xenolith:engines/frostbite-core/src/dbx/model.rs::lookups]
 
 ### TYPE-ATTR-3: The instance type is `<Namespace>.<Class>`
 
@@ -131,7 +131,7 @@ corrected 2026-11-22, round SPV1: the earlier text said twelve against its own c
 
 [test: rust/bc2-formats/tests/spec_corpus.rs::type_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: level corpus: 3,916,899 types, every one with one dot; 14 namespaces]
 [data: level corpus: 14 distinct namespace prefixes; the largest Emitter 1,378,673 instances, GameSharedResources 357,107, Entity 266,203]
-[code: rust/bc2-scene/src/scene.rs:81-93] [code: rust/bc2-formats/src/dbxedit/check.rs:261-263]
+[code: rust/bc2-scene/src/scene.rs:81-93] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:261-263]
 
 ### TYPE-ATTR-4: exportMode
 
@@ -180,7 +180,7 @@ level corpus.
 
 [test: rust/bc2-formats/tests/spec_corpus.rs::type_values] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: level corpus scalars: kind 6 with 01 00 5,828,726; 01 01 3,684,061; 01 02 1,874; 01 06 292; 01 04 2; no other]
 [data: level corpus scalars: kind 6 with bytes 01 00 3,542,382; 01 01 2,325,640; 01 02 1,169; 01 06 256; 01 04 2; no other kind or first byte]
-[doc: bfbc2-dbx-tools/FORMAT.md:134]
+[doc: docs/formats/dbx.md:134]
 
 ### TYPE-VAL-3: Text values
 
@@ -225,7 +225,7 @@ The fields `OriginalHashedWaveName`, `HashedName`, `HashedWaveName`, `OnRoadMate
 `CompositeMeshPartNames` hold 32-bit hashes or ids; their 4-byte values are printed as signed integers whatever
 their bits look like.
 
-[code: rust/bc2-formats/src/dbx/number.rs:9-18] [test: rust/bc2-formats/src/dbx/number.rs::number_texts]
+[code: xenolith:engines/frostbite-core/src/dbx/number.rs:9-18] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts]
 
 ### TYPE-NUM-3: The XML form loses the integer / float distinction
 
@@ -236,8 +236,8 @@ ones, so tiny floats (denormals such as 7.3e-40) print as integers (524288) and 
 point (1.0 as `1`). The XML cannot be turned back into bytes without the type: DbxEdit's import takes each value's
 kind and size from a reference file (DBX-XML import rules). A tool that needs exact values reads the binary.
 
-[code: rust/bc2-formats/src/dbx/number.rs:189-200] [test: rust/bc2-formats/src/dbx/number.rs::number_texts]
-[doc: bfbc2-dbx-tools/FORMAT.md:126-137]
+[code: xenolith:engines/frostbite-core/src/dbx/number.rs:189-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts]
+[doc: docs/formats/dbx.md:126-137]
 
 ### TYPE-NUM-4: Sizes 2 and 8
 
@@ -272,8 +272,8 @@ A `LinearTransform` member (`Transform`, `InitialRootBoneTransform`, ...) is a `
 three words used. The position is words 12, 13 and 14. Each row's fourth word is padding (all four 0, or all four
 0xCDCDCDCD); an edit writes the three words of each row and keeps the fourth.
 
-[code: rust/bc2-scene/src/scene.rs:395-397] [code: rust/bc2-formats/src/dbxedit/check.rs:77-81]
-[code: rust/bc2-formats/src/dbx/edit.rs:795-799] [test: rust/bc2-scene/tests/scene.rs::loads_a_level]
+[code: rust/bc2-scene/src/scene.rs:395-397] [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:77-81]
+[code: xenolith:engines/frostbite-core/src/dbx/edit.rs:797-801] [test: rust/bc2-scene/tests/scene.rs::loads_a_level]
 [test: rust/bc2-levelwrite/src/write.rs::move_delete_duplicate_set]
 [data: MP_005 level bundle: 7,343 Transform complexes, fourth words all 0 on 4,562 and all CDCDCDCD on 2,781]
 

@@ -337,7 +337,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:47"
+     "ref": "rust/bc2-cli/src/crash/symbols_795745.txt:47"
     }
    ],
    "file": "spec/engine/ai.md",
@@ -358,7 +358,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:30"
+     "ref": "rust/bc2-cli/src/crash/symbols_795745.txt:30"
     }
    ],
    "file": "spec/engine/ai.md",
@@ -383,7 +383,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:48"
+     "ref": "rust/bc2-cli/src/crash/symbols_795745.txt:48"
     }
    ],
    "file": "spec/engine/ai.md",

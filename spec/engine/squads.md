@@ -10,7 +10,7 @@ members DICE's instances carry, less `Name`, `MemoryReportGroup`, `Components`, 
 
 ### SQD-TEAM-1: A team is a faction with its kits and player caps
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Objects/Teams/` holds the ten `TeamData`s (US, RU, the Vietnam sides, the campaign's and BC1's ...): a faction, the
 team's kits, the maximum players and the maximum players per squad (`MaxPlayersPerSquad`; the game's squads are four).
@@ -26,14 +26,16 @@ the player is killed; `PreRoundEntityData` (63) holds the round until enough pla
 | HumanPlayerEntityData (GameSharedResources) | 74 | 74 | `levels/` | DisplayTime, LastManStandingSid, PlayerKilledDelay |
 | PreRoundEntityData (GameSharedResources) | 63 | 62 | `levels/` | NotEnoughPlayersRestartTimer, PlayerCountNeeded |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Squads
 
 ### SQD-SQ-1: Squad types, formations and the campaign's squad ghosts
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `AI/Squads`' one `SquadAsset` lists the squad types (`SquadTypeData`, BOT-SQD-2) and `AI/Formations`' one
 `FormationHolder` the formations scripted squads move in (`SquadBehaviourMoveInFormation`). The campaign spawns
@@ -47,8 +49,10 @@ delays, team, immortality, AIO-ASN-1's spawner-side soldiers).
 | SquadGhostEntityData (GameSharedResources) | 37 | 10 | `levels/` | Squad |
 | SoldierSpawnGhostEntityData (GameSharedResources) | 339 | 13 | `levels/` | AllowMulipleSpawn, Amount, FakeImmortal, Immortal, InitializedSpawnDelay, Soldier, SpawnDelay, Team |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### SQD-PLAY-1: The player's squad: join, lead, spawn on, chat, score
 
@@ -69,7 +73,7 @@ orders a player gives are the spotting / order path of SOLD-SPOT-1 (`CanSpotAndO
 
 ### SQD-PLAY-2: Spawning on a squad mate: the request's checks and the 13 positions
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The client's spawn request (read by 0x83A370: two bools, then two player ids of 0 - 0x7FF) is dispatched by
 0x83A3C0: "on a player" to 0x662F20(a, b), the second bool to 0x63AEA0, otherwise a spawn point by index (0x6422C0).
@@ -99,9 +103,11 @@ Neither DICE value the data might seem to set is read on this path: `TeamData.Ma
 80 - 300 in the rest) is not used by the squad spawn (its reader is not traced). The a != b form (b's vehicle must be
 entered, 10 m horizontally, a 2 s timer at `[player+0xD80]`) is likely spawning into a team vehicle; not decoded.
 
-[test: core/tests/test_spec_probes.py::run_time]
+[test: retired: core/tests/test_spec_probes.py::run_time]
 [data: spec/probes/runtime.py on DICE's partitions, 2026-11-27: TeamData.MaxPlayersPerSquad 4 in 10 of 10]
 [exe: BFBC2Game.exe request reader 0x83A370, handler 0x83A3C0, checks 0x662F20 (squad test 0x6C9790, `cmp eax, 0x18` at 0x6C9796; anti-spam 0x673FB0 over 0x156F2D0; combat areas 0x547760), placement 0x572CC0 (13 candidates, `cmp eax, 0xD` at 0x5735E9; ground ray to -1000.0 at 0x1418B70; height limit 100.0 at 0x14D9638; fit test 0xB095B0; seat 0x68E7C0)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

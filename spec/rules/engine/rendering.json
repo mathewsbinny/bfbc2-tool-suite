@@ -13,11 +13,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:760-763"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:760-763"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1030-1034"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1030-1034"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -38,7 +38,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:760-776"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:760-776"
     },
     {
      "kind": "doc",
@@ -88,7 +88,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:774-780"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:774-780"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -113,7 +113,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:883-887"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:883-887"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -134,7 +134,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:765-773"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:765-773"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -172,7 +172,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:888-889"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:888-889"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -205,7 +205,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1706"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1706"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -309,7 +309,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:915-927"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:915-927"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -338,7 +338,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:890-901"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:890-901"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -384,7 +384,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:788-804"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:788-804"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -422,7 +422,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:791-796"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:791-796"
     },
     {
      "kind": "doc",
@@ -430,7 +430,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1678"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1678"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -451,7 +451,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:803-804"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:803-804"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -505,7 +505,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:806-808"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:806-808"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -576,7 +576,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:810-813"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:810-813"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -610,7 +610,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:813-817"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:813-817"
     },
     {
      "kind": "doc",
@@ -635,7 +635,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:835-841"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:835-841"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -789,7 +789,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:778-786"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:778-786"
     },
     {
      "kind": "doc",
@@ -869,7 +869,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:819-825"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:819-825"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -919,7 +919,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:822-823"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:822-823"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -936,7 +936,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:823-825"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:823-825"
     },
     {
      "kind": "doc",
@@ -1170,7 +1170,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-cli/src/shader/renderqa_native.rs::api_runs_are_drawn_here_and_the_rest_by_renderqa_py"
+     "ref": "rust/bc2-cli/src/shader/renderqa_native.rs::native_renderqa_runs_without_python"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-render/src/qa.rs::the_same_pictures_compare_equal_and_a_shift_does_not"
     },
     {
      "kind": "code",

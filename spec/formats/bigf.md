@@ -22,8 +22,8 @@ The index words are big-endian on every platform; only the length word at 4 is l
 Xbox 360 alike).
 
 [data: 1,027 of 1,027 SwfMovies of the game copy: magic BIGF, the word at 4 = the length read little-endian, the word at 12 = the end of the index read big-endian]
-[test: rust/bc2-formats/src/bigf.rs::members] [test: bfbc2-menu-tools/tests/test_bc2loc_native.py::bigf_checks] [code: rust/bc2-formats/src/bigf.rs:13-18] [code: rust/bc2-tools/src/fbrbtool.rs:966-980]
-[doc: bfbc2-menu-tools/aptgraft.py:100-101]
+[test: xenolith:engines/frostbite-core/src/bigf.rs::members] [test: retired: bfbc2-menu-tools/tests/test_bc2loc_native.py::bigf_checks] [code: xenolith:engines/frostbite-core/src/bigf.rs:13-18] [code: rust/bc2-tools/src/fbrbtool.rs:966-980]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:100-101]
 
 ### BIGF-IDX-1: Index entries
 
@@ -33,7 +33,7 @@ Status: **verified** · Variants: PC, Xbox 360
 no padding: the next entry starts right after the zero). Offsets count from the start of the archive. Readers keep
 the members in index order; a name listed twice keeps its first place and its last data (the reference's dict).
 
-[test: rust/bc2-formats/src/bigf.rs::members] [code: rust/bc2-formats/src/bigf.rs:19-30]
+[test: xenolith:engines/frostbite-core/src/bigf.rs::members] [code: xenolith:engines/frostbite-core/src/bigf.rs:19-30]
 
 ### BIGF-DAT-1: Member data follows the index, 4-byte aligned, in index order
 
@@ -45,7 +45,7 @@ them out the same way.
 
 [test: rust/bc2-formats/tests/spec_corpus.rs::bigf_members] [data: DICE's bundles of the game copy (dated before 2013), round SPV1 2026-11-22: 876 of 876 SwfMovie entries as described]
 [data: 1,027 of 1,027 SwfMovies: member offsets ascending and multiples of 4, the last member ending at the archive's end]
-[doc: bfbc2-menu-tools/aptgraft.py:100-101]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:100-101]
 
 ## Open questions
 

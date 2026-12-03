@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -14,13 +14,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-CLS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Weapon, firing, projectile, sway, aiming"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -30,13 +30,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-CLS-2",
-   "status": "verified",
+   "status": "observed",
    "title": "WeaponClass, and no pistol class"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -46,13 +46,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-CLS-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Body sets per class"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -62,13 +62,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-PATCH-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's balance patches are Package copies"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-mesh-viewer/meshview.py:54-72"
     },
     {
@@ -84,7 +84,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -94,7 +94,7 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-DMG-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Damage lives on the projectile"
   },
   {
@@ -112,7 +112,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -122,13 +122,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-DMG-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Damage profiles per class"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -142,13 +142,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-DMG-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Melee and tools are slow bullets"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -158,13 +158,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-PROJ-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Muzzle speed is Shot.InitialSpeed"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -174,13 +174,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-PROJ-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Every player firearm drops at -9.81"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -190,7 +190,7 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-PROJ-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Explosive projectiles"
   },
   {
@@ -212,7 +212,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -222,13 +222,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-AMMO-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Finite magazines and pickups per class"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -242,14 +242,14 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-AMMO-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "9999 spares on two campaign weapons",
    "variants": "PC, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -259,13 +259,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-SWAY-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Two recoils: gun sway and camera"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -275,13 +275,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-SWAY-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Class sway values"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -291,13 +291,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-SWAY-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Aim steadiness is a sniper field"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -307,13 +307,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-ZOOM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Two zoom levels: hip and sights"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -323,13 +323,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-ZOOM-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Press to zoom; hold on AI clones and knives"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -339,13 +339,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-ZOOM-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Full look speed while sprinting"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -355,13 +355,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-ZOOM-4",
-   "status": "verified",
+   "status": "observed",
    "title": "AlwaysAimHead depends on the class"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -371,13 +371,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-AIM-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Auto-aim is off"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -387,13 +387,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-GREN-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Underbarrel launchers are weapons of their own"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -403,14 +403,14 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-GREN-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Hand grenades and rifle grenades",
    "variants": "PC, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -420,13 +420,13 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-ATT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Specializations, and the ones that swap the weapon"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -440,14 +440,14 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-WW2-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's BF1943 weapons, mostly the campaign's",
    "variants": "PC, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -461,18 +461,18 @@
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-WW2-2",
-   "status": "verified",
+   "status": "observed",
    "title": "How DICE converted BF1943's weapons",
    "variants": "PC, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/dbxport.py:647-665"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/dbxport.py:2111-2200"
     },
     {
@@ -480,24 +480,24 @@
      "ref": "rust/bc2-convert/src/dbxport/port.rs:1474-1727"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_dbxport_rules.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_dbxport_native.py::main"
     }
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-WW2-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The suite's port applies DICE's conventions",
    "variants": "BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_weapons"
     },
     {
@@ -505,13 +505,13 @@
      "ref": "spec/probes/weapons.py on the game copy, 2026-11-22: wcSniper AlwaysAimHead false 32 of 32; beach/ firearms true 5, false 3 (thompson, thompson_assault, nambu100)"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/dbxport.py:2191-2200"
     }
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-WW2-4",
-   "status": "verified",
+   "status": "observed",
    "title": "AlwaysAimHead true is not a universal convention",
    "variants": "PC, BF1943"
   },
@@ -593,7 +593,7 @@
      "ref": "a read of BF1943's Xbox 360 bundles, 2026-11-22: SoldierWeaponData wabsShg x1 (jap_shingunto_knife, wcKnife); no wcShotgun"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/dbxport.py:2180-2190"
     },
     {
@@ -601,17 +601,17 @@
      "ref": "rust/bc2-convert/src/dbxport/port.rs:1670-1697"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_dbxport_rules.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_dbxport_native.py::main"
     }
    ],
    "file": "spec/engine/weapons.md",
    "id": "WPN-WW2-8",
-   "status": "verified",
+   "status": "implemented",
    "title": "wabsShg is DICE's shotgun body set",
    "variants": "PC, BF1943"
   }

@@ -18,7 +18,7 @@ byte.
 
 ### APT-RES-1: A SwfMovie resource is a BIGF archive of .apt, .const and .geo
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **observed** · Variants: PC, Xbox 360
 
 A `SwfMovie` entry (type `SwfMovie`, extension `.res`) is a BIGF archive whose members are `<name>.apt`,
 `<name>.const` and `<name>.geo`, in that order, with the same `<name>`. The `.apt` and `.const` members are required
@@ -26,8 +26,10 @@ to read a movie; `.geo` is needed only for shapes. The members start on 4-byte b
 0 - 3 bytes) and the last member ends at the end of the resource.
 
 [data: all 1,027 SwfMovie entries of the game copy (105 bundles: 99 in Package, 6 in Dist) have exactly these three members in this order, every member offset a multiple of 4, gaps of 0 - 3 bytes, the last member ending at the archive's end; 92 distinct movies (aptgraft.py's 2026-10-29 count, 982 entries then)]
-[test: bfbc2-console-readers/tests/test_console_readers.py::apt_checks] [code: bfbc2-console-readers/apt/apt.py:174-191]
-[doc: bfbc2-menu-tools/aptgraft.py:100-101]
+[test: retired: bfbc2-console-readers/tests/test_console_readers.py::apt_checks] [code: retired: bfbc2-console-readers/apt/apt.py:174-191]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:100-101]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### APT-RES-2: The byte order of a movie is the platform's
 
@@ -39,8 +41,8 @@ movie converts between platforms by swapping words (`aptgraft.py convert`). The 
 on both platforms ([bigf.md](bigf.md)).
 
 [data: all 1,027 SwfMovies of the PC game copy little-endian; the 17 Xbox 360 HUD movies OPFOR imported big-endian, written back byte for byte in both orders (aptgraft.py 2026-10-29)]
-[test: rust/bc2-formats/src/aptmodel.rs::parse_and_write_back] [test: bfbc2-menu-tools/tests/test_aptgraft.py::quick]
-[doc: bfbc2-console-readers/apt/apt.py:25-28]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back] [test: retired: bfbc2-menu-tools/tests/test_aptgraft.py::quick]
+[doc: retired: bfbc2-console-readers/apt/apt.py:25-28]
 
 ### APT-RES-3: The byte order is detected from the .const header's movie offset
 
@@ -54,8 +56,8 @@ point at the signature stored little-endian (`43 65 87 09`). The grafting model 
 when the little-endian offset does not point at a movie character (the signature after it, in range) and the
 big-endian one does.
 
-[code: bfbc2-console-readers/apt/apt.py:229-235] [code: rust/bc2-formats/src/aptmodel.rs:1776-1784] [code: rust/bc2-formats/src/aptmodel.rs:305-316]
-[doc: bfbc2-menu-tools/aptgraft.py:107-108]
+[code: retired: bfbc2-console-readers/apt/apt.py:229-235] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:1776-1784] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:305-316]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:107-108]
 
 ## The .const member
 
@@ -68,7 +70,7 @@ bytes), the same on both platforms. A file that does not start with `Apt constan
 file.
 
 [data: 1,027 of 1,027 SwfMovies of the game copy start .const with these 20 bytes]
-[test: rust/bc2-formats/src/aptmodel.rs::refuses_what_python_raises] [code: rust/bc2-formats/src/aptmodel.rs:1773-1775]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::refuses_what_python_raises] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:1773-1775]
 
 ### APT-CONST-2: .const header
 
@@ -83,8 +85,8 @@ Status: **verified** · Variants: PC, Xbox 360
 
 The movie offset points into the other member (`.apt`); the entry and string offsets point into `.const` itself.
 
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [code: rust/bc2-formats/src/apt.rs:409-413] [code: rust/bc2-formats/src/aptmodel.rs:941-952]
-[doc: bfbc2-menu-tools/aptgraft.py:93-94]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [code: xenolith:engines/frostbite-core/src/apt.rs:409-413] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:941-952]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:93-94]
 
 ### APT-CONST-3: Constant entries
 
@@ -102,7 +104,7 @@ reads as `null`. Constants are numbered from 0 in table order; this number is th
 PushData lists and ConstantPool lists hold (APT-CODE-6).
 
 [data: the game copy's 1,027 movies hold 4,554,390 constants: 2,996,536 of type 4, 1,557,854 of type 1, no other type]
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [code: rust/bc2-formats/src/apt.rs:409-440] [code: rust/bc2-formats/src/apt.rs:383-391]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [code: xenolith:engines/frostbite-core/src/apt.rs:409-440] [code: xenolith:engines/frostbite-core/src/apt.rs:383-391]
 
 ### APT-CONST-4: The game's constant files keep their strings behind the entry table
 
@@ -113,7 +115,7 @@ the suite writes grafted movies' `.const` in the `pack` layout for this reason, 
 constant files (header, entry table, then strings).
 
 [inferred: aptgraft.py writes .const packed after grafting "the shape of the game's own constant files"; the game copy's .const files place the entry table before the strings, and no game file is known whose strings precede the table]
-[doc: bfbc2-menu-tools/aptgraft.py:120-124]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:120-124]
 
 ## The .apt member
 
@@ -126,19 +128,21 @@ the suite's built movies). The header is everything up to and including the firs
 byte for byte.
 
 [data: 1,027 of 1,027 SwfMovies of the game copy start .apt with "Apt Data:"]
-[test: rust/bc2-formats/src/aptmodel.rs::refuses_what_python_raises] [code: rust/bc2-formats/src/aptmodel.rs:920-933]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::refuses_what_python_raises] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:920-933]
 
 ### APT-HDR-2: Every pointer is a file offset into its own member
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **implemented** · Variants: PC, Xbox 360
 
 Every pointer field in `.apt` is an offset from the start of `.apt`; in `.const` from the start of `.const`; in
 `.geo` from the start of `.geo`. The only cross-member pointer is `.const`'s movie offset (APT-CONST-2). Structures
 may lie anywhere in their member; the order in the game's files is not required by the format (the `pack` layout
 moves every structure and the reader reads the same movie, APT-WR-3).
 
-[test: bfbc2-menu-tools/tests/test_aptgraft.py::quick] [code: rust/bc2-formats/src/aptmodel.rs:1095-1100]
-[doc: bfbc2-menu-tools/aptgraft.py:69]
+[test: retired: bfbc2-menu-tools/tests/test_aptgraft.py::quick] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:1095-1100]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:69]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### APT-CHR-1: Character records start with a type and the signature 0x09876543
 
@@ -165,8 +169,8 @@ the end, or whose second word is not the signature is not a character of this mo
 Buttons, morphs and videos (and types 11, 12) are not in BC2's movies; the model refuses them.
 
 [data: the game copy's 1,027 movies: 72,638 shapes, 59,399 sprites, 51,285 images, 2,246 static texts, 1,114 sounds, 1,027 movies (each movie's root, one per file), 801 text fields, 580 fonts, 6,105 null slots; no other type; every non-null slot carries the signature]
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [code: rust/bc2-formats/src/apt.rs:821-833] [code: rust/bc2-formats/src/aptmodel.rs:572-588]
-[doc: bfbc2-console-readers/apt/apt.py:14-20]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [code: xenolith:engines/frostbite-core/src/apt.rs:821-833] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:572-588]
+[doc: retired: bfbc2-console-readers/apt/apt.py:14-20]
 
 ### APT-MOV-1: The movie character
 
@@ -196,8 +200,8 @@ The `.const` header's movie offset must point at this character: a movie whose t
 Character ids are indices into the character table; an imported character's slot is 0 and the import names it.
 
 [data: 1,027 of 1,027 game-copy movies have type 9 and the signature at the .const movie offset, which is a multiple of 4]
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [code: rust/bc2-formats/src/apt.rs:797-834] [code: rust/bc2-formats/src/aptmodel.rs:946-949]
-[doc: bfbc2-menu-tools/aptgraft.py:70-72]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [code: xenolith:engines/frostbite-core/src/apt.rs:797-834] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:946-949]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:70-72]
 
 ### APT-CHR-2: Character layouts
 
@@ -215,8 +219,8 @@ After the 8-byte type and signature:
 | image (12) | 8: texture id (= the image's own character id: its entry in the movie's texture atlas, APT-ATL-1) |
 | static text (56) | 8: bounds (4 floats); 24: 2 x 2 matrix; 40: x, y; 48: record count; 52: P records (56 bytes each: font, colour as 4 floats, 5 fields, height, one unknown field, glyph count, P glyphs) |
 
-[code: rust/bc2-formats/src/aptmodel.rs:578-626] [code: rust/bc2-formats/src/apt.rs:835-858]
-[doc: bfbc2-menu-tools/aptgraft.py:76-81]
+[code: xenolith:engines/frostbite-core/src/aptmodel.rs:578-626] [code: xenolith:engines/frostbite-core/src/apt.rs:835-858]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:76-81]
 
 ### APT-FRM-1: Frames and frame items
 
@@ -238,8 +242,8 @@ Clip actions: `{count, P events}`, each event 12 bytes `{flags, key, P code}`. O
 reader prints them; the model refuses them).
 
 [data: every one of the 128 movie-set movies (menus, HUDs, loaders) and the Xbox 360 menus decode with known item types only (aptcheck, 2026-10-26)]
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [test: bfbc2-menu-tools/tests/test_apt_e3n.py::game] [code: rust/bc2-formats/src/apt.rs:718-795] [code: rust/bc2-formats/src/aptmodel.rs:630-668]
-[doc: bfbc2-menu-tools/aptgraft.py:73-76]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [test: retired: bfbc2-menu-tools/tests/test_apt_e3n.py::game] [code: xenolith:engines/frostbite-core/src/apt.rs:718-795] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:630-668]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:73-76]
 
 ### APT-FRM-2: A control is hidden by moving it far off screen
 
@@ -264,8 +268,8 @@ body ends at its stated size (APT-CODE-4). The opcode names the suite uses are `
 for EA's): 0x56 - 0x5D and 0x70 - 0x76 are EA's no-operand pushes (this, global, zero, one, null, undefined, true,
 false ...), 0xA1 - 0xB9 EA's operand forms.
 
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [code: rust/bc2-formats/src/apt.rs:657-708] [code: rust/bc2-formats/src/apt.rs:74-207]
-[doc: bfbc2-console-readers/apt/apt.py:21-24]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [code: xenolith:engines/frostbite-core/src/apt.rs:657-708] [code: xenolith:engines/frostbite-core/src/apt.rs:74-207]
+[doc: retired: bfbc2-console-readers/apt/apt.py:21-24]
 
 ### APT-CODE-2: Operand layouts
 
@@ -297,18 +301,20 @@ between the opcode and the operand are zero in written movies). Multi-byte opera
 Every other opcode at or above 0x80 is unknown: a reader cannot step over it and stops (`unknown-op`).
 
 [data: with these layouts every function body of the 56 PC and Xbox 360 menu and HUD movies checked on 2026-10-26 decodes exactly to its end; 1,924,750 instructions of the 128 movie-set movies decode (BENCHMARKS E3n)]
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [test: bfbc2-menu-tools/tests/test_apt_e3n.py::quick] [code: rust/bc2-formats/src/apt.rs:513-646] [code: rust/bc2-formats/src/aptmodel.rs:216-231]
-[doc: bfbc2-menu-tools/aptgraft.py:82-87]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [test: retired: bfbc2-menu-tools/tests/test_apt_e3n.py::quick] [code: xenolith:engines/frostbite-core/src/apt.rs:513-646] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:216-231]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:82-87]
 
 ### APT-CODE-3: Differences from Flash
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **implemented** · Variants: PC, Xbox 360
 
 GetURL2 (0x9A) has no operand and GotoFrame2 (0x9F) one aligned 32-bit operand, unlike Flash. Read with Flash's
 layouts, function bodies do not decode to their ends.
 
-[test: bfbc2-menu-tools/tests/test_apt_e3n.py::game] [code: rust/bc2-formats/src/apt.rs:524-526]
-[doc: bfbc2-console-readers/apt/apt.py:21-24]
+[test: retired: bfbc2-menu-tools/tests/test_apt_e3n.py::game] [code: xenolith:engines/frostbite-core/src/apt.rs:524-526]
+[doc: retired: bfbc2-console-readers/apt/apt.py:21-24]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### APT-CODE-4: Function definitions
 
@@ -325,8 +331,8 @@ DefineFunction2's register count and flags are two 16-bit fields in the movie's 
 the PC, `00 02 00 29` on the Xbox 360 for the same values). The body (body size bytes) follows the definition
 inline; the enclosing stream resumes after the body. The two magic words are written as they are.
 
-[test: rust/bc2-formats/src/apt.rs::dump_and_records] [code: rust/bc2-formats/src/apt.rs:624-645]
-[doc: bfbc2-menu-tools/aptgraft.py:88-91]
+[test: xenolith:engines/frostbite-core/src/apt.rs::dump_and_records] [code: xenolith:engines/frostbite-core/src/apt.rs:624-645]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:88-91]
 
 ### APT-CODE-5: A function body decodes exactly to its end
 
@@ -338,29 +344,33 @@ A top-level End (0x00) ends only top-level streams: an End inside a function bod
 and so is a written byte that becomes opcode 0x00 (`zero-opcode`; OPFOR fills with `59 17`, push 0 then pop).
 
 [data: every movie of the game copy's movie sets (128) and the Xbox 360 menus pass; patched menus that broke these crashed while loading (OPFOR DEVELOPMENT_NOTES (private research notes) section 3)]
-[test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [test: rust/bc2-formats/src/aptscan.rs::findings_sorted] [code: rust/bc2-formats/src/aptscan.rs:120-130] [code: rust/bc2-formats/src/aptscan.rs:199-209]
-[doc: bfbc2-menu-tools/README.md:56-65]
+[test: retired: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [test: xenolith:engines/frostbite-core/src/aptscan.rs::findings_sorted] [code: xenolith:engines/frostbite-core/src/aptscan.rs:120-130] [code: xenolith:engines/frostbite-core/src/aptscan.rs:199-209]
+[doc: retired: bfbc2-menu-tools/README.md:56-65]
 
 ### APT-CODE-6: Constant indices: global lists and the constant pool
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **implemented** · Variants: PC, Xbox 360
 
 PushData (0x96) and ConstantPool (0x88) lists hold **global** indices into the `.const` table (APT-CONST-3). The
 pool forms (0xA2, 0xAE, 0xAF, 0xB0 - 0xB3 with a u8 index; 0xA3 with a u16 index) index the **current constant
 pool**: the list of the last ConstantPool executed in the stream; a function body inherits the pool current at its
 definition. A global index past the table, or a pool index past the current pool, is an error (`const-index`).
 
-[test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/apt.rs:540-555] [code: rust/bc2-formats/src/apt.rs:590-603] [code: rust/bc2-formats/src/aptscan.rs:140-165]
+[test: retired: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: xenolith:engines/frostbite-core/src/apt.rs:540-555] [code: xenolith:engines/frostbite-core/src/apt.rs:590-603] [code: xenolith:engines/frostbite-core/src/aptscan.rs:140-165]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:730-734]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### APT-CODE-7: Branches land on an instruction of their own stream
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **implemented** · Variants: PC, Xbox 360
 
 A branch target (end of the branch instruction + offset) must be the start of an instruction of the same stream, or
 the end of the function body that holds it (`branch-target`).
 
-[test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/aptscan.rs:131-139]
+[test: retired: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: xenolith:engines/frostbite-core/src/aptscan.rs:131-139]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### APT-CODE-8: A converter swaps DefineFunction2's word 2 as two u16s
 
@@ -388,11 +398,11 @@ at 0x1309880; the character walk and its inverse at 0x1319730 in build 795745). 
 converted exactly once per load: a structure reachable twice is converted twice and corrupted.
 
 [exe: BFBC2Game.exe 0x1309880 (byte code offsets to pointers), 0x1319730 (character walk and its inverse)]
-[doc: bfbc2-console-readers/apt/apt.py:37-39]
+[doc: retired: bfbc2-console-readers/apt/apt.py:37-39]
 
 ### APT-LOAD-2: Every PushData list has exactly one user
 
-Status: **verified** · Variants: PC, Xbox 360
+Status: **implemented** · Variants: PC, Xbox 360
 
 Each PushData item list must be referenced by exactly one PushData instruction. The loader converts each list's
 global constant indices to pointers in place (APT-LOAD-1); a second PushData on the same list makes the game exit
@@ -400,8 +410,10 @@ while the menus load, with no log output (`shared-list`). To add a PushData, a w
 removed or appends a new list; the suite's model copies, never shares, new data.
 
 [data: OPFOR's menu patches crashed the menus when two PushData shared a list (DEVELOPMENT_NOTES.md (private research notes) section 3); no movie of the game copy shares one]
-[test: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: rust/bc2-formats/src/aptscan.rs:170-184]
+[test: retired: bfbc2-menu-tools/tests/test_menu_tools.py::quick] [code: xenolith:engines/frostbite-core/src/aptscan.rs:170-184]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:735-738]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### APT-LOAD-3: Externs, FSCommands and events are names the engine resolves
 
@@ -414,8 +426,8 @@ names at 0x0143C898 in build 795745), sends FSCommands (`"FSCommand:<name>"` str
 first Onslaught timer graft read one the PC executable lacks).
 
 [exe: BFBC2Game.exe build 795745: name table 0x0143C898; main menu getter 0x76EC30; UI manager getter 0x95A1B0; HUD getter 0x777B30]
-[test: bfbc2-menu-tools/tests/test_menu_tools.py::game] [code: rust/bc2-formats/src/aptscan.rs:296]
-[doc: bfbc2-menu-tools/README.md:71-94]
+[test: retired: bfbc2-menu-tools/tests/test_menu_tools.py::game] [code: xenolith:engines/frostbite-core/src/aptscan.rs:296]
+[doc: retired: bfbc2-menu-tools/README.md:71-94]
 
 ## Geometry and images
 
@@ -428,8 +440,8 @@ Status: **verified** · Variants: PC, Xbox 360
 part list one P per part. The table is not sorted: geometry is looked up by id.
 
 [data: 1,027 of 1,027 game-copy movies start .geo with this text]
-[test: rust/bc2-formats/src/aptmodel.rs::parse_and_write_back] [code: rust/bc2-formats/src/aptmodel.rs:959-975]
-[doc: bfbc2-menu-tools/aptgraft.py:95-99]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:959-975]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:95-99]
 
 ### APT-GEO-2: Geometry parts
 
@@ -443,12 +455,12 @@ A shape's geometry id equals the shape's character id. Parts, by their first wor
 | 6 | lines | count; P vertices (4 floats per line); colour |
 | 4, 5 | textured triangles (88 bytes) | triangle count; P vertices; colour; 16 texture-matrix fields; 80: image character id; 84: 0 |
 
-[code: rust/bc2-formats/src/aptmodel.rs:959-980]
-[doc: bfbc2-menu-tools/aptgraft.py:95-99] [doc: bfbc2-console-readers/apt/apt.py:29-33]
+[code: xenolith:engines/frostbite-core/src/aptmodel.rs:959-980]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:95-99] [doc: retired: bfbc2-console-readers/apt/apt.py:29-33]
 
 ### APT-ATL-1: Image pixels are in the menu's texture atlas
 
-Status: **implemented** · Variants: PC, Xbox 360
+Status: **inferred** · Variants: PC, Xbox 360
 
 An image character's texture id is its own character id; its pixels are a rectangle of the menu's texture atlas
 (`<menu>_textures_Win32` / `_Xenon`): `atlas_meta.dbx` (`UI.UITextureAtlasInfo`: `TextureFile` = the image's
@@ -456,8 +468,12 @@ character id, `MinU` / `MaxU` / `MinV` / `MaxV`) and `atlas0.res` (a texture: [t
 DXT5 4096 x 4096, Xbox 360 tiled 16-bit-swapped DXT5). A grafted image needs an atlas entry of its own; the suite
 reports it rather than copying atlas entries.
 
-[code: bfbc2-menu-tools/aptgraft.py:1983]
-[doc: bfbc2-console-readers/apt/apt.py:33-36] [doc: bfbc2-menu-tools/aptgraft.py:109-115]
+[code: retired: bfbc2-menu-tools/aptgraft.py:1983]
+[doc: retired: bfbc2-console-readers/apt/apt.py:33-36] [doc: retired: bfbc2-menu-tools/aptgraft.py:109-115]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Writing
 
@@ -469,7 +485,7 @@ The suite's writer (the `keep` layout, the movie's own byte order) gives an unch
 BIGF container and all three members.
 
 [data: every distinct SwfMovie of the game copy and OPFOR's Xbox 360 HUD copies: 1,463 writes byte-identical to the Python reference (BENCHMARKS E3n); 92 + 17 movies byte for byte, packed and through the other byte order (2026-10-29)]
-[test: rust/bc2-formats/src/aptmodel.rs::parse_and_write_back] [test: bfbc2-menu-tools/tests/test_apt_e4c.py::game]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back] [test: retired: bfbc2-menu-tools/tests/test_apt_e4c.py::game]
 
 ### APT-WR-2: The keep layout
 
@@ -480,8 +496,8 @@ end of their member, 4-byte aligned, and byte code keeps its offset modulo 4 (it
 APT-CODE-2); the space a moved structure leaves is zeroed. An edited movie therefore keeps all its old data where it
 was, which in-place byte patches (OPFOR's `AptTool patch`) rely on.
 
-[test: rust/bc2-formats/src/aptmodel.rs::grown_node_moves_in_keep] [code: rust/bc2-formats/src/aptmodel.rs:1131-1146]
-[doc: bfbc2-menu-tools/aptgraft.py:61-64]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::grown_node_moves_in_keep] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:1131-1146]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:61-64]
 
 ### APT-WR-3: The pack layout
 
@@ -491,8 +507,8 @@ In the `pack` layout every structure keeps its old order, shifted by a multiple 
 (the suite's round-trip test adds a 16-byte gap after each header so that every structure moves). A movie packed
 this way reads as the same movie: the test that every pointer is known to the model.
 
-[test: rust/bc2-formats/src/aptmodel.rs::parse_and_write_back] [test: bfbc2-menu-tools/tests/test_aptgraft.py::quick] [code: rust/bc2-formats/src/aptmodel.rs:1147-1160]
-[doc: bfbc2-menu-tools/aptgraft.py:65]
+[test: xenolith:engines/frostbite-core/src/aptmodel.rs::parse_and_write_back] [test: retired: bfbc2-menu-tools/tests/test_aptgraft.py::quick] [code: xenolith:engines/frostbite-core/src/aptmodel.rs:1147-1160]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:65]
 
 ### APT-WR-4: Dead data in patched movies
 
@@ -503,7 +519,7 @@ and server_browser); the game ignores them, and the `keep` layout writes them ba
 have none.
 
 [data: 4 of OPFOR's installed movies with dead data, their 4 pristine copies with none (aptgraft.py roundtrip, 2026-10-29)]
-[doc: bfbc2-menu-tools/aptgraft.py:103-106]
+[doc: retired: bfbc2-menu-tools/aptgraft.py:103-106]
 
 ## Viewing
 

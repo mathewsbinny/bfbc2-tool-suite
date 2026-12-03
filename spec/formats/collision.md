@@ -22,7 +22,7 @@ as a later bundle's file is shadowed by an earlier one (the bundle precedence of
 
 [code: rust/bc2-scene/src/collision.rs:113-138]
 [test: rust/bc2-scene/src/collision.rs::index_and_aliases]
-[test: core/tests/test_geometry_native.py::main]
+[test: retired: core/tests/test_geometry_native.py::main]
 [data: MP_005: 592 packfiles indexed; the same index as NavKit's reference on all 37 prepared levels]
 
 ### COLL-IDX-2: A doubled suffix names the same blueprint
@@ -90,7 +90,7 @@ A model group, model-group member, forest or tree member whose `PhysicsData` or 
 height field.
 
 [exe: model-group set-up dereferences the reference, crash at 0x00AF7144]
-[doc: bfbc2-dbx-tools/FORMAT.md:166-169]
+[doc: docs/formats/dbx.md:166-169]
 
 ### COLL-MG-3: Model groups must be in the level's Objects
 
@@ -99,7 +99,7 @@ Status: **inferred**
 Terrain, model groups, forests and the static environment map are loaded only when listed in the level's
 `LevelData.Objects`; one left out is silently not loaded (its collision with it).
 
-[doc: bfbc2-dbx-tools/FORMAT.md:171-172]
+[doc: docs/formats/dbx.md:171-172]
 [inferred: the level loader walks the Objects list (0x006EFBC0) and loads nothing it does not list]
 
 ## 3. Terrain and water
@@ -113,7 +113,7 @@ The terrain has no Havok resource: its collision is the `TerrainHeightfield` (te
 agree with it within 0.1 m.
 
 [inferred: no HavokPhysicsData names a terrain; DbxEdit's check exempts terrain from the PhysicsData rule because its collision comes from elsewhere; the in-game samples match the height field (TERR-HF-3)]
-[test: core/tests/test_terrain.py::check]
+[test: retired: core/tests/test_terrain.py::check]
 
 ### COLL-WATER-1: Water surfaces are the WaterMesh
 
@@ -122,7 +122,7 @@ Status: **implemented**
 The suite takes the water's surface from the `WaterMesh` (water.md), placed in world space as stored.
 
 [code: rust/bc2-formats/src/water.rs:128-151]
-[test: core/tests/test_water.py::main]
+[test: retired: core/tests/test_water.py::main]
 
 ## Open questions
 

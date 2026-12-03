@@ -51,7 +51,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1704"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1704"
     },
     {
      "kind": "code",
@@ -130,7 +130,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1704"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1704"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -176,7 +176,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1269-1277"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1269-1277"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -201,7 +201,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1286-1297"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1286-1297"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -226,7 +226,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1416-1420"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1416-1420"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -243,7 +243,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1279-1284"
+     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1279-1284"
     }
    ],
    "file": "spec/engine/audio.md",

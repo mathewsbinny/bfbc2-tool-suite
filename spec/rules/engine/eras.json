@@ -42,7 +42,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -56,14 +56,14 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-NAT-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The parser 0x8FF330 learns the era tags",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -81,14 +81,14 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-NAT-4",
-   "status": "verified",
+   "status": "implemented",
    "title": "The setter's sign-in gate: eras 2 and 3 switch at once, era 1 is unchanged",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -102,14 +102,14 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-NAT-5",
-   "status": "verified",
+   "status": "observed",
    "title": "The setter's labels and the redeem pop-up",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -123,14 +123,14 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-SITE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Every reader of the game mod, with its decision and patch",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -144,14 +144,14 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-SITE-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Named resources: one name table per resource",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -169,14 +169,14 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-SITE-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The one-slot resources: a UISharedConfigAsset per era, chosen by host getters at the slot reads",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -190,7 +190,7 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-SITE-4",
-   "status": "verified",
+   "status": "observed",
    "title": "The tag sites: the `BC2` and `VIETNAM` branches carry four tags",
    "variants": "PC"
   },
@@ -282,7 +282,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -296,7 +296,7 @@
    ],
    "file": "spec/engine/eras.md",
    "id": "ERA-LIC-2",
-   "status": "verified",
+   "status": "observed",
    "title": "No native-era patch touches Vietnam's checks",
    "variants": "PC"
   },

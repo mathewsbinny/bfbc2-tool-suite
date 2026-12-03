@@ -9,7 +9,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:20-21"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:20-21"
     },
     {
      "kind": "test",
@@ -50,15 +50,15 @@
    "evidence": [
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:14"
+     "ref": "docs/formats/console_convert.md:14"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:79"
+     "ref": "docs/formats/console_convert.md:79"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:162"
+     "ref": "docs/formats/console_convert.md:162"
     },
     {
      "kind": "data",
@@ -79,7 +79,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-console-convert/FORMAT.md:162"
+     "ref": "docs/formats/console_convert.md:162"
     }
    ],
    "file": "spec/formats/res.md",

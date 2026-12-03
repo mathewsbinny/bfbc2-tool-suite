@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -18,14 +18,14 @@
    ],
    "file": "spec/formats/bink.md",
    "id": "BINK-HDR-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Every payload is a Bink 1 file of revision `i`",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -35,14 +35,14 @@
    ],
    "file": "spec/formats/bink.md",
    "id": "BINK-RES-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A `BinkMemory` resource is the bare payload",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::resources"
     },
     {
@@ -56,7 +56,7 @@
    ],
    "file": "spec/formats/bink.md",
    "id": "BINK-OUT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "An out-of-bundle movie is a RES wrapper with zero lengths",
    "variants": "PC"
   },

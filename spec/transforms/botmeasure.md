@@ -170,7 +170,7 @@ difference.
 
 ### BOTM-PAR-2: Round BOT0's numbers come out again
 
-Status: **verified**
+Status: **observed**
 
 On Project OPFOR BFBC2's work folder (`tests/botmeasure/bot0_plan.json`), the gate gives round BOT0's mesh figures
 for its 19 levels (`measurements/all/<lv>.json`: the offline NavKit builds against the level XML's points) and its
@@ -179,7 +179,9 @@ regression file 80 of 80 routes at +1.1 % median length against DICE's and 16 of
 Conquest 48 of 48 at +6.0 % length and +31.5 % walkable area. Every figure equal, the medians and times to their
 last decimal (rust/BENCHMARKS.md, "BOT-MEAS1").
 
-[test: tests/test_botmeasure.py::game] [data: 27 (level, file) measures of BOT0's 2026-11-28 report, all equal]
+[test: retired: tests/test_botmeasure.py::game] [data: 27 (level, file) measures of BOT0's 2026-11-28 report, all equal]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. The gate
 
@@ -198,11 +200,11 @@ points; the walkable area shrinks by more than its per cent. The default toleran
 not compared, unless every level is required (`--require-all`), when the skip fails the run.
 
 [code: rust/bc2-navbuild/src/botmeasure.rs:1079-1184] [code: rust/bc2-cli/src/botmeasure_cli.rs:307-408]
-[test: rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses] [test: tests/test_botmeasure.py::quick]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses] [test: rust/bc2-navbuild/src/botmeasure_tests.rs::gate_losses]
 
 ### BOTM-GATE-2: The quick tier's synthetic level
 
-Status: **verified**
+Status: **implemented**
 
 `bfbc2 botmeasure fixture <folder>` writes a synthetic level: one sector of three square areas (two 40 m squares
 joined, a 10 m one apart), five route nodes with a one-way leg, a stock-MP style configuration with two Rush stages;
@@ -210,7 +212,9 @@ and the same file with the two squares' legs cut. The quick tier measures it (3 
 against `tests/botmeasure/synthetic_baseline.json`, which passes, and the cut file, which fails on routes found and
 the main share; no game data.
 
-[code: rust/bc2-navbuild/src/botmeasure.rs:1243-1364] [test: tests/test_botmeasure.py::quick]
+[code: rust/bc2-navbuild/src/botmeasure.rs:1243-1364] [test: retired: tests/test_botmeasure.py::quick]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### BOTM-GATE-3: The stored baseline's format, with build records
 
@@ -248,6 +252,40 @@ MP level and its files stays far below the repository's 1,000,000-byte limit for
 
 [code: rust/bc2-navbuild/src/botmeasure.rs:626-654] [code: rust/bc2-cli/src/botmeasure_cli.rs:219-287]
 [test: rust/bc2-navbuild/src/botmeasure_tests.rs::baseline_with_build_records]
+
+### BOTM-AIR-1: Air-drop spawns are left out
+
+Status: **verified**
+
+An `AlternateSpawnEntityData` is an air-drop spawn when a `SoldierSpawnEntityData` lists it in its
+`AlternativeSpawnPoints` and that spawner's `OnSpawn` event reaches a target event named `EnableParachute` through
+the level's `EventConnections`, at any depth (a breadth-first walk from the spawner, event names compared without
+regard to case). The measurement drops these spawns: a bot that parachutes in does not walk from where it lands to a
+ground route's start, so counting them as ground spawns would count failed routes.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:428-436] [code: rust/bc2-navbuild/src/botmeasure.rs:461-523]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::botm_air_excludes_parachute_orphans_and_sdm_markers]
+
+### BOTM-AIR-2: Orphan alternate spawns are left out
+
+Status: **verified**
+
+When a level has `SoldierSpawnEntityData` spawners that list alternate spawns, an `AlternateSpawnEntityData` that no
+spawner lists is an orphan (no player spawns there in the mode) and is dropped from the measurement.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:428-436] [code: rust/bc2-navbuild/src/botmeasure.rs:461-523]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::botm_air_excludes_parachute_orphans_and_sdm_markers]
+
+### BOTM-AIR-3: SDM capture points are markers, not objectives
+
+Status: **verified**
+
+A level whose source name (the file stem) ends in `sdm`, in any case, and that has no M-COMs has no objectives: its
+`CapturePointEntityData` (capture radius 0) are invisible team and vehicle markers, not points to capture, so its
+objective list is cleared and its spawns are measured without one.
+
+[code: rust/bc2-navbuild/src/botmeasure.rs:451-455] [code: rust/bc2-navbuild/src/botmeasure.rs:525-531]
+[test: rust/bc2-navbuild/src/botmeasure_tests.rs::botm_air_excludes_parachute_orphans_and_sdm_markers]
 
 ## Open questions
 

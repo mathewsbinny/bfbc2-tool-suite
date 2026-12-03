@@ -21,7 +21,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -39,14 +39,14 @@
    ],
    "file": "spec/engine/eras_n.md",
    "id": "ERA-N-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The menu tracker keeps four pages, and DICE's page 3 is the Store",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::game_modes"
     },
     {
@@ -56,7 +56,7 @@
    ],
    "file": "spec/engine/eras_n.md",
    "id": "ERA-N-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The N-era patch ranges beyond GM1's",
    "variants": "PC"
   },

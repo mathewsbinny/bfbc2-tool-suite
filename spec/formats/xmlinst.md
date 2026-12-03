@@ -16,8 +16,8 @@ tools that did read one Onslaught level as having no placed objects, spawns or A
 (`<complex name=...>`, `<array name=...>`, `<item ref=...>`) are not affected.
 
 [data: ONS_MP_002: 17,454 fields name-first, 118 ref-first (2026-10-20)]
-[test: rust/bc2-formats/src/xmlinst.rs::either_attribute_order] [test: core/tests/test_xmlinst_native.py::quick]
-[doc: core/bfbc2core/xmlinst.py:4-8]
+[test: xenolith:engines/frostbite-core/src/xmlinst.rs::either_attribute_order] [test: retired: core/tests/test_xmlinst_native.py::quick]
+[doc: retired: core/bfbc2core/xmlinst.py:4-8]
 
 ### XMLI-INST-1: Instances
 
@@ -29,7 +29,7 @@ missing one is empty), its body everything up to the first `</instance>`. Instan
 next search starting after the closing tag. With a type suffix only instances whose type ends with it are returned
 (`Entity.ReferenceObjectData`, `.SoldierSpawnEntityData`).
 
-[test: rust/bc2-formats/src/xmlinst.rs::either_attribute_order] [test: core/tests/test_xmlinst_native.py::quick] [test: core/tests/test_xmlinst_native.py::game] [code: rust/bc2-formats/src/xmlinst.rs:62-94]
+[test: xenolith:engines/frostbite-core/src/xmlinst.rs::either_attribute_order] [test: retired: core/tests/test_xmlinst_native.py::quick] [test: retired: core/tests/test_xmlinst_native.py::game] [code: xenolith:engines/frostbite-core/src/xmlinst.rs:62-94]
 
 ### XMLI-REF-1: A field's reference
 
@@ -38,7 +38,7 @@ Status: **verified**
 `field_ref(body, name)` is the `ref` of the first `<field ...>` (or `<field .../>`) element in the body whose `name`
 is `name` and that has a `ref`; none when no such element exists. Attributes are `(\w+)="([^"]*)"` pairs.
 
-[test: rust/bc2-formats/src/xmlinst.rs::either_attribute_order] [test: core/tests/test_xmlinst_native.py::quick] [code: rust/bc2-formats/src/xmlinst.rs:99-130] [code: rust/bc2-formats/src/xmlinst.rs:26-54]
+[test: xenolith:engines/frostbite-core/src/xmlinst.rs::either_attribute_order] [test: retired: core/tests/test_xmlinst_native.py::quick] [code: xenolith:engines/frostbite-core/src/xmlinst.rs:99-130] [code: xenolith:engines/frostbite-core/src/xmlinst.rs:26-54]
 
 ### XMLI-REF-2: Word characters outside ASCII are decided by the reference
 
@@ -48,7 +48,7 @@ Python's `\w` is Unicode-aware; where a match would depend on whether a non-ASCI
 Rust matcher declines and the Python patterns decide. The game's partitions are ASCII in tag and attribute names, so
 this does not arise on game data.
 
-[code: rust/bc2-formats/src/xmlinst.rs:10-21]
+[code: xenolith:engines/frostbite-core/src/xmlinst.rs:10-21]
 
 ## Open questions
 

@@ -31,7 +31,7 @@ RES-TYPE-1's larger numbers count the whole game copy, OPFOR's bundles included.
 
 ### ANIM-SKEL-1: One soldier skeleton, ske01, of 147 bones
 
-Status: **verified** · Variants: PC, BF1943
+Status: **observed** · Variants: PC, BF1943
 
 Every soldier animation binds to `characters/skeletons/ske01` (a `GrannyModel`): 147 bones, bone 0 `grannyRootBone`,
 19 weapon bones `jntWpn_*` (`jntWpn_6` and `jntWpn_7` children of `jntWpn_1`; every weapon bone's bind pose the weapon
@@ -40,14 +40,16 @@ root), 28 facial bones `FJ_*`, `LeftHand` / `RightHand`. Its partition's `Skelet
 `AccumulateMotion` false). BF1943's ske01 has the same 147 bones and parents in another order: an animation's
 per-bone table is renumbered by name.
 
-[test: bfbc2-anim-tools/tests/test_granny.py::main]
-[code: bfbc2-anim-tools/tests/test_granny.py:147-157]
+[test: retired: bfbc2-anim-tools/tests/test_granny.py::main]
+[code: retired: bfbc2-anim-tools/tests/test_granny.py:147-157]
 [data: DICE's bundles, 2026-11-22: ske01 147 bones (root grannyRootBone, 19 jntWpn_*, 28 FJ_*), skevehicle 4; 2 SkeletonAsset in characters/skeletons with the values listed]
-[code: bfbc2-bf1943-import/bf1943import.py:21-23]
+[code: retired: bfbc2-bf1943-import/bf1943import.py:21-23]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ANIM-SKEL-2: BF1943's animations port by bone name, with no retargeting
 
-Status: **implemented** · Variants: BF1943
+Status: **inferred** · Variants: BF1943
 
 A BF1943 soldier animation is ported by renumbering its per-bone table onto BFBC2's ske01 by bone name. The two
 skeletons differ (BFBC2 binds the forearm-roll and hand bones 70 degrees differently, its Eyes bone sits 3.16 cm off)
@@ -55,8 +57,12 @@ and DICE did not compensate: DICE's own copies of shared animations match the co
 common tracks where DICE did not re-author them (60 of 533 compared; 473 re-authored, 71 with other durations; the 33
 shared aim animations structurally identical).
 
-[code: bfbc2-anim-tools/granny.py:688-693]
+[code: retired: bfbc2-anim-tools/granny.py:688-693]
 [doc: bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:76-82]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ANIM-FRAME-1: Game data is right-handed: a soldier faces +z, his right is -x
 
@@ -158,7 +164,7 @@ and the focal length NaN; the screen grey for good). WPN-ZOOM's rules do not cov
 
 ### ANIM-UNDEP-1: DICE added 25 tracks to every third-person undeploy
 
-Status: **verified** · Variants: PC, BF1943
+Status: **inferred** · Variants: PC, BF1943
 
 BF1943's third-person undeploys (`StandUnDeploy`, `CrouchUnDeploy`) have 63 tracks; DICE's PC versions of all 22 shared
 ones have 88: 19 weapon-part bones and 6 thumbs added. DICE holds the weapon parts at the same weapon's same-stance
@@ -166,9 +172,13 @@ deploy's last frame (exact on 15 of 22); the thumbs are animated. The importer a
 parts from the deploy's last frame, or from the hands' IK pose when the deploy parks a part 0.5 m or more away; curve
 formats from DICE's Garand undeploy; thumbs from a donor).
 
-[test: bfbc2-bf1943-import/tests/test_bf1943import.py::undeploys]
-[code: bfbc2-bf1943-import/bf1943import.py:636-711]
+[test: retired: bfbc2-bf1943-import/tests/test_bf1943import.py::undeploys]
+[code: retired: bfbc2-bf1943-import/bf1943import.py:636-711]
 [doc: bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:89-93]
+
+Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. Soldiers and kits
 

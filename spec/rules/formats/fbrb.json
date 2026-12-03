@@ -5,15 +5,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:10"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:10"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:170-172"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:170-172"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::read_header_refuses"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::read_header_refuses"
     },
     {
      "kind": "data",
@@ -30,19 +30,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:173-178"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:173-178"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:186"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:186"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:264-272"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:264-272"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::read_header_refuses"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::read_header_refuses"
     },
     {
      "kind": "test",
@@ -63,7 +63,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:265-268"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:265-268"
     },
     {
      "kind": "test",
@@ -87,7 +87,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/zlib.rs:985-990"
+     "ref": "xenolith:engines/frostbite-core/src/zlib.rs:985-990"
     },
     {
      "kind": "doc",
@@ -111,23 +111,23 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/gzip.rs:1-10"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/gzip.rs:1-10"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/read.rs:13"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/read.rs:13"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/gzip.rs::python_reader_rules"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/gzip.rs::python_reader_rules"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/gzip.rs::member_rules"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/gzip.rs::member_rules"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/netgzip.rs::damage"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/netgzip.rs::damage"
     },
     {
      "kind": "doc",
@@ -147,11 +147,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:133"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:133"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:253"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:253"
     },
     {
      "kind": "test",
@@ -172,19 +172,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:87-107"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:87-107"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:154"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:154"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::fields"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::fields"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::damaged_headers"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::damaged_headers"
     }
    ],
    "file": "spec/formats/fbrb.md",
@@ -196,11 +196,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:230-249"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:230-249"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::strings_types_once_and_ascii"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::strings_types_once_and_ascii"
     },
     {
      "kind": "data",
@@ -216,11 +216,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:159"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:159"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:259-263"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:259-263"
     },
     {
      "kind": "test",
@@ -228,7 +228,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::padded_layouts"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::padded_layouts"
     },
     {
      "kind": "data",
@@ -244,7 +244,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:158"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:158"
     },
     {
      "kind": "data",
@@ -268,15 +268,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:136-157"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:136-157"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::fields"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::fields"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::damaged_headers"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::damaged_headers"
     }
    ],
    "file": "spec/formats/fbrb.md",
@@ -293,7 +293,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:65-71"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:65-71"
     },
     {
      "kind": "code",
@@ -301,7 +301,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::safe_names"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::safe_names"
     },
     {
      "kind": "test",
@@ -325,7 +325,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:20-21"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:20-21"
     },
     {
      "kind": "test",
@@ -369,11 +369,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:580-596"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:580-596"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::size2_rules"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::size2_rules"
     },
     {
      "kind": "data",
@@ -409,11 +409,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/read.rs:44-55"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/read.rs:44-55"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/read.rs::overlapping_entries"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/read.rs::overlapping_entries"
     },
     {
      "kind": "test",
@@ -433,15 +433,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:41-43"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:41-43"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/read.rs::short_payload_is_refused"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/read.rs::short_payload_is_refused"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::too_large"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::too_large"
     },
     {
      "kind": "test",
@@ -457,15 +457,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:65-71"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:65-71"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::names_skip_markers_and_later_wins"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::names_skip_markers_and_later_wins"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/read.rs::reads_entries_both_layouts"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/read.rs::reads_entries_both_layouts"
     }
    ],
    "file": "spec/formats/fbrb.md",
@@ -477,15 +477,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs:35-37"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs:35-37"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:145-147"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:145-147"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/header.rs::names_skip_markers_and_later_wins"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/header.rs::names_skip_markers_and_later_wins"
     },
     {
      "kind": "data",
@@ -505,11 +505,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:437-455"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:437-455"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::empty_zipped_payload_is_dices_member"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::empty_zipped_payload_is_dices_member"
     },
     {
      "kind": "test",
@@ -553,7 +553,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:193-207"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:193-207"
     },
     {
      "kind": "test",
@@ -561,7 +561,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::padded_layouts"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::padded_layouts"
     },
     {
      "kind": "data",
@@ -577,7 +577,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:265-268"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:265-268"
     },
     {
      "kind": "code",
@@ -585,7 +585,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::padded_layouts"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::padded_layouts"
     },
     {
      "kind": "data",
@@ -609,7 +609,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::size2_rules"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::size2_rules"
     },
     {
      "kind": "data",
@@ -629,30 +629,30 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:726"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:726"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::manifest_tokens"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::manifest_tokens"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs::numbers_as_dotnet_parses_them"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs::numbers_as_dotnet_parses_them"
     },
     {
      "kind": "test",
      "ref": "rust/bc2-tools/src/unpack.rs::unpacks_and_packs_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb.py::roundtrip"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_fbrb_pack_native.py::run_bundles"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-fbrb-tool/README.md:29-45"
     }
    ],
@@ -665,7 +665,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/fbrb/pack.rs:222-272"
+     "ref": "xenolith:engines/frostbite-core/src/fbrb/pack.rs:222-272"
     },
     {
      "kind": "test",

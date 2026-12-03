@@ -18,7 +18,7 @@ Nothing here was measured in game.
 
 ### WTH-CLS-1: System, setup, settings, states
 
-Status: **verified** · Variants: PC, BF1943
+Status: **implemented** · Variants: PC, BF1943
 
 A weather system is a `Weather.WeatherSystemData` partition: its `States` array (references to
 `Weather.WeatherSystemState` partitions) and its `Setup` (a `Weather.WeatherSystemSetup`: the data all states share -
@@ -30,9 +30,11 @@ its `WeatherSystemEntityData` (RNDR-WTHR-5). DICE's data: 28 systems, 28 setups,
 27 static outdoor lights and static fogs (the setups' static Sun / Sky partitions are named but exist in no bundle:
 the game runs without them), 24 weather entities as partitions and 3 weather blueprints.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py weather on the game copy, 2026-11-22: primary classes of the weather/ partitions - WeatherSystemState 355, DynamicOutdoorLightData / DynamicSkyData / DynamicPostProcessData / DynamicSunData / DynamicFogData 353 each, DynamicCloudLayerData 352, DynamicLensFlareData 35, WeatherSystemSettings 30, StaticCloudLayerData / WeatherSystemSetup / WeatherSystemData 28, StaticOutdoorLightData / StaticFogData 27, WeatherSystemEntityData 24, ObjectBlueprint 3, TextureAsset 2, StaticLensFlareData 1]
 [code: rust/bc2-render/src/weather.rs:231-265]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### WTH-CLS-2: A state is values and six component partitions, no textures
 
@@ -46,7 +48,7 @@ optionally a `LensFlare`. No state names a texture: a state's closure is its own
 (8 partitions for `ons_mp_002_night`), which is what makes a state cheap to borrow (RNDR-WTHR-8). Two state
 partitions lack some components (355 states against 353 of each component class).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py weather: 355 WeatherSystemState, 353 of each component class, 352 cloud layers]
 [data: research round WX0: the closure of ons_mp_002_night, 8 partitions under weather/, no resources]
 [test: rust/bc2-levelwrite/tests/vw2.rs::the_night_template_resolves]
@@ -68,7 +70,7 @@ gets the same resource (RNDR-WTHR-8). The two other resources under `weather/` a
 
 ### WTH-STATE-1: 28 systems, 355 states, 457 slots
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's systems list 457 state slots over 355 distinct state partitions (systems share states: `weather/default/states/default`
 is slot 0 of nine systems), 2 to 53 per system. Every system, setting and state is used by some level: there is no
@@ -76,9 +78,11 @@ orphan. Systems are shared between a map's mode levels (MP_005's serves MP_005, 
 ONS_MP_005GR) and OPFOR's `weather/wake_island/weathersystem_wake` (5 states) serves all four WW2 levels, each
 choosing its state by its own settings.
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py weather: 28 systems, 457 states listed, 2 .. 53 per system]
 [data: research round WX0: every system used by at least one of 83 levels; the shared systems as listed]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### WTH-STATE-2: Most states are scripted; one night, two rain, four snow
 
@@ -94,7 +98,7 @@ state. "Rain" states are darker, flatter, foggier values: no state or shader has
 
 ### WTH-STATE-3: The value ranges of DICE's states
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Over DICE's 348 component partitions of each kind (350 states): key light intensity 0 - 10 (3 x 60), top 0 - 3,
 bottom 0 - 5, key colour components 0 - 10, top / bottom colours 0 - 1; `KeySpecularScale` 0 - 10;
@@ -106,8 +110,10 @@ bottom 0 - 5, key colour components 0 - 10, top / bottom colours 0 - 1; `KeySpec
 315 (-1 in 155). `ApplyFog` is false in all 350. These are the ranges a state edited in the suite is held to, with a
 warning outside them (VW3).
 
-[test: core/tests/test_spec_probes.py::spg_lighting]
+[test: retired: core/tests/test_spec_probes.py::spg_lighting]
 [data: spec/probes/lighting.py weather on the game copy, 2026-11-22: the ranges as given, over DICE's state and component partitions]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### WTH-STATE-4: Placeholder ActiveStates are dark by value
 

@@ -38,7 +38,7 @@ therefore happens after the AI and its path data are set up: a crash in the AI's
 comes before any entity of the level exists.
 
 [exe: BFBC2Game.exe server level load 0x85F8A0 -> 0x574FB0 (strings "Init AI", "Spawn entities", "Load save game")]
-[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:99] [doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:14]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:99] [doc: rust/bc2-cli/src/crash/symbols_795745.txt:14]
 
 ## 2. The startup bundle
 
@@ -55,7 +55,7 @@ kept sorted as DICE keeps them). A tool that adds a level patches this bundle: t
 description and its two list items and leaves every other entry as it was.
 
 [code: rust/bc2-levelwrite/src/export.rs:351-358] [code: rust/bc2-levelwrite/src/export.rs:3111-3470]
-[doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:1037-1041] [doc: bfbc2-map-editor/EDITOR_ARCHITECTURE.md:819-823]
+[doc: docs/editor/EDITOR_ARCHITECTURE.md:1037-1041] [doc: docs/editor/EDITOR_ARCHITECTURE.md:819-823]
 
 ### LOAD-START-2: A game mode the description names must be in the startup bundle
 
@@ -85,7 +85,7 @@ Wake Island (BF1943's effects placed as `ReferenceObjectData` naming the effect 
 
 [exe: BFBC2Game.exe 0x6EFBC0; faults at 0x6EFF8A (entry) and 0x6EFCA4 (blueprint); the loop's index at [esp+18h] and count at [esp+50h] name the entry]
 [doc: opfor:src/dll/levelfix.cpp:513-521] [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:275-277]
-[doc: opfor:src/tools/ww2/wake_ambience.py:209-212] [doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:21-22]
+[doc: opfor:src/tools/ww2/wake_ambience.py:209-212] [doc: rust/bc2-cli/src/crash/symbols_795745.txt:21-22]
 
 ### LOAD-CSUM-2: The suite's checks catch both checksum defects before a launch
 
@@ -95,8 +95,8 @@ The checksum's two faults are data the suite can see offline: `bfbc2.exe dbxedit
 `Objects` item (LEVEL-OBJ-2), and the map export's check refuses a reference into another partition that names no
 instance of a partition the level loads. The crash reader names the 0x6EFF8A site and gives that hint.
 
-[code: rust/bc2-formats/src/dbxedit/check.rs:317-343] [test: core/tests/test_dbxedit.py::cases]
-[test: bfbc2-automated-map-and-bot-test-harness/crash-reader/tests/test_crashreader.py::main]
+[code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:317-343] [test: retired: core/tests/test_dbxedit.py::cases]
+[test: retired: bfbc2-automated-map-and-bot-test-harness/crash-reader/tests/test_crashreader.py::main]
 [test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ## 4. Partitions and references at load
@@ -166,7 +166,7 @@ reader's table records the cure: copy them under the level's name, with new part
 finds by the level's name are copied (PART-NAME-3).
 
 [exe: BFBC2Game.exe 0x6F2310 material grid set-up (a hang, recorded in the crash reader's symbol table)]
-[doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:23]
+[doc: rust/bc2-cli/src/crash/symbols_795745.txt:23]
 
 ### LOAD-PART-6: The server needs the level's server-side terrain
 
@@ -176,7 +176,7 @@ The server queries the level's `ServerTerrainEntity` (0x5AC3F0); a level with no
 faults there. Whatever world a converted level takes, its terrain must exist in the server's form.
 
 [exe: BFBC2Game.exe ServerTerrainEntity query 0x5AC3F0 (recorded in the crash reader's symbol table)]
-[doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:17]
+[doc: rust/bc2-cli/src/crash/symbols_795745.txt:17]
 
 ## 5. Model groups at load
 
@@ -196,7 +196,7 @@ up by the group's index: client-side group physics that lack a member's bodies f
 
 [exe: BFBC2Game.exe model-group construction 0x8FC260, part data 0xAF7140 / fault 0xAF7144; part bitset fault 0xAB4E58 (0x62E740's loop); static group part set-up 0x8F4720]
 [doc: opfor:src/dll/levelfix.cpp:524] [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:278-280]
-[doc: bfbc2-automated-map-and-bot-test-harness/crash-reader/symbols_795745.txt:30-31]
+[doc: rust/bc2-cli/src/crash/symbols_795745.txt:30-31]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1535-1537]
 
 ## Open questions

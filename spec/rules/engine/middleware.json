@@ -1,0 +1,216 @@
+{
+ "about": "The rules of spec/engine/middleware.md: one shard of the BFBC2 tool suite specification's rule index, written by bc2tools spec --emit; checked by bc2tools spec --check.",
+ "rules": [
+  {
+   "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-convert/src/havok.rs:577-645"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/havok.rs:11-55"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/formats/havok.md:1-60"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-HK-1",
+   "status": "implemented",
+   "title": "Havok SDK versions (`4.6.1-r1` -> `5.5.0-r1`) and packfile reflection",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00F1B980, 0x00F2EFF0; 1,288 Kaim::* MSVC-RTTI functions in DC0"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/kynapse_runtime.md:1-50"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-KY-1",
+   "status": "observed",
+   "title": "Kynapse runtime (`Kaim::*`) and per-type pathfinding worlds",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00F299A0, 0x011460F0, 0x011483D0, 0x011852E0, 0x011C5140"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/ai.md:1-50"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/transforms/kynapse_generation.md:1052-1080"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-KY-2",
+   "status": "observed",
+   "title": "Compiled-in `Kaim::CMapBuilder` and FLEXnet licence gate",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/granny.md:1-60"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-convert/src/granny.rs:1-40"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-GRN-1",
+   "status": "implemented",
+   "title": "RAD Granny 3D (`GrannyModel`, `GrannyAnimation`)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/bink.md:1-45"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-BINK-1",
+   "status": "inferred",
+   "title": "RAD Bink Video (`binkw32.dll`, `BinkMemory`)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/animtree.md:1-50"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/animation.md:1-40"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-ANT-1",
+   "status": "inferred",
+   "title": "EA ANT compiled animation trees (`AnimTreeInfo`)",
+   "variants": "PC, Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/apt.md:1-50"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/menus.md:1-40"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-APT-1",
+   "status": "inferred",
+   "title": "EA APT Flash UI (`SwfMovie`, `BIGF`, `Apt*` exports)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/audio.md:1-60"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/sound_graph.md:1-30"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-AUD-1",
+   "status": "inferred",
+   "title": "EA Audio (EA-XMA, EA-XAS, `SNR`/`SNS` and `SPS`, impulse responses)",
+   "variants": "PC, Xbox 360, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00420EB0 (EASTL allocator.h), imports MSVCR80.DLL"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/internals.md:72-88"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-CORE-1",
+   "status": "observed",
+   "title": "EASTL and MSVC CRT (`MSVCR80.DLL`)",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/engine/network.md:1-50"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-NET-1",
+   "status": "inferred",
+   "title": "EA Plasma / Theater / FESL and PunkBuster",
+   "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "doc",
+     "ref": "spec/formats/shaderdb.md:1-50"
+    },
+    {
+     "kind": "doc",
+     "ref": "spec/engine/rendering.md:1-40"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
+    }
+   ],
+   "file": "spec/engine/middleware.md",
+   "id": "MW-GFX-1",
+   "status": "inferred",
+   "title": "Direct3D 9 / 10 / 11 (PC) and Xenos (Xbox 360)",
+   "variants": "PC, Xbox 360, BF1943"
+  }
+ ]
+}

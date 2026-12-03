@@ -13,7 +13,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:140-166"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:140-166"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -29,15 +29,15 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:205-222"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:205-222"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:362-366"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:362-366"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:108-118"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:108-118"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -113,7 +113,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:784-816"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:784-816"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -161,7 +161,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:629-652"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:629-652"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -189,7 +189,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:517-531"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:517-531"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -237,7 +237,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:690-696"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:690-696"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -265,11 +265,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:532-542"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:532-542"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:596-600"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:596-600"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -305,11 +305,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:165"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:165"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:891-905"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:891-905"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -329,7 +329,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:897-901"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:897-901"
     },
     {
      "kind": "test",
@@ -489,11 +489,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:982-985"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:982-985"
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:1009-1016"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:1009-1016"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -625,7 +625,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:939-1008"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:939-1008"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -645,7 +645,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:1009-1016"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:1009-1016"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",
@@ -721,7 +721,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:629-652"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:629-652"
     }
    ],
    "file": "spec/transforms/kynapse_generation.md",

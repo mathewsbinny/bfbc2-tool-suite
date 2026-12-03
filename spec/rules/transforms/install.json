@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger.rs:863-1249"
     },
     {
@@ -13,26 +13,26 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::ds1_sequence_keeps_dices_file"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::ds1_sequence_keeps_dices_file"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::every_order_of_two_tools"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::every_order_of_two_tools"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::a_derived_layer_refuses_its_base_leaving"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::a_derived_layer_refuses_its_base_leaving"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::opfors_records_are_kept"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::opfors_records_are_kept"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::python_twin"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::cross"
     }
    ],
@@ -44,23 +44,23 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger.rs:247-257"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger.rs:628-861"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::an_interruption_at_every_write_step"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::an_interruption_at_every_write_step"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::interruptions"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::cross"
     }
    ],
@@ -72,15 +72,15 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger.rs:1340-1500"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_tests.rs::legacy_markers_are_adopted"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_tests.rs::legacy_markers_are_adopted"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::legacy"
     }
    ],
@@ -92,7 +92,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:280-400"
     },
     {
@@ -176,11 +176,11 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::cross"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::old_disks"
     },
     {
@@ -220,7 +220,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:280-400"
     },
     {
@@ -244,7 +244,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:230-280"
     },
     {
@@ -280,7 +280,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:280-400"
     },
     {
@@ -336,7 +336,7 @@
      "ref": "rust/bc2-install/src/mapedit.rs:918-960"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:251-309"
     },
     {
@@ -460,11 +460,11 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:82-93"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/stages.rs:133-146"
     },
     {
@@ -528,15 +528,15 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger_check.rs:1-200"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::damaged"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::legacy"
     },
     {
@@ -552,23 +552,23 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger_check.rs:1-130"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger.rs:380-395"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-gamefs/src/ledger_check.rs::every_reader_rule_is_kept"
+     "ref": "xenolith:platform/xenolith-ledger/src/ledger_check.rs::every_reader_rule_is_kept"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::damaged"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::old_disks"
     }
    ],
@@ -580,7 +580,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_gameledger.py::old_disks"
     },
     {
@@ -636,7 +636,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger_keep.rs:83-440"
     },
     {
@@ -776,7 +776,7 @@
      "ref": "rust/bc2-install/src/mods/mod.rs:691-890"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger_part.rs:29-150"
     },
     {
@@ -856,7 +856,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-gamefs/src/ledger_part.rs:213-320"
     },
     {

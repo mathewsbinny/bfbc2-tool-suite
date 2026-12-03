@@ -197,7 +197,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:566-570"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:566-570"
     }
    ],
    "file": "spec/engine/kynapse_runtime.md",
@@ -227,7 +227,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfbc2-auto-navkit/research/KYNAPSE_SPEC.md:917-935"
+     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:917-935"
     }
    ],
    "file": "spec/engine/kynapse_runtime.md",

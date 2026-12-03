@@ -22,8 +22,13 @@
 //! the suite; `opfor:` names Project OPFOR BFBC2's checkout (beside the suite), `bfo:` battlefield-opfor's
 //! (`BFBC2_BFO_ROOT`, else beside the suite), `private:` the private decompilation repository (`BFBC2_DECOMP_DB`,
 //! else `battlefield-decomp-work/bfbc2-decomp` beside or above the suite), each checked only when that checkout is
-//! there (`private:` citations are counted and skipped without it). A status needs its evidence: verified a test,
+//! there (`private:` citations are counted and skipped without it); `xenolith:` names the xenolith checkout
+//! (`BFBC2_XENOLITH_ROOT`, else beside the suite), checked the same way. A status needs its evidence: verified a test,
 //! implemented a code citation, observed a data or exe item, inferred an inferred item.
+//!
+//! A citation of something the suite no longer has (a deleted Python test or module, a retired document) is marked
+//! historical, `[test: retired: old/path.py::name]` (also `code` and `doc`): it is kept as a record, not checked
+//! against the files, and counts toward no status.
 //!
 //! A test cites a rule when the index names it, or when a comment `# spec: ID[, ID ...]` / `// spec: ID[, ...]` sits
 //! on its definition line or the comment lines directly above it; `--check` checks every such comment names a rule.
@@ -144,6 +149,8 @@ pub struct Spec {
     pub opfor: PathBuf,
     /// battlefield-opfor
     pub bfo: PathBuf,
+    /// the xenolith checkout
+    pub xenolith: PathBuf,
     /// the private decompilation repository
     pub private: PathBuf,
     /// `private:` citations not checked (the repository is not here)
@@ -170,6 +177,7 @@ impl Spec {
             suite: suite.to_path_buf(),
             opfor: parent.join("project-opfor-bfbc2"),
             bfo: env("BFBC2_BFO_ROOT").unwrap_or_else(|| parent.join("battlefield-opfor")),
+            xenolith: env("BFBC2_XENOLITH_ROOT").unwrap_or_else(|| parent.join("xenolith")),
             private,
             skipped_private: RefCell::new(Vec::new()),
             lines: RefCell::new(HashMap::new()),
@@ -297,6 +305,9 @@ impl Spec {
         }
         if let Some(p) = path.strip_prefix("bfo:") {
             return (self.bfo.join(p), self.bfo.is_dir());
+        }
+        if let Some(p) = path.strip_prefix("xenolith:") {
+            return (self.xenolith.join(p), self.xenolith.is_dir());
         }
         if let Some(p) = path.strip_prefix("private:") {
             return (self.private.join(p), self.private.join("opfor-research").is_dir());
@@ -760,7 +771,11 @@ impl Spec {
 
 fn add_evidence(r: &mut Rule, line: &str) {
     for m in EVIDENCE.captures_iter(line) {
-        r.evidence.push((m[1].to_owned(), m[2].to_owned()));
+        match m[2].strip_prefix("retired:") {
+            // marked historical: kept as a record, never checked, counting toward no status
+            Some(old) => r.evidence.push((format!("retired-{}", &m[1]), old.trim().to_owned())),
+            None => r.evidence.push((m[1].to_owned(), m[2].to_owned())),
+        }
     }
 }
 
@@ -1059,6 +1074,93 @@ mod tests {
         assert_eq!(run_(&t.0, "--emit").code, 0);
         assert!(!t.0.join("spec").join("rules").join("old").exists());
         assert_eq!(run_(&t.0, "--check").code, 0);
+    }
+
+    #[test]
+    fn retired_citations_are_records_not_proof() {
+        let t = suite("retired");
+        let md = "# A
+
+### AA-BB-1: first rule
+
+Status: **verified**
+
+[test: retired: tests/test_gone.py::test_it] [code: retired: gone.py:1-9] [doc: retired: GONE.md:3]
+
+### AA-BB-2: second rule
+
+Status: **verified**
+
+[test: retired: tests/test_gone.py::test_it] [test: rust/x/src/lib.rs::checks_one]
+
+### AA-BB-3: third rule
+
+Status: **inferred**
+
+[inferred: reasoning] [test: retired: a.py::b]
+";
+        std::fs::write(t.0.join("spec").join("a.md"), md).unwrap();
+        let o = run_(&t.0, "--lint");
+        assert_eq!(o.code, 1, "{}", o.stdout);
+        // only the rule whose sole test is retired fails; nothing says a retired path does not exist
+        assert!(
+            o.stdout
+                .contains("spec/a.md:3: AA-BB-1 is verified but cites no test evidence"),
+            "{}",
+            o.stdout
+        );
+        assert!(!o.stdout.contains("AA-BB-2"), "{}", o.stdout);
+        assert!(!o.stdout.contains("AA-BB-3"), "{}", o.stdout);
+        assert!(!o.stdout.contains("does not exist"), "{}", o.stdout);
+        // lowered to inferred (as a round does), the rule passes; the index keeps the records as retired-<kind>
+        let fixed = md.replacen(
+            "Status: **verified**",
+            "Status: **inferred**
+
+[inferred: why]",
+            1,
+        );
+        std::fs::write(t.0.join("spec").join("a.md"), fixed).unwrap();
+        assert_eq!(run_(&t.0, "--emit").code, 0);
+        let shard = std::fs::read_to_string(t.0.join("spec").join("rules").join("a.json")).unwrap();
+        assert!(shard.contains("\"kind\": \"retired-test\""), "{shard}");
+        assert!(shard.contains("\"ref\": \"tests/test_gone.py::test_it\""), "{shard}");
+    }
+
+    #[test]
+    fn xenolith_citations_are_checked_when_the_checkout_is_there() {
+        let t = suite("xen");
+        let md = "# A
+
+### AA-BB-1: first rule
+
+Status: **verified**
+
+[test: xenolith:crates/y/src/lib.rs::real_one]
+";
+        std::fs::write(t.0.join("spec").join("a.md"), md).unwrap();
+        // no checkout beside the suite: skipped
+        assert_eq!(run_(&t.0, "--lint").code, 0);
+        let x = t.0.parent().unwrap().join(format!("xenolith-{}", std::process::id()));
+        std::fs::create_dir_all(x.join("crates").join("y").join("src")).unwrap();
+        std::fs::write(
+            x.join("crates").join("y").join("src").join("lib.rs"),
+            "fn other() {}
+",
+        )
+        .unwrap();
+        let spec = Spec {
+            xenolith: x.clone(),
+            ..Spec::new(&t.0)
+        };
+        let mut problems = Vec::new();
+        let rules = spec.collect_files(&mut problems, &[t.0.join("spec").join("a.md")]);
+        let _ = std::fs::remove_dir_all(&x);
+        assert_eq!(rules.len(), 1);
+        assert!(
+            problems.iter().any(|p| p.contains("defines no real_one")),
+            "{problems:?}"
+        );
     }
 
     #[test]

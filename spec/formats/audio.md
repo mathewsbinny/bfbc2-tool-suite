@@ -31,8 +31,8 @@ Six 32-bit words (PC little-endian, Xbox 360 big-endian), then the segments (WAV
 The words are equal on both platforms for the same sound; only the audio and its sizes differ (the codec).
 
 [data: 35,811 Xbox 360 / PC twins: every word equal (one file's total differs by an edit of DICE's); word 0x14 is 0 in 33,869 files (audio.py's survey)]
-[test: rust/bc2-formats/src/wave.rs::wave_round_trip] [test: bfbc2-console-convert/tests/test_wave_native.py::main] [code: rust/bc2-formats/src/wave.rs:97-105] [code: rust/bc2-formats/src/wave.rs:153-164]
-[doc: bfbc2-console-convert/audio.py:30-39]
+[test: xenolith:engines/frostbite/src/wave.rs::wave_round_trip] [test: retired: bfbc2-console-convert/tests/test_wave_native.py::main] [code: xenolith:engines/frostbite/src/wave.rs:97-105] [code: xenolith:engines/frostbite/src/wave.rs:153-164]
+[doc: retired: bfbc2-console-convert/audio.py:30-39]
 
 ### WAVE-HDR-2: Battlefield 1943 Wave header
 
@@ -54,8 +54,8 @@ Mapped to BFBC2's words: intro = loop start, outro = total - loop end (when an o
 A NaN rate is refused.
 
 [data: 2,750 BF1943 Wave files read to their exact end]
-[test: rust/bc2-formats/src/wave.rs::wave_round_trip] [test: bfbc2-console-convert/tests/test_wave_native.py::main] [code: rust/bc2-formats/src/wave.rs:85-96] [code: rust/bc2-formats/src/wave.rs:134-151]
-[doc: bfbc2-console-convert/audio.py:56-66]
+[test: xenolith:engines/frostbite/src/wave.rs::wave_round_trip] [test: retired: bfbc2-console-convert/tests/test_wave_native.py::main] [code: xenolith:engines/frostbite/src/wave.rs:85-96] [code: xenolith:engines/frostbite/src/wave.rs:134-151]
+[doc: retired: bfbc2-console-convert/audio.py:56-66]
 
 ### WAVE-SEG-1: Three segments, each a data blob and a stream-information blob
 
@@ -76,8 +76,8 @@ The loop segment is always present. The file ends exactly after the outro segmen
 The Xbox 360 leaves the last blob unpadded in a few files.
 
 [data: every Wave of BFBC2's Xbox 360 copy, the PC game copy's twins and BF1943's 2,750 parse to their exact end; 9 Xbox 360 files without the last blob's padding]
-[test: rust/bc2-formats/src/wave.rs::wave_round_trip] [code: rust/bc2-formats/src/wave.rs:107-132] [code: rust/bc2-formats/src/wave.rs:12]
-[doc: bfbc2-console-convert/audio.py:40-49]
+[test: xenolith:engines/frostbite/src/wave.rs::wave_round_trip] [code: xenolith:engines/frostbite/src/wave.rs:107-132] [code: xenolith:engines/frostbite/src/wave.rs:12]
+[doc: retired: bfbc2-console-convert/audio.py:40-49]
 
 ### WAVE-SEG-2: In-memory audio or a streamed stub
 
@@ -94,7 +94,7 @@ information (the head of a streamed sound). Which segments are streamed differs 
 vehicle sounds.
 
 [data: PC loop segments 34,038 streamed / 94 streamed with information / 1,618 in memory / 61 in memory with information; BF1943 streamed: 1,536 voice-over and 27 other files (audio.py's surveys)]
-[doc: bfbc2-console-convert/audio.py:41-55]
+[doc: retired: bfbc2-console-convert/audio.py:41-55]
 
 ### WAVE-SEG-3: Stream information is not decoded
 
@@ -105,7 +105,7 @@ differs per platform (the Xbox 360's starts `01 10 01 80`, the PC's `C0 06 10 01
 copies it as it is and writes 0 for the audio it converts to in-memory audio.
 
 [data: the observed first bytes on both platforms (audio.py)]
-[doc: bfbc2-console-convert/audio.py:45-46]
+[doc: retired: bfbc2-console-convert/audio.py:45-46]
 
 ### WAVE-WR-1: Writing a PC Wave
 
@@ -116,8 +116,8 @@ after every blob; a resource without a loop segment is refused. A converted Wave
 mapped as WAVE-HDR-2) and holds all its audio in memory as EA-XAS framed as SPS (a streamed source needs its
 `waveDataSns` entry).
 
-[test: rust/bc2-formats/src/wave.rs::wave_round_trip] [test: bfbc2-console-convert/tests/test_audio_native.py::quick] [code: rust/bc2-formats/src/wave.rs:168-205]
-[doc: bfbc2-console-convert/audio.py:101-102]
+[test: xenolith:engines/frostbite/src/wave.rs::wave_round_trip] [test: retired: bfbc2-console-convert/tests/test_audio_native.py::quick] [code: xenolith:engines/frostbite/src/wave.rs:168-205]
+[doc: retired: bfbc2-console-convert/audio.py:101-102]
 
 ## The EA audio core stream
 
@@ -140,8 +140,8 @@ Always big-endian, whatever the platform:
 The PC's in-memory streams are EA-XAS (codec 4, all 1,846 of them), its streamed audio EALayer3 v2 (codec 6); the
 Xbox 360's audio is EA-XMA (codec 3).
 
-[test: rust/bc2-formats/src/wave.rs::sps_round_trip] [test: rust/bc2-formats/src/wave.rs::snr] [code: rust/bc2-formats/src/wave.rs:210-223]
-[doc: bfbc2-console-convert/audio.py:68-79]
+[test: xenolith:engines/frostbite/src/wave.rs::sps_round_trip] [test: xenolith:engines/frostbite/src/wave.rs::snr] [code: xenolith:engines/frostbite/src/wave.rs:210-223]
+[doc: retired: bfbc2-console-convert/audio.py:68-79]
 
 ### WAVE-STR-2: SPS framing (version 1, BFBC2)
 
@@ -159,8 +159,8 @@ at least 4):
 The header block comes first; the stream ends exactly after the end block. Any other kind is refused. The suite
 writes `48 00 00 0C`, the two words, one `0x44` block per audio block, then `45 00 00 04`.
 
-[test: rust/bc2-formats/src/wave.rs::sps_round_trip] [code: rust/bc2-formats/src/wave.rs:239-271] [code: rust/bc2-formats/src/wave.rs:323-337]
-[doc: bfbc2-console-convert/audio.py:73-74]
+[test: xenolith:engines/frostbite/src/wave.rs::sps_round_trip] [code: xenolith:engines/frostbite/src/wave.rs:239-271] [code: xenolith:engines/frostbite/src/wave.rs:323-337]
+[doc: retired: bfbc2-console-convert/audio.py:73-74]
 
 ### WAVE-STR-3: SNR / SNS framing (version 0, BF1943)
 
@@ -171,8 +171,8 @@ size includes the word, at least 8), each an audio block (u32 sample count, then
 flags 0. Streamed: the Wave holds the 8-byte SNR header only and the blocks are the SNS entry, the last block's flags
 0x80.
 
-[test: rust/bc2-formats/src/wave.rs::snr] [code: rust/bc2-formats/src/wave.rs:276-321]
-[doc: bfbc2-console-convert/audio.py:75-77]
+[test: xenolith:engines/frostbite/src/wave.rs::snr] [code: xenolith:engines/frostbite/src/wave.rs:276-321]
+[doc: retired: bfbc2-console-convert/audio.py:75-77]
 
 ### WAVE-STR-4: EA-XMA block data
 
@@ -187,8 +187,8 @@ padded to whole packets and wrapped as a RIFF WAVE with an `XMA2WAVEFORMATEX` (f
 for the xma2 decoder (XMA-DEC-1).
 
 [data: BF1943 streams: 1,539 of 1,563 end their last block with zero bytes]
-[test: rust/bc2-formats/src/audioframe.rs::parts_padded_per_stream] [test: rust/bc2-formats/src/audioframe.rs::riff_layout] [code: rust/bc2-formats/src/audioframe.rs:70-101] [code: rust/bc2-formats/src/audioframe.rs:109-143]
-[doc: bfbc2-console-convert/audio.py:80-86]
+[test: xenolith:engines/frostbite/src/audioframe.rs::parts_padded_per_stream] [test: xenolith:engines/frostbite/src/audioframe.rs::riff_layout] [code: xenolith:engines/frostbite/src/audioframe.rs:70-101] [code: xenolith:engines/frostbite/src/audioframe.rs:109-143]
+[doc: retired: bfbc2-console-convert/audio.py:80-86]
 
 ### XMA-DEC-1: Decoding EA-XMA: FFmpeg's xma2 decoder, its C path the reference
 
@@ -205,7 +205,7 @@ hardware, which no tool reproduces; a difference of one in the last bit is far b
 when the samples are re-encoded for the PC.
 
 [data: 4,657 XMA streams (BFBC2 Xbox 1,847, BF1943 2,810), 1,039,009,766 samples: identical to ffmpeg 9.0.2 -cpuflags 0 on every stream; against its default (SIMD) run 364 streams identical, 169,447 samples (0.016 %) differ, each by 1]
-[test: rust/bc2-xma/src/mdct.rs::imdct_matches_the_definition] [test: rust/bc2-xma/src/lib.rs::random_packets_do_not_panic] [test: rust/bc2-xma/src/lib.rs::s16_rounds_half_to_even_and_saturates] [test: rust/bc2-xma/src/lib.rs::packet_size_follows_the_pcm_rule] [code: rust/bc2-xma/src/wmapro.rs:1-40] [code: rust/bc2-xma/src/lib.rs:180-240]
+[test: xenolith:platform/x360-xma/src/mdct.rs::imdct_matches_the_definition] [test: xenolith:platform/x360-xma/src/lib.rs::random_packets_do_not_panic] [test: xenolith:platform/x360-xma/src/lib.rs::s16_rounds_half_to_even_and_saturates] [test: xenolith:platform/x360-xma/src/lib.rs::packet_size_follows_the_pcm_rule] [code: retired: rust/bc2-xma/src/wmapro.rs:1-40] [code: retired: rust/bc2-xma/src/lib.rs:180-240]
 
 ## EA-XAS v1
 
@@ -218,7 +218,7 @@ channel: frame 0 of every channel, then frame 1 of every channel, and so on. A f
 32 (group g: samples 32g .. 32g + 31).
 
 [test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames] [code: rust/bc2-convert/src/audio.rs:51-53] [code: rust/bc2-convert/src/audio.rs:124-128]
-[doc: bfbc2-console-convert/audio.py:87-88]
+[doc: retired: bfbc2-console-convert/audio.py:87-88]
 
 ### XAS-FRM-2: Frame layout
 
@@ -230,7 +230,7 @@ Status: **verified** · Variants: PC
 | 16 - 75 | 15 rows of 4 bytes: row r, byte g holds group g's samples 2 + 2r (high nibble) and 3 + 2r (low nibble) |
 
 [test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames] [test: rust/bc2-convert/src/audio_tests.rs::frames_decode_as_the_reference] [code: rust/bc2-convert/src/audio.rs:276-303]
-[doc: bfbc2-console-convert/audio.py:89-91]
+[doc: retired: bfbc2-console-convert/audio.py:89-91]
 
 ### XAS-DEC-1: Decoding a group
 
@@ -245,7 +245,7 @@ with d the sample's nibble as a signed 4-bit value (-8 .. 7), k the group's shif
 0 = (0, 0), 1 = (240, 0), 2 = (460, -208), 3 = (392, -220). clip16 clamps to -32768 .. 32767.
 
 [test: rust/bc2-convert/src/audio_tests.rs::frames_decode_as_the_reference] [test: rust/bc2-convert/src/audio_tests.rs::decode_inverts_closely] [code: rust/bc2-convert/src/audio.rs:283-301] [code: rust/bc2-convert/src/audio.rs:56-58]
-[doc: bfbc2-console-convert/audio.py:91-93]
+[doc: retired: bfbc2-console-convert/audio.py:91-93]
 
 ### XAS-ENC-1: The suite's encoder: least squared error per group
 
@@ -258,8 +258,8 @@ tie. This is the same result as trying all 64 (set, shift) pairs. It is the suit
 game decodes any valid frame.
 
 [data: 41.6 dB SNR on the end credits' music, about 20 - 25 dB on noise-like high-frequency effects (audio.py); every sound of BFBC2's Xbox copy (1,680 Waves) and BF1943 (2,750) gives the retired NumPy reference's bytes (BENCHMARKS E3a, F-round goldens)]
-[test: rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference_on_extremes] [test: rust/bc2-convert/src/audio_tests.rs::need_is_the_float_formula] [test: rust/bc2-convert/src/audio_tests.rs::rint_is_half_to_even] [test: bfbc2-console-convert/tests/test_audio_native.py::shift_rule] [code: rust/bc2-convert/src/audio.rs:157-195]
-[doc: bfbc2-console-convert/audio.py:97-100]
+[test: rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference_on_extremes] [test: rust/bc2-convert/src/audio_tests.rs::need_is_the_float_formula] [test: rust/bc2-convert/src/audio_tests.rs::rint_is_half_to_even] [test: retired: bfbc2-console-convert/tests/test_audio_native.py::shift_rule] [code: rust/bc2-convert/src/audio.rs:157-195]
+[doc: retired: bfbc2-console-convert/audio.py:97-100]
 
 ### XAS-BLK-1: DICE's block length
 
@@ -271,8 +271,8 @@ is empty (0 samples) when the count is a multiple of the block length; then the 
 blocks the same way.
 
 [data: all 1,846 PC in-memory EA-XAS streams follow this layout; 3 end with an empty block]
-[test: rust/bc2-formats/src/audioframe.rs::blocks_of_dice] [test: bfbc2-console-convert/tests/test_audio.py::dice_layout] [code: rust/bc2-formats/src/audioframe.rs:147-181]
-[doc: bfbc2-console-convert/audio.py:94-96]
+[test: xenolith:engines/frostbite/src/audioframe.rs::blocks_of_dice] [test: retired: bfbc2-console-convert/tests/test_audio.py::dice_layout] [code: xenolith:engines/frostbite/src/audioframe.rs:147-181]
+[doc: retired: bfbc2-console-convert/audio.py:94-96]
 
 ### XAS-BLK-2: A sound's frames cover whole frames; the sample word holds the true count
 
@@ -283,14 +283,14 @@ encoded as 0 (silence); DICE's blocks (XAS-BLK-1) are then cut from those frames
 samples it holds per channel, the last block the rest. The stream's sample word (WAVE-STR-1) holds the true total,
 so the padding samples of the last frame are not played.
 
-[code: rust/bc2-convert/src/audio.rs:85-94] [code: rust/bc2-convert/src/audio.rs:140] [code: rust/bc2-formats/src/audioframe.rs:158-181]
+[code: rust/bc2-convert/src/audio.rs:85-94] [code: rust/bc2-convert/src/audio.rs:140] [code: xenolith:engines/frostbite/src/audioframe.rs:158-181]
 [inferred: that the game stops at the sample count rather than the frame end is assumed from DICE's own last blocks, which are cut the same way]
 
 ## Impulse responses (`ImpulseResponse`)
 
 ### IR-HDR-1: A big-endian `irf1` header and FFT partitions
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The convolution reverb's impulse responses are `ImpulseResponse` resources under `Sound/Impulse_Responses/` (5
 distinct: canyon, forest, urban, indoor large and small; their partitions are `Audio.IrAsset` with `LengthInSeconds`,
@@ -313,13 +313,15 @@ PC resource the file is **big-endian**:
 The file ends exactly after the last partition. A partition is two channel blocks, each a 16-byte head (a block scale) and the
 channel's spectrum (IR-PART-1).
 
-[test: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::resources]
 [data: spec/probes/resources.py on DICE's bundles, 2026-11-23: 5 distinct ImpulseResponse entries (17 live): header irf1, 1, 2 channels, 48,000 Hz, 1,024, 1,024, 2,048, 1 in all; 48 + partitions x 8,224 = size in 5 of 5]
 [exe: BFBC2Game.exe typeinfo record `ImpulseResponse` (module Audio, 20 bytes) at 0x1C0E804; settings and fields `ReverbIR`, `ReverbArea`, `SoundAreaReverbs`]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### IR-PART-1: A partition is two channel blocks: a block-scale head and 1,024 spectrum bins
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Each 8,224-byte partition (IR-HDR-1) is two blocks of 4,112 bytes, one per channel: a 16-byte head - a big-endian u16
 2^k - 1 (k 10 - 15) and 14 zero bytes - then 1,024 big-endian int16 pairs. The pairs are read as the (real,
@@ -331,10 +333,12 @@ files and the first differs (inferred: values left by the authoring tool). On PC
 blob (object +0x0C, its size +0x10) and no reader of its insides was found: no `irf1` compare and no byte swap in the
 sound module's code. A converter can copy the file; one that makes a new response must write this form.
 
-[test: core/tests/test_spec_probes.py::resources]
-[test: core/tests/test_spec_probes.py::run_time]
+[test: retired: core/tests/test_spec_probes.py::resources]
+[test: retired: core/tests/test_spec_probes.py::run_time]
 [data: spec/probes/resources.py on DICE's bundles, 2026-11-27: 518 channel blocks in 5 files; head = (2^k - 1, 14 zero bytes) in 518; first bin's imaginary 0 in 518; scales 32,767 x 308, 16,383 x 85, 8,191 x 59, 4,095 x 44, 2,047 x 17, 1,023 x 5; peak above 16,383 in 210 of the 210 blocks scaled below 32,767]
 [exe: BFBC2Game.exe factory vtable 0x14B2288 (type 0xFC8CD0, load 0xFD2260): a 20-byte object (vtable 0x14B1EF0), the whole file read into a 16-aligned buffer (+0x0C) of the stream's size (+0x10); load requests 0xFCA9E0 and the reverb table 0xFDC5D6 - 0xFDC63C]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## Open questions
 

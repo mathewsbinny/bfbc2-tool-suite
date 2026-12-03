@@ -21,38 +21,46 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/xenos_hlsl.py:1-22"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xenos_native.py::main"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-SCOPE-2",
-   "status": "verified",
+   "status": "inferred",
    "title": "The translation runs in the suite's Rust core",
    "variants": "BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/hlsl.rs:61-64"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/hlsl.rs:556-563"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xenos_native.py::main"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-ALU-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "Multiplication follows Direct3D 9: 0 times anything is 0",
    "variants": "BF1943"
   },
@@ -76,11 +84,11 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/hlsl.rs:1013-1115"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-shader/src/hlsl.rs:1135-1139"
     },
     {
@@ -88,11 +96,11 @@
      "ref": "20 of 8,320 distinct Xbox programs take the forward emitter (all vertex shaders, one if / else shape); their 20 translations exact against xenos_exec on 512 vertices, both sides of each if / else run"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xdiff.py::forward_jumps"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_xdiff.py::forward_programs"
     },
     {
@@ -113,38 +121,46 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/pcbuild.py:26-34"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/pcbuild.py:472-482"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_pcbuild_batch.py::quick"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-BIND-1",
-   "status": "implemented",
+   "status": "inferred",
    "title": "Binding tables are generated from the compiled code",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/pcbuild.py:36-55"
     },
     {
      "kind": "test",
      "ref": "opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-BIND-2",
-   "status": "implemented",
+   "status": "inferred",
    "title": "The terrain's named constants stay named",
    "variants": "PC"
   },
@@ -235,11 +251,11 @@
      "ref": "rust/bc2-formats/src/shaderdb/merge.rs:359-370"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/shaderdb.py:1003-1010"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-shader-tools/shaderdb.py:1128-1130"
     },
     {
@@ -247,7 +263,7 @@
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-shader-tools/tests/test_shaderdb_native.py::run_merges"
     }
    ],

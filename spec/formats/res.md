@@ -50,7 +50,7 @@ resource type is on `.res` names; `<non-resource>` is on `.dbx`, `.res`, `.bin` 
 | `ImpulseResponse` | 21 | `formats/audio.md` IR-HDR-1 | copied only |
 | `RagdollResource` | 2 | `formats/havok.md` HAVOK-RAG-1 | copied only |
 
-Evidence: [data: 444,286 live entries of 1,086 bundles grouped by type and extension (round SP1 survey)] [code: rust/bc2-formats/src/fbrb/header.rs:20-21] [test: rust/bc2-formats/tests/spec_corpus.rs::fbrb_entries] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 392,246 live entries: 37 types (`<non-resource>` on .dbx 124,458, .res 14,694, .dbmanifest 2; every other type on .res only)]
+Evidence: [data: 444,286 live entries of 1,086 bundles grouped by type and extension (round SP1 survey)] [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:20-21] [test: rust/bc2-formats/tests/spec_corpus.rs::fbrb_entries] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 392,246 live entries: 37 types (`<non-resource>` on .dbx 124,458, .res 14,694, .dbmanifest 2; every other type on .res only)]
 
 ### RES-TYPE-2: A resource's kind is its entry type, not its bytes
 
@@ -73,7 +73,7 @@ with the same field order wherever the suite has compared both (Havok wrappers a
 MeshData, mesh sets, water, terrain). Within a resource, data the GPU reads keeps the GPU's layout (Xenos tiling and
 16-bit swaps on the Xbox 360). The bundle container itself is big-endian on every platform (FBRB-HDR-2).
 
-Evidence: [doc: bfbc2-console-convert/FORMAT.md:14] [doc: bfbc2-console-convert/FORMAT.md:79] [doc: bfbc2-console-convert/FORMAT.md:162] [data: 358 HavokPhysicsData resources shared by the console's and the PC's bundles: same size, byte order the only difference (FORMAT.md 1.3)]
+Evidence: [doc: docs/formats/console_convert.md:14] [doc: docs/formats/console_convert.md:79] [doc: docs/formats/console_convert.md:162] [data: 358 HavokPhysicsData resources shared by the console's and the PC's bundles: same size, byte order the only difference (FORMAT.md 1.3)]
 
 ## 2. Names
 
@@ -86,7 +86,7 @@ An asset's resources are named after its partition: `<partition path>.res` for i
 `_Havok.res` collision, `.heightfield-000.res` terrain blocks). The engine finds a resource by name from the asset,
 not by a DBX reference; the naming rules per kind are in the data model (PART-NAME-2) and each format file.
 
-Evidence: [data: 146 `_HavokAsset.dbx` entries of the Dist level bundles, each with a `_HavokAsset.res` of the same stem (model/bundles.md)] [doc: bfbc2-console-convert/FORMAT.md:162]
+Evidence: [data: 146 `_HavokAsset.dbx` entries of the Dist level bundles, each with a `_HavokAsset.res` of the same stem (model/bundles.md)] [doc: docs/formats/console_convert.md:162]
 
 ### RES-NAME-2: Resources typed `<non-resource>`
 

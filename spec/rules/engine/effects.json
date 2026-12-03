@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_lighting"
     },
     {
@@ -18,7 +18,7 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-CLS-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "An effect is an EffectAsset; an emitter is an EmitterDocument",
    "variants": "PC, BF1943"
   },
@@ -42,7 +42,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_lighting"
     },
     {
@@ -52,7 +52,7 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-CLS-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Effect instance and culling settings",
    "variants": "PC"
   },
@@ -80,45 +80,49 @@
      "ref": "spec/probes/lighting.py emitters on the game copy, 2026-11-22: 83 alpha and 83 normals atlases, (format, width, height) as given"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/emitteratlas.py:16-30"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_emitteratlas.py::main"
     }
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-ATL-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Two atlases per level: L8 alpha and format-20 normals",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/emitteratlas.py:16-30"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/emitteratlas.py:185-232"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_emitteratlas.py::main"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-ATL-2",
-   "status": "verified",
+   "status": "inferred",
    "title": "An emitter's TextureInfo places its image in the atlases",
    "variants": "PC, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-bf1943-import/tests/test_emitteratlas.py::main"
     },
     {
@@ -160,7 +164,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_lighting"
     },
     {
@@ -170,7 +174,7 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-PLACE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Effects are placed with GameEffectEntityData",
    "variants": "PC"
   },
@@ -190,7 +194,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_lighting"
     },
     {
@@ -200,14 +204,14 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-PLACE-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Emitters can act as point lights",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::emitters"
     },
     {
@@ -217,14 +221,14 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-PROC-1",
-   "status": "verified",
+   "status": "observed",
    "title": "One linked chain per emitter, spawn processors first, from SpawnRateData",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::emitters"
     },
     {
@@ -234,14 +238,14 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-PROC-2",
-   "status": "verified",
+   "status": "observed",
    "title": "A processor is its class, a type tag, an enable flag and Pre / Post evaluators",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::emitters"
     },
     {
@@ -251,7 +255,7 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-PROC-3",
-   "status": "verified",
+   "status": "observed",
    "title": "What an emitter draws",
    "variants": "PC"
   },
@@ -309,7 +313,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::emitters"
     },
     {
@@ -323,7 +327,7 @@
    ],
    "file": "spec/engine/effects.md",
    "id": "FX-PROC-7",
-   "status": "verified",
+   "status": "observed",
    "title": "The evaluator's inputs: the particle's age, and one of four emitter parameters",
    "variants": "PC"
   },

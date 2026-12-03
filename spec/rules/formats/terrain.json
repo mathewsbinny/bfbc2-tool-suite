@@ -60,7 +60,7 @@
      "ref": "rust/bc2-formats/src/terrain.rs::tails"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_geometry_native.py::main"
     },
     {
@@ -85,7 +85,7 @@
      "ref": "rust/bc2-formats/src/terrain.rs::heights_mesh_and_lookup"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_terrain.py::check"
     },
     {
@@ -106,7 +106,7 @@
      "ref": "rust/bc2-formats/src/terrain.rs:257-278"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_terrain.py::check"
     },
     {
@@ -116,7 +116,7 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-HF-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "Triangulation along the (i, j)-(i+1, j+1) diagonal"
   },
   {
@@ -134,7 +134,7 @@
      "ref": "rust/bc2-formats/src/terrain.rs::tails"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::height_field_tails"
     },
     {
@@ -200,11 +200,11 @@
      "ref": "rust/bc2-convert/src/terrain.rs:114-139"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_terrain.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_console_f2a_native.py::quick"
     },
     {
@@ -214,7 +214,7 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-HF-7",
-   "status": "verified",
+   "status": "implemented",
    "title": "Xbox 360 height field",
    "variants": "Xbox 360"
   },
@@ -225,24 +225,24 @@
      "ref": "rust/bc2-convert/src/terrain.rs:154-182"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_console_f2a_native.py::heightfield_x"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-console-convert/terrain.py:24-26"
     }
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-HF-8",
-   "status": "verified",
+   "status": "implemented",
    "title": "BF1943 height field header",
    "variants": "BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::height_field_tails"
     },
     {
@@ -256,14 +256,14 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-HF-9",
-   "status": "verified",
+   "status": "observed",
    "title": "The depth map: one byte per sample, run-length coded by rows",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::height_field_tails"
     },
     {
@@ -273,14 +273,14 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-HF-10",
-   "status": "verified",
+   "status": "observed",
    "title": "The main block's min / max tree",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::height_field_tails"
     },
     {
@@ -294,7 +294,7 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-HF-11",
-   "status": "verified",
+   "status": "observed",
    "title": "The lower envelope: grids of 2 to n / 8 + 1 vertices a side",
    "variants": "PC"
   },
@@ -323,6 +323,23 @@
    "evidence": [
     {
      "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/terrain.rs:54-120"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite/src/bfbc1/mod.rs:53-58"
+    }
+   ],
+   "file": "spec/formats/terrain.md",
+   "id": "TERR-HF-13",
+   "status": "implemented",
+   "title": "BFBC1 (Frostbite 1.0) height-field headers (`0x29` / `0x2D` / `0x31`) and `512 x 512` tiles",
+   "variants": "Xbox 360"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "code",
      "ref": "rust/bc2-convert/src/terrain.rs:208-240"
     },
     {
@@ -330,11 +347,11 @@
      "ref": "rust/bc2-convert/src/terrain.rs:246"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_console_f2a_native.py::material_map_x"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_terrain.py::main"
     },
     {
@@ -348,14 +365,14 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-MM-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Layout",
    "variants": "PC, Xbox 360, BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::material_maps"
     },
     {
@@ -365,14 +382,14 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-MM-2",
-   "status": "verified",
+   "status": "observed",
    "title": "A row: pairs of 4-bit cells, a repeated byte starts a run",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::material_maps"
     },
     {
@@ -386,14 +403,14 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-MM-3",
-   "status": "verified",
+   "status": "observed",
    "title": "The cells cover the main block, rows along z",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::material_maps"
     },
     {
@@ -403,7 +420,7 @@
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-MM-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Indices name materials of the level's grid by name",
    "variants": "PC"
   },
@@ -422,7 +439,7 @@
      "ref": "rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_terrain.py::visual_terrain"
     },
     {
@@ -447,7 +464,7 @@
      "ref": "rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_console_f2a_native.py::visual_terrain_x"
     }
    ],
@@ -584,13 +601,13 @@
      "ref": "rust/bc2-convert/src/terrain.rs:461-468"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_terrain.py::visual_terrain"
     }
    ],
    "file": "spec/formats/terrain.md",
    "id": "TERR-VT-6",
-   "status": "verified",
+   "status": "implemented",
    "title": "PC and Xbox 360 visual terrain differ only where DICE edited the PC",
    "variants": "PC, Xbox 360"
   },
@@ -605,7 +622,7 @@
      "ref": "rust/bc2-convert/src/terrain.rs::empty_soot"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-console-convert/tests/test_soot.py::main"
     }
    ],

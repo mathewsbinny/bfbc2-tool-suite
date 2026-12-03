@@ -41,10 +41,10 @@ independent tools applied and reverted gives every file back byte for byte. Ever
 other owners' records of other kinds are kept as they are, and a whole-file install over a file another owner holds
 slots in is refused.
 
-[code: rust/bc2-gamefs/src/ledger.rs:863-1249] [code: rust/bc2-install/src/ledgerapi.rs:1-40]
-[test: rust/bc2-gamefs/src/ledger_tests.rs::ds1_sequence_keeps_dices_file] [test: rust/bc2-gamefs/src/ledger_tests.rs::every_order_of_two_tools]
-[test: rust/bc2-gamefs/src/ledger_tests.rs::a_derived_layer_refuses_its_base_leaving] [test: rust/bc2-gamefs/src/ledger_tests.rs::opfors_records_are_kept]
-[test: core/tests/test_gameledger.py::python_twin] [test: core/tests/test_gameledger.py::cross]
+[code: retired: rust/bc2-gamefs/src/ledger.rs:863-1249] [code: rust/bc2-install/src/ledgerapi.rs:1-40]
+[test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::ds1_sequence_keeps_dices_file] [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::every_order_of_two_tools]
+[test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::a_derived_layer_refuses_its_base_leaving] [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::opfors_records_are_kept]
+[test: retired: core/tests/test_gameledger.py::python_twin] [test: retired: core/tests/test_gameledger.py::cross]
 
 ### XINST-GL-2: No interruption leaves a half-written game copy
 
@@ -56,9 +56,9 @@ over it, the move retried while another process holds the target for a moment; t
 A failed write rolls the commit back at once; a killed process leaves the journal and a stale lock, and the next
 operation (or `bfbc2 gameledger recover`) rolls it back first, so the command can simply be run again.
 
-[code: rust/bc2-gamefs/src/ledger.rs:247-257] [code: rust/bc2-gamefs/src/ledger.rs:628-861]
-[test: rust/bc2-gamefs/src/ledger_tests.rs::an_interruption_at_every_write_step] [test: core/tests/test_gameledger.py::interruptions]
-[test: core/tests/test_gameledger.py::cross]
+[code: retired: rust/bc2-gamefs/src/ledger.rs:247-257] [code: retired: rust/bc2-gamefs/src/ledger.rs:628-861]
+[test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::an_interruption_at_every_write_step] [test: retired: core/tests/test_gameledger.py::interruptions]
+[test: retired: core/tests/test_gameledger.py::cross]
 
 ### XINST-GL-3: Markers of before the ledger are adopted, or refused in words
 
@@ -69,8 +69,8 @@ stock-MP's `.opfor-stockmp-*`) adopts them into the ledger in one journalled com
 prior) and removes them; another tool's markers, or markers that do not describe one finished install, are refused
 in plain words before anything is written (OPFOR's migration moves the rest).
 
-[code: rust/bc2-gamefs/src/ledger.rs:1340-1500]
-[test: rust/bc2-gamefs/src/ledger_tests.rs::legacy_markers_are_adopted] [test: core/tests/test_gameledger.py::legacy]
+[code: retired: rust/bc2-gamefs/src/ledger.rs:1340-1500]
+[test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::legacy_markers_are_adopted] [test: retired: core/tests/test_gameledger.py::legacy]
 
 ### XINST-OPF-1: OPFOR's stages are layers of the ledger, built on the file below
 
@@ -85,7 +85,7 @@ reverting it while a later layer sits on it, is refused in words naming the stag
 (`console_port.py --from N` reverts N..14 first). A file changed outside the ledger since its top owner wrote it is
 refused before anything is written.
 
-[code: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240] [code: opfor:src/tools/onslaught/console_common.py:191-300]
+[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240] [code: opfor:src/tools/onslaught/console_common.py:191-300]
 [test: opfor:src/tools/opforcore/tests/test_stages.py::test_derived_stages_revert_in_order_only]
 [test: opfor:src/tools/opforcore/tests/test_stages.py::test_ds1_sequence_keeps_dices_file]
 [test: opfor:src/tools/opforcore/tests/test_stages.py::test_every_order_of_two_independent_tools]
@@ -131,7 +131,7 @@ NavKit layer under an OPFOR stage is refused a splice (the stage is derived), an
 the Rust command lines and the Python clients ends with DICE's file. Records the retired implementations wrote read
 and revert (XINST-LED-3).
 
-[test: core/tests/test_gameledger.py::cross] [test: core/tests/test_gameledger.py::old_disks]
+[test: retired: core/tests/test_gameledger.py::cross] [test: retired: core/tests/test_gameledger.py::old_disks]
 [test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
 
 
@@ -157,7 +157,7 @@ Status: **verified**
 file before each stage is the ledger's prior, kept once by sha, and a redo keeps it. A file that matches no recorded
 state (truncated, or changed by a tool that keeps no record) is refused before anything is written.
 
-[code: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240]
+[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240]
 [test: opfor:src/tools/opforcore/tests/test_stages.py::test_outside_change_is_refused_and_files_created_are_removed]
 [test: opfor:src/tools/opforcore/tests/test_stages.py::test_derived_stages_revert_in_order_only]
 
@@ -171,7 +171,7 @@ since DF2 that re-run is refused while a later layer sits on it (revert that one
 forwarded `-applied` records of before DF2 are retired (audit AU4, DS-10: a forwarded record let an earlier tool's revert
 put its old backup over a later stage).
 
-[code: rust/bc2-install/src/stages.rs:230-280] [code: opfor:src/tools/onslaught/console_linux_base.py:46-54]
+[code: retired: rust/bc2-install/src/stages.rs:230-280] [code: opfor:src/tools/onslaught/console_linux_base.py:46-54]
 [test: opfor:src/tools/tests/test_df2_installs.py::test_linux_base_redo_builds_on_the_first_stage_and_a_later_stage_refuses]
 [test: opfor:src/tools/tests/test_df2_installs.py::test_hud_source_is_the_current_bundle_unless_a_redo]
 [test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
@@ -186,7 +186,7 @@ Status: **verified**
 another stage's layer sits on it (naming that stage) or a file changed outside the ledger since the stage wrote it.
 `--force` of the Napisal-level tools is no longer needed (every install they make is recorded).
 
-[code: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240]
+[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240]
 [test: opfor:src/tools/tests/test_df2_installs.py::test_combat_squads_revert_refused_after_an_outside_change]
 [test: opfor:src/tools/tests/test_df2_installs.py::test_an_earlier_tools_revert_never_goes_under_a_later_stage]
 [test: opfor:src/tools/tests/test_console_common.py::test_install_and_revert_wrappers_refuse_in_words]
@@ -219,7 +219,7 @@ files' patch, and refuses before writing anything: while the game runs, when ano
 this owner's last install or changed it outside the ledger (revert that tool first), when the level's path data
 would be refused, or when a shared file the set no longer needs could not go back.
 
-[code: rust/bc2-install/src/mapedit.rs:663-700] [code: rust/bc2-install/src/mapedit.rs:918-960] [code: rust/bc2-install/src/stages.rs:251-309]
+[code: rust/bc2-install/src/mapedit.rs:663-700] [code: rust/bc2-install/src/mapedit.rs:918-960] [code: retired: rust/bc2-install/src/stages.rs:251-309]
 [test: rust/bc2-levelwrite/tests/install_mapedit.rs::the_patches_come_from_each_installs_kept_copy]
 [test: rust/bc2-levelwrite/tests/install_mapedit.rs::text_patches_add_and_take_out]
 
@@ -293,7 +293,7 @@ The record is the level folder's first write and a revert's last removal, so a f
 export's: the same command run again rolls an interrupted ledger commit back and finishes with the files and records
 of a run never interrupted (a folder holding only the record's temporary files counts as an install's start).
 
-[code: rust/bc2-install/src/stages.rs:82-93] [code: rust/bc2-install/src/stages.rs:133-146] [code: rust/bc2-install/src/mapedit.rs:490-501]
+[code: retired: rust/bc2-install/src/stages.rs:82-93] [code: retired: rust/bc2-install/src/stages.rs:133-146] [code: rust/bc2-install/src/mapedit.rs:490-501]
 [test: rust/bc2-levelwrite/tests/install_mapedit.rs::a_kill_at_every_write_step_is_finished_by_the_next_run]
 [data: round OR6, real exports on scratch copies: an apply of a second export (18 write steps: the folder, its record, 4 kept files, 4 bundles, 8 ledger steps) and a revert of one level of two (17: 8 ledger steps, 9 removals), each killed before every step and run again: 35 of 35 with the files and ledger records of an uninterrupted run]
 
@@ -343,8 +343,8 @@ file touched: what they wrote stays as if written outside the ledger).
 
 [inferred: OPFOR's history - commit 29a8967 "no callers yet"; every later caller of Ledger.transaction is
 stages.py's whole-file install or a test]
-[code: rust/bc2-gamefs/src/ledger_check.rs:1-200]
-[test: core/tests/test_gameledger.py::damaged] [test: core/tests/test_gameledger.py::legacy]
+[code: retired: rust/bc2-gamefs/src/ledger_check.rs:1-200]
+[test: retired: core/tests/test_gameledger.py::damaged] [test: retired: core/tests/test_gameledger.py::legacy]
 [test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
 
 ### XINST-LED-2: One implementation reads every ledger the three wrote, and refuses a damaged one in words
@@ -360,9 +360,9 @@ status lists every damaged record as `corrupt` beside the healthy owners, and th
 `bfbc2 doctor`) also names every revert whose blob is missing or damaged. A record another implementation wrote stays
 byte for byte while other owners commit.
 
-[code: rust/bc2-gamefs/src/ledger_check.rs:1-130] [code: rust/bc2-gamefs/src/ledger.rs:380-395]
-[test: rust/bc2-gamefs/src/ledger_check.rs::every_reader_rule_is_kept] [test: core/tests/test_gameledger.py::damaged]
-[test: core/tests/test_gameledger.py::old_disks]
+[code: retired: rust/bc2-gamefs/src/ledger_check.rs:1-130] [code: retired: rust/bc2-gamefs/src/ledger.rs:380-395]
+[test: xenolith:platform/xenolith-ledger/src/ledger_check.rs::every_reader_rule_is_kept] [test: retired: core/tests/test_gameledger.py::damaged]
+[test: retired: core/tests/test_gameledger.py::old_disks]
 
 ### XINST-LED-3: Installs made by the retired implementations revert and recover with the one ledger
 
@@ -374,7 +374,7 @@ layers, a restated file - revert with the one ledger under the same rules (a der
 an independent one is spliced), every file back byte for byte; a commit either left half-written by a kill at any
 of its write steps is rolled back by the one ledger's first operation, and the next install and revert go through.
 
-[test: core/tests/test_gameledger.py::old_disks]
+[test: retired: core/tests/test_gameledger.py::old_disks]
 [test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
 [test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_a_commit_the_old_code_left_half_written_is_rolled_back]
 
@@ -414,7 +414,7 @@ and this one ran revert, apply of the real staging and revert: every file identi
 two markers name their own bundle's write time), every ledger record identical but its id and time, the printed
 lines identical, and each copy after the second revert byte for byte the one before the apply.
 
-[code: rust/bc2-gamefs/src/ledger_keep.rs:83-440] [code: rust/bc2-install/src/run.rs:740-828]
+[code: retired: rust/bc2-gamefs/src/ledger_keep.rs:83-440] [code: rust/bc2-install/src/run.rs:740-828]
 [data: round OR1 scratch proof, 2026-11-21: 37 / 74 / 37 files and 5-6 records identical per step (rust/BENCHMARKS.md OR1)]
 [test: rust/bc2-install/tests/main.rs::install_keep_orders_and_restate]
 [test: opfor:src/tools/tests/test_ww2_installer.py::test_revert_gives_the_files_back]
@@ -509,7 +509,7 @@ kept copy. An owner's own ini keys (`wake`'s `[dev] level` and `[gamemode] pacif
 `ini_refresh` rule) go back on disable with every other edit made since kept.
 
 [code: rust/bc2-install/src/mods/plan.rs:379-580] [code: rust/bc2-install/src/mods/plan.rs:662-820]
-[code: rust/bc2-install/src/mods/mod.rs:691-890] [code: rust/bc2-gamefs/src/ledger_part.rs:29-150]
+[code: rust/bc2-install/src/mods/mod.rs:691-890] [code: retired: rust/bc2-gamefs/src/ledger_part.rs:29-150]
 [test: rust/bc2-install/tests/mods.rs::disable_and_enable_ww2_round_trip_byte_for_byte]
 [test: rust/bc2-install/tests/mods.rs::a_settings_edit_made_while_a_mod_is_out_is_carried_onto_it]
 [test: rust/bc2-install/src/mods/ini.rs::rebase_carries_the_edits_made_since] [test: rust/bc2-install/src/mods/ini.rs::owned_keys_alone_go_back]
@@ -549,7 +549,7 @@ Turning `vietnam` off or on sets the key in the file, in every layer's prior and
 journalled commit, `Ledger::edit_through`) and in every kept copy, so no later revert or enable, in any order, takes
 the setting back.
 
-[code: rust/bc2-gamefs/src/ledger_part.rs:213-320] [code: rust/bc2-install/src/mods/mod.rs:891-945]
+[code: retired: rust/bc2-gamefs/src/ledger_part.rs:213-320] [code: rust/bc2-install/src/mods/mod.rs:891-945]
 [test: rust/bc2-install/tests/mods.rs::vietnam_is_set_through_every_layer_and_kept_copy]
 
 ### XINST-MOD-6: An operation interrupted at any step is finished by the next command

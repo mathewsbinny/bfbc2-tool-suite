@@ -28,7 +28,7 @@ field past the end make the file unreadable.
 [code: rust/bc2-formats/src/water.rs:128-151]
 [test: rust/bc2-formats/src/water.rs::bodies_are_joined]
 [test: rust/bc2-formats/src/water.rs::damaged_meshes]
-[test: core/tests/test_water.py::main]
+[test: retired: core/tests/test_water.py::main]
 [data: game copy: 53 water meshes, each read to its last byte; every one has 1 body]
 
 ### WATER-MESH-2: Joining bodies
@@ -50,7 +50,7 @@ conversion swaps each word. A file whose length is not a multiple of 4 is refuse
 
 [code: rust/bc2-convert/src/terrain.rs:193-204]
 [test: rust/bc2-convert/src/terrain.rs::water_mesh_swaps_words]
-[test: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
+[test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
 
 ## 2. VisualWater
 
@@ -76,9 +76,9 @@ Status: **verified** · Variants: PC, Xbox 360
 [code: rust/bc2-formats/src/water.rs:161-210]
 [test: rust/bc2-formats/src/water.rs::shaders_per_triangle]
 [test: rust/bc2-formats/src/water.rs::damaged_visuals]
-[test: bfbc2-console-convert/tests/test_terrain.py::visual_water]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_water]
 [data: game copy: 52 visual waters, (format, stride) = (10, 36) on all 52]
-[doc: bfbc2-console-convert/terrain.py:59-68]
+[doc: retired: bfbc2-console-convert/terrain.py:59-68]
 
 ### WATER-VIS-2: Vertex formats
 
@@ -97,7 +97,7 @@ coordinate at 24 (the vertex layout DICE compiled for water).
 [code: rust/bc2-convert/src/terrain.rs:542-557]
 [code: rust/bc2-convert/src/terrain.rs:606-633]
 [test: rust/bc2-convert/src/terrain.rs::dec3n_zero_vector]
-[test: bfbc2-console-convert/tests/test_terrain.py::visual_water]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_water]
 [data: MP_005: the PC visual water is 15,216 bytes larger than the Xbox's, 8 bytes more per vertex over 1,902 vertices; across 20 levels everything but normals and tangents converts byte for byte (whole files on 6), and 91 % of the decoded components are exact, the rest within 1 / 511]
 
 ### WATER-VIS-3: Slot strings
@@ -123,7 +123,7 @@ have no water.
 
 [code: rust/bc2-formats/src/water.rs:216-235]
 [test: rust/bc2-formats/src/water.rs::shaders_per_triangle]
-[test: core/tests/test_water.py::main]
+[test: retired: core/tests/test_water.py::main]
 
 ### WATER-VIS-5: World positions as stored
 

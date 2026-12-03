@@ -27,8 +27,8 @@ A file whose version is not 1, whose size word is not its length - 12, or whose 
 refused.
 
 [data: 1,126 of 1,126 AimAnimation entries of the game copy: version 1, size = length - 12, word 0x0C = word 0x04 + 0x10, the 7 bytes after the pose count zero, names ending _generatedaimanimation.res; pose count 25 in 1,116 (a 5 x 5 grid), 9 in 10; bone count 22 in 1,096, 17 in 20, 29 in 10]
-[test: rust/bc2-formats/src/aimanim.rs::round_trip_both_orders] [test: rust/bc2-formats/src/aimanim.rs::refusals] [test: bfbc2-anim-tools/tests/test_aimanim.py::units] [code: rust/bc2-formats/src/aimanim.rs:98-110]
-[doc: bfbc2-anim-tools/aimanim.py:5-15]
+[test: xenolith:engines/frostbite/src/aimanim.rs::round_trip_both_orders] [test: xenolith:engines/frostbite/src/aimanim.rs::refusals] [test: retired: bfbc2-anim-tools/tests/test_aimanim.py::units] [code: xenolith:engines/frostbite/src/aimanim.rs:98-110]
+[doc: retired: bfbc2-anim-tools/aimanim.py:5-15]
 
 ### AIM-BLK-1: Blocks start on a 16-byte boundary counted from 0x0C
 
@@ -47,8 +47,8 @@ All values 32-bit floats. The last block ends exactly at the end of the file. An
 writes any kind other than 0 and 1 as a moving block).
 
 [data: 24,742 bones over the game copy's 1,126 files: kind 1 18,374, kind 0 5,221, kind 2 1,147; every file ends exactly after its last block]
-[test: rust/bc2-formats/src/aimanim.rs::round_trip_both_orders] [test: tests/test_f3_native.py::area_aim] [code: rust/bc2-formats/src/aimanim.rs:62-65] [code: rust/bc2-formats/src/aimanim.rs:111-138]
-[doc: bfbc2-anim-tools/aimanim.py:15-19]
+[test: xenolith:engines/frostbite/src/aimanim.rs::round_trip_both_orders] [test: retired: tests/test_f3_native.py::area_aim] [code: xenolith:engines/frostbite/src/aimanim.rs:62-65] [code: xenolith:engines/frostbite/src/aimanim.rs:111-138]
+[doc: retired: bfbc2-anim-tools/aimanim.py:15-19]
 
 ### AIM-WR-1: The PC form and bone renumbering
 
@@ -59,7 +59,7 @@ the blocks in table order. Converting BF1943's file renumbers each bone to BFBC2
 table by the new index (a stable sort), the blocks following their bones; a bone with no counterpart is refused. NaN
 values are refused.
 
-[test: rust/bc2-formats/src/aimanim.rs::renumbering_sorts_and_refuses_missing] [test: bfbc2-anim-tools/tests/test_aimanim.py::game] [code: rust/bc2-formats/src/aimanim.rs:160-209] [code: rust/bc2-formats/src/aimanim.rs:213-250]
+[test: xenolith:engines/frostbite/src/aimanim.rs::renumbering_sorts_and_refuses_missing] [test: retired: bfbc2-anim-tools/tests/test_aimanim.py::game] [code: xenolith:engines/frostbite/src/aimanim.rs:160-209] [code: xenolith:engines/frostbite/src/aimanim.rs:213-271]
 
 ## Open questions
 

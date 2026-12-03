@@ -4,19 +4,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:316-346"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/granny.rs::refuses_what_is_not_granny"
+     "ref": "xenolith:middleware/granny/src/format.rs::refuses_what_is_not_granny"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny_native.py::quick"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:30-34"
     }
    ],
@@ -29,19 +29,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:776-821"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:823"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/granny.rs::tables"
+     "ref": "xenolith:middleware/granny/src/format.rs::tables"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny_native.py::quick"
     }
    ],
@@ -54,7 +54,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:337-346"
     },
     {
@@ -62,7 +62,7 @@
      "ref": "rust/bc2-convert/src/granny_edit.rs:1"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:35-36"
     }
    ],
@@ -75,23 +75,23 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:38-45"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:347-381"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/granny.rs::refuses_what_is_not_granny"
+     "ref": "xenolith:middleware/granny/src/format.rs::refuses_what_is_not_granny"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny.py::crc_ok"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:30-34"
     }
    ],
@@ -104,19 +104,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:89-106"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/granny.rs::halves"
+     "ref": "xenolith:middleware/granny/src/format.rs::halves"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny_native.py::game"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:34-38"
     }
    ],
@@ -129,25 +129,29 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-anim-tools/granny.py:401-458"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-anim-tools/granny.py:601"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny.py::tracks"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:46-53"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/formats/granny.md",
    "id": "GRANNY-CURVE-1",
-   "status": "implemented",
+   "status": "inferred",
    "title": "Animation curves",
    "variants": "PC, Xbox 360, BF1943"
   },
@@ -166,7 +170,7 @@
      "ref": "rust/bc2-convert/src/granny.rs::swaps_like_python_slices"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny.py::big_endian"
     },
     {
@@ -174,7 +178,7 @@
      "ref": "all 2,654 resources of BFBC2's Xbox 360 mp_common / sp_common with a same-size PC twin: the table, strings and every object value match the PC file, Granny's unused padding members aside (doc)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:22-27"
     }
    ],
@@ -191,40 +195,40 @@
      "ref": "rust/bc2-convert/src/granny_edit.rs:1"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny.py::add_tracks"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfbc2-anim-tools/granny.py:40-44"
     }
    ],
    "file": "spec/formats/granny.md",
    "id": "GRANNY-EDIT-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "Adding tracks to a PC animation",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-py/src/granny.rs:159"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-formats/src/granny.rs:399"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/granny.rs::member_offsets_and_another_copy"
+     "ref": "xenolith:middleware/granny/src/format.rs::member_offsets_and_another_copy"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny_native.py::writes"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "bfbc2-anim-tools/tests/test_granny_f2a_native.py::edits"
     }
    ],

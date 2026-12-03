@@ -12,7 +12,7 @@ a multiplayer level (DICE uses a few there: the triggers, `ClearAreaTriggerEntit
 
 ### CAMP-FLOW-1: Objectives and saves
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A mission's goals are `MissionObjectiveEntityData` (parent and child objectives, brief / objective / success
 strings, the HUD camera, map markers, a team or squad) placed in the level; the game saves at
@@ -34,13 +34,15 @@ nearest map marker). `ConsumableTriggerEntityData` (24: a `Persistence` referenc
 | StatCategoriesTree (GameSharedResources) | 13 | 13 | `awards/difficultycategories.dbx`, `awards/spweaponcategories.dbx`, `awards/weaponcategories.dbx` | Categories, General, ParamX, ParamY |
 | DifficultyModesData (GameSharedResources) | 1 | 1 | `ai/difficulty.dbx` | DifficultyModes |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json (DICE's partitions, round SPG4, 2026-11-23): the classes above; MissionObjectiveEntityData's members]
 [exe: BFBC2Game.exe strings Checkpoint, DisableCheckpoints, canRestartFromCheckpoint, PersistentValueWritePolicy_Checkpoint]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### CAMP-FLOW-2: Fades, input restrictions, videos and scripted fire
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `ScreenFadeEntityData` (50) fades the screen (and optionally the UI and the game's sound), waiting on black while
 streaming; `InputRestrictionEntityData` (128) blocks inputs one by one (fire, sprint, jump, pose change, vehicle
@@ -58,14 +60,16 @@ soldier); `ForceAreaEntityData` (1, SP_003_B) pushes soldiers, vehicles, ragdoll
 | ForceAreaEntityData (GameSharedResources) | 1 | 1 | `levels/` | Areas, BangerForceMultiplier, Force, ForceType, ParticleForceMultiplier, RagdollForceMultiplier, SoldierForceMultiplier, VehicleForceMultiplier |
 | PredestructionEntityData (GameSharedResources) | 895 | 53 | `levels/` | Radius |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. Triggers
 
 ### CAMP-TRIG-1: The trigger entities
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Besides the generic event graph (SCR-EVT), the campaign fires on these triggers (each with `Delay` and `RunOnce`
 where it has them): a static model's parts destroyed (`StaticModelTriggerEntityData`, 1,617: a part name or count,
@@ -85,14 +89,16 @@ bangers and effects from areas; `DeathAreaTriggerEntityData` (7, MP_012's layers
 | ClearAreaTriggerEntityData (GameSharedResources) | 1,270 | 49 | `levels/` | Action, Area, Areas, Delay, ExcludeImmortalSoldiersInTeam, RemoveBangers, RemoveEffects, RemoveSoldiers, RemoveStaticModels, RemoveVehicles, RunOnce, SoldiersToExclude, TeamOfImmortalSoldiers |
 | DeathAreaTriggerEntityData (GameSharedResources) | 7 | 7 | `levels/` | Damage, Geometry, TimeToReturn |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. Cutscenes
 
 ### CAMP-CUT-1: A cutscene is an entity with soldier, vehicle, object and camera tracks
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A `CutsceneEntityData` (553) plays a `Sequence` of tracks with its sound, subtitles (TEXT-SUB-1), screen fades
 (`CutsceneEntityScreenFadeData`: pre / post fades and black delays) and camera (`CutsceneEntityCameraData`: an
@@ -115,14 +121,16 @@ target's property keyed over time) animates any other field. The heaps are the e
 | CutsceneCameraData (GameSharedResources) | 4 | 2 | `levels/` | AnimTree, Animation, CameraBone, CameraLeaps, DofBone, FadeDuringJump, FadeTime, FadeWaitTime, FovBone, HudFx, OcclusionRayOffset, PreFadeTime, ShadowViewDistance, Skeleton, SoundOcclusion, StayFadedWhileStreaming, TotalLength, UseDof |
 | GenericPropertyTrackData (Entity) | 577 | 22 | `levels/` | PropertyKeys, PropertyName, Target, Values |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 4. The scripted world: waypoints, ambient models, targets
 
 ### CAMP-WORLD-1: Waypoints, animated soldiers, ambient models and fire targets
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Scripted soldiers walk `WaypointData` (119) and `AnimatedWaypointData` (193: an animation in / out with its pose and
 angle) paths, with `WaypointAnimationData` (13) the trees they use; `AnimationEntityData` (10) plays an animation on a
@@ -142,14 +150,16 @@ campaign squads are `SquadGhostEntityData` (SQD-SQ-1).
 | TargetObjectData (GameSharedResources) | 284 | 11 | `levels/` | Area, SequenceNumber, SpawnEntity, StrengthType |
 | TargetObjectDataGroup (GameSharedResources) | 179 | 12 | `levels/` | TargetObjects |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 5. Descriptions and presence
 
 ### CAMP-DESC-1: Level descriptions and rich presence
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Each level's `<level>_Description` partition has a `LevelDescriptionAsset` (74: name, description, the level's name;
 MENU-CAT-1 builds the catalogue from them) and its `RichPresenceConnection`s (the console's presence strings: context
@@ -166,12 +176,14 @@ carries the data (inferred unused on PC).
 | RichPresenceContextValue (GameSharedResources) | 1,529 | 75 | `persistence/richpresence.dbx`, `levels/` | Index |
 | RichPresenceString (GameSharedResources) | 78 | 75 | `persistence/richpresence.dbx`, `levels/` | Index |
 
-[test: core/tests/test_spec_probes.py::census]
+[test: retired: core/tests/test_spec_probes.py::census]
 [data: spec/census.json, 2026-11-23: the classes above]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CAMP-SAVE-1: The campaign save: a `header` and a `body` stream in `GameSettings.bin`
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A save is written when a `SaveEntityData` entity receives its `Save` input event (the handler compares the hash
 0x7C8A0784 at 0x67AB37; the entity's `SaveDelayTime` is 0 in 179 of DICE's 183, 1.5 in 2, 0.1 and 1 in one each).
@@ -191,9 +203,11 @@ its restore CAMP-SAVE-3. SET-BIN-1's
 file holds a 50-byte `header`, which fits this layout (17 fixed bytes and two short strings; inferred, the file's
 strings were not read). So a profile holds one save, the last checkpoint's: a new save replaces both settings (inferred from the two fixed names).
 
-[test: core/tests/test_spec_probes.py::run_time]
+[test: retired: core/tests/test_spec_probes.py::run_time]
 [data: spec/probes/runtime.py on DICE's partitions, 2026-11-27: SaveEntityData.SaveDelayTime 0 x 179, 1.5 x 2, 0.1 x 1, 1 x 1]
 [exe: BFBC2Game.exe the Save hash `push 0x7C8A0784` at 0x67AB37; ServerSaveEntity's constructor 0x67AAD0 (`mov dword [esi+0x50], 70` at 0x67AB11) and save 0x687EC0 (GameVersion 0x688002, header's last `push 3` at 0x6882A0); the time 0x509400 (`add ecx, 0x18A41200; adc edx, 0x31` at 0x50941A); stream vtable 0x1412888, string 0x50E4A0, GUID 0x507480; the settings store 0x6E5930; readers 0x55D250, 0x951E00, 0x75FFA0; the difficulty slot: the AI singleton's vtable 0x141A168, slot +0x34 = 0x595B60 (`mov eax, [ecx+0x4A4]` at 0x595B63)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### CAMP-SAVE-2: The body's entries: the server's entity map, each class's own record
 

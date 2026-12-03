@@ -29,7 +29,7 @@ ModeID +0x6C, Description +0x78, PrimaryLogicLayerName +0x84, HudRootName +0x90;
 
 ### GMD-DATA-1: DICE's ten GameModeData partitions
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's two startup bundles hold ten `GameSharedResources.GameModeData` partitions with five distinct `ModeID`s and
 four non-empty `MatchmakingQueryID`s:
@@ -52,12 +52,14 @@ what lets every exe test of a mode id (GMD-SW-1) treat them as the stock modes. 
 the partition names: Rush is `goldrush`, Squad Deathmatch `tdm` (GAME-MODE-3 names the descriptions' keys, which
 follow the partition names: `teamdeathmatch`).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: 2 startup bundles (Dist 2010, the Vietnam patch's Package 2012), 10 GameModeData; mode ids conquest, goldrush, singleplayer, squadrush, tdm; query ids CONQUEST, RUSH, SQDM, SQRUSH and empty]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GMD-DATA-2: Where the mode partitions live; mode levels delete their map's other modes
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 A mode partition is not only in the startup bundle (LOAD-START-1, LOAD-START-2). DICE ships live copies in the
 startup bundles (6 + 4), the common level bundles that a mode level stacks on (`mp_common` 4, `sp_common` 1, `sp_01` 1,
@@ -70,13 +72,15 @@ Singleplayer 1): `mp_005sr` deletes Conquest, GoldRush and TeamDeathmatch. A too
 bundles must decide whether to add such a marker; the startup and common copies are what a description's reference
 resolves to (LEVEL-DESC-2's crash when none does).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: live GameModes partitions by place startup 6, common level 9, level 15, main menu 10, eula 80; 168 deletion markers]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 [inferred: the deletion markers keep a mode level's bundle stack from carrying the sibling modes' partitions; no exe reader of a marker was looked for]
 
 ### GMD-DATA-3: The descriptions name the mode, the content set and the licence
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 DICE's 74 level descriptions (LEVEL-DESC-1) pair a mode with a content set (`MatchmakingModID`) and a licence: BFBC2
 Conquest 8 + 3 `ciab`, Rush 6 + 5 `ciab`, Squad Rush 5 + 3 `ciab` + 1 `sqr`, Squad Deathmatch 5 + 5 `ciab`, all `BC2`;
@@ -85,8 +89,10 @@ Vietnam's four modes 5 each, all `VIETNAM` with licence `nam`; the campaign 12 `
 The description is the only place that binds a level to a mode partition and to an era, so a new mode or a new era's
 level starts with a description (GMD-NEW-1, ERA-NEW-2).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: 74 descriptions; content sets BC2, VIETNAM; licences ciab, nam, sqr and none]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 2. What reads a mode, and what switches on it
 
@@ -121,7 +127,7 @@ The field the server's gameplay reads is none: the server reads the ModeID only 
 
 ### GMD-SW-1: The executable compares ModeID with five literals at 26 sites
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The exe names five mode ids and never another (`onslaught`, `airsuperiority`: GMD-PERS-1's absent list). Every compare
 goes through the eastl-string-equals-C-string 0x4304D0 (or an inline `repe cmpsb`):
@@ -139,9 +145,11 @@ from its query id. OPFOR's module answers the 9 `conquest` compares true for `on
 (ONS-MODE-3), which is how both new modes get the flag HUD; nothing answers the `goldrush`, `squadrush` or `tdm`
 compares for a new mode yet.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: push / mov-imm loads of the literals in the code: conquest 9, goldrush 2, squadrush 3, tdm 7, singleplayer 5]
 [exe: BFBC2Game.exe 0x749132, 0x749682, 0x749F72, 0x753293, 0x76D575, 0x76E612, 0x7773D4, 0x78642E, 0x786AF0 (conquest); 0x7532B0, 0x787E4F (goldrush); 0x753306, 0x561851, 0x664F7D (squadrush); 0x749162, 0x749F9C, 0x753333, 0x561834, 0x7764A4, 0x959417, 0x95955D (tdm); 0x568177, 0x568640, 0x86509E, 0x949F07, 0x950212 (singleplayer)]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GMD-SW-2: A level's ModeID picks a mode-kind object: Squad Deathmatch, Squad Rush or the rest
 
@@ -158,7 +166,7 @@ virtual functions (with no object they read the kind as 3). A new ModeID gets ki
 
 ### GMD-SW-3: The matchmaking id: the stats category and the fixed list of four
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `MatchmakingQueryID` is compared with four literals at three places each (12 sites):
 
@@ -172,9 +180,11 @@ Status: **verified** · Variants: PC
 So a query id is free-form data for the catalogue (GMD-CAT-1) and the server's attribute, but only the four stock
 ids score; the online "any mode" search never lists a fifth.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: CONQUEST, RUSH, SQDM, SQRUSH loaded 3 times each]
 [exe: BFBC2Game.exe 0x5680C0 - 0x568197; 0x77C657 (`any` 0x142B6D4 via 0x508160), 0x77C686 / 0x77C73C / 0x77C7F2 / 0x77C8A8; 0x8654A7 / 0x86552C / 0x8655B1 / 0x865636]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### GMD-SW-4: The singleplayer ModeID: no start delay, no server level, its stats category
 
@@ -203,7 +213,7 @@ own exactly when its ModeID is new.
 
 ### GMD-PERS-1: The persistence template is chosen by campaign or multiplayer only
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The exe names two persistence templates, `Persistence/SP_Template` and `Persistence/MP_Template`, and picks one by a
 campaign / multiplayer flag at each use (five `mov eax` pairs: 0x565497, 0x6F076E, 0x775D84, 0x8526CC, 0x853A43; the
@@ -212,13 +222,15 @@ MP one also pushed alone 4 times, the SP one 3). DICE's PC startup bundle also s
 (PERS-DATA-1); a per-mode or per-era career is not data the engine can select (a separate Pacific War career is the
 module's: PERS-OPF-1).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: MP_Template loaded 9 times, SP_Template 8; Persistence/Ons_Template absent from the exe]
 [data: scratch read of DICE's startup bundles, 2026-11-27: PersistenceData MP_Template (2,066 final templates), SP_Template (324), Ons_Template (170)]
 
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
+
 ### GMD-MM-1: DICE's matchmaking data names the modes by query id, Onslaught included
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `Awards/MatchmakerParams` (startup) holds 65 `MatchMakingMap`s keyed by query id and licence (`CONQUEST` 8 + 3 `ciab`
 + 5 `nam`, `RUSH` 6 + 5 + 5, `SQDM` 5 + 5 + 5, `SQRUSH` 5 + 3 + 5 + 1 `sqr`, `ONSLAUGHT` 4 with licence `ons`), nine playlists
@@ -227,14 +239,16 @@ Status: **verified** · Variants: PC
 the PC exe never compares `ONSLAUGHT` (GMD-SW-3). This data serves online matchmaking only; offline play never reads it
 (inferred).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: 65 matchmaking maps, modes CONQUEST, ONSLAUGHT, RUSH, SQDM, SQRUSH; playlists CONQUEST 2, ONSLAUGHT 1, RUSH 2, SQDM 2, SQRUSH 2]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ## 3. The game mod (era)
 
 ### ERA-MOD-1: 33 instructions use the game mod, 8 the requested one
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The UI manager (`[0x19A4CA8]`) holds the game mod at +0xC8C8C and the requested one at +0xC8C90. Exactly 33
 instructions address +0xC8C8C (battlefield-opfor's "33 mode-reader sites" is this count) and 8 address +0xC8C90:
@@ -263,10 +277,12 @@ The requested mod's 8: the dead setter 0x73135A, the setter 0x75FCF6, the two pa
 has three callers: the main-menu FSCommand `changeGameMod` (0x77D87A, `atoi` with no range check), the presence
 re-apply 0x94EB3F and a UI message 0x964E4A.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: +0xC8C8C 33 instructions (cmp 1: 20, cmp reg: 1, load 7, store 5), +0xC8C90 8; the 33 addresses listed]
 [exe: BFBC2Game.exe every address in the table; extern names from the getters' jump tables (bfbc2-menu-tools/aptrefslib.py GETTERS, the HUD getter 0x777B30's table 0x77BAB8 / 0x77B880)]
 [doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:69-107]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ERA-MOD-2: The game mod follows the level's MatchmakingModID; the exe keeps no setting
 
@@ -292,7 +308,7 @@ string `gameMod` is only a matchmaking attribute's name (ERA-MM-1); no exe code 
 
 ### ERA-MOD-3: Only 0 and 1 exist in the code
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 Every reader compares the game mod with 1 (20 sites) or, for the tags, 0 then 1; the parser returns only 0 or 1; the
 setter's `gameModChange` label is `BFBC2` for 0, `BFBC2Nam` for 1 and empty otherwise (0x75FDA4 - 0x75FDBC), and it
@@ -300,9 +316,11 @@ raises `showNamRedeemPopup` for 1. The exe holds no third era's tag or label: `P
 `BC1`, `BFBC1` are absent (DICE's main_nav movie has `BFBC2Beach` / `BFBC2143` frames and tests `extern.gameMod` for 2
 and 3: the menus were drawn for four eras, the engine was built for two, MENU-ED-9).
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: the tags BC2 loaded 8 times, VIETNAM 6; the strings PACIFIC, BFBC2143, BFBC2Beach, BC1, BFBC1 absent]
 [exe: BFBC2Game.exe 0x8FF330 (two compares, default 0); 0x75FD8C - 0x75FE42]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ERA-RES-1: Each era's resources, and when they are chosen
 
@@ -330,7 +348,7 @@ same table: inferred from the asset names), and one `UIMenuTrackerPage` enum who
 
 ### ERA-RES-2: The Vietnam patch adds the era's half of UISharedConfigAsset
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 `UISharedConfigAsset` has a fixed pair of fields per era, nothing more: `UnlocksData` / `UnlocksDataVietnam` and
 `WeaponData` / `WeaponDataVietnam`. Dist's `Menu/shared_config` (2010) sets only the BFBC2 half (2 unlock groups, 134
@@ -338,8 +356,10 @@ weapons); the Vietnam patch's (2012) sets both (2 + 2 groups; 131 + 26 weapons).
 does not set" is true of the census corpus, which leaves the patch's startup bundle out when OPFOR has replaced it. A
 third era has no field to hold its unlock tree or weapon presentation: the class is compiled into the type system.
 
-[test: core/tests/test_spec_probes.py::game_modes]
+[test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: Dist UnlocksData 2, WeaponData 134, Vietnam fields 0; Package UnlocksData 2, WeaponData 131, UnlocksDataVietnam 2, WeaponDataVietnam 26]
+
+Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
 ### ERA-LIC-1: The licence, entitlement and sign-in checks tied to the era
 

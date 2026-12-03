@@ -4,7 +4,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -14,13 +14,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-ENT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "A vehicle is an entity with one chassis component tree"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -34,13 +34,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-ENT-2",
-   "status": "verified",
+   "status": "observed",
    "title": "HUD type is DICE's own classification"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -50,13 +50,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-PHYS-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Chassis configuration and engine classes"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -66,13 +66,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-PHYS-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Mass, gears and wheels per class"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -82,13 +82,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-HP-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Four health zones that share damage"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -98,7 +98,7 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-HP-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Armour angles only on tanks"
   },
   {
@@ -116,7 +116,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -126,7 +126,7 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-HP-4",
-   "status": "verified",
+   "status": "observed",
    "title": "Health states of the chassis and the parts"
   },
   {
@@ -148,7 +148,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -158,13 +158,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-SEAT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Seats are entry components in EntryOrderNumber order"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -174,7 +174,7 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-SEAT-2",
-   "status": "verified",
+   "status": "observed",
    "title": "The input each seat names, by role"
   },
   {
@@ -197,7 +197,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -207,13 +207,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-WPN-1",
-   "status": "verified",
+   "status": "observed",
    "title": "Vehicle weapons are weapon components with firings"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "bfbc2-bf1943-import/dbxport.py:662-664"
     },
     {
@@ -227,14 +227,14 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-WPN-2",
-   "status": "implemented",
+   "status": "observed",
    "title": "DICE kept the vehicles' guns' ballistics",
    "variants": "BF1943"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -244,7 +244,7 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-MAT-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The entity's material per class"
   },
   {
@@ -275,7 +275,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -285,13 +285,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-SPAWN-1",
-   "status": "verified",
+   "status": "observed",
    "title": "VehicleSpawnEntityData"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -305,13 +305,13 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-SPAWN-2",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's multiplayer spawner values"
   },
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -321,7 +321,7 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-WW2-1",
-   "status": "verified",
+   "status": "observed",
    "title": "DICE's BF1943 vehicles are campaign vehicles",
    "variants": "PC, BF1943"
   },
@@ -362,7 +362,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "core/tests/test_spec_probes.py::spg_vehicles"
     },
     {
@@ -376,7 +376,7 @@
    ],
    "file": "spec/engine/vehicles.md",
    "id": "VEH-CON-1",
-   "status": "verified",
+   "status": "observed",
    "title": "The Mark V boat is console-only",
    "variants": "PC, Xbox 360"
   }

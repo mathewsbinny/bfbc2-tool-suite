@@ -491,19 +491,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:77-185"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_real_table"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_schema"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_overlaps"
     },
     {
@@ -513,18 +513,18 @@
    ],
    "file": "spec/engine/module.md",
    "id": "MOD-SITE-1",
-   "status": "verified",
+   "status": "observed",
    "title": "One record per patch site, with its bytes, function, owner, gate and verdict",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:188-303"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_exe"
     },
     {
@@ -534,18 +534,18 @@
    ],
    "file": "spec/engine/module.md",
    "id": "MOD-SITE-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Every record's original bytes and import slots match build 795745",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:306-336"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_dc0"
     },
     {
@@ -555,28 +555,32 @@
    ],
    "file": "spec/engine/module.md",
    "id": "MOD-SITE-3",
-   "status": "verified",
+   "status": "observed",
    "title": "Every site's containing function is DC0's, or DC0 has none",
    "variants": "PC"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:339-395"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_bfo"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "tests/test_patch_sites.py::test_rust_module"
+    },
+    {
+     "kind": "inferred",
+     "ref": "the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited"
     }
    ],
    "file": "spec/engine/module.md",
    "id": "MOD-SITE-4",
-   "status": "implemented",
+   "status": "inferred",
    "title": "The host's source names every applied address; the table can be emitted as Rust",
    "variants": "PC"
   },
