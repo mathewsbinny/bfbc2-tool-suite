@@ -11966,3 +11966,175 @@ raised = "2026-12-03"
 score = { d = 3, t = 3, h = 6.0 }
 body = "PX2-PX7 (2026-12-01) deleted the suite's Python, including the task registry's generator and checker (tasks/build.py: ROADMAP's generated section, board.json, bfo's TASKS.md, --check, --fmt, merge, cut, next, stale, budget), the spec index and citation checker (spec/trace.py --emit / --check / --coverage) and the tiered test runner (run_tests.py: quick / game / full, -j, --plan). Nothing replaced them, so the generated trackers are hand-edited and the spec is unchecked. Port them as bc2tools subcommands (e.g. bc2tools tasks ..., bc2tools spec ..., bc2tools test <tier>), with the same outputs, and wire the checks into CI. Found by the 2026-12-03 audit."
 source = "the 2026-12-03 audit (the coordinator)"
+
+[[task]]
+id = "vr4"
+code = "VR4"
+title = "VR4: live RenderDoc run on every BFBC1 and BF1943 level and menu (2026-12-03)"
+lane = "done"
+repos = ["bfo"]
+category = "eras"
+tags = ["vr4"]
+raised = "2026-12-03"
+done = "2026-12-03"
+score = { d = 3, t = 3, h = 4.0 }
+body = "Built and deployed bfo main ea5b370; about 30 sessions under the watchdog, one RenderDoc capture per BFBC1 level. Result: no level in either era is playable yet. BFBC1's menus work (title to main menu, every page walkable); BFBC1 levels load but no spawn; all four BF1943 levels crash in the load. The blockers are tasks VR4-BC1-1..7, VR4-BF43-1..3 and VR4-RECHECK."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-1"
+code = "VR4-BC1-1"
+title = "BFBC1: deploying from kit selection crashes (0x41B8B0 from 0x776A8C) or freezes on all 8 Gold Rush maps"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "bfbc1"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 4, t = 4, h = 6.0 }
+body = "Blocker 1 for BFBC1. Every Gold Rush map loads to the in-game menu and kit selection; Deploy crashes in a reference-count release at 0x41B8B0 called from 0x776A8C, inside the HUD command dispatcher the host intercepts at 0x7764F0 (era_ui detour), or freezes in the frame-job wait 0xA351A0. No player can spawn in MP. Find which HUD command and object the release hits, fix at the root (converter data or the era_ui detour), prove a spawn live."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-2"
+code = "VR4-BC1-2"
+title = "BFBC1: game-thread freeze in the frame-job wait 0xA351A0 within about a minute"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "bfbc1"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 4, t = 4, h = 8.0 }
+body = "Blocker 2 for BFBC1, 8 dumps with one signature: the game thread waits forever in 0xA351A0 for a frame job that never finishes (SP_06/07/08, several MP maps, the menu's quick match). Probably the terrain / ShaderStateCache guard cluster still active: 0xB85900 and 0xB85920 skip a lock and its unlock separately, plus 0x9C28A9. Fix the converter gap the guards hide (guard-retirement manifest, the 25 BFBC1-only guards' two gaps), retire the guards, prove no freeze over 5 minutes on every level."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-3"
+code = "VR4-BC1-3"
+title = "BFBC1: world draws without terrain, black untextured meshes and a flat sky"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 4, t = 4, h = 10.0 }
+body = "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-4"
+code = "VR4-BC1-4"
+title = "BFBC1: no menu route into a Gold Rush match (quick match starts SP_01)"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+depends = ["xbm4b"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "Blocker 4 for BFBC1. Multiplayer > Play Now > Unranked Quick Match loads the first campaign mission SP_01 (then hangs); Ranked / Join are not served; only the [dev] autostart reaches the MP maps. Route the BFBC1 MP start to a local host of the chosen Gold Rush map and mode (XBM34-0's start-route findings, XBM4B)."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-5"
+code = "VR4-BC1-5"
+title = "BFBC1: campaign menu recovery, empty Previous Missions list, SP_03 crash recheck"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+depends = ["xbm6"]
+score = { d = 3, t = 3, h = 4.0 }
+body = "Blocker 5 for BFBC1. After Resume Game's 'couldn't load saved game' dialog the menu ignores all input until a restart; Previous Missions is empty and shows 'undefined' (mapCompletionName / BFBC1's mapCompletion layout, XBM6 / LS3); SP_03 crashed at 0xF2F6D4 during a RenderDoc capture (recheck without RenderDoc first)."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-6"
+code = "VR4-BC1-6"
+title = "BFBC1: MP kit selection shows BFBC2's 4 kits and weapons instead of BFBC1's 5 kits"
+lane = "later"
+repos = ["xenolith", "bfo"]
+category = "bfbc1"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+depends = ["bc1-dice"]
+score = { d = 4, t = 4, h = 8.0 }
+body = "Blocker 6 for BFBC1. The MP gameplay data is BFBC2's: kit selection lists BFBC2's 4 kits and their weapons. Port BFBC1's 5 kits and weapons (with BC1-DICE's content-matched dedup and the BFBC1 port rules)."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bc1-7"
+code = "VR4-BC1-7"
+title = "BFBC1: menu polish (raw keys, Xbox-only items, PC settings pages, Extras > Movies, background)"
+lane = "later"
+repos = ["bfo"]
+category = "menus"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 4, t = 4, h = 6.0 }
+body = "Blocker 7 for BFBC1. Raw keys (NAME_PP2000, NAME_ATM-00, HINT_JOIN_GAME_DESCRIPTION, BUTTON_SEE_GAMERCARD, 'undefined'); Xbox-only items still listed (Review Achievements, Squad Invite, Redeem Code, Claim Veteran Status, the leaderboard spinner, Ranked match) per the console-menu-offline ruling; no PC graphics or keyboard controls pages (CUI rulings); Extras > Movies plays a BFBC2 cinematic and Back returns to the title; black menu background."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bf43-1"
+code = "VR4-BF43-1"
+title = "BF1943: every level crashes 2 s into the load at 0x980480 after the host reports engine mode 2"
+lane = "next"
+repos = ["bfo"]
+category = "bf1943-native"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+depends = ["gm2"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "Blocker 1 for BF1943 (Pacific War). Wake, Guadalcanal, Iwo Jima and Coral Sea all crash at 0x980480 (inside 0x9803F0, a null read) about 2 s into the load, from autostart, Play Now and Play Air Superiority, with or without RenderDoc, right after ParseGameMod returns engine mode 2 (GM2, b78b3da). Likely a per-mode table with no mode-2 entry. First test: the host's detour_parse_game_mod returns mode 1 for BF1943 levels; if Wake passes 0x980480, fill the mode-2 entries properly (GM2 / GM4's era table) rather than keeping mode 1."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bf43-2"
+code = "VR4-BF43-2"
+title = "BF1943: native menu services (XLA quits, Achievements overlay invisible, Leaderboard spins)"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 3, t = 3, h = 4.0 }
+body = "Blocker 2 for BF1943. Xbox Live Arcade quits the game (remove per the console-menu-offline ruling); Achievements opens a trophies overlay that never appears (the offline trophies list, CUI ruling); Leaderboard spins forever (requestFLList unanswered: answer it from the host or hide it)."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-bf43-3"
+code = "VR4-BF43-3"
+title = "BF1943: menu polish (raw keys, stats subtitle, overlaps, trial time, tutorial listed, settings pages)"
+lane = "later"
+repos = ["bfo"]
+category = "menus"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 3, t = 3, h = 4.0 }
+body = "Blocker 3 for BF1943. Raw keys SCOREBOARD_LISTHEADER / MP_NO_FRIENDS_MSG; stats subtitle '5,2,4000'; 'PREFERRED MAPANY' overlap; 'REMAINING TRIAL TIME 166 MINUTES'; Play Tutorial still listed (excluded by the user's ruling); pad-only controls page; no PC graphics settings."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
+
+[[task]]
+id = "vr4-recheck"
+code = "VR4-RECHECK"
+title = "Live recheck: BFBC1 SP_06/07/08 with gameplay input, SP_03 without RenderDoc"
+lane = "next"
+repos = ["bfo"]
+category = "eras"
+tags = ["vr4"]
+raised = "2026-12-03"
+parent = "vr4"
+score = { d = 2, t = 2, h = 1.5 }
+body = "VR4 left these: SP_06, SP_07 and SP_08 got no gameplay input once the run's input was limited to the focused game window (after its keystrokes leaked into the user's windows), and SP_03's crash at 0xF2F6D4 happened during a RenderDoc capture. Rerun both with the focus-checked input."
+source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
