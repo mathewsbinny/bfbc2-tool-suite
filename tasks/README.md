@@ -1,17 +1,9 @@
 # The task registry
 
-> **Status 2026-12-03:** `tasks/build.py`, `spec/trace.py`, `run_tests.py` and `rust/python_status.py` were
-> deleted with the rest of the suite's Python in PX2-PX7 (2026-12-01) and have no Rust replacement yet (task
-> TOOLS-RS1). Until it lands: the registry, `ROADMAP.md`'s generated section, `tasks/board.json` and
-> battlefield-opfor's `docs/tasks/TASKS.md` are kept in step by hand; spec rule ids and citations are not
-> machine-checked; the checks before a push are CI's (`.github/workflows/checks.yml`: `cargo fmt --check`,
-> `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`). The commands below describe the
-> retired tools.
-
 `tasks/registry.toml` is the one source of truth for every task of the project: the suite's rounds, battlefield-opfor's,
 xenolith's, Project OPFOR BFBC2's and the retired BF1943 projects', done or not (round TK0, 2026-11-28, seeded from round
 TR1's whole-history list and the user's 46 review decisions). The trackers people read are generated from it by
-`python tasks\build.py`:
+`bc2tools tasks` (round TOOLS-RS1's port of the retired `tasks/build.py`: the same outputs, byte for byte):
 
 | Generated | What |
 |---|---|
@@ -25,17 +17,21 @@ the registry's `lane`.
 ## Commands
 
 ```
-python tasks\build.py                     write the generated files
-python tasks\build.py --check             the quick tier's tasks-registry entry: the registry valid, the files current
-python tasks\build.py --fmt               the registry in its canonical form again, after a hand edit
-python tasks\build.py show <code>         one task with its scope, decisions and links (a code, alias or old code)
-python tasks\build.py merge <code>        at a round's merge: done, its CHANGELOG fragment, its version (RELEASING.md)
-python tasks\build.py cut [--version V]   CHANGELOG's Unreleased released as a version (RELEASING.md)
-python tasks\build.py next [--top N]     the launchable rounds in priority order (default 5), with est_h and why
-python tasks\build.py stale [--minutes M]  running rounds quiet for more than M minutes (default 45), orphaned slots and acquires
-python tasks\build.py budget             est_h against actual_h per round and per priority group, with totals
-python tasks\build.py merge <code> --actual-h X --tokens N   the merge also records the hours and tokens
+bc2tools tasks                     write the generated files
+bc2tools tasks --check             the registry valid, the files current (CI; the quick tier's tasks-registry entry)
+bc2tools tasks --fmt               the registry in its canonical form again, after a hand edit
+bc2tools tasks show <code>         one task with its scope, decisions and links (a code, alias or old code)
+bc2tools tasks merge <code>        at a round's merge: done, its CHANGELOG fragment, its version (RELEASING.md)
+bc2tools tasks cut [--version V]   CHANGELOG's Unreleased released as a version (RELEASING.md)
+bc2tools tasks next [--top N]      the launchable rounds in priority order (default 5), with est_h and why
+bc2tools tasks stale [--minutes M] running rounds quiet for more than M minutes (default 45), orphaned slots and acquires
+bc2tools tasks budget              est_h against actual_h per round and per priority group, with totals
+bc2tools tasks merge <code> --actual-h X --tokens N   the merge also records the hours and tokens
 ```
+
+Every command takes `--bfo <path>` (battlefield-opfor's checkout; default `BFBC2_BFO_ROOT`, else the one beside the
+suite), `--date YYYY-MM-DD` (merge, cut) and `--suite <path>` (default: the checkout holding the current folder). The
+code is `rust/bc2-devtools/src/tasks/`; its unit tests run on a synthetic registry (`cargo test -p bc2-devtools`).
 
 ## The agent harness (round HARN1)
 
@@ -67,7 +63,7 @@ comments, because the canonical form drops them: put the words in a field.
 | `code` | the round code people use. It can be renamed (the old code goes in `renamed_from` or `aliases`) |
 | `title` | one line |
 | `lane` | `run` (in progress), `merge` (ready to merge), `next`, `bfo` (queued for battlefield-opfor's phase), `later`, `hold`, `done`, `dropped` |
-| `repos` | `suite`, `bfo`, `OPFOR`, `xenolith`, `bf1943`, `private`, `all` |
+| `repos` | `suite`, `bfo`, `OPFOR`, `xenolith`, `bf1943`, `private`, `all`, `causeway` (the causeway repository, since 2026-12-03) |
 | `category` | one of the `[[category]]` ids at the top of the file |
 | `tags` | free words, used for filtering |
 | `raised`, `started`, `done` | dates, `YYYY-MM-DD`. A done task has `done` |
@@ -103,26 +99,25 @@ The check fails on:
 - a BENCHMARKS section or CHANGELOG version that does not exist;
 - a `kb` page missing in the battlefield-opfor checkout;
 - a CHANGELOG fragment left behind by a task that is already done;
-- a `python_status.json` retiring round that is no task code;
 - a stale generated file.
 
 ## How a round uses it
 
 1. **Starting:** set its task to `run`, with `owner` and `started` (a new task: add its block, then `--fmt`). Run
-   `python tasks\build.py` and commit the registry with the regenerated files.
+   `bc2tools tasks` and commit the registry with the regenerated files.
 2. **User-visible changes:** write them in `tasks/changes/<id>.md`, Keep a Changelog style: an optional lead
    paragraph, then `### Added` / `### Changed` / `### Fixed` / `### Removed` lists. Do not edit `CHANGELOG.md` or
    `VERSION` on the branch: the version is assigned at the merge (`RELEASING.md`).
 3. **Evidence:** append the round's section at the end of `rust/BENCHMARKS.md` and name it in the task's
    `benchmarks`.
-4. **Ready:** lane `merge`. **At the merge:** `python tasks\build.py merge <code>` (`RELEASING.md`).
+4. **Ready:** lane `merge`. **At the merge:** `bc2tools tasks merge <code>` (`RELEASING.md`).
 
 ## Merge conflicts
 
 The registry is one block per task, sorted by id, so two rounds that change their own tasks, or add tasks with
 different ids, merge cleanly. A conflict inside one block is a real disagreement: settle it by hand. The generated
 files (the ROADMAP's generated part, `board.json`, battlefield-opfor's `TASKS.md`) are never merged by hand. On a
-conflict, take either side, run `python tasks\build.py` on the merged registry and commit the result. `--check` proves
+conflict, take either side, run `bc2tools tasks` on the merged registry and commit the result. `--check` proves
 it is right. CHANGELOG fragments are one file per task and never conflict.
 
 ## Renamed codes

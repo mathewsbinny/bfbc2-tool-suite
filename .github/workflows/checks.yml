@@ -1,6 +1,7 @@
 # The suite's checks on every push (any branch) and pull request, on Windows:
 # cargo fmt, clippy with warnings as errors (workspace + each bc2-cli tool group alone),
-# the workspace's cargo tests, and a release build of bfbc2.exe.
+# the workspace's cargo tests, a release build of bfbc2.exe, and (round TOOLS-RS1) the task registry's
+# and the specification's checks (bc2tools tasks --check, bc2tools spec --check).
 #
 # native.yml (pushes to main) builds and publishes the prebuilt bfbc2.exe; this workflow publishes nothing.
 # Cargo's build folder is rust\target here (CARGO_TARGET_DIR=target, relative to rust\), cached by
@@ -83,6 +84,18 @@ jobs:
           cargo build --release -p bc2-cli
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./target/release/bfbc2.exe --version
+
+      - name: The task registry and its generated trackers (bc2tools tasks --check)
+        # round TOOLS-RS1: the registry valid, ROADMAP.md's generated part and tasks/board.json current;
+        # battlefield-opfor's TASKS.md is not in this checkout, so it is not checked here
+        run: ./target/release/bc2tools.exe tasks --check
+
+      - name: The specification's rule index and citations (bc2tools spec --check)
+        # round TOOLS-RS1; private: citations are skipped here (the private repository is never on CI).
+        # Not yet a gate: the spec still cites about 1,400 files deleted with the suite's Python (PX2-PX7),
+        # task SPEC-CITES1; remove continue-on-error when that task lands.
+        continue-on-error: true
+        run: ./target/release/bc2tools.exe spec --check
 
   mit-only:
     # round XM2: the binaries without the xma feature are MIT only (README.md, "Licence")

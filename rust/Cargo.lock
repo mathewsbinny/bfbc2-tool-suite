@@ -412,6 +412,7 @@ name = "bc2-cli"
 version = "0.1.0"
 dependencies = [
  "bc2-convert",
+ "bc2-devtools",
  "bc2-formats",
  "bc2-gamefs",
  "bc2-harness",
@@ -453,6 +454,17 @@ dependencies = [
  "serde_json",
  "sha1_smol",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "bc2-devtools"
+version = "0.1.0"
+dependencies = [
+ "bc2-pyrt",
+ "regex",
+ "serde_json",
+ "toml",
+ "unicode-general-category",
 ]
 
 [[package]]

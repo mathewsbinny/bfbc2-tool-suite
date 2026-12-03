@@ -49,6 +49,8 @@ bc2-stockmp = { workspace = true, optional = true }
 bc2-render = { workspace = true, optional = true }
 # round O3: dbxcatalogue's cache signature (SHA-1, as hashlib)
 sha1_smol.workspace = true
+# round TOOLS-RS1: the suite's own development tools (`bc2tools tasks`, `spec`, `test`)
+bc2-devtools.workspace = true
 
 # the tool groups (rounds O2, O3; all on by default; a group alone builds with --no-default-features --features <group>)
 [features]

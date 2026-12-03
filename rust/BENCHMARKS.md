@@ -7509,3 +7509,33 @@ SHDB-LAY-3 (DICE's stream-0 stride rule) holds on every one of DICE's sampled pa
 real compare: DICE's PC `RepairPlatform_Mesh` LOD 0 against the Onslaught Xbox 360 source (`work\xbox_dlc\o2`):
 P1-CMP-PARTS / INDEX / SET pass (5 parts, the big-endian mesh set read); `mp02_cliffFace_N` (DICE PC 2048 x 2048, 12
 mips) against its Xbox source (1024 x 1024, 11 mips): the pixels at 1024 x 1024 R 35.8 / G 32.9 / B 38.2 dB (warn).
+
+## TOOLS-RS1: bc2tools tasks / spec / test against the retired Python, byte for byte (2026-12-03)
+
+The retired `tasks/build.py` and `spec/trace.py` (from `5a28d634^`) were run in a scratch copy of the suite at
+`616c1073` (outside every repository, never committed; `spec/trace.py`'s `EXTERNAL` path moved to
+`rust/bc2-levelwrite/data/l1_rules.json`, where the L1 index lives now), `bc2tools` in a second copy, each with its own
+copy of battlefield-opfor's `docs/`. The Python's command names in its outputs were rewritten to the new ones before
+comparing (`python tasks\build.py` -> `bc2tools tasks`, `spec/trace.py --emit` -> `bc2tools spec --emit`, the
+generator name in `board.json`, the shards' `about` text), since the outputs now name the new commands.
+
+| Output | Result |
+|---|---|
+| `tasks --check` (before and after generating), `--fmt`'s message, the generator's run, `show` (VR4, an unknown code), `next --top 50`, `budget`, `merge TOOLS-RS1 --actual-h 5.5 --tokens 1234`, `cut` | identical |
+| `tasks/registry.toml` after `--fmt`, after `merge`, after `cut` (11,970 lines) | identical, but for two task bodies whose prose the rename rewrote |
+| `ROADMAP.md`, `tasks/board.json`, battlefield-opfor's `TASKS.md` after generating, after `cut`; `CHANGELOG.md` after `merge` and `cut`; `VERSION` | identical, but for the lines naming the commands (and the same two bodies) |
+| `stale` | identical, but for the live `buildslot.ps1` processes of other rounds between the two runs |
+| `spec --check` (1,472 problems), `--lint`, `--coverage`, `--json`, `--lint <file>`, `--emit`'s refusal | identical (two extra lines on the Rust side: the scratch Python copy held `core/bfbc2core/paths.py`, which a rule cites) |
+| the 95 shards of `spec/rules/` | each one exactly what `bc2tools spec --emit` writes, `about` text aside |
+
+Unit tests (`cargo test -p bc2-devtools`, 13): the retired `tests/test_tasks_harness.py`'s checks (next's order, slots
+held and stale, stale worktrees, orphaned slots and acquires, budget sums and ratio, merge's fields) on a synthetic
+registry and git worktrees; the canonical form, the checks, merge with a fragment, cut, the generated files and the
+command line; the spec index on a synthetic suite (emit, check, coverage, stale and leftover shards, lint problems);
+the test runner's schedule, options and the goldens hook.
+
+Not ported: `python_status.json`'s check (the file went with PX2-PX7). `bc2tools test` keeps the 9 entries of
+`run_tests.py` that still exist (cargo fmt / clippy / build / quick, the registry and spec checks, the game tests, the
+corpus tests) plus a `goldens` / `goldens:game` hook for round GOLD1; `--list` names the 248 retired entries.
+`spec --check` on today's spec: 1,471 problems, nearly all citations of the deleted Python (task SPEC-CITES1); CI runs
+it without failing on it until then.

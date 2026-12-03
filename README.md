@@ -769,115 +769,46 @@ input; they are small next to the path data caches capped above.
 ## Tests
 
 ```
-(retired 2026-12-01, task TOOLS-RS1: run `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings` and
-`cargo test --workspace` in `rust\` instead; game-tier tests run when a game copy is found)
-python run_tests.py quick      before every commit: no whole levels (see "The Rust tiers" below)
-python run_tests.py game       before every push: uses Project OPFOR BFBC2's game copy, the whole-level Rust tests too
-python run_tests.py full       after changing a format reader: every unpacked file and NavKit's regression on all 15 levels, about 5 hours with -j 2
-python run_tests.py --list     what each tier runs;   --only <name> runs the tests whose name contains it
-python run_tests.py game -j 8  tests side by side, 8 at a time (the default: half the CPU threads, at most 8)
-python run_tests.py game -j 1  one after another in the listed order, as before 2026-11-17
-python run_tests.py game --plan   the schedule and expected wall-clock, from the last run's durations; runs nothing
-python run_tests.py quick --no-game   only the entries that need nothing but the checkout (no game copy, OPFOR,
-                                      BF1943 / Xbox copies or graphics card); the others are named with the reason
-python run_tests.py quick --no-game --ci-steps   as CI runs it: also leaves out cargo, ruff and mypy (CI's own steps)
-python run_tests.py game --timeout 3600   end (and fail) any test still running after an hour (default: 4 x its
-                                      kept duration, at least 30 min / 3 h / 8 h by tier)
+bc2tools test quick        before every commit: fmt, clippy -D warnings, the workspace's tests built and run, the
+                           task registry's and the specification's checks (no game data)
+bc2tools test game         before every push: + the game copy (battlefield-opfor): the #[ignore = "game tier: ..."]
+                           tests (whole levels: the editor, levelwrite, the renderer) and the DBX / FBRB corpus tests
+bc2tools test full         the game tier (its other entries were Python tests, deleted 2026-12-01)
+bc2tools test game --list  what a tier runs, what it skips and why, and run_tests.py's retired entries
+bc2tools test game -j 4    entries side by side (default half the CPU threads, at most 8); the cargo entries one at
+                           a time in their listed order, since they share the build folder
+bc2tools test game --plan  the schedule and expected wall-clock from the kept durations; runs nothing
+bc2tools test quick --no-game   only what needs nothing but the checkout (CI's checks, on a PC)
+bc2tools test --only spec  the entries whose id or name contains "spec"
 ```
 
-**CI.** `.github/workflows/checks.yml` runs on every push and pull request (Windows): the module's build, cargo fmt,
-clippy `-D warnings`, the workspace's cargo tests, ruff, mypy and `quick --no-game --ci-steps`. Merge a branch into
-`main` once its checks are green (`RELEASING.md`). The game tier still runs only where the game copy is.
+`bc2tools test` (round TOOLS-RS1, `rust/bc2-devtools/src/testrun.rs`) replaces `run_tests.py`, deleted with the rest
+of the suite's Python in PX2-PX7 (2026-12-01). Its entries are what still exists: the cargo checks
+(`rust-fmt`, `rust-clippy`, `rust-build`, `rust-quick`), `tasks-registry` (`bc2tools tasks --check`), `spec-trace`
+(`bc2tools spec --check`), the game tier's `rust-game` (`cargo test --workspace -- --ignored`, the corpus tests
+left to their own entry) and `rust-dbx-corpus` (`cargo test --release -p bc2-formats --test corpus --test
+fbrb_corpus -- --ignored`), and `goldens` / `goldens:game`: the retired Python tests' recorded answers in
+`tests/goldens/` replayed by round GOLD1's crate (`cargo test -p <it>`, its `--ignored` game-copy replays in the game
+tier), listed as skipped until that crate is in `rust/`. The 248 other entries of `run_tests.py` ran Python tests
+that no longer exist; `--list` names them. The game tier's game copy is battlefield-opfor, found as
+`bc2_gamefs::game::find_opfor` finds it (`BFO_ROOT`, else beside the suite); the cargo entries get it as `BFO_ROOT`.
 
-**Side by side.** Tests run several at a time (`-j N`). Each test declares what it needs in `run_tests.py`'s `NEEDS`
-table: the CPU threads it keeps busy (`cpu`: 1, its process pool's size, or `'all'` for Rust batch work and cargo),
-an estimate of its peak memory in GB (`mem`), and the shared things it reads or writes (`res`, `'r'` or `'w'`):
-OPFOR's `work\navkit\regress` (the regression test rewrites it; the apply, links and harness tests
-read it), every `pathdata.hpd` under `work\` (hpdtool reads them, the vehicle test rewrites one), the navigation
-data cache, `work\navkit\sp_004_b`, the suite's `build\` folder (shaderview.exe, renderqa's pickles), a window on
-the desktop and the checkout's cargo build folder with `bin\` (`cargo`; `rust-targets\<checkout>`
-since round D1). A writer never runs beside a reader or another writer of the same
-thing, and tests that share a thing keep their listed order, so each sees it as a one-at-a-time run did. The build
-step (the Rust core) runs first, alone, before any test, since nearly every test loads
-what they build. The runner starts a test while a slot, the CPU threads (`--cpus`, default all) and the memory
-(`--mem`, default three quarters of the PC's) it declares are free; the longest chains go first, and a test held
-back for room keeps its place (shorter tests fill in only while they end in time). A test missing from `NEEDS` runs
-alone, and the runner names it, so a new test is safe before it is declared. A level's terrain unpack and the
-`work\tools_out` caches (meshview index, dbx catalogue) are built under a lock between processes, so tests and tools
-side by side never build them twice or remove each other's files.
+The output is one line per entry as it finishes (`ok` / `FAIL` / `skip`, its time and its last line), the failures'
+last 25 lines at the end, the total and exit code 1 if any failed. An entry whose last line starts with "skipped" ran
+nothing (no game copy, no graphics adapter) and counts as skipped. Each passed entry's duration is kept in
+`%LOCALAPPDATA%\bfbc2-tool-suite\bc2tools_test_times.json` for `--plan`.
 
-The output is the same in both modes: one line per test as it finishes, the failures' output at the end (in list
-order), the total and exit code 1 if any failed. Every run keeps each passed test's duration and peak memory (all
-its processes, measured with a Windows job object) in `%LOCALAPPDATA%\bfbc2-tool-suite\test_times.json`; the next
-run starts the longest first, and `--plan` uses them (`--times <log or json>` for others; `tests\test_durations.json`
-seeds a PC that has none). Both files, `NEEDS` and the CI skips are keyed by each entry's stable id (the first field
-of `run_tests.tests()`, shown by `--list`), not its display name, so a test can be renamed without losing them.
-`tests/test_runner_parallel.py` (quick) checks the scheduler itself. Each test's
-processes are in a job object that ends them when the runner ends, however it ends (Ctrl+C, a crash, killed), and
-the run's result lines and total go to the day log (`%LOCALAPPDATA%\bfbc2-tool-suite\logs\run-tests-<date>.log`).
+**CI.** `.github/workflows/checks.yml` runs on every push and pull request (Windows): cargo fmt, clippy `-D warnings`
+(the workspace and each bc2-cli tool group alone), the workspace's cargo tests, a release build of `bfbc2.exe`,
+`bc2tools tasks --check` and `bc2tools spec --check` (the latter not yet a gate: task SPEC-CITES1). Merge a branch into `main` once its checks are green
+(`RELEASING.md`). The game tier runs only where the game copy is.
 
-**The Rust tiers** (round TS1). The Rust core's checks are four quick entries: the test build (`cargo test
---no-run` and the doc tests), then the quick tests beside clippy, fmt and the Python entries. A whole-level editor,
-levelwrite or renderer test (whole levels prepared, opened, exported or drawn) is marked `#[ignore = "game tier:
-<why>"]` and runs in the game tier's entry `Rust core: the game tests`; the quick tier keeps the synthetic tests and
-one real level per crate (MP_005's game view and project, levelwrite's edits on three levels, the renderer's MP_005
-world). A test ignored for any other reason fails the quick run: none runs in no tier (`python tests\test_rust.py
-list` names every test and its tier). A crate whose fingerprint (its files, those of the workspace crates it uses,
-the workspace's manifests and lock) is unchanged since its last green clippy or quick run on this PC is left out of
-them, and said so (`%LOCALAPPDATA%\bfbc2-tool-suite\rust_green.json`); never on CI, in the full tier or with
-`tests\test_rust.py ... --no-skip`. Every Rust test's own time is kept in `rust_test_times.json` beside
-`test_times.json`, and each run prints its slowest.
+**The Rust tiers** (round TS1). A whole-level editor, levelwrite or renderer test (whole levels prepared, opened,
+exported or drawn) is marked `#[ignore = "game tier: <why>"]` and runs in the game tier's `rust-game`; the quick tier
+keeps the synthetic tests and one real level per crate. The two corpus tests of `bc2-formats` (every unpacked `.dbx`
+against DbxEdit's fingerprints, every bundle extracted) are ignored for the same reason and run in release in
+`rust-dbx-corpus`.
 
-The quick tier has 134 entries, the game tier those and 103 more, the full tier 5 more again (242; `--list`,
-2026-11-21; round RT1 ran the full tier, then 232 entries, in 5 h with `-j 2`: 232 of 232 passed). It includes the Rust core's checks (skipped without Rust), ruff and mypy over every folder (`tests/test_lint.py`,
-`tests/test_types.py`; settings in `pyproject.toml`), the path finder on a stand-in tree, the converter units, the
-dbxport rules and the emitter atlas. A test that needs game data the machine lacks is skipped and says so. The table
-lists a selection; `--list` gives every test.
-
-| Test | Tier | Checks |
-|---|---|---|
-| `tests/test_rust.py` | quick, game | the Rust core: `fmt` (`cargo fmt --check`), `clippy` (warnings as errors), `build` (the test binaries and the doc tests), `run` (every crate's unit, property and integration tests but the whole-level ones), `run --game` (the whole-level ones, game tier); with `--corpus` (game) every unpacked `.dbx` read in Rust and its XML against DbxEdit's 31,404 fingerprints, and every bundle of the game copy extracted; skipped without Rust |
-| `tests/test_rust_skip.py` | quick | test_rust.py's rules on a stand-in workspace: a crate's fingerprint follows its own files, its dependencies' and dev-dependencies', included files, the lock and the build flags, and no other crate; green records from three processes at once lose none; never left out on CI or with `--no-skip`; which "skipped" lines count |
-| `core/tests/test_dbx_native.py` | quick, game | the DBX reader (Rust; its Python retired 2026-11-18, round F1a) against the answers recorded from the Python (`dbx_golden.json`, `dbx_golden_corpus_*.json`): the same XML, trees and refusals on 10 built files and 4,754 damaged and random ones, and 200 corpus files (quick) or every corpus file (game: 48,120 distinct, levels, NavKit's common data and the WW2 work; each file's XML, tree, and the writer's bytes as read and after seeded edits; a file changed since is counted, not compared); the batch functions; XML against DbxEdit's fingerprints; needs the module |
-| `core/tests/test_dbx_write_native.py` | quick, game | the DBX writer (Rust; its Python retired in round F1a) against the bytes recorded from the Python writer: a built partition, 41 edge trees (5 deliberately otherwise: `DELIBERATE`), 2,000 random trees, 200 work\ww2 files written back and edited (quick) or every corpus file (game); DbxEdit's roundtrip of the written files |
-| `bfbc2-console-convert/tests/test_texture_native.py` | quick, game | the texture converter (Rust; its Python retired 2026-11-17) against the results recorded from the Python (`texture_golden.json`): 1,362 seeded built and damaged textures (every format, 2D and cube, packed tails, every mip count; the output's SHA-1 or the refusal's message), the batch function (quick); every XenonTexture of BF1943's source and OPFOR's Onslaught builds, input and output SHA-1 (game); needs the module; `--record` rewrites the recording |
-| `bfbc2-auto-navkit/tests/test_navbuild_native.py` | quick, game | NavKit's generator (Rust; its Python retired 2026-11-17 and 2026-11-18) against the answers recorded from the Python (`navbuild_golden.json`): every grid walk on 40 seeded random multi-layer levels (float32 and float64 gradients, stairs, terrain, D sides, every link rule), `walkable`, `islands_of`, `matched_flags`, arrays of other types cast; E2a's, E3c's and E3h's 826 recorded answers (the rules, `build_areas`, the tracing, sector graphs, roof islands, cover nodes, Gabriel, whole stages, unseeds, `navdiff.area_cells`); `navsample.load`'s records against its Python reader (quick); sp_009 and sp_004_b built, the path data's SHA-1 as recorded with the build clock fixed, the inputs' SHA-1 checked first (game; `--levels` for others: sp_008_b and ons_mp_004 are recorded too); needs the module; `--record` rewrites the recording |
-| `bfbc2-auto-navkit/tests/test_navtools_native.py` | quick, game | Round E4e's NavKit tools in the Rust core against their Python (kept as reference and fallback, `navnative`): `navvehicle.obstacle_distance` on 24 random multi-layer runs, `navdomains`' searches on 30 random graphs, `levelobjects.scan` on a built folder tree, `navdiff.diff` / `navdf.compare_sectors` / `ordercheck.PathData`'s route groups and `on_area` on 40 random file pairs, `navsample_offline.terrain_blocks` on 24 random height fields (quick); the tools on the game copy against `navtools_golden.json`, recorded from the Python before the port: ONS_MP_002's vehicle measures and path data, ONS_MP_004's boat mesh, domains world and 40 plans, navparity's rows for sp_009 and sp_004_b, sp_009's offline samples (game; the inputs' SHA-1 checked first; `--record` rewrites the recording) |
-| `tests/test_native_required.py` | quick | on a copy of the suite: with no module and with a stale one, texture conversion, NavKit's builds, the conversions and the core formats (DBX, bundles, terrain, water, collision) stop at once with `NativeMissing` saying how to get it (a stale module warns once, from a reader with a Python twin); the matching module runs them under `BFBC2_PURE_PYTHON=1`; the source fingerprint ignores line endings and follows every source and crate |
-| `core/tests/test_fbrb_native.py` | quick, game | the FBRB reader (Rust; its Python retired 2026-11-18, round F1a) against the answers recorded from the Python (`fbrb_golden.json`): the same entries, bytes and refusals on 19 built and hand-made bundles (gzip header fields, members, junk), 1,742 damaged and 600 random ones, the messages and `read_many`, 8 game bundles (quick) or every bundle of the game copy and `work\ww2` (game: 1,123 bundles, 833,461 entries, 28.6 GB; a bundle changed since is counted, not compared); FbrbTool's unpack against the reader |
-| `core/tests/test_geometry_native.py` | quick, game | the terrain, water and Havok readers and the collision index (Rust; their Python retired in round F1a) against the answers recorded from the Python (`geometry_golden.json`): 1,808 built and damaged height fields, water files and packfiles, the index of built folders (the mesh-alias cache off, cold and warm), 960 damaged copies of MP_005's packfiles (quick); every height field, water file and packfile of the game copy (186 bundles) and the collision index of every prepared level (game) |
-| `core/tests/test_scene_native.py` | game | `level.load` (the Rust scene; the Python loader retired in round F1a) against the Levels recorded from the Python loader (`scene_golden.json`): SP_01, MP_005, MP_009GR and ONS_MP_004 with and without geometry, piece by piece |
-| `bfbc2-culltree/tests/test_culltree_native.py` | quick, game | `culltreelib.py`'s element reader (Rust; its Python retired in round F1a) against the answers recorded from the Python (`culltree_golden.json`): 2,146 built, damaged and random files (a stream cut inside an element: `CullTreeError` where the Python raised `IndexError`; a varint past 64 bits, which the Python read as a big integer: `CullTreeError`), add on a built level, the folder listing against glob (quick); every cull tree and level partition of the game copy and work, and console_cull's add run on Onslaught MP_005 against the recorded Python run (game) |
-| `tests/test_runner_parallel.py` | quick | the test runner side by side: stand-in tests run through `run_tests.main` with `-j 4` and `-j 1` - a writer of a shared thing never overlaps its readers and they keep their listed order, an undeclared or all-core test runs beside nothing, a failure gives exit code 1 and its own output, one result line per test with its own summary; the scheduler's reservation for a held-back heavy test; the log reader; `atomicio.locked` across three processes |
-| `tests/test_repo.py` | quick | no game files or large files in the history, no co-author lines, no build output tracked, READMEs, LICENSE, every Python file compiles, every Rust test file a module of its binary, every `test_*.py` in a tier (or allowed out with its reason), no new runner entry named by a round code |
-| `tests/test_review_fixes.py` | quick | three defects from a code review (2026-10-26): NavKit's apply builds with the normal build's inputs (detailed zones, ladders); the stock-MP installer reinstalls a rebuilt file and keeps the original as its backup; the navigation cache key follows the terrain's content |
-| `tests/test_review_fixes2.py` | quick | defects from the follow-up review (2026-10-27): the harness records a missing path-data file per file key, refuses to overwrite its reference through a casing alias; NavKit's restore after a second install on a map without an original; the stock-MP installer's markers found case-insensitively; FbrbTool refuses an older manifest whose size2 differs |
-| `bfbc2-culltree/tests/test_culltree.py` | quick | cull trees and levels built in the test: the DBX codec, sphere keys, the tree layout and checks, verify, adding places for slot-0 objects (leaves, spheres, ancestors, spare nodes), the command line |
-| `bfbc2-shader-tools/tests/test_shaderdb.py` | quick, game | built Dx9 and Dx10/11 databases round trip and pass the checks; merges (needed meshes only, first donor wins, records shared, programs re-sorted, every entry drawing as in its source, Dx kinds and the program limit); with the game: mp_008cq's and ons_mp_008's databases |
-| `bfbc2-menu-tools/tests/test_aptgraft.py` | quick, game | a movie built through the model written, read back, round-tripped packed and in the other byte order; a sprite grafted between byte orders; dead data kept; the command line; with the game: every SwfMovie round trips, the Onslaught timer grafted into a copy of the original HUD (no finding, no new extern reads) |
-| `bfbc2-menu-tools/tests/test_apt_e3n.py` | quick, game | round E3n against its references: apt.py's decoder in Rust and in Python (constants, dump, records, the batch) and aptgraft's writer / parser against `REFERENCE` - built movies, 600 damaged copies, 3,000 pushed floats, grafts, crosshair-add; with the game: every movie of the game copy, the pristine menus and the Xbox HUD copies both ways, and aptrefs xref, aptcheck and bc2loc dump with either decoder |
-| `bfbc2-menu-tools/tests/test_apt_e4c.py` | quick, game | round E4c: aptgraft's Rust model against its Python model (every write of the unchanged model, roundtrip --pack, grafts, label / mode aliases, mode cases, crosshair-add; the same bytes or the same exception), the native objects' rules (shells, edits before a read, new and shared nodes, values only Python takes), aptcheck's and aptrefs' Rust scans against Code / movie_refs - built movies and 300 damaged copies; with the game: the 133 movies of E3n |
-| `bfbc2-menu-tools/tests/test_bc2loc_write.py` | game | every language written back byte-identical; `set` adds and changes texts, every other entry kept, the table sorted; non-ASCII refused |
-| `bfbc2-console-convert/tests/test_havok.py` | game | class layouts from the exe; every Havok resource the console and PC share converts to the PC file (or differs only where FORMAT.md 1.3 says); every console Havok resource of the Onslaught builds converts |
-| `bfbc2-console-convert/tests/test_texture.py` | game | console textures: every converted format matches its layout size; 180+ textures the console and PC share convert byte-identical or to the same picture; cube maps; unknown formats refused |
-| `bfbc2-mesh-viewer/tests/test_meshview.py` | game | the Garand's first-person mesh read as DICE's parts with textures; an async-bundle weapon and a rigid projectile read; the page (deprecated, kept for OPFOR's WW2 previews) embeds every part; the picture shows the model |
-| `bfbc2-model-tools/tests/test_models.py` | game | every Garand / Type 5 LOD and mesh set written back byte-identical; a part replaced and read back (other parts unchanged); shapes' winding and tangents |
-| `bfbc2-anim-tools/tests/test_granny.py` | game | the soldier skeleton (147 bones, weapon bones); every WW2 rifle animation parsed with every curve format; `shift` on a constant, a quantized and a ramped track: keys where asked, other tracks unchanged, size kept, CRC right |
-| `bfbc2-anim-tools/tests/test_granny_native.py` | quick, game | the Rust Granny reader against `granny.py`'s Python reader, and `to_pc` (Rust; its Python retired 2026-11-18) against the results recorded from the Python (`granny_golden.json`): resources built in both byte orders with every member type, 2,500 damaged copies, the batch functions, a written Granny; with game data every Granny resource of your Xbox `mp_common` / `sp_common`, the game copy and Battlefield 1943's bundles read both ways and converted as recorded; `--record` rewrites the recording's "now" answers |
-| `bfbc2-console-convert/tests/test_audio_native.py` | quick, game | the EA-XAS encoder and decoder (Rust; their NumPy code retired 2026-11-18) against the results recorded from it (`audio_golden.json`): the shift rule, 1,657 seeded encodes, decodes and streams, the refusals (quick); every BF1943 Wave and in-memory BFBC2 Xbox Wave, input and output SHA-1 (game, `--every N`); `--record` rewrites the "now" answers |
-| `bfbc2-bf1943-import/tests/test_ports_native.py` | quick, game | `mesh.convert`'s vertex loop and `havok.convert`'s walk (Rust; their Python retired 2026-11-18) against the results recorded from it (`ports_golden.json`): 400 seeded console meshes, every packed value, 3,600 packfiles; meshport's index against its reference search and effectport's Rust emitter index against the search's rule (quick); every BF1943 mesh and physics port, every Onslaught console mesh and physics file as recorded, the effect ports (game) |
-| `bfbc2-anim-tools/tests/test_granny_port.py` | quick, game | DICE's bone tables read and renumbered (synthetic); with game data: all 2,654 Granny resources of your Xbox `mp_common` / `sp_common` with a PC twin convert to it; 31 BF1943 animations convert to exactly BFBC2's copy |
-| `bfbc2-console-convert/tests/test_mesh_decode.py` | game | mesh parts decoded from your Xbox Valparaiso and the PC copy alike (103 parts); console layout names clean; Battlefield 1943's rifle parts decode in range |
-| `bfbc2-bf1943-import/tests/test_bf1943import.py` | quick, game | output paths kept inside the output folder, every type routed or explained, refused imports write nothing; with BF1943: every animation and skeleton converts and reads back, the Garand bayonet imported and read back, `import.json` merged, the source unchanged; the 3p undeploys' added tracks against DICE's 22 |
-| `core/tests/test_paths.py` | quick | `bfbc2core.paths` on a stand-in tree: OPFOR beside, inside and above the suite, the given folder before `OPFOR_ROOT` before the search, missing game copy and siblings, junctions, importable with only `core` |
-| `tests/test_locators.py` | game | every tool's locator gives the same answers as a reference checkout of `main` |
-| `tests/test_converter_units.py` | quick | havokport's w lanes, the MOPP byte code, L8 textures and flag bit 1, meshport's rename, the texture-coordinate element |
-| `bfbc2-bf1943-import/tests/test_dbxport_rules.py` | quick | the 19 edge cases of the dbxport deep analysis and a test per rule: templates, references, schema, value passes |
-| `bfbc2-bf1943-import/tests/test_dbxport_fair.py` | quick (`--quick`: 7 partitions), game | every partition both games ship ported on a fair pool and checked against DICE's; skipped without game data |
-| `bfbc2-bf1943-import/tests/test_dbxport_ranking.py` | quick, game | the template ranking's index against the full scan: 20,000 random rankings and `Templates.choose`; `--game`: the four WW2 level ports against a third of BFBC2's level partitions, every choice and the bytes (the Rust port against the Python port with the scan) |
-| `bfbc2-bf1943-import/tests/test_dbxport_native.py` | quick, game | the Rust `dbxport.port` against its Python reference on 600 seeded random partitions, pools, catalogues and options (bytes, report lines, records, exceptions); `--game`: every fair port, counterpart port and effect port of the user's copies both ways |
-| `bfbc2-bf1943-import/tests/test_dbxport_tables.py` | quick | dbxport's conversion tables in the Rust port against the Python reference: every entry of every table, then the tables changed in place as Project OPFOR changes them (the planes' gear input), template roles under a change, a changed built-in rule left to Python |
-| `bfbc2-bf1943-import/tests/test_dbxport_opfor.py` | game | Project OPFOR's BF1943 vehicle, weapon and object builds replayed against this checkout, every `dbxport.port` call both ways; outputs to a temporary folder, every write under OPFOR refused; skipped without OPFOR |
-| `bfbc2-shader-tools/tests/test_pcbuild_batch.py` | quick, game | `pcbuild`'s compile cache, `compile_many` and `prefetch` against plain compiles (the disk cache's damaged entries, keys); `--game`: Wake's 815 translated pixel shaders compiled both ways |
-| `bfbc2-bf1943-import/tests/test_emitteratlas.py` | quick | a merged emitter atlas from synthetic atlases, the emitters re-pointed, the proof |
-| `bfbc2-bf1943-import/tests/test_havokport.py` | game | the Kurogane oracle, the re-exported Zero and Corsair, the WW2 physics; model-group w lanes bit-identical on mp_004 / mp_005; MOPP codes complete and rays as brute force |
+The per-test table this section had (the Python tests and what each checked) describes deleted files; it is in the
+history before commit `5a28d634` (PX2-PX7), and the recorded answers of those tests are kept as data in
+`tests/goldens/` (`tests/goldens/README.md`).

@@ -1,0 +1,20 @@
+[package]
+name = "bc2-devtools"
+description = "The suite's own development tools (round TOOLS-RS1): the task registry's generator and checks (bc2tools tasks), the specification's rule index and citation check (bc2tools spec) and the tiered test runner (bc2tools test)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+toml.workspace = true
+unicode-general-category.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+# Python's float repr and format(x, 'g') (the generated pages print hours as the retired tasks/build.py did)
+bc2-pyrt.workspace = true
+
+[lints]
+workspace = true

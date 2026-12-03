@@ -11,7 +11,7 @@ What changed for the suite's users, version by version. The format follows
 - how the work was done: the commit messages.
 
 A round does not edit this file on its branch. Its entries are a fragment, `tasks/changes/<task id>.md`, and
-`python tasks\build.py merge <code>` adds them under **Unreleased** at the merge (`RELEASING.md`). The entries of
+`bc2tools tasks merge <code>` adds them under **Unreleased** at the merge (`RELEASING.md`). The entries of
 versions up to 0.37.0 were written before this rule, and are kept as they were.
 
 **Versions.** The suite uses [Semantic Versioning](https://semver.org/) and is before 1.0, so a version is
@@ -23,7 +23,7 @@ versions up to 0.37.0 were written before this rule, and are kept as they were.
 - **PATCH** goes up for fixes only.
 - **A merge that removes something bumps MINOR at once** (round QW2, audit AU3 AR-9): a command line, a subcommand
   or option, a Python function or module another project imports (Project OPFOR's), a Rust public API, or a file
-  format or folder a tool reads or writes. The merge's `python tasks\build.py merge` writes the new `VERSION` and
+  format or folder a tool reads or writes. The merge's `bc2tools tasks merge` writes the new `VERSION` and
   turns **Unreleased** into that version (`RELEASING.md`, "At the merge: the version is assigned"), so Project
   OPFOR's version pin (`opforcore.paths.SUITE_REQUIRES`, at least one version and below the next minor) sees every
   breaking change. A branch never numbers its own version.
@@ -283,6 +283,18 @@ The asset viewer's Menus & HUD (APT) panel (round AV-P17): any menu or HUD movie
   bad it is (crash, broken, warning, info), what, where and how to fix it, and names the crash sites OPFOR's host
   guards. Compare mode sets two levels' wiring side by side. `bfbc2 levelcheck <level> [--json]` prints the same
   report for Setup's validate step and CI (`spec/transforms/levelcheck.md`).
+
+### Added
+
+- `bc2tools tasks`: the task registry's generator and checks, ported from the retired `tasks/build.py` (`--check`,
+  `--fmt`, `show`, `merge`, `cut`, `next`, `stale`, `budget`; the same generated `ROADMAP.md` part, `tasks/board.json`
+  and battlefield-opfor `docs/tasks/TASKS.md`, byte for byte, the commands they name aside).
+- `bc2tools spec`: the specification's rule index and citation check, ported from the retired `spec/trace.py`
+  (`--check`, `--lint`, `--emit`, `--coverage`, `--json`).
+- `bc2tools test quick | game | full`: the tiered test runner, ported from the retired `run_tests.py` for what still
+  exists (`-j`, `--only`, `--list`, `--plan`, `--no-game`); the game tier finds battlefield-opfor's game copy.
+- CI (`checks.yml`) runs `bc2tools tasks --check` and `bc2tools spec --check` (the latter not yet a gate:
+  SPEC-CITES1).
 
 ## [0.38.0] - 2026-11-28
 

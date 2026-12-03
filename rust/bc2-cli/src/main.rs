@@ -14,6 +14,7 @@
 //! bfbc2 install mapedit plan|apply|revert|status ...
 //!                                             round OR6: the map export's install (mapedit_install.py)
 //! bfbc2 data where|doctor|plan|apply ...    round DA0: the data root, its registry, the doctor and the migration
+//! bfbc2 tasks | spec | test ...             round TOOLS-RS1: the task registry, the spec's index, the tiered tests
 //! bfbc2 aptcheck|aptrefs|bc2loc|exeref|crashreader|hpdtool|hkpack|convert|aimanim ...
 //!                                             round O2: python <the tool's .py> ... (src/pyproc.rs)
 //! bfbc2 caches|stockmp|aptgraft|audio|dbxcatalogue|dbxparity|portparity|meshview|culltree ...
@@ -122,6 +123,8 @@ mod doctor_cli;
 mod gameledger_cli;
 // round DA0: the data architecture's tools (`bfbc2 data where|doctor|plan|apply`)
 mod data_cli;
+// round TOOLS-RS1: the task registry, the specification's index and the tiered tests
+mod devtools_cli;
 // round OR1: the game-copy installer (Project OPFOR's WW2 install)
 mod install_cli;
 mod leveldiff;
@@ -259,6 +262,9 @@ const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      install plan|apply|revert|marks <plan.json> ...   the game-copy installer: Project OPFOR's WW2 install\n  \
      install mapedit plan|apply|revert|status ...   the map export's install\n  \
      data where|doctor|plan|apply ...   the data root: where each data set is, its check, the migration to it\n  \
+     tasks [--check|--fmt|show|merge|cut|next|stale|budget] ...   the task registry and its generated trackers\n  \
+     spec --check|--emit|--lint|--coverage|--json   the specification's rule index and citations\n  \
+     test [quick|game|full] [-j N] [--only <name>] [--list] [--plan] [--no-game]   the suite's tiered tests\n  \
      mods list|status|enable|disable|install|uninstall|verify|restore-original|migrate ...   OPFOR's mod manager\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
@@ -394,6 +400,9 @@ fn main() -> ExitCode {
     }
     if first == "data" {
         return data_cli::main(rest);
+    }
+    if let Some(tool) = devtools_cli::tool(first) {
+        return tool(rest);
     }
     if first == "doctor" {
         return doctor_cli::doctor(rest, VERSION, SOURCE_HASH);

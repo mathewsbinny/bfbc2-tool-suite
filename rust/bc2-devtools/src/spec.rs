@@ -1,0 +1,1114 @@
+//! `bc2tools spec`: the specification's traceability index (the retired `spec/trace.py`, ported in round
+//! TOOLS-RS1). It checks `spec/**/*.md` against `spec/rules/` and the evidence they cite.
+//!
+//! ```text
+//! bc2tools spec --check            every rule ID in the markdown is in the index and the other way round, each
+//!                                  rule's status backed by its evidence, every cited test and code path present,
+//!                                  every index shard exactly what --emit writes
+//! bc2tools spec --lint [FILE ...]  the markdown alone (no index), for the files given or every file
+//! bc2tools spec --emit             writes the index from the markdown (after editing rules)
+//! bc2tools spec --coverage         rules per status and per area, rules without a test, tests that cite no rule
+//! bc2tools spec --json             the --coverage numbers as JSON
+//! ```
+//!
+//! The index is one JSON shard per markdown file that defines rules, at the same path under `spec/rules/`
+//! (`spec/engine/gameplay.md` -> `spec/rules/engine/gameplay.json`): `{"about": ..., "rules": [...]}` with sorted
+//! keys, the rules in the order of their headings; `--check` fails a shard over [`SHARD_LIMIT`].
+//!
+//! A rule is a heading `### <AREA>-<SECTION>-<n>: <title>` (level 3 or 4). Its body holds one status line,
+//! `Status: **verified**` (or implemented, observed, inferred; optionally ` · Variants: ...`), and its evidence as
+//! bracketed items: `[test: path::name]` (a Python `def` / `class` or a Rust `fn` in that file), `[code: path:line]`
+//! (or `path:first-last`), `[data: ...]`, `[exe: ...]`, `[inferred: ...]`, `[doc: path:line]`. Paths are relative to
+//! the suite; `opfor:` names Project OPFOR BFBC2's checkout (beside the suite), `bfo:` battlefield-opfor's
+//! (`BFBC2_BFO_ROOT`, else beside the suite), `private:` the private decompilation repository (`BFBC2_DECOMP_DB`,
+//! else `battlefield-decomp-work/bfbc2-decomp` beside or above the suite), each checked only when that checkout is
+//! there (`private:` citations are counted and skipped without it). A status needs its evidence: verified a test,
+//! implemented a code citation, observed a data or exe item, inferred an inferred item.
+//!
+//! A test cites a rule when the index names it, or when a comment `# spec: ID[, ID ...]` / `// spec: ID[, ...]` sits
+//! on its definition line or the comment lines directly above it; `--check` checks every such comment names a rule.
+//! Every rule ID the prose names must be defined; IDs of the [`EXTERNAL`] areas must be in that area's index.
+
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::fmt::Write as _;
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::sync::LazyLock;
+
+use regex::Regex;
+
+use crate::Outcome;
+use crate::text::{Json, dumps, py_space, read_text, read_text_lossy, rel, splitlines, strip};
+
+/// A shard past 80% of the committed-file limit (1,000,000 bytes) fails `--check`.
+pub const SHARD_LIMIT: usize = 800_000;
+/// The statuses, in order.
+pub const STATUSES: [&str; 4] = ["verified", "implemented", "observed", "inferred"];
+const KINDS: [&str; 6] = ["test", "code", "data", "exe", "inferred", "doc"];
+/// Rule IDs of other indexes the specification may name: area -> the JSON list of `{"id": ...}` that defines them
+/// (L1: the map editor's placement study, IDs such as L1-CQ-001w; moved from bfbc2-map-editor/placement/ when that
+/// folder was retired).
+pub const EXTERNAL: [(&str, &str); 1] = [("L1", "rust/bc2-levelwrite/data/l1_rules.json")];
+const SKIP_DIRS: [&str; 4] = ["target", "__pycache__", ".git", "node_modules"];
+
+fn needs(status: &str) -> &'static [&'static str] {
+    match status {
+        "verified" => &["test"],
+        "implemented" => &["code"],
+        "observed" => &["data", "exe"],
+        _ => &["inferred"],
+    }
+}
+
+const ID: &str = r"[A-Z][A-Z0-9]*-[A-Z][A-Z0-9]*-\d+";
+
+#[allow(clippy::expect_used, reason = "constant patterns")]
+fn re(p: &str) -> Regex {
+    Regex::new(p).expect("pattern")
+}
+
+static HEADING: LazyLock<Regex> = LazyLock::new(|| re(r"^(#{1,6})\s+(.*?)\s*$"));
+static RULE_HEADING: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"^#{{3,4}}\s+({ID}):\s+(.+?)\s*$")));
+static LOOSE_ID: LazyLock<Regex> =
+    LazyLock::new(|| re(&format!(r"^#{{1,6}}\s+(?:({ID})\b|[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\s*:)")));
+static STATUS: LazyLock<Regex> = LazyLock::new(|| re(r"^Status:\s+\*\*(\w+)\*\*(?:\s+·\s+Variants:\s+(.+?))?\s*$"));
+static EVIDENCE: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"\[({}):\s*([^\]]+?)\s*\]", KINDS.join("|"))));
+static CODE_REF: LazyLock<Regex> = LazyLock::new(|| re(r"^(.+?):(\d+)(?:-(\d+))?$"));
+static SPEC_COMMENT: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"(?:#|//)\s*spec:\s*({ID}(?:\s*,\s*{ID})*)")));
+static PY_DEF: LazyLock<Regex> = LazyLock::new(|| re(r"^\s*(?:async\s+)?(?:def|class)\s+(\w+)"));
+static RS_FN: LazyLock<Regex> = LazyLock::new(|| re(r"^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)"));
+static PY_TEST: LazyLock<Regex> = LazyLock::new(|| re(r"^(?:async\s+)?def\s+(test_\w+)"));
+static MENTION: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"\b({ID}[a-z]?)\b")));
+
+/// One rule.
+#[derive(Debug, Clone)]
+pub struct Rule {
+    /// `AREA-SECTION-n`
+    pub id: String,
+    /// its heading's title
+    pub title: String,
+    /// its markdown file, relative to the suite
+    pub file: String,
+    /// its heading's line
+    pub line: usize,
+    /// its status
+    pub status: String,
+    /// its variants (may be empty)
+    pub variants: String,
+    /// its evidence: (kind, ref)
+    pub evidence: Vec<(String, String)>,
+}
+
+impl Rule {
+    /// The rule as its index shard holds it.
+    #[must_use]
+    pub fn index(&self) -> Json {
+        let mut d = vec![
+            ("id".to_owned(), Json::s(&self.id)),
+            ("title".to_owned(), Json::s(&self.title)),
+            ("file".to_owned(), Json::s(&self.file)),
+            ("status".to_owned(), Json::s(&self.status)),
+        ];
+        if !self.variants.is_empty() {
+            d.push(("variants".to_owned(), Json::s(&self.variants)));
+        }
+        let ev = self
+            .evidence
+            .iter()
+            .map(|(k, r)| Json::Obj(vec![("kind".to_owned(), Json::s(k)), ("ref".to_owned(), Json::s(r))]))
+            .collect();
+        d.push(("evidence".to_owned(), Json::Arr(ev)));
+        Json::Obj(d)
+    }
+}
+
+/// One test of the suite and the rules it cites by comment.
+#[derive(Debug, Clone)]
+pub struct Test {
+    /// its file, relative to the suite
+    pub path: String,
+    /// its name
+    pub name: String,
+    /// its definition's line
+    pub line: usize,
+    /// the rule IDs its `spec:` comments name
+    pub cites: Vec<String>,
+}
+
+/// The checkouts and the caches of one run.
+pub struct Spec {
+    /// the suite
+    pub suite: PathBuf,
+    /// Project OPFOR BFBC2 (beside the suite)
+    pub opfor: PathBuf,
+    /// battlefield-opfor
+    pub bfo: PathBuf,
+    /// the private decompilation repository
+    pub private: PathBuf,
+    /// `private:` citations not checked (the repository is not here)
+    pub skipped_private: RefCell<Vec<String>>,
+    lines: RefCell<HashMap<PathBuf, Rc<Vec<String>>>>,
+    external: RefCell<HashMap<String, Option<HashSet<String>>>>,
+}
+
+impl Spec {
+    /// The suite at `suite`, the other checkouts found as the Python found them.
+    #[must_use]
+    pub fn new(suite: &Path) -> Spec {
+        let parent = suite.parent().unwrap_or(suite).to_path_buf();
+        let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
+        let decomp = Path::new("battlefield-decomp-work").join("bfbc2-decomp");
+        let private = env("BFBC2_DECOMP_DB").unwrap_or_else(|| {
+            parent
+                .ancestors()
+                .map(|d| d.join(&decomp))
+                .find(|p| p.is_dir())
+                .unwrap_or_else(|| parent.join(&decomp))
+        });
+        Spec {
+            suite: suite.to_path_buf(),
+            opfor: parent.join("project-opfor-bfbc2"),
+            bfo: env("BFBC2_BFO_ROOT").unwrap_or_else(|| parent.join("battlefield-opfor")),
+            private,
+            skipped_private: RefCell::new(Vec::new()),
+            lines: RefCell::new(HashMap::new()),
+            external: RefCell::new(HashMap::new()),
+        }
+    }
+
+    fn rules_dir(&self) -> PathBuf {
+        self.suite.join("spec").join("rules")
+    }
+
+    fn rel(&self, p: &Path) -> String {
+        rel(p, &self.suite)
+    }
+
+    fn file_lines(&self, p: &Path) -> Rc<Vec<String>> {
+        if let Some(l) = self.lines.borrow().get(p) {
+            return l.clone();
+        }
+        let text = read_text_lossy(p).unwrap_or_default();
+        let l = Rc::new(splitlines(&text).into_iter().map(str::to_owned).collect::<Vec<_>>());
+        self.lines.borrow_mut().insert(p.to_path_buf(), l.clone());
+        l
+    }
+
+    /// Every spec markdown file (os.walk order: a folder's files, then its sorted subfolders).
+    #[must_use]
+    pub fn md_files(&self) -> Vec<PathBuf> {
+        let mut out = Vec::new();
+        walk(
+            &self.suite.join("spec"),
+            &|d| !SKIP_DIRS.contains(&d),
+            &mut |dir, files| {
+                out.extend(files.iter().filter(|f| f.ends_with(".md")).map(|f| dir.join(f)));
+            },
+        );
+        out
+    }
+
+    /// The rules of one markdown file; `problems` gets what is malformed.
+    pub fn parse(&self, path: &Path, problems: &mut Vec<String>) -> Vec<Rule> {
+        let mut rules: Vec<Rule> = Vec::new();
+        let mut cur: Option<usize> = None;
+        let where_ = self.rel(path);
+        let mut in_fence = false;
+        let text = read_text_lossy(path).unwrap_or_default();
+        for (n, line) in splitlines(&text).into_iter().enumerate() {
+            let n = n + 1;
+            if line.trim_start_matches(py_space).starts_with("```") {
+                in_fence = !in_fence;
+                continue;
+            }
+            if in_fence {
+                if let Some(r) = cur.and_then(|i| rules.get_mut(i)) {
+                    add_evidence(r, line);
+                }
+                continue;
+            }
+            if HEADING.is_match(line) {
+                if let Some(m) = RULE_HEADING.captures(line) {
+                    rules.push(Rule {
+                        id: m[1].to_owned(),
+                        title: m[2].to_owned(),
+                        file: where_.clone(),
+                        line: n,
+                        status: String::new(),
+                        variants: String::new(),
+                        evidence: Vec::new(),
+                    });
+                    cur = Some(rules.len() - 1);
+                    continue;
+                }
+                if LOOSE_ID.is_match(line) {
+                    problems.push(format!(
+                        "{where_}:{n}: a rule heading must be level 3 or 4 and read \"<ID>: <title>\""
+                    ));
+                }
+                cur = None;
+                continue;
+            }
+            let Some(r) = cur.and_then(|i| rules.get_mut(i)) else {
+                continue;
+            };
+            if let Some(s) = STATUS.captures(line) {
+                if !r.status.is_empty() {
+                    problems.push(format!("{where_}:{n}: {} has a second status line", r.id));
+                }
+                r.status = s[1].to_owned();
+                r.variants = s.get(2).map_or(String::new(), |m| m.as_str().to_owned());
+                continue;
+            }
+            add_evidence(r, line);
+        }
+        for r in &rules {
+            if r.status.is_empty() {
+                problems.push(format!("{where_}:{}: {} has no \"Status: **...**\" line", r.line, r.id));
+            } else if !STATUSES.contains(&r.status.as_str()) {
+                problems.push(format!(
+                    "{where_}:{}: {}: status \"{}\" is not one of {}",
+                    r.line,
+                    r.id,
+                    r.status,
+                    STATUSES.join(", ")
+                ));
+            } else if !r.evidence.iter().any(|(k, _)| needs(&r.status).contains(&k.as_str())) {
+                problems.push(format!(
+                    "{where_}:{}: {} is {} but cites no {} evidence",
+                    r.line,
+                    r.id,
+                    r.status,
+                    needs(&r.status).join(" or ")
+                ));
+            }
+            if r.evidence.is_empty() {
+                problems.push(format!("{where_}:{}: {} cites no evidence", r.line, r.id));
+            }
+        }
+        rules
+    }
+
+    /// (absolute path, whether its absence is a problem).
+    fn resolve(&self, path: &str) -> (PathBuf, bool) {
+        if let Some(p) = path.strip_prefix("opfor:") {
+            return (self.opfor.join(p), self.opfor.is_dir());
+        }
+        if let Some(p) = path.strip_prefix("bfo:") {
+            return (self.bfo.join(p), self.bfo.is_dir());
+        }
+        if let Some(p) = path.strip_prefix("private:") {
+            return (self.private.join(p), self.private.join("opfor-research").is_dir());
+        }
+        (self.suite.join(path), true)
+    }
+
+    fn defined_names(&self, p: &Path) -> HashSet<String> {
+        let pat: &Regex = if p.to_string_lossy().ends_with(".rs") {
+            &RS_FN
+        } else {
+            &PY_DEF
+        };
+        self.file_lines(p)
+            .iter()
+            .filter_map(|l| pat.captures(l).map(|m| m[1].to_owned()))
+            .collect()
+    }
+
+    fn check_evidence(&self, r: &Rule, problems: &mut Vec<String>) {
+        for (kind, rf) in &r.evidence {
+            if kind == "test" {
+                let (path, name) = rf.split_once("::").unwrap_or((rf.as_str(), ""));
+                let (full, matters) = self.resolve(path);
+                if !full.is_file() {
+                    if matters {
+                        problems.push(format!(
+                            "{}:{}: {}: test file {path} does not exist",
+                            r.file, r.line, r.id
+                        ));
+                    } else if path.starts_with("private:") {
+                        self.skipped_private.borrow_mut().push(format!("{}: {rf}", r.id));
+                    }
+                    continue;
+                }
+                if !name.is_empty() {
+                    let last = name.rsplit("::").next().unwrap_or(name);
+                    if !self.defined_names(&full).contains(last) {
+                        problems.push(format!("{}:{}: {}: {path} defines no {last}", r.file, r.line, r.id));
+                    }
+                }
+            } else if kind == "code" || kind == "doc" {
+                let m = CODE_REF.captures(rf);
+                let path = m.as_ref().map_or(rf.as_str(), |m| m.get(1).map_or("", |g| g.as_str()));
+                let (full, matters) = self.resolve(path);
+                if !full.is_file() {
+                    if matters {
+                        problems.push(format!(
+                            "{}:{}: {}: {kind} file {path} does not exist",
+                            r.file, r.line, r.id
+                        ));
+                    } else if path.starts_with("private:") {
+                        self.skipped_private.borrow_mut().push(format!("{}: {rf}", r.id));
+                    }
+                    continue;
+                }
+                if kind == "code" && m.is_none() {
+                    problems.push(format!(
+                        "{}:{}: {}: code citation \"{rf}\" has no line (path:line)",
+                        r.file, r.line, r.id
+                    ));
+                }
+                if let Some(m) = m {
+                    let num = |i: usize| m.get(i).map(|g| g.as_str().parse::<u64>().unwrap_or(u64::MAX));
+                    let first = num(2).unwrap_or(0);
+                    let end = num(3).unwrap_or(first);
+                    if end > self.file_lines(&full).len() as u64 || first < 1 {
+                        problems.push(format!("{}:{}: {}: {path} has no line {end}", r.file, r.line, r.id));
+                    }
+                }
+            }
+        }
+    }
+
+    /// Every spec file's rules: duplicates, evidence and the prose's mentions checked.
+    pub fn collect_all(&self, problems: &mut Vec<String>) -> Vec<Rule> {
+        let files = self.md_files();
+        self.collect(problems, &files, true)
+    }
+
+    /// The given files' rules (no mention check: `--lint FILE ...`).
+    pub fn collect_files(&self, problems: &mut Vec<String>, files: &[PathBuf]) -> Vec<Rule> {
+        self.collect(problems, files, false)
+    }
+
+    fn collect(&self, problems: &mut Vec<String>, files: &[PathBuf], mentions: bool) -> Vec<Rule> {
+        let mut rules: Vec<Rule> = Vec::new();
+        for p in files {
+            rules.extend(self.parse(p, problems));
+        }
+        // the last definition wins (a third copy names the second), as the Python's dict did
+        let mut seen: HashMap<String, usize> = HashMap::new();
+        for (i, r) in rules.iter().enumerate() {
+            if let Some(prev) = seen.get(&r.id).and_then(|j| rules.get(*j)) {
+                problems.push(format!(
+                    "{}:{}: {} is already defined at {}:{}",
+                    r.file, r.line, r.id, prev.file, prev.line
+                ));
+            }
+            seen.insert(r.id.clone(), i);
+            self.check_evidence(r, problems);
+        }
+        if mentions {
+            let ids: HashSet<&str> = seen.keys().map(String::as_str).collect();
+            self.check_mentions(&ids, problems);
+        }
+        rules
+    }
+
+    fn external_ids(&self, area: &str) -> Option<HashSet<String>> {
+        if let Some(v) = self.external.borrow().get(area) {
+            return v.clone();
+        }
+        let file = EXTERNAL.iter().find(|(a, _)| *a == area).map(|(_, f)| *f)?;
+        let v = read_text(&self.suite.join(file))
+            .ok()
+            .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
+            .and_then(|j| {
+                j.as_array().map(|a| {
+                    a.iter()
+                        .filter_map(|d| d.get("id"))
+                        .map(|x| x.as_str().map_or_else(|| x.to_string(), str::to_owned))
+                        .collect()
+                })
+            });
+        self.external.borrow_mut().insert(area.to_owned(), v.clone());
+        v
+    }
+
+    fn check_mentions(&self, ids: &HashSet<&str>, problems: &mut Vec<String>) {
+        for p in self.md_files() {
+            let mut in_fence = false;
+            let lines = self.file_lines(&p);
+            for (n, line) in lines.iter().enumerate() {
+                if line.trim_start_matches(py_space).starts_with("```") {
+                    in_fence = !in_fence;
+                    continue;
+                }
+                if in_fence {
+                    continue;
+                }
+                for m in MENTION.captures_iter(line) {
+                    let name = &m[1];
+                    let area = name.split('-').next().unwrap_or("");
+                    let at = format!("{}:{}", self.rel(&p), n + 1);
+                    if let Some((_, file)) = EXTERNAL.iter().find(|(a, _)| *a == area) {
+                        match self.external_ids(area) {
+                            Some(set) if set.contains(name) => {}
+                            Some(_) => problems.push(format!("{at}: {name} is not in {file}")),
+                            None => problems.push(format!("{at}: {name}: its index {file} is missing or no list")),
+                        }
+                    } else if !ids.contains(name) {
+                        problems.push(format!("{at}: {name} is named but defined nowhere"));
+                    }
+                }
+            }
+        }
+    }
+
+    /// Every test source of the suite: Python `test_*.py` files in tests folders, Rust files under `rust/`.
+    #[must_use]
+    pub fn test_files(&self) -> Vec<PathBuf> {
+        let mut out = Vec::new();
+        let suite = self.suite.clone();
+        walk(
+            &self.suite,
+            &|d| !SKIP_DIRS.contains(&d) && !d.starts_with('.'),
+            &mut |dir, files| {
+                let r = if dir == suite { ".".to_owned() } else { rel(dir, &suite) };
+                for f in files {
+                    let py_test = f.ends_with(".py") && f.starts_with("test_") && format!("/{r}").contains("/tests");
+                    if py_test || (f.ends_with(".rs") && r.starts_with("rust/")) {
+                        out.push(dir.join(f));
+                    }
+                }
+            },
+        );
+        out
+    }
+
+    /// The tests of one file.
+    #[must_use]
+    pub fn tests_in(&self, p: &Path) -> Vec<Test> {
+        let lines = self.file_lines(p);
+        let is_rs = p.to_string_lossy().ends_with(".rs");
+        let mut out = Vec::new();
+        for (i, line) in lines.iter().enumerate() {
+            let (name, name_line) = if is_rs {
+                if strip(line) != "#[test]" {
+                    continue;
+                }
+                let Some(j) = (i + 1..lines.len()).find(|j| lines.get(*j).is_some_and(|l| RS_FN.is_match(l))) else {
+                    continue;
+                };
+                let Some(m) = lines.get(j).and_then(|l| RS_FN.captures(l)) else {
+                    continue;
+                };
+                (m[1].to_owned(), j)
+            } else {
+                let Some(m) = PY_TEST.captures(line) else { continue };
+                (m[1].to_owned(), i)
+            };
+            let mut cites: Vec<String> = Vec::new();
+            let mut k = name_line;
+            while let Some(l) = lines.get(k) {
+                if let Some(c) = SPEC_COMMENT.captures(l) {
+                    cites.extend(c[1].split(',').map(|x| strip(x).to_owned()));
+                }
+                let st = strip(l);
+                if (k < name_line && !(st.starts_with('#') || st.starts_with("//"))) || k == 0 {
+                    break;
+                }
+                k -= 1;
+            }
+            out.push(Test {
+                path: self.rel(p),
+                name,
+                line: name_line + 1,
+                cites,
+            });
+        }
+        out
+    }
+
+    /// The coverage numbers (`problems`: a test's `spec:` comment naming no rule).
+    #[must_use]
+    pub fn coverage(&self, rules: &[Rule], problems: Option<&mut Vec<String>>) -> Json {
+        let ids: HashSet<&str> = rules.iter().map(|r| r.id.as_str()).collect();
+        let mut cited: HashSet<(String, String)> = HashSet::new();
+        for r in rules {
+            for (k, rf) in &r.evidence {
+                if k == "test" {
+                    let (path, name) = rf.split_once("::").unwrap_or((rf.as_str(), ""));
+                    cited.insert((path.to_owned(), name.rsplit("::").next().unwrap_or(name).to_owned()));
+                }
+            }
+        }
+        let tests: Vec<Test> = self.test_files().iter().flat_map(|p| self.tests_in(p)).collect();
+        if let Some(problems) = problems {
+            for t in &tests {
+                for c in &t.cites {
+                    if !ids.contains(c.as_str()) {
+                        problems.push(format!(
+                            "{}:{}: {}: \"spec: {c}\" names no rule",
+                            t.path, t.line, t.name
+                        ));
+                    }
+                }
+            }
+        }
+        let uncited = tests
+            .iter()
+            .filter(|t| t.cites.is_empty() && !cited.contains(&(t.path.clone(), t.name.clone())))
+            .count();
+        let mut by_area: BTreeMap<&str, i64> = BTreeMap::new();
+        for r in rules {
+            *by_area.entry(r.id.split('-').next().unwrap_or("")).or_default() += 1;
+        }
+        let mut without: Vec<&str> = rules
+            .iter()
+            .filter(|r| !r.evidence.iter().any(|(k, _)| k == "test"))
+            .map(|r| r.id.as_str())
+            .collect();
+        without.sort_unstable();
+        let count = |s: &str| rules.iter().filter(|r| r.status == s).count() as i64;
+        Json::Obj(vec![
+            ("rules".into(), Json::Int(rules.len() as i64)),
+            (
+                "by_status".into(),
+                Json::Obj(
+                    STATUSES
+                        .iter()
+                        .map(|s| ((*s).to_owned(), Json::Int(count(s))))
+                        .collect(),
+                ),
+            ),
+            (
+                "by_area".into(),
+                Json::Obj(by_area.into_iter().map(|(k, v)| (k.to_owned(), Json::Int(v))).collect()),
+            ),
+            (
+                "rules_without_test".into(),
+                Json::Arr(without.into_iter().map(Json::s).collect()),
+            ),
+            ("tests".into(), Json::Int(tests.len() as i64)),
+            ("tests_citing_a_rule".into(), Json::Int((tests.len() - uncited) as i64)),
+            ("tests_citing_no_rule".into(), Json::Int(uncited as i64)),
+        ])
+    }
+
+    /// Every shard `--emit` writes: path relative to `spec/rules/` (`/` separators) -> its exact text.
+    #[must_use]
+    pub fn shards(rules: &[Rule]) -> BTreeMap<String, String> {
+        let mut sorted: Vec<&Rule> = rules.iter().collect();
+        sorted.sort_by(|a, b| (&a.file, a.line).cmp(&(&b.file, b.line)));
+        let mut by_file: BTreeMap<&str, Vec<&Rule>> = BTreeMap::new();
+        for r in sorted {
+            by_file.entry(r.file.as_str()).or_default().push(r);
+        }
+        by_file
+            .into_iter()
+            .map(|(md, rs)| {
+                let about = format!(
+                    "The rules of {md}: one shard of the BFBC2 tool suite specification's rule index, written by \
+                     bc2tools spec --emit; checked by bc2tools spec --check."
+                );
+                let data = Json::Obj(vec![
+                    ("about".into(), Json::Str(about)),
+                    ("rules".into(), Json::Arr(rs.iter().map(|r| r.index()).collect())),
+                ]);
+                let sub = md.strip_prefix("spec/").unwrap_or(md);
+                let stem = sub.strip_suffix(".md").unwrap_or(sub);
+                (format!("{stem}.json"), dumps(&data, 1, false, true) + "\n")
+            })
+            .collect()
+    }
+
+    /// Every file under `spec/rules/` (relative, `/` separators), in os.walk order.
+    fn existing_shards(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        let root = self.rules_dir();
+        walk(&root, &|_| true, &mut |dir, files| {
+            out.extend(files.iter().map(|f| rel(&dir.join(f), &root)));
+        });
+        out
+    }
+
+    fn shard_path(&self, r: &str) -> PathBuf {
+        let mut p = self.rules_dir();
+        for part in r.split('/') {
+            p.push(part);
+        }
+        p
+    }
+
+    fn check_index(&self, rules: &[Rule], problems: &mut Vec<String>) {
+        if !self.rules_dir().is_dir() {
+            problems.push("spec/rules/ is missing: bc2tools spec --emit".to_owned());
+            return;
+        }
+        let mut index: HashMap<String, serde_json::Value> = HashMap::new();
+        for p in self.existing_shards() {
+            if !Path::new(&p).extension().is_some_and(|e| e == "json") {
+                continue;
+            }
+            let Some(rs) = read_text(&self.shard_path(&p))
+                .ok()
+                .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
+                .and_then(|v| v.get("rules").and_then(|r| r.as_array().cloned()))
+            else {
+                problems.push(format!("spec/rules/{p} is not a rule shard (bc2tools spec --emit)"));
+                continue;
+            };
+            for d in rs {
+                let id = d
+                    .get("id")
+                    .map_or_else(String::new, |x| x.as_str().map_or_else(|| x.to_string(), str::to_owned));
+                index.insert(id, d);
+            }
+        }
+        let md: HashMap<&str, (serde_json::Value, &str)> = rules
+            .iter()
+            .map(|r| (r.id.as_str(), (r.index().to_serde(), r.file.as_str())))
+            .collect();
+        let mut missing: Vec<&str> = md.keys().copied().filter(|i| !index.contains_key(*i)).collect();
+        missing.sort_unstable();
+        for i in missing {
+            let file = md.get(i).map_or("", |x| x.1);
+            problems.push(format!(
+                "{i} is in {file} but not in spec/rules/ (bc2tools spec --emit)"
+            ));
+        }
+        let mut extra: Vec<&str> = index
+            .keys()
+            .map(String::as_str)
+            .filter(|i| !md.contains_key(i))
+            .collect();
+        extra.sort_unstable();
+        for i in extra {
+            problems.push(format!("{i} is in spec/rules/ but in no markdown file"));
+        }
+        let mut both: Vec<&str> = md.keys().copied().filter(|i| index.contains_key(*i)).collect();
+        both.sort_unstable();
+        for i in both {
+            let (Some((a, _)), Some(b)) = (md.get(i), index.get(i)) else {
+                continue;
+            };
+            if a != b {
+                let (ao, bo) = (a.as_object(), b.as_object());
+                let mut keys: BTreeSet<&str> = BTreeSet::new();
+                for o in [ao, bo].into_iter().flatten() {
+                    keys.extend(o.keys().map(String::as_str));
+                }
+                let diff: Vec<&str> = keys
+                    .into_iter()
+                    .filter(|k| ao.and_then(|o| o.get(*k)) != bo.and_then(|o| o.get(*k)))
+                    .collect();
+                problems.push(format!(
+                    "{i}: spec/rules/ differs from the markdown in {} (bc2tools spec --emit)",
+                    diff.join(", ")
+                ));
+            }
+        }
+        let want = Spec::shards(rules);
+        for p in self.existing_shards() {
+            let Some(text) = want.get(&p) else {
+                problems.push(format!(
+                    "spec/rules/{p} is not a shard --emit writes (bc2tools spec --emit removes it)"
+                ));
+                continue;
+            };
+            if read_text(&self.shard_path(&p)).ok().as_deref() != Some(text.as_str()) {
+                problems.push(format!(
+                    "spec/rules/{p} is not what --emit writes (bc2tools spec --emit)"
+                ));
+            }
+        }
+        // the Python sorted the absolute paths, with Windows' separator
+        let mut order: Vec<(&String, &String)> = want.iter().collect();
+        order.sort_by_key(|(p, _)| p.replace('/', "\\"));
+        for (p, text) in order {
+            if !self.shard_path(p).is_file() {
+                problems.push(format!("spec/rules/{p} is missing (bc2tools spec --emit)"));
+            }
+            if text.len() > SHARD_LIMIT {
+                problems.push(format!(
+                    "spec/rules/{p} is {} bytes, over {} (80% of the committed-file limit): split its markdown file",
+                    thousands(text.len()),
+                    thousands(SHARD_LIMIT)
+                ));
+            }
+        }
+    }
+
+    /// Write every shard whose text changed and remove shards no markdown file defines any more.
+    ///
+    /// # Errors
+    /// A shard cannot be written or removed.
+    pub fn emit(&self, rules: &[Rule]) -> std::io::Result<()> {
+        let want = Spec::shards(rules);
+        for p in self.existing_shards() {
+            if !want.contains_key(&p) {
+                std::fs::remove_file(self.shard_path(&p))?;
+            }
+        }
+        for (p, text) in &want {
+            let path = self.shard_path(p);
+            if read_text(&path).ok().as_deref() == Some(text.as_str()) {
+                continue;
+            }
+            if let Some(d) = path.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            let tmp = PathBuf::from(format!("{}.tmp", path.display()));
+            std::fs::write(&tmp, text.as_bytes())?;
+            std::fs::rename(&tmp, &path)?;
+        }
+        remove_empty_dirs(&self.rules_dir(), true)
+    }
+}
+
+fn add_evidence(r: &mut Rule, line: &str) {
+    for m in EVIDENCE.captures_iter(line) {
+        r.evidence.push((m[1].to_owned(), m[2].to_owned()));
+    }
+}
+
+fn remove_empty_dirs(dir: &Path, keep: bool) -> std::io::Result<()> {
+    let Ok(rd) = std::fs::read_dir(dir) else { return Ok(()) };
+    let mut subs: Vec<PathBuf> = rd
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect();
+    subs.sort();
+    for s in subs.iter().rev() {
+        remove_empty_dirs(s, false)?;
+    }
+    if !keep && std::fs::read_dir(dir)?.next().is_none() {
+        std::fs::remove_dir(dir)?;
+    }
+    Ok(())
+}
+
+fn thousands(n: usize) -> String {
+    let d = n.to_string();
+    let mut out = String::new();
+    for (i, c) in d.chars().enumerate() {
+        if i > 0 && (d.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// `os.walk(top)`: `f(folder, its sorted files)` top-down, into the sorted subfolders `keep` accepts (links to
+/// folders are not walked into).
+pub(crate) fn walk(top: &Path, keep: &dyn Fn(&str) -> bool, f: &mut dyn FnMut(&Path, &[String])) {
+    let Ok(rd) = std::fs::read_dir(top) else { return };
+    let mut dirs: Vec<String> = Vec::new();
+    let mut files: Vec<String> = Vec::new();
+    for e in rd.filter_map(Result::ok) {
+        let name = e.file_name().to_string_lossy().into_owned();
+        let Ok(ft) = e.file_type() else { continue };
+        if ft.is_symlink() {
+            if !e.path().is_dir() {
+                files.push(name);
+            }
+        } else if ft.is_dir() {
+            dirs.push(name);
+        } else {
+            files.push(name);
+        }
+    }
+    dirs.retain(|d| keep(d));
+    dirs.sort();
+    files.sort();
+    f(top, &files);
+    for d in dirs {
+        walk(&top.join(d), keep, f);
+    }
+}
+
+fn get<'a>(j: &'a Json, k: &str) -> Option<&'a Json> {
+    match j {
+        Json::Obj(v) => v.iter().find(|(n, _)| n == k).map(|(_, x)| x),
+        _ => None,
+    }
+}
+
+fn int(j: Option<&Json>) -> i64 {
+    if let Some(Json::Int(n)) = j { *n } else { 0 }
+}
+
+fn pairs(j: Option<&Json>, name_first: bool) -> String {
+    let Some(Json::Obj(v)) = j else { return String::new() };
+    v.iter()
+        .map(|(k, x)| {
+            let n = int(Some(x));
+            if name_first {
+                format!("{k} {n}")
+            } else {
+                format!("{n} {k}")
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// Run `bc2tools spec <argv>` on the suite at `suite`.
+#[must_use]
+pub fn run(argv: &[String], suite: &Path) -> Outcome {
+    let mut o = Outcome::default();
+    let modes: Vec<&str> = argv
+        .iter()
+        .map(String::as_str)
+        .filter(|a| matches!(*a, "--check" | "--lint" | "--emit" | "--coverage" | "--json"))
+        .collect();
+    let unknown = argv.iter().any(|a| a.starts_with('-') && !modes.contains(&a.as_str()));
+    let files: Vec<&str> = argv
+        .iter()
+        .map(String::as_str)
+        .filter(|a| !a.starts_with('-'))
+        .collect();
+    if modes.len() != 1 || unknown {
+        o.stderr = "usage: bc2tools spec (--check | --lint [FILE ...] | --emit | --coverage | --json)\n".to_owned();
+        o.code = 2;
+        return o;
+    }
+    let mode = modes.first().copied().unwrap_or("");
+    let spec = Spec::new(suite);
+    let mut problems: Vec<String> = Vec::new();
+    let rules = if mode == "--lint" && !files.is_empty() {
+        let lint: Vec<PathBuf> = files
+            .iter()
+            .map(|f| std::path::absolute(f).unwrap_or_else(|_| PathBuf::from(f)))
+            .collect();
+        spec.collect_files(&mut problems, &lint)
+    } else {
+        spec.collect_all(&mut problems)
+    };
+    let n_files = rules.iter().map(|r| r.file.as_str()).collect::<HashSet<_>>().len();
+    if mode == "--emit" {
+        if !problems.is_empty() {
+            let _ = writeln!(o.stdout, "{}", problems.join("\n"));
+            let _ = writeln!(o.stdout, "FAIL {} problem(s): spec/rules/ not written", problems.len());
+            o.code = 1;
+            return o;
+        }
+        if let Err(e) = spec.emit(&rules) {
+            let _ = writeln!(o.stderr, "spec/rules/: {e}");
+            o.code = 1;
+            return o;
+        }
+        let _ = writeln!(o.stdout, "ok   spec/rules/: {} rules in {n_files} shards", rules.len());
+        return o;
+    }
+    if mode == "--check" {
+        spec.check_index(&rules, &mut problems);
+        let _ = spec.coverage(&rules, Some(&mut problems));
+    }
+    if mode == "--lint" || mode == "--check" {
+        if !problems.is_empty() {
+            let _ = writeln!(o.stdout, "{}", problems.join("\n"));
+            let _ = writeln!(o.stdout, "FAIL {} problem(s) in the specification", problems.len());
+            o.code = 1;
+            return o;
+        }
+        let skipped = spec.skipped_private.borrow().len();
+        if skipped > 0 {
+            let _ = writeln!(
+                o.stdout,
+                "note {skipped} private: citation(s) not checked: the private decompilation repository is not here \
+                 ({}; BFBC2_DECOMP_DB)",
+                spec.private.display()
+            );
+        }
+        let counts: Vec<String> = STATUSES
+            .iter()
+            .map(|s| format!("{} {s}", rules.iter().filter(|r| r.status == *s).count()))
+            .collect();
+        let _ = writeln!(
+            o.stdout,
+            "ok   {} rules in {n_files} files: {}",
+            rules.len(),
+            counts.join(", ")
+        );
+        return o;
+    }
+    let cov = spec.coverage(&rules, None);
+    if mode == "--json" {
+        let _ = writeln!(o.stdout, "{}", dumps(&cov, 1, true, false));
+        return o;
+    }
+    let _ = writeln!(
+        o.stdout,
+        "{} rules: {}",
+        int(get(&cov, "rules")),
+        pairs(get(&cov, "by_status"), false)
+    );
+    let _ = writeln!(o.stdout, "by area: {}", pairs(get(&cov, "by_area"), true));
+    let nt = if let Some(Json::Arr(a)) = get(&cov, "rules_without_test") {
+        a.len()
+    } else {
+        0
+    };
+    let _ = writeln!(o.stdout, "rules without a test: {nt}");
+    let _ = writeln!(
+        o.stdout,
+        "tests: {}, citing a rule {}, citing none {}",
+        int(get(&cov, "tests")),
+        int(get(&cov, "tests_citing_a_rule")),
+        int(get(&cov, "tests_citing_no_rule"))
+    );
+    if !problems.is_empty() {
+        let _ = writeln!(o.stdout, "{}", problems.join("\n"));
+    }
+    o
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::indexing_slicing, clippy::panic)]
+mod tests {
+    use super::*;
+
+    struct Tmp(PathBuf);
+
+    impl Drop for Tmp {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    const MD: &str = "# A\n\nProse naming AA-BB-1.\n\n### AA-BB-1: first rule\n\nStatus: **verified** · Variants: PC\n\n\
+                      [test: rust/x/src/lib.rs::checks_one] [code: rust/x/src/lib.rs:1-3]\n\n\
+                      ### AA-BB-2: second rule\n\nStatus: **observed**\n\n```\n[data: 3 files, in a fence]\n```\n\n## Open questions\n";
+    const RS: &str = "pub fn f() {}\n\n// spec: AA-BB-2\n#[test]\nfn checks_one() {}\n\n#[test]\nfn uncited() {}\n";
+
+    fn suite(tag: &str) -> Tmp {
+        let t = Tmp(std::env::temp_dir().join(format!("bc2-devtools-spec-{tag}-{}", std::process::id())));
+        let _ = std::fs::remove_dir_all(&t.0);
+        std::fs::create_dir_all(t.0.join("spec")).unwrap();
+        std::fs::create_dir_all(t.0.join("rust").join("x").join("src")).unwrap();
+        std::fs::write(t.0.join("spec").join("a.md"), MD).unwrap();
+        std::fs::write(t.0.join("rust").join("x").join("src").join("lib.rs"), RS).unwrap();
+        t
+    }
+
+    fn run_(root: &Path, a: &str) -> Outcome {
+        run(&[a.to_owned()], root)
+    }
+
+    #[test]
+    fn emit_then_check_and_coverage() {
+        let t = suite("ok");
+        let o = run_(&t.0, "--check");
+        assert_eq!(o.code, 1);
+        assert!(
+            o.stdout.contains("AA-BB-1 is in spec/a.md but not in spec/rules/")
+                || o.stdout.contains("spec/rules/ is missing")
+        );
+        let o = run_(&t.0, "--emit");
+        assert_eq!(
+            (o.code, o.stdout.as_str()),
+            (0, "ok   spec/rules/: 2 rules in 1 shards\n")
+        );
+        let shard = std::fs::read_to_string(t.0.join("spec").join("rules").join("a.json")).unwrap();
+        assert!(
+            shard.starts_with("{\n \"about\": \"The rules of spec/a.md: one shard"),
+            "{shard}"
+        );
+        assert!(shard.contains("\"evidence\": [\n    {\n     \"kind\": \"test\",\n     \"ref\": \"rust/x/src/lib.rs::checks_one\"\n    },"), "{shard}");
+        assert!(shard.contains("\"variants\": \"PC\""));
+        let o = run_(&t.0, "--check");
+        assert_eq!(
+            (o.code, o.stdout.as_str()),
+            (
+                0,
+                "ok   2 rules in 1 files: 1 verified, 0 implemented, 1 observed, 0 inferred\n"
+            )
+        );
+        let o = run_(&t.0, "--coverage");
+        assert_eq!(
+            o.stdout,
+            "2 rules: 1 verified, 0 implemented, 1 observed, 0 inferred\nby area: AA 2\nrules without a test: 1\n\
+             tests: 2, citing a rule 1, citing none 1\n"
+        );
+        let o = run_(&t.0, "--json");
+        assert!(
+            o.stdout
+                .starts_with("{\n \"rules\": 2,\n \"by_status\": {\n  \"verified\": 1,"),
+            "{}",
+            o.stdout
+        );
+        // a hand-edited shard and a leftover one are stale; --emit puts them right
+        std::fs::write(
+            t.0.join("spec").join("rules").join("a.json"),
+            shard.replace("first rule", "edited"),
+        )
+        .unwrap();
+        std::fs::create_dir_all(t.0.join("spec").join("rules").join("old")).unwrap();
+        std::fs::write(
+            t.0.join("spec").join("rules").join("old").join("b.json"),
+            "{\"rules\": []}",
+        )
+        .unwrap();
+        let o = run_(&t.0, "--check");
+        assert!(
+            o.stdout
+                .contains("AA-BB-1: spec/rules/ differs from the markdown in title (bc2tools spec --emit)"),
+            "{}",
+            o.stdout
+        );
+        assert!(
+            o.stdout.contains("spec/rules/old/b.json is not a shard --emit writes"),
+            "{}",
+            o.stdout
+        );
+        assert_eq!(run_(&t.0, "--emit").code, 0);
+        assert!(!t.0.join("spec").join("rules").join("old").exists());
+        assert_eq!(run_(&t.0, "--check").code, 0);
+    }
+
+    #[test]
+    fn lint_problems() {
+        let t = suite("bad");
+        let md = MD
+            .replace("rust/x/src/lib.rs:1-3", "rust/x/src/lib.rs:7-30")
+            .replace("checks_one]", "nothing_here]")
+            .replace(
+                "Prose naming AA-BB-1.",
+                "Prose naming AA-BB-9 and L1-CQ-001w.\n\n## CSUM-1: loose",
+            )
+            + "\n### AA-BB-1: twice\n\nStatus: **guessed**\n\n[code: private:x.md:1] [doc: opfor:y.md]\n";
+        std::fs::write(t.0.join("spec").join("a.md"), md).unwrap();
+        std::fs::write(
+            t.0.join("rust").join("x").join("src").join("lib.rs"),
+            RS.replace("AA-BB-2", "ZZ-QQ-1"),
+        )
+        .unwrap();
+        let o = run_(&t.0, "--lint");
+        let want = [
+            "spec/a.md:5: a rule heading must be level 3 or 4 and read \"<ID>: <title>\"",
+            "spec/a.md:23: AA-BB-1: status \"guessed\" is not one of verified, implemented, observed, inferred",
+            "spec/a.md:23: AA-BB-1 is already defined at spec/a.md:7",
+            "spec/a.md:7: AA-BB-1: rust/x/src/lib.rs defines no nothing_here",
+            "spec/a.md:7: AA-BB-1: rust/x/src/lib.rs has no line 30",
+            "spec/a.md:3: AA-BB-9 is named but defined nowhere",
+            "spec/a.md:3: L1-CQ-001w: its index rust/bc2-levelwrite/data/l1_rules.json is missing or no list",
+        ];
+        for w in want {
+            assert!(o.stdout.lines().any(|l| l == w), "missing {w:?} in\n{}", o.stdout);
+        }
+        assert_eq!(o.code, 1);
+        // a test's spec comment naming no rule fails --check
+        let o = run_(&t.0, "--check");
+        assert!(
+            o.stdout
+                .contains("rust/x/src/lib.rs:5: checks_one: \"spec: ZZ-QQ-1\" names no rule"),
+            "{}",
+            o.stdout
+        );
+        // --lint FILE: no mention check
+        let o = run(
+            &[
+                "--lint".to_owned(),
+                t.0.join("spec").join("a.md").to_string_lossy().into_owned(),
+            ],
+            &t.0,
+        );
+        assert!(!o.stdout.contains("named but defined nowhere"), "{}", o.stdout);
+        assert_eq!(run(&[], &t.0).code, 2);
+    }
+}

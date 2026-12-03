@@ -1,13 +1,5 @@
 # The Frostbite 1 / Battlefield: Bad Company 2 specification
 
-> **Status 2026-12-03:** `tasks/build.py`, `spec/trace.py`, `run_tests.py` and `rust/python_status.py` were
-> deleted with the rest of the suite's Python in PX2-PX7 (2026-12-01) and have no Rust replacement yet (task
-> TOOLS-RS1). Until it lands: the registry, `ROADMAP.md`'s generated section, `tasks/board.json` and
-> battlefield-opfor's `docs/tasks/TASKS.md` are kept in step by hand; spec rule ids and citations are not
-> machine-checked; the checks before a push are CI's (`.github/workflows/checks.yml`: `cargo fmt --check`,
-> `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`). The commands below describe the
-> retired tools.
-
 A formal description of the Frostbite 1 engine's data, as Battlefield: Bad Company 2 (BFBC2) ships and loads it,
 and as the BFBC2 tool suite reads, writes and transforms it. Its purpose is the suite's quality: every reader and
 writer is held to a rule written down here, every rule names the code that implements it and the test that checks
@@ -90,11 +82,11 @@ Evidence: [test: rust/bc2-formats/src/fbrb/header.rs::read_header_refuses] [code
   whose `docs/` knowledge base holds the documents moved out of Project OPFOR BFBC2 in round KB0 and deleted there
   in round DOC1 (`bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md`; the table of what went where:
   `bfo:docs/research/opfor/MIGRATION.md`). `private:` is the private decompilation repository (`BFBC2_DECOMP_DB`,
-  else `battlefield-decomp-work\bfbc2-decomp` beside or above the suite: `bfbc2core.paths.decomp_root`), which
+  else `battlefield-decomp-work\bfbc2-decomp` beside or above the suite: as `bc2tools spec` finds it), which
   holds Project OPFOR BFBC2's decompiler-derived research under `opfor-research/` since round DOC1
   (`private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md`). It never has a remote, so public CI and other
-  machines lack it: `trace.py --check` then skips its citations and prints how many. Line numbers are those of the commit that last ran `trace.py --emit`;
-  `trace.py --check` refuses a line past a file's end, so a moved line is caught when a file shrinks, not always when
+  machines lack it: `bc2tools spec --check` then skips its citations and prints how many. Line numbers are those of the commit that last ran `bc2tools spec --emit`;
+  `bc2tools spec --check` refuses a line past a file's end, so a moved line is caught when a file shrinks, not always when
   it moves: re-check citations of a file you restructure.
 - **Data counts** name their corpus. "The game copy" is Project OPFOR BFBC2's `game\` (DICE's PC files plus the
   bundles OPFOR installs: Vietnam, the Pacific War, Onslaught), counted on 2026-11-19 unless the rule says
@@ -110,7 +102,9 @@ Each file ends with **Open questions**: what is not known yet, so nobody mistake
 
 `rules/` lists every rule (ID, title, file, status, variants, evidence), one JSON shard per markdown file at the
 same path (`engine/gameplay.md`'s rules in `rules/engine/gameplay.json`), written from the markdown by
-`python spec/trace.py --emit` and checked by `python spec/trace.py --check` (in `run_tests.py quick`, which CI runs).
+`bc2tools spec --emit` and checked by `bc2tools spec --check` (CI and `bc2tools test quick` run it; round
+TOOLS-RS1 ported it from the retired `spec/trace.py`, with the same outputs; the code is
+`rust/bc2-devtools/src/spec.rs`).
 Each shard is `{"about", "rules"}` with sorted keys and the rules in the order of their headings, so a rule's diff
 lands beside its markdown file's. Until 2026-11-27 the index was one file, `rules.json`; it reached 977,029 bytes
 against `tests/test_repo.py`'s 1,000,000-byte limit, and round SPLIT1 split it (the shards' union is its content, rule
@@ -125,9 +119,9 @@ for rule; the largest shard is about 40 KB). After merging a branch that still w
 - every cited test exists (the file and the `def` / `fn`), every cited code or doc file exists and has the line;
 - every `spec: ID` comment in a test names an existing rule;
 - every rule ID the prose names is defined, except IDs of the map editor's placement study (`L1-CQ-001`, `L1-RU-004s`
-  ...), which must be in `bfbc2-map-editor/placement/l1_rules.json` (`EXTERNAL` in `trace.py`).
+  ...), which must be in `rust/bc2-levelwrite/data/l1_rules.json` (`EXTERNAL` in `spec.rs`).
 
-`python spec/trace.py --coverage` reports rules per status and area, the rules without a test, and the suite's
+`bc2tools spec --coverage` (`--json`: the same as JSON) reports rules per status and area, the rules without a test, and the suite's
 tests that cite no rule. A test cites a rule when a rule names it as evidence, or with a comment on or directly above
 its definition:
 
@@ -142,7 +136,7 @@ def test_damaged_headers():
 fn varint_shortest_form() {
 ```
 
-After editing rules: `python spec/trace.py --emit`, then `--check`.
+After editing rules: `bc2tools spec --emit`, then `--check` (`--lint <file.md> ...`: the markdown alone).
 
 ## The decompiled database (round DC0)
 
@@ -285,7 +279,7 @@ How rules use it:
 | [transforms/shaders.md](transforms/shaders.md) | BF1943's Xenos shaders translated for Dx10 / 11: scope, code, binding tables, keys, fetch formats, the merge, Dx9 (SPG2) |
 | [transforms/dependencies.md](transforms/dependencies.md) | dependency graphs: the asset graph (partition references from string tables, dangling references, cycles, resources by name, closures) and the WW2 rebuild's step graph from OPFOR's step records (SPG3) |
 
-[rules/](rules/) is the index of every rule (one shard per markdown file); [trace.py](trace.py) checks it. [CENSUS.md](CENSUS.md) is everything in DICE's game files (file kinds, resource types, DBX classes, the executable's typeinfo) with the rules that cover each, generated by `probes/census.py` from [census.json](census.json); its `--check` (quick tier) fails when a gated item has no rule. [COVERAGE.md](COVERAGE.md) maps every BFBC2 system to its tools, rounds and rules; `probes/` holds
+[rules/](rules/) is the index of every rule (one shard per markdown file); `bc2tools spec --check` checks it. [CENSUS.md](CENSUS.md) is everything in DICE's game files (file kinds, resource types, DBX classes, the executable's typeinfo) with the rules that cover each, generated by `probes/census.py` from [census.json](census.json); its `--check` (quick tier) fails when a gated item has no rule. [COVERAGE.md](COVERAGE.md) maps every BFBC2 system to its tools, rounds and rules; `probes/` holds
 the read-only scripts that measured DICE's data for the engine files.
 
 ## Navigation (Kynapse)

@@ -1,5 +1,5 @@
 {
- "about": "The rules of spec/engine/streaming.md: one shard of the BFBC2 tool suite specification's rule index, written by spec/trace.py --emit; checked by spec/trace.py --check.",
+ "about": "The rules of spec/engine/streaming.md: one shard of the BFBC2 tool suite specification's rule index, written by bc2tools spec --emit; checked by bc2tools spec --check.",
  "rules": [
   {
    "evidence": [
