@@ -15,6 +15,7 @@
 use std::sync::{Condvar, Mutex, PoisonError};
 
 // the examples' helpers (OPFOR found, a level placed), loaded once for the files that use them
+mod bfo_levels;
 #[path = "../examples/common/mod.rs"]
 mod common;
 mod deep_sea_materials;

@@ -44,12 +44,8 @@ pub(crate) fn world(opfor: &Path, lv: &str) -> Option<World> {
         .join(lv)
         .join("dist")
         .is_dir();
-    let package = files::package_stack(&opfor.join("game"), lv).is_some()
-        && bc2_gamefs::game::work_dir(opfor)
-            .join("editor")
-            .join("levels")
-            .join(lv)
-            .is_dir();
+    // a registered level is placed from its editor copy, made when missing (round RX-TOOLS-1: `common::placed`)
+    let package = files::package_stack_for_opfor(opfor, lv).is_some();
     if !prepared && !package {
         println!("{lv}: skipped, neither prepared nor in the game copy");
         return None;
@@ -319,7 +315,7 @@ fn levels_of_detail_draw_fewer_indices() {
 fn package_reads_through_the_bundle_cache_give_the_plain_bytes() {
     let _gate = crate::gate();
     let opfor = common::opfor();
-    let Some(stack) = files::package_stack(&opfor.join("game"), "coral_sea") else {
+    let Some(stack) = files::package_stack_for_opfor(&opfor, "coral_sea") else {
         println!("skipped: Coral Sea is not in the game copy");
         return;
     };

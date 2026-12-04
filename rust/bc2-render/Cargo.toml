@@ -13,6 +13,8 @@ autotests = false
 [dependencies]
 bc2-formats.workspace = true
 bc2-gamefs.workspace = true
+# a level of any root placed as the editor places it, its copy prepared when missing (round RX-TOOLS-1: `level`)
+bc2-scene.workspace = true
 # the tonemap over a frame's pixels
 rayon.workspace = true
 # the renderer's errors by kind (round OP1)
@@ -24,8 +26,6 @@ png.workspace = true
 windows.workspace = true
 
 [dev-dependencies]
-# the examples and level tests place a level's objects and group members as the editor does
-bc2-scene.workspace = true
 # a generated terrain drawn over its donor level (round TG2: tests/generated_terrain.rs)
 bc2-terragen.workspace = true
 

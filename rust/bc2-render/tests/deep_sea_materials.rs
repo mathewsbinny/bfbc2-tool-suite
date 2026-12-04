@@ -38,7 +38,7 @@ fn database(opfor: &Path, lv: &str) -> Option<Db> {
     let files = if bc2_gamefs::game::work_dir(opfor).join("levels").join(lv).is_dir() {
         Files::new(&files::level_folders(opfor, lv))
     } else {
-        Files::bundles(&files::package_stack(&opfor.join("game"), lv)?).ok()?
+        Files::bundles(&files::package_stack_for_opfor(opfor, lv)?).ok()?
     };
     let name = format!("levels/{lv}/shaders/dx11_single.res");
     let data = files.read(&name).or_else(|| {

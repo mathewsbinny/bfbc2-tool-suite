@@ -20,7 +20,7 @@ mod common;
 
 use std::collections::BTreeMap;
 
-use bc2_render::files::{Files, level_folders, package_stack};
+use bc2_render::files::{Files, level_folders, package_stack_for_opfor};
 use bc2_render::material::{Db, TextureFiles};
 use bc2_render::terrain::{Terrain, parse_visual};
 use bc2_render::u32_at;
@@ -29,7 +29,7 @@ fn files_of(opfor: &std::path::Path, lv: &str) -> Files {
     if bc2_gamefs::game::work_dir(opfor).join("levels").join(lv).is_dir() {
         Files::new(&level_folders(opfor, lv))
     } else {
-        Files::bundles(&package_stack(&opfor.join("game"), lv).expect("a package level")).expect("bundles")
+        Files::bundles(&package_stack_for_opfor(opfor, lv).expect("a package level")).expect("bundles")
     }
 }
 

@@ -561,15 +561,22 @@ fn positions(ldata: &[u8], data: usize, part: &meshdata::MeshPart, layout: &[u8]
 }
 
 /// The program the engine draws a part with (`renderqa._pick_program`): main pass, not instanced, no point light,
-/// the part's layout; `(program, its layout is the part's)`.
+/// the part's layout; `(program, its layout is the part's)`. An entry with no main-pass program that is not instanced
+/// (undergrowth: round RX-TOOLS-1) gets its instanced one ([`crate::frame::instance_data`] draws it once, in place).
 #[must_use]
 pub fn pick_program(db: &Db, progs: &[usize], layout: &Guid) -> Option<(usize, bool)> {
     let p = |k: &usize| db.programs.get(*k);
-    let main: Vec<usize> = progs
-        .iter()
-        .copied()
-        .filter(|k| p(k).is_some_and(|p| p.key_byte(0x30) == 0 && p.key_byte(0x34) == 0))
-        .collect();
+    let pass = |instanced: bool| -> Vec<usize> {
+        progs
+            .iter()
+            .copied()
+            .filter(|k| p(k).is_some_and(|p| p.key_byte(0x30) == 0 && (p.key_byte(0x34) != 0) == instanced))
+            .collect()
+    };
+    let mut main = pass(false);
+    if main.is_empty() {
+        main = pass(true);
+    }
     let keyed: Vec<usize> = main
         .iter()
         .copied()
@@ -859,8 +866,14 @@ fn prepare_with(
         let Some(shader) = shaders.get(i).filter(|_| triangles != 0) else {
             continue;
         };
-        let part_key = query::lower(format!("{low}_lod{lod}/{pn}/standard").as_bytes()).into_owned();
-        let Some((lg, layout)) = db.parts.get(&part_key).and_then(|g| Some((*g, db.layouts.get(g)?))) else {
+        // a part drawn only instanced (undergrowth) has only its `StreamInstancing*` layouts (spec SHDB-NAME-3)
+        let Some((lg, layout)) = ["standard", "streaminstancingfloat", "streaminstancinghalf"]
+            .iter()
+            .find_map(|t| {
+                let part_key = query::lower(format!("{low}_lod{lod}/{pn}/{t}").as_bytes()).into_owned();
+                db.parts.get(&part_key).and_then(|g| Some((*g, db.layouts.get(g)?)))
+            })
+        else {
             out.notes
                 .push(format!("no-layout: {pn}: no vertex layout in the database"));
             continue;
@@ -914,7 +927,12 @@ fn prepare_with(
             ps: Arc::clone(&ps.code),
             vs_reflect: Arc::new(dxbc::reflect(&vs.code)),
             ps_reflect: Arc::clone(&ps_reflect),
-            elements: db.elements(&vs.tail).into_iter().filter(|e| e.slot == 0).collect(),
+            // stream 0, and an instanced program's stream 1 (its world rows: `frame::instance_data`)
+            elements: db
+                .elements(&vs.tail)
+                .into_iter()
+                .filter(|e| e.slot == 0 || (e.slot == 1 && prog.key_byte(0x34) != 0))
+                .collect(),
             vertex_offset,
             stride: u32::from(p.bytes[0]),
             index_count: triangles * 3,

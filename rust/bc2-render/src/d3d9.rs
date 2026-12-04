@@ -991,7 +991,16 @@ impl Device9 {
             8,
         ];
         let mut drawn = 0;
+        let mut refused = Vec::new();
         for d in &frame.draws {
+            // an instanced program (stream 1: its world rows) needs the stream frequency the Dx9 device does not set
+            if d.elements.iter().any(|e| e.slot != 0) {
+                refused.push(format!(
+                    "instanced: {} elements on stream 1 (not drawn on Dx9)",
+                    d.elements.iter().filter(|e| e.slot != 0).count()
+                ));
+                continue;
+            }
             let stride = d.stride.max(1);
             let vertices = (d.vertices.len() as u32).saturating_sub(d.vertex_offset) / stride;
             if vertices == 0 || d.index_count < 3 {
@@ -1109,6 +1118,8 @@ impl Device9 {
             classes,
             ldr: Vec::new(),
             draws: drawn,
+            // Direct3D 9 checks a declaration against the shader only as it draws: only instanced draws are refused
+            refused,
             post: 0.0,
             submit,
             readback: t1.elapsed().as_secs_f64(),

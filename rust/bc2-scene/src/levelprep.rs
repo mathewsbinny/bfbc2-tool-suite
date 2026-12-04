@@ -235,37 +235,51 @@ pub fn package_levels(opfor: &Path) -> Vec<PackageLevel> {
         .filter(|lv| {
             !lv.ends_with("_common") && !lv.starts_with("opfor_") && !dist.contains(lv) && seen_lv.insert(lv.clone())
         })
-        .filter_map(|lv| {
-            let bundles = |kind: &str| -> Option<Vec<Bundle>> {
-                reg.stack(&lv, kind)?
-                    .iter()
-                    .map(|r| {
-                        bc2_gamefs::game::resolve_bundle_ref(opfor, r).map(|path| Bundle {
-                            reference: r.clone(),
-                            path,
-                        })
-                    })
-                    .collect()
-            };
-            let level = bundles("level")?;
-            if level.is_empty() || !level.iter().all(|b| b.path.is_file()) {
-                return None;
-            }
-            let terrain: Vec<Bundle> = bundles("terrain")
-                .unwrap_or_default()
-                .into_iter()
-                .filter(|b| b.path.is_file())
-                .collect();
-            Some(PackageLevel {
-                profile: (),
-                lv,
-                level,
-                terrain,
-            })
-        })
+        .filter_map(|lv| registered_level(opfor, &reg, lv))
         .collect();
     out.sort_by(|a, b| a.lv.cmp(&b.lv));
     out
+}
+
+/// `lv` as the registry loads it, when every bundle of its level stack is installed (its terrain stack's installed
+/// bundles with it).
+fn registered_level(opfor: &Path, reg: &Registry, lv: String) -> Option<PackageLevel> {
+    let bundles = |kind: &str| -> Option<Vec<Bundle>> {
+        reg.stack(&lv, kind)?
+            .iter()
+            .map(|r| {
+                bc2_gamefs::game::resolve_bundle_ref(opfor, r).map(|path| Bundle {
+                    reference: r.clone(),
+                    path,
+                })
+            })
+            .collect()
+    };
+    let level = bundles("level")?;
+    if level.is_empty() || !level.iter().all(|b| b.path.is_file()) {
+        return None;
+    }
+    let terrain: Vec<Bundle> = bundles("terrain")
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|b| b.path.is_file())
+        .collect();
+    Some(PackageLevel {
+        profile: (),
+        lv,
+        level,
+        terrain,
+    })
+}
+
+/// Any level the registry names with its level stack installed - a `game\Dist` level too, which [`find`] leaves to
+/// NavKit's unpack (round RX-TOOLS-1: the render tools place a level of battlefield-opfor or of a game install that
+/// nothing prepared yet, `MP_005` included, by preparing it as a Package level is prepared: in seconds, only what
+/// the scene opens).
+#[must_use]
+pub fn find_registered(opfor: &Path, lv: &str) -> Option<PackageLevel> {
+    let reg = Registry::read_for_opfor(opfor)?;
+    registered_level(opfor, &reg, lv.to_lowercase())
 }
 
 /// The installed Package-only level `lv`, if it is one.

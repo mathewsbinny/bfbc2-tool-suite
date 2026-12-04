@@ -7,6 +7,7 @@
 //!        [--list <file>] [--limit N] [--size 256] [--weather <folder>] [--envmap <cube>] [--together] [-o <out>]
 //! bfbc2 renderqa patches --api dx9 --db level:<lv> [--terrain <name>] --at <x>,<z> | centre [--radius 2] [...]
 //! bfbc2 renderqa apicompare <mesh>... --api dx9 --against dx11 [--at <x>,<z> ...] [--ssim 0.95] [...]
+//! bfbc2 renderqa world <level>... [--opfor <root>] [--size 960] [--warp] [-o <out>]
 //! ```
 //!
 //! - `render`: `<out>/<mesh>.png`, the three views across (renderqa.py's naming), and `results.json`.
@@ -15,11 +16,18 @@
 //! - `apicompare`: each mesh (and with `--at` the patches) drawn on both APIs: `<out>/<mesh>.png` with the `--api`
 //!   row, the `--against` row and the difference row; `results.json` with each view's [`qa::Diff`]; exit code 1 when
 //!   a view's SSIM is under `--ssim` or its coverage overlap under `--iou` (default 0.95 each).
+//! - `world` (round RX-TOOLS-1): each level drawn whole on Direct3D 11 from three views, `<out>/<lv>_<view>.png` and
+//!   `results.json`; a level of any root (battlefield-opfor's modules too), placed from the editor's copy (made when
+//!   missing) and read from its bundles in place.
+//! - A draw whose input layout Direct3D 11 refuses is recorded (`refused:` notes, the views' counts) and left out; the
+//!   rest is drawn (round RX-TOOLS-1).
 //!
 //! `--db level:<lv>`: the level's database for the API (`levels/<lv>/shaders/dx<N>_single.res`) from the staged
-//! files, then the level's prepared folders in OPFOR's `work` (`bc2_render::files::level_folders`). `--stage`: unpacked
-//! bundle folders (their `fbrb.manifest`), or bundles read in place (`.fbrb`); with bundles, only bundles are read.
-//! The light is `--weather`'s (default `weather/r_mp005`, else `MP_005`'s from OPFOR's work, else a neutral one).
+//! files, then the level's prepared folders in OPFOR's `work` (`bc2_render::files::level_folders`), else - nothing
+//! staged, nothing prepared - its bundles in place as the root's registry stacks them (round RX-TOOLS-1). `--stage`:
+//! unpacked bundle folders (their `fbrb.manifest`), or bundles read in place (`.fbrb`); with bundles, only bundles are
+//! read. The light is `--weather`'s (default `weather/r_mp005`), else the level's own weather, else `MP_005`'s from
+//! OPFOR's work, else a neutral one; `results.json`'s `light` says which.
 
 // a command line's report: its lines on stdout, its refusals on stderr
 #![allow(clippy::print_stdout, clippy::print_stderr)]
@@ -27,7 +35,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use bc2_render::files::{Files, level_folders};
+use bc2_render::files::{Files, level_folders, package_stack_for_opfor};
 use bc2_render::material::{Db, Prepared, TextureFiles, prepare};
 use bc2_render::qa::{self, Api, Renderer, View};
 use bc2_render::terrain::Terrain;
@@ -38,7 +46,7 @@ use serde_json::{Value, json};
 #[must_use]
 pub fn wants(argv: &[String]) -> bool {
     argv.first()
-        .is_some_and(|c| matches!(c.as_str(), "render" | "patches" | "apicompare"))
+        .is_some_and(|c| matches!(c.as_str(), "render" | "patches" | "apicompare" | "world"))
         || argv
             .iter()
             .any(|a| a == "--api" || a.starts_with("--api=") || a == "apicompare")
@@ -133,13 +141,23 @@ fn parse(argv: &[String]) -> Result<Args, String> {
         k += 1;
     }
     let mut it = pos.into_iter();
-    a.command = it.next().ok_or("no command (render, patches, apicompare)")?;
+    a.command = it.next().ok_or("no command (render, patches, apicompare, world)")?;
     a.meshes = it.collect();
-    if !matches!(a.command.as_str(), "render" | "patches" | "apicompare") {
+    if !matches!(a.command.as_str(), "render" | "patches" | "apicompare" | "world") {
         return Err(format!(
-            "{}: with --api the commands are render, patches and apicompare",
+            "{}: with --api the commands are render, patches, apicompare and world",
             a.command
         ));
+    }
+    if a.command == "world" {
+        // the whole-level view is the Direct3D 11 renderer's (bc2_render::world)
+        if !a.api.is_empty() && a.api != "dx11" {
+            return Err(format!("world: --api {}: the whole level is drawn on dx11", a.api));
+        }
+        a.api = "dx11".into();
+        if a.size == 256 {
+            a.size = 960;
+        }
     }
     if a.api.is_empty() {
         a.api = "dx9".into();
@@ -163,7 +181,17 @@ fn files_for(a: &Args, opfor: Option<&Path>, level: Option<&str>) -> Result<File
     }
     let mut folders: Vec<PathBuf> = a.stage.iter().map(PathBuf::from).collect();
     if let (Some(o), Some(lv)) = (opfor, level) {
-        folders.extend(level_folders(o, lv));
+        let prepared = level_folders(o, lv);
+        // round RX-TOOLS-1: a level nothing prepared (battlefield-opfor's module levels, or a game install's) is
+        // read from its bundles in place, as the root's registry stacks them (`cache\package.mft` and `modules\`);
+        // the shared `navkit\common` folders alone do not make a level prepared
+        if a.stage.is_empty()
+            && !bc2_render::level::is_prepared(o, lv)
+            && let Some(stack) = package_stack_for_opfor(o, lv)
+        {
+            return Files::bundles(&stack).map_err(|e| e.to_string());
+        }
+        folders.extend(prepared);
     }
     Ok(Files::new(&folders))
 }
@@ -183,13 +211,35 @@ fn read_db(files: &Files, a: &Args, api: Api) -> Result<(Db, String), String> {
     Ok((qa::database(&data, api).map_err(|e| format!("{label}: {e}"))?, label))
 }
 
-/// The light: `--weather`'s state from the files, else `MP_005`'s from OPFOR's work folder, else a neutral one.
-fn light(files: &Files, a: &Args, opfor: Option<&Path>) -> (weather::Values, weather::Post, String) {
+/// The light: `--weather`'s state from the files (default `weather/r_mp005`; a folder is read by its partitions'
+/// names, or through its weather entity: BF1943's `weather/wake_island`); when the files do not hold it and the run
+/// names `--db level:<lv>` without `--weather`, the level's own weather ([`weather::of_level`], round RX-TOOLS-1: a
+/// WW2 level was lit by `MP_005`'s or a neutral light); else `MP_005`'s from the work folder, else a neutral one.
+/// The label says which.
+fn light(
+    files: &Files,
+    a: &Args,
+    opfor: Option<&Path>,
+    level: Option<&str>,
+) -> (weather::Values, weather::Post, String) {
     let folder = a.weather.clone().unwrap_or_else(|| "weather/r_mp005".into());
     let w = qa::settle(files, || weather::read(files, &folder))
         .ok()
         .and_then(Result::ok)
-        .map(|w| (w, folder.clone()))
+        .map(|w| {
+            let label = format!("{folder}: {}", w.state);
+            (w, label)
+        })
+        .or_else(|| match (&a.weather, level) {
+            (None, Some(lv)) => qa::settle(files, || weather::of_level(files, lv))
+                .ok()
+                .and_then(Result::ok)
+                .map(|w| {
+                    let label = format!("{} (the level's own)", w.state);
+                    (w, label)
+                }),
+            _ => None,
+        })
         .or_else(|| {
             let o = opfor?;
             let f = Files::new(&level_folders(o, "mp_005"));
@@ -202,11 +252,26 @@ fn light(files: &Files, a: &Args, opfor: Option<&Path>) -> (weather::Values, wea
     (v, p, label)
 }
 
+/// The draws the device refused in a shot's views, each once, as notes (round RX-TOOLS-1: a refused input layout is
+/// recorded and the rest drawn, where it ended the whole run).
+fn refusals(views: &[View]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for r in views.iter().flat_map(|v| &v.refused) {
+        let note = format!("refused: {r}");
+        if !out.contains(&note) {
+            out.push(note);
+        }
+    }
+    out
+}
+
 /// What one API draws: the meshes' views (or the patches').
 struct Drawn {
     shots: Vec<(String, Vec<View>, Vec<String>)>,
     device: String,
     database: String,
+    /// Where the light came from ([`light`]'s label).
+    light: String,
 }
 
 fn level_of(a: &Args) -> Option<String> {
@@ -219,7 +284,7 @@ fn draw(a: &Args, api: Api, opfor: Option<&Path>, meshes: &[String]) -> Result<D
     let level = level_of(a);
     let files = files_for(a, opfor, level.as_deref())?;
     let (db, database) = read_db(&files, a, api)?;
-    let (values, post, _) = light(&files, a, opfor);
+    let (values, post, light_label) = light(&files, a, opfor, level.as_deref());
     let mut dev = Renderer::new(api, a.warp).map_err(|e| e.to_string())?;
     let device = dev.describe();
     let mut cache = TextureFiles::new();
@@ -244,15 +309,25 @@ fn draw(a: &Args, api: Api, opfor: Option<&Path>, meshes: &[String]) -> Result<D
             .collect()
     };
     for (name, ps) in groups {
-        let notes: Vec<String> = ps.iter().flat_map(|p| p.notes.clone()).collect();
+        let mut notes: Vec<String> = ps.iter().flat_map(|p| p.notes.clone()).collect();
         let views = qa::shoot(&mut dev, api, &ps, &qa::VIEWS, a.size, &values, &post, &cache, &none)
             .map_err(|e| format!("{name}: {e}"))?;
+        notes.extend(refusals(&views));
         shots.push((name, views, notes));
     }
     if let Some((x, z)) = a.at {
+        // the level's own terrain (its TerrainEntityData: a campaign's `Terrains/<T>/Terrain`, a BFBC1 level's
+        // shared one; round RX-TOOLS-1), else the level's name
         let tname = a
             .terrain
             .clone()
+            .or_else(|| {
+                let l = level.as_ref()?;
+                qa::settle(&files, || bc2_render::placement::read(&files, l))
+                    .ok()
+                    .and_then(Result::ok)
+                    .and_then(|p| p.terrain)
+            })
             .or_else(|| level.as_ref().map(|l| l.to_uppercase()))
             .ok_or("--terrain is needed (no level:<name> database)")?;
         let terrain = qa::settle(&files, || {
@@ -293,12 +368,14 @@ fn draw(a: &Args, api: Api, opfor: Option<&Path>, meshes: &[String]) -> Result<D
             &terrain.raw,
         )
         .map_err(|e| format!("patches: {e}"))?;
+        notes.extend(refusals(&views));
         shots.push((format!("patches_{}_{}", x.round(), z.round()), views, notes));
     }
     Ok(Drawn {
         shots,
         device,
         database,
+        light: light_label,
     })
 }
 
@@ -331,6 +408,10 @@ fn run_args(a: &Args) -> Result<i32, String> {
     }));
     std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
     let meshes = meshes_of(a)?;
+    if a.command == "world" {
+        let root = opfor.ok_or("world: no root found (give --opfor, or set BFO_ROOT)")?;
+        return world(a, &root, &meshes, &out);
+    }
     if meshes.is_empty() && a.at.is_none() {
         return Err("no mesh named (give names, --list, or --at x,z for patches)".into());
     }
@@ -384,6 +465,7 @@ fn run_args(a: &Args) -> Result<i32, String> {
         }
         let meta = json!({"kind": "apicompare", "api": api.name(), "against": other.name(), "size": size,
                           "devices": [x.device, y.device], "databases": [x.database, y.database],
+                          "light": [x.light, y.light],
                           "tolerance": {"ssim": a.ssim, "iou": a.iou}});
         write_results(&out, &meta, &results)?;
     } else {
@@ -412,9 +494,170 @@ fn run_args(a: &Args) -> Result<i32, String> {
             );
         }
         let meta = json!({"kind": a.command, "api": api.name(), "size": size, "device": x.device,
-                          "database": x.database});
+                          "database": x.database, "light": x.light});
         write_results(&out, &meta, &results)?;
     }
+    println!("wrote {}", out.display());
+    Ok(code)
+}
+
+/// The whole-level views (AUD-BC1's bc1view): from above the level's middle, high from the south-west, low from the
+/// north-east and middling from the south-east (yaw, pitch in degrees; distance in metres).
+const WORLD_VIEWS: [(&str, f64, f64, f64); 3] = [
+    ("high_sw", 225.0, 35.0, 350.0),
+    ("low_ne", 45.0, 12.0, 120.0),
+    ("mid_se", 135.0, 22.0, 220.0),
+];
+
+/// A world note's kind, for the counts in `results.json`.
+fn note_kind(note: &str) -> &'static str {
+    for k in [
+        "no-mesh",
+        "no-layout",
+        "no-entry",
+        "no-program",
+        "layout-fallback",
+        "bound-empty",
+        "missing-texture",
+        "dimension",
+        "shader-set",
+        "strip:",
+        "water:",
+        "patch shader",
+        "terrain:",
+        "post-process:",
+        "placements:",
+        "sky",
+        "weather",
+    ] {
+        if note.contains(k) {
+            return k;
+        }
+    }
+    "other"
+}
+
+/// `world` (round RX-TOOLS-1, AUD-BC1's bc1view made a command): each level named, of any root (battlefield-opfor's
+/// `engine\` and `modules\` levels included: `bc2_render::level::load`), drawn whole on Direct3D 11 - objects, group
+/// members, terrain, strips, water, sky, the weather's light and DICE's post-process - from [`WORLD_VIEWS`];
+/// `<out>/<lv>_<view>.png` and `results.json` (counts, notes by kind, per view the draws made, refused and the pixels
+/// drawn). A draw the device refuses is recorded and left out; a level that does not load is recorded (exit 1).
+fn world(a: &Args, root: &Path, levels: &[String], out: &Path) -> Result<i32, String> {
+    if levels.is_empty() {
+        return Err("world: name the levels".into());
+    }
+    let mut dev = bc2_render::d3d::Device::new(a.warp).map_err(|e| e.to_string())?;
+    let (w, h) = (a.size.max(64), (a.size.max(64) * 9 / 16).max(36));
+    let mut results: BTreeMap<String, Value> = BTreeMap::new();
+    let mut code = 0;
+    for lv in levels {
+        let lv = lv.to_lowercase();
+        let t0 = std::time::Instant::now();
+        let mut world = match bc2_render::level::load(root, &lv) {
+            Ok(x) => x,
+            Err(e) => {
+                println!("{lv}: LOAD FAILED {e}");
+                results.insert(lv, json!({"error": e.to_string()}));
+                code = 1;
+                continue;
+            }
+        };
+        let c = world.counts;
+        let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();
+        for n in &world.notes {
+            *kinds.entry(note_kind(n)).or_default() += 1;
+        }
+        // the target: the terrain's middle, else the objects' centroid
+        let target = if let Some(t) = &world.terrain {
+            let (x, z) = (
+                f64::midpoint(f64::from(t.hf.min[0]), f64::from(t.hf.max[0])),
+                f64::midpoint(f64::from(t.hf.min[2]), f64::from(t.hf.max[2])),
+            );
+            [x, t.hf.height(x, z), z]
+        } else {
+            let n = f64::from(u32::try_from(world.objects.len().max(1)).unwrap_or(u32::MAX));
+            let s = world.objects.iter().fold([0.0; 3], |s, i| {
+                [s[0] + i.world[3], s[1] + i.world[7], s[2] + i.world[11]]
+            });
+            s.map(|v| v / n)
+        };
+        println!(
+            "{lv}: objects {} members {} meshes {} strips {} water {} terrain {} ({:.1} s)",
+            c.objects,
+            c.members,
+            c.meshes,
+            c.strips,
+            c.water,
+            if world.terrain.is_some() { "yes" } else { "NONE" },
+            t0.elapsed().as_secs_f64()
+        );
+        let mut views = BTreeMap::new();
+        for (tag, yaw, pitch, dist) in WORLD_VIEWS {
+            let (yaw, pitch) = (yaw.to_radians(), pitch.to_radians());
+            let eye = [
+                target[0] + dist * pitch.cos() * yaw.sin(),
+                target[1] + dist * pitch.sin(),
+                target[2] + dist * pitch.cos() * yaw.cos(),
+            ];
+            let cam = bc2_render::frame::Camera::look(
+                eye,
+                target,
+                60f64.to_radians(),
+                0.5,
+                4000.0,
+                f64::from(w) / f64::from(h),
+            );
+            let raw = world.raw().clone();
+            let r = world
+                .frame(&cam, target, [w, h], true)
+                .and_then(|f| dev.render(&f, &world.textures, &raw));
+            let r = match r {
+                Ok(r) => r,
+                Err(e) => {
+                    println!("  {tag}: FAILED {e}");
+                    views.insert(tag, json!({"error": e.to_string()}));
+                    code = 1;
+                    continue;
+                }
+            };
+            let drawn = r.classes.iter().filter(|&&k| k > 0).count();
+            let nan = r.hdr.iter().filter(|v| !v.is_finite()).count();
+            let mut unique: Vec<&String> = r.refused.iter().collect();
+            unique.sort();
+            unique.dedup();
+            println!(
+                "  {tag}: {} draws, {} refused ({} unique), drawn {drawn} of {}, non-finite {nan}",
+                r.draws,
+                r.refused.len(),
+                unique.len(),
+                w * h
+            );
+            if r.ldr.is_empty() {
+                views.insert(
+                    tag,
+                    json!({"draws": r.draws, "refused": r.refused.len(), "drawn": drawn,
+                                         "note": "no post-process: no picture"}),
+                );
+            } else {
+                qa::save_png(&out.join(format!("{lv}_{tag}.png")), w, h, &r.ldr).map_err(|e| e.to_string())?;
+                views.insert(
+                    tag,
+                    json!({"draws": r.draws, "refused": r.refused.len(), "refused_unique": unique,
+                                         "drawn": drawn, "non_finite": nan}),
+                );
+            }
+        }
+        results.insert(
+            lv,
+            json!({"counts": {"objects": c.objects, "members": c.members, "meshes": c.meshes,
+                              "overridden": c.overridden, "strips": c.strips, "water": c.water},
+                   "terrain": world.terrain.is_some(), "note_kinds": kinds, "notes": world.notes,
+                   "views": views, "seconds": t0.elapsed().as_secs_f64()}),
+        );
+    }
+    let meta = json!({"kind": "world", "api": "dx11", "size": [w, h], "root": root.display().to_string(),
+                      "device": if a.warp { "Direct3D 11 (WARP)" } else { "Direct3D 11" }});
+    write_results(out, &meta, &results)?;
     println!("wrote {}", out.display());
     Ok(code)
 }
@@ -478,6 +721,11 @@ mod tests {
         );
         assert_eq!(a.at, Some((1.5, -2.0)));
         assert!(parse(&v(&["compare", "m", "--api", "dx9"])).is_err());
+        // round RX-TOOLS-1: the whole-level view, on Direct3D 11 only
+        assert!(wants(&v(&["world", "mp_005"])));
+        let w = parse(&v(&["world", "sp_01_greenacres", "wake_island_s"])).unwrap();
+        assert_eq!((w.api.as_str(), w.size, w.meshes.len()), ("dx11", 960, 2));
+        assert!(parse(&v(&["world", "mp_005", "--api", "dx9"])).is_err());
         assert!(parse(&v(&["render", "m", "--api", "dx9", "--opaque"])).is_err());
     }
 }

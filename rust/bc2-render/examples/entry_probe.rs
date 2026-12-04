@@ -1,6 +1,7 @@
 //! One shader database entry of a level, as the database holds it (round R5d's diagnosis tool): its programs (key
 //! bytes, layout, state), each program's vertex and pixel shader reflection, the blocks' constants, textures and
-//! engine textures; `PROBE_DUMP=<folder>` writes the shaders' DXBC there.
+//! engine textures; the mesh parts' layout names holding the substring; `PROBE_DUMP=<folder>` writes the shaders'
+//! DXBC there.
 //!
 //! `cargo run --release -p bc2-render --example entry_probe -- <level> <entry substring>`
 #![allow(
@@ -18,7 +19,7 @@ mod common;
 
 use bc2_formats::shaderdb::query;
 use bc2_render::dxbc;
-use bc2_render::files::{Files, level_folders, package_stack};
+use bc2_render::files::{Files, level_folders, package_stack_for_opfor};
 use bc2_render::material::Db;
 
 fn main() {
@@ -29,7 +30,7 @@ fn main() {
     let files = if bc2_gamefs::game::work_dir(&opfor).join("levels").join(&lv).is_dir() {
         Files::new(&level_folders(&opfor, &lv))
     } else {
-        Files::bundles(&package_stack(&opfor.join("game"), &lv).expect("a package level")).expect("bundles")
+        Files::bundles(&package_stack_for_opfor(&opfor, &lv).expect("a package level")).expect("bundles")
     };
     let name = format!("levels/{lv}/shaders/dx11_single.res");
     let data = files.read(&name).or_else(|| {
@@ -38,6 +39,12 @@ fn main() {
     });
     let db = Db::parse(&data.expect("database")).unwrap();
     let s = |b: &[u8]| String::from_utf8_lossy(b).into_owned();
+    // the mesh parts' layout names holding the substring (`<mesh>_lod<N>/<part>/<technique>`)
+    let mut parts: Vec<String> = db.parts.keys().map(|k| s(k)).filter(|k| k.contains(&want)).collect();
+    parts.sort();
+    for p in parts {
+        println!("part {p}");
+    }
     let mut names: Vec<String> = db.entries.keys().map(|k| s(k)).filter(|k| k.contains(&want)).collect();
     names.sort();
     for e in names {
