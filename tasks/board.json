@@ -2212,6 +2212,30 @@
 "version": ""
 },
 {
+"category": "shaders",
+"code": "BF43-SHD-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-shd-06",
+"lane": "next",
+"note": "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"render-audit",
+"bf1943-vanilla"
+],
+"title": "BF1943 Dx9 sky: xenolith's translated Dx9 sky program is a 1-instruction stub that draws solid green",
+"version": ""
+},
+{
 "category": "bf1943-native",
 "code": "BF43-SM",
 "contention": false,
@@ -13520,7 +13544,7 @@
 },
 {
 "category": "shaders",
-"code": "RX-BF43-12",
+"code": "TOOL-01",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
@@ -13528,7 +13552,7 @@
 "rx-bf43-2"
 ],
 "id": "rx-bf43-12",
-"lane": "next",
+"lane": "done",
 "note": "RX-BF43-2 translates BF1943's own sky Environment programs. The PC engine resolves their 36 volumetric-cloud constants at 0x00BE33C0 and writes them every frame at 0x00BDDA10 (through 0x005BB850) from the level's DynamicCloudLayerData. bc2-render does not feed them, so its sky frame proves nothing either way. Blocks play: no.",
 "onRoadmap": true,
 "repo": "suite",
@@ -13825,7 +13849,7 @@
 },
 {
 "category": "shaders",
-"code": "RX-TOOLS-3",
+"code": "TOOL-03",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
@@ -13833,7 +13857,7 @@
 "rx-tools-1"
 ],
 "id": "rx-tools-3",
-"lane": "next",
+"lane": "done",
 "note": "No offline particle path exists, so neither audit could verify emitters (BFBC1's 12 Systems/Emitter entries, BF1943's 12 emitter programs, houseeffects fire / fog / smoke). Blocks play: no.",
 "onRoadmap": true,
 "repo": "suite",
@@ -13847,7 +13871,7 @@
 "tooling"
 ],
 "title": "bc2-render: emitter / particle renderer for offline emitter checks",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "shaders",
@@ -15043,6 +15067,31 @@
 ],
 "title": "Static group members editable",
 "version": "0.12.0"
+},
+{
+"category": "shaders",
+"code": "SHD-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "shd-01",
+"lane": "next",
+"note": "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"render-audit",
+"bf1943-vanilla",
+"bfbc1"
+],
+"title": "Translated emitter shaders: feed the real vertex-shadow factor per API, read PC linear depth, drop invScreenSize, fix Wake's Dx9 emitter VS (BFBC1 and BF1943)",
+"version": ""
 },
 {
 "category": "pacific",

@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06"]
 
 [[priority]]
 rank = 3
@@ -1598,6 +1598,22 @@ tags = ["shaders", "tooling"]
 done = "2026-10-31"
 body = "Stuck give-up with default settings, flag-file validation, flight and hybrid bounds, filter-aware heuristic; tests"
 source = "project-opfor-bf1943 bundle 15d9348"
+
+[[task]]
+id = "bf43-shd-06"
+code = "BF43-SHD-06"
+title = "BF1943 Dx9 sky: xenolith's translated Dx9 sky program is a 1-instruction stub that draws solid green"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["render-audit", "bf1943-vanilla"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail."
+scope = "Fix home: xenolith Dx9 lowering for the sky Environment programs. Proof: bc2-render sky frames on Dx9 matching Dx10/11 within RX-REND1's tolerance on the four levels. Starts after BC1-SHD-04 merges. Est 6 h."
+source = "_rounds/rx-rend1/results.json (round RX-REND1, 2026-12-04)"
 
 [[task]]
 id = "bf43-sm"
@@ -9314,14 +9330,16 @@ source = "_rounds/rx-bf43-a/results.json (round RX-BF43-A, 2026-12-04)"
 
 [[task]]
 id = "rx-bf43-12"
-code = "RX-BF43-12"
+code = "TOOL-01"
 title = "bc2-render draws the sky: volumetric cloud constants fed from the level's DynamicCloudLayerData, as the PC engine does"
-lane = "next"
+lane = "done"
 repos = ["suite"]
 category = "shaders"
 tags = ["pacific", "render-audit", "tooling", "bf1943-vanilla"]
 raised = "2026-12-04"
+done = "2026-12-04"
 depends = ["rx-bf43-2"]
+renamed_from = ["RX-BF43-12"]
 score = { d = 3, t = 4, h = 10.0 }
 needs_slot = true
 est_h = 10.0
@@ -9559,14 +9577,18 @@ decisions = [
 
 [[task]]
 id = "rx-tools-3"
-code = "RX-TOOLS-3"
+code = "TOOL-03"
 title = "bc2-render: emitter / particle renderer for offline emitter checks"
-lane = "next"
+lane = "done"
 repos = ["suite"]
 category = "shaders"
 tags = ["render-audit", "tooling"]
 raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-04"
 depends = ["rx-tools-1"]
+renamed_from = ["RX-TOOLS-3"]
+version = "unreleased"
 score = { d = 4, t = 4, h = 12.0 }
 needs_slot = true
 est_h = 12.0
@@ -9576,6 +9598,7 @@ source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation after RX-BF43-2", choice = "the emitter VTex vertex-shadow factor may be 0 (as DICE's PC VTex programs read it) only if it does not change how the particles look; prove it with an A/B against DICE's donor programs in this renderer" },
+    { date = "2026-12-04", by = "the coordinator", source = "_rounds/rx-rend1/results.json (round RX-REND1, 2026-12-04)", choice = "the user's condition is NOT met: factor 0 darkens the smoke to about half brightness (MP_005, Wake, Harbour, Greenacres; mean 8-bit diff 18-29), so 0 is not used; SHD-01 feeds the real factor" },
 ]
 
 [[task]]
@@ -10400,6 +10423,25 @@ version = "0.12.0"
 benchmarks = ["SG1"]
 body = "Static group members editable (Wake: 2,999 of its objects): selected, moved and turned with the gizmo, deleted, duplicated, pasted and placed into a group from the asset browser like any object, one History step each ..."
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-2"
+
+[[task]]
+id = "shd-01"
+code = "SHD-01"
+title = "Translated emitter shaders: feed the real vertex-shadow factor per API, read PC linear depth, drop invScreenSize, fix Wake's Dx9 emitter VS (BFBC1 and BF1943)"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["render-audit", "bf1943-vanilla", "bfbc1"]
+raised = "2026-12-04"
+score = { d = 4, t = 4, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen."
+scope = "Fix home: xenolith frostbite-shaders. Per API, feed the factor the way DICE's PC programs get it (Dx10/11 stream 2 on ShaderFragment; Dx9 the vertex-shadow-map texel); convert the depth read to PC linear depth; replace invScreenSize with what the PC sets; fix Wake's Dx9 VS. Proof: bc2-render particle A/B (translated vs DICE donor within 1 step at the real factor, PC depth) on MP_005, Wake, Harbour, Greenacres, all three APIs. Starts after BC1-SHD-04 merges (same crate). Est 12 h."
+source = "_rounds/rx-rend1/results.json (round RX-REND1, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation after RX-BF43-2", choice = "the emitter VTex shadow factor may be 0 only if it does not change how particles look" },
+]
 
 [[task]]
 id = "skin-remap"
