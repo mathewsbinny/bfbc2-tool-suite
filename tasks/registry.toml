@@ -2011,6 +2011,25 @@ body = "Runtime features ported, the stock-MP bots layer, a console aimer CLI, l
 source = "bfo 911dea4"
 
 [[task]]
+id = "bfo-tidy1"
+code = "BFO-TIDY1"
+title = "battlefield-opfor tidy: opfor-host under CI's clippy -D warnings, K27's shader-spec correction, delete work/navkit_bf1943"
+lane = "next"
+repos = ["bfo", "suite"]
+category = "repos"
+tags = ["quality", "docs"]
+raised = "2026-12-04"
+score = { d = 2, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no."
+scope = "Three parts. (1) K27: recheck every listed edit against the suite's current spec, ROADMAP and later rulings (shaders 100% of 2026-11-28, RX-BF43-2, RX-BC1-*), make the edits that are still true, regenerate with bc2tools spec, settle K27 in contradictions.md with the evidence. (2) opfor-host lint: after BOT-MOVE1 merges (it edits opfor-host), run clippy -D warnings on opfor-host for i686-pc-windows-msvc, fix at the root (no blanket allows; a targeted allow only with a reason), add it to bfo's CI workflow and the merge checks. (3) The coordinator deletes work/navkit_bf1943 after PORT-FRESH1 finishes, checking for junctions first. Est 8 h."
+source = "coordinator review of battlefield-opfor, 2026-12-04"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) after the coordinator's battlefield-opfor tidiness review", choice = "add opfor-host to CI's lint check and fix what it turns up; make the K27 spec correction; delete navkit_bf1943" },
+]
+
+[[task]]
 id = "bot-gate1"
 code = "BOT-GATE1"
 title = "The causeway navigation gate per level in Setup (BOT-MEAS1's gate idea), logged and shown"

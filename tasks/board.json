@@ -2826,6 +2826,30 @@
 "version": ""
 },
 {
+"category": "repos",
+"code": "BFO-TIDY1",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "bfo-tidy1",
+"lane": "next",
+"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no.",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": {
+"d": 2,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"quality",
+"docs"
+],
+"title": "battlefield-opfor tidy: opfor-host under CI's clippy -D warnings, K27's shader-spec correction, delete work/navkit_bf1943",
+"version": ""
+},
+{
 "category": "release",
 "code": "BOT-GATE1",
 "contention": false,
