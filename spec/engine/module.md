@@ -1,6 +1,6 @@
 # OPFOR's game module: every patch point in BFBC2Game.exe
 
-Project OPFOR BFBC2's game module (`opfor.dll`, loaded through a `dinput8.dll` proxy: `opfor:src/dll/`) changes the
+Project OPFOR BFBC2's game module (`opfor.dll`, loaded through a `dinput8.dll` proxy: `opfor@5d0feba23202:src/dll/`) changes the
 running `BFBC2Game.exe` at fixed addresses: trampoline hooks, byte patches, call-site redirects, vtable and import
 slots. This file lists every address the module's source uses, what it changes and why, and how the module checks
 it is patching the executable it was written for. Written by round SPG2 (2026-11-22) from a read of all of `src/dll`
@@ -26,10 +26,10 @@ functions the offline host and the menus call) match; any mismatch logs `SIGNATU
 The import-table patches of the network guard and the user-data redirect are made earlier, in `DllMain`, and need only
 the image check.
 
-[code: opfor:src/dll/bc2.h:1]
-[code: opfor:src/dll/bc2.h:136-158]
-[code: opfor:src/dll/opfor.cpp:162-188]
-[code: opfor:src/dll/opfor.cpp:370]
+[code: opfor@5d0feba23202:src/dll/bc2.h:1]
+[code: opfor@5d0feba23202:src/dll/bc2.h:136-158]
+[code: opfor@5d0feba23202:src/dll/opfor.cpp:162-188]
+[code: opfor@5d0feba23202:src/dll/opfor.cpp:370]
 [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:17-18]
 
 ### MOD-HOOK-1: A hook is a 5 - 27 byte jump to a 32-byte trampoline, after its bytes are checked
@@ -42,10 +42,10 @@ compares them, allocates a 32-byte executable trampoline holding the original by
 feature is skipped. The start-request hook of the offline host is hand-rolled the same way (6-byte prologue); the 51
 diagnostic probes use 64-byte `pushad` stubs that call the probe and run the relocated bytes.
 
-[code: opfor:src/dll/hook.cpp:236-265]
-[code: opfor:src/dll/hook.h:43-49]
-[code: opfor:src/dll/opfor.cpp:306-335]
-[code: opfor:src/dll/probes.cpp:821-850]
+[code: opfor@5d0feba23202:src/dll/hook.cpp:236-265]
+[code: opfor@5d0feba23202:src/dll/hook.h:43-49]
+[code: opfor@5d0feba23202:src/dll/opfor.cpp:306-335]
+[code: opfor@5d0feba23202:src/dll/probes.cpp:821-850]
 
 ### MOD-HOOK-2: Patches are committed together, with the game's other threads suspended
 
@@ -57,9 +57,9 @@ run 1 ms at a time (up to 20 tries), the bytes compared again, then written with
 `FlushInstructionCache`. All or nothing: changed bytes or a thread stuck in a range writes none of them. Writes after
 start-up (the stats listener's vtable slot, the prompts' platform string) are immediate.
 
-[code: opfor:src/dll/hook.cpp:87-138]
-[code: opfor:src/dll/hook.cpp:140-234]
-[code: opfor:src/dll/hook.h:30-32]
+[code: opfor@5d0feba23202:src/dll/hook.cpp:87-138]
+[code: opfor@5d0feba23202:src/dll/hook.cpp:140-234]
+[code: opfor@5d0feba23202:src/dll/hook.h:30-32]
 
 ### MOD-HOOK-3: What is checked before writing, and what is not
 
@@ -71,13 +71,13 @@ relies on; each probe. Not checked: levelfix's four import slots (read and repla
 listener's run-time vtable slot, the network and user-data import slots (matched by the resolved function's address,
 not by place).
 
-[code: opfor:src/dll/patches.cpp:43-46]
-[code: opfor:src/dll/profile.cpp:122-127]
-[code: opfor:src/dll/boatrelease.cpp:155-160]
-[code: opfor:src/dll/levelfix.cpp:801-805]
-[code: opfor:src/dll/levelfix.cpp:848-853]
-[code: opfor:src/dll/persistence.cpp:210-225]
-[code: opfor:src/dll/net.cpp:336-337]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:43-46]
+[code: opfor@5d0feba23202:src/dll/profile.cpp:122-127]
+[code: opfor@5d0feba23202:src/dll/boatrelease.cpp:155-160]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:801-805]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:848-853]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:210-225]
+[code: opfor@5d0feba23202:src/dll/net.cpp:336-337]
 
 ### MOD-CNT-1: 221 addresses in 27 files
 
@@ -91,7 +91,7 @@ globals it reads, bytes it only verifies and return addresses it compares. Per f
 levelfix 23, server_browser 22, navgen 18, persistence 16, input 16, stats_screens 13, profile 12, navquery 11, the
 rest 1 - 9 (horn, padaimer, captureprobe, net, userdata, dinput8_proxy: none fixed).
 
-[data: a read of every file of opfor:src/dll, round SPG2 2026-11-22: addresses the code uses (patched, hooked, called, read or verified), comment-only mentions excluded (about 358 distinct hex values counting comments)]
+[data: a read of every file of opfor@5d0feba23202:src/dll, round SPG2 2026-11-22: addresses the code uses (patched, hooked, called, read or verified), comment-only mentions excluded (about 358 distinct hex values counting comments)]
 
 ## 2. The patch points by feature
 
@@ -112,12 +112,12 @@ Status: **implemented** · Variants: PC
 | 0x920360, 0x588910, 0x588940, 0x9299B0, 0xF7C600, 0x12FBB40, 0x929A70 | calls | menu events: acquire, add string / value, queue, make bool / string, send |
 | 0x54AF2C (to 0x54AF42) | patch, 22 bytes -> `E9` to a stub + 17 x `90` | `Session::createClient`'s transport choice: with the local flag (+0xD4) the in-memory link (mode 0). `[patches] local_inmemory_transport=1` |
 
-[code: opfor:src/dll/bc2.h:15-27]
-[code: opfor:src/dll/bc2.h:52]
-[code: opfor:src/dll/bc2.h:96-108]
-[code: opfor:src/dll/opfor.cpp:192-211]
-[code: opfor:src/dll/patches.cpp:30-72]
-[code: opfor:src/dll/patches.cpp:145-149]
+[code: opfor@5d0feba23202:src/dll/bc2.h:15-27]
+[code: bfo:crates/opfor-host/src/hooks.rs:17]
+[code: opfor@5d0feba23202:src/dll/bc2.h:96-108]
+[code: opfor@5d0feba23202:src/dll/opfor.cpp:192-211]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:30-72]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:145-149]
 [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:93-98]
 
 ### MOD-PATCH-1: Vietnam without sign-in, and scoring with fewer than four players
@@ -130,8 +130,8 @@ Status: **implemented** · Variants: PC
 | 0x75FE35 | patch `75 10` -> `EB 10` | skips the `showNamRedeemPopup` event. Same gate |
 | 0x865F36, 0x86FD12, 0x842E6A, 0x842E9A, 0x83B591 | patch `83 F8 04 73` -> `83 F8 00 73` at each | the "fewer than 4 players: no scoring / stats" tests (`call 0x53F430; cmp eax, 4; jae`); all five or none. `[patches] offline_scoring=1` |
 
-[code: opfor:src/dll/patches.cpp:91-108]
-[code: opfor:src/dll/patches.cpp:123-132]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:91-108]
+[code: bfo:crates/opfor-host/src/hooks.rs:52-58] [code: bfo:crates/opfor-host/src/hooks.rs:686-697]
 [doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:29]
 [doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:239]
 
@@ -155,13 +155,13 @@ All gated by `[gamemode] pacific_war=1`, and all after the first row only if tha
 | 0xF7C5D0 | call | make an int menu value (`opforPacific`, `opforGameMod`) |
 | 0xF88510, 0xF9C9E0 | hooks | HUD icon lookup and icon-set load: diagnostics only (`[debug] icon_probe=0`), installed even without the Pacific War |
 
-[code: opfor:src/dll/gamemode.cpp:47-58]
-[code: opfor:src/dll/gamemode.cpp:119-123]
-[code: opfor:src/dll/gamemode.cpp:233-260]
-[code: opfor:src/dll/gamemode.cpp:291-303]
-[code: opfor:src/dll/gamemode.cpp:376-380]
-[code: opfor:src/dll/gamemode.cpp:462-512]
-[code: opfor:src/dll/gamemode.cpp:636-711]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:47-58]
+[code: bfo:crates/opfor-host/src/eras/pacific.rs:26-30]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:233-260]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:291-303]
+[code: bfo:crates/opfor-host/src/eras/pacific.rs:39-43]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:462-512]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:636-711]
 [doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:24-75]
 
 ### MOD-BRWS-1: The offline server browser and the mode names
@@ -178,12 +178,12 @@ Status: **implemented** · Variants: PC
 | 0x9421F0 | hook, 6 bytes | the `multiplayerMaps` builder: Onslaught records, Pacific / Vietnam order |
 | 0x5ECF60, 0x5ED370, 0x951480, 0x956A80, 0x958BF0, 0x42C300 | calls | server record, level catalogue, server rows, tree walk |
 
-[code: opfor:src/dll/bc2.h:55-56]
-[code: opfor:src/dll/server_browser.cpp:377-416]
-[code: opfor:src/dll/server_browser.cpp:429-491]
-[code: opfor:src/dll/server_browser.cpp:508-509]
-[code: opfor:src/dll/server_browser.cpp:787-808]
-[code: opfor:src/dll/ui_frame.cpp:15-35]
+[code: bfo:crates/opfor-host/src/hooks.rs:48-49]
+[code: opfor@5d0feba23202:src/dll/server_browser.cpp:377-416]
+[code: opfor@5d0feba23202:src/dll/server_browser.cpp:429-491]
+[code: bfo:crates/opfor-host/src/server_browser.rs:937-938]
+[code: opfor@5d0feba23202:src/dll/server_browser.cpp:787-808]
+[code: opfor@5d0feba23202:src/dll/ui_frame.cpp:15-35]
 
 ### MOD-FIX-1: Engine guards for levels built from other builds' data
 
@@ -206,13 +206,13 @@ Always on: the console Onslaught ports and the WW2 levels reach engine paths DIC
 A vectored exception handler logs every access violation with its instruction pointer in 0x401000 - 0x1400000,
 with detail for 0x6EFCA4 (Md5Buffer), 0xAB4E58 and 0xFF2AC2.
 
-[code: opfor:src/dll/levelfix.cpp:32-94]
-[code: opfor:src/dll/levelfix.cpp:192-193]
-[code: opfor:src/dll/levelfix.cpp:254-279]
-[code: opfor:src/dll/levelfix.cpp:323-393]
-[code: opfor:src/dll/levelfix.cpp:492-616]
-[code: opfor:src/dll/levelfix.cpp:757-760]
-[code: opfor:src/dll/levelfix.cpp:812-854]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:32-94]
+[code: bfo:crates/opfor-host/src/levelfix/diag.rs:62-63]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:254-279]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:323-393]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:492-616]
+[code: bfo:crates/opfor-host/src/levelfix/render.rs:21-23] [code: bfo:crates/opfor-host/src/levelfix/render.rs:100-102]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:812-854]
 
 ### MOD-IN-1: Controller input and on-screen prompts
 
@@ -227,12 +227,12 @@ Status: **implemented** · Variants: PC
 | 0x59F6C0, 0x758800 | hooks, 6 bytes | the interaction-prompt and hint key names |
 | 0x81ADA8 | redirect from 0x7ED7A0 | the client input frame's restriction call: the landing gear, the boat release and the tank horn (entry input 35) share it |
 
-[code: opfor:src/dll/input.cpp:61-63]
-[code: opfor:src/dll/input.cpp:211-252]
-[code: opfor:src/dll/input.cpp:930-986]
-[code: opfor:src/dll/prompts.cpp:47-63]
-[code: opfor:src/dll/prompts.cpp:169-194]
-[code: opfor:src/dll/inputframe.cpp:19-59]
+[code: opfor@5d0feba23202:src/dll/input.cpp:61-63]
+[code: opfor@5d0feba23202:src/dll/input.cpp:211-252]
+[code: opfor@5d0feba23202:src/dll/input.cpp:930-986]
+[code: opfor@5d0feba23202:src/dll/prompts.cpp:47-63]
+[code: opfor@5d0feba23202:src/dll/prompts.cpp:169-194]
+[code: opfor@5d0feba23202:src/dll/inputframe.cpp:19-59]
 [doc: bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-104]
 
 ### MOD-WW2-1: The WW2 gameplay patches
@@ -248,15 +248,15 @@ Status: **implemented** · Variants: PC, BF1943
 | 0x637770 | hook, 6 bytes | the voice-over event raise: the multikill call-out | always |
 | 0x636010 | hook, 6 bytes | the voice-over matcher: diagnostics | `[debug] vo_probe=0` |
 
-[code: opfor:src/dll/repair.cpp:33-37]
-[code: opfor:src/dll/repair.cpp:147-163]
-[code: opfor:src/dll/gear.cpp:41-48]
-[code: opfor:src/dll/gear.cpp:192-216]
-[code: opfor:src/dll/boatrelease.cpp:34-38]
-[code: opfor:src/dll/boatrelease.cpp:148-166]
-[code: opfor:src/dll/horn.cpp:46-60]
-[code: opfor:src/dll/voprobe.cpp:29-33]
-[code: opfor:src/dll/voprobe.cpp:113-121]
+[code: opfor@5d0feba23202:src/dll/repair.cpp:33-37]
+[code: opfor@5d0feba23202:src/dll/repair.cpp:147-163]
+[code: opfor@5d0feba23202:src/dll/gear.cpp:41-48]
+[code: opfor@5d0feba23202:src/dll/gear.cpp:192-216]
+[code: opfor@5d0feba23202:src/dll/boatrelease.cpp:34-38]
+[code: opfor@5d0feba23202:src/dll/boatrelease.cpp:148-166]
+[code: opfor@5d0feba23202:src/dll/horn.cpp:46-60]
+[code: opfor@5d0feba23202:src/dll/voprobe.cpp:29-33]
+[code: opfor@5d0feba23202:src/dll/voprobe.cpp:113-121]
 [doc: private:opfor-research/research/WW2_REPAIR_STATIONS_LANDING_GEAR_RE_2026-11-14.md:186]
 
 ### MOD-PERS-1: The offline career, the profile and the stats screens
@@ -274,14 +274,14 @@ Status: **implemented** · Variants: PC
 | 0x76EC30 | hook, 6 bytes | the main menu's extern getter: My Stats, Weapons & Gadgets, `opforPacific` (`[stats] screens=1`) |
 | 0x92AB10 and the menu-event calls | calls | the Onslaught stopwatch's HUD events (ONS-END-1) |
 
-[code: opfor:src/dll/persistence.cpp:48-57]
-[code: opfor:src/dll/persistence.cpp:210-225]
-[code: opfor:src/dll/persistence.cpp:517-520]
-[code: opfor:src/dll/profile.cpp:105-130]
-[code: opfor:src/dll/profile.cpp:217]
-[code: opfor:src/dll/stats_screens.cpp:52-64]
-[code: opfor:src/dll/stats_screens.cpp:632-640]
-[code: opfor:src/dll/onslaught_hud.cpp:48-75]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:48-57]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:210-225]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:517-520]
+[code: bfo:crates/opfor-host/src/profile.rs:20-21] [code: bfo:crates/opfor-host/src/profile.rs:207-216] [code: bfo:crates/opfor-host/src/profile.rs:223-245]
+[code: opfor@5d0feba23202:src/dll/profile.cpp:217]
+[code: opfor@5d0feba23202:src/dll/stats_screens.cpp:52-64]
+[code: opfor@5d0feba23202:src/dll/stats_screens.cpp:632-640]
+[code: opfor@5d0feba23202:src/dll/onslaught_hud.cpp:48-75]
 [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:174-185]
 
 ### MOD-DEV-1: Diagnostics and AI research, off by default
@@ -297,12 +297,12 @@ offsets at 0xF20B48 / 0xF20BB0), the pathfinder counters, `[dev] navgen` (the Ky
 `[dev] navsample` (hook 0xB0D370), `[debug] kill_probe` (hooks 0x870070, 0x86DC90, 0x86C070, 0x86BE20) and
 `[debug] capture_probe` (hardware breakpoints, no fixed address). None of these is on in a play install.
 
-[code: opfor:src/dll/probes.cpp:71-218]
-[code: opfor:src/dll/forceai.cpp:19-47]
-[code: opfor:src/dll/sectoroffsets.cpp:20-58]
-[code: opfor:src/dll/navgen.cpp:396-421]
-[code: opfor:src/dll/navsample.cpp:349-398]
-[code: opfor:src/dll/killprobe.cpp:124-143]
+[code: opfor@5d0feba23202:src/dll/probes.cpp:71-218]
+[code: bfo:crates/opfor-host/src/ai_runtime.rs:20-25] [code: bfo:crates/opfor-host/src/ai_runtime.rs:207-222]
+[code: bfo:crates/opfor-host/src/ai_runtime.rs:27-33] [code: bfo:crates/opfor-host/src/ai_runtime.rs:262-297]
+[code: opfor@5d0feba23202:src/dll/navgen.cpp:396-421]
+[code: opfor@5d0feba23202:src/dll/navsample.cpp:349-398]
+[code: bfo:crates/opfor-host/src/probes.rs:14-22] [code: bfo:crates/opfor-host/src/probes.rs:188-261]
 
 ### MOD-IMP-1: The network guard and the user-data redirect patch imports by function
 
@@ -313,10 +313,10 @@ resolved function's address, Winsock (15 functions), WinHTTP (2), `IcmpSendEcho2
 (the network guard: loopback only, NET-*), and Shell32 (3), Kernel32 (17), Advapi32 (7) and `FindWindowA` (user data,
 registry and mutex names redirected; `[paths] userdata=shared` makes it trace-only). No fixed address.
 
-[code: opfor:src/dll/net.cpp:321-349]
-[code: opfor:src/dll/net.cpp:400-426]
-[code: opfor:src/dll/userdata.cpp:416-457]
-[code: opfor:src/dll/opfor.cpp:391-396]
+[code: opfor@5d0feba23202:src/dll/net.cpp:321-349]
+[code: opfor@5d0feba23202:src/dll/net.cpp:400-426]
+[code: opfor@5d0feba23202:src/dll/userdata.cpp:416-457]
+[code: opfor@5d0feba23202:src/dll/opfor.cpp:391-396]
 
 ## 3. The patch-site table (round HK0)
 

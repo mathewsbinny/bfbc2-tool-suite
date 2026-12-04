@@ -195,8 +195,8 @@ writes). Since round OR7 the records are made and judged in the suite (`bc2_inst
 records). Tracker version 4 adds each step's measured peak memory (`peak_mb`: the commit of all its processes) and
 time (`seconds`).
 
-[code: opfor:src/tools/ww2/stepstamps.py:1-38] [code: rust/bc2-install/src/rebuild/tracker.rs:527-660]
-[code: rust/bc2-install/src/rebuild/tracker.rs:663-736] [code: opfor:src/tools/ww2/rebuild_all.py:128-156]
+[code: opfor@5d0feba23202:src/tools/ww2/stepstamps.py:1-38] [code: rust/bc2-install/src/rebuild/tracker.rs:527-660]
+[code: rust/bc2-install/src/rebuild/tracker.rs:663-736] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156]
 [test: rust/bc2-install/src/rebuild/tests.rs::a_record_joins_the_hooks_records_and_decides]
 [test: rust/bc2-install/src/rebuild/tests.rs::record_names_are_stepstamps_keys]
 [test: rust/bc2-install/src/rebuild/tests.rs::a_listing_digest_is_the_hooks]
@@ -251,13 +251,13 @@ of a native call handed its folders inside a JSON string (`wake_install.our_file
 `emitter_atlas` and `fidelity_checks`). Each of these readers waits for every step that writes an OURS root, as the
 list order had it; a test holds `OURS_TOPS` equal to `wake_install.OURS`.
 
-[code: opfor:src/tools/ww2/rebuild_all.py:128-156] [code: opfor:src/tools/ww2/rebuild_all.py:158-171]
-[code: opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:45-53]
-[code: opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76] [code: rust/bc2-install/src/rebuild/tracker.rs:697-704]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_ours_readers_after_every_ours_producer]
-[test: opfor:src/tools/tests/test_rebuild_tracker.py::test_a_run_from_an_empty_work_settles]
-[test: opfor:src/tools/tests/test_rebuild_tracker.py::test_the_install_indexes_are_not_tracked]
+[code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:158-171]
+[code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:45-53]
+[code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76] [code: rust/bc2-install/src/rebuild/tracker.rs:697-704]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_ours_readers_after_every_ours_producer]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_a_run_from_an_empty_work_settles]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_the_install_indexes_are_not_tracked]
 [data: spec/probes/dependencies.py --steps, 2026-11-23, before: READ-BEFORE-WRITE 35 -> 36 (33 files), 35 -> 37 (2), 36 -> 38 (2); after, on the 55 records of OPFOR's rebuild from a seeded-empty work\ww2 (round WW2-ORD1): 0 reads of a later step's output, 362 read-after-write edges (26,529 files), 7 write-after-write (26 files), longest chain 15 steps; rebuild_all --changed --dry afterwards: 0 of 55 steps would run]
 
 ### XDEP-STEP-4: What a step-graph runner must keep
@@ -324,9 +324,9 @@ is proven by the OR15 rebuild: the ports read every OURS root, `wake` among them
 
 [data: OPFOR's 55 step records of the rebuild of 2026-11-22 / 23 joined with every step's outputs: inputs under work\ww2 that no step writes, by folder (install_ports, install_ports_<lv>, install_<lv>\level\objects\vegetation, the caches); a rebuild from a work\ww2 seeded with fonts\, weapon_icons\confirmed, install_ports\, install_ports_<lv>\ and install_<lv>\level\objects\vegetation only (599 files, round WW2-ORD1, 2026-11-23) ran all 55 steps in one pass]
 [data: round WW2-ORC1, 2026-11-23: a rebuild from a work\ww2 seeded with the 14 declared inputs (599 files): 55 steps in 19.0 min, 7,945 files, --changed --dry afterwards 0 of 55; the same 7,945 digests as OPFOR's main checkout after its relics were moved]
-[code: opfor:src/tools/ww2/rebuild_all.py:128-160] [code: opfor:src/tools/ww2/rebuild_all.py:205-225] [code: opfor:src/tools/ww2/wake_install.py:2205-2220]
-[test: opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_external_inputs_cover_the_hand_placed_files_and_the_plan_staging]
-[test: opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_a_run_stops_on_a_missing_external_input_unless_told]
+[code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-160] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:205-225] [code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:2205-2220]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_external_inputs_cover_the_hand_placed_files_and_the_plan_staging]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_a_run_stops_on_a_missing_external_input_unless_told]
 
 ### XDEP-STEP-6: The rebuild oracle holds what the steps write
 
@@ -373,12 +373,12 @@ an install before PR1b-1c holds. The plan left `game\` unchanged (sha256 of 1,58
 
 [data: round WW2-ORD1, 2026-11-23: compare_oracle on the seeded-empty rebuild's hashes, 7,921 of 10,852 identical, differ 28, missing 2,903, extra 0; each missing or differing file joined to the step records of OPFOR's rebuild of 2026-11-22 / 23 (no writer for the relics, the 18 textures and the pickles); the 18 textures' headers (format 10, flags 2 vs 0, smallest mips) against DICE's format-10 textures of the game copy's level bundles; the pickles unpickled and compared]
 [data: round WW2-ORC1, 2026-11-23: the 18 textures' BF1943 sources (format 3, flags 0), the old files (flags 2, smallest levels 16 / 4 / 1 or 8 / 2 / 1) and today's conversions (flags 0, 16 / 8 / 4 or 8 / 4 / 4); archive_relics against the seeded-empty rebuild's 7,945 digests moved 2,903 files (2,798 wake\shaders_hlsl, 78 wake\textures_bf1943, 13 guadal_canal and 14 iwo_jima_s textures_bf1943), 12 emptied folders removed; main's rebuild_all --changed afterwards (30 of 55 steps) and a full rebuild each 7,945 of 7,945 against the seeded-empty rebuild, --changed --dry 0 of 55, a --changed run 0 steps and the same hashes; wake_install.py --plan: 21,117 of 21,197 against the old install oracle (differ 32, missing 48), the 48 missing names searched in every staged file of their level (none), the staged level bundles against the game copy's installed ones entry by entry, Sky_Beach_Generic_RGBA16f equal to mp_common's entry; game\ sha256 before and after the plan: 0 of 1,582 changed]
-[code: opfor:src/tools/ww2/rebuild_all.py:192-196] [code: opfor:src/tools/ww2/wake_shaders.py:734-783]
-[code: opfor:src/tools/ww2/archive_relics.py:37-58]
-[test: opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_hashes_leave_out_the_caches_inside_outputs]
-[test: opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_relics_are_the_files_a_seeded_rebuild_does_not_make]
-[test: opfor:src/tools/tests/test_ww2_textures.py::test_convert_textures_redoes_a_conversion_the_converter_now_writes_otherwise]
-[test: opfor:src/tools/tests/test_ww2_textures.py::test_l8_conversions_follow_dices_level_sizes_and_flags]
+[code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:192-196] [code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:734-783]
+[code: opfor@5d0feba23202:src/tools/ww2/archive_relics.py:37-58]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_hashes_leave_out_the_caches_inside_outputs]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_relics_are_the_files_a_seeded_rebuild_does_not_make]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_textures.py::test_convert_textures_redoes_a_conversion_the_converter_now_writes_otherwise]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_textures.py::test_l8_conversions_follow_dices_level_sizes_and_flags]
 
 ### XDEP-STEP-7: A step that edits another step's output in place depends on the version it read
 
@@ -412,8 +412,8 @@ run rather than read the wrong version.
 
 [code: rust/bc2-install/src/rebuild/tracker.rs:612-620] [code: rust/bc2-install/src/rebuild/tracker.rs:723-736]
 [code: rust/bc2-install/src/rebuild/run.rs:92-171]
-[test: opfor:src/tools/tests/test_rebuild_changed.py::test_a_step_editing_a_file_in_place_reruns_on_the_version_it_edited]
-[test: opfor:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_step_editing_a_file_in_place_reruns_on_the_version_it_edited]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer]
 
 ### XDEP-STEP-8: The step graph: which step waits for which
 
@@ -445,11 +445,11 @@ The records at hand add their edges to the declared ones. After a run, the runne
   re-derives the graph.
 
 [code: rust/bc2-install/src/rebuild/graph.rs:91-181] [code: rust/bc2-install/src/rebuild/mod.rs:187-205]
-[code: rust/bc2-install/src/rebuild/run.rs:580-620] [code: opfor:src/tools/ww2/rebuild_all.py:357-398]
+[code: rust/bc2-install/src/rebuild/run.rs:580-620] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:357-398]
 [test: rust/bc2-install/src/rebuild/tests.rs::the_graph_keeps_every_conflict_in_list_order]
 [test: rust/bc2-install/src/rebuild/tests.rs::the_derived_graph_orders_a_reader_after_its_writer]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order]
-[test: opfor:src/tools/tests/test_rebuild_tracker.py::test_the_levels_run_in_two_parts_and_the_graph_declares_their_reads]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_the_levels_run_in_two_parts_and_the_graph_declares_their_reads]
 [data: round OR7, 2026-11-27: rebuild_all --graph on the tracker-4 records of a seeded-empty rebuild: 55 steps, 514 edges, 62 after the reduction, the longest path 6.2 min of measured step times; no edge between two level chains; the graph derived from the main checkout's tracker-3 records ordered the three chains one after another]
 
 ### XDEP-STEP-9: Running the graph side by side within a memory budget
@@ -475,9 +475,9 @@ rerun that gave the same files are skipped too. The send-backs of XDEP-STEP-7 ar
 [code: rust/bc2-install/src/rebuild/run.rs:206-228] [code: rust/bc2-install/src/rebuild/run.rs:320-577] [code: rust/bc2-install/src/rebuild/sys.rs:1-118]
 [test: rust/bc2-install/src/rebuild/tests.rs::independent_steps_run_side_by_side_within_the_budget_and_a_rerun_skips_them]
 [test: rust/bc2-install/src/rebuild/tests.rs::a_failed_step_stops_the_run_and_keeps_no_record]
-[test: opfor:src/tools/tests/test_rebuild_tracker.py::test_independent_steps_run_side_by_side_and_a_failure_stops_the_run]
-[test: opfor:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer]
-[test: opfor:src/tools/tests/test_rebuild_changed.py::test_a_writer_a_rerun_leaves_unchanged_is_still_sent_back_to]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_independent_steps_run_side_by_side_and_a_failure_stops_the_run]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_writer_a_rerun_leaves_unchanged_is_still_sent_back_to]
 [data: round OR7, 2026-11-27, OPFOR's or7 worktree, work\ww2 seeded with the 14 declared inputs (599 files), a PC shared with other rounds: seeded-empty runs 9.8 min (3 at once, --memory-gb 7) and 10.5 min (4 at once, defaults), a --changed run of all 55 steps 7.6 min (4 at once), against 11.8 - 14 min one after another; each 7,945 of 7,945 against the oracle; --changed with nothing changed 0 of 55 steps (0.2 min); install_ports\plans.json touched: 7 of 55 (wake_translate and the writers XDEP-STEP-7 sends back to), 1.7 min; one leaf's code touched: 1 of 55; wake_install --plan afterwards 21,149 of 21,149; game\ 0 of 1,582 files changed]
 
 ### XDEP-STEP-10: A folder too big to stamp, and the cache budget's calls, are no step's inputs
@@ -500,7 +500,7 @@ Since tracker version 4:
 
 The same records gave a step graph in which no level's chain waits for another's.
 
-[code: opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:38-44] [code: opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:250-281]
+[code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:38-44] [code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:250-281]
 [code: rust/bc2-install/src/rebuild/tracker.rs:26-36]
 [data: round OR7, 2026-11-27: OPFOR's main-checkout records of the rebuild of 2026-11-23 (tracker 3): the guadal_canal chain's record held 33,019 inputs, among them 5,051 of install_iwo_jima_s\level, 1,106 of _qa\object_audit, 271 of menu_install\apply and 527 / 422 files of the iwo_jima_s / coral_sea chains' outputs, and work\ww2\.pruned as an output; the graph derived from them ordered the three chains one after another (write-after-read)]
 

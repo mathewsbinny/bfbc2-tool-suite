@@ -193,7 +193,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:1416-1429"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:1416-1429"
     },
     {
      "kind": "doc",
@@ -1003,7 +1003,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:619-626"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:619-626"
     }
    ],
    "file": "spec/engine/rendering.md",

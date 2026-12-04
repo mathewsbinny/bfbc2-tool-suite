@@ -3,7 +3,7 @@
 The suite's own file, not a game format: a level's collision world sampled on a regular grid, NavKit's input for
 building path data (`hpd.md`). Two writers make it:
 
-- **in game**: Project OPFOR BFBC2's `[dev] navsample` option (`opfor:src/dll/navsample.cpp`), which casts rays and
+- **in game**: Project OPFOR BFBC2's `[dev] navsample` option (`opfor@5d0feba23202:src/dll/navsample.cpp`), which casts rays and
   capsules through the engine's own physics queries while the level runs, into `work\navsample\<name>.bin`;
 - **offline**: `navsample_offline.py` (its writer in Rust, `bc2_navbuild::navsample::write_v3`), which computes the
   same samples from the level's terrain and Havok collision without starting the game, into
@@ -63,7 +63,7 @@ Column (i, j) is the vertical line at (min x + i x pitch, min z + j x pitch); mi
 pitch (to f32 precision), as DICE's generator samples at whole multiples of the pitch so that outlines run halfway
 between samples. Columns are stored **j-major**: column index = j x nx + i.
 
-[code: retired: bfbc2-auto-navkit/tools/navsample.py:71-76] [code: opfor:src/dll/navsample.cpp:292-296]
+[code: retired: bfbc2-auto-navkit/tools/navsample.py:71-76] [code: opfor@5d0feba23202:src/dll/navsample.cpp:292-296]
 [data: 165 of 165 files have min x / pitch and min z / pitch within 0.001 of an integer]
 
 ### NAVS-HDR-3: Run settings
@@ -93,7 +93,7 @@ One record per surface found in a column, from the top down:
 Version 1 records are 8 bytes, versions 2 and 3 20 bytes. A reader gives the normal as component / 127. The offline
 writer stores zeros for the hit words when it has none.
 
-[code: opfor:src/dll/navsample.cpp:178-190] [code: rust/bc2-navbuild/src/navsample.rs:252-273]
+[code: opfor@5d0feba23202:src/dll/navsample.cpp:178-190] [code: rust/bc2-navbuild/src/navsample.rs:252-273]
 [code: rust/bc2-navbuild/src/navsample.rs:304-338]
 [test: rust/bc2-navbuild/src/navsample.rs::records_and_an_interrupted_run] [test: rust/bc2-navbuild/src/navsample.rs::version_3_written_and_read]
 [test: retired: tests/test_f3_native.py::area_navsample]
@@ -130,7 +130,7 @@ Status: **implemented**
 A column's count is one byte. The in-game sampler records at most 32 surfaces a column; the offline writer refuses a
 column of more than 255.
 
-[code: opfor:src/dll/navsample.cpp:57] [code: rust/bc2-navbuild/src/navsample.rs:229-237]
+[code: opfor@5d0feba23202:src/dll/navsample.cpp:57] [code: rust/bc2-navbuild/src/navsample.rs:229-237]
 
 ### NAVS-SMP-1: What a sample is
 
@@ -144,7 +144,7 @@ offline sampler reproduces this from the triangles of the terrain and the placed
 NKS-deep C in Rust (`bc2_navbuild::sampler`, `bfbc2 navkit sample <level> --offline`), bit for bit the NumPy it
 replaced (`navsample_offline.py`'s sampling, now a call into it).
 
-[code: opfor:src/dll/navsample.cpp:144-195] [code: rust/bc2-navbuild/src/sampler/mod.rs:682-785]
+[code: opfor@5d0feba23202:src/dll/navsample.cpp:144-195] [code: rust/bc2-navbuild/src/sampler/mod.rs:682-785]
 [code: rust/bc2-navbuild/src/sampler/mod.rs:839-1145]
 [test: rust/bc2-navbuild/src/sampler/tests.rs::the_cast_layers] [test: rust/bc2-navbuild/src/sampler/tests.rs::the_capsule]
 [test: rust/bc2-navbuild/src/sampler/geom.rs::the_interval_against_brute_force]

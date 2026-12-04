@@ -64,15 +64,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapon_preview.py:311"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapon_preview.py:311"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_preview.py:226-227"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_preview.py:226-227"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/pictures.py:9"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/pictures.py:9"
     }
    ],
    "file": "spec/engine/animation.md",
@@ -85,11 +85,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/animswap.py:4-9"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/animswap.py:4-9"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/animswap.py:48-79"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/animswap.py:48-79"
     },
     {
      "kind": "data",
@@ -110,7 +110,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/animswap.py:82-124"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/animswap.py:82-124"
     },
     {
      "kind": "data",
@@ -135,7 +135,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapons.py:148-181"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:148-181"
     }
    ],
    "file": "spec/engine/animation.md",
@@ -152,7 +152,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapons.py:139-153"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:139-153"
     }
    ],
    "file": "spec/engine/animation.md",
@@ -169,7 +169,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapons.py:303-306"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:303-306"
     }
    ],
    "file": "spec/engine/animation.md",
@@ -186,7 +186,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapons.py:265-302"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:265-302"
     },
     {
      "kind": "doc",
@@ -245,7 +245,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/kits.py:27-34"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/kits.py:27-34"
     },
     {
      "kind": "doc",
@@ -262,11 +262,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/kits.py:6-8"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/kits.py:6-8"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/soldiers.py:16-26"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/soldiers.py:16-26"
     },
     {
      "kind": "doc",
@@ -287,7 +287,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/kitbags.py:6-11"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/kitbags.py:6-11"
     }
    ],
    "file": "spec/engine/animation.md",
@@ -300,15 +300,15 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_skinning.py::test_set_part_fa_changes_only_the_named_parts"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_skinning.py::test_set_part_fa_changes_only_the_named_parts"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_skinning.py::test_single_bone"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_skinning.py::test_single_bone"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/skinning.py:1-28"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/skinning.py:1-28"
     }
    ],
    "file": "spec/engine/animation.md",

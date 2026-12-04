@@ -90,7 +90,7 @@ A tool that takes DICE's values from the game copy must read the Package copy be
 balance. The suite's stock index (`meshview.Index`, used by OPFOR's WW2 weapon ports for their donors) lists Package
 before Dist and keeps the first bundle that holds a name, so the class overrides (WPN-WW2-5) copy the patched M24.
 
-[code: retired: bfbc2-mesh-viewer/meshview.py:54-72] [code: opfor:src/tools/ww2/bf1943_weapons.py:393-397]
+[code: retired: bfbc2-mesh-viewer/meshview.py:54-72] [code: opfor@5d0feba23202:src/tools/ww2/bf1943_weapons.py:393-397]
 
 ## 3. Damage
 
@@ -238,7 +238,7 @@ firearm's spares are 2-9.
 
 [test: retired: core/tests/test_spec_probes.py::spg_weapons]
 [data: spec/probes/weapons.py on the game copy, 2026-11-22: NumberOfMagazines 9999 on 2 player firearms, both in beach/ with copies only in sp_* bundles; every other player firearm 2 .. 9]
-[code: opfor:src/tools/ww2/weapons.py:318-332]
+[code: opfor@5d0feba23202:src/tools/ww2/weapons.py:318-332]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -477,10 +477,10 @@ recoil-FOV and sway-pitch multipliers, paired in `ZoomLevels` order. BF1943's ra
 magazine size and zoom FOVs stay. Every class value of the build lies inside the range DICE's five bolt-action rifles
 (M24, SV98, GOL, M40, M95) span.
 
-[code: opfor:src/tools/ww2/bf1943_weapons.py:209-291]
-[test: opfor:src/tools/tests/test_ww2_balance.py::test_class_overrides_take_the_donors_values]
-[test: opfor:src/tools/tests/test_ww2_balance.py::test_class_overrides_refuse_unknown_shapes]
-[test: opfor:src/tools/tests/test_ww2_balance.py::test_built_bolt_action_rifles_in_dices_class_ranges]
+[code: opfor@5d0feba23202:src/tools/ww2/bf1943_weapons.py:209-291]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_class_overrides_take_the_donors_values]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_class_overrides_refuse_unknown_shapes]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_built_bolt_action_rifles_in_dices_class_ranges]
 [doc: bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:49-61]
 
 ### WPN-WW2-6: The wrench on the power tool's rates
@@ -491,9 +491,9 @@ BF1943's wrench (120 a hit at 60 a minute, no overheat) keeps its swing rate and
 damage and heat: damage and heat per hit are the power tool's times its rate over the wrench's (6.5 x 900 / 60 =
 97.5 a hit), cooling, penalty time and threshold the power tool's. The donor is the patched power tool (WPN-PATCH-1).
 
-[code: opfor:src/tools/ww2/bf1943_weapons.py:294-332]
-[test: opfor:src/tools/tests/test_ww2_balance.py::test_wrench_on_the_power_tools_rates]
-[test: opfor:src/tools/tests/test_ww2_balance.py::test_built_wrench_on_the_power_tool]
+[code: opfor@5d0feba23202:src/tools/ww2/bf1943_weapons.py:294-332]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_wrench_on_the_power_tools_rates]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_built_wrench_on_the_power_tool]
 
 ### WPN-WW2-7: Campaign weapons in multiplayer take finite copies
 
@@ -503,7 +503,7 @@ The WW2 kits' Type 5, Nambu 100 and Type 97 grenade fire copies of DICE's campai
 their US counterpart's spares and pickups (the Garand's, the Thompson's, the Mk 2's), so the finite-ammunition
 convention holds in multiplayer although DICE's campaign data carries 9999 (WPN-AMMO-2).
 
-[code: opfor:src/tools/ww2/weapons.py:318-332]
+[code: opfor@5d0feba23202:src/tools/ww2/weapons.py:318-332]
 
 ### WPN-WW2-8: wabsShg is DICE's shotgun body set
 

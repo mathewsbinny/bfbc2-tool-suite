@@ -71,9 +71,9 @@ Status: **implemented** · Variants: PC, BF1943
 Soldiers, weapons and vehicles are modelled facing +z with y up, the soldier's right at -x. A view that takes "up x
 forward" as screen right is mirrored (every OPFOR preview before 2026-11-08 was).
 
-[code: opfor:src/tools/ww2/weapon_preview.py:311]
-[code: opfor:src/tools/ww2/wake_preview.py:226-227]
-[code: opfor:src/tools/ww2/pictures.py:9]
+[code: opfor@5d0feba23202:src/tools/ww2/weapon_preview.py:311]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_preview.py:226-227]
+[code: opfor@5d0feba23202:src/tools/ww2/pictures.py:9]
 
 ## 2. Compiled animation trees
 
@@ -87,8 +87,8 @@ An animation tree ships as a partition (`AnimTreeData`, `ResultAnimTreeData`, `P
 with each listed animation replaced in the same place and the compiled resource copied; a delta animation may only
 replace a delta animation. BFBC2 ships no tree source, so BF1943's tree partitions are not ported: OPFOR clones DICE's.
 
-[code: opfor:src/tools/ww2/animswap.py:4-9]
-[code: opfor:src/tools/ww2/animswap.py:48-79]
+[code: opfor@5d0feba23202:src/tools/ww2/animswap.py:4-9]
+[code: opfor@5d0feba23202:src/tools/ww2/animswap.py:48-79]
 [data: DICE's animations/weapons partitions, 2026-11-22: AnimationAsset 1,922, AimAnimationAsset 258, DeltaAnimationAsset 206]
 [doc: bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:84-87]
 
@@ -103,7 +103,7 @@ compiled tree keeps the donor's hand targets even when the `HandsIkPose` partiti
 Springfield held their grips 3.3 / 3.5 cm off until the records were rewritten. A record is found by the stock pose's
 values (position within 2e-4, rotation within 2e-3) and must match exactly once.
 
-[code: opfor:src/tools/ww2/animswap.py:82-124]
+[code: opfor@5d0feba23202:src/tools/ww2/animswap.py:82-124]
 [data: OPFOR's RenderDoc playtest 2026-11-08: the ported rifles' hands off the grips with the donor's baked targets, on them after the rewrite]
 
 ### ANIM-TREE-3: Same-base weapon trees keep their slot durations at fixed offsets
@@ -123,7 +123,7 @@ animations' `Duration`; the word-by-word difference can now be replaced by the e
 
 [inferred: pairwise differences of same-size compiled trees; DICE's first-person weapon trees are 36,388 (2), 36,836 (2), 36,468, 36,292 and 36,500 bytes]
 [data: spec/probes/resources.py's block sizes, round SPG2-rest4 2026-11-23: block A 0x4FA0 and block B 0x870 bytes in all 10 DICE trees of those five sizes, so B runs 0x4FB4 - 0x5824 in the file]
-[code: opfor:src/tools/ww2/weapons.py:148-181]
+[code: opfor@5d0feba23202:src/tools/ww2/weapons.py:148-181]
 
 ## 3. Zoom
 
@@ -136,7 +136,7 @@ M24's does not. A scope on a tree with IK on pulls the arms 0.5 - 0.9 m forward 
 view; `ZoomRenderFov` is not the cause (changing it was reverted).
 
 [data: OPFOR's RenderDoc playtest 2026-11-08: post-VS arm positions in the scoped Garand / Type 5 zoom; fixed by the M24-based tree, confirmed by the user]
-[code: opfor:src/tools/ww2/weapons.py:139-153]
+[code: opfor@5d0feba23202:src/tools/ww2/weapons.py:139-153]
 
 ### ANIM-ZOOM-2: A FOV specialisation the weapon lacks draws no world
 
@@ -147,7 +147,7 @@ a weapon whose specialisations do not provide it the game draws no world when zo
 after the zoom ends. OPFOR sets it false on the scoped Garand and Type 5.
 
 [data: OPFOR's RenderDoc playtest 2026-11-08: the grey zoom]
-[code: opfor:src/tools/ww2/weapons.py:303-306]
+[code: opfor@5d0feba23202:src/tools/ww2/weapons.py:303-306]
 
 ### ANIM-ZOOM-3: A sniper zoom on a rifle's gun sway needs the sniper's multipliers zeroed
 
@@ -159,7 +159,7 @@ multipliers applied to a rifle's own gun sway make the zoomed projection NaN (wo
 and the focal length NaN; the screen grey for good). WPN-ZOOM's rules do not cover this.
 
 [data: OPFOR's RenderDoc playtests 2026-11-08 and 2026-11-13: NaN matrices in the zoomed draws]
-[code: opfor:src/tools/ww2/weapons.py:265-302]
+[code: opfor@5d0feba23202:src/tools/ww2/weapons.py:265-302]
 [doc: bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:30]
 
 ### ANIM-UNDEP-1: DICE added 25 tracks to every third-person undeploy
@@ -209,7 +209,7 @@ launcher (2) and bayonet (7) following it with `IsBundledWithSelectable` (whethe
 Beside them: 168 `SoldierAnimationTreeData`, 86 `IndexedAnimationData`, 25 `SoldierSpawnTemplateData`.
 
 [data: DICE's bundles, 2026-11-22: the class counts, folders and field values listed]
-[code: opfor:src/tools/ww2/kits.py:27-34]
+[code: opfor@5d0feba23202:src/tools/ww2/kits.py:27-34]
 [doc: bfo:docs/plans/opfor/WW2_KITS.md:89-96]
 
 ### ANIM-KIT-2: A kit's body: one mesh, kit joints and a static pose
@@ -223,8 +223,8 @@ eyeball bones). BF1943 weights helmets, chin straps and buckles to face bones (J
 weight 1 in its kit-joints map, where BFBC2's gives those bones 0 (facial animation moves them): a port bakes those
 vertices to the kit pose and moves their weight to Head.
 
-[code: opfor:src/tools/ww2/kits.py:6-8]
-[code: opfor:src/tools/ww2/soldiers.py:16-26]
+[code: opfor@5d0feba23202:src/tools/ww2/kits.py:6-8]
+[code: opfor@5d0feba23202:src/tools/ww2/soldiers.py:16-26]
 [doc: bfo:docs/research/opfor/WAKE_VEHICLE_SEATED_POSE_2026-11-12.md:18-24]
 
 ### ANIM-KIT-3: DICE's death pickups draw the weapon, not a bag
@@ -237,7 +237,7 @@ draws a bag per side, one shader set per class body, the class symbol chosen by 
 them).
 
 [data: DICE's bundles, 2026-11-22: 24 of 24 as listed]
-[code: opfor:src/tools/ww2/kitbags.py:6-11]
+[code: opfor@5d0feba23202:src/tools/ww2/kitbags.py:6-11]
 
 ### ANIM-SKIN-1: A part is drawn only with programs for its skinning kind
 
@@ -248,9 +248,9 @@ skin) chooses which programs the engine asks the part's material for (+8 on dest
 has none of that kind is not drawn (soldiers' far LODs, helmets, hair, eyes and the third-person wrench, 2026-11-12). A
 kind 1 part whose vertices each take one bone at full weight draws the same as kind 4.
 
-[test: opfor:src/tools/tests/test_ww2_skinning.py::test_set_part_fa_changes_only_the_named_parts]
-[test: opfor:src/tools/tests/test_ww2_skinning.py::test_single_bone]
-[code: opfor:src/tools/ww2/skinning.py:1-28]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_skinning.py::test_set_part_fa_changes_only_the_named_parts]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_skinning.py::test_single_bone]
+[code: opfor@5d0feba23202:src/tools/ww2/skinning.py:1-28]
 
 ### ANIM-RAG-1: One ragdoll
 
