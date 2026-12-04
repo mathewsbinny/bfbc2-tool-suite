@@ -12,7 +12,7 @@ translated objects were checked in OPFOR's offline preview and in playtests of 2
 
 ## 1. What is translated, and what is not
 
-### XSH-SCOPE-1: Dx10 / Dx11 entries of ported objects, terrain patches and strips
+### XSH-SCOPE-1: Dx9, Dx10 and Dx11 entries of ported objects, terrain patches and strips
 
 Status: **implemented** · Variants: PC, BF1943
 
@@ -20,13 +20,27 @@ For every entry of a ported level's PC databases that BF1943's database also has
 under `Objects/` but the hand-held weapons), the programs are rebuilt one per (mesh-part layout, permutation the entry
 had), each with BF1943's vertex and pixel shader of the same pass (main or depth only) and point-light flag,
 translated. The terrain's patch shaders (BF1943's 34 `PatchMaskShaders` entries) and its baked strips (8 entries) are
-translated on every run. Not translated: Dx9 (XSH-DX-1); materials whose look depends on engine values BFBC2 does not
-send (`KEEP_DONOR`: rotors, propellers, glass keep the donor BFBC2 material); entries the translator refuses (a
-screen-position input ...), which keep their programs and are reported; hand-held weapons and soldiers (queued:
-"translate weapons and soldiers").
+translated on every run. Dx9 is translated too, in xenolith's pipeline (XSH-DX-1). Kept on DICE's programs: Debug
+entries and meshes proven byte-identical to DICE's PC copy (the "twins"); entries the translator refuses (a
+screen-position input ...), which keep their programs and are reported. The first version of this rule (OPFOR's driver,
+2026-11-22) also left Dx9, the rotors, propellers and glass (`KEEP_DONOR`, retired by xenolith `de56612`, 2026-12-01) and
+the emitters, ocean and weather programs on donors; all are translated now (the shaders-100% ruling, 2026-11-28: every
+shaded element translated on Dx9, Dx10 and Dx11 across BFBC1, BF1943 and Onslaught, fixed in the translator).
+
+Soldiers and both first-person arm sets are translated on Dx10 / Dx11 since 2026-11-15 (35 entries on every WW2 level;
+OPFOR `8deebdb`). BF1943's hand-held weapons, rifle grenades and scope / glass parts keep their DICE donor programs as
+the default (the working donor weapons aim down sights in first person); their translation on Dx9, Dx10 and Dx11 is
+switchable output (the `--weapons` flag, `ww2_weapon_shaders = translated`; the user, 2026-11-28, registry task SC1).
+The Xbox-less weapons (Type 38, M1897, Type 100 and the scope / iron glass) use the BFBC2 weapon shader as native and
+count outside the 100% (registry task rx-bf43-5, xenolith `4dcf8c1`). The 16 engine-contract programs (12 emitters, WaterOcean, three
+weather Environment programs) are translated from BF1943's own Xbox code on all three APIs (registry task rx-bf43-2, xenolith
+`0743630`: 130 / 130 / 126 donors on Dx9 / Dx10 / Dx11 to 0); only `Shaders/Debug/*` stay on DICE.
 
 [code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:1-45]
 [code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:72-77]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_char_shaders.py:1-40]
+[code: xenolith:engines/frostbite-shaders/src/translate.rs:243]
+[code: xenolith:apps/xenolith/src/cli.rs:857-859]
 
 ### XSH-SCOPE-2: The translation runs in the suite's Rust core
 
@@ -242,18 +256,25 @@ kind 4 soldier entry once made the Type 38 invisible).
 
 ## 5. Dx9, Dx10 and Dx11
 
-### XSH-DX-1: Dx10 and Dx11 take the same translation; Dx9 keeps donors
+### XSH-DX-1: Dx10 and Dx11 take the same translation; Dx9 takes an SM3 translation
 
-Status: **observed** · Variants: PC
+Status: **implemented** · Variants: PC
 
-Dx10 and Dx11 share the patch layouts and the translated code (profiles 4_0 / 5_0). Dx9 is not translated: it draws
-DICE donor programs with BF1943's textures by role. What differs on Dx9 (the queued Dx9 port): the terrain's named
+Dx10 and Dx11 share the patch layouts and the translated code (profiles 4_0 / 5_0). Dx9 takes the same Xbox code
+through the translator's shader-model-3 emission mode (xenolith `0b8e1e5`, round SC1) and DICE's Dx9 terrain-patch
+position contract, with the interpolator packing and the sampler reduction SM3's limits force (16 pixel samplers; the
+SCR9 ladder, xenolith `ccf8ec4`); `bc2tools`' own bc2-shader has the same SM3 mode (SC1-SM3). Until then only OPFOR's
+pipeline existed, and it kept Dx9 on DICE donor programs with BF1943's textures by role; the Dx9 translations that
+battlefield-opfor's first installed BF1943 levels (2026-11-26) carried were made outside every repository by rewriting
+the SM4 output as SM3, and are replaced by xenolith's reproducible build. Dx9 differs from Dx10 / Dx11 in the following: the terrain's named
 constants sit inside the `constants` array (as on the Xbox), patches use fragment `MainBuffer` with the height as a
 vertex stream (not a vertex-texture fetch), only `outdoorLightShadowTransform0` is ever declared, at most 16 pixel
 samplers (33 BF1943 patch entries need 17 - 22), and the shadow map is a hardware comparison texture.
 
 [data: OPFOR's Dx9 survey of Wake Island's Dx9_Single.res, 2026-11-15: 1,723 VS, 4,668 PS, 27,397 programs; the differences as listed]
 [doc: bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:30-64]
+[code: xenolith:engines/frostbite-shaders/src/dx9.rs:1-37]
+[code: xenolith:engines/frostbite-shaders/src/translate.rs:1701]
 
 ### XSH-DX-2: Each Dx database needs its own textures collected
 
@@ -271,4 +292,4 @@ install collects the textures every Dx database names, not Dx9's alone.
   unexplained colour of the LCVP and the distant island (OPFOR's notes).
 - The distant island's tree cards drawn as solid squares: the kept billboard donors or BFBC2's far-tree path.
 - Dx9's shadow-map format and cascade binding (the Dx9 plan's phase 0).
-- Five entries without their own parts; the hand-held weapons and soldiers still on donor shaders.
+- Five entries without their own parts; the hand-held weapons' default on donor shaders (translated only behind the switch).
