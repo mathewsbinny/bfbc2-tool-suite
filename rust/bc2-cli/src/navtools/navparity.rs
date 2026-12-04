@@ -108,7 +108,7 @@ const TOTALS: [&str; 19] = [
 
 /// `navparity.save_path(root, name)` (its folder made).
 pub fn save_path(root: &str, name: &str) -> PyResult<String> {
-    let d = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "parity"])?;
+    let d = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navkit", "parity"])?;
     pyos::makedirs(&d)?;
     pyos::join2(&d, &format!("{}.json", name.replace(' ', "_")))
 }

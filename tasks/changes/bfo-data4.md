@@ -21,6 +21,8 @@ The rest of the suite's level tools read battlefield-opfor as it is laid out, an
   root's bundle registry (battlefield-opfor's `cache\package.mft`, module layers first); `harness` reads
   battlefield-opfor's host log from `user\logs\opfor.log`; dbxcatalogue's cache is `cache\dbx_catalogue.bin` on
   battlefield-opfor; `install mapedit` stages under `<bfo>\work\mapedit` for battlefield-opfor's `engine\`.
+- `caches`' project caches (navstudio, harness, navwater, editor, ...) and its `--report` work section are under the
+  root's work folder, and its messages name `--root` / `BFO_ROOT` (not `OPFOR_ROOT`).
 - NavKit's prepare does not unpack a module level's one bundle twice (as Dist and as Package).
 - `mods` no longer looks for `project-opfor-bfbc2` beside the suite and never takes battlefield-opfor's `engine\` as
   its game copy (battlefield-opfor's mods are modules).

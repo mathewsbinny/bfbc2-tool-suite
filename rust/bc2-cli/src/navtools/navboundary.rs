@@ -306,7 +306,10 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let root = find_opfor(opt("--root")?, "NavKitError")?;
     let cand_path = match pos.get(1) {
         Some(p) => (*p).clone(),
-        None => pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "regress", &format!("{lv}.hpd")])?,
+        None => pyos::join(
+            &bc2_navbuild::inputs::work_of(&root),
+            &["navkit", "regress", &format!("{lv}.hpd")],
+        )?,
     };
     if !pyos::isfile(&cand_path) {
         return Err(Fail::Err(PyErr::new(
@@ -322,15 +325,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let t = std::time::Instant::now();
     let installed = pyos::join(
         &bc2_navbuild::inputs::game_of(&root),
-        &[
-            "Output",
-            "win32",
-            "ai",
-            "levels",
-            &lv,
-            "infantry",
-            "pathdata.hpd",
-        ],
+        &["Output", "win32", "ai", "levels", &lv, "infantry", "pathdata.hpd"],
     )?;
     let reference = original_file(&installed)?.ok_or(Fail::Python)?;
     let load = |p: &str| -> PyResult<navdata::NavData> {

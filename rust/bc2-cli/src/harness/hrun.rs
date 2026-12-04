@@ -62,7 +62,7 @@ fn usize_of(n: i64) -> PyResult<usize> {
 
 /// `navparity.save_path(root, name)` (the folder made).
 fn save_path(root: &str, name: &str) -> PyResult<String> {
-    let dir = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "parity"])?;
+    let dir = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navkit", "parity"])?;
     pyos::makedirs(&dir)?;
     pyos::join2(&dir, &format!("{}.json", name.replace(' ', "_")))
 }

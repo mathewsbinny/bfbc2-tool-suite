@@ -7,7 +7,6 @@ use std::time::Instant;
 use super::pycommon::{find_opfor, py_float, py_int};
 use crate::navkit::project::Project;
 use crate::navkit::sample::{Opts, offline};
-use crate::pyos;
 use crate::pyproc::{Py, PyErr, PyResult};
 
 const LEVELS: &[&str] = &[
@@ -73,10 +72,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             order.push(lv);
         }
     }
-    let log_path = get("--log").map_or_else(
-        || format!("{}\\navsample\\sample_all.log", pr.work),
-        ToOwned::to_owned,
-    );
+    let log_path = get("--log").map_or_else(|| format!("{}\\navsample\\sample_all.log", pr.work), ToOwned::to_owned);
     if let Some(parent) = std::path::Path::new(&log_path).parent() {
         let _ = std::fs::create_dir_all(parent);
     }

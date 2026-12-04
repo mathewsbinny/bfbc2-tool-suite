@@ -337,7 +337,9 @@ fn sector_asset(ref_path: &str, upper: &str, kind: &str, lv: &str, xz: (i64, i64
 /// `pipeline.loads_sp_common(paths)`.
 fn loads_sp_common(paths: &Paths) -> PyResult<bool> {
     // round BFO-DATA4: the root's bundle registry (battlefield-opfor's cache\package.mft)
-    let mft = bc2_gamefs::game::package_mft(std::path::Path::new(&paths.opfor)).to_string_lossy().into_owned();
+    let mft = bc2_gamefs::game::package_mft(std::path::Path::new(&paths.opfor))
+        .to_string_lossy()
+        .into_owned();
     if !isfile(&mft) {
         return Ok(false);
     }

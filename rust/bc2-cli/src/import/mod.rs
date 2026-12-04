@@ -386,7 +386,9 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
                 PathBuf::from(d)
             } else {
                 let root = gameindex::find_opfor(opt("--root"))?;
-                bc2_gamefs::game::work_dir(Path::new(&root)).join("bf1943").join("import")
+                bc2_gamefs::game::work_dir(Path::new(&root))
+                    .join("bf1943")
+                    .join("import")
             };
             run_import(py, &source, &filters, &out_dir, opt("--root"))
         }

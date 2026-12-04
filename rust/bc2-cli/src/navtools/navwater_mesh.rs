@@ -195,12 +195,15 @@ fn object_triangles(py: &mut Py, root: &str, lv: &str, cache: &str) -> PyResult<
     if pyos::isfile(cache) {
         return load_npy(cache);
     }
-    let l = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv])?;
+    let l = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv])?;
     let objs = objects_of(&pyos::join2(&l, "objects.json")?)?;
     let groups = objects_of(&pyos::join2(&l, "group_instances.json")?)?;
     let mut bases = vec![pyos::join2(&l, "pkg")?, pyos::join2(&l, "dist")?];
     for c in ["sp_common", "mp_common"] {
-        bases.push(pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "common", c])?);
+        bases.push(pyos::join(
+            &bc2_navbuild::inputs::work_of(root),
+            &["navkit", "common", c],
+        )?);
     }
     bases.retain(|b| pyos::isdir(b));
     let havok = bc2_scene::collision::havok_index(&bases);
@@ -315,7 +318,7 @@ fn level_xml_text(root: &str, lv: &str) -> PyResult<Option<String>> {
     let want = format!("{lv}.xml");
     let mut saw_dir = false;
     for sub in ["dist", "pkg"] {
-        let d = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv, sub, "levels"])?;
+        let d = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, sub, "levels"])?;
         let Ok(names) = pyos::listdir(&d) else {
             continue;
         };
@@ -349,7 +352,7 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let t0 = std::time::Instant::now();
     let out_dir = match o.out_dir.filter(|s| !s.is_empty()) {
         Some(d) => d.to_owned(),
-        None => pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navwater", lv])?,
+        None => pyos::join(&bc2_navbuild::inputs::work_of(root), &["navwater", lv])?,
     };
     pyos::makedirs(&out_dir)?;
     let tool = &bc2_navbuild::inputs::quiet_tool;
@@ -367,7 +370,10 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
         py.print(l)?;
     }
     let name = name.map_err(crate::navshared::fail)?;
-    let w = water_mesh(&pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv, "terrain"])?, &name)?;
+    let w = water_mesh(
+        &pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, "terrain"])?,
+        &name,
+    )?;
     let Some(w) = w.filter(|w| !w.triangles.is_empty()) else {
         py.print(&format!("{lv}: no water"))?;
         return Ok(None);
@@ -375,7 +381,7 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let hf = bc2_navbuild::inputs::level_terrain(root, lv, tool).map_err(crate::navshared::fail)?;
     let mut samples = None;
     for n in [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")] {
-        let p = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navsample", &n])?;
+        let p = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navsample", &n])?;
         if o.use_samples && pyos::isfile(&p) {
             samples = Some(Samples::load(std::path::Path::new(&p)).map_err(|_| Fail::Python)?.0);
             break;
@@ -439,16 +445,8 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let inf = match o.infantry.filter(|p| !p.is_empty()) {
         Some(p) => Some(p.to_owned()),
         None => original_file(&pyos::join(
-        &bc2_navbuild::inputs::game_of(&root),
-        &[
-                "Output",
-                "win32",
-                "ai",
-                "levels",
-                lv,
-                "infantry",
-                "pathdata.hpd",
-            ],
+            &bc2_navbuild::inputs::game_of(root),
+            &["Output", "win32", "ai", "levels", lv, "infantry", "pathdata.hpd"],
         )?)?,
     };
     let mut links = Vec::new();

@@ -57,7 +57,10 @@ pub fn water_mesh(folder: &str, name: &str) -> PyResult<Option<bc2_formats::wate
 fn navwater_terrain(root: &str, lv: &str) -> PyResult<Option<String>> {
     for b in ["pkg", "dist"] {
         let mut name = None;
-        for f in pyos::glob(&pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv, b, "levels", "*.dbx"])?)? {
+        for f in pyos::glob(&pyos::join(
+            &bc2_navbuild::inputs::work_of(root),
+            &["levels", lv, b, "levels", "*.dbx"],
+        )?)? {
             if pyos::splitext(&pyos::basename(&f)?).0.to_lowercase() == lv {
                 name = terrain_name(&f)?;
                 break;
@@ -79,16 +82,8 @@ fn hpd_cells(path: &str) -> PyResult<waterdepth::CellMap> {
 /// `level_report(root, lv, candidate)`: the report, or `None` (no water: its line printed).
 fn level_report(py: &mut Py, root: &str, lv: &str, candidate: &str) -> PyResult<Option<Vec<(String, Value)>>> {
     let installed = pyos::join(
-        &bc2_navbuild::inputs::game_of(&root),
-        &[
-            "Output",
-            "win32",
-            "ai",
-            "levels",
-            lv,
-            "infantry",
-            "pathdata.hpd",
-        ],
+        &bc2_navbuild::inputs::game_of(root),
+        &["Output", "win32", "ai", "levels", lv, "infantry", "pathdata.hpd"],
     )?;
     let reference = original_file(&installed)?;
     let name = navwater_terrain(root, lv)?;
@@ -101,7 +96,7 @@ fn level_report(py: &mut Py, root: &str, lv: &str, candidate: &str) -> PyResult<
     }
     let hf = bc2_navbuild::inputs::level_terrain(root, lv, tool).map_err(crate::navshared::fail)?;
     let w = water_mesh(
-        &pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv, "terrain"])?,
+        &pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, "terrain"])?,
         name.as_deref().unwrap_or(lv),
     )?;
     let Some(w) = w.filter(|w| !w.triangles.is_empty()) else {

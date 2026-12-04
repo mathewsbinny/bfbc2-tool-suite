@@ -394,7 +394,10 @@ fn game_level(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
 /// `levelinfo.level_xml(root, lv)`: the converted partition, Package copy first.
 fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
     for b in ["pkg", "dist"] {
-        for f in pyos::glob(&pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv, b, "levels", "*.xml"])?)? {
+        for f in pyos::glob(&pyos::join(
+            &bc2_navbuild::inputs::work_of(root),
+            &["levels", lv, b, "levels", "*.xml"],
+        )?)? {
             if pyos::splitext(&pyos::basename(&f)?).0.to_lowercase() == lv {
                 return Ok(Some(f));
             }
@@ -559,12 +562,15 @@ fn target_class(e: &bc2_scene::scene::Entity, rush_like: bool) -> (&'static str,
 
 /// `points(root, lv, info)`: spawns, AI targets and orders from the prepared level (`level.load`, geometry off).
 fn points(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
-    let base = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["levels", lv])?;
+    let base = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv])?;
     if !pyos::isdir(&pyos::join2(&base, "dist")?) {
         return Err(Fail::Python); // level.load prepares the level first (NavKit's prepare)
     }
     let mut bases = vec![pyos::join2(&base, "pkg")?, pyos::join2(&base, "dist")?];
-    for d in pyos::glob(&pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "common", "*"])?)? {
+    for d in pyos::glob(&pyos::join(
+        &bc2_navbuild::inputs::work_of(root),
+        &["navkit", "common", "*"],
+    )?)? {
         if pyos::isdir(&d) {
             bases.push(d);
         }
@@ -721,8 +727,11 @@ pub fn pathdata_files(root: &str, lv: &str, which: &[String], navkit: &str) -> P
                 out.push(("installed".to_owned(), inst.clone()));
             }
         } else if key == "navkit" {
-            let regress = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "regress", &format!("{lv}.hpd")])?;
-            let build = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", lv, "pathdata.hpd"])?;
+            let regress = pyos::join(
+                &bc2_navbuild::inputs::work_of(root),
+                &["navkit", "regress", &format!("{lv}.hpd")],
+            )?;
+            let build = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navkit", lv, "pathdata.hpd"])?;
             let cands = match navkit {
                 "regress" => vec![regress],
                 "build" => vec![build],

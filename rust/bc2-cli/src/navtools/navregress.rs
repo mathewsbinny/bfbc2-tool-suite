@@ -410,7 +410,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         Vec::new()
     };
     let r = Root::new(&root).map_err(crate::navshared::fail)?;
-    let outdir = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "regress"])?;
+    let outdir = pyos::join(&inputs::work_of(&root), &["navkit", "regress"])?;
     let last_path = save_path(&root, "regression_last")?;
     let last_rows = if pyos::isfile(&last_path) {
         load_run(&last_path)?

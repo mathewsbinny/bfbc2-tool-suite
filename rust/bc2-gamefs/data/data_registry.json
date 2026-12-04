@@ -202,7 +202,7 @@
       "name": "prepared-levels",
       "path": "prepared-levels",
       "private": false,
-      "producer": "bfbc2 prepare_level <lv>|--all [--era <era>] [--opfor <root>] (round BFO-DATA1): one folder per source root (battlefield-opfor, the retail install), each laid out as Project OPFOR's work\\ was (levels\\<lv>, navkit\\common, navkit\\<lv>, editor\\levels\\<lv>)",
+      "producer": "bfbc2 prepare_level <lv>|--all [--era <era>] [--root <root>] (round BFO-DATA1; --root since BFO-DATA4): one folder per source root (battlefield-opfor, the retail install), each laid out as Project OPFOR's work\\ was (levels\\<lv>, navkit\\common, navkit\\<lv>, editor\\levels\\<lv>)",
       "regen_cost": "minutes per level (NavKit's unpack of a Dist level and the shared bundles), seconds for a module level",
       "regenerable": "yes",
       "wait_for": []

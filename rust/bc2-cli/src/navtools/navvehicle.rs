@@ -114,7 +114,9 @@ fn reference_sectors(data: &[u8], xoff: i64, zoff: i64) -> Option<HashSet<(i64, 
 
 fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
     for suffix in ["_navkit.bin", "_full.bin"] {
-        let p = bc2_gamefs::game::work_dir(&root).join("navsample").join(format!("{lv}{suffix}"));
+        let p = bc2_gamefs::game::work_dir(root)
+            .join("navsample")
+            .join(format!("{lv}{suffix}"));
         if p.is_file() {
             return Some(p);
         }
@@ -123,7 +125,7 @@ fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
 }
 
 fn reference_of(root: &Path, lv: &str) -> Option<PathBuf> {
-    let p = bc2_gamefs::game::game_dir(&root)
+    let p = bc2_gamefs::game::game_dir(root)
         .join("Output")
         .join("win32")
         .join("ai")
@@ -202,7 +204,10 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         let data = std::fs::read(p).map_err(|_| Fail::Python)?;
         file_offsets(&data).ok_or(Fail::Python)?
     } else {
-        let nav_json = bc2_gamefs::game::work_dir(&root).join("navkit").join(&lv).join("navkit.json");
+        let nav_json = bc2_gamefs::game::work_dir(root)
+            .join("navkit")
+            .join(&lv)
+            .join("navkit.json");
         let txt = std::fs::read_to_string(&nav_json).map_err(|_| Fail::Python)?;
         let get_i64 = |key: &str| -> Option<i64> {
             let pat = format!("\"{key}\"");
@@ -219,7 +224,7 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         )
     };
 
-    let lv_dir = bc2_gamefs::game::work_dir(&root).join("levels").join(&lv);
+    let lv_dir = bc2_gamefs::game::work_dir(root).join("levels").join(&lv);
     let load_tris = |name: &str| {
         let p = lv_dir.join(name);
         if p.is_file() {
@@ -350,7 +355,12 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
     }
 
     let out_path = opt_arg(args, "--out").map_or_else(
-        || bc2_gamefs::game::work_dir(&root).join("navvehicle").join(&lv).join("pathdata.hpd"),
+        || {
+            bc2_gamefs::game::work_dir(root)
+                .join("navvehicle")
+                .join(&lv)
+                .join("pathdata.hpd")
+        },
         PathBuf::from,
     );
     if let Some(parent) = out_path.parent() {
@@ -686,7 +696,11 @@ fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
             .collect()
     } else {
         let mut out = Vec::new();
-        let ai_dir = bc2_gamefs::game::game_dir(&root).join("Output").join("win32").join("ai").join("levels");
+        let ai_dir = bc2_gamefs::game::game_dir(root)
+            .join("Output")
+            .join("win32")
+            .join("ai")
+            .join("levels");
         if let Ok(rd) = std::fs::read_dir(&ai_dir) {
             for ent in rd.flatten() {
                 let lv = ent.file_name().to_string_lossy().to_ascii_lowercase();
@@ -711,7 +725,10 @@ fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     ))?;
     let mut rows: Vec<VehMetrics> = Vec::new();
     for lv in &levels {
-        let out_path = bc2_gamefs::game::work_dir(&root).join("navvehicle").join(lv).join("pathdata.hpd");
+        let out_path = bc2_gamefs::game::work_dir(root)
+            .join("navvehicle")
+            .join(lv)
+            .join("pathdata.hpd");
         let mut bargs = vec![
             "build".to_owned(),
             lv.clone(),

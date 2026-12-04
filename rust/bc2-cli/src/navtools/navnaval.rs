@@ -46,7 +46,9 @@ fn opt_arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
 
 fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
     for suffix in ["_navkit.bin", "_full.bin"] {
-        let p = bc2_gamefs::game::work_dir(&root).join("navsample").join(format!("{lv}{suffix}"));
+        let p = bc2_gamefs::game::work_dir(root)
+            .join("navsample")
+            .join(format!("{lv}{suffix}"));
         if p.is_file() {
             return Some(p);
         }
@@ -148,7 +150,12 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
 
     let (xoff, zoff) = ((s8.min_x / 100.0).floor() as i64, (s8.min_z / 100.0).floor() as i64);
     let out_path = opt_arg(args, "--out").map_or_else(
-        || bc2_gamefs::game::work_dir(&root).join("navnaval").join(&lv).join("pathdata.hpd"),
+        || {
+            bc2_gamefs::game::work_dir(&root)
+                .join("navnaval")
+                .join(&lv)
+                .join("pathdata.hpd")
+        },
         PathBuf::from,
     );
     if let Some(parent) = out_path.parent() {

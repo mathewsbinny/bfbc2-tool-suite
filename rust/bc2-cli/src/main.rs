@@ -377,10 +377,6 @@ fn py_tool(name: &str) -> Option<&'static pyproc::Tool> {
 const ROOT_TOOLS: &[&str] = &[
     "navkit",
     "prepare_level",
-    "levelobjects",
-    "ladders",
-    "ordercheck",
-    "navcompare",
     "detailed",
     "navparity",
     "navregress",
@@ -421,6 +417,19 @@ fn exit(code: i32) -> ExitCode {
     ExitCode::from(u8::try_from(code & 0xFF).unwrap_or(1))
 }
 
+/// `--source-hash` / `--version` (alone): printed, exit 0.
+fn version_flags(first: &str, rest: &[String]) -> Option<ExitCode> {
+    if !rest.is_empty() {
+        return None;
+    }
+    match first {
+        "--source-hash" => pystdio::emit(&format!("{SOURCE_HASH}\n"), ""),
+        "--version" => pystdio::emit(&format!("bc2tools {}\n", VERSION.trim()), ""),
+        _ => return None,
+    }
+    Some(exit(0))
+}
+
 fn main() -> ExitCode {
     // the one worker pool (BFBC2_WORKERS)
     bc2_gamefs::workers::init();
@@ -429,19 +438,13 @@ fn main() -> ExitCode {
         .skip(1)
         .map(|a| a.to_string_lossy().into_owned())
         .collect();
-    let Some((first, rest)) = args.split_first() else {
+    let Some((first, rest_owned)) = args.split_first().map(|(f, r)| (f, root_alias(f, r))) else {
         pystdio::emit("", USAGE);
         return exit(2);
     };
-    let rest_owned = root_alias(first, rest);
     let rest = rest_owned.as_slice();
-    if first == "--source-hash" && rest.is_empty() {
-        pystdio::emit(&format!("{SOURCE_HASH}\n"), "");
-        return exit(0);
-    }
-    if first == "--version" && rest.is_empty() {
-        pystdio::emit(&format!("bc2tools {}\n", VERSION.trim()), "");
-        return exit(0);
+    if let Some(code) = version_flags(first, rest) {
+        return code;
     }
     if first == "leveldiff" {
         return leveldiff::main(rest);
@@ -527,4 +530,30 @@ fn main() -> ExitCode {
     let r = runner(rest, log.as_deref());
     pylog::append(log.as_deref(), log_name, rest, &r.log);
     exit(pystdio::emit_or_fail(&r.stdout, &r.stderr).unwrap_or(r.code))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::root_alias;
+
+    fn v(a: &[&str]) -> Vec<String> {
+        a.iter().map(|s| (*s).to_owned()).collect()
+    }
+
+    /// Round BFO-DATA4: `--opfor` is read as `--root` by the tools that name their root so; others keep it.
+    #[test]
+    fn opfor_is_an_alias_of_root_for_the_root_tools() {
+        assert_eq!(
+            root_alias(
+                "navvehicle",
+                &v(&["build", "mp_005", "--opfor", "x", "--opfor=y", "--opforx"])
+            ),
+            v(&["build", "mp_005", "--root", "x", "--root=y", "--opforx"])
+        );
+        assert_eq!(root_alias("shaderdb", &v(&["--opfor", "x"])), v(&["--opfor", "x"]));
+        assert_eq!(
+            root_alias("navkit", &v(&["where", "--root", "x"])),
+            v(&["where", "--root", "x"])
+        );
+    }
 }

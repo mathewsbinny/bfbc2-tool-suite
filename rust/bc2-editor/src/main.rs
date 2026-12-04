@@ -2,7 +2,7 @@
 //! editing a map project).
 //!
 //! ```text
-//! bfbc2-editor [level | --project <file.mapedit.json>] [--opfor <folder>] [--theme dark|light] [--navmesh]
+//! bfbc2-editor [level | --project <file.mapedit.json>] [--root <folder>] [--theme dark|light] [--navmesh]
 //! bfbc2-editor [level | --demo | --project <file>] --screenshot out.png [--size 1600x950] [--select <guid>]
 //!              [--export [--install-plan] | --no-strip] [--new-project <level> [--era <era>] [--target-mode <mode>]]
 //! bfbc2-editor --dbx <file.dbx>    the DBX inspector on a file (round GR4: `DbxEditGUI`'s successor)
@@ -87,7 +87,7 @@ fn parse() -> Result<Args, EditorError> {
                 .ok_or_else(|| EditorError::Input(format!("{arg} needs {what}")))
         };
         match arg.as_str() {
-            "--opfor" | "--bfo" => a.opfor = Some(PathBuf::from(value("a folder")?)),
+            "--root" | "--opfor" | "--bfo" => a.opfor = Some(PathBuf::from(value("a folder")?)),
             "--screenshot" => a.screenshot = Some(PathBuf::from(value("a file")?)),
             "--select" => a.select = Some(value("a GUID")?),
             "--demo" => a.demo = true,
@@ -135,7 +135,7 @@ fn parse() -> Result<Args, EditorError> {
             }
             "-h" | "--help" => {
                 return Err(
-                    EditorError::Input("bfbc2-editor [level | --project <file.mapedit.json>] [--opfor <folder>] [--theme dark|light] [--navmesh] [--dbx <file>] \
+                    EditorError::Input("bfbc2-editor [level | --project <file.mapedit.json>] [--root <folder>] [--theme dark|light] [--navmesh] [--dbx <file>] \
                      [--screenshot out.png [--size 1600x950] [--select <guid>] [--demo] [--mode bfbc1|bfbc2|vietnam|ww2]]"
                         .into(),)
                 );
