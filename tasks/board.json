@@ -8679,6 +8679,29 @@
 },
 {
 "category": "navai",
+"code": "NAV-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "nav-06",
+"lane": "next",
+"note": "BFO-DATA7: the suite's levelcheck rates MP_001 with modules/bfbc2/ai as Broken (LVCHK-AI-4: no SectorOffsets in that view). It may be a view problem in levelcheck or a real gap in the stock-MP bots overlay the bots load (BOT-MOVE1 was told).",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "MP_001's AI path data in bfo's modules rated Broken by levelcheck (LVCHK-AI-4, no SectorOffsets): check what the game and the bots load",
+"version": ""
+},
+{
+"category": "navai",
 "code": "NAV-FEAT",
 "contention": false,
 "date": "2026-11-28",
@@ -16396,6 +16419,29 @@
 "formats"
 ],
 "title": "Research write-ups and small fixes",
+"version": ""
+},
+{
+"category": "editor",
+"code": "TOOL-11",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "tool-11",
+"lane": "next",
+"note": "BFO-DATA7: on battlefield-opfor the export reader opens only engine/ and misses modules/<era>, which fails ex1's diff panel. The tests now build a flat view (bc2_gamefs::game::flat_view, hard links in %TEMP%), which proves the data but is not a runtime fix.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does",
 "version": ""
 },
 {

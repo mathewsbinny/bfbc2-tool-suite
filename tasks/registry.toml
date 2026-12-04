@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06"]
 
 [[priority]]
 rank = 2
@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11"]
 
 [[priority]]
 rank = 4
@@ -6001,6 +6001,22 @@ decisions = [
 ]
 
 [[task]]
+id = "nav-06"
+code = "NAV-06"
+title = "MP_001's AI path data in bfo's modules rated Broken by levelcheck (LVCHK-AI-4, no SectorOffsets): check what the game and the bots load"
+lane = "next"
+repos = ["bfo", "suite"]
+category = "navai"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 2, t = 3, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "BFO-DATA7: the suite's levelcheck rates MP_001 with modules/bfbc2/ai as Broken (LVCHK-AI-4: no SectorOffsets in that view). It may be a view problem in levelcheck or a real gap in the stock-MP bots overlay the bots load (BOT-MOVE1 was told)."
+scope = "Find which: levelcheck's view of the ai folder versus what opfor-vfs serves the game; if the overlay lacks SectorOffsets, fix where it is built (the earlier BFBC1 re-port lost the same wiring, PORT-FRESH1) and check every stock MP level the same way. Proof: levelcheck OK on all stock MP levels through the game's view. Est 3 h."
+source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
+
+[[task]]
 id = "nav-feat"
 code = "NAV-FEAT"
 title = "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways"
@@ -11371,6 +11387,22 @@ tags = ["formats"]
 done = "2026-11-09"
 body = "Material slots, emitter atlas, Havok AABB w, physics materials; grime DXT1 alpha"
 source = "OPFOR git merge 6408622"
+
+[[task]]
+id = "tool-11"
+code = "TOOL-11"
+title = "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does"
+lane = "next"
+repos = ["suite"]
+category = "editor"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 5.0 }
+needs_slot = true
+est_h = 5.0
+body = "BFO-DATA7: on battlefield-opfor the export reader opens only engine/ and misses modules/<era>, which fails ex1's diff panel. The tests now build a flat view (bc2_gamefs::game::flat_view, hard links in %TEMP%), which proves the data but is not a runtime fix."
+scope = "Give bc2-gamefs a layered read-only view of bfo (engine plus the active era's module, the same precedence as opfor-vfs's router) and use it in the editor's export reader and levelwrite; drop the %TEMP% hard-link view from the tests once the runtime reads the layers. Proof: ex1's diff panel and the export tests on bfo without flat_view. Est 5 h."
+source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
 
 [[task]]
 id = "tool-bundlemgr"
