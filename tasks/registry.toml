@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17"]
 
 [[priority]]
 rank = 2
@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial"]
 
 [[priority]]
 rank = 3
@@ -262,6 +262,7 @@ source = "TR0; ROADMAP On hold; memory pacific-war-queue-order, air-raid-exact-f
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite as a bfo round on the host (with BFBC-M4's entity factory) and keep the branch as reference", note = "Rewrite as a bfo round on the host; fix the stale ROADMAP hold line." },
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Pacific War is retired; the air raid is BF1943 Vanilla work (exact BF1943 fidelity)" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "air-raid bunkers usable by bots in both Vanilla and BF1943+; a later balancing pass may add a way to stop bots abusing them" },
 ]
 
 [[task]]
@@ -1605,6 +1606,25 @@ body = "Status: levels rebuilt with NavKit's settled rules, rsbot and navhost bu
 source = "project-opfor-bf1943 bundle fa00ca2"
 
 [[task]]
+id = "bf43-tutorial"
+code = "BF43-TUTORIAL"
+title = "Vanilla BF1943: port the Wake Island tutorial (wake_island_tutorial: level, plank, target balloon, invisible wall, practice targets, VO, tips)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["bf1943-vanilla", "baseline"]
+raised = "2026-12-04"
+depends = ["bf43-variants"]
+score = { d = 3, t = 3, h = 10.0 }
+est_h = 10.0
+body = "The 2026-11-15 ruling left the tutorial out of Pacific War. Under the baseline, Vanilla BF1943 is a 100% faithful reconstruction, and the user ruled on 2026-12-04 that it includes the tutorial."
+scope = "Port wake_island_tutorial and its objects, VO and tips through the BF1943 path; list it in BF1943's menus as the Xbox did (any Xbox-only menu item goes to MENU-X360); live check. Est 10 h."
+source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "include the tutorial in Vanilla BF1943 (reverses the 2026-11-15 exclusion)" },
+]
+
+[[task]]
 id = "bf43-variants"
 code = "BF43-VARIANTS"
 title = "BF1943 Vanilla vs BF1943+: Setup's install choice, the content split, and Vanilla's faithful defaults (3 classes, BF1943 balance, its own weapons' shaders)"
@@ -1620,6 +1640,7 @@ scope = "Fix home: bfo Setup + port (opfor-cli port-bf1943) + xenolith. Split th
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "BF1943 Vanilla (100% faithful, minimal QoL) or BF1943+ (donor weapons, gadgets, kit and soldier variants, extra guns), chosen at install" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "Vanilla: BF1943's original 3 kits, no new weapons, BF1943's own balance, the tutorial included. BF1943+: BFBC2 balance, 4 kits, the new weapons" },
 ]
 
 [[task]]
@@ -3237,6 +3258,7 @@ body = "Per the retired-tools policy for the MP path only: bfo's HPD and travers
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
 decisions = [
     { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; CW15 removes only the MP bot path's use of them" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "NavKit / DICE path-data parity is retired as a desired outcome; causeway must be a good navkit built to professional, industry-standard quality" },
 ]
 
 [[task]]
@@ -3252,6 +3274,27 @@ depends = ["cw14"]
 score = { d = 3, t = 2, h = 8.0 }
 body = "CW14 measured 20 of 73 levels (those prepared in NavKit's format): 2,379 of 2,396 routes, NavKit 2,372; 1 level better, 20 equal, mp_012gr 176/178. Left: (1) measure the other 53 editor-format levels (BFO-DATA1/4 now give bc2-causeway the data root's prepared levels; how to measure is the user's call); (2) mp_012gr: one spawn on an upper floor of a destructible building forms an island with no walkable way down, cause not found; (3) the user's call on a .cwnav size ratchet of +10 % over CW14's sizes (35-77 MB); (4) diagonal polygon edges with no grid point get no detail-height samples (needs a format change). Also: bc2-causeway could depend on causeway by git rev and join the suite's CI."
 source = "_rounds/cw14/results.json (round CW14, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "NavKit / DICE path-data parity is retired as a desired outcome; causeway must be a good navkit built to professional, industry-standard quality" },
+]
+
+[[task]]
+id = "cw17"
+code = "CW17"
+title = "causeway quality bar: audit and close the gaps to a professional, industry-standard navmesh toolkit"
+lane = "later"
+repos = ["causeway"]
+category = "navai"
+tags = ["baseline", "quality"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+est_h = 8.0
+body = "The user (2026-12-04): NavKit / DICE parity is retired as a desired outcome; causeway must be a good navkit built to professional, industry-standard quality. causeway replaces the RE'd NavKit / k-navbuild in bfo's multiplayer path."
+scope = "Audit causeway against the industry baseline (Recast/Detour-class feature set: voxelisation, region partitioning, tiled and dynamic rebuilds, off-mesh links, path corridor and steering, crowd/local avoidance, query API, debug draw), plus engineering quality (API docs, tests, fuzzing, benchmarks, determinism, memory and build-time budgets, versioned file format). Output: a gap list with priorities as tasks; no code in the audit. Est 8 h."
+source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "causeway must be a good navkit built to professional, industry-standard quality; NavKit parity retired" },
+]
 
 [[task]]
 id = "cw2"

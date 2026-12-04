@@ -2252,6 +2252,32 @@
 },
 {
 "category": "pacific",
+"code": "BF43-TUTORIAL",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [
+"bf43-variants"
+],
+"id": "bf43-tutorial",
+"lane": "next",
+"note": "The 2026-11-15 ruling left the tutorial out of Pacific War. Under the baseline, Vanilla BF1943 is a 100% faithful reconstruction, and the user ruled on 2026-12-04 that it includes the tutorial.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"baseline"
+],
+"title": "Vanilla BF1943: port the Wake Island tutorial (wake_island_tutorial: level, plank, target balloon, invisible wall, practice targets, VO, tips)",
+"version": ""
+},
+{
+"category": "pacific",
 "code": "BF43-VARIANTS",
 "contention": false,
 "date": "2026-12-04",
@@ -4617,7 +4643,7 @@
 "code": "CW16",
 "contention": false,
 "date": "2026-12-04",
-"decided": false,
+"decided": true,
 "depends": [
 "cw14"
 ],
@@ -4635,6 +4661,30 @@
 "causeway"
 ],
 "title": "causeway gate on all 73 levels (editor-format levels), the mp_012gr upper-floor island, a .cwnav size ratchet",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW17",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "cw17",
+"lane": "later",
+"note": "The user (2026-12-04): NavKit / DICE parity is retired as a desired outcome; causeway must be a good navkit built to professional, industry-standard quality. causeway replaces the RE'd NavKit / k-navbuild in bfo's multiplayer path.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"quality"
+],
+"title": "causeway quality bar: audit and close the gaps to a professional, industry-standard navmesh toolkit",
 "version": ""
 },
 {
