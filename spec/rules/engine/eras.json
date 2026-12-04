@@ -9,11 +9,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/ww2_level_install.py:128"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_level_install.py:128"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode_rules.h:16"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode_rules.h:16"
     }
    ],
    "file": "spec/engine/eras.md",
@@ -76,7 +76,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/patches.cpp:87-109"
+     "ref": "opfor@5d0feba23202:src/dll/patches.cpp:87-109"
     }
    ],
    "file": "spec/engine/eras.md",
@@ -308,7 +308,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/ww2_level_install.py:128"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_level_install.py:128"
     }
    ],
    "file": "spec/engine/eras.md",
@@ -385,11 +385,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode_rules.h:44"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode_rules.h:44"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/ww2_level_install.py:128"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_level_install.py:128"
     }
    ],
    "file": "spec/engine/eras.md",

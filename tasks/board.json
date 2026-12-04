@@ -2539,7 +2539,7 @@
 "bfo-data1"
 ],
 "id": "bfo-data3",
-"lane": "later",
+"lane": "done",
 "note": "bc2-devtools spec.rs resolves opfor: citations to <projects>\\project-opfor-bfbc2 (spec/README.md:95): about 1,300 in 77 spec files (src/tools 506, docs/engine 474 - deleted in DOC1, src/dll 298). Re-cite to battlefield-opfor docs/research/opfor, private:, or a pinned git hash, or freeze them, so spec --check needs no OPFOR checkout.",
 "onRoadmap": true,
 "repo": "suite",
@@ -2548,7 +2548,7 @@
 "spec"
 ],
 "title": "spec: re-cite the ~1,300 opfor: citations that resolve to the OPFOR checkout",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "tooling",

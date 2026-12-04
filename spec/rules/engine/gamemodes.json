@@ -237,7 +237,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:485-505"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:485-505"
     }
    ],
    "file": "spec/engine/gamemodes.md",
@@ -347,7 +347,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_install.py:2675-2676"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:2675-2676"
     }
    ],
    "file": "spec/engine/gamemodes.md",
@@ -364,7 +364,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/levelfix.cpp:57-84"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:57-84"
     }
    ],
    "file": "spec/engine/gamemodes.md",
@@ -411,15 +411,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:485-505"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:485-505"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/levelfix.cpp:57-84"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:57-84"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode_rules.h:235-243"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode_rules.h:235-243"
     }
    ],
    "file": "spec/engine/gamemodes.md",

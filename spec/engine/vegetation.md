@@ -75,7 +75,7 @@ level's closure finds them only through the visual terrain.
 [test: rust/bc2-render/tests/visual_terrains.rs::every_dice_visual_terrain_reads_with_its_undergrowth]
 [data: spec/probes/terrain.py, 2026-11-22: 1,515 patch shaders: (UgMaskShaders named, meshes) 1,068, (neither) 447; mesh entries per patch shader 0 - 12 (0: 447, 1: 372, 4: 231, 2: 182, 5: 99); 142 distinct meshes; 149 RigidMeshSet in undergrowth folders]
 [code: rust/bc2-render/src/terrain.rs:245-280]
-[doc: opfor:src/tools/ww2/wake_audit.py:107]
+[doc: opfor@5d0feba23202:src/tools/ww2/wake_audit.py:107]
 
 ### VEG-UG-2: The undergrowth mesh entry
 

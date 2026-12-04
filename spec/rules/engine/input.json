@@ -229,11 +229,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/controller/make_pad_bindings.py:1-16"
+     "ref": "opfor@5d0feba23202:src/tools/controller/make_pad_bindings.py:1-16"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/input.cpp:211-252"
+     "ref": "opfor@5d0feba23202:src/dll/input.cpp:211-252"
     },
     {
      "kind": "doc",

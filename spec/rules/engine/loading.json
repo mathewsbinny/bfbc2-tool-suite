@@ -13,7 +13,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:272-275"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:272-275"
     }
    ],
    "file": "spec/engine/loading.md",
@@ -75,7 +75,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_install.py:2675-2676"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:2675-2676"
     },
     {
      "kind": "doc",
@@ -96,7 +96,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:513-521"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:513-521"
     },
     {
      "kind": "doc",
@@ -104,7 +104,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_ambience.py:209-212"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_ambience.py:209-212"
     },
     {
      "kind": "doc",
@@ -149,7 +149,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:272-275"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:272-275"
     },
     {
      "kind": "doc",
@@ -170,7 +170,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:184-189"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:184-189"
     },
     {
      "kind": "doc",
@@ -195,7 +195,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:249-251"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:249-251"
     },
     {
      "kind": "doc",
@@ -203,11 +203,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/onslaught/console_vehicles.py:8"
+     "ref": "opfor@5d0feba23202:src/tools/onslaught/console_vehicles.py:8"
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/onslaught/console_loadset.py:18-20"
+     "ref": "opfor@5d0feba23202:src/tools/onslaught/console_loadset.py:18-20"
     }
    ],
    "file": "spec/engine/loading.md",
@@ -224,7 +224,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:378-381"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:378-381"
     },
     {
      "kind": "doc",
@@ -283,7 +283,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:524"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:524"
     },
     {
      "kind": "doc",

@@ -142,7 +142,7 @@ console seats; 10 every referenced but unloaded PC partition copied in; 11 cull-
 9 and 10 follow 8. Stage 4 takes a level's folder list, if it has one, and the closure of what only PC
 mp2_common provides (XCONS-ONS-4). The plan is the suite's since round OR13 (XCONS-ONS-16).
 
-[code: opfor:src/tools/onslaught/console_port.py:1-30] [code: rust/bc2-install/src/onslaught/driver.rs:14-31]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:1-30] [code: rust/bc2-install/src/onslaught/driver.rs:14-31]
 [code: rust/bc2-install/src/onslaught/driver.rs:64-120]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1256-1279]
 
@@ -172,7 +172,7 @@ folder listing's order, it does not: the shared files are copied in name order, 
 CAMPAIGN's order. The printed count of a stripped bundle's dropped markers is the Python's (markers dropped less
 the renamed copies added; it can be negative).
 
-[code: rust/bc2-install/src/onslaught.rs:549-568] [code: rust/bc2-install/src/onslaught.rs:1049-1058] [code: opfor:src/tools/onslaught/console_onslaught.py:24-72]
+[code: rust/bc2-install/src/onslaught.rs:549-568] [code: rust/bc2-install/src/onslaught.rs:1049-1058] [code: opfor@5d0feba23202:src/tools/onslaught/console_onslaught.py:24-72]
 [test: rust/bc2-install/src/onslaught.rs::report_text]
 [data: round OR5, 2026-11-23: the user's Update #3 package on ONS_MP_008 / MP_008 and ONS_MP_002 / MP_002, every work file and write of the Rust import identical to the Python's (rust/BENCHMARKS.md "OR5")]
 
@@ -191,7 +191,7 @@ choose another object: the distance is CPython's `math.dist` (its compensated `v
 the rounding `round(x, 1)`, -0.0 the same key as 0.0. On the user's four levels the Rust stage 2 bundles are the
 Python's, and ONS_MP_002's is the bundle the user's own install made (its `.opfor-mode-orig`).
 
-[code: rust/bc2-install/src/onslaught/linux.rs:244-330] [code: rust/bc2-install/src/onslaught/linux.rs:354-370] [code: opfor:src/tools/onslaught/console_linux_base.py:57-73]
+[code: rust/bc2-install/src/onslaught/linux.rs:244-330] [code: rust/bc2-install/src/onslaught/linux.rs:354-370] [code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:57-73]
 [test: rust/bc2-install/src/onslaught/linux.rs::cull_slots]
 [data: round OR9, 2026-11-27: the user's ONS_MP_002 / 004 / 005 / 008 on their Linux server levels, every work and game file of the Rust stage identical to the Python's (rust/BENCHMARKS.md "OR9")]
 
@@ -209,7 +209,7 @@ mode's GUIDs (the console's partition GUID when its mp2_common has the mode, els
 branch, which the Python never ran (`EXPLOSIVES` off: Nelson Bay crashed at load with them). Only the temporary
 folder's name differs (Python's `mkdtemp`), and it is deleted before the bundle is packed.
 
-[code: rust/bc2-install/src/onslaught/mode.rs:125-170] [code: rust/bc2-install/src/onslaught/mode.rs:221-240] [code: opfor:src/tools/onslaught/console_mode.py:45-54]
+[code: rust/bc2-install/src/onslaught/mode.rs:125-170] [code: rust/bc2-install/src/onslaught/mode.rs:221-240] [code: opfor@5d0feba23202:src/tools/onslaught/console_mode.py:45-54]
 [test: rust/bc2-install/src/onslaught/mode.rs::doors]
 [data: round OR9, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's; ONS_MP_002's bundle is the user's installed one (its `.opfor-loadset-orig`)]
 
@@ -227,7 +227,7 @@ order; the closure, and the partitions' XML files written on the way, do not dep
 order. Not ported: `mp2_only`, a diagnostic nothing called; a level without a folder list does not stop at this stage
 (XCONS-STG-1's "stops at stage 4" was the docstring's, not the code's): it takes the closure alone.
 
-[code: rust/bc2-install/src/onslaught/loadset.rs:119-140] [code: rust/bc2-install/src/onslaught/loadset.rs:199-305] [code: opfor:src/tools/onslaught/console_loadset.py:46-54]
+[code: rust/bc2-install/src/onslaught/loadset.rs:119-140] [code: rust/bc2-install/src/onslaught/loadset.rs:199-305] [code: opfor@5d0feba23202:src/tools/onslaught/console_loadset.py:46-54]
 [test: rust/bc2-install/src/onslaught/loadset.rs::manifest_blocks]
 [data: round OR9, 2026-11-27: the user's four levels, also with the manifest from before a loadset run (146 mp2_common targets) and damaged inputs, every work and game file of the Rust stage identical to the Python's]
 
@@ -243,7 +243,7 @@ they reach that bears the name's first word once no partition left names it - wi
 manifest size is set again and the XML deleted. A vehicle another bundle holds (a PC vehicle) is kept. On the user's
 levels only ONS_MP_002's Mark V is dropped (five partitions with it); the other three levels pack nothing.
 
-[code: rust/bc2-install/src/onslaught/vehicles.rs:52-90] [code: rust/bc2-install/src/onslaught/vehicles.rs:94-150] [code: opfor:src/tools/onslaught/console_vehicles.py:30-40]
+[code: rust/bc2-install/src/onslaught/vehicles.rs:52-90] [code: rust/bc2-install/src/onslaught/vehicles.rs:94-150] [code: opfor@5d0feba23202:src/tools/onslaught/console_vehicles.py:30-40]
 [test: rust/bc2-install/src/onslaught/vehicles.rs::gone_follows_the_vehicle_name]
 [data: round OR10, 2026-11-27: the user's ONS_MP_002 / 004 / 005 / 008, stages 5 - 7 chained, every work and game file of the Rust stages identical to the Python's (rust/BENCHMARKS.md "OR10")]
 
@@ -263,7 +263,7 @@ which round OR5 moved to Rust, so since OR5 the stage stopped at once with `Valu
 player kit's console fields are set per type in the console blueprint's instance order, where the Python went through
 a set (its notes' order changed from run to run; the partition does not depend on it).
 
-[code: rust/bc2-install/src/onslaught/soldiers.rs:132-245] [code: rust/bc2-install/src/onslaught/soldiers.rs:355-420] [code: rust/bc2-install/src/onslaught.rs:79-144] [code: opfor:src/tools/onslaught/console_soldiers.py:45-60]
+[code: rust/bc2-install/src/onslaught/soldiers.rs:132-245] [code: rust/bc2-install/src/onslaught/soldiers.rs:355-420] [code: rust/bc2-install/src/onslaught.rs:79-144] [code: opfor@5d0feba23202:src/tools/onslaught/console_soldiers.py:45-60]
 [test: rust/bc2-install/src/onslaught/soldiers.rs::blueprint_takes_the_console_kit]
 [data: round OR10, 2026-11-27: the user's four levels (the Python twin given the pre-OR5 class map), every work and game file of the Rust stage identical to the Python's]
 
@@ -288,7 +288,7 @@ through references in its own, the PC map's and the shared bundles (the shader a
 XML read from its DBX), so the placed `mp_common` objects with no entry - ONS_MP_004's 40 km/h and stop signs and
 their Banger meshes, the house interiors, the building blocks - are merged with their mesh-part names (SHDB-MRG-2).
 
-[code: rust/bc2-install/src/onslaught/shaders.rs:98-124] [code: rust/bc2-install/src/onslaught/shaders.rs:244-428] [code: rust/bc2-convert/src/shadercmd.rs:560-700] [code: opfor:src/tools/onslaught/console_shaders.py:38-55]
+[code: rust/bc2-install/src/onslaught/shaders.rs:98-124] [code: rust/bc2-install/src/onslaught/shaders.rs:244-428] [code: rust/bc2-convert/src/shadercmd.rs:560-700] [code: opfor@5d0feba23202:src/tools/onslaught/console_shaders.py:38-55]
 [test: rust/bc2-install/src/onslaught/shaders.rs::patterns_and_donors] [test: rust/bc2-convert/src/shadercmd.rs::needs_from_a_file]
 [data: round OR10, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's, the merged databases among them; on ONS_MP_004 both sides refused the Dx9 merge alike (32 programs in no entry group)] [data: round OR13, 2026-11-27: with SHDB-MRG-1, ONS_MP_004's stages 5 - 7 succeed on both sides, the merged Dx9 database byte for byte the user's installed one]
 
@@ -319,7 +319,7 @@ the Python, where it was an accident of the code and not DICE data:
   build's reader (a damaged bundle's `ValueError`) instead of in the ledger's refusal. Either way nothing is written
   to `game\` and the work folder is dropped.
 
-[code: rust/bc2-install/src/onslaught/markv.rs:489-520] [code: rust/bc2-install/src/onslaught/markv.rs:640-680] [code: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor:src/tools/onslaught/console_markv.py:37-48]
+[code: rust/bc2-install/src/onslaught/markv.rs:489-520] [code: rust/bc2-install/src/onslaught/markv.rs:640-680] [code: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor@5d0feba23202:src/tools/onslaught/console_markv.py:37-48]
 [test: rust/bc2-install/src/onslaught/markv.rs::restore_spawn_grafts_and_copies_the_fields_that_named_it] [test: rust/bc2-install/src/onslaught/markv.rs::console_layouts_find_the_record_after_its_guid]
 [data: round OR11, 2026-11-27: the user's ONS_MP_002 (Valparaiso), stages 8 - 10 chained, every work and game file of the Rust stages identical to the Python's (rust/BENCHMARKS.md "OR11")]
 
@@ -337,7 +337,7 @@ player seats are entered from 5 m, as the PC patrol boat's; the console input pa
 something still names them. DbxEdit's XML pass over the unpack is not checked for its return code, as in the Python
 (a partition it cannot read has no XML and is left as it is). Nothing was decided against the Python.
 
-[code: rust/bc2-install/src/onslaught/input.rs:121-175] [code: rust/bc2-install/src/onslaught/input.rs:236-292] [code: opfor:src/tools/onslaught/console_input.py:54-79]
+[code: rust/bc2-install/src/onslaught/input.rs:121-175] [code: rust/bc2-install/src/onslaught/input.rs:236-292] [code: opfor@5d0feba23202:src/tools/onslaught/console_input.py:54-79]
 [test: rust/bc2-install/src/onslaught/input.rs::an_ai_seat_and_its_radius_stay] [test: rust/bc2-install/src/onslaught/input.rs::the_role_rule_without_a_counterpart]
 [data: round OR11, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's (rust/BENCHMARKS.md "OR11")]
 
@@ -360,7 +360,7 @@ and the manifest's lines for them. Decided against the Python:
   copy already holds the copies this stage made, so the Python found nothing missing and its rebuilt bundle (from
   the ledger's source) lost them.
 
-[code: rust/bc2-install/src/onslaught/deps.rs:181-200] [code: rust/bc2-install/src/onslaught/deps.rs:218-232] [code: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor:src/tools/onslaught/console_deps.py:31-39]
+[code: rust/bc2-install/src/onslaught/deps.rs:181-200] [code: rust/bc2-install/src/onslaught/deps.rs:218-232] [code: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor@5d0feba23202:src/tools/onslaught/console_deps.py:31-39]
 [test: rust/bc2-install/src/onslaught/deps.rs::the_first_name_with_a_prefix_in_insertion_order]
 [data: round OR11, 2026-11-27: the user's four levels on the stock install, every work and game file of the Rust stage identical to the Python's (rust/BENCHMARKS.md "OR11")]
 ### XCONS-ONS-11: The cull stage gives the retired Python's work files; culltree runs as its own command
@@ -378,7 +378,7 @@ OPFOR names (`cli_command('culltree')`), as the Python ran it: its library is in
 installer, so the installer cannot call it in process. Its output is read as UTF-8 (the Python read it in the ANSI code
 page, a difference only for a non-ASCII blueprint name; DICE's names are ASCII).
 
-[code: rust/bc2-install/src/onslaught/cull.rs:139-182] [code: rust/bc2-install/src/onslaught/cull.rs:184-211] [code: opfor:src/tools/onslaught/console_cull.py:42-58]
+[code: rust/bc2-install/src/onslaught/cull.rs:139-182] [code: rust/bc2-install/src/onslaught/cull.rs:184-211] [code: opfor@5d0feba23202:src/tools/onslaught/console_cull.py:42-58]
 [test: rust/bc2-install/src/onslaught/cull.rs::levels_and_paths]
 [data: round OR12, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's]
 
@@ -396,7 +396,7 @@ level's and description's `LoadingMovie` and the description's `GameMode` (OPFOR
 present is never added twice; a run with nothing to change is "already applied". The ledger's layers of `startup-00`
 (one per level) and the reverts stay OPFOR's.
 
-[code: rust/bc2-install/src/onslaught/loading.rs:88-123] [code: rust/bc2-install/src/onslaught/loading.rs:149-215] [code: opfor:src/tools/onslaught/console_loading.py:28-41]
+[code: rust/bc2-install/src/onslaught/loading.rs:88-123] [code: rust/bc2-install/src/onslaught/loading.rs:149-215] [code: opfor@5d0feba23202:src/tools/onslaught/console_loading.py:28-41]
 [test: rust/bc2-install/src/onslaught/loading.rs::movie_in_startup] [test: rust/bc2-install/src/onslaught/loading.rs::entries]
 [data: round OR12, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's]
 
@@ -417,7 +417,7 @@ aptgraft` handed such a movie to the retired `aptgraft.py`, whose own reading th
 test reference (OR14: OPFOR's movie tools are `bc2_native.AptMovie`). A failing step names its command
 (`aptgraft <command> ...`) and the model's message rather than the binary's path and its error report.
 
-[code: rust/bc2-install/src/onslaught/hud.rs:266-282] [code: rust/bc2-install/src/onslaught/hud.rs:317-380] [code: opfor:src/tools/onslaught/console_hud.py:67-92]
+[code: rust/bc2-install/src/onslaught/hud.rs:266-282] [code: rust/bc2-install/src/onslaught/hud.rs:317-380] [code: opfor@5d0feba23202:src/tools/onslaught/console_hud.py:67-92]
 [test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice] [test: rust/bc2-install/src/onslaught/hud.rs::records_and_names]
 [data: round OR12, 2026-11-27: the user's four levels, a redo on the entry records and the main menu's loading screen, every work and game file of the Rust stage identical to the Python's]
 
@@ -436,7 +436,7 @@ every registered level are the Rust's too; OPFOR's script keeps its verdict (cam
 Decided: the review picture `work\console_icons\preview\MRKV.png` keeps the Python's pixels but is encoded by the
 `png` crate, not Pillow's zlib stream (nothing reads it back).
 
-[code: rust/bc2-install/src/onslaught/icons.rs:589-772] [code: rust/bc2-install/src/onslaught/icons.rs:793-832] [code: opfor:src/tools/onslaught/console_icons.py:55-75]
+[code: rust/bc2-install/src/onslaught/icons.rs:589-772] [code: rust/bc2-install/src/onslaught/icons.rs:793-832] [code: opfor@5d0feba23202:src/tools/onslaught/console_icons.py:55-75]
 [test: rust/bc2-install/src/onslaught/icons.rs::references_name_the_partition] [test: rust/bc2-install/src/onslaught/icons.rs::chains_in_order]
 [data: round OR13, 2026-11-27: ons_mp_002's --plan and --apply on the user's installed bundles and the gate over every registered level, every work and game file of the Rust stage identical to the Python's (the preview by its pixels)]
 
@@ -471,7 +471,7 @@ terrain>-00.fbrb`) unless the console port is built; stage 8 runs for Valparaiso
 pictures; an option a stage needs that was not given stops the run when it reaches that stage, after the stages
 before it.
 
-[code: rust/bc2-install/src/onslaught/driver.rs:64-140] [code: opfor:src/tools/onslaught/console_port.py:57-86]
+[code: rust/bc2-install/src/onslaught/driver.rs:64-140] [code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:57-86]
 [test: rust/bc2-install/src/onslaught/driver.rs::stages_per_level_and_restart] [test: rust/bc2-install/src/onslaught/driver.rs::napisals_blocks_go]
 [data: round OR13, 2026-11-27: 5,282 runs (5 levels, 11 restarts, the options, three ledger states, built or not, backup or not, two package.mft texts) recorded alike to the retired driver's]
 

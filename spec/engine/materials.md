@@ -185,7 +185,7 @@ to a file's list with its hash computed from its name; no donor file is needed f
 
 [test: retired: core/tests/test_spec_probes.py::spg_materials]
 [data: spec/probes/materials.py, 2026-11-22: 1,183 of 1,183 DICE physics assets: wrapper hashes equal to the hashes of MaterialMappings in order]
-[doc: opfor:src/tools/ww2/bf1943_vehicles.py:360-374]
+[doc: opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:360-374]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -386,7 +386,7 @@ where green, `Dt_Metal_Galvanized_001` where blue, a base material elsewhere), t
 extra texture-coordinate sets. The green channel is thus a material mask, not occlusion.
 
 [inferred: OPFOR's channel study of three DICE OcRGB maps (detail_layers.py --masks) and the textures those props' shader entries list; the shaders' channel reads were not disassembled]
-[doc: opfor:src/tools/ww2/detail_layers.py:12-15]
+[doc: opfor@5d0feba23202:src/tools/ww2/detail_layers.py:12-15]
 [doc: bfo:docs/research/opfor/WW2_VISUAL_PARITY.md:35-38]
 
 ### MAT-TEX-4: Camouflage is a texture, not a parameter
@@ -545,11 +545,11 @@ props, up to 12 terrain tiles picked from the game copy and 14 `Dt_*` material t
 fine contrast is under 75 % of the target; where the shader layers DICE's grit itself the target is lowered (the
 rifle grenades: 0.7).
 
-[code: opfor:src/tools/ww2/grime.py:55-77]
-[code: opfor:src/tools/ww2/grime.py:130-142]
-[code: opfor:src/tools/ww2/grime.py:193-207]
-[code: opfor:src/tools/ww2/grime.py:226-264]
-[code: opfor:src/tools/ww2/grime.py:546]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:55-77]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:130-142]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:193-207]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:226-264]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:546]
 
 ### MAT-TEX-13: The weathering is DICE's own detail textures, at one strength found by bisection
 
@@ -564,10 +564,10 @@ metal edges. One strength scales it all: 14 bisection steps find the strength at
 target, at most 2.2; per item a lower cap, a weaker patch weight or areas kept near the original (the M1897 stock,
 the Shin Gunto blade, the Type 30 guard).
 
-[code: opfor:src/tools/ww2/grime.py:152-156]
-[code: opfor:src/tools/ww2/grime.py:269-304]
-[code: opfor:src/tools/ww2/grime.py:307-358]
-[code: opfor:src/tools/ww2/grime.py:550-559]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:152-156]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:269-304]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:307-358]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:550-559]
 
 ### MAT-TEX-14: Weathering never darkens a map by more than 15 %
 
@@ -578,10 +578,10 @@ result, then again on the encoded texture in linear luminance (sRGB decoded when
 An encoding that breaks the budget is blended back towards the original (80 %, 60 %, 40 %, 20 % of the change);
 if none fits, the original bytes are kept. The texture header and the alpha are kept.
 
-[code: opfor:src/tools/ww2/grime.py:148]
-[code: opfor:src/tools/ww2/grime.py:333-342]
-[code: opfor:src/tools/ww2/grime.py:441-470]
-[test: opfor:src/tools/tests/test_ww2_weathering_policy.py::test_encoded_weathering_respects_linear_luminance_budget_and_transparency]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:148]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:333-342]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:441-470]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_weathering_policy.py::test_encoded_weathering_respects_linear_luminance_budget_and_transparency]
 
 ### MAT-TEX-15: Only the listed custom assets are restyled; BF1943's artwork is restored
 
@@ -593,12 +593,12 @@ left as its producer wrote it; where an earlier run had weathered one, the recor
 tool's own output, and a file that is not a recorded result of the pass (a newer build or a user's edit) is never
 overwritten.
 
-[code: opfor:src/tools/ww2/grime.py:143-146]
-[code: opfor:src/tools/ww2/grime.py:425-438]
-[code: opfor:src/tools/ww2/grime.py:521-530]
-[code: opfor:src/tools/ww2/grime.py:574-590]
-[test: opfor:src/tools/tests/test_ww2_weathering_policy.py::test_weathering_restores_own_results_and_preserves_newer_edits]
-[test: opfor:src/tools/tests/test_ww2_weathering_policy.py::test_weathering_preserves_packed_channels_without_reencoding]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:143-146]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:425-438]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:521-530]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:574-590]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_weathering_policy.py::test_weathering_restores_own_results_and_preserves_newer_edits]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_weathering_policy.py::test_weathering_preserves_packed_channels_without_reencoding]
 
 ### MAT-TEX-16: The pass records what it wrote, so it can run again
 
@@ -611,10 +611,10 @@ texture whose bytes are no recorded result is the tool's new output and becomes 
 the `.orig` only while the file is still a recorded weathered copy. Each run starts from the original: the pass is
 idempotent.
 
-[code: opfor:src/tools/ww2/grime.py:372-422]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_grime_crash_between_writes_keeps_the_original]
-[test: opfor:src/tools/tests/test_ww2_grime_source.py::test_survey_source_is_the_orig_only_for_a_recorded_weathered_copy]
-[test: opfor:src/tools/tests/test_ww2_grime_source.py::test_survey_source_without_an_orig_is_the_file]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:372-422]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_grime_crash_between_writes_keeps_the_original]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_grime_source.py::test_survey_source_is_the_orig_only_for_a_recorded_weathered_copy]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_grime_source.py::test_survey_source_without_an_orig_is_the_file]
 
 ### MAT-TEX-17: What the pass leaves alone, and the formats it keeps
 
@@ -628,13 +628,13 @@ restored. The terrain's ground textures fall under the skip list. A Wake copy of
 result byte for byte. A DXT5 map keeps its alpha and a DXT1 map its 1-bit transparency (decoded and re-encoded with
 it; without, every transparent texel came back black).
 
-[code: opfor:src/tools/ww2/grime.py:116-129]
-[code: opfor:src/tools/ww2/grime.py:174-190]
-[code: opfor:src/tools/ww2/grime.py:498-518]
-[code: opfor:src/tools/ww2/grime.py:537-545]
-[code: opfor:src/tools/ww2/grime.py:591-597]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_grime_keeps_dxt1_alpha]
-[test: opfor:src/tools/tests/test_ww2_terrain_colour.py::test_ground_build_restores_source_alias_and_weathering_excludes_it]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:116-129]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:174-190]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:498-518]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:537-545]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:591-597]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_grime_keeps_dxt1_alpha]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_colour.py::test_ground_build_restores_source_alias_and_weathering_excludes_it]
 
 ### MAT-TEX-18: The pass runs after the shader clone pass, and its references are cached by their inputs
 
@@ -648,14 +648,14 @@ sheets (`grime.py --sheet`, `grime_models.py`) are pictures for review: a 256-te
 busiest painted area beside a DICE texture of its class at the same texel density, and the weathered weapons and
 vehicles rendered whole from `.orig` (before) and the weathered file (after); nothing is installed from them.
 
-[code: opfor:src/tools/ww2/rebuild_all.py:60-63]
-[code: opfor:src/tools/ww2/grime.py:157-164]
-[code: opfor:src/tools/ww2/grime_sheet.py:15-29]
-[code: opfor:src/tools/ww2/grime_sheet.py:48-83]
-[code: opfor:src/tools/ww2/grime_models.py:30-50]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_rebuild_step_order]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_from_selects_exactly]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_grime_ref_cache_is_invalidated]
+[code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:60-63]
+[code: opfor@5d0feba23202:src/tools/ww2/grime.py:157-164]
+[code: opfor@5d0feba23202:src/tools/ww2/grime_sheet.py:15-29]
+[code: opfor@5d0feba23202:src/tools/ww2/grime_sheet.py:48-83]
+[code: opfor@5d0feba23202:src/tools/ww2/grime_models.py:30-50]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_rebuild_step_order]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_from_selects_exactly]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_grime_ref_cache_is_invalidated]
 
 ### MAT-TEX-19: Ported materials borrow DICE's layers from a donor entry
 
@@ -670,9 +670,9 @@ own tile map) and no normal, specular or sky reflection the port lacks; the best
 a normal map and the most layers. OcRGB donors are left out: their masks need extra texture-coordinate sets the
 ports do not have (MAT-TEX-3).
 
-[code: opfor:src/tools/ww2/detail_layers.py:45-66]
-[code: opfor:src/tools/ww2/detail_layers.py:96-135]
-[doc: opfor:src/tools/ww2/detail_layers.py:1-25]
+[code: opfor@5d0feba23202:src/tools/ww2/detail_layers.py:45-66]
+[code: opfor@5d0feba23202:src/tools/ww2/detail_layers.py:96-135]
+[doc: opfor@5d0feba23202:src/tools/ww2/detail_layers.py:1-25]
 [doc: bfo:docs/research/opfor/WW2_VISUAL_PARITY.md:46-62]
 
 ### MAT-TEX-20: Dirt builds up while a vehicle moves over a dirt-trigger material
@@ -713,7 +713,7 @@ their balance), else BF1943's, else a stand-in (the nearest BFBC2 material's rel
 place: an airframe against a shotgun pellet takes Attack_Helo's).
 
 [code: rust/bc2-install/src/levelbuild/materialgrid.rs:656-742]
-[code: opfor:src/tools/ww2/material_grid.py:53-61]
+[code: opfor@5d0feba23202:src/tools/ww2/material_grid.py:53-61]
 [data: spec/probes/materials.py, 2026-11-22: 4 materials_xenon grids, 104 - 111 materials, 4,049 - 4,706 relations]
 [doc: bfo:docs/research/opfor/PHYSICS_MATERIALS.md:92]
 
@@ -740,8 +740,8 @@ vehicle shed's panels Metal_Light, the log wall Brick). The Zero and Corsair tak
 (DICE's Metal_Light took about 3x the rifle damage), the bombers keep Bomber_Airframe. Each change is written to the
 part byte and `PartInfoData.MaterialName` together (MAT-SLOT-2).
 
-[code: opfor:src/tools/ww2/bf1943_objects.py:122-133]
-[code: opfor:src/tools/ww2/bf1943_vehicles.py:352-392]
+[code: opfor@5d0feba23202:src/tools/ww2/bf1943_objects.py:122-133]
+[code: opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:352-392]
 [doc: bfo:docs/research/opfor/PHYSICS_MATERIALS.md:27-43]
 
 ### MAT-WW2-4: Wire members of the WW2 groups hit as RazorWire
@@ -752,8 +752,8 @@ On the WW2 levels' static model groups, a wire member's ChickenWire faces become
 `HavokMaterials` hold it (DICE's R7 on the face, the hit material of a group member): RazorWire has ChickenWire's
 flags and a bullet effect and sound. Metal (R5's face) is not used: it is not penetrable.
 
-[code: opfor:src/tools/ww2/wake_level.py:970-982]
-[code: opfor:src/tools/ww2/ww2_level_build.py:259-293]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_level.py:970-982]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_level_build.py:259-293]
 
 ### MAT-WW2-5: The air raid's bombs against the WW2 soldiers
 

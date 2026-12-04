@@ -36,8 +36,8 @@ shader cloned from an entry of another vertex layout (an eyeball's, an undergrow
 its strips as sheets across the sky.
 
 [code: retired: bfbc2-shader-tools/pcbuild.py:36-52]
-[code: opfor:src/tools/ww2/wake_shaders.py:298-320]
-[test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:298-320]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts]
 [data: OPFOR's Wake Island, 2026-11-12: 60 quad-decal strips cloned from shaders of other layouts drew as sheets across the sky until the strip donors were chosen by layout]
 
 ### DECAL-STRIP-3: A road edit rewrites the strips; nothing re-bakes them in game
@@ -66,7 +66,7 @@ keeps BF1943's the same way (not remapped, not nulled).
 
 [test: retired: core/tests/test_spec_probes.py::terrain_partitions]
 [data: spec/probes/terrain.py, 2026-11-22: 30 terrain partitions: the class counts and references as listed; Enable true on every group, spline and quad decal, 280 of 314 full decals]
-[doc: opfor:src/tools/ww2/wake_install.py:390-398]
+[doc: opfor@5d0feba23202:src/tools/ww2/wake_install.py:390-398]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
