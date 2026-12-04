@@ -48,6 +48,14 @@ fn bots_layer(root: &std::path::Path, lv: &str) -> bool {
         .is_some_and(|p| p.starts_with(root.join("modules").join("stockmp")))
 }
 
+/// Whether the level resolves from battlefield-opfor's onslaught module (the console Onslaught port, OR13). The
+/// recorded `inspector_ons_mp_004` (7,100 entities) predates that build, which lists 6,575 in both battlefield-opfor
+/// and OPFOR's copy; until the inspector is re-recorded on the current port (task INSP-ONS1), it is not compared.
+fn onslaught_port(root: &std::path::Path, lv: &str) -> bool {
+    bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
+        .is_some_and(|p| p.starts_with(root.join("modules").join("onslaught")))
+}
+
 #[test]
 fn outliner_lists_what_the_map_inspector_lists() {
     let _gate = crate::gate();
@@ -59,6 +67,10 @@ fn outliner_lists_what_the_map_inspector_lists() {
     for lv in LEVELS {
         if bots_layer(&root, lv) {
             println!("skipped {lv}: battlefield-opfor's stockmp bots layer overlays it");
+            continue;
+        }
+        if onslaught_port(&root, lv) {
+            println!("skipped {lv}: the recording predates battlefield-opfor's Onslaught port (INSP-ONS1)");
             continue;
         }
         let found = match levels::load_options(&root, lv) {

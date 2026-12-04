@@ -4923,6 +4923,20 @@ scope = "battlefield-opfor phase (the user, 2026-11-27; research round XBM0, its
 source = "TR0; ROADMAP Queued INP0 - INP6; bfo docs/plans/opfor/CONTROLLER_PLAN.md 1; bfo docs/plans/opfor/CONTROLLER_PLAN.md 3"
 
 [[task]]
+id = "insp-ons1"
+code = "INSP-ONS1"
+title = "Re-record the map inspector's ons_mp_004 reference on the current Onslaught port (7,100 recorded vs 6,575 now) and compare it again in inspector_parity"
+lane = "later"
+repos = ["suite"]
+category = "editor"
+tags = ["onslaught"]
+raised = "2026-12-04"
+depends = ["bfo-data1"]
+score = { d = 2, t = 2, h = 2.0 }
+body = "BFO-DATA1 made ons_mp_004 resolve from battlefield-opfor's onslaught module, so bc2-editor's inspector_parity test reached it for the first time and found 6,575 entities against the 7,100 in tests/data/inspector_ons_mp_004.json.gz. OPFOR's copy of the same bundle also gives 6,575: the recording predates the OR13 console port. The test skips levels from the onslaught module until this is done. Find what the 525 entities were (an older Onslaught build's extras or entities the port drops), decide against DICE's Xbox data which count is right, fix the port if it lost entities, then re-record and remove the skip."
+source = "the coordinator, BFO-DATA1 merge verification (2026-12-04)"
+
+[[task]]
 id = "js0"
 code = "JS0"
 title = "Junk and duplicate scan of the projects folder"

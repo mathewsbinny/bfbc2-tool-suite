@@ -7158,6 +7158,31 @@
 "version": ""
 },
 {
+"category": "editor",
+"code": "INSP-ONS1",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [
+"bfo-data1"
+],
+"id": "insp-ons1",
+"lane": "later",
+"note": "BFO-DATA1 made ons_mp_004 resolve from battlefield-opfor's onslaught module, so bc2-editor's inspector_parity test reached it for the first time and found 6,575 entities against the 7,100 in tests/data/inspector_ons_mp_004.json.gz. OPFOR's copy of the same bundle also gives 6,575: the recording predates the OR13 console port. The test skips levels from the onslaught module until this is done. Find what the 525 entities were (an older Onslaught build's extras or entities the port drops), decide against DICE's Xbox data which count is right, fix the port if it lost entities, then re-record and remove the skip.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 2,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"onslaught"
+],
+"title": "Re-record the map inspector's ons_mp_004 reference on the current Onslaught port (7,100 recorded vs 6,575 now) and compare it again in inspector_parity",
+"version": ""
+},
+{
 "category": "repos",
 "code": "JS0",
 "contention": false,
