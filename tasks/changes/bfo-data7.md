@@ -25,6 +25,10 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
   game_view_package, project_versions (the committed canaries), aptview's real_bfbc1_xbox_movie (the data root's
   extracted BFBC1; skipped with a message when absent). aptview's real_pc_movie reads DICE's main menu bundle.
 - dbxedit_parity compares against DICE's files read from the retail install's bundles.
-- nav_parity's baseline re-recorded on battlefield-opfor: ONS_MP_002 has 95 soldier spawns, DICE's Xbox count (the
-  old 271 were Napisal's PC level).
-- The editor's prepare and NavKit commands and levelwrite's stage sampler run `bc2_gamefs::game::cli_exe`.
+- nav_parity's soldier-spawn count is re-recordable (`BC2_NAV_RERECORD`): ONS_MP_002 has 95 soldier spawns on
+  battlefield-opfor, DICE's Xbox count (the old 271 were Napisal's PC level). Not re-recorded yet: battlefield-opfor
+  has no NavKit builds of the four levels.
+- spec_corpus counts DICE's whole PC set (the retail install: 1,023 bundles); the 1,021 before were OPFOR's game
+  copy's DICE-dated bundles (four rewritten by OPFOR left out, two of Napisal's in).
+- The editor's prepare and NavKit commands and levelwrite's stage sampler run `bc2_gamefs::game::cli_exe`; the
+  editor reads a level's installed path data through battlefield-opfor's modules (`modules\<m>\ai`) first.

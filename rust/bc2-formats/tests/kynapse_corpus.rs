@@ -46,7 +46,7 @@ fn corpus() -> Vec<File> {
     let mut levels: Vec<_> = dirs
         .iter()
         .filter_map(|d| std::fs::read_dir(d).ok())
-        .flat_map(|rd| rd.flatten())
+        .flat_map(Iterator::flatten)
         .collect();
     if levels.is_empty() {
         println!("skipped: no game copy's path data (battlefield-opfor: BFO_ROOT, or above the suite)");
