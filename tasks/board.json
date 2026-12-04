@@ -1898,6 +1898,30 @@
 "version": ""
 },
 {
+"category": "input",
+"code": "BC1-PORT-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-port-04",
+"lane": "next",
+"note": "INPUT-INV G3 (blocker, inferred, BFBC1): In all 15 served BFBC1 levels those seats still point at console input data that has no PC concepts, so they probably have no bindings on any device; missile and shell remote seats get the Soldier mapping. era_parity has a duplicate pass and a contains('air') test; a dormant EiaToggleWeapon rename is not a valid Eia (G15).",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"input",
+"bfbc1"
+],
+"title": "BFBC1 seats bound to console input partitions with no PC concepts (Specialist / MEC soldiers, cars, tanks, boats, artillery, gunners, helicopters): repoint them to BFBC2's PC partitions",
+"version": ""
+},
+{
 "category": "formats",
 "code": "BC1-RICH-DBX",
 "contention": false,
@@ -1954,6 +1978,31 @@
 "host"
 ],
 "title": "rsnav plane flight follower",
+"version": ""
+},
+{
+"category": "input",
+"code": "BF43-HOST-02",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-host-02",
+"lane": "next",
+"note": "INPUT-INV G8 (functional, BF1943): eras/bf1943.rs reads H and G through GetAsyncKeyState.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"input",
+"bf1943-vanilla",
+"bf1943-plus"
+],
+"title": "BF1943 horn and landing gear: hard-coded H / G keys read even when the game is not focused, no pad binding, not rebindable",
 "version": ""
 },
 {
@@ -2212,6 +2261,31 @@
 "re"
 ],
 "title": "Native BF1943 PC client plan and front-end rulings",
+"version": ""
+},
+{
+"category": "input",
+"code": "BF43-PORT-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-port-08",
+"lane": "later",
+"note": "INPUT-INV G9 (functional, fidelity, BF1943): BF1943's original had separate Xbox maps for soldier, ground vehicle, plane, bombing raid and gunner seats; bfo serves BFBC2's Air concepts for planes and no bombing-raid map.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 13.0,
+"t": 3
+},
+"tags": [
+"input",
+"bf1943-vanilla",
+"bf1943-plus"
+],
+"title": "BF1943 plane controls and the bombing-raid input: planes use BFBC2's helicopter-shaped Air concepts; the raid's remote entry map is not served",
 "version": ""
 },
 {
@@ -3799,7 +3873,7 @@
 ],
 "id": "cui3",
 "lane": "later",
-"note": "Remaining console controller-look UI polish after CUI1/CUI2/CUI-PS: Xbox/PS3 controller strings per era (controls page, reconnect dialog, prompts), controller-look HUD layers (absorbs CUI-HUD), BFBC1/BF1943 per-era extras (absorbs CUI-ERA), per-device controls page switching (absorbs CUI-CONTROLS), and battlefield-opfor Hub UI dropdown for host controller_prompts setting (absorbs CUI-ART).",
+"note": "Remaining console controller-look UI polish after CUI1/CUI2/CUI-PS: Xbox/PS3 controller strings per era (controls page, reconnect dialog, prompts), controller-look HUD layers (absorbs CUI-HUD), BFBC1/BF1943 per-era extras (absorbs CUI-ERA), per-device controls page switching (absorbs CUI-CONTROLS), and battlefield-opfor Hub UI dropdown for host controller_prompts setting (absorbs CUI-ART). INPUT-INV (2026-12-04): no pad controls page in BFBC2 / Vietnam / Onslaught and no keyboard / mouse rebind page in the console eras (G13); needs HOST-02 first. Key names and key-caps: MENU-08.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -6540,6 +6614,30 @@
 "version": "0.10.0"
 },
 {
+"category": "input",
+"code": "FIX-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "fix-01",
+"lane": "next",
+"note": "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"input",
+"bf1943-vanilla"
+],
+"title": "A ported DefaultHaloAimer with yaw = pitch = 5000 under DICE's own GUIDs in BF1943's ww2_common and every Onslaught level",
+"version": ""
+},
+{
 "category": "host",
 "code": "FIX5",
 "contention": false,
@@ -7284,6 +7382,125 @@
 "version": ""
 },
 {
+"category": "input",
+"code": "HOST-02",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "host-02",
+"lane": "next",
+"note": "INPUT-INV G1 (blocker, all eras): DICE's PC patch removed every pad binding from the Soldier, Vehicle, Air and Shared input partitions; bfo writes no per-user binding files; OPFOR's XInput pad read at 0x7CC4A0 (split triggers, radial dead zones, extra buttons) was never ported; the game itself reads one DirectInput pad with merged triggers. Keyboard and mouse work in BFBC2, Vietnam, Onslaught and BF1943; a pad can at most move console menus.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 28.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"input"
+],
+"title": "No controller can play any era: an XInput (and Sony-translated) pad read feeding the game, plus per-era pad bindings written at first run",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "host-03",
+"lane": "next",
+"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 7.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"input"
+],
+"title": "Sony pads are never detected: fix the HID bridge (RID_DEVICE_INFO size, unplug, Bluetooth and DS3 reports, hot-plug) and feed HOST-02's read",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "host-04",
+"lane": "next",
+"note": "INPUT-INV G2 (process / functional, all eras): In opfor-host input_scheme.rs only init is ever called; presets, the radial dead zone, the trigger split, the per-era profiles (scheme = faithful | standard) and rumble have no caller outside tests, although the INP0-INP6 card says completed (2026-12-02).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 13.0,
+"t": 3
+},
+"tags": [
+"input"
+],
+"title": "INP0-INP6 was marked done but never wired: connect input_scheme's presets, dead zones, trigger split, era profiles and rumble to HOST-02's read, or delete them",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "host-05",
+"lane": "later",
+"note": "INPUT-INV G12 (polish, all eras): The console aim-assist swap is off without a user aimer file, its heap scan is unsafe (HK0's defects), Sensitivity3-5 are ignored, the console tuning is dropped after a level change, one set serves every era.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"input"
+],
+"title": "Pad aimer swap: walk the pointers instead of scanning the heap, per-era aimer sets, keep console tuning across level changes, pass the joystick scale",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "host-06",
+"lane": "later",
+"note": "INPUT-INV G10 (polish, fidelity): The console originals' layouts differ from BFBC2's (weapon cycle on RB / LB, Y melee, D-pad camera / snap / radio); BF1943 had 4 presets, BFBC1 2, Onslaught 16. INPUT-INV read them from the users' Xbox data (data/console_layouts.json) but the action names may be shifted by one slot.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 20.0,
+"t": 3
+},
+"tags": [
+"input",
+"bfbc1",
+"bf1943-vanilla"
+],
+"title": "Faithful per-era pad layouts and presets (BFBC1 2, BF1943 4, Onslaught 16) behind the scheme switch",
+"version": ""
+},
+{
 "category": "menus",
 "code": "MENU-03",
 "contention": false,
@@ -7383,7 +7600,7 @@
 "depends": [],
 "id": "inp0-inp6",
 "lane": "done",
-"note": "Completed in opfor-host (input_scheme.rs + controller.rs + padaimer.rs + prompts.rs + console_menu_hooks.rs): radial deadzone & independent L/R trigger splitting (INP1), Win32/Xenon/Ps3 prompt switching + extern.opforDevice (INP2/UI7), scheme=faithful|standard per-era profiles with KBM always zero aim assist (INP3-INP4), BFBC1 weapon cycle / BF1943 flight profile / no-prone decision (INP5), StickPreset (Default/Southpaw/Legacy/LegacySouthpaw) + ButtonPreset (Default/Tactical) remapping and XInputSetState rumble silenced on KBM (INP6); 142/142 opfor-host tests pass.",
+"note": "Completed in opfor-host (input_scheme.rs + controller.rs + padaimer.rs + prompts.rs + console_menu_hooks.rs): radial deadzone & independent L/R trigger splitting (INP1), Win32/Xenon/Ps3 prompt switching + extern.opforDevice (INP2/UI7), scheme=faithful|standard per-era profiles with KBM always zero aim assist (INP3-INP4), BFBC1 weapon cycle / BF1943 flight profile / no-prone decision (INP5), StickPreset (Default/Southpaw/Legacy/LegacySouthpaw) + ButtonPreset (Default/Tactical) remapping and XInputSetState rumble silenced on KBM (INP6); 142/142 opfor-host tests pass. Correction 2026-12-04 (INPUT-INV): only input_scheme's init has a caller; the presets, dead zones, trigger split, era profiles and rumble were never wired. Follow-up: HOST-04 (after HOST-02).",
 "onRoadmap": false,
 "repo": "bfo · OPFOR",
 "score": null,
@@ -8023,7 +8240,7 @@
 "depends": [],
 "id": "menu-06",
 "lane": "next",
-"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus.",
+"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus. INPUT-INV (2026-12-04): candidate entry points setMousePos 0xF82050 and device-1 events; hover from the live display tree.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8036,6 +8253,55 @@
 "input"
 ],
 "title": "A real mouse pointer in the console-ported menus (BFBC1, BF1943, Onslaught's Xbox front end): hover focuses the item under the cursor, click activates it",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MENU-07",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "menu-07",
+"lane": "next",
+"note": "INPUT-INV G6 (functional, BFBC1 and BF1943): Checked against the engine's code table at 0x8FE38C: XBM7 (console_input.rs) sends LT / RT for Q / E while its comments say LB / RB; LB 0x134 / RB 0x135, Start outside BF1943's mirror, RS and the sticks have no key; every translated key is also passed to CallWindowProcW; the header comment's Start / Back codes disagree with the constants; VR4 saw BFBC1's menu input dead-lock after the RESUME failed-load dialog.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"input",
+"bfbc1",
+"bf1943-vanilla"
+],
+"title": "Console menus by keyboard: Q / E send LT / RT, no key reaches LB / RB / Start / RS, translated keys also reach the game, BFBC1's input dead-lock after the failed-load dialog",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MENU-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-08",
+"lane": "later",
+"note": "INPUT-INV G11 (polish, all eras): Keyboard / mouse in the console eras shows Xbox art (the ruling wants BFBC2 key-caps); the HUD key-name functions (0x59F6C0, 0x758800) are not ported; on-screen art does not refresh; nothing listens to opforDeviceChanged; the device switch rewrites code at run time.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 3
+},
+"tags": [
+"input",
+"baseline"
+],
+"title": "HUD key names and key-caps per device: port the two key-name hooks, KBM key-caps in the console eras, a listener for opforDeviceChanged, refresh art on switch",
 "version": ""
 },
 {
