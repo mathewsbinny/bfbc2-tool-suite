@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05"]
 
 [[priority]]
 rank = 3
@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04"]
 
 [[priority]]
 rank = 4
@@ -3292,6 +3292,7 @@ decisions = [
     { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; CW15 removes only the MP bot path's use of them" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "NavKit / DICE path-data parity is retired as a desired outcome; causeway must be a good navkit built to professional, industry-standard quality" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) after the project baseline", choice = "retire NavKit and k-navbuild altogether once causeway is ready to replace them (overrides the 2026-12-03 freeze for campaign / Onslaught .hpd); keep them archived within bfbc2-tool-suite, not deleted" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "the campaign and Onslaught keep using .hpd so the game's original AI is not broken; every bot we inject uses causeway's navmeshes. Onslaught overlaps: its stock enemy bots read their own .hpd as designed, the friendly bots we inject to fill the squad use causeway" },
 ]
 
 [[task]]
@@ -5483,6 +5484,24 @@ body = "Static research; MC0's option 3 is UI3's back end; live runs L-MC1 to L-
 source = "KB research 2026-11-27-mc0; TR0 group RESEARCH-27"
 
 [[task]]
+id = "menu-05"
+code = "MENU-05"
+title = "Feasibility: offer both console and PC menus / UI, switched by the player's current input method (controller vs keyboard and mouse)"
+lane = "later"
+repos = ["bfo"]
+category = "menus"
+tags = ["baseline", "user-idea"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 6.0 }
+est_h = 6.0
+body = "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory."
+scope = "Static study: how each game's menu system is loaded (APT movies, menu configs), whether both sets can be loaded and swapped at run time or per screen, how the host detects the active input device, HUD prompts, and the cost per game. Output: a recommendation for the user, no code. Est 6 h."
+source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "explore providing both console and PC menus / UI depending on the input method" },
+]
+
+[[task]]
 id = "menu-dropdown"
 code = "MENU-DROPDOWN"
 title = "Close menu gaps left by removed items"
@@ -5515,6 +5534,7 @@ scope = "Prepare: an inventory per game of every Xbox-specific button / page / o
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "queue a dedicated, detailed session; decide each button one by one there, not before" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "prepare the inventory first, per game: main menu, sub menus, options menus and the rest; the user decides how the console menus look when the session comes" },
 ]
 
 [[task]]
@@ -6713,6 +6733,7 @@ body = "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only
 source = "TR0; ROADMAP On hold; memory onslaught-without-napisal-goal; OPFOR git 3f6ecbc; STOCK_MP_AI_PLAN 11"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "the faithful Onslaught port from Xbox data is the only Onslaught path; Napisal's work is retired" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "remove Napisal's work from battlefield-opfor wherever it exists, and delete it from project-opfor-bfbc2" },
 ]
 
 [[task]]
@@ -6831,6 +6852,25 @@ tags = ["formats"]
 done = "2026-10-15"
 body = "Xbox DLC Nelson Bay merged onto PC Nelson Bay; loads and plays with AI; cull-slot fix"
 source = "OPFOR git 4622591, c5738b9, 4486506"
+
+[[task]]
+id = "ons-repo-01"
+code = "ONS-REPO-01"
+title = "Remove Napisal's Onslaught work from battlefield-opfor, xenolith and the data root, and delete it from project-opfor-bfbc2"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "onslaught"
+tags = ["baseline", "retired"]
+raised = "2026-12-04"
+score = { d = 2, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes)."
+scope = "Inventory first (every file, code path, credit and doc), then remove: bfo code paths and installed files built from his levels, xenolith's Napisal-specific steps, the data-root sets and manifest, and his mod install / backups inside project-opfor-bfbc2 (explicitly approved; check for junctions, rmdir reparse points first). Onslaught may stop working in bfo until ONS-PORT-01 lands: record exactly what breaks. Est 6 h."
+source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "remove Napisal's work from battlefield-opfor if it exists there; also delete it from project-opfor-bfbc2" },
+]
 
 [[task]]
 id = "ons-sh1"
@@ -8880,6 +8920,25 @@ tags = ["pacific"]
 done = "2026-11-17"
 body = "DbxEdit / FbrbTool, atomicio and the Rust writers retry a locked target; two WW2 rebuilds had stopped on one."
 source = "suite merge replace-retry; TR0 group E0-E4f"
+
+[[task]]
+id = "repo-04"
+code = "REPO-04"
+title = "Retire bf1943-tool-suite: switch the suite's bf1943import to the Rust FbRB reader, prove nothing else needs it, then delete the local folder"
+lane = "next"
+repos = ["suite"]
+category = "repos"
+tags = ["baseline", "retired"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "The only live dependency: bc2-cli's bf1943src.rs:85 requires bf1943-tool-suite/bf1943-fbrb-tool/fbrb1943.py with a SHA-1 check; the suite already has a Rust FbRB reader (bc2-formats / xenolith frostbite-core). Its work/levels (4.5 GB) and bf1943-xenia-kit (557 MB) need a check that bfo's port regenerates everything. All code is on GitHub."
+scope = "Switch bf1943import to the Rust reader with byte-identical output on the four BF1943 levels; grep every repo for other references (docs too) and fix them; confirm work/levels holds nothing bfo's port does not rebuild; then the coordinator deletes the local folder. The GitHub repo stays until the user decides archive vs delete. Est 4 h."
+source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "if bf1943-tool-suite is indeed retired, superseded and unneeded, delete it" },
+]
 
 [[task]]
 id = "retire-e1"

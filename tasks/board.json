@@ -7945,6 +7945,30 @@
 },
 {
 "category": "menus",
+"code": "MENU-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-05",
+"lane": "later",
+"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"user-idea"
+],
+"title": "Feasibility: offer both console and PC menus / UI, switched by the player's current input method (controller vs keyboard and mouse)",
+"version": ""
+},
+{
+"category": "menus",
 "code": "MENU-DROPDOWN",
 "contention": false,
 "date": "2026-10-15",
@@ -9851,6 +9875,30 @@
 "formats"
 ],
 "title": "Nelson Bay console Onslaught on PC",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-REPO-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-repo-01",
+"lane": "next",
+"note": "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes).",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 2,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"retired"
+],
+"title": "Remove Napisal's Onslaught work from battlefield-opfor, xenolith and the data root, and delete it from project-opfor-bfbc2",
 "version": ""
 },
 {
@@ -12951,6 +12999,30 @@
 "pacific"
 ],
 "title": "Whole-file writes wait out a moment's lock",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-04",
+"lane": "next",
+"note": "The only live dependency: bc2-cli's bf1943src.rs:85 requires bf1943-tool-suite/bf1943-fbrb-tool/fbrb1943.py with a SHA-1 check; the suite already has a Rust FbRB reader (bc2-formats / xenolith frostbite-core). Its work/levels (4.5 GB) and bf1943-xenia-kit (557 MB) need a check that bfo's port regenerates everything. All code is on GitHub.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 2
+},
+"tags": [
+"baseline",
+"retired"
+],
+"title": "Retire bf1943-tool-suite: switch the suite's bf1943import to the Rust FbRB reader, prove nothing else needs it, then delete the local folder",
 "version": ""
 },
 {
