@@ -1876,6 +1876,29 @@
 },
 {
 "category": "formats",
+"code": "BC1-PORT-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-port-03",
+"lane": "next",
+"note": "PORT-FRESH1 (2026-12-04): port-bfbc1-streaming died without output under RAM pressure; bfo now frees its own 1.4 GB first, but the root cause is in xenolith, which builds the whole streaming bundle in one buffer. This PC has 15 GB RAM; players may have less.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bfbc1"
+],
+"title": "xenolith builds BFBC1's 3.2 GB streaming bundle in one memory buffer: stream it to disk",
+"version": ""
+},
+{
+"category": "formats",
 "code": "BC1-RICH-DBX",
 "contention": false,
 "date": "2026-12-01",
@@ -9695,6 +9718,29 @@
 "version": "0.10.0"
 },
 {
+"category": "navai",
+"code": "ONS-BOT-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-bot-01",
+"lane": "later",
+"note": "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import).",
+"onRoadmap": false,
+"repo": "bfo · nemesis · causeway",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Onslaught: inject friendly bots to fill the co-op squad, Nemesis on causeway, beside the stock enemies on DICE's .hpd",
+"version": ""
+},
+{
 "category": "onslaught",
 "code": "ONS-BOTS",
 "contention": false,
@@ -13120,6 +13166,75 @@
 "version": ""
 },
 {
+"category": "repos",
+"code": "REPO-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-06",
+"lane": "next",
+"note": "Baseline dependency audit (2026-12-04): bfo needs the editor suite at run time. Current uses: preflight.rs fails without bfbc2.exe; suite_cli.rs looks up bc2tools.exe / bfbc2.exe; opfor-cli causeway-bake and the stockmp_ai MP-navmesh build call the suite exe (SETUP-03 replaces the navmesh part with shipped navmeshes); apt-mouse-fix gates on the suite's aptcheck (OPFOR_APTCHECK). The suite is Sandtable plus tools, not a product dependency.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "battlefield-opfor runs and installs without the editor suite: no bc2tools.exe / bfbc2.exe at install or run time",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-07",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "repo-07",
+"lane": "next",
+"note": "Baseline dependency audit (2026-12-04) found disagreeing xenolith pins: bfo's root Cargo.toml uses tag v0.3.0, opfor-cli uses rev 09d2c9a (PORT-FRESH1 moves it to 248b668), the suite uses tag v0.3.0, and bfo runs utility/xenolith.exe built from whatever was deployed. xbm5.rs's developer-local xenolith fallback is removed by PORT-FRESH1.",
+"onRoadmap": true,
+"repo": "bfo · suite · xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "One xenolith version for battlefield-opfor: crates and the bundled xenolith.exe from the same pinned rev, a CI check, and the suite on a tagged release",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-08",
+"lane": "later",
+"note": "Baseline: causeway (navmesh) and nemesis (bots) are bfo dependencies meant to become game- and engine-agnostic, with the game-specific glue in bfo's host.",
+"onRoadmap": false,
+"repo": "causeway · nemesis · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Make causeway and nemesis game- and engine-agnostic: audit for Frostbite / BFBC2 specifics and move that glue into battlefield-opfor's host",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "RETIRE-E1",
 "contention": false,
@@ -14840,6 +14955,29 @@
 "baseline"
 ],
 "title": "Ship pre-built causeway navmeshes with the battlefield-opfor release: the release pipeline bakes them with the pinned causeway, Setup installs and hash-checks them; no editor suite at install or run time",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "setup-04",
+"lane": "next",
+"note": "Baseline: bfo's Setup.exe extracts, converts and organises the player's games into its own Battlefield: OPFOR folder wherever the player chooses, and never overrides or affects the player's BFBC2 install, settings or saves. Setup states the BFBC2 folder is read-only and opfor-host redirects user data per era (userdata.rs: Documents redirect, HKCU Battlefield OPFOR key, -OPFOR mutex names), but nothing proves it end to end.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Prove the install model: Setup and every era at run time never write the player's BFBC2 install, its settings or saves, or its registry key",
 "version": ""
 },
 {
@@ -17365,7 +17503,7 @@
 "bf43-variants"
 ],
 "id": "ww2-deferred",
-"lane": "hold",
+"lane": "later",
 "note": "BF1943+ items (moved from the retired Pacific War side project; OPFOR's install test bed dropped 2026-12-02): free BAR / Type 99 glTF models, Type 38 Arisaka, bazooka rendering (G23), destroyer fire support, US battle chatter, and the remaining kit unlock / call-out polish. None of it belongs in Vanilla. After BF43-SETUP-01' split.",
 "onRoadmap": false,
 "repo": "bfo",

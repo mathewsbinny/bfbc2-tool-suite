@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01"]
 
 [[priority]]
 rank = 3
@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03"]
 
 [[priority]]
 rank = 4
@@ -134,7 +134,7 @@ title = "Supporting bfo: the specification, the reverse-engineering oracles, the
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["pr1c", "au6", "nkm0-nkmn", "er0-ern", "rc0-rc3", "spg-rests", "gm0-rest", "ui0-ui3", "nk5-rest2", "dc1", "rx-tools-4", "rx-tools-5"]
+tasks = ["pr1c", "au6", "nkm0-nkmn", "er0-ern", "rc0-rc3", "spg-rests", "gm0-rest", "ui0-ui3", "nk5-rest2", "dc1", "rx-tools-4", "rx-tools-5", "repo-08"]
 
 [[priority]]
 rank = 6
@@ -1397,6 +1397,22 @@ source = "TR0; KB TASKS Queued; memory three-repo-plan"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "the donor-minimum ruling, relayed in the AUD-FIX1 brief", choice = "port BFBC1's own assets; a DICE donor only where the content is identical" },
 ]
+
+[[task]]
+id = "bc1-port-03"
+code = "BC1-PORT-03"
+title = "xenolith builds BFBC1's 3.2 GB streaming bundle in one memory buffer: stream it to disk"
+lane = "next"
+repos = ["xenolith"]
+category = "formats"
+tags = ["bfbc1"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "PORT-FRESH1 (2026-12-04): port-bfbc1-streaming died without output under RAM pressure; bfo now frees its own 1.4 GB first, but the root cause is in xenolith, which builds the whole streaming bundle in one buffer. This PC has 15 GB RAM; players may have less."
+scope = "Write the bundle incrementally (streamed entries, a seekable writer for the table of contents), byte-identical output to today's; peak memory measured before and after on BFBC1's streaming bundle; same check on the other large bundles xenolith writes. Est 4 h."
+source = "PORT-FRESH1 interim report (2026-12-04)"
 
 [[task]]
 id = "bc1-rich-dbx"
@@ -6732,6 +6748,25 @@ body = "Shaderdb (with merge), renderqa, xdiff, apt, stfs, xiso, bf1943import, s
 source = "ROADMAP Done (Command lines in Rust (`bfbc2.exe`, `rust/bc2-cli`)); TR0 group O1-O5"
 
 [[task]]
+id = "ons-bot-01"
+code = "ONS-BOT-01"
+title = "Onslaught: inject friendly bots to fill the co-op squad, Nemesis on causeway, beside the stock enemies on DICE's .hpd"
+lane = "later"
+repos = ["bfo", "nemesis", "causeway"]
+category = "navai"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import)."
+scope = "On the faithful port (ONS-PORT-01): add up to the co-op squad size of Nemesis friendlies as virtual players on the players' team, following the human, reviving and engaging; causeway navmeshes for the four Onslaught levels (shipped per SETUP-03); both AIs run side by side without sharing state. Proof: a live round on one level with 1 human + friendlies to the end. Est 10 h."
+source = "the user, in conversation (2026-12-04) on .hpd and causeway"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Onslaught: stock enemies read their own .hpd; the friendly bots we inject to fill the squad use causeway" },
+]
+
+[[task]]
 id = "ons-bots"
 code = "ONS-BOTS"
 title = "Onslaught import yields working bots"
@@ -9017,6 +9052,59 @@ decisions = [
 ]
 
 [[task]]
+id = "repo-06"
+code = "REPO-06"
+title = "battlefield-opfor runs and installs without the editor suite: no bc2tools.exe / bfbc2.exe at install or run time"
+lane = "next"
+repos = ["bfo"]
+category = "repos"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "Baseline dependency audit (2026-12-04): bfo needs the editor suite at run time. Current uses: preflight.rs fails without bfbc2.exe; suite_cli.rs looks up bc2tools.exe / bfbc2.exe; opfor-cli causeway-bake and the stockmp_ai MP-navmesh build call the suite exe (SETUP-03 replaces the navmesh part with shipped navmeshes); apt-mouse-fix gates on the suite's aptcheck (OPFOR_APTCHECK). The suite is Sandtable plus tools, not a product dependency."
+scope = "Each use: replace with a crate bfo already pins (causeway, xenolith) or a small port, or make it dev-only behind an explicit flag; preflight no longer fails without the suite. Proof: Setup and every era run on a machine with no suite exe (PATH and folders checked). Follows SETUP-03. Est 6 h."
+source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "bfo is the end-user product; the suite is Sandtable and tools, a separate repo" },
+]
+
+[[task]]
+id = "repo-07"
+code = "REPO-07"
+title = "One xenolith version for battlefield-opfor: crates and the bundled xenolith.exe from the same pinned rev, a CI check, and the suite on a tagged release"
+lane = "next"
+repos = ["bfo", "suite", "xenolith"]
+category = "repos"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 3.0 }
+est_h = 3.0
+body = "Baseline dependency audit (2026-12-04) found disagreeing xenolith pins: bfo's root Cargo.toml uses tag v0.3.0, opfor-cli uses rev 09d2c9a (PORT-FRESH1 moves it to 248b668), the suite uses tag v0.3.0, and bfo runs utility/xenolith.exe built from whatever was deployed. xbm5.rs's developer-local xenolith fallback is removed by PORT-FRESH1."
+scope = "bfo: one pin (workspace dependency) for every xenolith crate; xenolith.exe built from that pin by bfo's release workflow, its version checked at run time against the crates'; a CI test that fails on two pins. Suite: move to the next xenolith tag when bfo does (release note). Est 3 h. After PORT-FRESH1 merges."
+source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')"
+
+[[task]]
+id = "repo-08"
+code = "REPO-08"
+title = "Make causeway and nemesis game- and engine-agnostic: audit for Frostbite / BFBC2 specifics and move that glue into battlefield-opfor's host"
+lane = "later"
+repos = ["causeway", "nemesis", "bfo"]
+category = "repos"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Baseline: causeway (navmesh) and nemesis (bots) are bfo dependencies meant to become game- and engine-agnostic, with the game-specific glue in bfo's host."
+scope = "Audit both repos for engine addresses, BFBC2 / Frostbite types, level formats and game rules; design a small adapter API (geometry in, agents and events in, movement out); move the specifics into bfo's host behind it; document it in each repo. Proof: each repo builds and tests with no Frostbite crate or game data, bfo unchanged in game. Est 8 h."
+source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "causeway and nemesis become game- and engine-agnostic, game-specific glue in bfo's host" },
+]
+
+[[task]]
 id = "retire-e1"
 code = "RETIRE-E1"
 title = "Texture conversion's and NavKit's E1d Python retired"
@@ -10280,6 +10368,25 @@ scope = "Release pipeline: bake every level that needs injected bots (BFBC2 MP, 
 source = "PORT-FRESH1 interim report (2026-12-04); the user, in conversation (2026-12-04) on navmesh packaging"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04)", choice = "package our new causeway navmeshes with the final battlefield-opfor release: they are a neutral data format for nemesis to read; Setup building them is not wanted" },
+]
+
+[[task]]
+id = "setup-04"
+code = "SETUP-04"
+title = "Prove the install model: Setup and every era at run time never write the player's BFBC2 install, its settings or saves, or its registry key"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "Baseline: bfo's Setup.exe extracts, converts and organises the player's games into its own Battlefield: OPFOR folder wherever the player chooses, and never overrides or affects the player's BFBC2 install, settings or saves. Setup states the BFBC2 folder is read-only and opfor-host redirects user data per era (userdata.rs: Documents redirect, HKCU Battlefield OPFOR key, -OPFOR mutex names), but nothing proves it end to end."
+scope = "Snapshot (hashes and timestamps) the BFBC2 install, Documents BFBC2 settings / saves / bindings, and the HKCU EA / BFBC2 registry keys; run a full Setup into a scratch folder and one session per era (BFBC2, Vietnam, BFBC1, BF1943, Onslaught) with settings changed in game; snapshot again: zero changes. Add a CI-runnable test for the static part (no code path writes outside the chosen folder, the data root and the era user-data folders). Live part needs a live slot. Est 6 h."
+source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "never override or affect the player's BFBC2 install, settings or saves; bfo builds its own Battlefield: OPFOR folder wherever the player chooses" },
 ]
 
 [[task]]
@@ -11988,6 +12095,7 @@ decisions = [
     { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Pilot bail-out / return-to-repair thresholds fixed per difficulty first; the learning layer (WW2-LEARN1) may tune them per map later" },
     { date = "2026-11-28", by = "the coordinator", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Landing-craft driver waits for up to 4 passengers or 20 s, configurable" },
     { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-BOTS1 retargeted: the WW2 decision layer is Nemesis controllers on causeway (CW9 / CW6 / CW8 / CW13) instead of Rust followers behind DICE's ground driver and side files; WW2-BOT0's design assumption replaced. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the baseline's BF1943 questions", choice = "air-raid bunkers are usable by bots in both Vanilla and BF1943+; a later balancing pass may add a way to stop bots abusing them" },
 ]
 
 [[task]]
@@ -12037,7 +12145,7 @@ decisions = [
 id = "ww2-deferred"
 code = "BF43-PORT-06"
 title = "BF1943+: deferred extra content (glTF BAR / Type 99, Type 38 Arisaka, bazooka, destroyer fire support, US battle chatter, kit unlock polish)"
-lane = "hold"
+lane = "later"
 repos = ["bfo"]
 category = "pacific"
 tags = ["shaders", "persistence", "host", "bf1943-plus"]
@@ -12051,6 +12159,7 @@ body = "BF1943+ items (moved from the retired Pacific War side project; OPFOR's 
 source = "TR0; memory ww2-map-side-goal; PACIFIC_GAP_ANALYSIS G23; PACIFIC_GAP_ANALYSIS 3.1; bfo docs/plans/opfor/WW2_KITS.md; PACIFIC_GAP_ANALYSIS roadmap 2"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Pacific War as a side project is retired; these items belong to BF1943+ (custom models and donor content)" },
+    { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "BF1943+ has BFBC2 balance, 4 kits and new weapons (donor weapons and gadgets, extra kit and soldier variants, bfo's extra guns): this content is wanted, after the Vanilla / + split" },
 ]
 
 [[task]]
