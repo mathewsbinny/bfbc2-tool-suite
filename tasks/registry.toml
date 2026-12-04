@@ -1851,11 +1851,12 @@ source = "_rounds/bfo-data1/results.json inventory"
 id = "bfo-data5"
 code = "BFO-DATA5"
 title = "xenolith: the shader ratchet and corpus tests off OPFOR's paths"
-lane = "later"
+lane = "done"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["repos"]
 raised = "2026-12-04"
+done = "2026-12-04"
 depends = ["bfo-data1"]
 body = "engines/frostbite-shaders/tests/shader_ratchet.rs:391-406 defaults to project-opfor-bfbc2\\game\\Package\\levels\\{wake_island_s,ww2_common} (the only hard-coded OPFOR default left in the three repos): point it at battlefield-opfor\\modules\\bf1943\\levels and re-baseline (a different build, AUD-D4). frostbite-core tests corpus.rs / fbrb_corpus.rs (FROSTBITE_CORPUS_ROOT) expect OPFOR's work\\levels / work\\ww2: point them at the data root's prepared levels (bfbc2 prepare_level --all); re-key tests/data/dbx_xml_fingerprints.txt."
 source = "_rounds/bfo-data1/results.json inventory"
@@ -3166,12 +3167,15 @@ decisions = [
 id = "cw14"
 code = "CW14"
 title = "causeway validation gates: botmeasure on causeway for all 73 levels, routes vs NavKit and DICE, multimodal scenarios, perf and determinism ratchet"
-lane = "later"
+lane = "done"
 repos = ["suite", "causeway"]
 category = "navai"
 tags = ["causeway", "nav", "gates"]
 raised = "2026-12-03"
+started = "2026-12-03"
+done = "2026-12-04"
 depends = ["cw4", "cw9"]
+version = "unreleased"
 score = { d = 3, t = 3, h = 22.0 }
 body = "The baseline must meet or beat NavKit's navmp1 baseline on routes found, islands and walkable area; bake time and size budgets; byte-identical rebakes; one-way ratchet like the goldens. Added 2026-12-03 (the user): tactical gates - squads sent to one objective use at least 2 distinct lanes (route overlap measured), and a sniper bot reaches and holds a vantage point on test maps (nemesis-sim, headless); these two gates switch on once CW11 and CW12 land."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
@@ -3192,6 +3196,20 @@ source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.j
 decisions = [
     { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; CW15 removes only the MP bot path's use of them" },
 ]
+
+[[task]]
+id = "cw16"
+code = "CW16"
+title = "causeway gate on all 73 levels (editor-format levels), the mp_012gr upper-floor island, a .cwnav size ratchet"
+lane = "later"
+repos = ["suite", "causeway"]
+category = "navai"
+tags = ["causeway"]
+raised = "2026-12-04"
+depends = ["cw14"]
+score = { d = 3, t = 2, h = 8.0 }
+body = "CW14 measured 20 of 73 levels (those prepared in NavKit's format): 2,379 of 2,396 routes, NavKit 2,372; 1 level better, 20 equal, mp_012gr 176/178. Left: (1) measure the other 53 editor-format levels (BFO-DATA1/4 now give bc2-causeway the data root's prepared levels; how to measure is the user's call); (2) mp_012gr: one spawn on an upper floor of a destructible building forms an island with no walkable way down, cause not found; (3) the user's call on a .cwnav size ratchet of +10 % over CW14's sizes (35-77 MB); (4) diagonal polygon edges with no grid point get no detail-height samples (needs a format change). Also: bc2-causeway could depend on causeway by git rev and join the suite's CI."
+source = "_rounds/cw14/results.json (round CW14, 2026-12-04)"
 
 [[task]]
 id = "cw2"
@@ -4952,12 +4970,15 @@ source = "TR0; ROADMAP Queued INP0 - INP6; bfo docs/plans/opfor/CONTROLLER_PLAN.
 id = "insp-ons1"
 code = "INSP-ONS1"
 title = "Re-record the map inspector's ons_mp_004 reference on the current Onslaught port (7,100 recorded vs 6,575 now) and compare it again in inspector_parity"
-lane = "later"
+lane = "done"
 repos = ["suite"]
 category = "editor"
 tags = ["onslaught"]
 raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-04"
 depends = ["bfo-data1"]
+version = "unreleased"
 score = { d = 2, t = 2, h = 2.0 }
 body = "BFO-DATA1 made ons_mp_004 resolve from battlefield-opfor's onslaught module, so bc2-editor's inspector_parity test reached it for the first time and found 6,575 entities against the 7,100 in tests/data/inspector_ons_mp_004.json.gz. OPFOR's copy of the same bundle also gives 6,575: the recording predates the OR13 console port. The test skips levels from the onslaught module until this is done. Find what the 525 entities were (an older Onslaught build's extras or entities the port drops), decide against DICE's Xbox data which count is right, fix the port if it lost entities, then re-record and remove the skip."
 source = "the coordinator, BFO-DATA1 merge verification (2026-12-04)"

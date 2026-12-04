@@ -39,6 +39,39 @@ landed on `main`.
 
 ## [Unreleased]
 
+Round CW14: causeway's validation gates on BFBC2 levels (causeway's `docs/05-plan.md`, 5.9).
+
+### Added
+
+- `bc2tools causeway measure <plan.json>` (`bc2-causeway`): botmeasure's figures on causeway's infantry layer
+  (`.cwnav`) beside NavKit's and DICE's files with the same points, in BOTM-GATE-3's format; `--baseline` gates them
+  one way, `--tactical-baseline` the lanes and sniper perches per objective (`--tactical-out` writes them); `--root` /
+  `--bakes` resolve the plan's paths.
+- `tests/botmeasure/causeway_plan.json`, `causeway_baseline.json`, `causeway_tactical.json`: the 20 MP levels prepared
+  in NavKit's format plus Valparaiso Rush and Atacama Conquest; 2,379 of 2,396 routes; against NavKit's work builds 1
+  better, 20 equal, 1 worse (mp_012gr, 2 routes).
+
+### Fixed
+
+- `bc2-causeway` scene (adapter `scene-3`): objects with `DisablePathfinding = PdtWhenAlive` (doors, gates) no
+  longer block their intact pieces, as DICE's flag and NavKit's level objects say; they had closed the houses holding
+  M-COMs (Valparaiso 19 -> 127 of 222 routes before causeway's own fixes).
+
+The map editor's ONS_MP_004 reference follows the console Onslaught port again (round INSP-ONS1).
+
+### Changed
+
+- `bc2-editor`'s `inspector_parity` compares ONS_MP_004 again. Its old recording (7,100 entities) was Napisal's PC
+  Onslaught level: the Linux server's MP_004 gameplay plus his hand-placed layer. The game copy now holds the console
+  Onslaught port (OR13, 6,575 entities: DICE's Xbox ONS_MP_004 gameplay on the Linux server level). The reference
+  (`tests/data/inspector_ons_mp_004.json.gz`, `inspector_props_ons_mp_004.json.gz`) is re-recorded from the editor's
+  load of the port. The skip for onslaught-module levels is removed.
+
+### Added
+
+- `inspector_parity::record_reference_from_the_editor` (ignored; `BC2_RECORD_INSPECTOR=<level>`): writes a level's
+  outliner and property-tree references from the editor's own load, in the retired Map Inspector's format.
+
 ## [0.39.0] - 2026-12-04
 
 ### Added
