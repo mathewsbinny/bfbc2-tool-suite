@@ -22,7 +22,7 @@ use bc2_convert::shadercmd;
 use regex::Regex;
 
 use super::port::{StageOut, manifest_lines, walk_all, write_manifest};
-use super::{OnsError, R, Source, copy, fbrb, join, joins, pack, read, read_text, rmtree, size, stem4, write};
+use super::{OnsError, R, Source, builds, copy, fbrb, join, joins, pack, read, read_text, rmtree, size, stem4, write};
 
 const H1: &str = "objects/buildings/house_01_10x8/house_01_10x8_mesh/objects/buildings/house_01_10x8/shaders/";
 const BARRACK: &str = "objects/buildings/barrack/barrack_mesh/objects/buildings/barrack/shaders/";
@@ -272,7 +272,7 @@ fn spawned_meshes(a: &Args, src: &str) -> R<(Vec<String>, Vec<String>)> {
         .find(|(l, _)| *l == lv)
         .map(|(_, p)| *p)
         .ok_or_else(|| OnsError::Data(format!("KeyError: '{lv}'")))?;
-    let pcdir = joins(&a.root, &["work", "onslaught", &format!("build_{lv}"), "pc"]);
+    let pcdir = joins(&builds(&a.root), &[&format!("build_{lv}"), "pc"]);
     let mut roots: Vec<String> = vec![src.to_owned()];
     for k in ["level", "ingame"] {
         for w in ["pkg", "dist"] {

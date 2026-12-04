@@ -46,9 +46,7 @@ fn opt_arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
 
 fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
     for suffix in ["_navkit.bin", "_full.bin"] {
-        let p = bc2_gamefs::game::work_dir(root)
-            .join("navsample")
-            .join(format!("{lv}{suffix}"));
+        let p = bc2_gamefs::game::samples_dir(root, lv).join(format!("{lv}{suffix}"));
         if p.is_file() {
             return Some(p);
         }

@@ -76,7 +76,7 @@ pub fn row(root: &str, lv: &str, candidate: &str) -> PyResult<Vec<(String, NValu
     let clip = terrain_bounds(root, lv)?;
     let samples = [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")]
         .iter()
-        .map(|n| pyos::join(&bc2_navbuild::inputs::work_of(root), &["navsample", n]))
+        .map(|n| pyos::join(&bc2_navbuild::inputs::samples_of(root, lv), &[n]))
         .collect::<PyResult<Vec<String>>>()?
         .into_iter()
         .find(|p| pyos::isfile(p));

@@ -381,7 +381,7 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let hf = bc2_navbuild::inputs::level_terrain(root, lv, tool).map_err(crate::navshared::fail)?;
     let mut samples = None;
     for n in [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")] {
-        let p = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navsample", &n])?;
+        let p = pyos::join(&bc2_navbuild::inputs::samples_of(root, lv), &[&n])?;
         if o.use_samples && pyos::isfile(&p) {
             samples = Some(Samples::load(std::path::Path::new(&p)).map_err(|_| Fail::Python)?.0);
             break;

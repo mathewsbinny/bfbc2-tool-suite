@@ -433,7 +433,10 @@ fn status(py: &mut Py, pr: &Project, lv: &str) -> PyResult<()> {
         }
     };
     for suf in ["", "_hi"] {
-        let p = join(&pr.work, &["navsample", &format!("{lv}_navkit{suf}.bin")])?;
+        let p = join(
+            &bc2_navbuild::inputs::samples_of(&pr.root, lv),
+            &[&format!("{lv}_navkit{suf}.bin")],
+        )?;
         out.push(format!("  samples{suf:12}: {}", when(&p)?));
     }
     let built = join(&pr.work, &["navkit", lv, "pathdata.hpd"])?;
