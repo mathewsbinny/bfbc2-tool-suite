@@ -8965,6 +8965,19 @@ decisions = [
 ]
 
 [[task]]
+id = "rx-bf43-11"
+code = "RX-BF43-11"
+title = "BF1943 mesh converter keeps the binormal sign (position.w) on mirrored UVs"
+lane = "later"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["pacific", "render-audit"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 4.0 }
+body = "RX-BF43-A computes the missing binormal for DICE's skinned layout as cross(tangent, normal) * position.w, as DICE's shaders do; it matches the Xbox binormal on 98% of 2,994 matched M1 Garand vertices. The converter writes position.w = 1.0, so mirrored-UV vertices get the wrong binormal sign. Carry the Xbox handedness into position.w and prove it on the mirrored vertices against the Xbox binormal. Open questions for the user from the same round (in _rounds/rx-bf43-a/results.json): accept ~45 DICE NAM gadget donors per level as native, Coral Boulder_10-13 / Cliff_02 (no Xbox Boulder_wake program), the native-weapon list, and whether the 1p M1 Garand's DICE Metal part should match the Xbox's single M1Garand_Main draw."
+source = "_rounds/rx-bf43-a/results.json (round RX-BF43-A, 2026-12-04)"
+
+[[task]]
 id = "rx-bf43-2"
 code = "RX-BF43-2"
 title = "BF1943 engine-contract systems: translate its own 12 emitter programs, WaterOcean and 3 weather Environment programs"
@@ -9008,11 +9021,12 @@ decisions = [
 id = "rx-bf43-4"
 code = "RX-BF43-4"
 title = "BF1943 matched donors: DragonTeeth, Pillbox, WallWooden, House_06 bricks, ConcreteShard, Coral boulders"
-lane = "next"
+lane = "done"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["pacific", "render-audit"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 3, t = 3, h = 10.0 }
 needs_slot = true
 est_h = 10.0
@@ -9028,11 +9042,12 @@ decisions = [
 id = "rx-bf43-5"
 code = "RX-BF43-5"
 title = "BF1943 weapons translated mode: M1 Garand 3p family pass 5 vs pass 0; non-BF1943 weapons native on the BFBC2 shader"
-lane = "next"
+lane = "done"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["pacific", "render-audit", "weapons"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0
@@ -9066,11 +9081,12 @@ decisions = [
 id = "rx-bf43-7"
 code = "RX-BF43-7"
 title = "BF1943: 32 DICE textures missing from the WW2 level stack (hedgehogs black)"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "pacific"
 tags = ["pacific", "render-audit", "textures"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 2, t = 2, h = 4.0 }
 needs_slot = false
 est_h = 4.0
