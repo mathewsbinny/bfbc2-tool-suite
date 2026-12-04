@@ -145,7 +145,9 @@ Its tests (the quick tier's Rust entries, `tests\test_rust.py`; the whole-level 
 one at a time; each crate's integration tests are one binary since round QW1: `--test editor`, a file's tests by its
 module, `g2::`) prove it headless: the theme generated from every token in both
 themes; the outliner against the retired Python Map Inspector's lists for SP_01, MP_005, MP_009GR and ONS_MP_004
-(recorded before its retirement by `rust\bc2-editor\tests\record_inspector.py`, entity by entity: order, GUID, category and layer, team, position); the
+(recorded before its retirement by `rust\bc2-editor\tests\record_inspector.py`, entity by entity: order, GUID, category and layer, team, position;
+ONS_MP_004 re-recorded from the editor's load of the console Onslaught port in round INSP-ONS1, as the inspector had
+listed Napisal's level); the
 view drawn offscreen (not blank, the outline in the `selection` colour and nowhere else, picking, a click selecting,
 the command palette opening a top view) and each of the four levels drawn with a flag selected; round GR1's property
 tree, references and referrers against what the Map Inspector showed for 1,074 objects of the same four levels

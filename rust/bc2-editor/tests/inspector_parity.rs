@@ -1,7 +1,9 @@
 //! The editor's outliner against the Python Map Inspector (round G1's scene-model proof): for `SP_01`, `MP_005`,
 //! `MP_009GR` and `ONS_MP_004`, the editor finds and loads the level itself (`levels::load_options`, `bc2_scene`) and
 //! its outliner lists the same entities, in the same order, with the same categories (the inspector's layers),
-//! teams and positions as the inspector listed them (recorded once by `record_inspector.py` into `tests/data`).
+//! teams and positions as the inspector listed them (recorded once by `record_inspector.py` into `tests/data`;
+//! `ONS_MP_004` re-recorded from the editor's load of the console Onslaught port by
+//! [`record_reference_from_the_editor`], round INSP-ONS1).
 //! On the same load, the property tree and link view (round GR1, before the inspector was retired; `inspect_parity.rs`
 //! until round TEST-PRUNE1 folded it in here, which read the same four levels again): for a sample of each level's
 //! objects (of every type the first, middle and last, every 50th static group member, the most referencing and most
@@ -132,14 +134,6 @@ fn bots_layer(root: &std::path::Path, lv: &str) -> bool {
         .is_some_and(|p| p.starts_with(root.join("modules").join("stockmp")))
 }
 
-/// Whether the level resolves from battlefield-opfor's onslaught module (the console Onslaught port, OR13). The
-/// recorded `inspector_ons_mp_004` (7,100 entities) predates that build, which lists 6,575 in both battlefield-opfor
-/// and OPFOR's copy; until the inspector is re-recorded on the current port (task INSP-ONS1), it is not compared.
-fn onslaught_port(root: &std::path::Path, lv: &str) -> bool {
-    bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
-        .is_some_and(|p| p.starts_with(root.join("modules").join("onslaught")))
-}
-
 #[test]
 fn outliner_lists_what_the_map_inspector_lists() {
     let _gate = crate::gate();
@@ -151,10 +145,6 @@ fn outliner_lists_what_the_map_inspector_lists() {
     for lv in LEVELS {
         if bots_layer(&root, lv) {
             println!("skipped {lv}: battlefield-opfor's stockmp bots layer overlays it");
-            continue;
-        }
-        if onslaught_port(&root, lv) {
-            println!("skipped {lv}: the recording predates battlefield-opfor's Onslaught port (INSP-ONS1)");
             continue;
         }
         let found = match levels::load_options(&root, lv) {
@@ -221,6 +211,105 @@ fn outliner_lists_what_the_map_inspector_lists() {
         checked += 1;
     }
     println!("{checked} of {} levels compared with the Map Inspector", LEVELS.len());
+}
+
+/// The recording rows of a loaded level, as `record_inspector.py` wrote them: per outliner entry (in entity order)
+/// `[index, guid, category, layer, team, position]`, and the count per layer.
+fn outliner_recording(s: &Scene) -> Value {
+    let o = Outliner::new(s);
+    let mut entries: Vec<&model::Entry> = o.entries().collect();
+    entries.sort_by_key(|e| e.entity);
+    let mut counts: BTreeMap<String, u64> = BTreeMap::new();
+    let rows: Vec<Value> = entries
+        .iter()
+        .map(|e| {
+            let ent = &s.entities[e.entity];
+            let layer = model::inspector_layer(ent);
+            *counts.entry(layer.clone()).or_default() += 1;
+            json!([e.entity, ent.guid, e.category, layer, e.team, e.position])
+        })
+        .collect();
+    json!({"level": s.name, "entities": rows, "counts": counts})
+}
+
+/// The property-tree sample of a loaded level, chosen as `record_inspector_props.py` chose it: of every entity type
+/// the first, middle and last, every 50th static group member, and the 5 most referencing and 5 most referenced
+/// objects; per object its tree, references and referrers as digests (the ones [`property_trees_and_links`] checks).
+fn props_recording(s: &Scene) -> Value {
+    let ins = Inspection::new(s, None, &BTreeSet::new());
+    let mut by_type: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    for e in &s.entities {
+        by_type.entry(e.type_name.as_str()).or_default().push(e.index);
+    }
+    let mut pick: BTreeSet<usize> = BTreeSet::new();
+    for v in by_type.values() {
+        pick.extend([v[0], v[v.len() / 2], v[v.len() - 1]]);
+    }
+    let members: Vec<usize> = s
+        .entities
+        .iter()
+        .filter(|e| e.group.is_some())
+        .map(|e| e.index)
+        .collect();
+    pick.extend(members.iter().step_by(50));
+    let most = |key: &dyn Fn(usize) -> usize| {
+        let mut v: Vec<usize> = (0..s.entities.len()).collect();
+        v.sort_by_key(|&k| (std::cmp::Reverse(key(k)), k));
+        v.into_iter().take(5).collect::<Vec<_>>()
+    };
+    pick.extend(most(&|k| ins.links.refs(k).len()));
+    pick.extend(most(&|k| ins.links.referrers(k).len()));
+    let sample: Vec<Value> = pick
+        .into_iter()
+        .map(|k| {
+            let e = &s.entities[k];
+            let tree = ins.tree(s, k).unwrap();
+            let refs: Vec<Value> = ins.links.refs(k).iter().map(|r| json!([r.path, r.reference])).collect();
+            let by: Vec<Value> = ins.links.referrers(k).iter().map(|(f, t)| json!([f, t])).collect();
+            json!({
+                "index": k,
+                "guid": e.guid,
+                "type": e.type_name,
+                "tree": digest(&rows(&tree, &ins.links), fields(&tree)),
+                "refs": digest(&Value::Array(refs.clone()), refs.len()),
+                "referrers": digest(&Value::Array(by.clone()), by.len()),
+            })
+        })
+        .collect();
+    json!({"level": s.name, "entities": s.entities.len(), "sample": sample})
+}
+
+/// Round INSP-ONS1: `BC2_RECORD_INSPECTOR=<level>` writes that level's `inspector_<lv>` and `inspector_props_<lv>`
+/// from the editor's own load. The Map Inspector is retired, so a level whose data changed since it recorded is
+/// re-recorded here, once its entities were checked against the source data: `ONS_MP_004`, whose recording (7,100
+/// entities) was Napisal's PC Onslaught level (the Linux server's `MP_004` gameplay and his hand-placed layer), not the
+/// console Onslaught port (OR13) the game copy holds now (6,575: DICE's Xbox `ONS_MP_004` gameplay on the Linux server
+/// level; `_rounds\insp-ons1\results.json`). From then on the comparison guards the port's output and its reading.
+#[test]
+#[ignore = "writes tests/data: BC2_RECORD_INSPECTOR=<level> records that level's reference from the editor's load"]
+fn record_reference_from_the_editor() {
+    let Some(lv) = std::env::var_os("BC2_RECORD_INSPECTOR") else {
+        println!("skipped: BC2_RECORD_INSPECTOR=<level> not set");
+        return;
+    };
+    let lv = lv.to_string_lossy().to_lowercase();
+    let _gate = crate::gate();
+    let root = levels::find_opfor(None).unwrap();
+    let s = scene::load(&levels::load_options(&root, &lv).unwrap().options).unwrap();
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests")
+        .join("data");
+    for (name, v) in [
+        (format!("inspector_{lv}"), outliner_recording(&s)),
+        (format!("inspector_props_{lv}"), props_recording(&s)),
+    ] {
+        let path = dir.join(format!("{name}.json.gz"));
+        let file = std::fs::File::create(&path).unwrap();
+        let mut gz = flate2::write::GzEncoder::new(file, flate2::Compression::best());
+        std::io::Write::write_all(&mut gz, serde_json::to_string(&v).unwrap().as_bytes()).unwrap();
+        gz.finish().unwrap();
+        println!("{lv}: {} written ({} entities)", path.display(), s.entities.len());
+    }
 }
 
 #[test]
