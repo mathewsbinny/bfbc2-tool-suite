@@ -3,16 +3,21 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
 
 ### Added
 - `bc2_gamefs::game::test_root` / `test_game_copy` (the root and game copy a game-tier test reads, found as the tools
-  find battlefield-opfor: `BFO_ROOT`, or above the suite), `retail_install` (`BFBC2_RETAIL`, else the data registry's
-  `sources/bfbc2-retail`) and `cli_exe` (`BFBC2_EXE`, else `<suite>\bin\bfbc2.exe`, else the `bfbc2.exe` cargo built
-  beside the running program: a worktree has no prebuilt `bin\`).
-- `tests/data/canary_projects` in bc2-levelwrite: small canary projects for `project_versions` (no game content).
+  find battlefield-opfor: `BFO_ROOT`, or above the suite), `test_dice_copy` (DICE's data for the corpus tests: the
+  retail install, else the game copy), `test_game_view` / `flat_view` (battlefield-opfor's game with its modules as
+  one flat game copy of hard links in `%TEMP%`, as the host's router serves it, without the stock-MP bots overlay),
+  `retail_install` (`BFBC2_RETAIL`, else the data registry's `sources/bfbc2-retail`) and `cli_exe` (`BFBC2_EXE`,
+  else `<suite>\bin\bfbc2.exe`, else the `bfbc2.exe` cargo built beside the running program: a worktree has no
+  prebuilt `bin\`).
+- `tests/data/canary_projects` in bc2-levelwrite: the canary projects of `aurora_export` and `e3d_matrix`, made on
+  battlefield-opfor's game (operations, GUIDs and numbers only; no game content), for `project_versions`.
 
 ### Changed
 - About 35 game-tier tests (bc2-formats' corpus tests, bc2-levelwrite's export / gameplay / terrain tests, culltool,
   real_levels, bc2-scene's kynapse_rect, bc2-terragen's ring / visual, bc2-cli's leveldiff, bc2-navbuild's
   real_levels_mcom_stages) find their data through those helpers, never OPFOR's `game\` / `work\`. The DBX corpus test
-  reads the level bundles in memory instead of OPFOR's 14 GB of unpacked levels.
+  reads the level bundles in memory instead of OPFOR's 14 GB of unpacked levels; the Kynapse corpus reads the game
+  copy's and the Onslaught module's path data (DICE's).
 - The editor's game-tier tests open `game_dir` (battlefield-opfor's `engine\`) instead of `<root>\game`; stand-in roots
   link battlefield-opfor's `engine`, `modules` and `cache`.
 - The opt-in tests are ordinary game-tier tests that find their data: asset_preview_screenshots, g3's

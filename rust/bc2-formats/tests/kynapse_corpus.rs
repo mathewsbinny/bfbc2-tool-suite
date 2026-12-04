@@ -5,7 +5,7 @@
 //!   cargo test --release -p bc2-formats --test kynapse_corpus -- --ignored --nocapture
 //!
 //! Every `Output\win32\ai\levels\<level>\{infantry,vehicle}\pathdata.hpd` of the game copy (`BFO_ROOT`'s `engine`,
-//! else battlefield-opfor's above the suite) is read. A test passes with a note when the folder is missing. The
+//! else battlefield-opfor's above the suite) and of its Onslaught module (`modules\onslaught\ai\levels`) is read. A test passes with a note when the folder is missing. The
 //! measurements behind the observed rules are `examples/kynapse_probe.rs`.
 #![allow(
     clippy::many_single_char_names,
@@ -33,14 +33,25 @@ struct File {
     data: Vec<u8>,
 }
 
+/// DICE's path data (round BFO-DATA7): the game copy's campaign levels (`engine\Output\win32\ai\levels`) and the
+/// Onslaught module's (`modules\onslaught\ai\levels`: DICE's console path data, the same files the legacy game copy's
+/// `Output` held); the other modules' path data are the suite's own builds, not DICE's.
 fn corpus() -> Vec<File> {
-    let game = bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap_or_default();
-    let dir = game.join("Output").join("win32").join("ai").join("levels");
-    let Ok(rd) = std::fs::read_dir(&dir) else {
+    let start = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let game = bc2_gamefs::game::test_game_copy(start).unwrap_or_default();
+    let mut dirs = vec![game.join("Output").join("win32").join("ai").join("levels")];
+    if let Some(root) = bc2_gamefs::game::test_root(start) {
+        dirs.push(root.join("modules").join("onslaught").join("ai").join("levels"));
+    }
+    let mut levels: Vec<_> = dirs
+        .iter()
+        .filter_map(|d| std::fs::read_dir(d).ok())
+        .flat_map(|rd| rd.flatten())
+        .collect();
+    if levels.is_empty() {
         println!("skipped: no game copy's path data (battlefield-opfor: BFO_ROOT, or above the suite)");
         return Vec::new();
-    };
-    let mut levels: Vec<_> = rd.flatten().collect();
+    }
     levels.sort_by_key(std::fs::DirEntry::file_name);
     let mut out = Vec::new();
     for l in levels {

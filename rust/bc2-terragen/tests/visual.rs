@@ -22,10 +22,10 @@ use bc2_formats::{fbrb, itexture, terrain, water};
 use bc2_terragen::visual::{self, Donor, RuleKind};
 use bc2_terragen::{Biome, Settings, Terrain};
 
-/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
-/// above the suite).
+/// DICE's data (round BFO-DATA7, `bc2_gamefs::game::test_dice_copy`: the retail install - BFBC2 with Vietnam, as
+/// the counts were recorded - else battlefield-opfor's `engine\`).
 fn game() -> Option<PathBuf> {
-    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
         .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 

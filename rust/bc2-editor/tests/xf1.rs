@@ -66,7 +66,10 @@ fn undo_on_a_mode_project() {
             return;
         }
     };
-    let Ok(game) = bc2_levelwrite::export::Game::open(&bc2_gamefs::game::game_dir(&root)) else {
+    let Ok(game) = bc2_levelwrite::export::Game::open(
+        &bc2_gamefs::game::test_game_view(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
+            .unwrap_or_else(|| bc2_gamefs::game::game_dir(&root)),
+    ) else {
         println!("skipped: no game copy");
         return;
     };

@@ -864,9 +864,24 @@ pub fn default_files(opfor: &Path, lv: &str) -> (Option<PathBuf>, Option<PathBuf
     (newest, original_file(&installed_pathdata(opfor, &lv)))
 }
 
-/// Where the game reads a level's infantry path data.
+/// Where the game reads a level's infantry path data: on battlefield-opfor a module's `ai\levels\<lv>` when it has
+/// the level's (the host's router serves a module's `ai\` over `engine\Output\win32\ai\`: Onslaught's, Vietnam's,
+/// BFBC1's, BF1943's levels; round BFO-DATA7), else the game copy's `Output\win32\ai\levels\<lv>`.
 #[must_use]
 pub fn installed_pathdata(opfor: &Path, lv: &str) -> PathBuf {
+    if let Some(p) = bc2_gamefs::game::bfo_module_dirs(opfor)
+        .into_iter()
+        .map(|m| {
+            m.join("ai")
+                .join("levels")
+                .join(lv.to_lowercase())
+                .join("infantry")
+                .join("pathdata.hpd")
+        })
+        .find(|p| p.is_file())
+    {
+        return p;
+    }
     bc2_gamefs::game::game_dir(opfor)
         .join("Output")
         .join("win32")

@@ -22,9 +22,10 @@ fn suite() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..")
 }
 
-/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it).
+/// DICE's data (round BFO-DATA7, `bc2_gamefs::game::test_dice_copy`: the retail install - BFBC2 with Vietnam, as
+/// the counts were recorded - else battlefield-opfor's `engine\`).
 fn game() -> Option<PathBuf> {
-    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// Every `.fbrb` under `dir`.

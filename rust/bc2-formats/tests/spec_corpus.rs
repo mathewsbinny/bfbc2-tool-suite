@@ -46,10 +46,10 @@ const EMPTY_MEMBER: [u8; 20] = [
 /// 2013-01-01 00:00 UTC: DICE's last bundles are from 2012, OPFOR's from 2026.
 const DICE_BEFORE: u64 = 1_356_998_400;
 
-/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
-/// above the suite).
+/// DICE's data (round BFO-DATA7, `bc2_gamefs::game::test_dice_copy`: the retail install - BFBC2 with Vietnam, as
+/// the counts were recorded - else battlefield-opfor's `engine\`).
 fn game() -> Option<PathBuf> {
-    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
         .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 
@@ -979,32 +979,40 @@ macro_rules! need_corpus {
 fn fbrb_headers() {
     let c = need_corpus!();
     let t = &c.t;
-    assert_eq!(t.get("fbrb:bundles"), 1021);
-    assert_eq!(t.under("fbrb:version "), map(&[("2", 1021)]));
+    // round BFO-DATA7: DICE's whole PC set, the retail install's 1,023 bundles. The 1,021 recorded before were OPFOR's
+    // game copy's DICE-dated bundles: without the four OPFOR had rewritten (Dist\win32\overlay-00, Package\async's
+    // startup-00 and ondemand_awards-00, Package\menu\main\mainmenu-00) and with two DICE-dated bundles of Napisal's
+    // ONS_MP_005GR (its Dist ingame-00 and loader-00).
+    assert_eq!(t.get("fbrb:bundles"), 1023);
+    assert_eq!(t.under("fbrb:version "), map(&[("2", 1023)]));
     assert_eq!(t.get("fbrb:zipped"), 1012);
-    // stored: the async on-demand bundles, the streaming sound bundles and the build overlays
+    // stored: the async on-demand bundles, the streaming sound bundles, the build overlays and DICE's localisation
+    // overlay (`Dist\win32\overlay-00.fbrb`, one of the four OPFOR had rewritten)
     let stored = t.under("fbrb:stored ");
     let stored: Vec<&str> = stored
         .keys()
         .filter(|k| !k.starts_with("contiguous ") && !k.starts_with("with "))
         .map(String::as_str)
         .collect();
-    assert_eq!(stored.len(), 9, "{stored:?}");
+    assert_eq!(stored.len(), 11, "{stored:?}");
     for b in &stored {
         let leaf = b.rsplit('/').next().unwrap();
         assert!(
-            leaf.starts_with("ondemand_") || leaf.starts_with("streaming_") || leaf.starts_with("build_overlay"),
+            leaf.starts_with("ondemand_")
+                || leaf.starts_with("streaming_")
+                || leaf.starts_with("build_overlay")
+                || *b == "dist/win32/overlay-00.fbrb",
             "{b}"
         );
     }
     assert_eq!(t.get("fbrb:hdr3 other bytes after the member"), 0);
     assert_eq!(
         t.get("fbrb:hdr3 nothing after the member") + t.get("fbrb:hdr3 zeros after the member"),
-        1021
+        1023
     );
     assert_eq!(
         t.under("fbrb:hdr4 header member "),
-        map(&[("1F8B080000000000000B", 1021)])
+        map(&[("1F8B080000000000000B", 1023)])
     );
     assert_eq!(
         t.under("fbrb:hdr4 payload member ").keys().collect::<Vec<_>>(),
@@ -1022,7 +1030,7 @@ fn fbrb_entries() {
     assert_eq!(t.get("fbrb:bundles with a case-insensitive duplicate"), 0);
     assert_eq!(t.under("fbrb:flags live ").keys().collect::<Vec<_>>(), ["10000"]);
     assert_eq!(t.under("fbrb:flags marker ").keys().collect::<Vec<_>>(), ["0"]);
-    assert_eq!(t.get("fbrb:offsets ascending"), 1021);
+    assert_eq!(t.get("fbrb:offsets ascending"), 1023);
     assert_eq!(
         t.get("fbrb:zipped contiguous to the payload length"),
         t.get("fbrb:zipped with live entries")
@@ -1084,7 +1092,8 @@ fn res_entries() {
 fn bigf_members() {
     let c = need_corpus!();
     let t = &c.t;
-    assert_eq!(t.under("bigf:members as described "), map(&[("true", 876)]));
+    // round BFO-DATA7: 898 in DICE's whole set (the retail install); 876 in OPFOR's game copy's DICE-dated bundles
+    assert_eq!(t.under("bigf:members as described "), map(&[("true", 898)]));
 }
 
 // spec: TERR-NAME-1, TERR-NAME-2, HAVOK-RES-1
@@ -1123,7 +1132,8 @@ fn dbx_headers_and_strings() {
     );
     assert_eq!(t.get("dbx:str3 packed"), files);
     // DICE's tables hold strings twice but no unused string, and never in first-use order
-    assert_eq!(t.get("dbx:str3 a string twice"), 34_819);
+    // (round BFO-DATA7: 35,149 in DICE's whole set, the retail install; 34,819 in OPFOR's game copy's DICE-dated bundles)
+    assert_eq!(t.get("dbx:str3 a string twice"), 35_149);
     assert_eq!(
         (t.get("dbx:str3 an unused string"), t.get("dbx:str3 first-use order")),
         (0, 0)

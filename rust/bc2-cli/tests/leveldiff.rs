@@ -128,18 +128,23 @@ fn game_dir() -> Option<PathBuf> {
     bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
-/// The file a golden `file` line names: (bundle path, entry). `game` bundles resolve as the tools resolve them
-/// (battlefield-opfor's modules first: Vietnam's and BF1943's levels); `stage` is a map export's stage in the root's
-/// `work\mapedit`; `work` a file of the root's work folder.
+/// The file a golden `file` line names: (bundle path, entry). `game` bundles (`game:` under `Dist\win32`, `package:`
+/// under `Package`) are read from the game tier's flat view of battlefield-opfor's game
+/// ([`bc2_gamefs::game::test_game_view`]: the modules first - Vietnam's and BF1943's levels - but not the stock-MP
+/// bots overlay, whose `MP_005` / `MP_005GR` are not the DICE levels the answers were recorded on); `stage` is a map
+/// export's stage in the root's `work\mapedit`; `work` a file of the root's work folder.
 fn source(root: &Path, where_: &str, bundle: &str) -> PathBuf {
     match where_ {
-        "game" => bc2_gamefs::game::resolve_bundle_ref(root, bundle).unwrap_or_else(|| {
-            bundle
-                .split('/')
-                .fold(bc2_gamefs::game::game_dir(root).join("Dist").join("win32"), |p, s| {
-                    p.join(s)
-                })
-        }),
+        "game" => {
+            let view = bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
+                .unwrap_or_else(|| bc2_gamefs::game::game_dir(root));
+            let (base, rel) = match bundle.split_once(':') {
+                Some(("package", rel)) => (view.join("Package"), rel),
+                Some((_, rel)) => (view.join("Dist").join("win32"), rel),
+                None => (view.join("Dist").join("win32"), bundle),
+            };
+            rel.split('/').fold(base, |p, s| p.join(s))
+        }
         "stage" => root
             .join("work")
             .join("mapedit")
