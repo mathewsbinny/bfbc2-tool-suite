@@ -118,6 +118,7 @@ version = "0.1.0"
 dependencies = [
  "causeway-format",
  "causeway-runtime",
+ "causeway-steer",
  "rayon",
 ]
 
@@ -130,6 +131,14 @@ name = "causeway-runtime"
 version = "0.1.0"
 dependencies = [
  "causeway-format",
+]
+
+[[package]]
+name = "causeway-steer"
+version = "0.1.0"
+dependencies = [
+ "causeway-format",
+ "causeway-runtime",
 ]
 
 [[package]]
