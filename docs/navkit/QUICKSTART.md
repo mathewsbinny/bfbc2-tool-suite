@@ -12,7 +12,7 @@ To learn how it works inside, read [README.md](README.md) and the
 | Level | Can NavKit build it? |
 |---|---|
 | The 13 campaign levels (`sp_*`) | Yes. NavKit's files are checked against DICE's. |
-| Onslaught maps (`ons_mp_*`) | Yes. They have AI, so they can be measured. These are Napisal's co-op Rush levels. Napisal's files lack the asset that tells the game how the path data is numbered; OPFOR's `import_onslaught.bat` adds it (since 2026-10-21), and Prepare reads it. On a level imported before then, set OPFOR's `[dev] sector_offsets` in game (ONS_MP_002: `-3,-7`) or many AI route requests fail. |
+| Onslaught maps (`ons_mp_*`) | Yes. They have AI, so they can be measured. These are Napisal's co-op Rush levels. Napisal's files lack the asset that tells the game how the path data is numbered; OPFOR's `import_onslaught.bat` adds it (since 2026-10-21), and Prepare reads it. On a level imported before then, set `[dev] sector_offsets` in battlefield-opfor's `config\opfor.ini` (ONS_MP_002: `-3,-7`) or many AI route requests fail. |
 | Stock multiplayer maps (`mp_*`) | **Not from the window yet.** The window and `navkit.py` measure a level while its AI is running, and stock multiplayer maps start without AI. They can be measured without the game: `..\bin\bfbc2.exe navkit sample <level> --offline` (the Rust core's sampler), or `tools\navsample_offline.py stockmp` for the whole batch (README, "Standalone sampling"); bots on them also need an AI layer (the suite's `bfbc2-stockmp-ai`). Not play-tested. |
 
 The GUI and `navkit.py levels` mark the levels you can use today as *samplable*.
@@ -21,15 +21,17 @@ The GUI and `navkit.py levels` mark the levels you can use today as *samplable*.
 
 You need:
 
-1. **Project OPFOR BFBC2, set up and built.** NavKit measures levels in OPFOR's copy of the game, through
-   OPFOR's in-game sampler. In the OPFOR folder, run `setup_game.bat` (the game copy), then `build.bat`
-   (OPFOR's core). `OPFOR BFBC2.exe` must be able to start the game.
+1. **battlefield-opfor, set up.** NavKit reads the game from battlefield-opfor's `engine\` folder. In the
+   battlefield-opfor folder, run `Setup.exe` (or `opfor-cli setup-engine`) once. It copies your Bad Company 2
+   install into `engine\` and never changes the original. `OPFOREngine.exe` must be able to start the game. (A
+   plain Bad Company 2 install also works for reading levels, and NavKit never writes to it.)
 2. **The suite's Rust core** (NavKit's generator, FbrbTool's and DbxEdit's commands run in it): in the suite folder
    run `python rust\build_native.py --download` (or build it: the suite's README, "The Rust core"). It also fetches
    `bin\bfbc2.exe`, which the window uses for its steps when it is there (the same steps, faster to start).
-3. **Where OPFOR is.** NavKit looks for a `project-opfor-bfbc2` folder next to one of the folders it sits in (for example
-   `C:\Mods\project-opfor-bfbc2` next to `C:\Mods\bfbc2-tool-suite`). If yours is elsewhere, set the
-   environment variable `OPFOR_ROOT` to it, or add `--opfor <folder>` to every command.
+3. **Where battlefield-opfor is.** NavKit looks for a `battlefield-opfor` folder next to one of the folders it sits in
+   (for example `C:\Mods\battlefield-opfor` next to `C:\Mods\bfbc2-tool-suite`). If yours is elsewhere, set the
+   environment variable `BFO_ROOT` to it, or add `--opfor <folder>` to every command. The old `project-opfor-bfbc2`
+   folder is never searched for: it is used only when you name it with `--opfor` or `OPFOR_ROOT`.
 4. **Python 3.12 or newer** from [python.org](https://www.python.org/). When you install it, tick
    "Add python.exe to PATH". The window and the in-game sampling run in Python.
 5. **The suite's libraries.** Open a command prompt in the suite folder and run:
@@ -142,9 +144,9 @@ regions - see the parity tools in [README.md](README.md) (`tools\navparity.py`, 
 ## Trying it in game
 
 1. Click **Install in game** (or `python navkit.py install <level>`).
-2. Start Project OPFOR BFBC2 as usual (`OPFOR BFBC2.exe`) and, for a campaign level, start the mission from the
-   campaign menu. (OPFOR's developer trigger, `[dev] level=` / `testrun.bat`, often leaves a campaign level
-   on a black screen.)
+2. Start battlefield-opfor as usual (`OPFOR.exe`, then the Bad Company 2 blade) and, for a campaign level, start
+   the mission from the campaign menu. (The developer trigger, `[dev] level=` in `config\opfor.ini`, often leaves a
+   campaign level on a black screen.)
 3. Play, watching the AI soldiers.
 4. Quit, then click **Restore original** (or `python navkit.py restore <level>`).
 
@@ -156,13 +158,17 @@ and F cells, fewer small route islands) are measured offline but not yet play-te
 (see README.md), so the AI may still stop somewhere. README.md's "Plan and status" has the details.
 
 Tip: to start a mission your campaign save is not on, set `level=Levels/<LEVEL>` under `[dev]` in
-`game\opfor.ini` (for example `level=Levels/SP_004_B`), start OPFOR and press **F9** in the main menu. Put
-the line back afterwards (it is normally `level=Levels/MP_005GR`). This can hang on a black loading screen
+`config\opfor.ini` (for example `level=Levels/SP_004_B`), start battlefield-opfor and press **F9** in the main menu. Put
+the line back afterwards. This can hang on a black loading screen
 for some campaign levels; if it does, close the game and use the campaign menu instead.
 
 ## Where the files go
 
-All of these are inside the Project OPFOR BFBC2 folder:
+The work files are in the **prepared-levels folder** of the suite's data root: `<data root>\work\prepared-levels\bfo`
+for battlefield-opfor (`...\bfbc2` when you read a plain Bad Company 2 install). The data root is `_data` beside the
+suite, or the folder in the `BFBC2_DATA` environment variable. NavKit never writes the work files into
+battlefield-opfor or into the game install. Below, `work\` means that prepared-levels folder. (If you name a
+legacy `project-opfor-bfbc2` folder with `--opfor`, `work\` is that folder's own `work\`, as before.)
 
 | File | What it is |
 |---|---|
@@ -173,9 +179,10 @@ All of these are inside the Project OPFOR BFBC2 folder:
 | `work\navkit\<level>\pathdata.hpd` | **the result** |
 | `work\navkit\<level>\check.txt` | the full check report |
 | `work\levels\<level>\` | the unpacked level and the objects NavKit read from it |
-| `game\Output\win32\ai\levels\<level>\infantry\pathdata.hpd` | the file the game uses; Install puts NavKit's here and keeps the original in the game copy's install ledger (`game\opfor\ledger`) |
+| `engine\Output\win32\ai\levels\<level>\infantry\pathdata.hpd` (in battlefield-opfor) | the file the game uses; Install puts NavKit's here and keeps the original in the install ledger |
 
-NavKit never changes your original Bad Company 2 install. It works only on OPFOR's copy in `game\`.
+NavKit never changes your original Bad Company 2 install. The only game files it writes are the ones Install puts
+in battlefield-opfor's `engine\` copy.
 
 ## Changing the sampling area
 
@@ -200,14 +207,14 @@ bottom and top height. Make the top higher than the tallest roof. A larger area 
 
 | Problem | What to do |
 |---|---|
-| "the game is running - close it first" | Quit Bad Company 2 (OPFOR) and try again. |
-| "sampling did not finish: the game exited" | The level crashed or was closed during sampling. Look at the end of `game\logs\opfor.log`, then try again. |
+| "the game is running - close it first" | Quit Bad Company 2 (battlefield-opfor) and try again. |
+| "sampling did not finish: the game exited" | The level crashed or was closed during sampling. Look at the end of `user\logs\opfor_host.log` in the battlefield-opfor folder, then try again. |
 | "sampling did not finish: timed out" | The run took over an hour. Use a smaller area or check that the level loads at all. |
 | "...has no AI path data, so its AI (and the sampler) may not start" | The level is a stock multiplayer map, which the window and `navkit.py` do not support yet. See [What works today](#what-works-today). |
-| A run was cancelled or the PC crashed during sampling | NavKit edits `game\opfor.ini` while sampling and puts it back afterwards. If that was interrupted, the next Sample puts it back, and **Cancel** in the window does too. The saved copy is `work\navkit\opfor.ini.backup`. |
+| A run was cancelled or the PC crashed during sampling | NavKit edits `config\opfor.ini` while sampling and puts it back afterwards. If that was interrupted, the next Sample puts it back, and **Cancel** in the window does too. The saved copy is `work\navkit\opfor.ini.backup`. |
 | The AI acts oddly with NavKit's file installed | Click **Restore original** (or `navkit.py restore <level>`). The level is back to its original data. |
 | "... needs the suite's Rust core (bc2_native)" | Get the Rust core: `python rust\build_native.py --download` in the suite (see [Before you start](#before-you-start)). |
-| "Project OPFOR BFBC2 not found" / "no game copy" | Tell NavKit where OPFOR is (`OPFOR_ROOT` or `--opfor`), and run OPFOR's `setup_game.bat` if it has no `game\` folder yet. |
+| "battlefield-opfor not found" / "no game copy" | Tell NavKit where battlefield-opfor is (`BFO_ROOT` or `--opfor`), and run `opfor-cli setup-engine` (or `Setup.exe`) if it has no `engine\` folder yet. |
 
 ## How NavKit stays clean
 

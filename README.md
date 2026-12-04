@@ -681,10 +681,10 @@ python -m bfbc2core.caches --prune [name...]  delete the least recently used fil
 python -m bfbc2core.caches --clear [name...]  delete the cached files (every shared cache when no name is given;
                                               the project caches navstudio, harness, navwater, editor and logs by
                                               name only)
-python -m bfbc2core.caches --opfor <folder>   Project OPFOR BFBC2's folder for the project caches (default: as the
-                                              tools find it - OPFOR_ROOT, else walking up from the suite)
+python -m bfbc2core.caches --opfor <folder>   battlefield-opfor's folder for the project caches (default: as the
+                                              tools find it - BFO_ROOT, else walking up from the suite)
 python -m bfbc2core.caches --report           every cache with its size and cap, the overall budget, the logs, every
-                                              checkout's Rust build folder, Project OPFOR's work\ by kind (input,
+                                              checkout's Rust build folder, the root's work\ by kind (input,
                                               output, cache, scratch, backup; --no-work leaves that scan out)
 python -m bfbc2core.caches --prune-targets [--yes]   the Rust build folders whose checkout is gone (deleted with --yes)
 ```

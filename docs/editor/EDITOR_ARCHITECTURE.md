@@ -32,7 +32,7 @@ As surveyed on 2026-11-16, before the editor. Most of these pieces have since be
 
 | Need | Existing piece | Gap |
 |---|---|---|
-| Load a level: entities, transforms, blueprints, teams, areas, routes | `core/bfbc2core/level.py` (`load`, `Entity`, `resolve_blueprints`, `assign_teams`, `shapes_of`) | Loads only a NavKit-prepared level (`work\levels\<lv>\dist`); no save path |
+| Load a level: entities, transforms, blueprints, teams, areas, routes | `core/bfbc2core/level.py` (`load`, `Entity`, `resolve_blueprints`, `assign_teams`, `shapes_of`) | Loads only a NavKit-prepared level (`levels\<lv>\dist` in the prepared-levels folder, `<data root>\work\prepared-levels\bfo`); no save path |
 | 3D view, camera, picking | `core/bfbc2core/viewer.py` (moderngl + GLFW + imgui-bundle; `Viewer.pick`, `project`; retired in round RT3, `RETIRED.md`: the editor's own view replaced it) | Geometry is uploaded once (`_init`); no moving, adding or removing objects; no gizmo |
 | Edit log, undo, apply, install | Navigation Studio: `navtune.py` side file (operations, `by`/`when`, base sha1, undo/redo), `editing.py` (save, then `navkit apply`, then install/restore) | Built for navigation operations only |
 | Add an entity to a level partition | `bfbc2-stockmp-ai/author.py` + `dbxbin.py`: clones a prototype, UUIDv5 guids, transforms, `EventConnections`, `LevelData.Objects` | One of three DBX mutation codebases (also DbxEdit and `core/dbx.py`'s writer) |
@@ -580,8 +580,10 @@ Company 1 maps, mode layouts such as MP_005GR) are listed, prepared and opened b
   blueprints and the `Mesh` aliases' packfiles; the terrain's height field and water through the terrain stack (a
   Vietnam level's terrain is in `nam_common`'s terrain bundle). The same progress card, Cancel and plain failures as
   G2 (the job runs on a thread instead of a child process).
-- **Where it goes: `work\editor\levels\<level>\`, never `work\levels`.** Several suite tests and tools enumerate every
-  folder of `work\levels` against recorded corpora (the cull tree's, the geometry's, the shader goldens), so a new
+- **Where it goes: `editor\levels\<level>\` in the prepared-levels folder, never its `levels\`.** The prepared-levels
+  folder is `<data root>\work\prepared-levels\bfo` for battlefield-opfor (since round BFO-DATA1; `work\` of the
+  root for a legacy layout; `bc2_gamefs::game::work_dir`). Several suite tests and tools enumerate every
+  folder of `levels\` against recorded corpora (the cull tree's, the geometry's, the shader goldens), so a new
   folder there would change them. The copy holds one folder per bundle of the stack (`00_<level>`, `01_nam_common`,
   `02_mp_common`: the scene's bases in the game's order), the placed blueprints' XML (the collision index counts a
   partition by its XML, as in NavKit's unpack) and `editor-level.json` (the bundles' sizes and times, every file).
@@ -595,7 +597,8 @@ Company 1 maps, mode layouts such as MP_005GR) are listed, prepared and opened b
   `bc1_oasis`, `mp_005`, `nam_mp_002`, OPFOR's converted `wake_island_s`; a plain tile without it, greyed "Not
   installed" without maps), then a set's map list (thumbnail, name, game mode, prepared, Open / New project); shown on
   every start. Sets from the data: `bc1_` Package maps, `nam_common`, `ww2_common`, the rest BFBC2. The pictures are
-  decoded into `work\editor\art` (`rust/bc2-editor/src/catalog.rs`), never into the repository.
+  decoded into `work\editor\art` in the battlefield-opfor folder (`rust/bc2-editor/src/catalog.rs`), never into the
+  repository.
 
 *Done in round E2b (2026-11-19; `rust/BENCHMARKS.md` "E2b"): the user's context menus, edit modes and sink by mouse.*
 - **Workspaces are editing methods** (`rust/bc2-editor/src/workspace.rs`): View, Objects (buildings, props,
@@ -616,7 +619,7 @@ Company 1 maps, mode layouts such as MP_005GR) are listed, prepared and opened b
   of it share.
 - **The asset browser** (the user's refinement): three modes. *Place Objects*: a tile for every placeable object of the
   content set (the level's placements, its folders', every bundle of the set by its header - read from its bundle
-  when placed), category tabs, search; a type icon until rendered thumbnails exist (`work\editor\thumbs`, the hook
+  when placed), category tabs, search; a type icon until rendered thumbnails exist (`work\editor\thumbs` in the battlefield-opfor folder, the hook
   for the renderer's rounds). *Spawners* (player spawn points, HQ / base spawns, AI spawners, a vehicle spawner per
   vehicle of the set) and *Objectives* (capture points with their capture area, M-COMs, combat areas, mission
   objectives, arm / disarm awards, life and ticket counters), drawn from the level's data, placed with the team
