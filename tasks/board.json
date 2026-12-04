@@ -4130,6 +4130,33 @@
 "version": ""
 },
 {
+"category": "re",
+"code": "CW-RE2",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw6"
+],
+"id": "cw-re2",
+"lane": "next",
+"note": "CW6 found DICE's vehicle files carry slope grip and wheel spans but no turning radius or top speed, so causeway's vehicle classes use rsnvhybrid's 4.5 m radius and estimated speeds. Read the vehicle physics DBX data (wheel / engine / gearbox / steering / tracks / hover and boat propulsion; air vehicles' speeds and turn rates for CW8) and, where values are computed, the code that turns them into motion (exedb, addresses and facts only in public text). Derive per vehicle: minimum turning radius (from steering angle and wheelbase or yaw rate vs speed), top speed forward / reverse, acceleration and braking, pivot ability, boat draft; replace the estimates in causeway's class tables with cited values; CW13 tunes what remains in the live run.",
+"onRoadmap": true,
+"repo": "causeway · suite · private",
+"score": {
+"d": 3,
+"h": 14.0,
+"t": 3
+},
+"tags": [
+"causeway",
+"nav",
+"vehicles"
+],
+"title": "DICE vehicle physics for causeway: turning radius, top speed, acceleration, braking, reverse and input response per BFBC2 vehicle",
+"version": ""
+},
+{
 "category": "navai",
 "code": "CW0",
 "contention": false,
@@ -4266,19 +4293,20 @@
 "code": "CW13",
 "contention": false,
 "date": "2026-12-03",
-"decided": false,
+"decided": true,
 "depends": [
 "cw12",
-"cw-re1"
+"cw-re1",
+"cw-re2"
 ],
 "id": "cw13",
 "lane": "later",
-"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_006 Conquest with boats).",
+"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_006 Conquest with boats). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains.",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
 "d": 4,
-"h": 30.0,
+"h": 34.0,
 "t": 4
 },
 "tags": [

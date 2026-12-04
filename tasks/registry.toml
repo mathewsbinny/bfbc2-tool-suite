@@ -2936,6 +2936,20 @@ body = "Static RE on the exedb database for causeway's event feed: where a destr
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
 
 [[task]]
+id = "cw-re2"
+code = "CW-RE2"
+title = "DICE vehicle physics for causeway: turning radius, top speed, acceleration, braking, reverse and input response per BFBC2 vehicle"
+lane = "next"
+repos = ["causeway", "suite", "private"]
+category = "re"
+tags = ["causeway", "nav", "vehicles"]
+raised = "2026-12-03"
+depends = ["cw6"]
+score = { d = 3, t = 3, h = 14.0 }
+body = "CW6 found DICE's vehicle files carry slope grip and wheel spans but no turning radius or top speed, so causeway's vehicle classes use rsnvhybrid's 4.5 m radius and estimated speeds. Read the vehicle physics DBX data (wheel / engine / gearbox / steering / tracks / hover and boat propulsion; air vehicles' speeds and turn rates for CW8) and, where values are computed, the code that turns them into motion (exedb, addresses and facts only in public text). Derive per vehicle: minimum turning radius (from steering angle and wheelbase or yaw rate vs speed), top speed forward / reverse, acceleration and braking, pivot ability, boat draft; replace the estimates in causeway's class tables with cited values; CW13 tunes what remains in the live run."
+source = "the user (2026-12-03), on CW6's estimated vehicle values"
+
+[[task]]
 id = "cw0"
 code = "CW0"
 title = "causeway: design and feasibility of a new navmesh tool, and the nemesis integration (design docs in the causeway repo)"
@@ -3030,10 +3044,13 @@ repos = ["bfo", "causeway"]
 category = "navai"
 tags = ["causeway", "nav", "bots"]
 raised = "2026-12-03"
-depends = ["cw12", "cw-re1"]
-score = { d = 4, t = 4, h = 30.0 }
-body = "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_006 Conquest with boats)."
+depends = ["cw12", "cw-re1", "cw-re2"]
+score = { d = 4, t = 4, h = 34.0 }
+body = "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_006 Conquest with boats). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "answer on CW6's estimated vehicle values (2026-12-03)", choice = "both: read DICE's vehicle physics statically (CW-RE2) and tune the steering in CW13's live run" },
+]
 
 [[task]]
 id = "cw14"
