@@ -111,7 +111,7 @@ Status: **verified**
 For a bundle FbrbTool or the suite wrote, and for DICE's stored (padded) bundles, unpacking and packing again gives
 the same bytes. Every bundle the suite writes reads back to the entries it was given.
 
-[test: rust/bc2-tools/src/unpack.rs::unpacks_and_packs_back] [test: rust/bc2-formats/tests/writers.rs::packed_entries_come_back]
+[test: rust/bc2-tools/src/unpack.rs::unpacks_and_packs_back] [test: xenolith:engines/frostbite-core/tests/writers.rs::packed_entries_come_back]
 [test: retired: core/tests/test_fbrb_pack_native.py::run_bundles] [test: retired: core/tests/test_fbrb.py::roundtrip]
 
 ### XPACK-RT-2: DICE's zipped bundles come back but for the gzip headers

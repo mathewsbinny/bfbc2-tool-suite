@@ -20,7 +20,7 @@
 //!
 //! `tests/data/inspector_props_*.json.gz` hold what the Map Inspector showed for a sample of instances of four
 //! levels (recorded by round GR1's `record_inspector_props.py` before it was retired; removed with it, in the
-//! history); `tests/inspect_parity.rs` compares.
+//! history); `tests/inspector_parity.rs` compares.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 

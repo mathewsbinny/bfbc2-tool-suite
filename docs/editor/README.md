@@ -36,7 +36,7 @@ a few minutes). From the suite's folder:
 This builds `bfbc2-editor.exe` and `mapexport.exe` in this checkout's build folder (`rust-targets\<checkout>`, the
 suite README's "Where Rust builds") and copies them to the suite's `bin\`. Then:
 
-    bin\bfbc2-editor.exe [level | --project <name>.mapedit.json] [--opfor <folder>] [--theme dark|light] [--navmesh]
+    bin\bfbc2-editor.exe [level | --project <name>.mapedit.json] [--root <folder>] [--theme dark|light] [--navmesh]
     bin\bfbc2-editor.exe --dbx <file.dbx>
 
 | Argument | What it does |
@@ -47,7 +47,7 @@ suite README's "Where Rust builds") and copies them to the suite's `bin\`. Then:
 | `--project <file>` | opens a map project on its base level |
 | `--dbx <file.dbx>` | opens the DBX inspector on a binary `.dbx` file (round GR4, DbxEditGUI's successor; the hub's More tools > **DBX inspector**) |
 | `--mode bfbc1\|bfbc2\|vietnam\|ww2` | the start screen opens on that set's multiplayer maps |
-| `--opfor <folder>` | Project OPFOR BFBC2's folder (else `OPFOR_ROOT`, or a `project-opfor-bfbc2` folder beside or above the suite) |
+| `--root <folder>` | battlefield-opfor's folder, or a Bad Company 2 install (else `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite; `--opfor` and `--bfo`, the old names, mean the same). The old `project-opfor-bfbc2` folder is read only when named here or by `OPFOR_ROOT`. |
 | `--theme dark\|light` | the theme for this run |
 | `--version` | prints the version |
 | `--source-hash` | prints the Rust sources' fingerprint it was built from |
@@ -255,8 +255,8 @@ tactical authoring, bot AI debugger and AI behaviour simulator workspaces after 
 
 **Viewing a map (rounds G1 and G2).**
 
-- **Opening a level:** the start screen's levels are the game copy's (found as the suite finds them: `--opfor`,
-  OPFOR_ROOT, or a `project-opfor-bfbc2` folder beside or above the suite). A level NavKit has not
+- **Opening a level:** the start screen's levels are the game copy's (found as the suite finds them: `--root` (`--opfor` still works),
+  `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite). A level NavKit has not
   prepared yet, or whose terrain unpack is missing or older than its bundle, is **prepared first, in the editor**:
   "Preparing MP_005 - Step 2 of 4: Unpacking the level", a progress bar, the tools' last line and Cancel, then the
   map opens. The steps are the suite's own, run by `bin\bfbc2.exe prepare_level` (its Python twin
@@ -264,7 +264,8 @@ tactical authoring, bot AI debugger and AI behaviour simulator workspaces after 
   NavKit's prepare (the shared bundles, the level's bundles, its
   objects, collision and spawn points; 10 - 60 s since round E4e) and the terrain unpack (`level.heightfield_of`'s,
   once the Map Inspector's). They write
-  only OPFOR's `work\levels\<level>` and `work\navkit`, never the game copy; a failure is said in plain words on the
+  only the data root's prepared-levels folder (`<data root>\work\prepared-levels\bfo`: `levels\<level>` and
+  `navkit`; `_data` beside the suite, or `BFBC2_DATA`), never the game copy; a failure is said in plain words on the
   start screen.
 - **The set cards (round G3, the user's design; since round G4 behind "Edit existing level", and only multiplayer
   maps listed):** four cards - BFBC1, BFBC2, Vietnam, WW2 - each with its installed map count and its own picture, the game's loading screen read from the game copy at run
@@ -276,7 +277,7 @@ tactical authoring, bot AI debugger and AI behaviour simulator workspaces after 
   **New project** (the name, folder, era and mode). The sets come from the
   levels' data: the `bc1_` maps of `game\Package` (badge BFBC1), the levels loading `nam_common` (Vietnam) or
   `ww2_common` (WW2), every other level BFBC2. No game art is kept in the repository: the pictures are decoded
-  once into Project OPFOR BFBC2's `work\editor\art` (`art.json` records the bundles' sizes and times; made again when
+  once into `work\editor\art` in the battlefield-opfor folder (`art.json` records the bundles' sizes and times; made again when
   they change; about 1 MB) - 4.8 s the first time, 0.1 s after.
 - **Levels in `game\Package` only (round G3):** Vietnam's (`NAM_*`, badge VIETNAM), the Pacific War's (Wake Island,
   Coral Sea, Guadalcanal, Iwo Jima ...; badge WW2 - PACIFIC WAR) and DICE's other Package-only levels (the Bad
@@ -287,10 +288,10 @@ tactical authoring, bot AI debugger and AI behaviour simulator workspaces after 
   then `nam_common` / `ww2_common` / `mp2_common`, then `mp_common`; a `*deleted*` marker hides a later bundle's
   file, as in the game) and only what the map view opens is kept - the level partition and static groups, the placed
   blueprints, their collision and `Mesh` aliases, the terrain and water. 2 - 5 s and 8 - 20 MB per level; opening it then takes a third of a second
-  (rust/BENCHMARKS.md, G3: all 45 Package levels of OPFOR's game copy, each the same as a whole unpack loaded by the
+  (rust/BENCHMARKS.md, G3: all 45 Package levels of the game copy at that time, each the same as a whole unpack loaded by the
   suite's level loader).
-  **Where it goes:** `work\editor\levels\<level>\` - deliberately **not** `work\levels`, whose folders several tests
-  compare against recorded corpora. It is a cache (`python -m bfbc2core.caches --list` shows it as `editor`;
+  **Where it goes:** `editor\levels\<level>\` in the prepared-levels folder (`<data root>\work\prepared-levels\bfo`) -
+  deliberately **not** its `levels\` folder, whose folders several tests compare against recorded corpora. It is a cache (`python -m bfbc2core.caches --list` shows it as `editor`;
   `--prune editor` / `--clear editor` trim it; `BFBC2_EDITOR_CACHE_MB`, default 2048): each level's
   `editor-level.json` records the bundles' sizes and times and every file, and a copy whose bundles changed or with a
   file missing is made again on its next opening. The editor drops the least recently opened copies beyond the cap.
@@ -326,7 +327,7 @@ themes; the outliner against the retired Python Map Inspector's lists for SP_01,
 view drawn offscreen (not blank, the outline in the `selection` colour and nowhere else, picking, a click selecting,
 the command palette opening a top view) and each of the four levels drawn with a flag selected; round GR1's property
 tree, references and referrers against what the Map Inspector showed for 1,074 objects of the same four levels
-(`tests\inspect_parity.rs`, its answers kept as digests) and its Links, All fields and Measure driven headless
+(`tests\inspector_parity.rs`, its answers kept as digests) and its Links, All fields and Measure driven headless
 (`tests\gr1.rs`). Round G2's
 (`tests\g2.rs`, `tests\factions.rs`): every `view-*` / `scene-*` token found in a rendered frame, the overlays'
 contrast measured on the frame's own pixels, panel contrast and the third neutral's hue distance, the faction labels

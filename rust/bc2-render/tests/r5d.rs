@@ -39,9 +39,17 @@ use bc2_render::world::World;
 
 /// A level of the work folder (prepared) or of the game copy (Package), loaded; `None` (with a note) when absent.
 pub(crate) fn world(opfor: &Path, lv: &str) -> Option<World> {
-    let prepared = opfor.join("work").join("levels").join(lv).join("dist").is_dir();
+    let prepared = bc2_gamefs::game::work_dir(opfor)
+        .join("levels")
+        .join(lv)
+        .join("dist")
+        .is_dir();
     let package = files::package_stack(&opfor.join("game"), lv).is_some()
-        && opfor.join("work").join("editor").join("levels").join(lv).is_dir();
+        && bc2_gamefs::game::work_dir(opfor)
+            .join("editor")
+            .join("levels")
+            .join(lv)
+            .is_dir();
     if !prepared && !package {
         println!("{lv}: skipped, neither prepared nor in the game copy");
         return None;

@@ -33,9 +33,9 @@ A block is one line `BundleSource <ref>` followed by one or more lines `BundleTa
 Each `<ref>` is a registry name (BNDL-LOC-2). A tool parses a block from its `BundleSource` line to the next blank
 line and leaves the head block alone; a block with an empty or whitespace-only line inside is malformed.
 
-[code: rust/bc2-editor/src/package.rs:80-100] [code: rust/bc2-levelwrite/src/export.rs:326-339]
+[code: rust/bc2-scene/src/levelprep.rs:100-121] [code: rust/bc2-levelwrite/src/export.rs:326-339]
 [test: rust/bc2-editor/src/package.rs::registry_and_paths] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[test: opfor:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused]
 
 ### REG-MFT-3: Sources are `game:` names, unique
 
@@ -47,7 +47,7 @@ its contents come from.
 
 [test: retired: core/tests/test_spec_probes.py::registries]
 [data: stock: 899 of 899 sources game:, 0 duplicates; of the level, terrain, ingame and loader sources 33 x 4 have files in Dist and Package, 41 x 4 in Package only]
-[code: rust/bc2-editor/src/package.rs:106-114]
+[code: rust/bc2-scene/src/levelprep.rs:138-145]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -85,7 +85,7 @@ blocks than stock and the stock `Signature` line unchanged, and the game starts 
 the head block as it is.
 
 [data: current package.mft: 960 blocks against stock 899, Signature line identical to stock; OPFOR's levels load in game]
-[code: opfor:src/tools/opforcore/slots.py:94-97]
+[code: opfor@5d0feba23202:src/tools/opforcore/slots.py:94-97]
 
 ## 2. bundleManifest
 
@@ -101,7 +101,7 @@ repairs it).
 
 [data: stock: 835 lines, 3 tab-separated fields on all 835, the zero GUID on 835, third field 1 on 835, no CR, no BOM]
 [code: rust/bc2-levelwrite/src/export.rs:603-613] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[code: opfor:src/tools/ww2/wake_install.py:2422-2425]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:2422-2425]
 
 ### REG-BM-2: What stock lists
 

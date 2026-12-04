@@ -27,12 +27,21 @@ use bc2_render::terrain::parse_visual;
 /// 2013-01-01: DICE's bundles are older, OPFOR's installs newer.
 const DICE_BEFORE: u64 = 1_356_998_400;
 
-fn dice_terrain_bundles(game: &std::path::Path) -> Vec<PathBuf> {
+/// The DICE terrain bundles of a root: its game folder's, and (round BFO-DATA1) battlefield-opfor's modules' (DICE's
+/// Vietnam bundles are the vietnam module's there, not `engine\Package`'s).
+fn dice_terrain_bundles(root: &std::path::Path) -> Vec<PathBuf> {
+    let game = bc2_gamefs::game::game_dir(root);
     let mut out = Vec::new();
-    for root in [
+    let mut folders = vec![
         game.join("Dist").join("win32").join("levels"),
         game.join("Package").join("levels"),
-    ] {
+    ];
+    folders.extend(
+        bc2_gamefs::game::bfo_module_dirs(root)
+            .into_iter()
+            .map(|m| m.join("levels")),
+    );
+    for root in folders {
         let Ok(rd) = std::fs::read_dir(&root) else { continue };
         for level in rd.flatten() {
             let p = level.path().join("terrain-00.fbrb");
@@ -53,8 +62,8 @@ fn dice_terrain_bundles(game: &std::path::Path) -> Vec<PathBuf> {
 #[test]
 fn every_dice_visual_terrain_reads_with_its_undergrowth() {
     let _gate = crate::gate();
-    let game = common::opfor().join("game");
-    let bundles = dice_terrain_bundles(&game);
+    let game = bc2_gamefs::game::game_dir(&common::opfor());
+    let bundles = dice_terrain_bundles(&common::opfor());
     if bundles.is_empty() {
         println!("skipped: no game copy at {}", game.display());
         return;

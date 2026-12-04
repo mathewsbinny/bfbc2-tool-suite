@@ -46,7 +46,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/fbrb_robustness.rs::built_bundles_read_back"
+     "ref": "xenolith:engines/frostbite-core/tests/fbrb_robustness.rs::built_bundles_read_back"
     }
    ],
    "file": "spec/formats/fbrb.md",
@@ -445,7 +445,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/fbrb_robustness.rs::every_truncation_is_an_error_or_a_prefix"
+     "ref": "xenolith:engines/frostbite-core/tests/fbrb_robustness.rs::every_truncation_is_an_error_or_a_prefix"
     }
    ],
    "file": "spec/formats/fbrb.md",
@@ -669,7 +669,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/writers.rs::packed_entries_come_back"
+     "ref": "xenolith:engines/frostbite-core/tests/writers.rs::packed_entries_come_back"
     },
     {
      "kind": "test",
@@ -677,7 +677,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/fbrb_robustness.rs::built_bundles_read_back"
+     "ref": "xenolith:engines/frostbite-core/tests/fbrb_robustness.rs::built_bundles_read_back"
     }
    ],
    "file": "spec/formats/fbrb.md",

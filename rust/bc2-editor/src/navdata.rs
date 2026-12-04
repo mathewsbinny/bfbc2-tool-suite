@@ -842,7 +842,7 @@ pub fn sector_offsets(level_dir: &Path) -> Option<(i64, i64)> {
 #[must_use]
 pub fn default_files(opfor: &Path, lv: &str) -> (Option<PathBuf>, Option<PathBuf>) {
     let lv = lv.to_lowercase();
-    let work = opfor.join("work");
+    let work = bc2_gamefs::game::work_dir(opfor);
     let builds = [
         work.join("navkit").join(&lv).join("pathdata.hpd"),
         work.join("navkit").join("regress").join(format!("{lv}.hpd")),

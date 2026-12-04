@@ -587,9 +587,11 @@ fn connections_added_and_taken_out() {
 // ------------------------------------------------------------------------------------------------ real levels
 
 /// Port Valdez Rush (MP_012GR): a fifth stage added after the fourth (its M-COMs, bases, spawns, combat areas and
-/// counters copied 80 m off), played last with its copies as the fourth stage's objects were; taken out again; each
-/// stage taken out; Squad Rush (MP_012SR) likewise. Through the project's log, the partition read back.
-// spec: GAME-RUSH-11
+/// counters copied 80 m off) through the project's log, the partition read back with one stage more; taken out again
+/// through the log, the partition's objects as before; Squad Rush (MP_012SR) likewise. Each stage added, inserted and
+/// taken out with the states compared ([`check_level`], [`check_insert`]) is the game tier's
+/// [`every_rush_level_is_wired_stage_by_stage`], which runs them on these two levels among the others (round
+/// TEST-PRUNE1 took them out of here: 73 s of the quick tier, the same checks).
 // spec: GAME-RUSH-12
 // spec: XLOG-GAME-3
 #[test]
@@ -604,11 +606,6 @@ fn a_stage_added_and_taken_out_on_port_valdez() {
         let base = export::level_partition(&game, lv).unwrap();
         let w0 = LevelWriter::parse(&base).unwrap();
         let schema = Schema::scan(Some(&w0.d));
-        let (copies, wires, kept, differ) = check_level(lv, &w0, &schema);
-        assert_eq!(differ, 0, "{lv}");
-        let (inserted, i_copies, i_wires, unshifted) = check_insert(lv, &w0, &schema);
-        println!("{lv}: {inserted} stages inserted, {i_copies} copies, {i_wires} wires, {unshifted} unsplit");
-        println!("{lv}: {copies} copies, {wires} wires, {kept} connections kept on the last counter");
         let mut p = MapProject::new(
             "Rush stages",
             lv,
@@ -638,6 +635,9 @@ fn a_stage_added_and_taken_out_on_port_valdez() {
     }
 }
 
+/// A level's answer in [`every_rush_level_is_wired_stage_by_stage`]: (stages, stages inserted, states that differ).
+type Swept = (usize, usize, usize);
+
 /// Game tier: DICE's Rush stage wiring (GAME-RUSH-11) on every stock Rush and Squad Rush level of each set - one base
 /// counter per stage taking a base from the defenders, as many as their `BaseCount`, chained stage to stage - and the
 /// tools on each: a stage added and taken out again, every stage taken out once ([`check_level`]). The Onslaught
@@ -654,46 +654,69 @@ fn every_rush_level_is_wired_stage_by_stage() {
     };
     let game = Game::open(&dir).unwrap();
     let modes = bc2_levelwrite::profile::modes(&game).unwrap();
-    let (mut levels, mut stages, mut refused, mut differs) = (0, 0, Vec::new(), 0);
-    let mut insertions = 0usize;
+    let mut all: Vec<String> = Vec::new();
     for by_mode in modes.values() {
         for (mode, lvs) in by_mode {
-            if !["rush", "goldrush", "squadrush"].contains(&mode.as_str()) {
-                continue;
+            if ["rush", "goldrush", "squadrush"].contains(&mode.as_str()) {
+                all.extend(lvs.iter().cloned());
             }
-            for lv in lvs {
-                let w = LevelWriter::parse(&export::level_partition(&game, lv).unwrap()).unwrap();
-                let schema = Schema::scan(Some(&w.d));
-                let st = match rushstage::stages(&w) {
-                    Ok(s) => s,
-                    Err(e) => {
-                        println!("{lv}: refused: {e}");
-                        refused.push(lv.clone());
-                        continue;
-                    }
-                };
-                let n = st.stages.len();
-                assert_eq!(base_count(&w, &schema), n as i64, "{lv}: BaseCount counts the stages");
-                for (k, s) in st.stages.iter().enumerate() {
-                    let types = modelayer::by_type(&w, &s.own);
-                    if k > 0 {
-                        for t in ["CapturePointEntityData", "CombatAreaTriggerEntityData"] {
-                            assert!(types.contains_key(t), "{lv} stage {}: its own {t}: {types:?}", k + 1);
-                        }
-                    }
+        }
+    }
+    // the levels side by side (round TEST-PRUNE1: one after another the sweep took 17 minutes); a level's answer is
+    // None when it is refused, else (stages, stages inserted, states that differ)
+    let one = |lv: &str| -> Option<Swept> {
+        let w = LevelWriter::parse(&export::level_partition(&game, lv).unwrap()).unwrap();
+        let schema = Schema::scan(Some(&w.d));
+        let st = match rushstage::stages(&w) {
+            Ok(s) => s,
+            Err(e) => {
+                println!("{lv}: refused: {e}");
+                return None;
+            }
+        };
+        let n = st.stages.len();
+        assert_eq!(base_count(&w, &schema), n as i64, "{lv}: BaseCount counts the stages");
+        for (k, s) in st.stages.iter().enumerate() {
+            let types = modelayer::by_type(&w, &s.own);
+            if k > 0 {
+                for t in ["CapturePointEntityData", "CombatAreaTriggerEntityData"] {
+                    assert!(types.contains_key(t), "{lv} stage {}: its own {t}: {types:?}", k + 1);
                 }
-                let (copies, wires, kept, differ) = check_level(lv, &w, &schema);
-                let (inserted, i_copies, i_wires, unshifted) = check_insert(lv, &w, &schema);
-                println!(
-                    "{lv}: inserted {inserted}: {i_copies} copies, {i_wires} wires, {unshifted} without a counterpart"
-                );
-                insertions += inserted;
-                println!(
-                    "{lv}: {n} stages; a stage added: {copies} copies, {wires} wires; {kept} kept; {differ} differ"
-                );
-                differs += differ;
+            }
+        }
+        let (copies, wires, kept, differ) = check_level(lv, &w, &schema);
+        let (inserted, i_copies, i_wires, unshifted) = check_insert(lv, &w, &schema);
+        println!("{lv}: inserted {inserted}: {i_copies} copies, {i_wires} wires, {unshifted} without a counterpart");
+        println!("{lv}: {n} stages; a stage added: {copies} copies, {wires} wires; {kept} kept; {differ} differ");
+        Some((n, inserted, differ))
+    };
+    // at most 4 levels held at once (a PC with 15 GB runs this beside the other game-tier tests)
+    let workers = std::thread::available_parallelism().map_or(2, |n| (n.get() / 2).clamp(1, 4));
+    let answers: Vec<(String, Option<Swept>)> = std::thread::scope(|s| {
+        let (all, one) = (&all, &one);
+        let handles: Vec<_> = (0..workers)
+            .map(|w| {
+                s.spawn(move || {
+                    all.iter()
+                        .skip(w)
+                        .step_by(workers)
+                        .map(|lv| (lv.clone(), one(lv)))
+                        .collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        handles.into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    let (mut levels, mut stages, mut refused, mut differs) = (0, 0, Vec::new(), 0);
+    let mut insertions = 0usize;
+    for lv in &all {
+        match answers.iter().find(|(l, _)| l == lv).and_then(|a| a.1) {
+            None => refused.push(lv.clone()),
+            Some((n, inserted, differ)) => {
                 levels += 1;
                 stages += n;
+                insertions += inserted;
+                differs += differ;
             }
         }
     }

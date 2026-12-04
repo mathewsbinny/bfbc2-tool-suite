@@ -19,12 +19,14 @@
 //! `Status: **verified**` (or implemented, observed, inferred; optionally ` · Variants: ...`), and its evidence as
 //! bracketed items: `[test: path::name]` (a Python `def` / `class` or a Rust `fn` in that file), `[code: path:line]`
 //! (or `path:first-last`), `[data: ...]`, `[exe: ...]`, `[inferred: ...]`, `[doc: path:line]`. Paths are relative to
-//! the suite; `opfor:` names Project OPFOR BFBC2's checkout (beside the suite), `bfo:` battlefield-opfor's
-//! (`BFBC2_BFO_ROOT`, else beside the suite), `private:` the private decompilation repository (`BFBC2_DECOMP_DB`,
-//! else `battlefield-decomp-work/bfbc2-decomp` beside or above the suite), each checked only when that checkout is
-//! there (`private:` citations are counted and skipped without it); `xenolith:` names the xenolith checkout
-//! (`BFBC2_XENOLITH_ROOT`, else beside the suite), checked the same way. A status needs its evidence: verified a test,
-//! implemented a code citation, observed a data or exe item, inferred an inferred item.
+//! the suite; `bfo:` names battlefield-opfor's checkout (`BFBC2_BFO_ROOT`, else beside the suite), `private:` the
+//! private decompilation repository (`BFBC2_DECOMP_DB`, else `battlefield-decomp-work/bfbc2-decomp` beside or above
+//! the suite), each checked only when that checkout is there (`private:` citations are counted and skipped without
+//! it); `xenolith:` names the xenolith checkout (`BFBC2_XENOLITH_ROOT`, else beside the suite), checked the same way.
+//! `opfor@<commit>:path` names a file of Project OPFOR BFBC2 as it was at that commit (read with `git cat-file`
+//! from its repository, `BFBC2_OPFOR_ROOT`, else beside the suite; counted and skipped without it): that project is
+//! retiring, so the unpinned `opfor:` (its working tree) is refused (round BFO-DATA3). A status needs its evidence:
+//! verified a test, implemented a code citation, observed a data or exe item, inferred an inferred item.
 //!
 //! A citation of something the suite no longer has (a deleted Python test or module, a retired document) is marked
 //! historical, `[test: retired: old/path.py::name]` (also `code` and `doc`): it is kept as a record, not checked
@@ -141,11 +143,29 @@ pub struct Test {
     pub cites: Vec<String>,
 }
 
+/// Why a citation is not checked here.
+enum Skip {
+    /// the private decompilation repository is not here
+    Private,
+    /// Project OPFOR BFBC2's repository is not here
+    Opfor,
+}
+
+/// What a cited path names.
+enum Cited {
+    /// the file's lines, and whether it is Rust (for its `fn` names)
+    Lines(Rc<Vec<String>>, bool),
+    /// absent where it must be present
+    Missing,
+    /// not checked: its checkout is not here (counted when `Some`)
+    Skipped(Option<Skip>),
+}
+
 /// The checkouts and the caches of one run.
 pub struct Spec {
     /// the suite
     pub suite: PathBuf,
-    /// Project OPFOR BFBC2 (beside the suite)
+    /// Project OPFOR BFBC2's repository, read at pinned commits (`BFBC2_OPFOR_ROOT`, else beside the suite)
     pub opfor: PathBuf,
     /// battlefield-opfor
     pub bfo: PathBuf,
@@ -155,7 +175,10 @@ pub struct Spec {
     pub private: PathBuf,
     /// `private:` citations not checked (the repository is not here)
     pub skipped_private: RefCell<Vec<String>>,
+    /// `opfor@<commit>:` citations not checked (Project OPFOR BFBC2's repository is not here)
+    pub skipped_opfor: RefCell<Vec<String>>,
     lines: RefCell<HashMap<PathBuf, Rc<Vec<String>>>>,
+    pinned: RefCell<HashMap<String, Option<Rc<Vec<String>>>>>,
     external: RefCell<HashMap<String, Option<HashSet<String>>>>,
 }
 
@@ -175,12 +198,14 @@ impl Spec {
         });
         Spec {
             suite: suite.to_path_buf(),
-            opfor: parent.join("project-opfor-bfbc2"),
+            opfor: env("BFBC2_OPFOR_ROOT").unwrap_or_else(|| parent.join("project-opfor-bfbc2")),
             bfo: env("BFBC2_BFO_ROOT").unwrap_or_else(|| parent.join("battlefield-opfor")),
             xenolith: env("BFBC2_XENOLITH_ROOT").unwrap_or_else(|| parent.join("xenolith")),
             private,
             skipped_private: RefCell::new(Vec::new()),
+            skipped_opfor: RefCell::new(Vec::new()),
             lines: RefCell::new(HashMap::new()),
+            pinned: RefCell::new(HashMap::new()),
             external: RefCell::new(HashMap::new()),
         }
     }
@@ -298,30 +323,77 @@ impl Spec {
         rules
     }
 
-    /// (absolute path, whether its absence is a problem).
-    fn resolve(&self, path: &str) -> (PathBuf, bool) {
-        if let Some(p) = path.strip_prefix("opfor:") {
-            return (self.opfor.join(p), self.opfor.is_dir());
+    /// What a cited path names: its lines, its absence, or nothing checkable here.
+    fn cited(&self, path: &str) -> Result<Cited, String> {
+        if path.starts_with("opfor:") {
+            return Err(format!(
+                "{path} names Project OPFOR BFBC2's working tree, which is retiring: pin it to a commit \
+                 (opfor@<commit>:path) or cite where the content lives now"
+            ));
         }
-        if let Some(p) = path.strip_prefix("bfo:") {
-            return (self.bfo.join(p), self.bfo.is_dir());
+        if let Some(rest) = path.strip_prefix("opfor@") {
+            let Some((commit, p)) = rest.split_once(':').filter(|(c, p)| {
+                (7..=40).contains(&c.len())
+                    && c.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+                    && !p.is_empty()
+            }) else {
+                return Err(format!(
+                    "{path}: a pinned citation reads opfor@<commit, 7-40 lower-case hex>:path"
+                ));
+            };
+            if !self.opfor.join(".git").exists() {
+                return Ok(Cited::Skipped(Some(Skip::Opfor)));
+            }
+            return Ok(self
+                .pinned_lines(commit, p)
+                .map_or(Cited::Missing, |l| Cited::Lines(l, p.ends_with(".rs"))));
         }
-        if let Some(p) = path.strip_prefix("xenolith:") {
-            return (self.xenolith.join(p), self.xenolith.is_dir());
-        }
-        if let Some(p) = path.strip_prefix("private:") {
-            return (self.private.join(p), self.private.join("opfor-research").is_dir());
-        }
-        (self.suite.join(path), true)
+        let (full, here) = if let Some(p) = path.strip_prefix("bfo:") {
+            (self.bfo.join(p), self.bfo.is_dir())
+        } else if let Some(p) = path.strip_prefix("xenolith:") {
+            (self.xenolith.join(p), self.xenolith.is_dir())
+        } else if let Some(p) = path.strip_prefix("private:") {
+            let here = self.private.join("opfor-research").is_dir();
+            if !here {
+                return Ok(Cited::Skipped(Some(Skip::Private)));
+            }
+            (self.private.join(p), here)
+        } else {
+            (self.suite.join(path), true)
+        };
+        Ok(if full.is_file() {
+            Cited::Lines(self.file_lines(&full), path.ends_with(".rs"))
+        } else if here {
+            Cited::Missing
+        } else {
+            Cited::Skipped(None)
+        })
     }
 
-    fn defined_names(&self, p: &Path) -> HashSet<String> {
-        let pat: &Regex = if p.to_string_lossy().ends_with(".rs") {
-            &RS_FN
-        } else {
-            &PY_DEF
-        };
-        self.file_lines(p)
+    /// The lines of `p` at Project OPFOR BFBC2's `commit` (`git cat-file blob`), or None if it has no such file.
+    fn pinned_lines(&self, commit: &str, p: &str) -> Option<Rc<Vec<String>>> {
+        let key = format!("{commit}:{p}");
+        if let Some(l) = self.pinned.borrow().get(&key) {
+            return l.clone();
+        }
+        let out = std::process::Command::new("git")
+            .arg("-C")
+            .arg(&self.opfor)
+            .args(["cat-file", "blob", &key])
+            .output()
+            .ok()
+            .filter(|o| o.status.success())
+            .map(|o| {
+                let text = String::from_utf8_lossy(&o.stdout).into_owned();
+                Rc::new(splitlines(&text).into_iter().map(str::to_owned).collect::<Vec<_>>())
+            });
+        self.pinned.borrow_mut().insert(key, out.clone());
+        out
+    }
+
+    fn defined_names(lines: &[String], rust: bool) -> HashSet<String> {
+        let pat: &Regex = if rust { &RS_FN } else { &PY_DEF };
+        lines
             .iter()
             .filter_map(|l| pat.captures(l).map(|m| m[1].to_owned()))
             .collect()
@@ -329,54 +401,63 @@ impl Spec {
 
     fn check_evidence(&self, r: &Rule, problems: &mut Vec<String>) {
         for (kind, rf) in &r.evidence {
-            if kind == "test" {
-                let (path, name) = rf.split_once("::").unwrap_or((rf.as_str(), ""));
-                let (full, matters) = self.resolve(path);
-                if !full.is_file() {
-                    if matters {
-                        problems.push(format!(
-                            "{}:{}: {}: test file {path} does not exist",
-                            r.file, r.line, r.id
-                        ));
-                    } else if path.starts_with("private:") {
-                        self.skipped_private.borrow_mut().push(format!("{}: {rf}", r.id));
-                    }
+            if kind != "test" && kind != "code" && kind != "doc" {
+                continue;
+            }
+            let m = if kind == "test" { None } else { CODE_REF.captures(rf) };
+            let (path, name) = if kind == "test" {
+                rf.split_once("::").unwrap_or((rf.as_str(), ""))
+            } else {
+                (
+                    m.as_ref().map_or(rf.as_str(), |m| m.get(1).map_or("", |g| g.as_str())),
+                    "",
+                )
+            };
+            let lines = match self.cited(path) {
+                Err(e) => {
+                    problems.push(format!("{}:{}: {}: {e}", r.file, r.line, r.id));
                     continue;
                 }
+                Ok(Cited::Skipped(skip)) => {
+                    let list = match skip {
+                        Some(Skip::Private) => &self.skipped_private,
+                        Some(Skip::Opfor) => &self.skipped_opfor,
+                        None => continue,
+                    };
+                    list.borrow_mut().push(format!("{}: {rf}", r.id));
+                    continue;
+                }
+                Ok(Cited::Missing) => {
+                    let what = if kind == "test" { "test" } else { kind.as_str() };
+                    problems.push(format!(
+                        "{}:{}: {}: {what} file {path} does not exist",
+                        r.file, r.line, r.id
+                    ));
+                    continue;
+                }
+                Ok(Cited::Lines(lines, rust)) => (lines, rust),
+            };
+            if kind == "test" {
                 if !name.is_empty() {
                     let last = name.rsplit("::").next().unwrap_or(name);
-                    if !self.defined_names(&full).contains(last) {
+                    if !Self::defined_names(&lines.0, lines.1).contains(last) {
                         problems.push(format!("{}:{}: {}: {path} defines no {last}", r.file, r.line, r.id));
                     }
                 }
-            } else if kind == "code" || kind == "doc" {
-                let m = CODE_REF.captures(rf);
-                let path = m.as_ref().map_or(rf.as_str(), |m| m.get(1).map_or("", |g| g.as_str()));
-                let (full, matters) = self.resolve(path);
-                if !full.is_file() {
-                    if matters {
-                        problems.push(format!(
-                            "{}:{}: {}: {kind} file {path} does not exist",
-                            r.file, r.line, r.id
-                        ));
-                    } else if path.starts_with("private:") {
-                        self.skipped_private.borrow_mut().push(format!("{}: {rf}", r.id));
-                    }
-                    continue;
-                }
-                if kind == "code" && m.is_none() {
-                    problems.push(format!(
-                        "{}:{}: {}: code citation \"{rf}\" has no line (path:line)",
-                        r.file, r.line, r.id
-                    ));
-                }
-                if let Some(m) = m {
-                    let num = |i: usize| m.get(i).map(|g| g.as_str().parse::<u64>().unwrap_or(u64::MAX));
-                    let first = num(2).unwrap_or(0);
-                    let end = num(3).unwrap_or(first);
-                    if end > self.file_lines(&full).len() as u64 || first < 1 {
-                        problems.push(format!("{}:{}: {}: {path} has no line {end}", r.file, r.line, r.id));
-                    }
+                continue;
+            }
+            if kind == "code" && m.is_none() {
+                problems.push(format!(
+                    "{}:{}: {}: code citation \"{rf}\" has no line (path:line)",
+                    r.file, r.line, r.id
+                ));
+            }
+            if let Some(m) = m {
+                let num = |i: usize| m.get(i).map(|g| g.as_str().parse::<u64>().unwrap_or(u64::MAX));
+                let first = num(2).unwrap_or(0);
+                let end = num(3).unwrap_or(first);
+                if end > lines.0.len() as u64 || first < 1 {
+                    problems.push(format!("{}:{}: {}: {path} has no line {end}", r.file, r.line, r.id));
                 }
             }
         }
@@ -930,6 +1011,15 @@ pub fn run(argv: &[String], suite: &Path) -> Outcome {
                 spec.private.display()
             );
         }
+        let skipped = spec.skipped_opfor.borrow().len();
+        if skipped > 0 {
+            let _ = writeln!(
+                o.stdout,
+                "note {skipped} opfor@<commit>: citation(s) not checked: Project OPFOR BFBC2's repository is not \
+                 here ({}; BFBC2_OPFOR_ROOT)",
+                spec.opfor.display()
+            );
+        }
         let counts: Vec<String> = STATUSES
             .iter()
             .map(|s| format!("{} {s}", rules.iter().filter(|r| r.status == *s).count()))
@@ -1163,6 +1253,91 @@ Status: **verified**
         );
     }
 
+    fn git(dir: &Path, args: &[&str], input: Option<&str>) -> String {
+        use std::io::Write as _;
+        let mut c = std::process::Command::new("git")
+            .arg("-C")
+            .arg(dir)
+            .args(args)
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        c.stdin
+            .take()
+            .unwrap()
+            .write_all(input.unwrap_or("").as_bytes())
+            .unwrap();
+        let out = c.wait_with_output().unwrap();
+        assert!(out.status.success(), "git {args:?}");
+        String::from_utf8(out.stdout).unwrap().trim().to_owned()
+    }
+
+    #[test]
+    fn opfor_citations_are_pinned_and_read_from_its_history() {
+        let t = suite("pin");
+        // a stand-in for Project OPFOR BFBC2's repository: one tree (no commit needed: any tree-ish pins)
+        let o = t.0.parent().unwrap().join(format!("opfor-pin-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&o);
+        std::fs::create_dir_all(&o).unwrap();
+        git(&o, &["init", "-q"], None);
+        let rs = git(
+            &o,
+            &["hash-object", "-w", "--stdin"],
+            Some("fn one() {}\nfn two() {}\n"),
+        );
+        let py = git(
+            &o,
+            &["hash-object", "-w", "--stdin"],
+            Some("def test_it():\n    pass\n"),
+        );
+        let tree = git(
+            &o,
+            &["mktree"],
+            Some(&format!("100644 blob {rs}\tlib.rs\n100644 blob {py}\ttest_a.py\n")),
+        );
+        let pin = &tree[..12];
+        let md = format!(
+            "# A\n\n### AA-BB-1: pinned\n\nStatus: **verified**\n\n[test: opfor@{pin}:test_a.py::test_it] \
+             [code: opfor@{pin}:lib.rs:1-2] [doc: opfor@{pin}:lib.rs:2]\n\n\
+             ### AA-BB-2: pinned, wrong\n\nStatus: **verified**\n\n[test: opfor@{pin}:lib.rs::three] \
+             [code: opfor@{pin}:lib.rs:3] [code: opfor@{pin}:gone.rs:1] [code: opfor:lib.rs:1] \
+             [code: opfor@XYZ:lib.rs:1]\n"
+        );
+        std::fs::write(t.0.join("spec").join("a.md"), md).unwrap();
+        let files = [t.0.join("spec").join("a.md")];
+        let spec = Spec {
+            opfor: o.clone(),
+            ..Spec::new(&t.0)
+        };
+        let mut problems = Vec::new();
+        let _ = spec.collect_files(&mut problems, &files);
+        // no repository: the pinned citations are counted and skipped; the unpinned and malformed still fail
+        let away = Spec {
+            opfor: t.0.join("no-opfor-here"),
+            ..Spec::new(&t.0)
+        };
+        let mut away_problems = Vec::new();
+        let _ = away.collect_files(&mut away_problems, &files);
+        let _ = std::fs::remove_dir_all(&o);
+        let has = |ps: &[String], s: &str| ps.iter().any(|p| p.contains(s));
+        assert!(!problems.iter().any(|p| p.contains("AA-BB-1")), "{problems:?}");
+        for w in [
+            &format!("opfor@{pin}:lib.rs defines no three"),
+            &format!("opfor@{pin}:lib.rs has no line 3"),
+            &format!("code file opfor@{pin}:gone.rs does not exist"),
+            "opfor:lib.rs names Project OPFOR BFBC2's working tree",
+            "opfor@XYZ:lib.rs: a pinned citation reads",
+        ] {
+            assert!(has(&problems, w), "missing {w:?} in {problems:?}");
+        }
+        assert_eq!(problems.len(), 5, "{problems:?}");
+        assert_eq!(away_problems.len(), 2, "{away_problems:?}");
+        assert!(has(&away_problems, "names Project OPFOR BFBC2's working tree"));
+        assert_eq!(away.skipped_opfor.borrow().len(), 6);
+        assert_eq!(spec.skipped_opfor.borrow().len(), 0);
+    }
+
     #[test]
     fn lint_problems() {
         let t = suite("bad");
@@ -1189,6 +1364,8 @@ Status: **verified**
             "spec/a.md:7: AA-BB-1: rust/x/src/lib.rs has no line 30",
             "spec/a.md:3: AA-BB-9 is named but defined nowhere",
             "spec/a.md:3: L1-CQ-001w: its index rust/bc2-levelwrite/data/l1_rules.json is missing or no list",
+            "spec/a.md:23: AA-BB-1: opfor:y.md names Project OPFOR BFBC2's working tree, which is retiring: pin it to \
+             a commit (opfor@<commit>:path) or cite where the content lives now",
         ];
         for w in want {
             assert!(o.stdout.lines().any(|l| l == w), "missing {w:?} in\n{}", o.stdout);

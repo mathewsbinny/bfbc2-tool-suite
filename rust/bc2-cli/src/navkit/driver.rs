@@ -459,7 +459,6 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     for k in [
         "--box",
         "--y",
-        "--opfor",
         "--root",
         "--reference",
         "--candidate",
@@ -519,13 +518,16 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
 Options: --box minX,minZ,maxX,maxZ and --y bottom,top (prepare / sample: override the sampling box),
          --pitch 0.8 / 0.2 (sample: that pass only; 0.2 = a detailed-zone run over the level's detailed sectors;
          writes <level>_navkit_p02.bin / _hi_p02.bin, the level's settings and its 0.8 m samples untouched),
-         --opfor <Project OPFOR BFBC2 folder> (default: OPFOR_ROOT, else \"project-opfor-bfbc2\" next to the suite),
+         --root <folder> (battlefield-opfor, a game install, or a legacy folder with game\\ and work\\; default:
+                BFO_ROOT, OPFOR_ROOT, else battlefield-opfor beside or above the suite),
          --no-detail (build / apply / all: no D lines or F cells - the build setting detail_features off).
 
-NavKit works on Project OPFOR BFBC2's game copy and uses its in-game sampler. FbrbTool's and DbxEdit's commands run
-in process (bfbc2core.fbrbtool / dbxedit: the suite's Rust core, which NavKit needs).
+NavKit works on the root's game data (battlefield-opfor's engine\\ and modules\\, a game install, or a legacy game\\)
+and uses its in-game sampler. FbrbTool's and DbxEdit's commands run in process (the suite's Rust core).
+python navkit.py where prints the root's folders as JSON ({"root", "game", "work"}): its prepared levels and NavKit's
+outputs are in work (battlefield-opfor's and a game install's in the data root's prepared levels).
 
-Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), work\\navkit\\<level>\\
+Files (in the root's work folder): work\\levels\\<level>\\ (unpacked level, objects), work\\navkit\\<level>\\
 (settings, pathdata.hpd, check report), work\\navsample\\<level>_navkit*.bin (samples, written by OPFOR's
 [dev] navsample). See QUICKSTART.md.""""#,
         ))?;
@@ -549,11 +551,18 @@ Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), 
     let bx = opt("--box").map(floats_arg).transpose()?;
     let y = opt("--y").map(floats_arg).transpose()?;
     let r = (|| -> PyResult<i32> {
-        let given = opt("--opfor").filter(|v| !v.is_empty()).or(opt("--root"));
+        let given = opt("--root").filter(|v| !v.is_empty());
         let pr = Project::new(given)?;
         let cmd = args[0].as_str();
         if cmd == "levels" {
             levels(py, &pr)?;
+            return Ok(0);
+        }
+        if cmd == "where" {
+            // round BFO-DATA4: where a root's prepared levels and NavKit's outputs are (battlefield-opfor reads its
+            // built path data from there)
+            let v = serde_json::json!({ "root": pr.root, "game": pr.game, "work": pr.work });
+            py.print(&v.to_string())?;
             return Ok(0);
         }
         if args.len() < 2 {
@@ -692,14 +701,210 @@ impl Log for Progress {
     }
 }
 
-/// `prepare_level.py <level> [--opfor <folder>] [--terrain-only]`.
+/// Round BFO-DATA1: the era a level of the root belongs to - `bfbc2` for the game's own (Dist) levels; for a Package
+/// or module level, `vietnam` (`nam_*`), `onslaught` (`ons_*`), else the battlefield-opfor module its level bundle
+/// is in (`bf1943`, `bfbc1`, ...), else `bfbc2`.
+fn era_of(lv: &str, bundle: Option<&Path>) -> String {
+    let lv = lv.to_lowercase();
+    if lv.starts_with("nam_") {
+        return "vietnam".into();
+    }
+    if lv.starts_with("ons_") {
+        return "onslaught".into();
+    }
+    let comps: Vec<String> = bundle.map_or_else(Vec::new, |b| {
+        b.components()
+            .map(|c| c.as_os_str().to_string_lossy().to_lowercase())
+            .collect()
+    });
+    comps
+        .iter()
+        .position(|c| c == "modules")
+        .and_then(|i| comps.get(i + 1).cloned())
+        .unwrap_or_else(|| "bfbc2".into())
+}
+
+/// The content profile's word of a Package level (the editor's `Profile::word`, from the bundles it loads).
+fn profile_word(l: &bc2_scene::levelprep::PackageLevel) -> &'static str {
+    let has = |c: &str| l.level.iter().any(|b| b.label().starts_with(&format!("{c}/")));
+    if has("ww2_common") {
+        "WW2 (Pacific War)"
+    } else if has("nam_common") || l.lv.starts_with("nam_") {
+        "Vietnam"
+    } else {
+        "BFBC2"
+    }
+}
+
+/// Round BFO-DATA1: a Package / module level prepared as the editor prepares it ([`bc2_scene::levelprep::prepare`]:
+/// its partitions, blueprints, collision, height field and water into `<work>\editor\levels\<lv>`), its steps and log
+/// as `prepare_level`'s progress lines.
+fn prepare_package(py: &mut Py, root: &Path, l: &bc2_scene::levelprep::PackageLevel) -> PyResult<()> {
+    let mut lines: Vec<(String, String)> = Vec::new();
+    let r = bc2_scene::levelprep::prepare(
+        root,
+        l,
+        profile_word(l),
+        &mut |e| match e {
+            bc2_scene::levelprep::Event::Step { n, of, what } => {
+                lines.push(("step".into(), format!("{n} {of} {what}")));
+            }
+            bc2_scene::levelprep::Event::Log(t) => lines.push(("log".into(), t.trim().to_owned())),
+        },
+        &std::sync::atomic::AtomicBool::new(false),
+    );
+    for (k, t) in &lines {
+        emit(py, k, t)?;
+    }
+    r.map(drop).map_err(|e| navkit_error(e.text()))
+}
+
+/// One level of `prepare_level --all` / `--era`: what was prepared and how it went.
+struct Done {
+    lv: String,
+    era: String,
+    kind: &'static str,
+    error: Option<String>,
+    seconds: f64,
+}
+
+/// The index of a root's prepared levels (`<work>\prepared-levels.json`, `bfbc2-prepared-levels/1`): each level's era,
+/// kind (`dist`: NavKit's prepare into `levels\<lv>`; `package`: the editor's copy in `editor\levels\<lv>`), result and
+/// time, merged with the levels an earlier run prepared.
+fn write_index(work: &Path, root: &Path, done: &[Done]) -> std::io::Result<()> {
+    let path = work.join("prepared-levels.json");
+    let mut levels: std::collections::BTreeMap<String, serde_json::Value> = std::fs::read(&path)
+        .ok()
+        .and_then(|d| serde_json::from_slice::<serde_json::Value>(&d).ok())
+        .and_then(|v| v.get("levels").and_then(serde_json::Value::as_object).cloned())
+        .map_or_else(std::collections::BTreeMap::new, |m| m.into_iter().collect());
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs());
+    for d in done {
+        levels.insert(
+            d.lv.clone(),
+            serde_json::json!({
+                "era": d.era,
+                "kind": d.kind,
+                "ok": d.error.is_none(),
+                "error": d.error,
+                "seconds": (d.seconds * 10.0).round() / 10.0,
+                "prepared_unix": now,
+                "folder": if d.kind == "dist" { format!("levels/{}", d.lv) } else { format!("editor/levels/{}", d.lv) },
+            }),
+        );
+    }
+    let v = serde_json::json!({
+        "format": "bfbc2-prepared-levels/1",
+        "source": bc2_gamefs::data::anonymise(root),
+        "levels": levels,
+    });
+    std::fs::create_dir_all(work)?;
+    let text = serde_json::to_string_pretty(&v).map_err(std::io::Error::other)?;
+    std::fs::write(&path, text + "\n")
+}
+
+/// Round BFO-DATA1: `prepare_level --all [--era <era>]... [--root <root>]`: every level of the root, or of the eras
+/// named - the game's Dist levels through NavKit's prepare and the terrain unpack, the Package / module levels
+/// (Vietnam, BFBC1, BF1943, Onslaught, the extra modes) as the editor prepares them - into the root's work folder
+/// (the data root's prepared levels for battlefield-opfor and a game install), with an index. A level that fails is
+/// reported and the rest go on.
+fn prepare_many(py: &mut Py, opfor: Option<&str>, eras: &[String]) -> PyResult<i32> {
+    let pr = Project::new(opfor)?;
+    let root = std::path::PathBuf::from(&pr.root);
+    let want = |era: &str| eras.is_empty() || eras.iter().any(|e| e.eq_ignore_ascii_case(era));
+    let mut todo: Vec<(String, String, Option<bc2_scene::levelprep::PackageLevel>)> = Vec::new();
+    for (lv, _) in pr.level_dirs()? {
+        if want("bfbc2") {
+            todo.push((lv, "bfbc2".into(), None));
+        }
+    }
+    for l in bc2_scene::levelprep::package_levels(&root) {
+        let era = era_of(&l.lv, l.level.first().map(|b| b.path.as_path()));
+        if want(&era) {
+            todo.push((l.lv.clone(), era, Some(l)));
+        }
+    }
+    emit(
+        py,
+        "log",
+        &format!(
+            "{} levels to prepare into {}",
+            todo.len(),
+            bc2_gamefs::data::anonymise(Path::new(&pr.work))
+        ),
+    )?;
+    let mut done = Vec::new();
+    for (lv, era, pkg) in todo {
+        emit(py, "log", &format!("== {lv} ({era})"))?;
+        let t = std::time::Instant::now();
+        let r = if let Some(l) = &pkg {
+            prepare_package(py, &root, l)
+        } else {
+            let mut p = Progress {
+                terrain_only: false,
+                steps: 4,
+                step: 0,
+            };
+            prepare(py, &pr, &lv, &mut p, None, None).and_then(|()| heightfield_of(py, &pr.root, &lv, &mut p).map(drop))
+        };
+        let error = match r {
+            Ok(()) => None,
+            Err(Fail::Err(e)) => Some(if e.kind == "NavKitError" {
+                e.msg.clone()
+            } else {
+                e.line_str()
+            }),
+            Err(Fail::Python) => Some("the Rust port of the prepare refused an input".into()),
+        };
+        if let Some(e) = &error {
+            emit(py, "log", &format!("{lv}: FAILED - {e}"))?;
+        }
+        done.push(Done {
+            lv,
+            era,
+            kind: if pkg.is_some() { "package" } else { "dist" },
+            error,
+            seconds: t.elapsed().as_secs_f64(),
+        });
+    }
+    if let Err(e) = write_index(Path::new(&pr.work), &root, &done) {
+        emit(py, "log", &format!("the index could not be written: {e}"))?;
+    }
+    let failed = done.iter().filter(|d| d.error.is_some()).count();
+    emit(py, "log", &format!("{} prepared, {failed} failed", done.len() - failed))?;
+    emit(py, "done", "")?;
+    Ok(i32::from(failed > 0))
+}
+
+/// `prepare_level.py <level> [--root <folder>] [--terrain-only]`; round BFO-DATA1: also `--all` / `--era <era>`
+/// ([`prepare_many`]), and a Package / module level by name ([`prepare_package`]).
 pub fn prepare_level(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let mut args: Vec<String> = argv.to_vec();
     let mut opfor: Option<String> = None;
-    if let Some(i) = args.iter().position(|a| a == "--opfor") {
+    if let Some(i) = args.iter().position(|a| a == "--root") {
         opfor = args.get(i + 1).cloned();
         let end = (i + 2).min(args.len());
         args.drain(i..end);
+    }
+    let mut eras: Vec<String> = Vec::new();
+    while let Some(i) = args.iter().position(|a| a == "--era") {
+        eras.extend(args.get(i + 1).cloned());
+        let end = (i + 2).min(args.len());
+        args.drain(i..end);
+    }
+    let all = args.iter().any(|a| a == "--all");
+    args.retain(|a| a != "--all");
+    if (all || !eras.is_empty()) && args.is_empty() {
+        return match prepare_many(py, opfor.as_deref().filter(|o| !o.is_empty()), &eras) {
+            Ok(code) => Ok(code),
+            Err(Fail::Err(e)) => {
+                emit(py, "error", &e.msg)?;
+                Ok(1)
+            }
+            Err(Fail::Python) => Err(Fail::Python),
+        };
     }
     let terrain_only = args.iter().any(|a| a == "--terrain-only");
     args.retain(|a| a != "--terrain-only");
@@ -707,14 +912,25 @@ pub fn prepare_level(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         emit(
             py,
             "error",
-            "Which level? (prepare_level.py <level> [--opfor <folder>] [--terrain-only])",
+            "Which level? (prepare_level.py <level> [--root <folder>] [--terrain-only])",
         )?;
         return Ok(1);
     }
     let mut started = false;
     let r = (|| -> PyResult<()> {
         let pr = Project::new(opfor.as_deref().filter(|o| !o.is_empty()))?;
-        let lv = pr.level(&args[0])?;
+        let lv = match pr.level(&args[0]) {
+            Ok(lv) => lv,
+            Err(e) => {
+                // round BFO-DATA1: a Package / module level (Vietnam, BFBC1, BF1943, Onslaught, the extra modes)
+                let root = Path::new(&pr.root);
+                let Some(l) = bc2_scene::levelprep::find(root, &args[0]) else {
+                    return Err(e);
+                };
+                started = true;
+                return prepare_package(py, root, &l);
+            }
+        };
         let mut p = Progress {
             terrain_only,
             steps: if terrain_only { 1 } else { 4 },

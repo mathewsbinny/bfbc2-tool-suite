@@ -16,7 +16,7 @@ level.
   `bc2_levelwrite::rules`, `l1_a1_params.json` into `bc2_levelwrite::autolayout`): warnings and notes in the Problems
   panel, each quoting the stock range (`spec/transforms/validation.md`, section 3).
 - `scripts/`: the measurement and analysis scripts. They read the game copy's bundles in memory through the suite's
-  readers (`OPFOR_ROOT` names the folder holding `game\`): run `l1_measure.py`, then `l1_analyze.py`, `l1_rules.py`
+  readers (`BFO_ROOT` names the battlefield-opfor folder, whose `engine\` holds the game): run `l1_measure.py`, then `l1_analyze.py`, `l1_rules.py`
   and `l1_a1.py` (about 35 s). They write their results beside themselves in `scripts\`; copy them up here to change
   what the editor embeds ("Re-running", below).
 

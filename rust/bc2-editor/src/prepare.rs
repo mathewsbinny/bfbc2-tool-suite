@@ -48,7 +48,12 @@ pub fn plan(opfor: &Path, lv: &str) -> Plan {
             Plan::Package
         };
     }
-    if !opfor.join("work").join("levels").join(&lv).join("dist").is_dir() {
+    if !bc2_gamefs::game::work_dir(opfor)
+        .join("levels")
+        .join(&lv)
+        .join("dist")
+        .is_dir()
+    {
         Plan::Full
     } else if levels::terrain_bundle(opfor, &lv).is_some() && levels::terrain_unpack(opfor, &lv).is_err() {
         Plan::Terrain

@@ -127,11 +127,11 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_emitter_atlas.py::test_install_swaps_the_atlases_and_emitters"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_emitter_atlas.py::test_install_swaps_the_atlases_and_emitters"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/emitter_atlas.py:136-195"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/emitter_atlas.py:136-195"
     },
     {
      "kind": "doc",

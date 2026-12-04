@@ -305,7 +305,12 @@ fn compare(label: &'static str, w: &mut Pair<'_>, lim: f64) -> Compared {
 fn a_generated_terrain_draws_with_its_donors_look() {
     let _gate = crate::gate();
     let opfor = common::opfor();
-    if !opfor.join("work").join("levels").join("mp_005").join("dist").is_dir() {
+    if !bc2_gamefs::game::work_dir(&opfor)
+        .join("levels")
+        .join("mp_005")
+        .join("dist")
+        .is_dir()
+    {
         println!("skipped: MP_005 is not prepared");
         return;
     }

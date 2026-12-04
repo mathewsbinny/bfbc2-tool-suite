@@ -183,7 +183,8 @@
   "file": "tests/goldens/core/argfmt_golden.json",
   "from": "core/tests/argfmt_golden.json",
   "deleted_in": "d497a359",
-  "bytes": 539154
+  "bytes": 539729,
+  "note": "BFO-DATA4: the caches cases re-recorded from bc2tools (--opfor DIR became --root DIR, the root's wording)"
  },
  {
   "file": "tests/goldens/core/cli_o1_golden.json",
@@ -267,7 +268,8 @@
   "file": "tests/goldens/core/cli_o4_navkit_golden.json",
   "from": "core/tests/cli_o4_navkit_golden.json",
   "deleted_in": "d497a359",
-  "bytes": 193030
+  "bytes": 195030,
+  "note": "BFO-DATA4: --opfor became --root (still read as an alias): navkit's usage and the logged command lines"
  },
  {
   "file": "tests/goldens/core/cli_o4_navtools_golden.json",

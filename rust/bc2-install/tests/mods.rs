@@ -470,15 +470,30 @@ fn verify_finds_a_changed_file_and_a_damaged_kept_copy() {
 
 /// One operation interrupted at its k-th write step (a "kill": the journal and both locks left), then the next
 /// command finishes it: the files end as an uninterrupted run leaves them, and enabling gives the start back.
+/// Each step's run has a fake game copy of its own, so the steps run side by side (round TEST-PRUNE1: one after
+/// another they took up to 115 s a test).
 fn killed_at_every_step(
     tag: &str,
-    op: &dyn Fn(&Manager) -> Result<Vec<String>, ModError>,
-    back: &dyn Fn(&Manager),
+    op: &(dyn Fn(&Manager) -> Result<Vec<String>, ModError> + Sync),
+    back: &(dyn Fn(&Manager) + Sync),
     rewritten: &[&str],
 ) {
     let g = game(tag);
     let before = g.files();
-    op(&g.mgr()).unwrap();
+    // the uninterrupted run, its write steps counted
+    let mut m = g.mgr();
+    let counted = Rc::new(Cell::new(0u32));
+    {
+        let counted = counted.clone();
+        m.set_hook(Some(Box::new(move |_label: &str| {
+            counted.set(counted.get() + 1);
+            Ok(())
+        })));
+    }
+    op(&m).unwrap();
+    drop(m);
+    let steps = counted.get();
+    assert!(steps >= 3, "{tag}: too few steps ({steps})");
     let after = g.files();
     back(&g.mgr());
     assert_eq!(
@@ -486,49 +501,67 @@ fn killed_at_every_step(
         Vec::<String>::new(),
         "{tag}: the uninterrupted round trip"
     );
-    let mut k = 1u32;
-    loop {
-        let g = game(tag);
-        let mut m = g.mgr();
-        let n = Rc::new(Cell::new(0u32));
-        let hit = Rc::new(Cell::new(false));
-        {
-            let (n, hit) = (n.clone(), hit.clone());
-            m.set_hook(Some(Box::new(move |_label: &str| {
-                n.set(n.get() + 1);
-                if n.get() == k {
-                    hit.set(true);
-                    return Err(Interrupt::Crash);
+    drop(g);
+    let (before, after) = (&before, &after);
+    let workers = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(1, 8));
+    let workers = u32::try_from(workers).unwrap_or(1);
+    std::thread::scope(|s| {
+        for w in 0..workers {
+            s.spawn(move || {
+                for k in (1..=steps).filter(|k| k % workers == w) {
+                    killed_at(tag, k, op, back, rewritten, before, after);
                 }
-                Ok(())
-            })));
+            });
         }
-        let r = op(&m);
-        if !hit.get() {
-            r.unwrap();
-            assert!(k > 3, "{tag}: too few steps ({k})");
-            break;
-        }
-        assert!(matches!(r, Err(ModError::Crashed)), "{tag} step {k}: {r:?}");
-        g.kill();
-        // the next command: finishes the interrupted operation (or finds none was begun), then runs again
-        g.mgr().resume().unwrap();
-        let _ = op(&g.mgr()).unwrap();
-        // the files the operation wrote have this run's write times: their bytes are compared
-        assert_eq!(
-            bytes_only(diff(&after, &g.files())),
-            Vec::<String>::new(),
-            "{tag}: killed at step {k}"
-        );
-        back(&g.mgr());
-        assert_eq!(
-            loose(diff(&before, &g.files()), rewritten),
-            Vec::<String>::new(),
-            "{tag}: killed at step {k}, back"
-        );
-        assert!(!g.0.join("opfor/mods/.lock").exists() && !g.0.join("opfor/ledger/.lock").exists());
-        k += 1;
+    });
+}
+
+/// [`killed_at_every_step`]'s run killed before write step `k`, on a fake game copy of its own.
+fn killed_at(
+    tag: &str,
+    k: u32,
+    op: &(dyn Fn(&Manager) -> Result<Vec<String>, ModError> + Sync),
+    back: &(dyn Fn(&Manager) + Sync),
+    rewritten: &[&str],
+    before: &Files,
+    after: &Files,
+) {
+    let g = game(&format!("{tag}-{k}"));
+    let mut m = g.mgr();
+    let n = Rc::new(Cell::new(0u32));
+    let hit = Rc::new(Cell::new(false));
+    {
+        let (n, hit) = (n.clone(), hit.clone());
+        m.set_hook(Some(Box::new(move |_label: &str| {
+            n.set(n.get() + 1);
+            if n.get() == k {
+                hit.set(true);
+                return Err(Interrupt::Crash);
+            }
+            Ok(())
+        })));
     }
+    let r = op(&m);
+    drop(m);
+    assert!(hit.get(), "{tag}: the counted run's step {k} not reached");
+    assert!(matches!(r, Err(ModError::Crashed)), "{tag} step {k}: {r:?}");
+    g.kill();
+    // the next command: finishes the interrupted operation (or finds none was begun), then runs again
+    g.mgr().resume().unwrap();
+    let _ = op(&g.mgr()).unwrap();
+    // the files the operation wrote have this run's write times: their bytes are compared
+    assert_eq!(
+        bytes_only(diff(after, &g.files())),
+        Vec::<String>::new(),
+        "{tag}: killed at step {k}"
+    );
+    back(&g.mgr());
+    assert_eq!(
+        loose(diff(before, &g.files()), rewritten),
+        Vec::<String>::new(),
+        "{tag}: killed at step {k}, back"
+    );
+    assert!(!g.0.join("opfor/mods/.lock").exists() && !g.0.join("opfor/ledger/.lock").exists());
 }
 
 #[test]

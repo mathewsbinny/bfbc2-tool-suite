@@ -5,15 +5,17 @@ The Battlefield: Bad Company 2 level adapter for causeway (round CW4; causeway's
 `causeway-build`.
 
 ```text
-bc2tools causeway scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--opfor <folder>]
+bc2tools causeway scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--root <folder>]
 bc2tools causeway bake <level> [--out <file.cwnav>] [--threads <n>] ...
 bc2tools causeway batch [--levels a,b] [--out-dir <folder>] [--bake] [--report <file.json>] [--expect <baseline.json>] ...
 bc2tools causeway measure <plan.json> [--root <folder>] [--bakes <folder>] [--out <results.json>] [--detail <routes.json>]
                            [--baseline <results.json>] [--tactical-out <file>] [--tactical-baseline <file>] [--about <text>]
 ```
 
-`--opfor` is Project OPFOR BFBC2's folder (default `OPFOR_ROOT`); the level must be prepared there
-(`work\levels\<lv>`, `bfbc2 navkit prepare`). Nothing is written to it. `--extent core` (the default) is round CW0's
+`--root` (old name `--opfor`) is the root the level was prepared from (default `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside
+the current folder); the level must be prepared (`bfbc2 prepare_level <lv>`: battlefield-opfor's levels go to
+`<data root>\work\prepared-levels\bfo\levels\<lv>`, a legacy root's to its `work\levels\<lv>`; round BFO-DATA1). Nothing
+is written to it. `--extent core` (the default) is round CW0's
 core box: the soldier spawns and objective areas plus `--margin` (250 m), inside NavKit's box; `full` is NavKit's box.
 `bake` writes the scene beside the `.cwnav`; today causeway-build writes the rasterised tile cache (CW1), the navmesh
 once causeway's CW2 stages exist, with no change here.
@@ -72,7 +74,7 @@ without causeway. So:
 - `bc2tools causeway ...` runs `bc2-causeway.exe` (beside `bc2tools.exe`, or `BC2_CAUSEWAY_EXE`) and says how to build
   it when it is missing.
 
-Build and test: `cargo build --release`, `cargo test --release` (with `OPFOR_ROOT` set the real-level tests compare
+Build and test: `cargo build --release`, `cargo test --release` (with `BFO_ROOT` set, battlefield-opfor's folder, the real-level tests compare
 MP_005, MP_002 and MP_006 against CW0's measurements; without it they pass with a note), `cargo clippy --all-targets
 -- -D warnings`, `cargo fmt --check`, all in this folder.
 

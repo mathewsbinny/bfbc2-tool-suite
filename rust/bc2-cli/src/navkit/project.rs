@@ -71,18 +71,33 @@ impl Project {
     /// `Project(root)`.
     pub fn new(given: Option<&str>) -> PyResult<Self> {
         let root = find_opfor(given)?;
-        let game = join2(&root, "game")?;
-        let work = join2(&root, "work")?;
-        if !pyos::isfile(&join2(&game, "BFBC2Game.exe")?) {
-            return Err(navkit_error(format!(
-                "no game copy in {game} (run OPFOR's setup_game.bat first)"
-            )));
+        // round BFO-DATA1: battlefield-opfor's engine\ and a game install read as the legacy game\; prepared levels go
+        // to the data root (bc2_gamefs::game::work_dir), never into battlefield-opfor or the game install
+        let game = bc2_navbuild::inputs::game_of(&root);
+        let work = bc2_navbuild::inputs::work_of(&root);
+        let exe = ["BFBC2Game.exe", "OPFOREngine.exe"]
+            .iter()
+            .any(|e| join2(&game, e).is_ok_and(|p| pyos::isfile(&p)));
+        if !exe {
+            let fix = if bc2_gamefs::game::is_bfo_layout(std::path::Path::new(&root)) {
+                "run opfor-cli setup-engine first"
+            } else {
+                "run OPFOR's setup_game.bat first"
+            };
+            return Err(navkit_error(format!("no game copy in {game} ({fix})")));
         }
         Ok(Self { root, game, work })
     }
 
     /// `level_dirs()`: {lower-case name: folder} of the game's levels, sorted by name.
     pub fn level_dirs(&self) -> PyResult<Vec<(String, String)>> {
+        let root = std::path::Path::new(&self.root);
+        if bc2_gamefs::game::is_bfo_layout(root) {
+            return Ok(bc2_gamefs::game::bfo_level_dirs(root)
+                .into_iter()
+                .map(|(lv, p)| (lv, p.to_string_lossy().into_owned()))
+                .collect());
+        }
         let base = join(&self.game, &["Dist", "win32", "levels"])?;
         let mut names = pyos::listdir(&base)?;
         names.sort();

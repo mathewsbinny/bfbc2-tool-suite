@@ -20,9 +20,9 @@ Status: **verified**
 string index out of range, a value cut short, a varint past 32 bits, a nesting past the limit or huge counts are
 errors (DBX-HDR-1 to DBX-ELEM-7), every truncation of a valid file is an error or a tree, and no input panics.
 
-[test: rust/bc2-formats/tests/robustness.rs::any_bytes_never_panic] [test: rust/bc2-formats/tests/robustness.rs::damaged_copies_never_panic]
-[test: rust/bc2-formats/tests/robustness.rs::every_truncation_of_a_file_is_an_error_or_a_tree] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::huge_counts_are_errors]
-[test: rust/bc2-formats/tests/dbxedit_robustness.rs::deep_nesting_is_refused]
+[test: xenolith:engines/frostbite-core/tests/robustness.rs::any_bytes_never_panic] [test: xenolith:engines/frostbite-core/tests/robustness.rs::damaged_copies_never_panic]
+[test: xenolith:engines/frostbite-core/tests/robustness.rs::every_truncation_of_a_file_is_an_error_or_a_tree] [test: xenolith:engines/frostbite-core/src/dbx/reader.rs::huge_counts_are_errors]
+[test: xenolith:engines/frostbite-core/tests/dbxedit_robustness.rs::deep_nesting_is_refused]
 
 ### XDBX-RD-2: The XML is the reference reader's
 
@@ -49,7 +49,7 @@ a tree it cannot write (an element kind or value it has no encoding for) is an e
 Python writer raised one.
 
 [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:268] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::round_trip_keeps_the_tree]
-[test: xenolith:engines/frostbite-core/src/dbx/writer.rs::refuses_unwritable_elements] [test: rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree]
+[test: xenolith:engines/frostbite-core/src/dbx/writer.rs::refuses_unwritable_elements] [test: xenolith:engines/frostbite-core/tests/robustness.rs::write_then_read_keeps_the_tree]
 [test: retired: core/tests/test_dbx_write_native.py::edge_trees] [test: retired: core/tests/test_dbx_write_native.py::random_trees]
 [doc: rust/BENCHMARKS_ARCHIVE_1.md:331-333]
 
@@ -75,7 +75,7 @@ edited XML changes only the edited values (DBX-IMP-1). Without a reference the d
 result is a valid file with the XML's tree. The precondition is the reference: the XML alone does not carry value
 kinds, number sizes or tiny floats (DBX-XML-4), so a tool that needs exact values reads the binary.
 
-[test: rust/bc2-formats/tests/dbxedit_robustness.rs::built_files_round_trip_and_import_back] [test: rust/bc2-formats/tests/dbxedit_robustness.rs::any_text_imports_or_fails]
+[test: xenolith:engines/frostbite-core/tests/dbxedit_robustness.rs::built_files_round_trip_and_import_back] [test: xenolith:engines/frostbite-core/tests/dbxedit_robustness.rs::any_text_imports_or_fails]
 [test: retired: core/tests/test_dbxedit.py::game] [test: retired: core/tests/test_dbxedit.py::quick]
 
 ## 4. DbxEdit's edit commands

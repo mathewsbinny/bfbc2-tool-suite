@@ -5,11 +5,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:1-45"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:1-45"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:72-77"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:72-77"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -68,11 +68,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:763-776"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:763-776"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_kitbags.py::test_cutout_and_textures_by_role"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_kitbags.py::test_cutout_and_textures_by_role"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -105,11 +105,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter"
+     "ref": "xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before"
+     "ref": "xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -151,7 +151,7 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts"
     },
     {
      "kind": "inferred",
@@ -168,11 +168,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:1-12"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:1-12"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:240-245"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:240-245"
     },
     {
      "kind": "code",
@@ -193,7 +193,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:14-23"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:14-23"
     },
     {
      "kind": "code",
@@ -227,11 +227,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_translate.py:32-40"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:32-40"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_terrain_patches.py::test_patch_template_inputs"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_patch_template_inputs"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -277,7 +277,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_install.py:1640-1644"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:1640-1644"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -311,7 +311,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_shaders.py:258-260"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:258-260"
     }
    ],
    "file": "spec/transforms/shaders.md",

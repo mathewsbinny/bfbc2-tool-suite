@@ -31,7 +31,7 @@ stay as DICE has them (OPFOR's Wake Island keeps BF1943's the same way).
 
 [test: retired: core/tests/test_spec_probes.py::terrain_partitions]
 [data: spec/probes/terrain.py, 2026-11-22: 30 terrain partitions: TerrainData 30, TerrainHeightfieldData 53, TerrainHeightfieldGridCellInfo 43, TerrainFullDecal 314 (MaskTextureType TmttStandard 194, TmttArea 69, TmttNone 51), TerrainGroupDecal 80, TerrainSplineDecal 416, TerrainQuadDecal 40; every decal material / spline reference in no bundle]
-[doc: opfor:src/tools/ww2/wake_install.py:390-398]
+[doc: opfor@5d0feba23202:src/tools/ww2/wake_install.py:390-398]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -233,7 +233,7 @@ donor layer's constants (tiling, colour) with the painted layer's textures: whet
 
 [data: spec/probes/terrain.py, 2026-11-22: patch shaders per terrain 7 - 109; layer counts 1: 48, 2: 194, 3: 344, 4: 424, 5: 328, 6: 152, 7: 24, 8: 1; tiled counts 0: 177, 1: 410, 2: 478, 3: 321, 4: 129]
 [inferred: RNDR-TERR-1 (the entry per cell) and SHDB-LVL-1 (a level draws through its own databases only)]
-[code: opfor:src/tools/ww2/wake_shaders.py:226-245]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:226-245]
 
 ### TEDIT-SH-2: A donor patch shader must match the tiled layers and the atlas layout
 
@@ -246,10 +246,10 @@ rule layers are matched as far as the donor has them; the donor's own level text
 normal maps, caustics) must all be replaced by the target's. Dx10 / Dx11 patch programs sample normal maps the Dx9
 ones do not, so the textures needed are collected from every database.
 
-[code: opfor:src/tools/ww2/wake_shaders.py:226-269]
-[code: opfor:src/tools/ww2/wake_shaders.py:408-410]
-[doc: opfor:src/tools/ww2/fidelity_checks.py:317]
-[test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_dx9_donor_textures_never_another_level]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:226-269]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:408-410]
+[doc: opfor@5d0feba23202:src/tools/ww2/fidelity_checks.py:317]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_dx9_donor_textures_never_another_level]
 
 ### TEDIT-SH-3: Rule-only patches need both patch layouts
 
@@ -260,9 +260,9 @@ coordinates (a second stream), or the grid point alone. DICE compiles the second
 whose layers are all rule layers (every BFBC2 level's rule-only patches have both). A new or translated rule-only
 patch shader must have programs for both layouts (OPFOR's `PATCH_LAYOUTS`; Dx9's are other GUIDs than Dx10 / 11's).
 
-[code: opfor:src/tools/ww2/wake_shaders.py:273-282]
-[code: opfor:src/tools/ww2/wake_shaders.py:290-293]
-[test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_patch_layouts_and_tiles]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:273-282]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:290-293]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_patch_layouts_and_tiles]
 
 ### TEDIT-MM-1: Painting a physics material writes the material map's cells
 

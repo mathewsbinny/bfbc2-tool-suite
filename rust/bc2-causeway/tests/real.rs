@@ -1,6 +1,7 @@
 //! Real levels (gated): `MP_005`, `MP_002` and `MP_006` as NavKit's prepare left them in Project OPFOR's `work\levels`,
-//! against round CW0's measurements (causeway docs/04-bfbc2-feasibility.md 4.1 - 4.3). Set `OPFOR_ROOT` to the
-//! Project OPFOR folder; without it, or without a prepared level, each test says so and passes.
+//! against round CW0's measurements (causeway docs/04-bfbc2-feasibility.md 4.1 - 4.3). Set `BFO_ROOT` (or the legacy
+//! `OPFOR_ROOT`) to the root the levels were prepared from (`bfbc2 prepare_level`); without it, or without a
+//! prepared level, each test says so and passes.
 //!
 //! CW0 counted a blueprint's parts by every `PartComponentData` in its partition; the adapter counts the object's
 //! own (its `Components`). The difference is exactly the dynamic physics props (oil drums, crates, chairs: a
@@ -21,7 +22,11 @@ use causeway_format::SceneView;
 use causeway_format::scene::{PieceKind, SeedKind};
 
 fn source(level: &str) -> Option<Source> {
-    let root = PathBuf::from(std::env::var("OPFOR_ROOT").ok().filter(|s| !s.is_empty())?);
+    // round BFO-DATA1: BFO_ROOT (battlefield-opfor, its levels prepared into the data root) or the legacy OPFOR_ROOT
+    let root = ["BFO_ROOT", "OPFOR_ROOT"]
+        .iter()
+        .find_map(|v| std::env::var(v).ok().filter(|s| !s.is_empty()))
+        .map(PathBuf::from)?;
     match Source::open(&root, level) {
         Ok(s) => Some(s),
         Err(e) => {

@@ -26,7 +26,7 @@ fn main() {
     let opfor = common::opfor();
     let lv = a[1].to_lowercase();
     let want = a[2].to_lowercase();
-    let files = if opfor.join("work").join("levels").join(&lv).is_dir() {
+    let files = if bc2_gamefs::game::work_dir(&opfor).join("levels").join(&lv).is_dir() {
         Files::new(&level_folders(&opfor, &lv))
     } else {
         Files::bundles(&package_stack(&opfor.join("game"), &lv).expect("a package level")).expect("bundles")

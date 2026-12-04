@@ -461,13 +461,16 @@ fn kill(g: &Path) {
     }
 }
 
+/// An installer command of the kill test, shared by its worker threads.
+type Run<'a> = &'a (dyn Fn(&mut Installer<'_>) -> Result<(), String> + Sync);
+
 #[test]
 fn a_kill_at_every_write_step_is_finished_by_the_next_run() {
     let _gate = crate::gate();
     let d = tmp("kill");
     let a = stage(&d, "MAPEDIT_A_CQ", true, b"description of A");
     let b = stage(&d, "MAPEDIT_B_CQ", true, b"description of B");
-    let ops: [(&str, &dyn Fn(&mut Installer<'_>) -> Result<(), String>); 3] = [
+    let ops: [(&str, Run<'_>); 3] = [
         ("apply A", &|i| i.apply(&s(&a))),
         ("apply B beside A", &|i| i.apply(&s(&b))),
         ("revert A", &|i| i.revert(&["MAPEDIT_A_CQ".to_owned()])),
@@ -485,32 +488,44 @@ fn a_kill_at_every_write_step_is_finished_by_the_next_run() {
         counts.push(inst.steps());
         want.push(files(&g0));
     }
-    let mut kills = 0;
-    for (i, (what, op)) in ops.iter().enumerate() {
+    // every (operation, step) run on a game copy of its own, side by side (round TEST-PRUNE1: one after another they
+    // took about 30 s)
+    let mut jobs = Vec::new();
+    for (i, (what, _)) in ops.iter().enumerate() {
         assert!(counts[i] >= 3, "{what}: {} write steps", counts[i]);
-        for k in 1..=counts[i] {
-            let run = d.join(format!("run-{i}-{k}"));
-            let g = game(&run);
-            let w = run.join("work");
-            let mut log = |_: &str| {};
-            for (_, before) in ops.iter().take(i) {
-                before(&mut installer(&g, &w, &mut log, None)).unwrap();
-            }
-            let r = op(&mut installer(&g, &w, &mut log, Some(CrashAt::Return(k))));
-            assert_eq!(r.err().as_deref(), Some(CRASHED), "{what}: step {k}");
-            kill(&g);
-            kills += 1;
-            // the same command again: finished, as if never interrupted
-            op(&mut installer(&g, &w, &mut log, None)).unwrap_or_else(|e| panic!("{what}: step {k}: {e}"));
-            assert_eq!(
-                no_blobs(files(&g)),
-                no_blobs(want[i].clone()),
-                "{what}: killed at step {k} of {}",
-                counts[i]
-            );
-            let _ = fs::remove_dir_all(&run);
-        }
+        jobs.extend((1..=counts[i]).map(|k| (i, k)));
     }
+    let kills = jobs.len();
+    let workers = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(1, 8));
+    let (ops, want, counts, dir, jobs) = (&ops, &want, &counts, &d, &jobs);
+    std::thread::scope(|sc| {
+        for wk in 0..workers {
+            sc.spawn(move || {
+                for &(i, k) in jobs.iter().skip(wk).step_by(workers) {
+                    let (what, op) = ops[i];
+                    let run = dir.join(format!("run-{i}-{k}"));
+                    let g = game(&run);
+                    let w = run.join("work");
+                    let mut log = |_: &str| {};
+                    for (_, before) in ops.iter().take(i) {
+                        before(&mut installer(&g, &w, &mut log, None)).unwrap();
+                    }
+                    let r = op(&mut installer(&g, &w, &mut log, Some(CrashAt::Return(k))));
+                    assert_eq!(r.err().as_deref(), Some(CRASHED), "{what}: step {k}");
+                    kill(&g);
+                    // the same command again: finished, as if never interrupted
+                    op(&mut installer(&g, &w, &mut log, None)).unwrap_or_else(|e| panic!("{what}: step {k}: {e}"));
+                    assert_eq!(
+                        no_blobs(files(&g)),
+                        no_blobs(want[i].clone()),
+                        "{what}: killed at step {k} of {}",
+                        counts[i]
+                    );
+                    let _ = fs::remove_dir_all(&run);
+                }
+            });
+        }
+    });
     assert!(kills >= 25, "{kills} kills");
     let _ = fs::remove_dir_all(&d);
 }

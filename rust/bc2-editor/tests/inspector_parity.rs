@@ -2,6 +2,15 @@
 //! `MP_009GR` and `ONS_MP_004`, the editor finds and loads the level itself (`levels::load_options`, `bc2_scene`) and
 //! its outliner lists the same entities, in the same order, with the same categories (the inspector's layers),
 //! teams and positions as the inspector listed them (recorded once by `record_inspector.py` into `tests/data`).
+//! On the same load, the property tree and link view (round GR1, before the inspector was retired; `inspect_parity.rs`
+//! until round TEST-PRUNE1 folded it in here, which read the same four levels again): for a sample of each level's
+//! objects (of every type the first, middle and last, every 50th static group member, the most referencing and most
+//! referenced), the editor's [`Inspection`](bc2_editor::inspect::Inspection) gives the same property tree as the
+//! inspector's Selection panel walked it (names, nesting, child counts, references and the objects they lead to,
+//! `dbx.value` texts), the same references (`Entity.refs`) and the same "referenced by" list (`Inspector.referrers`).
+//! Those answers are kept as digests (`tests/data/inspector_props_*.json.gz`, recorded by GR1's
+//! `record_inspector_props.py`): each list's length and the SHA-1 of its compact JSON (`json.dumps`, separators `,`
+//! and `:`, `ensure_ascii=False`), which the test makes the same way from the editor's answers.
 //! Then each level is drawn with a flag selected and the outline checked, as in the window.
 //!
 //! Skipped (with a note) when the game copy is not there or a level is not prepared; `BC2_EDITOR_SHOTS=<folder>`
@@ -16,28 +25,119 @@
     missing_docs
 )]
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 
 use bc2_editor::app::EditorApp;
 use bc2_editor::headless::Headless;
+use bc2_editor::inspect::{Inspection, Links, PropNode};
 use bc2_editor::levels;
 use bc2_editor::model::{self, Outliner};
-use bc2_scene::scene;
-use serde_json::Value;
+use bc2_scene::scene::{self, Scene};
+use serde_json::{Value, json};
 
 const LEVELS: [&str; 4] = ["sp_01", "mp_005", "mp_009gr", "ons_mp_004"];
 
-fn recorded(lv: &str) -> Value {
+/// A recording of `tests/data` (`<name>.json.gz`).
+fn recorded(name: &str) -> Value {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("tests")
         .join("data")
-        .join(format!("inspector_{lv}.json.gz"));
+        .join(format!("{name}.json.gz"));
     let mut s = String::new();
     flate2::read::GzDecoder::new(std::fs::File::open(&path).unwrap())
         .read_to_string(&mut s)
         .unwrap();
     serde_json::from_str(&s).unwrap()
+}
+
+/// The inspector's rows of a property tree: `[name, "c", count, children]`, `[name, "r", ref, target]`,
+/// `[name, "v", value]`.
+fn rows(nodes: &[PropNode], links: &Links) -> Value {
+    Value::Array(
+        nodes
+            .iter()
+            .map(|n| match (&n.children, &n.reference) {
+                (Some(c), _) => json!([n.name, "c", c.len(), rows(c, links)]),
+                (None, Some(r)) => json!([n.name, "r", r, links.resolve(r)]),
+                (None, None) => json!([n.name, "v", n.value]),
+            })
+            .collect(),
+    )
+}
+
+fn digest(v: &Value, count: usize) -> Value {
+    let text = serde_json::to_string(v).unwrap();
+    json!([count, sha1_smol::Sha1::from(text.as_bytes()).digest().to_string()])
+}
+
+fn fields(nodes: &[PropNode]) -> usize {
+    nodes.iter().map(|n| 1 + n.count()).sum()
+}
+
+/// Round GR1's check on a loaded level: the sampled objects' property trees, references and referrers as the Map
+/// Inspector showed them (`inspector_props_<lv>`).
+fn property_trees_and_links(lv: &str, s: &Scene) {
+    let want = recorded(&format!("inspector_props_{lv}"));
+    assert_eq!(want["level"].as_str().unwrap(), s.name, "{lv}");
+    assert_eq!(want["entities"].as_u64().unwrap(), s.entities.len() as u64, "{lv}");
+    let ins = Inspection::new(s, None, &BTreeSet::new());
+    let (mut n_fields, mut n_refs, mut n_referrers) = (0, 0, 0);
+    let sample = want["sample"].as_array().unwrap();
+    for row in sample {
+        let k = usize::try_from(row["index"].as_u64().unwrap()).unwrap();
+        let e = &s.entities[k];
+        assert_eq!(e.guid, row["guid"].as_str().unwrap(), "{lv}: guid of {k}");
+        assert_eq!(e.type_name, row["type"].as_str().unwrap(), "{lv}: type of {k}");
+        let tree = ins.tree(s, k).unwrap();
+        let got = rows(&tree, &ins.links);
+        assert_eq!(
+            digest(&got, fields(&tree)),
+            row["tree"],
+            "{lv}: property tree of {} ({}): {got}",
+            e.guid,
+            e.short_type
+        );
+        let refs: Vec<Value> = ins.links.refs(k).iter().map(|r| json!([r.path, r.reference])).collect();
+        assert_eq!(
+            digest(&Value::Array(refs.clone()), refs.len()),
+            row["refs"],
+            "{lv}: references of {}",
+            e.guid
+        );
+        let by: Vec<Value> = ins.links.referrers(k).iter().map(|(f, t)| json!([f, t])).collect();
+        assert_eq!(
+            digest(&Value::Array(by.clone()), by.len()),
+            row["referrers"],
+            "{lv}: referrers of {}",
+            e.guid
+        );
+        n_fields += fields(&tree);
+        n_refs += refs.len();
+        n_referrers += by.len();
+    }
+    println!(
+        "{lv}: {} objects' property trees ({n_fields} fields), references ({n_refs}) and referrers ({n_referrers}) as \
+         the Map Inspector showed them; {} event connections",
+        sample.len(),
+        ins.links.events.len()
+    );
+}
+
+/// Round BFO-DATA1: whether battlefield-opfor's stockmp module (its bots layer: `SoldierSpawnEntityData` and
+/// `AreaOrderEntityData` added to every multiplayer level) overlays the level's bundle - then the level is not DICE's
+/// as the inspector recorded it (`OPFOR_ROOT=<game install>` compares it).
+fn bots_layer(root: &std::path::Path, lv: &str) -> bool {
+    bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
+        .is_some_and(|p| p.starts_with(root.join("modules").join("stockmp")))
+}
+
+/// Whether the level resolves from battlefield-opfor's onslaught module (the console Onslaught port, OR13). The
+/// recorded `inspector_ons_mp_004` (7,100 entities) predates that build, which lists 6,575 in both battlefield-opfor
+/// and OPFOR's copy; until the inspector is re-recorded on the current port (task INSP-ONS1), it is not compared.
+fn onslaught_port(root: &std::path::Path, lv: &str) -> bool {
+    bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
+        .is_some_and(|p| p.starts_with(root.join("modules").join("onslaught")))
 }
 
 #[test]
@@ -49,6 +149,14 @@ fn outliner_lists_what_the_map_inspector_lists() {
     };
     let mut checked = 0;
     for lv in LEVELS {
+        if bots_layer(&root, lv) {
+            println!("skipped {lv}: battlefield-opfor's stockmp bots layer overlays it");
+            continue;
+        }
+        if onslaught_port(&root, lv) {
+            println!("skipped {lv}: the recording predates battlefield-opfor's Onslaught port (INSP-ONS1)");
+            continue;
+        }
         let found = match levels::load_options(&root, lv) {
             Ok(f) => f,
             Err(e) => {
@@ -58,7 +166,7 @@ fn outliner_lists_what_the_map_inspector_lists() {
         };
         let s = scene::load(&found.options).unwrap();
         let o = Outliner::new(&s);
-        let want = recorded(lv);
+        let want = recorded(&format!("inspector_{lv}"));
         assert_eq!(want["level"].as_str().unwrap(), s.name, "{lv}");
         let rows = want["entities"].as_array().unwrap();
         // every entity once, in the inspector's order
@@ -109,9 +217,10 @@ fn outliner_lists_what_the_map_inspector_lists() {
             rows.len(),
             o.groups.len()
         );
+        property_trees_and_links(lv, &s);
         checked += 1;
     }
-    println!("{checked} of {} levels compared", LEVELS.len());
+    println!("{checked} of {} levels compared with the Map Inspector", LEVELS.len());
 }
 
 #[test]

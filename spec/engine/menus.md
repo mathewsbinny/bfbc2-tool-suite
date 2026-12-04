@@ -135,7 +135,7 @@ patches re-point a list's one entry at another register constant rather than sha
 
 [test: retired: core/tests/test_spec_probes.py::menus]
 [data: spec/probes/menus.py, 2026-11-22: PushData lists of more than one item 0; register items 320,102; register constants used by other than exactly one PushData 0]
-[doc: opfor:src/menus/main_root.patch:14]
+[doc: bfo:crates/opfor-cli/menus/bfbc2/main_root.patch:14]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -344,7 +344,7 @@ first, a shape's bounds at +8), the matrix (+0x08: 6 floats, 0 = identity) and t
 movie's children start at instance +0x60, a sprite's at +0x58. main_nav's root `menuMC` is [[level +0x20] +0x60].
 OPFOR's pad reads this tree for its focus ring, every read guarded: the tree changes while the menus run.
 
-[code: opfor:src/dll/menutree.cpp:1-25] [code: opfor:src/dll/menutree.cpp:112-118]
+[code: opfor@5d0feba23202:src/dll/menutree.cpp:1-25] [code: opfor@5d0feba23202:src/dll/menutree.cpp:112-118]
 
 ### MENU-RT-6: The FSCommand callback answers ten commands itself and passes the rest to the screen
 
@@ -535,7 +535,7 @@ menu, MOD-MODE-1) and, offline, the stats screens' `playerStats`, `unlockGrid`, 
 `weaponProficiency$<id>` (MOD-PERS-1). An extern nothing answers reads as undefined (MENU-ED-3).
 
 [exe: BFBC2Game.exe build 795745: getters 0x76EC30, 0x777B30, 0x76E780, 0x95A1B0]
-[code: opfor:src/dll/stats_screens.cpp:604-606] [code: opfor:src/dll/gamemode.cpp:623-634]
+[code: opfor@5d0feba23202:src/dll/stats_screens.cpp:604-606] [code: opfor@5d0feba23202:src/dll/gamemode.cpp:623-634]
 [doc: retired: bfbc2-menu-tools/aptrefslib.py:11-14]
 
 ### MENU-EVT-4: Queued events are delivered once a frame, delayed ones deduplicated
@@ -656,8 +656,8 @@ compare (0x4304D0) take "onslaught" for "conquest", so hudlayer_mp_flagcapture s
 icon lookup and icon-set load (0xF88510, 0xF9C9E0) for diagnostics only (MOD-MODE-1, MOD-FIX-1, MOD-PERS-1 list the
 addresses).
 
-[code: opfor:src/dll/onslaught_hud.cpp:62-75] [code: opfor:src/dll/gamemode.cpp:369-377] [code: opfor:src/dll/levelfix.cpp:57-70]
-[code: opfor:src/dll/gamemode.cpp:462] [code: opfor:src/dll/gamemode.cpp:511]
+[code: opfor@5d0feba23202:src/dll/onslaught_hud.cpp:62-75] [code: opfor@5d0feba23202:src/dll/gamemode.cpp:369-377] [code: opfor@5d0feba23202:src/dll/levelfix.cpp:57-70]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:462] [code: opfor@5d0feba23202:src/dll/gamemode.cpp:511]
 
 ### MENU-HUD-5: What OPFOR's DLL changes in the menus at run time
 
@@ -669,8 +669,8 @@ MENU-EVT-3; takes the main-menu commands at the dispatcher 0x77BC10 (NET-SES-1);
 key events through 0xF82020 and the mouse through 0xF82050 on the Apt manager, aiming by the live tree (MENU-RT-5).
 The movie edits themselves are OPFOR's build (MENU-ED-6).
 
-[code: opfor:src/dll/gamemode.cpp:16-19] [code: opfor:src/dll/gamemode.cpp:52] [code: opfor:src/dll/input.cpp:638]
-[code: opfor:src/dll/input.cpp:679]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:16-19] [code: opfor@5d0feba23202:src/dll/gamemode.cpp:52] [code: opfor@5d0feba23202:src/dll/input.cpp:638]
+[code: opfor@5d0feba23202:src/dll/input.cpp:679]
 
 ## What a menu edit must keep
 
@@ -689,8 +689,8 @@ se.river.rome.backend.Engine (the mock branch of getWeaponUnlockGrid) in all sev
 main_root, the root, registers first (inferred from MENU-AS-8); patching every copy keeps the result independent of
 the order.
 
-[code: opfor:src/menus/main_root.patch:9-13] [code: opfor:src/menus/main_root.patch:24-30] [code: opfor:src/menus/wag.patch:7-13]
-[code: opfor:src/menus/main_nav.patch:88]
+[code: bfo:crates/opfor-cli/menus/bfbc2/main_root.patch:9-13] [code: bfo:crates/opfor-cli/menus/bfbc2/main_root.patch:24-30] [code: bfo:crates/opfor-cli/menus/bfbc2/wag.patch:7-13]
+[code: bfo:crates/opfor-cli/menus/bfbc2/main_nav.patch:88]
 
 ### MENU-ED-2: Written code uses only opcodes with a handler
 
@@ -749,7 +749,7 @@ one handler per name (MENU-EVT-2), so a graft must not register a name the layer
 send the name: coopRoundTime and coopOldBestRoundTime are not in the PC executable, OPFOR's DLL sends them
 (MENU-HUD-4).
 
-[code: retired: bfbc2-menu-tools/aptgraft.py:2912-2919] [code: opfor:src/dll/onslaught_hud.cpp:62-75]
+[code: retired: bfbc2-menu-tools/aptgraft.py:2912-2919] [code: opfor@5d0feba23202:src/dll/onslaught_hud.cpp:62-75]
 
 ### MENU-ED-6: OPFOR's menus are rebuilt from DICE's pristine bundle, patches first
 
@@ -761,7 +761,7 @@ Onslaught mode picture and, when enabled, the Pacific War menu install (aptgraft
 the step before. The byte-offset patches therefore always meet DICE's bytes; the later steps move only what they grow
 (APT-WR-2).
 
-[code: opfor:build_menus.bat:27-42] [code: opfor:build_menus.bat:49-50]
+[code: opfor@5d0feba23202:build_menus.bat:27-42] [code: opfor@5d0feba23202:build_menus.bat:49-50]
 
 ### MENU-ED-7: A menu patch is applied whole or not at all, every expected byte checked
 

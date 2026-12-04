@@ -372,8 +372,7 @@ pub fn placed_without(scene: &Scene, skip: &HashSet<usize>) -> (Vec<Placed>, Vec
 /// bundles in place, not from a prepared `work\levels` folder.
 #[must_use]
 pub fn is_package(opfor: &Path, lv: &str) -> bool {
-    !opfor
-        .join("work")
+    !bc2_gamefs::game::work_dir(opfor)
         .join("levels")
         .join(lv.to_lowercase())
         .join("dist")

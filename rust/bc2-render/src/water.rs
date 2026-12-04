@@ -60,10 +60,13 @@ pub fn load(
     values: &HashMap<&'static str, [f32; 4]>,
     cache: &mut TextureFiles,
 ) -> Result<Prepared, RenderError> {
-    let name = format!("Terrains/{terrain}/{terrain}.Water.res");
-    let data = files
-        .read(&name)
-        .ok_or_else(|| RenderError::Data(format!("{name}: not found")))?;
+    // `Terrains/<T>/<T>.Water.res` (multiplayer), else the campaign's `Terrains/<T>/Terrain.Water.res`
+    // (round BFO-DATA1)
+    let named = format!("Terrains/{terrain}/{terrain}.Water.res");
+    let (name, data) = [named.clone(), format!("Terrains/{terrain}/Terrain.Water.res")]
+        .into_iter()
+        .find_map(|n| files.read(&n).map(|d| (n, d)))
+        .ok_or_else(|| RenderError::Data(format!("{named}: not found")))?;
     let visual = water::parse_visual(&data).map_err(|e| RenderError::Data(format!("{name}: {e}")))?;
     let (stride, vbytes) = (u32_at(&data, 4), u32_at(&data, 8) as usize);
     let vertices = data

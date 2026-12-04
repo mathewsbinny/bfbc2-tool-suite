@@ -92,9 +92,15 @@ Evidence: [test: rust/bc2-formats/src/fbrb/header.rs::read_header_refuses] [code
   same name, or one that cites the rule with `// spec: ID`; a renamed document at its new path, its line numbers
   followed through the file's history).
 
-  Paths are relative to the suite's root. `opfor:` before a path is Project OPFOR BFBC2's checkout
-  (`opfor:src/dll/probes.cpp`); `bfo:` is the battlefield-opfor checkout (`BFBC2_BFO_ROOT`, else beside the suite),
-  whose `docs/` knowledge base holds the documents moved out of Project OPFOR BFBC2 in round KB0 and deleted there
+  Paths are relative to the suite's root. `opfor@<commit>:` before a path is a file of Project OPFOR BFBC2 as it
+  was at that commit (`opfor@5d0feba23202:src/dll/probes.cpp`), read from its repository with `git cat-file`
+  (`BFBC2_OPFOR_ROOT`, else `project-opfor-bfbc2` beside the suite); without that repository `bc2tools spec --check`
+  counts these citations and skips them, as it does `private:`. Project OPFOR BFBC2 is retiring, so its working tree
+  (the old `opfor:` form) is no longer cited: round BFO-DATA3 (2026-12-04) re-cited the hooks and menu patches
+  battlefield-opfor carries over unchanged (the same address, bytes and behaviour in its Rust host, the same patch
+  file) at `bfo:`, and pinned every other citation to OPFOR's commit 5d0feba23202, whose files the line numbers
+  were checked against; `bc2tools spec` refuses an unpinned `opfor:`. `bfo:` is the battlefield-opfor checkout
+  (`BFBC2_BFO_ROOT`, else beside the suite), whose `docs/` knowledge base holds the documents moved out of Project OPFOR BFBC2 in round KB0 and deleted there
   in round DOC1 (`bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md`; the table of what went where:
   `bfo:docs/research/opfor/MIGRATION.md`). `private:` is the private decompilation repository (`BFBC2_DECOMP_DB`,
   else `battlefield-decomp-work\bfbc2-decomp` beside or above the suite: as `bc2tools spec` finds it), which

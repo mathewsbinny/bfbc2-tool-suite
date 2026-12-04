@@ -254,7 +254,7 @@ Status: **verified**
 A text element shows its string; a scalar `false` (0), `true` (1) or its second byte as a number; a number list its
 values joined by `/` (an empty list shows nothing between the tags).
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbx/xml.rs:98-133] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:230-236] [test: rust/bc2-formats/tests/robustness.rs::xml_shows_the_values] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/xml.rs:98-133] [code: xenolith:engines/frostbite-core/src/dbx/number.rs:230-236] [test: xenolith:engines/frostbite-core/tests/robustness.rs::xml_shows_the_values] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts]
 
 ### DBX-XML-3: A 4-byte value prints as an integer or a float
 
@@ -279,7 +279,7 @@ duplicates. A tiny float (top byte 0: magnitudes below about 2.4e-38, denormals 
 `7.3e-40` reads back as `524288`; a 4-byte integer with an exponent pattern prints as a float. A tool that needs
 exact values reads the binary; DbxEdit's import recovers types from a reference file (DBX-IMP-1).
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:195-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts] [test: rust/bc2-formats/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml] [doc: docs/formats/dbx.md:126-137]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:195-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts] [test: xenolith:engines/frostbite-core/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml] [doc: docs/formats/dbx.md:126-137]
 
 ## 6. Writing
 
@@ -292,7 +292,7 @@ first uses it (tag, attribute names and values, text), each once; header word 12
 not DICE's string order (DBX-STR-3), so its bytes differ from a game file's, but `parse(write(f))` gives `f`'s tree
 back for any tree it accepts.
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:1-7] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:96-107] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:203-219] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::round_trip_keeps_the_tree] [test: rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree] [test: rust/bc2-formats/tests/writers.rs::writer_calls_agree] [test: retired: core/tests/test_dbx_write_native.py::edge_trees]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:1-7] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:96-107] [code: xenolith:engines/frostbite-core/src/dbx/writer.rs:203-219] [test: xenolith:engines/frostbite-core/src/dbx/writer.rs::round_trip_keeps_the_tree] [test: xenolith:engines/frostbite-core/tests/robustness.rs::write_then_read_keeps_the_tree] [test: xenolith:engines/frostbite-core/tests/writers.rs::writer_calls_agree] [test: retired: core/tests/test_dbx_write_native.py::edge_trees]
 
 ### DBX-WR-2: The byte-keeping writers
 

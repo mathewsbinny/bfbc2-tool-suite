@@ -510,7 +510,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/robustness.rs::xml_shows_the_values"
+     "ref": "xenolith:engines/frostbite-core/tests/robustness.rs::xml_shows_the_values"
     },
     {
      "kind": "test",
@@ -566,7 +566,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml"
+     "ref": "xenolith:engines/frostbite-core/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml"
     },
     {
      "kind": "doc",
@@ -598,11 +598,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/robustness.rs::write_then_read_keeps_the_tree"
+     "ref": "xenolith:engines/frostbite-core/tests/robustness.rs::write_then_read_keeps_the_tree"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/writers.rs::writer_calls_agree"
+     "ref": "xenolith:engines/frostbite-core/tests/writers.rs::writer_calls_agree"
     },
     {
      "kind": "retired-test",

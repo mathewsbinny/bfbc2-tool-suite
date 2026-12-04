@@ -860,7 +860,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic"
+     "ref": "xenolith:platform/x360-xenos-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic"
     },
     {
      "kind": "retired-test",
@@ -939,7 +939,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-shader/tests/robust.rs::random_microcode"
+     "ref": "xenolith:platform/x360-xenos-shader/tests/robust.rs::random_microcode"
     },
     {
      "kind": "retired-test",

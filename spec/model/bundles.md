@@ -27,7 +27,7 @@ blueprint `objects/x/y` has its collision in `objects/x/y_havok.res` (or `y_havo
 `terrains/<t>/<t>` its height field in `terrains/<t>/<t>.heightfield-000.res`; a model group partition
 `levels/<lv>/<Group>_HavokAsset.dbx` its packfile `..._HavokAsset.res`.
 
-[code: rust/bc2-editor/src/package.rs:586-588] [code: rust/bc2-levelwrite/src/export.rs:528-550]
+[code: rust/bc2-scene/src/levelprep.rs:613-617] [code: rust/bc2-levelwrite/src/export.rs:528-550]
 [test: rust/bc2-editor/src/package.rs::registry_and_paths]
 [data: Dist level bundles: 146 _HavokAsset.dbx entries, each with a HavokPhysicsData _HavokAsset.res of the same stem]
 
@@ -98,7 +98,7 @@ Status: **verified**
 The registry names a bundle `game:<path>` (under `game\Dist\win32\`) or `package:<path>` (under `game\Package\`),
 `<path>` with `/` separators and the `-00.fbrb` file name.
 
-[code: rust/bc2-editor/src/package.rs:118-126] [code: rust/bc2-levelwrite/src/export.rs:224-231]
+[code: rust/bc2-scene/src/levelprep.rs:147-156] [code: rust/bc2-levelwrite/src/export.rs:224-231]
 [test: rust/bc2-editor/src/package.rs::registry_and_paths]
 
 ### BNDL-LOC-3: Registered bundles may be absent
@@ -136,7 +136,7 @@ A marker hides the same name in every bundle after it in the level's stack (PREC
 nothing, even though a shared bundle has it. DICE uses this to take shared assets away from a level (mp_005's level
 bundle has 4,334 markers among 6,692 entries) and to let a level's own copy replace a common one.
 
-[code: rust/bc2-levelwrite/src/export.rs:254-273] [code: rust/bc2-editor/src/package.rs:448-470]
+[code: rust/bc2-levelwrite/src/export.rs:254-273] [code: rust/bc2-scene/src/levelprep.rs:486-496] [code: rust/bc2-scene/src/levelprep.rs:510-524]
 [test: rust/bc2-editor/tests/g3.rs::stand_in_package_levels]
 [doc: retired: bfbc2-fbrb-tool/README.md:33-35] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3720-3722]
 
@@ -147,7 +147,7 @@ Status: **implemented**
 Within one bundle, a name that is both a live entry and a marker is live. (No game bundle has a name twice; the rule
 matters for tools that pack such bundles.)
 
-[code: rust/bc2-editor/src/package.rs:468] [data: the game copy's 1,086 bundles: no name listed twice in one bundle]
+[code: rust/bc2-scene/src/levelprep.rs:496] [data: the game copy's 1,086 bundles: no name listed twice in one bundle]
 
 ### BNDL-DEL-4: A level made from another must re-provide what the base hides
 
@@ -170,7 +170,7 @@ A level's stack for a bundle kind is ordered; a name resolves to the entry of th
 lists it: its data when the entry is live, nothing when it is a marker. Later bundles are not consulted for that
 name.
 
-[code: rust/bc2-levelwrite/src/export.rs:254-273] [code: rust/bc2-editor/src/package.rs:6-12]
+[code: rust/bc2-levelwrite/src/export.rs:254-273] [code: rust/bc2-scene/src/levelprep.rs:6-12]
 [test: rust/bc2-editor/tests/g3.rs::stand_in_package_levels]
 [data: G3, all 45 Package levels: markers hid 1 name a later bundle had on 9 levels; each level's opened scene equal to a whole unpack in that order]
 
@@ -182,7 +182,7 @@ A level's stack for a kind is: its own bundle, the Package copy before the Dist 
 `package.mft` block in the block's order (the base level's bundles for a mode layout, then the common bundles, for
 example `nam_mp_002cq`, `nam_common`, `mp_common`). Duplicates are visited once.
 
-[code: rust/bc2-levelwrite/src/export.rs:277-297] [code: rust/bc2-editor/src/package.rs:106-114]
+[code: rust/bc2-levelwrite/src/export.rs:277-297] [code: rust/bc2-scene/src/levelprep.rs:100-121]
 [test: rust/bc2-editor/src/package.rs::registry_and_paths]
 [data: stock level blocks: own bundle as package: then game: in 99 of 222 three-target and 33 of 74 two-target blocks with an own target]
 

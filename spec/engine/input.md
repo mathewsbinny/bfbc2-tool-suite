@@ -295,8 +295,8 @@ them:
 The button prompts (`extern.platform` and the HUD's key names) follow the device in use (MOD-IN-1). A bot module
 skips the whole chain and writes the entry input state (BOT-CTL-4).
 
-[code: opfor:src/tools/controller/make_pad_bindings.py:1-16]
-[code: opfor:src/dll/input.cpp:211-252]
+[code: opfor@5d0feba23202:src/tools/controller/make_pad_bindings.py:1-16]
+[code: opfor@5d0feba23202:src/dll/input.cpp:211-252]
 [doc: bfo:docs/plans/opfor/CONTROLLER_PLAN.md:192-209]
 
 ## 6. Open questions

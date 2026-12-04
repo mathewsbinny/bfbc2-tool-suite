@@ -258,17 +258,19 @@ pub struct Source {
 }
 
 impl Source {
-    /// A prepared level of a Project OPFOR folder (`<opfor>\work`).
+    /// A prepared level of a root (its work folder, [`bc2_gamefs::game::work_dir`]: the data root's prepared levels for
+    /// battlefield-opfor and a game install, `<root>\work` of a legacy root; round BFO-DATA1).
     ///
     /// # Errors
     /// The level is not prepared (`objects.json` missing).
     pub fn open(opfor: &Path, level: &str) -> Result<Self> {
         let level = level.to_lowercase();
-        let work = opfor.join("work");
+        let work = bc2_gamefs::game::work_dir(opfor);
         let dir = work.join("levels").join(&level);
         if !dir.join("objects.json").is_file() {
             return Err(err(format!(
-                "{level}: not prepared (no work\\levels\\{level}\\objects.json)"
+                "{level}: not prepared (no {}) - run bfbc2 prepare_level {level}",
+                dir.join("objects.json").display()
             )));
         }
         let common = bc2_navbuild::inputs::common_dirs(&work.to_string_lossy(), &["sp_common", "mp_common"])
@@ -294,10 +296,10 @@ impl Source {
     }
 }
 
-/// The prepared levels of a Project OPFOR folder (`work\levels\*` with an `objects.json`), sorted.
+/// The prepared levels of a root (`<work>\levels\*` with an `objects.json`, [`bc2_gamefs::game::work_dir`]), sorted.
 #[must_use]
 pub fn prepared_levels(opfor: &Path) -> Vec<String> {
-    let mut out: Vec<String> = std::fs::read_dir(opfor.join("work").join("levels"))
+    let mut out: Vec<String> = std::fs::read_dir(bc2_gamefs::game::work_dir(opfor).join("levels"))
         .into_iter()
         .flatten()
         .filter_map(std::result::Result::ok)

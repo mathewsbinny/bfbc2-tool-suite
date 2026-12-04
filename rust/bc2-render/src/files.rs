@@ -357,9 +357,9 @@ pub fn package_stack(game: &Path, lv: &str) -> Option<Vec<PathBuf>> {
 /// `pkg`, `dist` and `terrain`, then `work\navkit\common`'s shared bundles.
 #[must_use]
 pub fn level_folders(opfor: &Path, lv: &str) -> Vec<PathBuf> {
-    let base = opfor.join("work").join("levels").join(lv.to_lowercase());
+    let base = bc2_gamefs::game::work_dir(opfor).join("levels").join(lv.to_lowercase());
     let mut out = vec![base.join("pkg"), base.join("dist"), base.join("terrain")];
-    if let Ok(rd) = fs::read_dir(opfor.join("work").join("navkit").join("common")) {
+    if let Ok(rd) = fs::read_dir(bc2_gamefs::game::work_dir(opfor).join("navkit").join("common")) {
         let mut common: Vec<PathBuf> = rd
             .filter_map(Result::ok)
             .map(|e| e.path())

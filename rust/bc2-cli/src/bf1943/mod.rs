@@ -75,8 +75,19 @@ fn catalogue_jobs<'a>(rows: impl Iterator<Item = (&'a str, &'a str, &'a str)>) -
 /// is this game copy's, else built and cached ([`cache::load`]; its lines on stderr, as the Python prints them).
 /// `None`: the build refused (the Python's reference would run).
 fn catalogue(py: &mut Py, jobs: &[Job], root: &str) -> Option<cache::Loaded> {
-    let exe = join(root, &["game", "BFBC2Game.exe"]);
-    let path = join(root, &["work", "tools_out", cache::FILE]);
+    // round BFO-DATA4: the root's game executable (battlefield-opfor's engine\OPFOREngine.exe); on battlefield-opfor
+    // the cache is beside its package.mft in cache\, as meshview's index (it has no work\tools_out)
+    let game = bc2_navbuild::inputs::game_of(root);
+    let exe = ["BFBC2Game.exe", "OPFOREngine.exe"]
+        .iter()
+        .map(|e| join(&game, &[*e]))
+        .find(|p| Path::new(p).is_file())
+        .unwrap_or_else(|| join(&game, &["BFBC2Game.exe"]));
+    let path = if bc2_gamefs::game::is_bfo_layout(Path::new(root)) {
+        join(root, &["cache", cache::FILE])
+    } else {
+        join(root, &["work", "tools_out", cache::FILE])
+    };
     cache::load(jobs, Some(&exe), root, Some(Path::new(&path)), &mut |_, line| {
         py.eprint(line);
     })

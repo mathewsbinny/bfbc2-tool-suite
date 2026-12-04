@@ -26,7 +26,9 @@
 //! - `d3d` (Windows): the Direct3D 11 device that draws a frame (and its post passes) and reads it back.
 //! - `d3d9` (Windows): the Direct3D 9Ex device that draws a frame of Dx9 programs and reads it back (round RQ-DX9).
 //!
-//! Nothing is written to the game copy; every file is read from OPFOR's `work` folder.
+//! Nothing is written to the game copy; every file is read from a level's prepared folders - the root's work folder
+//! ([`bc2_gamefs::game::work_dir`]: the data root's prepared levels for battlefield-opfor and a game install, round
+//! BFO-DATA1; `<root>\work` of a legacy root named by `OPFOR_ROOT`) - or from its bundles in place.
 
 #![allow(clippy::cast_precision_loss, reason = "pixel, texel and grid sizes, far below 2^23")]
 #![allow(

@@ -304,7 +304,7 @@ string `gameMod` is only a matchmaking attribute's name (ERA-MM-1); no exe code 
 
 [exe: BFBC2Game.exe 0x772DD0 - 0x77333C (0x772E62: 0x459530 with type 0x1BFD69C; 0x772EC2 - 0x772EE5: asset +0x18 kept; 0x773313 - 0x773332); 0x775CE9 - 0x775D10; 0x9563E5]
 [data: spec/probes/gamemodes.py, 2026-11-27: the `gameMod` string loaded 5 times, all as a matchmaking attribute key (0x77CA01, 0x77CAA4, 0x77D130, 0x77D1D5, the server's 0x84FD2A)]
-[code: opfor:src/dll/gamemode.cpp:485-505]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:485-505]
 
 ### ERA-MOD-3: Only 0 and 1 exist in the code
 
@@ -435,7 +435,7 @@ What stays shared and cannot be per mode: the persistence template and career (G
 category beyond the four (GMD-SW-3), the online "any" search list.
 
 [inferred: from GMD-DATA-1 - GMD-DATA-3, GMD-SW-1 - GMD-SW-4, GMD-CAT-1, GMD-PERS-1; OPFOR's two new modes followed it (ONS-MODE-2, LOAD-START-2)]
-[code: rust/bc2-install/src/onslaught/mode.rs:35-43] [code: opfor:src/tools/ww2/wake_install.py:2675-2676]
+[code: rust/bc2-install/src/onslaught/mode.rs:35-43] [code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:2675-2676]
 
 ### GMD-NEW-2: What a new ModeID needs in code
 
@@ -456,7 +456,7 @@ no loading text, no Rush or Squad HUD events. The choices:
 Scoring, tickets, spawns and the end of the round need no code: the server never reads the mode's name (GMD-READ-1).
 
 [inferred: from GMD-SW-1, GMD-SW-2, GMD-CAT-1 and OPFOR's levelfix hook]
-[code: opfor:src/dll/levelfix.cpp:57-84]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:57-84]
 
 ## 5. Authoring a new era
 
@@ -531,8 +531,8 @@ Superiority are new ModeIDs answered as `conquest`. Measured against this file, 
 - Onslaught and Air Superiority get Conquest's flag HUD but not its loading text's other branches, and their catalogue
   entries are their own (GMD-CAT-1): their `Description` keys must exist in the string table.
 
-[code: opfor:src/dll/gamemode.cpp:485-505] [code: opfor:src/dll/levelfix.cpp:57-84]
-[code: opfor:src/dll/gamemode_rules.h:235-243]
+[code: opfor@5d0feba23202:src/dll/gamemode.cpp:485-505] [code: opfor@5d0feba23202:src/dll/levelfix.cpp:57-84]
+[code: opfor@5d0feba23202:src/dll/gamemode_rules.h:235-243]
 
 ### ERA-OPF-2: battlefield-opfor's host, and its gaps
 

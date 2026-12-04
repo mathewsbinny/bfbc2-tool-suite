@@ -627,7 +627,7 @@ through `bc2_formats::terrain_codec` (round E5's codec: DICE's 30 main blocks an
 Round TG2: `Settings` also takes the rough relief (TGEN-GEN-6), the water's height (TGEN-VIS-2) and the ring
 (TGEN-RING-1); `Terrain::resources` adds the ring's `Heightfield-001` .. `-012`; `visual::build` makes the visual
 side from a donor's files (TGEN-VIS-1, -3, -4, TGEN-WATER-1, TGEN-OCC-1); the command line adds `--rough`,
-`--no-ring`, `--water-level` and `--donor <level> [--opfor <folder>]` (the visual side read from that DICE level of the
+`--no-ring`, `--water-level` and `--donor <level> [--root <folder>]` (`--opfor` still works; the visual side read from that DICE level of the
 game copy, the water at the donor's level unless given).
 
 [code: rust/bc2-terragen/src/lib.rs:118-139]

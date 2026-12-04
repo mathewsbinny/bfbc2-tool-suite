@@ -69,14 +69,32 @@ pub fn quiet_tool(args: &[String]) -> i32 {
     bc2_tools::fbrbtool::run(args, None).code
 }
 
-/// OPFOR's folders as `navkit.Project` names them (no check that a game copy is there: the caller's).
+/// Round BFO-DATA1: a root's game folder ([`bc2_gamefs::game::game_dir`]: `game\`, battlefield-opfor's `engine\`, or a
+/// game install itself).
+#[must_use]
+pub fn game_of(root: &str) -> String {
+    bc2_gamefs::game::game_dir(Path::new(root))
+        .to_string_lossy()
+        .into_owned()
+}
+
+/// Round BFO-DATA1: a root's work folder ([`bc2_gamefs::game::work_dir`]: `work\` of a legacy root, the data root's
+/// prepared levels for battlefield-opfor and a game install).
+#[must_use]
+pub fn work_of(root: &str) -> String {
+    bc2_gamefs::game::work_dir(Path::new(root))
+        .to_string_lossy()
+        .into_owned()
+}
+
+/// A root's folders as `navkit.Project` names them (no check that a game copy is there: the caller's).
 #[derive(Debug, Clone)]
 pub struct Root {
-    /// The OPFOR folder.
+    /// The root folder (battlefield-opfor, a game install, or a legacy `game\` + `work\` folder).
     pub root: String,
-    /// `<root>\game`.
+    /// Its game folder ([`game_of`]).
     pub game: String,
-    /// `<root>\work`.
+    /// Its work folder ([`work_of`]).
     pub work: String,
     /// The samples' folder when not `<work>\navsample` (the offline sampler's `<work>\navsample_offline`, or a
     /// stage's own samples: the export's path-data step).
@@ -88,8 +106,8 @@ impl Root {
     pub fn new(root: &str) -> Res<Self> {
         Ok(Self {
             root: root.to_owned(),
-            game: join2(root, "game")?,
-            work: join2(root, "work")?,
+            game: game_of(root),
+            work: work_of(root),
             samples_dir: None,
         })
     }
@@ -698,7 +716,7 @@ fn str_list_repr(items: &[String]) -> String {
 pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>, tool: ToolRun<'_>) -> Res<String> {
     let mut part = None;
     for b in ["pkg", "dist"] {
-        for f in os::glob(&join(root, &["work", "levels", lv, b, "levels", "*.dbx"])?)? {
+        for f in os::glob(&join(&work_of(root), &["levels", lv, b, "levels", "*.dbx"])?)? {
             if os::splitext(&os::basename(&f)?).0.to_lowercase() == lv && part.is_none() {
                 part = Some(f);
             }
@@ -710,12 +728,17 @@ pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>
     }
     .filter(|n| !n.is_empty())
     .unwrap_or_else(|| lv.to_owned());
-    let dest = join(root, &["work", "levels", lv, "terrain"])?;
+    let dest = join(&work_of(root), &["levels", lv, "terrain"])?;
     let mut bundle = None;
-    for top in [
-        join(root, &["game", "Dist", "win32", "levels"])?,
-        join(root, &["game", "Package", "levels"])?,
-    ] {
+    let mut tops = vec![
+        join(&game_of(root), &["Dist", "win32", "levels"])?,
+        join(&game_of(root), &["Package", "levels"])?,
+    ];
+    // battlefield-opfor: the modules' levels after the engine's (round BFO-DATA1)
+    for m in bc2_gamefs::game::bfo_module_dirs(Path::new(root)) {
+        tops.push(m.join("levels").to_string_lossy().into_owned());
+    }
+    for top in tops {
         for d in os::glob(&join2(&top, "*")?)? {
             if bundle.is_none() && os::basename(&d)?.to_lowercase() == lv && os::isfile(&join2(&d, "terrain-00.fbrb")?)
             {
@@ -736,7 +759,7 @@ pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>
                 && std::fs::read(&stamp).is_ok_and(|d| d.is_ascii() && os::strip(&String::from_utf8_lossy(&d)) == want)
         };
         if !current(&path) {
-            let lock = join(root, &["work", "levels", lv, ".terrain.lock"])?;
+            let lock = join(&work_of(root), &["levels", lv, ".terrain.lock"])?;
             os::makedirs(&os::dirname(&lock)?)?;
             let f = std::fs::OpenOptions::new()
                 .read(true)
@@ -791,7 +814,7 @@ pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>
 /// The level's terrain height field (`heightfield_of`'s unpack), or `None` (no terrain).
 pub fn level_terrain(root: &str, lv: &str, tool: ToolRun<'_>) -> Res<Option<bc2_formats::terrain::Heightfield>> {
     let name = heightfield_of(root, lv, &mut |_| Ok(()), tool)?;
-    let dest = join(root, &["work", "levels", lv, "terrain"])?;
+    let dest = join(&work_of(root), &["levels", lv, "terrain"])?;
     if !os::isdir(&dest) {
         return Ok(None);
     }
@@ -807,7 +830,7 @@ pub fn level_terrain(root: &str, lv: &str, tool: ToolRun<'_>) -> Res<Option<bc2_
 /// `level.water_of(root, lv)` as `navregress.level_water` takes it: (vertices, triangles), or `None` (no water).
 pub fn level_water(root: &str, lv: &str, tool: ToolRun<'_>) -> Res<Option<WaterMesh>> {
     let name = heightfield_of(root, lv, &mut |_| Ok(()), tool)?.to_lowercase();
-    let dest = join(root, &["work", "levels", lv, "terrain"])?;
+    let dest = join(&work_of(root), &["levels", lv, "terrain"])?;
     let mut mesh = None;
     if os::isdir(&dest) {
         for (root, _, files) in os::walk(&dest)? {

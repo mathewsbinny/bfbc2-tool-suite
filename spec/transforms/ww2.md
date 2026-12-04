@@ -117,9 +117,9 @@ hashes and the checks. It writes under `work\ww2` only and installs nothing. Sin
 declared order of a step graph: steps that touch none of each other's files run side by side, and every pair that
 does keeps this order (XDEP-STEP-8, XDEP-STEP-9); the first failing step stops the run from starting more.
 
-[code: opfor:src/tools/ww2/rebuild_all.py:128-156]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_rebuild_step_order] [test: opfor:src/tools/tests/test_ww2_build.py::test_every_install_root_has_a_producer]
-[test: opfor:src/tools/tests/test_ww2_build.py::test_from_selects_exactly] [test: opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_failed_fidelity_gate_stops_rebuild_before_hashes_and_qa]
+[code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_rebuild_step_order] [test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_every_install_root_has_a_producer]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_from_selects_exactly] [test: opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_failed_fidelity_gate_stops_rebuild_before_hashes_and_qa]
 
 ### XWW2-RB-2: The oracle: the rebuild is deterministic
 
@@ -130,7 +130,7 @@ the suite is accepted as "the same outputs" only when a full rebuild gives every
 the rebuild on the suite's Rust core gave 10,852 of 10,852 outputs identical to the oracle, also on the suite's round
 RT1 branch.
 
-[code: opfor:src/tools/ww2/rebuild_all.py:256-275]
+[code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:256-275]
 [data: rebuild_all on 2026-11-19 (main and the suite's RT1 branch): 10,852 of 10,852 outputs' sha1 identical to the recorded oracle]
 [doc: bfo:docs/plans/opfor/WW2_PORT_PLAN.md:446-451] [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1477-1481]
 
@@ -142,8 +142,8 @@ Status: **verified** · Variants: BF1943
 recorded run; a step whose rerun gives the same files does not rerun the steps after it; a step that read a file a
 later step rewrote sends the run back to that file's writer; a failed step leaves no record and runs again.
 
-[test: opfor:src/tools/tests/test_rebuild_changed.py::test_first_run_runs_all_then_nothing] [test: opfor:src/tools/tests/test_rebuild_changed.py::test_code_change_reruns_the_step_and_cuts_off_when_its_output_is_the_same]
-[test: opfor:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer] [test: opfor:src/tools/tests/test_rebuild_changed.py::test_a_failed_step_has_no_record_and_reruns]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_first_run_runs_all_then_nothing] [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_code_change_reruns_the_step_and_cuts_off_when_its_output_is_the_same]
+[test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer] [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_failed_step_has_no_record_and_reruns]
 
 ### XWW2-RB-4: The fidelity gate rejects lost source content
 
@@ -153,8 +153,8 @@ The last step reads the producers' outputs and fails the rebuild (before hashes 
 lost: a flag's rig or animations, source anti-aircraft effects or recoil, water resources or bindings, overlay
 states, or opaque programs where the source draws water or bunkers blended. It does not read the install staging.
 
-[test: opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_runs_last_after_all_its_producers] [test: opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_missing_flag_skeleton_without_reading_staging]
-[test: opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_opaque_wave_and_bunker_programs]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_runs_last_after_all_its_producers] [test: opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_missing_flag_skeleton_without_reading_staging]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_opaque_wave_and_bunker_programs]
 
 ### XWW2-MOD-1: The weapon tools' NumPy products are the reference machine's OpenBLAS kernels, written out
 
@@ -322,7 +322,7 @@ without a BF1943 version, keep the template's.
 
 [code: rust/bc2-convert/src/soundport.rs:93-108] [code: rust/bc2-convert/src/soundport.rs:139-158]
 [test: rust/bc2-convert/src/soundport.rs::skip_duplicates_decides_the_frame_count]
-[test: opfor:src/tools/tests/test_ww2_sound_fills.py::test_fills_rederived_from_dices_conversions]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_sound_fills.py::test_fills_rederived_from_dices_conversions]
 
 ### XWW2-SND-2: A wave whose audio the port puts in memory is not streaming
 
@@ -349,9 +349,9 @@ Status: **verified** · Variants: BF1943
 verification after the apply fails on the same; a revert refuses before changing anything; a shared patch that
 raises changes nothing. Since round OR1 the game-copy side is the suite's installer (`bfbc2 install`, XINST-WW2-1).
 
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_apply_order_records_and_verify_failure] [test: opfor:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write] [test: opfor:src/tools/tests/test_ww2_installer.py::test_revert_refuses_before_changing_anything]
-[test: opfor:src/tools/tests/test_ww2_levels.py::test_a_failing_shared_patch_runs_no_installer]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_apply_order_records_and_verify_failure] [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write] [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_revert_refuses_before_changing_anything]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_levels.py::test_a_failing_shared_patch_runs_no_installer]
 
 ## Open questions
 

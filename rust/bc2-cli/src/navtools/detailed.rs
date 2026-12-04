@@ -41,7 +41,8 @@ Scored against DICE's choice on the 14 levels that have both (2026-10-21): it fi
 sectors (93 %; the flag alone 84 %) and adds 243 of about 2,500 that DICE builds at 0.8 m. The misses have neither a
 flagged object nor stacked floors and stay at 0.8 m; the additions cost sampling and build time, not quality.
 
-Usage: detailed.py <level> [--samples <0.8 m samples.bin>] [--offsets X,Z] [--score]   (--score: against DICE's file)""""#;
+Usage: detailed.py <level> [--samples <0.8 m samples.bin>] [--offsets X,Z] [--score] [--root <folder>]
+       (--score: against DICE's file; --root: battlefield-opfor, a game install or a legacy folder)""""#;
 
 /// `flagged_sectors(level_dir, common, xoff, zoff)` (round NK6: `bc2_navbuild::inputs`, the level driver's).
 fn flagged_sectors(level_dir: &str, common: &[String], xoff: i64, zoff: i64) -> PyResult<BTreeSet<(i64, i64)>> {
@@ -62,6 +63,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let rest = &args[1..];
     let mut offsets: Option<&str> = None;
     let mut samples: Option<&str> = None;
+    let mut given: Option<&str> = None;
     for w in rest.windows(2) {
         if w[0] == "--offsets" {
             offsets = Some(&w[1]);
@@ -69,14 +71,15 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         if w[0] == "--samples" {
             samples = Some(&w[1]);
         }
+        if w[0] == "--root" {
+            given = Some(&w[1]);
+        }
     }
-    // opfor_root(): OPFOR_ROOT as it is, else paths.find_opfor (GameCopyNotFound uncaught)
-    let root = match std::env::var("OPFOR_ROOT").ok().filter(|v| !v.is_empty()) {
-        Some(r) => r,
-        None => match find_opfor_text(None, true)? {
-            Ok(r) => r,
-            Err(m) => return Err(PyErr::new("bfbc2core.paths.GameCopyNotFound", m).into()),
-        },
+    // round BFO-DATA4: --root, else the root the tools find (BFO_ROOT, OPFOR_ROOT, battlefield-opfor beside the
+    // suite; GameCopyNotFound uncaught)
+    let root = match find_opfor_text(given.filter(|g| !g.is_empty()), true)? {
+        Ok(r) => r,
+        Err(m) => return Err(PyErr::new("bfbc2core.paths.GameCopyNotFound", m).into()),
     };
     let Some(off) = offsets else {
         return Err(PyErr::new("KeyError", str_repr("--offsets")).into());
@@ -102,9 +105,9 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     }
     let lv = lv.to_ascii_lowercase();
     let (xoff, zoff) = (nums[0], nums[1]);
-    let l = join(&root, &["work", "levels", &lv])?;
-    let common =
-        inputs::common_dirs(&join(&root, &["work"])?, &["mp_common", "sp_common"]).map_err(crate::navshared::fail)?;
+    let work = inputs::work_of(&root);
+    let l = join(&work, &["levels", &lv])?;
+    let common = inputs::common_dirs(&work, &["mp_common", "sp_common"]).map_err(crate::navshared::fail)?;
     let flag = flagged_sectors(&l, &common, xoff, zoff)?;
     let stacked: BTreeSet<(i64, i64)> = match samples {
         // `if samples_path`: an empty argument is no samples

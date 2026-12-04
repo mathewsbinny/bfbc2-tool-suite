@@ -20,7 +20,7 @@ pub const ONSLAUGHT: [&str; 2] = ["ons_mp_002", "ons_mp_004"];
 pub fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
     let want = format!("{lv}.xml");
     for sub in ["dist", "pkg"] {
-        let d = pyos::join(root, &["work", "levels", lv, sub, "levels"])?;
+        let d = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, sub, "levels"])?;
         let Ok(names) = pyos::listdir(&d) else {
             continue;
         };
@@ -36,7 +36,7 @@ pub fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
 /// `navparity.terrain_bounds(root, lv)`: (minX, minZ, maxX, maxZ) of the level's height field, or None; `Err`: a
 /// height field that does not read (the Python raises).
 pub fn terrain_bounds(root: &str, lv: &str) -> PyResult<Option<[f64; 4]>> {
-    let d = pyos::join(root, &["work", "levels", lv, "terrain"])?;
+    let d = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, "terrain"])?;
     for (r, _dirs, files) in pyos::walk(&d)? {
         for f in files {
             if f.to_lowercase().ends_with(".heightfield-000.res") {
@@ -57,17 +57,8 @@ pub fn terrain_bounds(root: &str, lv: &str) -> PyResult<Option<[f64; 4]>> {
 /// `navparity.pathdata_of(root, lv)`: the infantry path data installed in the game copy.
 pub fn pathdata_of(root: &str, lv: &str) -> PyResult<String> {
     pyos::join(
-        root,
-        &[
-            "game",
-            "Output",
-            "win32",
-            "ai",
-            "levels",
-            lv,
-            "infantry",
-            "pathdata.hpd",
-        ],
+        &bc2_navbuild::inputs::game_of(root),
+        &["Output", "win32", "ai", "levels", lv, "infantry", "pathdata.hpd"],
     )
 }
 
@@ -85,7 +76,7 @@ pub fn row(root: &str, lv: &str, candidate: &str) -> PyResult<Vec<(String, NValu
     let clip = terrain_bounds(root, lv)?;
     let samples = [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")]
         .iter()
-        .map(|n| pyos::join(root, &["work", "navsample", n]))
+        .map(|n| pyos::join(&bc2_navbuild::inputs::work_of(root), &["navsample", n]))
         .collect::<PyResult<Vec<String>>>()?
         .into_iter()
         .find(|p| pyos::isfile(p));

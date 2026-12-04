@@ -201,11 +201,27 @@ pub fn prepare(
     let l = pr.level_work(lv)?;
     let ldir = pr.level_dir(lv)?;
     pr.unpack(py, &join2(&ldir, "level-00.fbrb")?, &join2(&l, "dist")?, log)?;
-    let pkg = join(
+    let mut pkg = join(
         &pr.game,
         &["Package", "levels", &pyos::basename(&ldir)?, "level-00.fbrb"],
     )?;
-    if pyos::isfile(&pkg) {
+    // round BFO-DATA1: on battlefield-opfor the level's Package overlay is where its bundle registry resolves it (a
+    // module's `levels\<lv>`, e.g. the stock-MP bots layer, before `engine\Package`)
+    let root = std::path::Path::new(&pr.root);
+    if bc2_gamefs::game::is_bfo_layout(root)
+        && let Some(p) = bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
+        && p.is_file()
+    {
+        pkg = p.to_string_lossy().into_owned();
+    }
+    // round BFO-DATA4: a module level whose one bundle is both (BFBC1's, BF1943's, Vietnam's without a bots layer)
+    // has no Package overlay: not unpacked twice
+    let dist_bundle = join2(&ldir, "level-00.fbrb")?;
+    let same = |a: &str, b: &str| match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
+        (Ok(x), Ok(y)) => x == y,
+        _ => false,
+    };
+    if pyos::isfile(&pkg) && !same(&pkg, &dist_bundle) {
         pr.unpack(py, &pkg, &join2(&l, "pkg")?, log)?;
     } else {
         pyos::makedirs(&join2(&l, "pkg")?)?;

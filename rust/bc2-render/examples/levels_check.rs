@@ -60,7 +60,7 @@ fn main() {
     let opfor = common::opfor();
     let mut levels: Vec<String> = a[2..].to_vec();
     if levels.is_empty() {
-        let mut v: Vec<String> = std::fs::read_dir(opfor.join("work").join("levels"))
+        let mut v: Vec<String> = std::fs::read_dir(bc2_gamefs::game::work_dir(&opfor).join("levels"))
             .unwrap()
             .flatten()
             .filter(|e| e.path().join("dist").is_dir())

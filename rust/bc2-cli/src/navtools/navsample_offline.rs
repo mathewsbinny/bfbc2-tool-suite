@@ -12,10 +12,10 @@ const USAGE: &str = "\
 navsample_offline: offline physics sampling over bc2_navbuild::sampler
 Usage:
   bfbc2 navsample_offline compare <a.bin> <b.bin>
-  bfbc2 navsample_offline sample <level> [--pitch 0.8|0.2] [--opfor <folder>] [--out <folder>]
-  bfbc2 navsample_offline like <level> <in-game.bin>... [--opfor <folder>]
-  bfbc2 navsample_offline validate <level> <in-game.bin>... [--opfor <folder>]
-  bfbc2 navsample_offline stage <stage-folder> --level <name> --base <base> [--opfor <folder>]";
+  bfbc2 navsample_offline sample <level> [--pitch 0.8|0.2] [--root <folder>] [--out <folder>]
+  bfbc2 navsample_offline like <level> <in-game.bin>... [--root <folder>]
+  bfbc2 navsample_offline validate <level> <in-game.bin>... [--root <folder>]
+  bfbc2 navsample_offline stage <stage-folder> --level <name> --base <base> [--root <folder>]";
 
 fn opt<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
     args.windows(2).find(|w| w[0] == flag).map(|w| w[1].as_str())
@@ -39,7 +39,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             Ok(0)
         }
         "sample" | "like" | "validate" | "stage" => {
-            let root = find_opfor(opt(args, "--opfor"), "RuntimeError")?;
+            let root = find_opfor(opt(args, "--root"), "RuntimeError")?;
             let pr = Project::new(Some(&root))?;
             let o = Opts {
                 pitch: opt(args, "--pitch"),

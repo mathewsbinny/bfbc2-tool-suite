@@ -13,6 +13,9 @@ bc2-formats.workspace = true
 bc2-gamefs.workspace = true
 thiserror.workspace = true
 rayon.workspace = true
+# round BFO-DATA1: the prepared Package level's record (`editor-level.json`, levelprep)
+serde.workspace = true
+serde_json.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true

@@ -9,8 +9,6 @@
 //!   project's settings, then the project opened again.
 //! - `top_bar_fits` (always): a project with a long name at 1500 px: its name and badge end before the buttons.
 //! - `real_counts` (`BC2_EDITOR_G4_REAL=1`): multiplayer / campaign per set on OPFOR's game copy, read only.
-//! - `screenshots` (`BC2_EDITOR_G4_SHOTS=<folder>`): the start screen, each path's pages and the form, dark and light,
-//!   1600 and 1280 px wide, on the real game copy.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -32,7 +30,6 @@ use bc2_editor::catalog::LevelKind;
 use bc2_editor::headless::Headless;
 use bc2_editor::heightmap;
 use bc2_editor::levels::{self, ContentSet};
-use bc2_editor::theme::ThemeId;
 use bc2_formats::dbx::{self, DbxFile, Element};
 use bc2_formats::fbrb;
 use bc2_levelwrite::{BaseKind, MapProject, Profile};
@@ -545,66 +542,4 @@ fn real_counts() {
         "g4 real all: {} multiplayer, {} campaign, {} unknown",
         total[0], total[1], total[2]
     );
-}
-
-#[test]
-fn screenshots() {
-    let _gate = crate::gate();
-    let Some(out) = std::env::var_os("BC2_EDITOR_G4_SHOTS").map(PathBuf::from) else {
-        println!("skipped: set BC2_EDITOR_G4_SHOTS=<folder> for the screenshots");
-        return;
-    };
-    let Ok(root) = levels::find_opfor(None) else {
-        println!("skipped: no Project OPFOR BFBC2");
-        return;
-    };
-    std::fs::create_dir_all(&out).unwrap();
-    let work = temp("shots");
-    let good = work.join("terrain.png");
-    heightmap::write_png16(&good, 2049, &|x, y| ((x * 13 + y * 7) % 60_000) as u16).unwrap();
-    let projects = work.join("projects");
-    for (w, hgt) in [(1600u32, 950u32), (1280, 800)] {
-        for theme in [ThemeId::Dark, ThemeId::Light] {
-            let Some(mut h) = headless([w, hgt]) else { return };
-            let mut app = app_on(&root, None);
-            app.theme = theme;
-            let t = if theme == ThemeId::Dark { "dark" } else { "light" };
-            let shot = |h: &mut Headless, app: &mut EditorApp, name: &str| {
-                h.settle(app, 4);
-                h.save(&out.join(format!("g4_{name}_{w}_{t}.png"))).unwrap();
-            };
-            shot(&mut h, &mut app, "1_start");
-            app.go(StartPage::OpenProject);
-            shot(&mut h, &mut app, "2_open_project");
-            app.go(StartPage::EditModes);
-            shot(&mut h, &mut app, "3_edit_modes");
-            app.choose_mode(Some(ContentSet::Ww2));
-            shot(&mut h, &mut app, "4_edit_ww2_maps");
-            app.choose_mode(Some(ContentSet::Bfbc2));
-            shot(&mut h, &mut app, "5_edit_bfbc2_maps");
-            app.start_new_project("mp_005");
-            shot(&mut h, &mut app, "6_edit_new_project");
-            app.go(StartPage::CreateChoice);
-            shot(&mut h, &mut app, "7_create_choice");
-            app.go(StartPage::CreateFromExisting);
-            shot(&mut h, &mut app, "8_create_from_existing");
-            app.start_new_project("sp_01");
-            shot(&mut h, &mut app, "9_create_campaign_base");
-            app.go(StartPage::CreateFromHeightmap);
-            app.heightmap.name = "Atoll".into();
-            app.heightmap.path = good.display().to_string();
-            app.heightmap.settings.water_level_m = 4.0;
-            app.set_new_project("", &projects.join(format!("{w}_{t}")));
-            shot(&mut h, &mut app, "10_heightmap_form");
-            app.heightmap.raw = true;
-            app.heightmap.raw_side = 1024;
-            shot(&mut h, &mut app, "11_heightmap_form_error");
-            app.heightmap.raw = false;
-            h.settle(&mut app, 2);
-            app.create_from_heightmap();
-            assert_eq!(app.error(), None);
-            shot(&mut h, &mut app, "12_heightmap_project");
-        }
-    }
-    let _ = std::fs::remove_dir_all(&work);
 }

@@ -25,8 +25,8 @@ send (`KEEP_DONOR`: rotors, propellers, glass keep the donor BFBC2 material); en
 screen-position input ...), which keep their programs and are reported; hand-held weapons and soldiers (queued:
 "translate weapons and soldiers").
 
-[code: opfor:src/tools/ww2/wake_translate.py:1-45]
-[code: opfor:src/tools/ww2/wake_translate.py:72-77]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:1-45]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:72-77]
 
 ### XSH-SCOPE-2: The translation runs in the suite's Rust core
 
@@ -73,8 +73,8 @@ its kept pixels are above 0.5). Without it palm fronds and their shadow cards dr
 keeps BF1943's render state and takes the template's alpha test only where the template has that same state; an entry
 whose BF1943 state OPFOR takes (wake_material_states) keeps BF1943's own reference.
 
-[code: opfor:src/tools/ww2/wake_translate.py:763-776]
-[test: opfor:src/tools/tests/test_ww2_kitbags.py::test_cutout_and_textures_by_role]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:763-776]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_kitbags.py::test_cutout_and_textures_by_role]
 
 ### XSH-CF-1: Overlapping forward jumps: a guard on every block
 
@@ -109,8 +109,8 @@ vertex shader, and a translation with a jump's target moved by one block differs
 [data: 20 of 8,320 distinct Xbox programs take the forward emitter (all vertex shaders, one if / else shape); their 20 translations exact against xenos_exec on 512 vertices, both sides of each if / else run]
 [test: retired: bfbc2-shader-tools/tests/test_xdiff.py::forward_jumps]
 [test: retired: bfbc2-shader-tools/tests/test_xdiff.py::forward_programs]
-[test: rust/bc2-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter]
-[test: rust/bc2-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before]
+[test: xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter]
+[test: xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before]
 
 ## 3. Around the code
 
@@ -146,7 +146,7 @@ Baked as the Xbox block's placeholders (0) every strip vertex lay at the decal o
 origin.
 
 [code: retired: bfbc2-shader-tools/pcbuild.py:36-55]
-[test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts]
 
 Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
 
@@ -162,8 +162,8 @@ permutation's mesh-kind byte BF1943's: 0 rigid, 1 vehicle (engine bone matrices)
 composite. BFBC2's kind 9 uses `boneMatrices` only as a per-part visibility flag where BF1943's uses real part
 matrices; BFBC2's composite vertices hold the composite part number (not a palette slot).
 
-[code: opfor:src/tools/ww2/wake_translate.py:1-12]
-[code: opfor:src/tools/ww2/wake_translate.py:240-245]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:1-12]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:240-245]
 [code: rust/bc2-convert/src/shadertranslate.rs:1043-1054]
 [data: OPFOR's Wake Island carrier, 2026-11-07: the deck drew blotchy until the key's layout GUID was the part's; verified in game after]
 
@@ -179,7 +179,7 @@ plane (49 records over 20 objects re-picked). With no program matching by offset
 coordinate sets than any of the material's programs) one is wired by role: its k-th fetch of a format takes the
 layout's k-th element of that format.
 
-[code: opfor:src/tools/ww2/wake_translate.py:14-23]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:14-23]
 [code: rust/bc2-convert/src/shadertranslate.rs:896-913]
 [code: rust/bc2-convert/src/shadertranslate.rs:457-474]
 
@@ -203,8 +203,8 @@ BF1943's patch entries are compiled for its one patch layout; the translation ma
 BFBC2's (grid with the mask-atlas stream, and grid alone where the donor, a rule-only patch, has it: TEDIT-SH-3), with
 the template's vertex inputs, BF1943's own textures and sampler states on BF1943's samplers, and BF1943's render state.
 
-[code: opfor:src/tools/ww2/wake_translate.py:32-40]
-[test: opfor:src/tools/tests/test_ww2_terrain_patches.py::test_patch_template_inputs]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:32-40]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_patch_template_inputs]
 
 ## 4. Moving entries between databases
 
@@ -238,7 +238,7 @@ for Dx10 / 11, and skips entries whose translated programs already cover their s
 needs a material whose donor has a program for the depth layout, else the fix re-clones from any covering entry (a
 kind 4 soldier entry once made the Type 38 invisible).
 
-[code: opfor:src/tools/ww2/wake_install.py:1640-1644]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:1640-1644]
 
 ## 5. Dx9, Dx10 and Dx11
 
@@ -263,7 +263,7 @@ Dx10 / Dx11 programs sample textures the Dx9 ones of the same entry do not (the 
 install collects the textures every Dx database names, not Dx9's alone.
 
 [data: OPFOR's Wake Island conversion, 2026-11-07: Dx10 / 11 patch programs sample normal maps the Dx9 programs lack]
-[code: opfor:src/tools/ww2/wake_shaders.py:258-260]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:258-260]
 
 ## Open questions
 

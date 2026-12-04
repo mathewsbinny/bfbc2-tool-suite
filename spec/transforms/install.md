@@ -85,12 +85,12 @@ reverting it while a later layer sits on it, is refused in words naming the stag
 (`console_port.py --from N` reverts N..14 first). A file changed outside the ledger since its top owner wrote it is
 refused before anything is written.
 
-[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240] [code: opfor:src/tools/onslaught/console_common.py:191-300]
-[test: opfor:src/tools/opforcore/tests/test_stages.py::test_derived_stages_revert_in_order_only]
-[test: opfor:src/tools/opforcore/tests/test_stages.py::test_ds1_sequence_keeps_dices_file]
-[test: opfor:src/tools/opforcore/tests/test_stages.py::test_every_order_of_two_independent_tools]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_an_earlier_tools_revert_never_goes_under_a_later_stage]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_loading_startup_layers_per_level_revert_in_order]
+[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor@5d0feba23202:src/tools/opforcore/stages.py:200-240] [code: opfor@5d0feba23202:src/tools/onslaught/console_common.py:191-300]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_stages.py::test_derived_stages_revert_in_order_only]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_stages.py::test_ds1_sequence_keeps_dices_file]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_stages.py::test_every_order_of_two_independent_tools]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_an_earlier_tools_revert_never_goes_under_a_later_stage]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_loading_startup_layers_per_level_revert_in_order]
 
 ### XINST-OPF-2: No interruption leaves a broken file, and the next run resumes
 
@@ -101,9 +101,9 @@ journal; a killed process leaves the lock and the journal, and the next run of a
 before it starts. After each, every file is the start or the expected stage, never truncated. No OPFOR tool writes a
 game file in place (a lint test).
 
-[test: opfor:src/tools/opforcore/tests/test_stages.py::test_kill_at_every_write_step_is_resumed]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_a_stage_revert_killed_at_every_write_leaves_the_bundle_whole]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_no_tool_writes_the_game_copy_outside_the_ledger]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_stages.py::test_kill_at_every_write_step_is_resumed]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_a_stage_revert_killed_at_every_write_leaves_the_bundle_whole]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_no_tool_writes_the_game_copy_outside_the_ledger]
 
 ### XINST-OPF-3: The old markers migrate into the ledger without losing an original
 
@@ -117,10 +117,10 @@ interrupted run, and refuses an inconsistent file in words, leaving it as it was
 files of the author's game copy (2026-11-21), every one migrated and the 45 owners reverted top-down each gave back
 its old backup byte for byte.
 
-[code: opfor:src/tools/opforcore/migrate.py:1-40]
-[test: opfor:src/tools/opforcore/tests/test_migrate.py::test_migrate_then_revert_gives_every_backup_back]
-[test: opfor:src/tools/opforcore/tests/test_migrate.py::test_migrate_is_idempotent_and_a_kill_at_every_step_resumes]
-[test: opfor:src/tools/opforcore/tests/test_migrate.py::test_inconsistent_markers_are_refused_and_left]
+[code: opfor@5d0feba23202:src/tools/opforcore/migrate.py:1-40]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_migrate.py::test_migrate_then_revert_gives_every_backup_back]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_migrate.py::test_migrate_is_idempotent_and_a_kill_at_every_step_resumes]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_migrate.py::test_inconsistent_markers_are_refused_and_left]
 
 ### XINST-OPF-4: OPFOR and the suite read and stack on each other's records
 
@@ -132,7 +132,7 @@ the Rust command lines and the Python clients ends with DICE's file. Records the
 and revert (XINST-LED-3).
 
 [test: retired: core/tests/test_gameledger.py::cross] [test: retired: core/tests/test_gameledger.py::old_disks]
-[test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
 
 
 ## 1. The stage protocol
@@ -145,9 +145,9 @@ Every write to the game copy goes to `<file>.opfor-tmp-<pid>` beside the target,
 the target; a failed write leaves the old file and no temporary file. A failed pack stops the run before anything
 is installed.
 
-[code: opfor:src/tools/onslaught/console_common.py:162-188]
-[test: opfor:src/tools/tests/test_console_common.py::test_write_atomic_replaces_and_leaves_no_temp] [test: opfor:src/tools/tests/test_console_common.py::test_write_atomic_failure_keeps_the_old_file]
-[test: opfor:src/tools/tests/test_console_common.py::test_pack_many_failure_stops_the_run]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_common.py:162-188]
+[test: opfor@5d0feba23202:src/tools/tests/test_console_common.py::test_write_atomic_replaces_and_leaves_no_temp] [test: opfor@5d0feba23202:src/tools/tests/test_console_common.py::test_write_atomic_failure_keeps_the_old_file]
+[test: opfor@5d0feba23202:src/tools/tests/test_console_common.py::test_pack_many_failure_stops_the_run]
 
 ### XINST-STG-2: The backup is the file before the stage, taken once
 
@@ -157,9 +157,9 @@ Status: **verified**
 file before each stage is the ledger's prior, kept once by sha, and a redo keeps it. A file that matches no recorded
 state (truncated, or changed by a tool that keeps no record) is refused before anything is written.
 
-[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240]
-[test: opfor:src/tools/opforcore/tests/test_stages.py::test_outside_change_is_refused_and_files_created_are_removed]
-[test: opfor:src/tools/opforcore/tests/test_stages.py::test_derived_stages_revert_in_order_only]
+[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor@5d0feba23202:src/tools/opforcore/stages.py:200-240]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_stages.py::test_outside_change_is_refused_and_files_created_are_removed]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_stages.py::test_derived_stages_revert_in_order_only]
 
 ### XINST-STG-3: The last writer builds from its backup; others build on the current file
 
@@ -171,11 +171,11 @@ since DF2 that re-run is refused while a later layer sits on it (revert that one
 forwarded `-applied` records of before DF2 are retired (audit AU4, DS-10: a forwarded record let an earlier tool's revert
 put its old backup over a later stage).
 
-[code: retired: rust/bc2-install/src/stages.rs:230-280] [code: opfor:src/tools/onslaught/console_linux_base.py:46-54]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_linux_base_redo_builds_on_the_first_stage_and_a_later_stage_refuses]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_hud_source_is_the_current_bundle_unless_a_redo]
+[code: retired: rust/bc2-install/src/stages.rs:230-280] [code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:46-54]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_linux_base_redo_builds_on_the_first_stage_and_a_later_stage_refuses]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_hud_source_is_the_current_bundle_unless_a_redo]
 [test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
-[test: opfor:src/tools/tests/test_onslaught.py::test_hud_passes_each_bundles_source_and_writes_the_records_after_the_install]
+[test: opfor@5d0feba23202:src/tools/tests/test_onslaught.py::test_hud_passes_each_bundles_source_and_writes_the_records_after_the_install]
 [data: 2026-10-30, Valparaiso: two stages re-applied from old backups dropped the soldier pass and the Mark V; the rule followed]
 
 ### XINST-STG-4: A revert is refused unless the stage wrote last
@@ -186,10 +186,10 @@ Status: **verified**
 another stage's layer sits on it (naming that stage) or a file changed outside the ledger since the stage wrote it.
 `--force` of the Napisal-level tools is no longer needed (every install they make is recorded).
 
-[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor:src/tools/opforcore/stages.py:200-240]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_combat_squads_revert_refused_after_an_outside_change]
-[test: opfor:src/tools/tests/test_df2_installs.py::test_an_earlier_tools_revert_never_goes_under_a_later_stage]
-[test: opfor:src/tools/tests/test_console_common.py::test_install_and_revert_wrappers_refuse_in_words]
+[code: retired: rust/bc2-install/src/stages.rs:280-400] [code: opfor@5d0feba23202:src/tools/opforcore/stages.py:200-240]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_combat_squads_revert_refused_after_an_outside_change]
+[test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_an_earlier_tools_revert_never_goes_under_a_later_stage]
+[test: opfor@5d0feba23202:src/tools/tests/test_console_common.py::test_install_and_revert_wrappers_refuse_in_words]
 
 ### XINST-STG-5: Scratch is deleted on success, never a backup
 
@@ -199,7 +199,7 @@ A stage deletes its working folder under `work\` when it ends without an error (
 leaves it). A path outside `work\`, a link or junction, or a path that is or holds a backup or original is never
 deleted as scratch.
 
-[code: opfor:src/tools/onslaught/console_common.py:339-396] [test: opfor:src/tools/tests/test_scratch.py::test_drop_scratch_rules] [test: opfor:src/tools/tests/test_scratch.py::test_take_keep]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_common.py:339-396] [test: opfor@5d0feba23202:src/tools/tests/test_scratch.py::test_drop_scratch_rules] [test: opfor@5d0feba23202:src/tools/tests/test_scratch.py::test_take_keep]
 
 ## 2. The map export's install
 
@@ -254,7 +254,7 @@ shared file back byte for byte, and the ledger as it was.
 
 [code: rust/bc2-install/src/mapedit.rs:1071-1130] [code: rust/bc2-install/src/mapedit.rs:1132-1146]
 [test: rust/bc2-levelwrite/tests/install_mapedit.rs::install_beside_and_revert_give_every_file_back]
-[test: opfor:src/tools/tests/test_mapedit_install.py::test_apply_then_revert_on_a_scratch_copy]
+[test: opfor@5d0feba23202:src/tools/tests/test_mapedit_install.py::test_apply_then_revert_on_a_scratch_copy]
 
 ### XINST-MAP-4: Text patches add and take out exactly
 
@@ -268,7 +268,7 @@ latin-1); what an install adds is ASCII (XEXP-PRE-1, REG-MFT-1, REG-BM-1).
 
 [code: rust/bc2-install/src/mapedit.rs:332-358] [code: rust/bc2-install/src/mapedit.rs:360-373] [code: rust/bc2-install/src/mapedit.rs:375-389]
 [test: rust/bc2-levelwrite/tests/install_mapedit.rs::text_patches_add_and_take_out]
-[test: opfor:src/tools/opforcore/tests/test_slots.py::test_mft_add_remove_any_order]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_slots.py::test_mft_add_remove_any_order]
 
 ### XINST-MAP-5: Each install keeps its own copy of what the shared patches are built from
 
@@ -345,7 +345,7 @@ file touched: what they wrote stays as if written outside the ledger).
 stages.py's whole-file install or a test]
 [code: retired: rust/bc2-gamefs/src/ledger_check.rs:1-200]
 [test: retired: core/tests/test_gameledger.py::damaged] [test: retired: core/tests/test_gameledger.py::legacy]
-[test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
 
 ### XINST-LED-2: One implementation reads every ledger the three wrote, and refuses a damaged one in words
 
@@ -375,8 +375,8 @@ an independent one is spliced), every file back byte for byte; a commit either l
 of its write steps is rolled back by the one ledger's first operation, and the next install and revert go through.
 
 [test: retired: core/tests/test_gameledger.py::old_disks]
-[test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
-[test: opfor:src/tools/opforcore/tests/test_old_ledgers.py::test_a_commit_the_old_code_left_half_written_is_rolled_back]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_old_ledgers.py::test_installs_made_by_the_old_code_revert_with_the_new]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_old_ledgers.py::test_a_commit_the_old_code_left_half_written_is_rolled_back]
 
 ## 4. The WW2 install in the suite (round OR1, "OPFOR in Rust" stage 1)
 
@@ -398,9 +398,9 @@ is read.
 
 [code: rust/bc2-install/src/run.rs:629-763] [code: rust/bc2-install/src/marks.rs:312-354]
 [test: rust/bc2-install/tests/main.rs::plan_apply_revert_on_a_fake_game] [test: rust/bc2-install/tests/main.rs::a_failed_gate_writes_nothing]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_an_install_on_top_refuses_the_redo]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_an_install_on_top_refuses_the_redo]
 
 ### XINST-WW2-2: The records and the files are the Python installer's
 
@@ -417,8 +417,8 @@ lines identical, and each copy after the second revert byte for byte the one bef
 [code: retired: rust/bc2-gamefs/src/ledger_keep.rs:83-440] [code: rust/bc2-install/src/run.rs:740-828]
 [data: round OR1 scratch proof, 2026-11-21: 37 / 74 / 37 files and 5-6 records identical per step (rust/BENCHMARKS.md OR1)]
 [test: rust/bc2-install/tests/main.rs::install_keep_orders_and_restate]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_revert_gives_the_files_back]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_a_launcher_edit_is_kept_by_the_opt_out]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_revert_gives_the_files_back]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_a_launcher_edit_is_kept_by_the_opt_out]
 
 ### XINST-WW2-3: A kill at any write step is resumed
 
@@ -430,8 +430,8 @@ with the same files and records as a run never interrupted, for apply and revert
 rebuild's lock (`work\ww2\_rebuild\rebuild.lock`): a rebuild and an install never run at once.
 
 [code: rust/bc2-install/src/run.rs:214-243] [code: rust/bc2-install/src/lock.rs:60-139]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_a_kill_at_every_write_step_recovers]
-[test: opfor:src/tools/tests/test_ww2_installer.py::test_the_rebuild_lock]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_a_kill_at_every_write_step_recovers]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_the_rebuild_lock]
 
 ## 4b. The WW2 level build in the suite (round OR2, "OPFOR in Rust" stage 2)
 
