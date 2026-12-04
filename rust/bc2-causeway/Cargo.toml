@@ -35,6 +35,8 @@ causeway-build = { path = "../../../causeway/crates/causeway-build" }
 bc2-formats = { path = "../bc2-formats" }
 bc2-scene = { path = "../bc2-scene" }
 bc2-navbuild = { path = "../bc2-navbuild" }
+# round BFO-DATA1: the root found as the suite finds it (battlefield-opfor; Project OPFOR only when named)
+bc2-gamefs = { path = "../bc2-gamefs" }
 rayon = "=1.12.0"
 regex = { version = "=1.13.1", default-features = false, features = ["std", "perf", "unicode"] }
 libm = "=0.2.16"

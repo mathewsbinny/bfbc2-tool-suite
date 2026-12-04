@@ -35,7 +35,7 @@ use bc2_render::material::Db;
 
 /// A level's Direct3D 11 shader database, from its prepared folders or the game copy; `None` when absent.
 fn database(opfor: &Path, lv: &str) -> Option<Db> {
-    let files = if opfor.join("work").join("levels").join(lv).is_dir() {
+    let files = if bc2_gamefs::game::work_dir(opfor).join("levels").join(lv).is_dir() {
         Files::new(&files::level_folders(opfor, lv))
     } else {
         Files::bundles(&files::package_stack(&opfor.join("game"), lv)?).ok()?

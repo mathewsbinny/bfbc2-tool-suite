@@ -569,7 +569,7 @@ pub fn start_navkit(root: &Path, args: &[String], what: &str) -> Result<Job, Edi
 #[must_use]
 pub fn side_file(root: &Path, lv: &str) -> PathBuf {
     let lv = lv.to_lowercase();
-    root.join("work")
+    bc2_gamefs::game::work_dir(root)
         .join("navkit")
         .join(&lv)
         .join(format!("{lv}.navtune.json"))
@@ -584,7 +584,7 @@ pub fn build_out(root: &Path, lv: &str, kind: &str) -> PathBuf {
     } else {
         "pathdata.hpd"
     };
-    root.join("work").join("navkit").join(lv).join(name)
+    bc2_gamefs::game::work_dir(root).join("navkit").join(lv).join(name)
 }
 
 fn f3(p: [f64; 3]) -> Value {
@@ -1131,9 +1131,12 @@ pub fn reference_source(spec: &str, root: &Path) -> Result<Source, EditorError> 
     let lv = lv.trim().to_lowercase();
     match kind.trim() {
         "level" => {
-            let d = root.join("work").join("levels").join(&lv).join("dist").join("levels");
-            let pkg = root
-                .join("work")
+            let d = bc2_gamefs::game::work_dir(root)
+                .join("levels")
+                .join(&lv)
+                .join("dist")
+                .join("levels");
+            let pkg = bc2_gamefs::game::work_dir(root)
                 .join("editor")
                 .join("levels")
                 .join(&lv)

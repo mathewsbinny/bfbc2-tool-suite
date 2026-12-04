@@ -18,7 +18,7 @@ use crate::error::EditorError;
 use crate::factions::{self, Profile};
 use crate::package;
 
-pub use bc2_gamefs::game::{OPFOR_DIR, OPFOR_ENV, walk_up};
+pub use bc2_gamefs::game::{BFO_DIR, BFO_ENV, OPFOR_DIR, OPFOR_ENV, walk_up};
 
 /// The suite's root folder as this crate was built in it (`rust\bc2-editor\..\..`).
 #[must_use]
@@ -38,9 +38,10 @@ fn starts() -> Vec<PathBuf> {
     s
 }
 
-/// The folders tried for Project OPFOR BFBC2, in order: `given`, `OPFOR_ROOT`, then the suite and every folder above
-/// it (`paths.opfor_candidates`), then the editor's own folder and those above it
-/// ([`bc2_gamefs::game::opfor_candidates`]).
+/// The folders tried for the root the editor reads, in order: `given`, `BFO_ROOT`, `OPFOR_ROOT`, then
+/// `battlefield-opfor` in the suite and every folder above it, then in the editor's own folder and those above it
+/// ([`bc2_gamefs::game::opfor_candidates`]; round BFO-DATA1: the legacy `project-opfor-bfbc2` only when given or
+/// named by `OPFOR_ROOT`).
 #[must_use]
 pub fn opfor_candidates(given: Option<&Path>) -> Vec<PathBuf> {
     let given = given.map(|g| g.to_string_lossy().into_owned());
@@ -49,7 +50,8 @@ pub fn opfor_candidates(given: Option<&Path>) -> Vec<PathBuf> {
     bc2_gamefs::game::opfor_candidates(given.as_deref(), true, bc2_gamefs::game::Beside::Above(&starts))
 }
 
-/// Project OPFOR BFBC2's folder: the first candidate with a `game` folder ([`bc2_gamefs::game::find_opfor`]).
+/// The root the editor reads: battlefield-opfor, a game install, or (given / `OPFOR_ROOT`) a legacy folder with a
+/// `game` folder ([`bc2_gamefs::game::find_opfor`]).
 ///
 /// # Errors
 ///
@@ -181,7 +183,11 @@ pub fn list_levels(opfor: &Path) -> Vec<LevelInfo> {
         .map(|d| lower_name(&d))
         .filter(|lv| !lv.ends_with("_common") && !lv.starts_with("opfor_"))
         .map(|lv| LevelInfo {
-            prepared: opfor.join("work").join("levels").join(&lv).join("dist").is_dir(),
+            prepared: bc2_gamefs::game::work_dir(opfor)
+                .join("levels")
+                .join(&lv)
+                .join("dist")
+                .is_dir(),
             terrain_current: terrain_unpack(opfor, &lv).is_ok(),
             package: false,
             profile: Profile::of(&lv),
@@ -245,7 +251,10 @@ pub fn terrain_bundle(opfor: &Path, lv: &str) -> Option<PathBuf> {
 ///
 /// Why it cannot be used, in words.
 pub fn terrain_unpack(opfor: &Path, lv: &str) -> Result<PathBuf, EditorError> {
-    let dest = opfor.join("work").join("levels").join(lv).join("terrain");
+    let dest = bc2_gamefs::game::work_dir(opfor)
+        .join("levels")
+        .join(lv)
+        .join("terrain");
     if !dest.is_dir() {
         return Err(EditorError::Level("its terrain is not unpacked yet".into()));
     }
@@ -318,7 +327,7 @@ pub fn load_options(opfor: &Path, lv: &str) -> Result<Found, EditorError> {
         // a level of game\Package only: the editor's own copy (work\editor\levels\<lv>), not NavKit's
         return package::load_options(opfor, &p);
     }
-    let base = opfor.join("work").join("levels").join(&lv);
+    let base = bc2_gamefs::game::work_dir(opfor).join("levels").join(&lv);
     if !base.join("dist").is_dir() {
         return Err(EditorError::Level(format!(
             "{lv} is not prepared yet: open it from the start screen, which prepares it first"
@@ -326,7 +335,7 @@ pub fn load_options(opfor: &Path, lv: &str) -> Result<Found, EditorError> {
     }
     let mut bases = vec![base.join("pkg"), base.join("dist")];
     bases.extend(
-        entries(&opfor.join("work").join("navkit").join("common"))
+        entries(&bc2_gamefs::game::work_dir(opfor).join("navkit").join("common"))
             .into_iter()
             .filter(|d| d.is_dir()),
     );
@@ -393,11 +402,19 @@ mod tests {
 
     #[test]
     fn candidates_walk_up() {
-        let c = walk_up(Path::new(r"C:\a\b"), OPFOR_DIR);
-        assert_eq!(c.first().unwrap(), Path::new(r"C:\a\b\project-opfor-bfbc2"));
-        assert_eq!(c.last().unwrap(), Path::new(r"C:\project-opfor-bfbc2"));
+        let c = walk_up(Path::new(r"C:\a\b"), BFO_DIR);
+        assert_eq!(c.first().unwrap(), Path::new(r"C:\a\b\battlefield-opfor"));
+        assert_eq!(c.last().unwrap(), Path::new(r"C:\battlefield-opfor"));
         let given = opfor_candidates(Some(Path::new(r"X:\given")));
         assert_eq!(given.first().unwrap(), Path::new(r"X:\given"));
+        // round BFO-DATA1: the legacy folder is never a discovered candidate (only OPFOR_ROOT names it)
+        assert!(
+            std::env::var_os(OPFOR_ENV).is_some()
+                || given
+                    .iter()
+                    .all(|p| !p.to_string_lossy().to_lowercase().contains(OPFOR_DIR)),
+            "{given:?}"
+        );
     }
 
     #[test]

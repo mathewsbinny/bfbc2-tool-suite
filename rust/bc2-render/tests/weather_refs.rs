@@ -70,7 +70,7 @@ fn package_weather(game: &Path, lv: &str) -> Option<(Weather, Option<String>)> {
 #[ignore = "game tier: the WW2 levels; run_tests.py game runs it (tests/test_rust.py run --game)"]
 fn ww2_levels_find_their_weather_through_the_entity() {
     let _gate = crate::gate();
-    let game = common::opfor().join("game");
+    let game = bc2_gamefs::game::game_dir(&common::opfor());
     for (lv, state) in [
         ("guadal_canal", "weather/wake_island/states/guadal_canal"),
         ("iwo_jima_s", "weather/wake_island/states/iwo_jima"),
@@ -105,7 +105,7 @@ fn ww2_levels_find_their_weather_through_the_entity() {
 #[ignore = "game tier: every Package level; run_tests.py game runs it (tests/test_rust.py run --game)"]
 fn other_package_levels_find_a_weather_state() {
     let _gate = crate::gate();
-    let game = common::opfor().join("game");
+    let game = bc2_gamefs::game::game_dir(&common::opfor());
     let wanted = std::env::var("BC2_GW1_PACKAGE_LEVELS").unwrap_or_else(|_| "nam_mp_002cq,ons_mp_002".into());
     for lv in wanted.split(',') {
         let Some((w, note)) = package_weather(&game, lv) else {
@@ -125,7 +125,7 @@ fn other_package_levels_find_a_weather_state() {
 fn stock_levels_resolve_as_their_folder_did() {
     let _gate = crate::gate();
     let opfor = common::opfor();
-    let Ok(rd) = std::fs::read_dir(opfor.join("work").join("levels")) else {
+    let Ok(rd) = std::fs::read_dir(bc2_gamefs::game::work_dir(&opfor).join("levels")) else {
         println!("skipped: no prepared levels");
         return;
     };

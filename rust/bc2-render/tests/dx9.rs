@@ -240,15 +240,14 @@ fn synthetic_draws_match_dx11() {
 }
 
 fn opfor() -> Option<PathBuf> {
-    let env = std::env::var_os("OPFOR_ROOT").map(PathBuf::from);
-    let up = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .ancestors()
-        .map(|d| d.join("project-opfor-bfbc2"))
-        .collect::<Vec<_>>();
-    env.into_iter()
-        .chain(up)
-        .chain([PathBuf::from(r"C:\Programming\Projects\project-opfor-bfbc2")])
-        .find(|d| d.join("work").join("levels").join("mp_005").join("pkg").is_dir())
+    // round BFO-DATA1: the suite's finder (never the legacy project-opfor-bfbc2 unless OPFOR / OPFOR_ROOT names it)
+    let root = crate::common::opfor();
+    bc2_gamefs::game::work_dir(&root)
+        .join("levels")
+        .join("mp_005")
+        .join("pkg")
+        .is_dir()
+        .then_some(root)
 }
 
 /// The `MP_005` entries the round's proof draws on every API (rust/BENCHMARKS.md, RQ-DX9).

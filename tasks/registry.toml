@@ -1787,6 +1787,84 @@ body = "Guards and fixes until SP_01 Green Acres passes ingame-00 and spawns (27
 source = "bfo 69246cf..69498fc"
 
 [[task]]
+id = "bfo-data1"
+code = "BFO-DATA1"
+title = "battlefield-opfor and the suite's tools independent of Project OPFOR: prepared levels from bfo into the data root"
+lane = "run"
+repos = ["suite"]
+category = "repos"
+tags = ["repos"]
+raised = "2026-12-04"
+depends = ["xm9-xm11", "da0"]
+body = "The user's request (2026-12-04), after AUD-BF43 had to take WW2 placements from OPFOR's work\\editor\\levels and AUD-BC1 found bc2-render could not load bfo's module levels. bc2_gamefs::game: find_opfor never discovers project-opfor-bfbc2 (only --opfor / OPFOR_ROOT name it; test the_legacy_opfor_folder_is_never_discovered); a game install is a root (game_dir); work_dir puts the prepared levels of the registered battlefield-opfor and of a game install in the data root (work\\prepared-levels\\<source>, new data set prepared-levels), a legacy root's in its work\\; resolve_bundle_ref serves game: refs from a module's dist layer first (bfo's router; Onslaught). The editor's Package-level prepare moved to bc2_scene::levelprep (the editor keeps its API) so bfbc2 prepare_level prepares every level: one by name (Dist through NavKit, Package / module levels as the editor does), --all / --era <era> with an index (prepared-levels.json). NavKit prepare, bc2-navbuild inputs, the editor, bc2-render (src, examples, tests), bc2-causeway read work_dir; bc2-render draws campaign terrains Terrains/<T>/Terrain. Proofs in rust/BENCHMARKS.md (BFO-DATA1) and _rounds/bfo-data1/results.json."
+source = "_rounds/bfo-data1/results.json (round BFO-DATA1, 2026-12-04)"
+
+[[task]]
+id = "bfo-data2"
+code = "BFO-DATA2"
+title = "Move the data that only OPFOR has into the data root (navsample, Onslaught builds, Napisal backup, the WW2 oracle)"
+lane = "next"
+repos = ["suite", "OPFOR"]
+category = "repos"
+tags = ["repos"]
+raised = "2026-12-04"
+depends = ["bfo-data1"]
+body = "BFO-DATA1's inventory: the only data that exists solely in project-opfor-bfbc2 is work\\navsample (12.7 GB of DLL play recordings: the 165-file spec corpus, f3_golden_navsample), work\\onslaught (17.5 GB of Onslaught builds the console stages start from), work\\backups\\napisal_ons_2026-10-29, and work\\ww2's rebuild oracle and step records (XDEP / WW2 spec evidence). Registered sets opfor-navsample, opfor-onslaught-builds, napisal-ons-backup, ww2 already name their homes: run bfbc2 data plan / apply for them (needs the user's go: OPFOR is read-only; the plan copies, then the user removes)."
+source = "_rounds/bfo-data1/results.json inventory"
+
+[[task]]
+id = "bfo-data3"
+code = "BFO-DATA3"
+title = "spec: re-cite the ~1,300 opfor: citations that resolve to the OPFOR checkout"
+lane = "later"
+repos = ["suite"]
+category = "docs"
+tags = ["spec"]
+raised = "2026-12-04"
+depends = ["bfo-data1"]
+body = "bc2-devtools spec.rs resolves opfor: citations to <projects>\\project-opfor-bfbc2 (spec/README.md:95): about 1,300 in 77 spec files (src/tools 506, docs/engine 474 - deleted in DOC1, src/dll 298). Re-cite to battlefield-opfor docs/research/opfor, private:, or a pinned git hash, or freeze them, so spec --check needs no OPFOR checkout."
+source = "_rounds/bfo-data1/results.json inventory"
+
+[[task]]
+id = "bfo-data4"
+code = "BFO-DATA4"
+title = "The other NavKit / nav / harness / stockmp tools on game_dir / work_dir, --opfor renamed --root"
+lane = "later"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["repos", "navai"]
+raised = "2026-12-04"
+depends = ["bfo-data1"]
+body = "BFO-DATA1 repointed NavKit's prepare / Project, bc2-navbuild's inputs, the editor, bc2-render and bc2-causeway. Still joining <root>\\game and <root>\\work directly: bc2-cli navtools (navvehicle, navair, navnaval, navwater, navwater_mesh, navboundary, navregress, navparity, detailed, sample_all), harness (levelinfo, hrun, cli), stockmp, mods, import, bf1943 cache, terrain_cli, knavbuild_cli, mapedit_cli. They work today because battlefield-opfor passes its own legacy-shaped roots (work\\navkit_mp / navkit_bf1943, stockmp_ai.rs). Repoint them, rename --opfor to --root (keep --opfor as an alias), update bfo's suite_cli.rs contract and the CLI goldens (cli_o4_navkit, argfmt), and drop bfo's fake roots."
+source = "_rounds/bfo-data1/results.json inventory"
+
+[[task]]
+id = "bfo-data5"
+code = "BFO-DATA5"
+title = "xenolith: the shader ratchet and corpus tests off OPFOR's paths"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["repos"]
+raised = "2026-12-04"
+depends = ["bfo-data1"]
+body = "engines/frostbite-shaders/tests/shader_ratchet.rs:391-406 defaults to project-opfor-bfbc2\\game\\Package\\levels\\{wake_island_s,ww2_common} (the only hard-coded OPFOR default left in the three repos): point it at battlefield-opfor\\modules\\bf1943\\levels and re-baseline (a different build, AUD-D4). frostbite-core tests corpus.rs / fbrb_corpus.rs (FROSTBITE_CORPUS_ROOT) expect OPFOR's work\\levels / work\\ww2: point them at the data root's prepared levels (bfbc2 prepare_level --all); re-key tests/data/dbx_xml_fingerprints.txt."
+source = "_rounds/bfo-data1/results.json inventory"
+
+[[task]]
+id = "bfo-data6"
+code = "BFO-DATA6"
+title = "Docs: NavKit QUICKSTART, the editor's README / EDITOR_ARCHITECTURE, bfo README on bfo + the data root"
+lane = "later"
+repos = ["suite", "bfo"]
+category = "docs"
+tags = ["repos"]
+raised = "2026-12-04"
+depends = ["bfo-data1"]
+body = "Still telling users to find project-opfor-bfbc2 / run its setup_game.bat / cache into OPFOR's work\\: docs/navkit/QUICKSTART.md (30-32, 169-175, 207-210), docs/editor/README.md (50, 259-292), EDITOR_ARCHITECTURE.md (35, 583-619), docs/editor/placement/README.md:19; bfo README.md:41 (saves folder). The goldens keyed to OPFOR's work\\ paths (tests/goldens/core/dbxedit_golden_game_*, culltree_golden, sd1_golden_*_game, f3/f4 hkpack, navbuild_golden) are to be re-recorded from the data root's prepared levels when a test reads them again."
+source = "_rounds/bfo-data1/results.json inventory"
+
+[[task]]
 id = "bfo-defects"
 code = "BFO-DEFECTS"
 title = "Open bfo defects no round owns yet"
@@ -12585,7 +12663,7 @@ category = "repos"
 raised = "2026-11-27"
 done = "2026-12-02"
 depends = ["hk1a-c"]
-body = "Completed: XM9 bc2-gamefs find_opfor now resolves battlefield-opfor (BFO_ROOT / sibling battlefield-opfor) before deprecated OPFOR_ROOT fallback (47/47 bc2-gamefs tests pass); XM10 bfo builds all modules from xenolith ports and opfor-dll was retired in HK1a-1; XM11 retirement record written in bfo docs/RETIRED_OPFOR.md (legacy project-opfor-bfbc2 checkout kept strictly read-only)."
+body = "Completed: XM9 bc2-gamefs find_opfor now resolves battlefield-opfor (BFO_ROOT / sibling battlefield-opfor) before deprecated OPFOR_ROOT fallback (47/47 bc2-gamefs tests pass); XM10 bfo builds all modules from xenolith ports and opfor-dll was retired in HK1a-1; XM11 retirement record written in bfo docs/RETIRED_OPFOR.md (legacy project-opfor-bfbc2 checkout kept strictly read-only). Note (round BFO-DATA1, 2026-12-04): 'the suite stops locating OPFOR' was too broad - find_opfor still fell back to discovering project-opfor-bfbc2, and every prepared-level reader (bc2-render, the editor, NavKit, bc2-causeway) read <root>\\work, so bfo had no prepared editor data (AUD-BF43 used OPFOR's work\\editor\\levels; AUD-BC1 could not load bfo's module levels). BFO-DATA1 closed that; what is left is BFO-DATA2 (data only OPFOR has), BFO-DATA3 (spec opfor: citations), BFO-DATA4 (the other tools' --opfor roots), BFO-DATA5 (xenolith tests), BFO-DATA6 (docs, goldens)."
 source = "TR0; _rounds/xm0 REPORT; bfo docs/architecture/project-opfor-bfbc2.md (MV0)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep, strike the opfor-dll item once hk1 merges" },

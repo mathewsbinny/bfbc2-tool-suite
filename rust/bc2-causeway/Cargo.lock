@@ -16,6 +16,7 @@ name = "bc2-causeway"
 version = "0.1.0"
 dependencies = [
  "bc2-formats",
+ "bc2-gamefs",
  "bc2-navbuild",
  "bc2-scene",
  "causeway-build",
@@ -86,6 +87,8 @@ dependencies = [
  "bc2-formats",
  "bc2-gamefs",
  "rayon",
+ "serde",
+ "serde_json",
  "thiserror",
 ]
 

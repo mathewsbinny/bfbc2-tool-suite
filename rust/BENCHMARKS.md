@@ -7582,3 +7582,41 @@ CW0's design keeps cache entries for the 8-15 % of tiles a destructible touches 
 
 Not run: the 66 entries of NAV-MP1's baseline (`tests/botmeasure/navmp1_baseline.json`) whose level is not prepared
 in OPFOR's `work\levels` (the package-only variants, Vietnam, BFBC1, BF1943); `batch --expect` lists them.
+
+## BFO-DATA1: levels prepared from battlefield-opfor and the game install, not Project OPFOR (2026-12-04, branch `bfo-data1`)
+
+Release `bc2tools`, this PC, `OPFOR_ROOT` / `OPFOR` / `BFO_ROOT` unset (the root found by discovery: battlefield-opfor
+beside the suite; `the_legacy_opfor_folder_is_never_discovered` proves project-opfor-bfbc2 is never a candidate).
+Output in the data root's `prepared-levels` set; Project OPFOR's `git status` the same before and after; no file in
+the game install newer than the run.
+
+| prepare | levels | failed | time | output |
+|---|---|---|---|---|
+| `prepare_level wake_island_s` (bfo, BF1943 module) | 1 | 0 | 3.1 s | 295 files, 17.2 MB |
+| `prepare_level --era bf1943 --era bfbc1 --era onslaught --era vietnam --era stockmp` (bfo) | 52 + 5 (Onslaught) | 0 | - | - |
+| `--era bfbc1` again, after the campaign-terrain fix | 15 | 0 | - | every `Terrains/<T>/Terrain.*` read |
+| `prepare_level MP_005 --opfor <game install>` (Dist, NavKit's prepare) | 1 | 0 | 25 s | `prepared-levels\bfbc2`, 1.6 GB with `navkit\common` |
+| `prepare_level MP_005` (bfo) | 1 | 0 | - | `prepared-levels\bfo`, 2.4 GB in all |
+
+The index (`bfo\prepared-levels.json`): vietnam 20, bfbc1 15, stockmp 13, onslaught 5, bf1943 4.
+
+### Proofs
+
+- **Drawn from bfo (bc2-render).** `render_probe wake_island_s` (auto view and two fixed views, 960x540): loads in
+  2.6 s, auto view 0.1 % near-black. `ons_mp_002` drawn the same way. BFBC1 (`mp_harbour_day1`, `sp_01_greenacres`)
+  through AUD-BC1's `bc1view`, which skips the draws Dx11 refuses (90 of 48,593 and 388 of 58,594; `render_probe`
+  still stops at the first `CreateInputLayout` refusal, AUD-BC1's open gap); the campaign terrain is drawn.
+- **WW2 placements against OPFOR's Nov 20-22 copies** (`work\editor\levels`, entity by entity: GUID, blueprint,
+  transform): `wake_island_s` 6,177, `coral_sea` 3,539, `guadal_canal` 7,144, `iwo_jima_s` 4,983 identical.
+  `mp_005gr` (+40), `nam_mp_002cq` (+26), `nam_mp_005r` (+34) differ only by `SoldierSpawnEntityData` +
+  `AreaOrderEntityData`: bfo's stockmp bots layer overlays their `level-00.fbrb`, as it should.
+- **MP_005 from the game install = OPFOR's work copy, byte for byte**: `levels\mp_005` 5,518 files (dist 4,448, pkg
+  1,046, terrain 10, `objects.json`, `group_instances.json`, `ladders.json`, `soldier_spawns.json`, the `.npy` masks),
+  `navkit\common\mp_common` 24,309 and `sp_common` 18,854 files, `navkit\mp_005\navkit.json`: all sha256-identical
+  (OPFOR's folder also has `detailed.json` and `pathdata.hpd`, later NavKit steps). From bfo: the same but 4 changed
+  and 6 added files in `pkg` (`levels/mp_005.dbx`, the bots' `enemy_grunt` templates): the stockmp overlay.
+- **bc2-causeway `scene MP_005`** from OPFOR's work (`--opfor` naming it), from the game install's prepared copy and
+  from bfo's: three `.cwscene` files of 18,926,160 bytes, sha256 `6b972e56c6c4...`, identical.
+
+The source folder names are short (`bfo`, `bfbc2`) on purpose: `sp_common`'s deepest entry is 175 characters below
+`work\`, and with `battlefield-bad-company-2` the unpacker passed Windows' 260.

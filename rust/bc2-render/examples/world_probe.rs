@@ -26,7 +26,10 @@ fn main() {
     let words: Vec<String> = a[2..].iter().map(|w| w.to_lowercase()).collect();
     let t = Instant::now();
     let (name, placed, weather) = common::placed(&opfor, &lv).unwrap();
-    let package = !opfor.join("work").join("levels").join(lv.to_lowercase()).is_dir();
+    let package = !bc2_gamefs::game::work_dir(&opfor)
+        .join("levels")
+        .join(lv.to_lowercase())
+        .is_dir();
     let world = if package {
         World::load_package(&opfor, &lv, &name, &placed, weather.as_deref()).unwrap()
     } else {

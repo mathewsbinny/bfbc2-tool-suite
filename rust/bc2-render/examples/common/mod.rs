@@ -27,10 +27,13 @@ fn lower_name(p: &Path) -> String {
 /// The level is not prepared or its partition does not load.
 pub fn placed(opfor: &Path, lv: &str) -> Result<(String, Vec<Placed>, Option<String>), String> {
     let lv = lv.to_lowercase();
-    let base = opfor.join("work").join("levels").join(&lv);
+    let base = bc2_gamefs::game::work_dir(opfor).join("levels").join(&lv);
     let mut bases = vec![base.join("pkg"), base.join("dist")];
     // a Package level: the editor's prepared copy (`work\editor\levels\<lv>`, one folder per bundle of its stack)
-    let package = opfor.join("work").join("editor").join("levels").join(&lv);
+    let package = bc2_gamefs::game::work_dir(opfor)
+        .join("editor")
+        .join("levels")
+        .join(&lv);
     if !base.is_dir() && package.is_dir() {
         bases = entries(&package)
             .into_iter()
@@ -39,7 +42,7 @@ pub fn placed(opfor: &Path, lv: &str) -> Result<(String, Vec<Placed>, Option<Str
     }
     let own = if base.is_dir() { 2 } else { bases.len() };
     bases.extend(
-        entries(&opfor.join("work").join("navkit").join("common"))
+        entries(&bc2_gamefs::game::work_dir(opfor).join("navkit").join("common"))
             .into_iter()
             .filter(|d| d.is_dir()),
     );
@@ -123,13 +126,18 @@ pub fn shaderview() -> Option<PathBuf> {
         .find(|p| p.is_file())
 }
 
-/// OPFOR's folder: `OPFOR`, else the default checkout.
+/// The root the examples and tests read (round BFO-DATA1): `OPFOR` when set (any root: battlefield-opfor, a game
+/// install, a legacy folder), else [`bc2_gamefs::game::find_opfor`] - `BFO_ROOT`, `OPFOR_ROOT`, then
+/// `battlefield-opfor` beside the suite. The legacy `project-opfor-bfbc2` is never discovered; when nothing is found
+/// the default `battlefield-opfor` beside the suite is answered (its levels simply are not prepared).
 #[must_use]
 pub fn opfor() -> PathBuf {
-    std::env::var_os("OPFOR").map_or_else(
-        || PathBuf::from(r"C:\Programming\Projects\project-opfor-bfbc2"),
-        PathBuf::from,
-    )
+    if let Some(p) = std::env::var_os("OPFOR").filter(|v| !v.is_empty()) {
+        return PathBuf::from(p);
+    }
+    let here = Path::new(env!("CARGO_MANIFEST_DIR"));
+    bc2_gamefs::game::find_opfor(None, true, bc2_gamefs::game::Beside::Above(&[here]))
+        .unwrap_or_else(|_| here.ancestors().nth(3).unwrap_or(here).join(bc2_gamefs::game::BFO_DIR))
 }
 
 /// Writes RGBA8 as a PNG.

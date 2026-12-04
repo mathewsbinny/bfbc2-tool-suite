@@ -26,7 +26,7 @@ not convert), and the checks workflow proves that build on every push (`cargo tr
    - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-cli` → `bfbc2.exe` (all CLI tools, converters, NavKit, QA harness, and `bfbc2 baseline`).
    - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-editor` → `bfbc2-editor.exe` (the 3D map editor, DBX inspector, and AI navigation workspace).
    - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-levelwrite` → `mapexport.exe` (standalone map exporter).
-3. Put this folder next to your `project-opfor-bfbc2` or `battlefield-opfor` folder (or set `OPFOR_ROOT` / `bfbc2 settings game-folder <dir>`): the tools read the game copy there.
+3. Put this folder next to your `battlefield-opfor` folder (or set `BFO_ROOT` / `bfbc2 settings game-folder <dir>`): the tools read the game there. Levels are prepared from it (`bfbc2 prepare_level <level>` or `--all [--era <era>]`) into the data root (`<data root>\work\prepared-levels`, round BFO-DATA1). The legacy `project-opfor-bfbc2` folder is only read when named (`--opfor` / `OPFOR_ROOT`).
 4. Run **`bfbc2.exe`** for CLI workflows (`bfbc2 --help` lists all subcommands; `bfbc2 baseline` runs the pure-Rust smoke/timing baseline) or **`bfbc2-editor.exe`** for the visual map editor (`bfbc2-editor.exe mp_005`; `--navmesh` opens its navigation view; `--dbx <file>` opens the DBX inspector). On a laptop with two GPUs, see "The 3D tools and your GPU" below.
 
 ### When something goes wrong

@@ -58,7 +58,12 @@ fn live(
 fn mp_005_live_list_is_the_frame_edits_and_picks() {
     let _gate = crate::gate();
     let opfor = common::opfor();
-    if !opfor.join("work").join("levels").join("mp_005").join("dist").is_dir() {
+    if !bc2_gamefs::game::work_dir(&opfor)
+        .join("levels")
+        .join("mp_005")
+        .join("dist")
+        .is_dir()
+    {
         println!("skipped: MP_005 not prepared");
         return;
     }

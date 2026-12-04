@@ -128,7 +128,10 @@ fn main() {
     std::fs::create_dir_all(&out).ok();
     let t = Instant::now();
     let (name, placed, weather) = common::placed(&opfor, &lvname).unwrap();
-    let package = !opfor.join("work").join("levels").join(lvname.to_lowercase()).is_dir();
+    let package = !bc2_gamefs::game::work_dir(&opfor)
+        .join("levels")
+        .join(lvname.to_lowercase())
+        .is_dir();
     let mut world = if package {
         World::load_package(&opfor, &lvname, &name, &placed, weather.as_deref()).unwrap()
     } else {

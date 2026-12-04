@@ -111,9 +111,19 @@ pub fn read(files: &Files, level: &str) -> Result<Placements, RenderError> {
                 out.objects.insert(guid, set);
             }
         } else if out.terrain.is_none() && ty.ends_with(".TerrainEntityData") {
+            // the terrain's folder (`terrains/<T>/<T>` -> `<T>`; a campaign's `terrains/<T>/terrain` -> `<T>`, round
+            // BFO-DATA1), as `level.terrain_name` reads it; a shorter path's last part
             out.terrain = reference(inst.child("TerrainAsset"))
                 .and_then(|r| path_of(&r))
-                .and_then(|p| p.rsplit('/').next().map(str::to_owned));
+                .and_then(|p| {
+                    let parts: Vec<&str> = p.split('/').collect();
+                    let at = if parts.len() >= 3 {
+                        1
+                    } else {
+                        parts.len().saturating_sub(1)
+                    };
+                    parts.get(at).map(|s| (*s).to_owned())
+                });
         } else if ty == "WorldRender.StaticEnvmapEntityData" {
             out.envmap = reference(inst.child("StaticEnvmap")).and_then(|r| path_of(&r));
         } else if ty.ends_with("ModelGroupEntityData") || ty.ends_with(".ForestEntityData") {

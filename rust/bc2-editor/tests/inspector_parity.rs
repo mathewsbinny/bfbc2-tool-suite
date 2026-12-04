@@ -40,6 +40,14 @@ fn recorded(lv: &str) -> Value {
     serde_json::from_str(&s).unwrap()
 }
 
+/// Round BFO-DATA1: whether battlefield-opfor's stockmp module (its bots layer: `SoldierSpawnEntityData` and
+/// `AreaOrderEntityData` added to every multiplayer level) overlays the level's bundle - then the level is not DICE's
+/// as the inspector recorded it (`OPFOR_ROOT=<game install>` compares it).
+fn bots_layer(root: &std::path::Path, lv: &str) -> bool {
+    bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
+        .is_some_and(|p| p.starts_with(root.join("modules").join("stockmp")))
+}
+
 #[test]
 fn outliner_lists_what_the_map_inspector_lists() {
     let _gate = crate::gate();
@@ -49,6 +57,10 @@ fn outliner_lists_what_the_map_inspector_lists() {
     };
     let mut checked = 0;
     for lv in LEVELS {
+        if bots_layer(&root, lv) {
+            println!("skipped {lv}: battlefield-opfor's stockmp bots layer overlays it");
+            continue;
+        }
         let found = match levels::load_options(&root, lv) {
             Ok(f) => f,
             Err(e) => {

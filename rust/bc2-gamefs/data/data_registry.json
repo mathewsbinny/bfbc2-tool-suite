@@ -195,6 +195,19 @@
       "wait_for": ["OR13", "OR15"]
     },
     {
+      "budget_gb": 25,
+      "consumers": ["bfbc2 prepare_level (NavKit's prepare, the editor's level copies) for battlefield-opfor and the retail install", "bc2-editor levels / package / prepare", "bc2-render's level folders and its examples", "bc2-causeway scene / bake", "bc2_gamefs::game::work_dir"],
+      "kind": "work",
+      "legacy": [],
+      "name": "prepared-levels",
+      "path": "prepared-levels",
+      "private": false,
+      "producer": "bfbc2 prepare_level <lv>|--all [--era <era>] [--opfor <root>] (round BFO-DATA1): one folder per source root (battlefield-opfor, the retail install), each laid out as Project OPFOR's work\\ was (levels\\<lv>, navkit\\common, navkit\\<lv>, editor\\levels\\<lv>)",
+      "regen_cost": "minutes per level (NavKit's unpack of a Dist level and the shared bundles), seconds for a module level",
+      "regenerable": "yes",
+      "wait_for": []
+    },
+    {
       "budget_gb": 4,
       "compat": "junction",
       "consumers": ["battlefield-opfor opfor-cli (work\\)"],

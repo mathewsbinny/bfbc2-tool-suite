@@ -158,8 +158,9 @@ the quick tier.
   folder is added once, so `sys.path` no longer grows per call. Each folder stays importable on its own, as Project
   OPFOR BFBC2's scripts use them.
 - **One path finder: `core/bfbc2core/paths.py`** (architecture step M1, `ARCHITECTURE_AUDIT.md` 4.4 and 8.3). It
-  finds Project OPFOR BFBC2 (`find_opfor`: the given folder, `OPFOR_ROOT`, then `project-opfor-bfbc2` inside,
-  beside or above the suite), its game copy and exe, the suite's built tools (`find_tool`) and the sibling projects
+  finds the root the tools read (`find_opfor`: the given folder, `BFO_ROOT`, `OPFOR_ROOT`, then `battlefield-opfor`
+  inside, beside or above the suite; since round BFO-DATA1 the legacy `project-opfor-bfbc2` is never discovered, and
+  prepared levels of battlefield-opfor and a game install live in the data root: `bc2_gamefs::game::work_dir`), its game copy and exe, the suite's built tools (`find_tool`) and the sibling projects
   (`sibling`: bf1943-tool-suite), the data root (`data_root`: `BFBC2_DATA`, the settings file's `data_root`,
   `_data` beside the suite) and BF1943's data in it (`bf1943_xenon`). It raises `GameCopyNotFound` / `ToolNotFound`.
   - The nine older locators (`navkit.find_opfor`, `menucommon.find_opfor`, `shaderdb.find_opfor`,

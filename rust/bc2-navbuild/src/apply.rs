@@ -187,7 +187,7 @@ pub fn apply(
 ) -> Res<String> {
     let path = match navtune_path.filter(|p| !p.is_empty()) {
         Some(p) => p.to_owned(),
-        None => join(&r.root, &["work", "navkit", lv, &format!("{lv}.navtune.json")])?,
+        None => join(&r.work, &["navkit", lv, &format!("{lv}.navtune.json")])?,
     };
     if !os::isfile(&path) {
         return Err(navkit_error(format!(

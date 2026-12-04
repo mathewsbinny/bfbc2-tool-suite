@@ -10,8 +10,9 @@
 //!     every prepared level (or the ones named): counts and timings; scenes (and bakes) written only with --out-dir
 //! ```
 //!
-//! `--opfor` names Project OPFOR BFBC2's folder (its `work\levels\<lv>` prepared by NavKit); default `OPFOR_ROOT`,
-//! else a `project-opfor-bfbc2` folder beside one of the current folder's parents. Nothing is written there.
+//! `--opfor` names the root the level was prepared from (`bfbc2 prepare_level`: battlefield-opfor's levels in the
+//! data root's prepared levels, a legacy folder's `work\levels\<lv>`); default `BFO_ROOT`, `OPFOR_ROOT`, else
+//! `battlefield-opfor` beside one of the current folder's parents (round BFO-DATA1). Nothing is written there.
 
 use std::path::{Path, PathBuf};
 use std::time::Instant;
@@ -85,25 +86,16 @@ impl Args {
     }
 }
 
-/// Project OPFOR's folder: `--opfor`, `OPFOR_ROOT`, else `project-opfor-bfbc2` beside the current folder or one of
-/// its parents.
+/// The root the levels were prepared from (round BFO-DATA1): `--opfor` (battlefield-opfor, a game install or a
+/// legacy folder), else `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside the current folder or one of its
+/// parents ([`bc2_gamefs::game::find_opfor`]). The legacy `project-opfor-bfbc2` is never discovered.
 fn opfor(a: &Args) -> Result<PathBuf, String> {
     if let Some(p) = a.get("opfor") {
         return Ok(PathBuf::from(p));
     }
-    if let Ok(p) = std::env::var("OPFOR_ROOT")
-        && !p.is_empty()
-    {
-        return Ok(PathBuf::from(p));
-    }
     let cwd = std::env::current_dir().map_err(|e| e.to_string())?;
-    for d in cwd.ancestors() {
-        let c = d.join("project-opfor-bfbc2");
-        if c.join("work").join("levels").is_dir() {
-            return Ok(c);
-        }
-    }
-    Err("no Project OPFOR folder: give --opfor or set OPFOR_ROOT".into())
+    bc2_gamefs::game::find_opfor(None, true, bc2_gamefs::game::Beside::Above(&[cwd.as_path()]))
+        .map_err(|e| e.to_string())
 }
 
 fn write(path: &Path, data: &[u8]) -> Result<(), String> {

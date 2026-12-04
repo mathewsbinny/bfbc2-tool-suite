@@ -166,7 +166,12 @@ fn whole_terrain(opts: Options, on_percent: usize) {
         ("sp_01", [-3.6, 205.5, -15.0], 1672.0),
         ("mp_005", [-24.0, 100.1, 23.1], 1706.0),
     ] {
-        if !opfor.join("work").join("levels").join(lv).join("dist").is_dir() {
+        if !bc2_gamefs::game::work_dir(&opfor)
+            .join("levels")
+            .join(lv)
+            .join("dist")
+            .is_dir()
+        {
             println!("{lv}: skipped, not prepared");
             continue;
         }

@@ -33,7 +33,7 @@ A block is one line `BundleSource <ref>` followed by one or more lines `BundleTa
 Each `<ref>` is a registry name (BNDL-LOC-2). A tool parses a block from its `BundleSource` line to the next blank
 line and leaves the head block alone; a block with an empty or whitespace-only line inside is malformed.
 
-[code: rust/bc2-editor/src/package.rs:80-100] [code: rust/bc2-levelwrite/src/export.rs:326-339]
+[code: rust/bc2-scene/src/levelprep.rs:100-121] [code: rust/bc2-levelwrite/src/export.rs:326-339]
 [test: rust/bc2-editor/src/package.rs::registry_and_paths] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
 [test: opfor:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused]
 
@@ -47,7 +47,7 @@ its contents come from.
 
 [test: retired: core/tests/test_spec_probes.py::registries]
 [data: stock: 899 of 899 sources game:, 0 duplicates; of the level, terrain, ingame and loader sources 33 x 4 have files in Dist and Package, 41 x 4 in Package only]
-[code: rust/bc2-editor/src/package.rs:106-114]
+[code: rust/bc2-scene/src/levelprep.rs:138-145]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

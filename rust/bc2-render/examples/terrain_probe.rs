@@ -26,7 +26,7 @@ use bc2_render::terrain::{Terrain, parse_visual};
 use bc2_render::u32_at;
 
 fn files_of(opfor: &std::path::Path, lv: &str) -> Files {
-    if opfor.join("work").join("levels").join(lv).is_dir() {
+    if bc2_gamefs::game::work_dir(opfor).join("levels").join(lv).is_dir() {
         Files::new(&level_folders(opfor, lv))
     } else {
         Files::bundles(&package_stack(&opfor.join("game"), lv).expect("a package level")).expect("bundles")

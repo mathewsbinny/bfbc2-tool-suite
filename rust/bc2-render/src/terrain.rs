@@ -789,10 +789,14 @@ impl Terrain {
         envmap: &str,
         cache: &mut TextureFiles,
     ) -> Result<Self, RenderError> {
-        let base = format!("Terrains/{name}/{name}");
-        let vt = files
-            .read(&format!("{base}.Visual.res"))
-            .ok_or_else(|| RenderError::Data(format!("{base}.Visual.res: not found")))?;
+        // the multiplayer terrains are `Terrains/<T>/<T>`, the campaign's `Terrains/<T>/Terrain` (round BFO-DATA1,
+        // AUD-BC1's gap): the first that is there
+        let named = format!("Terrains/{name}/{name}");
+        let campaign = format!("Terrains/{name}/Terrain");
+        let (base, vt) = [named.clone(), campaign]
+            .into_iter()
+            .find_map(|b| files.read(&format!("{b}.Visual.res")).map(|v| (b, v)))
+            .ok_or_else(|| RenderError::Data(format!("{named}.Visual.res: not found")))?;
         let visual = parse_visual(&vt)?;
         let map = visual
             .maps

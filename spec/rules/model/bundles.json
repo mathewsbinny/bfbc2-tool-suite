@@ -25,7 +25,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/package.rs:586-588"
+     "ref": "rust/bc2-scene/src/levelprep.rs:613-617"
     },
     {
      "kind": "code",
@@ -121,7 +121,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/package.rs:118-126"
+     "ref": "rust/bc2-scene/src/levelprep.rs:147-156"
     },
     {
      "kind": "code",
@@ -189,7 +189,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/package.rs:448-470"
+     "ref": "rust/bc2-scene/src/levelprep.rs:486-496"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-scene/src/levelprep.rs:510-524"
     },
     {
      "kind": "test",
@@ -213,7 +217,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/package.rs:468"
+     "ref": "rust/bc2-scene/src/levelprep.rs:496"
     },
     {
      "kind": "data",
@@ -253,7 +257,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/package.rs:6-12"
+     "ref": "rust/bc2-scene/src/levelprep.rs:6-12"
     },
     {
      "kind": "test",
@@ -277,7 +281,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-editor/src/package.rs:106-114"
+     "ref": "rust/bc2-scene/src/levelprep.rs:100-121"
     },
     {
      "kind": "test",
