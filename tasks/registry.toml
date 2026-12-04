@@ -8927,11 +8927,12 @@ decisions = [
 id = "rx-bc1-3"
 code = "RX-BC1-3"
 title = "BFBC1 emitters: translate BFBC1's own emitter VTex by default (12 Systems/Emitter entries ship mixed)"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "shaders"
 tags = ["bfbc1", "render-audit"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 4, t = 3, h = 10.0 }
 needs_slot = true
 est_h = 10.0

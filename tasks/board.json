@@ -13079,7 +13079,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-bc1-3",
-"lane": "next",
+"lane": "done",
 "note": "AUD-BC1 cluster C-EMIT, item E1: all 12 Systems/Emitter entries ship DICE's BFBC2 PC VTex programs (compiler 9.27.952.3022) mixed with our ShaderFragment programs on all three APIs, although port.rs runs bfbc1-level-shaders without --emitter-vtex (the faithful path is meant to apply). Blocks play: no (particles draw via the donor; unverified in game).",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
