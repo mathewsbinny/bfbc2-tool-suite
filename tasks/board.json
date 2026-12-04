@@ -8016,6 +8016,30 @@
 },
 {
 "category": "menus",
+"code": "MENU-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-06",
+"lane": "next",
+"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"input"
+],
+"title": "A real mouse pointer in the console-ported menus (BFBC1, BF1943, Onslaught's Xbox front end): hover focuses the item under the cursor, click activates it",
+"version": ""
+},
+{
+"category": "menus",
 "code": "MENU-DROPDOWN",
 "contention": false,
 "date": "2026-10-15",

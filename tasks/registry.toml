@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06"]
 
 [[priority]]
 rank = 3
@@ -5534,6 +5534,25 @@ scope = "Static study: how each game's menu system is loaded (APT movies, menu c
 source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "explore providing both console and PC menus / UI depending on the input method" },
+]
+
+[[task]]
+id = "menu-06"
+code = "MENU-06"
+title = "A real mouse pointer in the console-ported menus (BFBC1, BF1943, Onslaught's Xbox front end): hover focuses the item under the cursor, click activates it"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["baseline", "input"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus."
+scope = "Pick the method and record why: (a) host-side, reading the live APT display list (item clips, bounds, the menu's focus / items arrays) to map the cursor to an item and set focus through the movie's own navigation, no movie bytes; or (b) a checked Frame-0 ActionScript hit-test like opfor-apt's, injected at port time and gated by aptcheck. Cover every page type (lists, grids such as the awards grid, sliders, option cyclers, popups / dialogs, the Start screen), hover sounds as the pad's, the system cursor shown only while the mouse is in use (WM_SETCURSOR gate exists), BFBC1, BF1943 and the Onslaught Xbox front end once ONS-MENU-01 lands. Proof: a live walk of every top-level page per game by mouse alone. Coordinates with USER-01 (button decisions) and MENU-05 (console and PC menus by input method). Est 10 h."
+source = "the user, in conversation (2026-12-04) on keyboard and mouse in BF1943's menus; opfor-host console_input.rs, dx_overlay.rs; opfor-apt mouse_hittest.rs"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on keyboard and mouse in BF1943's menus", choice = "add a task for a real mouse pointer in the console menus" },
 ]
 
 [[task]]
