@@ -1875,6 +1875,29 @@
 "version": ""
 },
 {
+"category": "eras",
+"code": "BC1-FIX-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-fix-04",
+"lane": "next",
+"note": "LIVE-CRASH1: after the deploy-crash fix a player spawned on Harbour Day1 and Beachhead Day1, but on Monastery Day2, Ignition Day1 and the quick-match game the session stayed on kit selection (no crash). It may be the play driver's input rather than the game. Also: Ignition returned to the main menu by itself after about 5 minutes with no fault logged (probably the round ending; unverified).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bfbc1"
+],
+"title": "BFBC1: Monastery Day2, Ignition Day1 and the quick-match game stay on kit selection; the play driver's deploy keys do not work on two maps",
+"version": ""
+},
+{
 "category": "formats",
 "code": "BC1-PORT-03",
 "contention": false,
@@ -1958,6 +1981,30 @@
 "pacific"
 ],
 "title": "The two BF1943 repositories bundled and archived; battlefield-decomp-work set up",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-FIX-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-03",
+"lane": "next",
+"note": "LIVE-CRASH1: with BF43-FIX-01 fixed, Wake loads on engine mode 2 to the kit / spawn screen, but deploying fails: the HUD sends selectKit('undefined'). Likely the kit list the BF1943 spawn screen reads is empty or keyed differently (BF1943's 3 kits vs BFBC2's 4; BF43-SETUP-01's Vanilla / + split decides the final kit set).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus"
+],
+"title": "BF1943: no spawn - kit selection sends selectKit('undefined') after the levels load",
 "version": ""
 },
 {
@@ -3017,7 +3064,7 @@
 "depends": [],
 "id": "bfo-tidy1",
 "lane": "next",
-"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no. USER-01-PREP (2026-12-04) called opfor-host's ui_state.rs and menu_canvas.rs dead; that is wrong for ui_state.rs (hooks.rs sets its scene, dx_overlay.rs gates the XBM7 keyboard / mouse translation and the cursor on it): keep it. menu_canvas.rs (the host-drawn GDI+ BF1943 menu) is live code switched off by default (log: custom GDI+ MenuCanvas overlay enabled=false); decide with USER-01 / MENU-05 before removing it.",
+"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no. USER-01-PREP (2026-12-04) called opfor-host's ui_state.rs and menu_canvas.rs dead; that is wrong for ui_state.rs (hooks.rs sets its scene, dx_overlay.rs gates the XBM7 keyboard / mouse translation and the cursor on it): keep it. menu_canvas.rs (the host-drawn GDI+ BF1943 menu) is live code switched off by default (log: custom GDI+ MenuCanvas overlay enabled=false); decide with USER-01 / MENU-05 before removing it. LIVE-CRASH1 (2026-12-04): the suite's patch-site table still lists 0x5CA178 (BFBC1 frame-lock wait) and 0x982B00 (movie probe) as pending in patch_sites_check: add their entries.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -17212,12 +17259,12 @@
 "category": "bfbc1",
 "code": "BC1-FIX-01",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [],
 "id": "vr4-bc1-1",
-"lane": "next",
-"note": "Blocker 1 for BFBC1. Every Gold Rush map loads to the in-game menu and kit selection; Deploy crashes in a reference-count release at 0x41B8B0 called from 0x776A8C, inside the HUD command dispatcher the host intercepts at 0x7764F0 (era_ui detour), or freezes in the frame-job wait 0xA351A0. No player can spawn in MP. Find which HUD command and object the release hits, fix at the root (converter data or the era_ui detour), prove a spawn live.",
+"lane": "done",
+"note": "Blocker 1 for BFBC1. Every Gold Rush map loads to the in-game menu and kit selection; Deploy crashes in a reference-count release at 0x41B8B0 called from 0x776A8C, inside the HUD command dispatcher the host intercepts at 0x7764F0 (era_ui detour), or freezes in the frame-job wait 0xA351A0. No player can spawn in MP. Find which HUD command and object the release hits, fix at the root (converter data or the era_ui detour), prove a spawn live. Done 2026-12-04 (LIVE-CRASH1, BC1FIX1's e67bb64): not a refcount release; 0x776A8C is an atoi in the HUD selectWeapon case (0x776A2F) reading a second part BFBC1's one-part command lacks; the short commands are acknowledged and not passed on. Live: spawned, fired and reloaded on Harbour Day1 and Beachhead Day1. Open: BC1-FIX-04.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -17235,12 +17282,12 @@
 "category": "bfbc1",
 "code": "BC1-FIX-02",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [],
 "id": "vr4-bc1-2",
-"lane": "next",
-"note": "Blocker 2 for BFBC1, 8 dumps with one signature: the game thread waits forever in 0xA351A0 for a frame job that never finishes (SP_06/07/08, several MP maps, the menu's quick match). Probably the terrain / ShaderStateCache guard cluster still active: 0xB85900 and 0xB85920 skip a lock and its unlock separately, plus 0x9C28A9. Fix the converter gap the guards hide (guard-retirement manifest, the 25 BFBC1-only guards' two gaps), retire the guards, prove no freeze over 5 minutes on every level.",
+"lane": "done",
+"note": "Blocker 2 for BFBC1, 8 dumps with one signature: the game thread waits forever in 0xA351A0 for a frame job that never finishes (SP_06/07/08, several MP maps, the menu's quick match). Probably the terrain / ShaderStateCache guard cluster still active: 0xB85900 and 0xB85920 skip a lock and its unlock separately, plus 0x9C28A9. Fix the converter gap the guards hide (guard-retirement manifest, the 25 BFBC1-only guards' two gaps), retire the guards, prove no freeze over 5 minutes on every level. Done 2026-12-04 (LIVE-CRASH1, BC1FIX1): a lock-order deadlock in DICE's frame, not the guards: the render dispatch holds the display lock at 0x5CA178 while waiting for the UI update that needs it at 0x94F9CB; render_sync.rs moves the wait before the lock. Live: 5.5 min on SP_06 / 07 / 08 and 5+ min on 4 Gold Rush maps without a hang. The guards 0xB85900 / 0xB85920 / 0x9C28A9 still hit (a converter gap with no link to the freeze): retiring them moves to BC1-FIX-03.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -17263,7 +17310,7 @@
 "depends": [],
 "id": "vr4-bc1-3",
 "lane": "next",
-"note": "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits. AUD-BC1 (2026-12-04): offline renders of the same installed bundles draw terrain and lit objects, so the in-game no-terrain / black symptom is mostly runtime (ShaderStateCache / ShaderParameterBlock guards, HK-R6), except the 23 black meshes (BC1-SHD-02) and the refused patches (RX-BC1-1).",
+"note": "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits. AUD-BC1 (2026-12-04): offline renders of the same installed bundles draw terrain and lit objects, so the in-game no-terrain / black symptom is mostly runtime (ShaderStateCache / ShaderParameterBlock guards, HK-R6), except the 23 black meshes (BC1-SHD-02) and the refused patches (RX-BC1-1). From LIVE-CRASH1 (2026-12-04): the terrain / ShaderStateCache guards 0xB85900 / 0xB85920 / 0x9C28A9 still hit (624 / 624 / 55,718 on Ignition) after the freeze fix; they hide a converter gap (xenolith rendering work) and are retired here with the black meshes and flat sky.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -17281,14 +17328,14 @@
 "category": "menus",
 "code": "BC1-MENU-01",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [
 "xbm4b"
 ],
 "id": "vr4-bc1-4",
-"lane": "next",
-"note": "Blocker 4 for BFBC1. Multiplayer > Play Now > Unranked Quick Match loads the first campaign mission SP_01 (then hangs); Ranked / Join are not served; only the [dev] autostart reaches the MP maps. Route the BFBC1 MP start to a local host of the chosen Gold Rush map and mode (XBM34-0's start-route findings, XBM4B).",
+"lane": "done",
+"note": "Blocker 4 for BFBC1. Multiplayer > Play Now > Unranked Quick Match loads the first campaign mission SP_01 (then hangs); Ranked / Join are not served; only the [dev] autostart reaches the MP maps. Route the BFBC1 MP start to a local host of the chosen Gold Rush map and mode (XBM34-0's start-route findings, XBM4B). Done 2026-12-04 (LIVE-CRASH1 6bd6bd4): the ranked flag '0' of startQuickMatch matched as a level name ('0' is in Levels/SP_01_GreenAcres); Play Now now hosts a random Gold Rush map locally like the other eras. Live: Multiplayer > Play Now > Unranked loaded MP_Monastery_Day1.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -17381,14 +17428,14 @@
 "category": "bf1943-native",
 "code": "BF43-FIX-01",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [
 "gm2"
 ],
 "id": "vr4-bf43-1",
-"lane": "next",
-"note": "Blocker 1 for BF1943 (Vanilla and BF1943+). Wake, Guadalcanal, Iwo Jima and Coral Sea all crash at 0x980480 (inside 0x9803F0, a null read) about 2 s into the load, from autostart, Play Now and Play Air Superiority, with or without RenderDoc, right after ParseGameMod returns engine mode 2 (GM2, b78b3da). Likely a per-mode table with no mode-2 entry. First test: the host's detour_parse_game_mod returns mode 1 for BF1943 levels; if Wake passes 0x980480, fill the mode-2 entries properly (GM2 / GM4's era table) rather than keeping mode 1.",
+"lane": "done",
+"note": "Blocker 1 for BF1943 (Vanilla and BF1943+). Wake, Guadalcanal, Iwo Jima and Coral Sea all crash at 0x980480 (inside 0x9803F0, a null read) about 2 s into the load, from autostart, Play Now and Play Air Superiority, with or without RenderDoc, right after ParseGameMod returns engine mode 2 (GM2, b78b3da). Likely a per-mode table with no mode-2 entry. First test: the host's detour_parse_game_mod returns mode 1 for BF1943 levels; if Wake passes 0x980480, fill the mode-2 entries properly (GM2 / GM4's era table) rather than keeping mode 1. Done 2026-12-04 (LIVE-CRASH1, PLAY1's a720381): not the mode-2 table (mode 1 crashes at the same 0x980480); the BF1943 level descriptions kept the MP_012CQ donor's LoadingMovie, which no BF1943 bundle holds, so the Bink player at 0x9803F0 read through a null stream; era-tags clears it. Live: Wake loads on engine mode 2 to the kit / spawn screen. Next blocker: BF43-FIX-03.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
