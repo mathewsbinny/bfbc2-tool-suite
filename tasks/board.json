@@ -2619,13 +2619,13 @@
 "code": "BFO-DATA7",
 "contention": false,
 "date": "2026-12-04",
-"decided": false,
+"decided": true,
 "depends": [
 "bfo-data1"
 ],
 "id": "bfo-data7",
 "lane": "later",
-"note": "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json.",
+"note": "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json. Also (the user, 2026-12-04): the 8 env-gated opt-in tests become ordinary game-tier tests that discover their data (asset_preview_screenshots, g3 card_art / real_package_levels, g4 real_counts, g2 prepare on a stand-in root, game_view_package, project_versions canaries via small canary projects in tests/data, aptview real_bfbc1_xbox_movie skipping with a message when the console files are absent); and nav_parity::navigation_as_the_studio_showed_it is re-recorded on bfo after confirming ons_mp_002's 95 soldier spawns against DICE's Xbox data (the old 271 likely came from Napisal's PC level, as INSP-ONS1 found for ons_mp_004).",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -13561,6 +13561,31 @@
 "tooling"
 ],
 "title": "bc2-render: LOD and impostor switching by distance",
+"version": ""
+},
+{
+"category": "tooling",
+"code": "RX-TOOLS-6",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [
+"rx-tools-1"
+],
+"id": "rx-tools-6",
+"lane": "next",
+"note": "RX-TOOLS-1 (2026-12-04): (1) the game-tier test stock_levels_resolve_as_their_folder_did fails on bfo because the prepared nam_mp_002cq copy has no weather data: find why prepare_level drops the Vietnam level's weather (where the game reads it from on bfo's install) and fix the preparation, not the test; (2) renderqa world draws instanced-only undergrowth dark because the ugCacheColormap texture isn't supplied: supply it the way the game's undergrowth cache does. Coral Sea's beach_grass_01_mesh part names not matching its database (layouts taken from mp_004) belong to SCR4b (BF1943's own undergrowth). The user asked for the best fix (2026-12-04).",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 2
+},
+"tags": [
+"render-audit"
+],
+"title": "RX-TOOLS-1's data findings: nam_mp_002cq prepared without weather; renderqa's instanced undergrowth drawn without ugCacheColormap",
 "version": ""
 },
 {
