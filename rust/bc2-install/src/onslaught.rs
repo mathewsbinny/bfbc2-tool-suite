@@ -205,6 +205,21 @@ pub(crate) fn join(a: &str, b: &str) -> String {
     }
 }
 
+/// Round BFO-DATA2: a root's Onslaught builds (`build_ons_mp_*`, `linux_*`): `<root>\work\onslaught` when that is
+/// there (OPFOR's `work\onslaught` is a junction to the data set), else the registered `opfor-onslaught-builds` set's
+/// home, so a root without the folder (battlefield-opfor) still finds them.
+#[must_use]
+pub fn builds(root: &str) -> String {
+    let own = joins(root, &["work", "onslaught"]);
+    if std::path::Path::new(&own).is_dir() {
+        return own;
+    }
+    bc2_gamefs::data::registry::data_path("sources", "opfor-onslaught-builds")
+        .ok()
+        .filter(|p| p.is_dir())
+        .map_or(own, |p| p.to_string_lossy().into_owned())
+}
+
 pub(crate) fn joins(a: &str, parts: &[&str]) -> String {
     parts.iter().fold(a.to_owned(), |acc, p| join(&acc, p))
 }

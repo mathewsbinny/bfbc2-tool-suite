@@ -28,7 +28,7 @@ use bc2_convert::shadercmd;
 use regex::Regex;
 
 use super::port::{StageOut, find};
-use super::{OnsError, R, fbrb, join, joins, read, read_text, rmtree, write};
+use super::{OnsError, R, builds, fbrb, join, joins, read, read_text, rmtree, write};
 
 #[allow(clippy::expect_used, reason = "constant patterns, compiled by the tests")]
 fn re(p: &str) -> Regex {
@@ -946,7 +946,7 @@ pub fn audit(a: &Args, out: &mut StageOut) -> R<bool> {
         }
         shared.push(d);
     }
-    let pcdir = joins(&a.root, &["work", "onslaught", &format!("build_{lv}"), "pc"]);
+    let pcdir = joins(&builds(&a.root), &[&format!("build_{lv}"), "pc"]);
     let mut pcs = Vec::new();
     for s in ["level", "ingame"] {
         for w in ["pkg", "dist"] {

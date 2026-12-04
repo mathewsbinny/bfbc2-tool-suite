@@ -19,7 +19,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::port::{StageOut, find, read_text_utf8, write_text_utf8, xml_of};
-use super::{OnsError, R, Source, copy, dbx, fbrb, join, joins, pack, read, rmtree, stem4, write};
+use super::{OnsError, R, Source, builds, copy, dbx, fbrb, join, joins, pack, read, rmtree, stem4, write};
 
 /// The console levels (`console_common.LEVELS`).
 pub const LEVELS: [&str; 4] = ["ons_mp_002", "ons_mp_004", "ons_mp_005", "ons_mp_008"];
@@ -80,7 +80,7 @@ fn capitalize(s: &str) -> String {
 
 /// `console_setup(lv)`.
 pub fn console_setup(root: &str, lv: &str) -> R<Setup> {
-    let con = joins(root, &["work", "onslaught", &format!("build_{lv}"), "con_level"]);
+    let con = joins(&builds(root), &[&format!("build_{lv}"), "con_level"]);
     let xml = joins(&con, &["levels", &format!("{}.xml", lv.to_uppercase())]);
     if !std::path::Path::new(&xml).is_file() {
         xml_of(&format!("{}.dbx", stem4(&xml)))?;

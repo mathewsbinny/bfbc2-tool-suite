@@ -87,6 +87,15 @@ pub fn work_of(root: &str) -> String {
         .into_owned()
 }
 
+/// Round BFO-DATA2: a root's in-game samples folder ([`bc2_gamefs::game::samples_dir`]: `work/navsample`, else the
+/// registered `opfor-navsample` set's home).
+#[must_use]
+pub fn samples_of(root: &str, lv: &str) -> String {
+    bc2_gamefs::game::samples_dir(Path::new(root), lv)
+        .to_string_lossy()
+        .into_owned()
+}
+
 /// A root's folders as `navkit.Project` names them (no check that a game copy is there: the caller's).
 #[derive(Debug, Clone)]
 pub struct Root {
@@ -160,21 +169,21 @@ impl Root {
 
     /// `pr.samples(lv, suffix)`.
     pub fn samples(&self, lv: &str, suffix: &str) -> Res<String> {
-        join2(&self.samples_folder()?, &format!("{lv}_navkit{suffix}.bin"))
+        join2(&self.samples_folder(lv)?, &format!("{lv}_navkit{suffix}.bin"))
     }
 
     /// The samples' folder: `<work>\navsample`, or [`Root::samples_dir`].
-    pub fn samples_folder(&self) -> Res<String> {
+    pub fn samples_folder(&self, lv: &str) -> Res<String> {
         match &self.samples_dir {
             Some(d) => Ok(d.clone()),
-            None => join2(&self.work, "navsample"),
+            None => Ok(samples_of(&self.root, lv)),
         }
     }
 
     /// `pr.samples08(lv)`: `<lv>_navkit.bin`, or `<lv>_full.bin` of older campaign runs.
     pub fn samples08(&self, lv: &str) -> Res<Option<String>> {
         for name in [format!("{lv}_navkit"), format!("{lv}_full")] {
-            let q = join2(&self.samples_folder()?, &format!("{name}.bin"))?;
+            let q = join2(&self.samples_folder(lv)?, &format!("{name}.bin"))?;
             if os::isfile(&q) {
                 return Ok(Some(q));
             }
@@ -1215,7 +1224,7 @@ pub fn regress_samples(r: &Root, lv: &str) -> Res<(String, i64, i64)> {
     let l = r.level_work(lv)?;
     let mut samples = None;
     for name in [format!("{lv}_navkit"), format!("{lv}_full")] {
-        let p = join(&r.work, &["navsample", &format!("{name}.bin")])?;
+        let p = join(&r.samples_folder(lv)?, &[&format!("{name}.bin")])?;
         if os::isfile(&p) && os::isfile(&format!("{}_hi.bin", &p[..p.len() - 4])) {
             samples = Some(p);
             break;
@@ -1289,7 +1298,7 @@ pub fn regress_inputs(r: &Root, lv: &str, tool: ToolRun<'_>) -> Res<Inputs> {
     let mut inp = Inputs::new(PathBuf::from(&samples), xoff, zoff);
     inp.high = Some(PathBuf::from(format!("{}_hi.bin", &samples[..samples.len() - 4])));
     level_side_inputs(r, lv, &l, &mut inp, tool)?;
-    let p02 = join(&r.work, &["navsample", &format!("{lv}_navkit_p02.bin")])?;
+    let p02 = join(&r.samples_folder(lv)?, &[&format!("{lv}_navkit_p02.bin")])?;
     if os::isfile(&p02) {
         if DICE_DETAILED {
             return Err(Fail::Handoff); // DICE's choice in navregress.detailed_of: not ported (off since NKG2)
