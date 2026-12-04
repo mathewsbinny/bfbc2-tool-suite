@@ -31,6 +31,7 @@ parallel = ["causeway-build/parallel"]
 # reaches it through a junction at the same relative place)
 causeway-format = { path = "../../../causeway/crates/causeway-format" }
 causeway-build = { path = "../../../causeway/crates/causeway-build" }
+causeway-runtime = { path = "../../../causeway/crates/causeway-runtime" }
 # the suite's readers (their exact dependency versions come from the suite's workspace)
 bc2-formats = { path = "../bc2-formats" }
 bc2-scene = { path = "../bc2-scene" }

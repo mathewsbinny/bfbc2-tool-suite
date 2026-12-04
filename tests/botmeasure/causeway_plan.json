@@ -1,0 +1,238 @@
+{
+  "about": "CW14's bot gate on causeway's infantry layer (doc 05, 5.2): the 20 MP levels prepared in Project OPFOR BFBC2's work/levels (NavKit format) plus Valparaiso Rush and Atacama Conquest from stock-MP configs against DICE's Onslaught files. Points and meshes relative to Project OPFOR BFBC2's folder (--root), .cwnav files to the bake folder (--bakes; bc2-causeway batch --bake --out-dir). Each level is also measured on NavKit's work build (navkit_work) for the side-by-side; the baseline holds only the causeway rows.",
+  "generator": "causeway cw14 + bc2-causeway cw14 (scene-3)",
+  "levels": [
+    {
+      "name": "mp_001",
+      "points": {
+        "level_dir": "work/levels/mp_001"
+      },
+      "cwnav": "mp_001.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_001/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_001sr",
+      "points": {
+        "level_dir": "work/levels/mp_001sr"
+      },
+      "cwnav": "mp_001sr.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_001sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_002",
+      "points": {
+        "level_dir": "work/levels/mp_002"
+      },
+      "cwnav": "mp_002.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_002/pathdata.hpd",
+        "dice": "work/xbox_dlc/454108A800000002/ai/levels/ons_mp_002/infantry/pathdata.hpd"
+      },
+      "reference": "dice"
+    },
+    {
+      "name": "mp_002sr",
+      "points": {
+        "level_dir": "work/levels/mp_002sr"
+      },
+      "cwnav": "mp_002sr.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_002sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_003",
+      "points": {
+        "level_dir": "work/levels/mp_003"
+      },
+      "cwnav": "mp_003.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_003/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_004",
+      "points": {
+        "level_dir": "work/levels/mp_004"
+      },
+      "cwnav": "mp_004.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_004/pathdata.hpd",
+        "dice": "work/xbox_dlc/454108A800000002/ai/levels/ons_mp_004/infantry/pathdata.hpd"
+      },
+      "reference": "dice"
+    },
+    {
+      "name": "mp_004sdm",
+      "points": {
+        "level_dir": "work/levels/mp_004sdm"
+      },
+      "cwnav": "mp_004sdm.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_004sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_005",
+      "points": {
+        "level_dir": "work/levels/mp_005"
+      },
+      "cwnav": "mp_005.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_005/pathdata.hpd",
+        "dice": "work/backups/napisal_ons_2026-10-29/Output/win32/ai/levels/ons_mp_005gr/infantry/pathdata.hpd"
+      },
+      "reference": "dice"
+    },
+    {
+      "name": "mp_005sr",
+      "points": {
+        "level_dir": "work/levels/mp_005sr"
+      },
+      "cwnav": "mp_005sr.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_005sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_006",
+      "points": {
+        "level_dir": "work/levels/mp_006"
+      },
+      "cwnav": "mp_006.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_006/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_006cq",
+      "points": {
+        "level_dir": "work/levels/mp_006cq"
+      },
+      "cwnav": "mp_006cq.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_006cq/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_006sdm",
+      "points": {
+        "level_dir": "work/levels/mp_006sdm"
+      },
+      "cwnav": "mp_006sdm.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_006sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_007",
+      "points": {
+        "level_dir": "work/levels/mp_007"
+      },
+      "cwnav": "mp_007.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_007/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_007sdm",
+      "points": {
+        "level_dir": "work/levels/mp_007sdm"
+      },
+      "cwnav": "mp_007sdm.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_007sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_008",
+      "points": {
+        "level_dir": "work/levels/mp_008"
+      },
+      "cwnav": "mp_008.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_008/pathdata.hpd",
+        "dice": "work/xbox_dlc/454108A800000002/ai/levels/ons_mp_008/infantry/pathdata.hpd"
+      },
+      "reference": "dice"
+    },
+    {
+      "name": "mp_009cq",
+      "points": {
+        "level_dir": "work/levels/mp_009cq"
+      },
+      "cwnav": "mp_009cq.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_009cq/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_009gr",
+      "points": {
+        "level_dir": "work/levels/mp_009gr"
+      },
+      "cwnav": "mp_009gr.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_009gr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_009sdm",
+      "points": {
+        "level_dir": "work/levels/mp_009sdm"
+      },
+      "cwnav": "mp_009sdm.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_009sdm/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_012gr",
+      "points": {
+        "level_dir": "work/levels/mp_012gr"
+      },
+      "cwnav": "mp_012gr.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_012gr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_012sr",
+      "points": {
+        "level_dir": "work/levels/mp_012sr"
+      },
+      "cwnav": "mp_012sr.cwnav",
+      "meshes": {
+        "navkit_work": "work/navkit/mp_012sr/pathdata.hpd"
+      }
+    },
+    {
+      "name": "mp_002_rush",
+      "points": {
+        "config": "work/stockmp/mp_002/config.json"
+      },
+      "cwnav": "mp_002.cwnav",
+      "meshes": {
+        "dice_ons_mp_002": "work/xbox_dlc/454108A800000002/ai/levels/ons_mp_002/infantry/pathdata.hpd",
+        "navkit_work": "work/navkit/mp_002/pathdata.hpd"
+      },
+      "reference": "dice_ons_mp_002"
+    },
+    {
+      "name": "mp_005_conquest",
+      "points": {
+        "config": "work/stockmp/mp_005/config.json"
+      },
+      "cwnav": "mp_005.cwnav",
+      "meshes": {
+        "dice_ons_mp_005gr": "work/backups/napisal_ons_2026-10-29/Output/win32/ai/levels/ons_mp_005gr/infantry/pathdata.hpd",
+        "navkit_work": "work/navkit/mp_005/pathdata.hpd"
+      },
+      "reference": "dice_ons_mp_005gr"
+    }
+  ]
+}

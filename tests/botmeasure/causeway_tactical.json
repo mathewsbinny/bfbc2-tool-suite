@@ -1,0 +1,178 @@
+{
+  "mp_001": {
+    "tactical": {
+      "objectives": 4,
+      "objectives_with_2_lanes": 4,
+      "objectives_with_sniper_perch": 4,
+      "pairs_with_2_lanes": 20
+    }
+  },
+  "mp_001sr": {
+    "tactical": {
+      "objectives": 2,
+      "objectives_with_2_lanes": 2,
+      "objectives_with_sniper_perch": 2,
+      "pairs_with_2_lanes": 6
+    }
+  },
+  "mp_002": {
+    "tactical": {
+      "objectives": 10,
+      "objectives_with_2_lanes": 10,
+      "objectives_with_sniper_perch": 10,
+      "pairs_with_2_lanes": 128
+    }
+  },
+  "mp_002_rush": {
+    "tactical": {
+      "objectives": 10,
+      "objectives_with_2_lanes": 10,
+      "objectives_with_sniper_perch": 10,
+      "pairs_with_2_lanes": 128
+    }
+  },
+  "mp_002sr": {
+    "tactical": {
+      "objectives": 2,
+      "objectives_with_2_lanes": 2,
+      "objectives_with_sniper_perch": 2,
+      "pairs_with_2_lanes": 5
+    }
+  },
+  "mp_003": {
+    "tactical": {
+      "objectives": 3,
+      "objectives_with_2_lanes": 3,
+      "objectives_with_sniper_perch": 3,
+      "pairs_with_2_lanes": 16
+    }
+  },
+  "mp_004": {
+    "tactical": {
+      "objectives": 6,
+      "objectives_with_2_lanes": 6,
+      "objectives_with_sniper_perch": 6,
+      "pairs_with_2_lanes": 30
+    }
+  },
+  "mp_004sdm": {
+    "tactical": {
+      "objectives": 0,
+      "objectives_with_2_lanes": 0,
+      "objectives_with_sniper_perch": 0,
+      "pairs_with_2_lanes": 0
+    }
+  },
+  "mp_005": {
+    "tactical": {
+      "objectives": 3,
+      "objectives_with_2_lanes": 3,
+      "objectives_with_sniper_perch": 3,
+      "pairs_with_2_lanes": 23
+    }
+  },
+  "mp_005_conquest": {
+    "tactical": {
+      "objectives": 3,
+      "objectives_with_2_lanes": 3,
+      "objectives_with_sniper_perch": 3,
+      "pairs_with_2_lanes": 23
+    }
+  },
+  "mp_005sr": {
+    "tactical": {
+      "objectives": 2,
+      "objectives_with_2_lanes": 2,
+      "objectives_with_sniper_perch": 2,
+      "pairs_with_2_lanes": 8
+    }
+  },
+  "mp_006": {
+    "tactical": {
+      "objectives": 8,
+      "objectives_with_2_lanes": 7,
+      "objectives_with_sniper_perch": 8,
+      "pairs_with_2_lanes": 139
+    }
+  },
+  "mp_006cq": {
+    "tactical": {
+      "objectives": 3,
+      "objectives_with_2_lanes": 3,
+      "objectives_with_sniper_perch": 3,
+      "pairs_with_2_lanes": 29
+    }
+  },
+  "mp_006sdm": {
+    "tactical": {
+      "objectives": 0,
+      "objectives_with_2_lanes": 0,
+      "objectives_with_sniper_perch": 0,
+      "pairs_with_2_lanes": 0
+    }
+  },
+  "mp_007": {
+    "tactical": {
+      "objectives": 3,
+      "objectives_with_2_lanes": 3,
+      "objectives_with_sniper_perch": 3,
+      "pairs_with_2_lanes": 23
+    }
+  },
+  "mp_007sdm": {
+    "tactical": {
+      "objectives": 0,
+      "objectives_with_2_lanes": 0,
+      "objectives_with_sniper_perch": 0,
+      "pairs_with_2_lanes": 0
+    }
+  },
+  "mp_008": {
+    "tactical": {
+      "objectives": 4,
+      "objectives_with_2_lanes": 4,
+      "objectives_with_sniper_perch": 4,
+      "pairs_with_2_lanes": 38
+    }
+  },
+  "mp_009cq": {
+    "tactical": {
+      "objectives": 3,
+      "objectives_with_2_lanes": 3,
+      "objectives_with_sniper_perch": 3,
+      "pairs_with_2_lanes": 14
+    }
+  },
+  "mp_009gr": {
+    "tactical": {
+      "objectives": 10,
+      "objectives_with_2_lanes": 10,
+      "objectives_with_sniper_perch": 10,
+      "pairs_with_2_lanes": 165
+    }
+  },
+  "mp_009sdm": {
+    "tactical": {
+      "objectives": 0,
+      "objectives_with_2_lanes": 0,
+      "objectives_with_sniper_perch": 0,
+      "pairs_with_2_lanes": 0
+    }
+  },
+  "mp_012gr": {
+    "tactical": {
+      "objectives": 6,
+      "objectives_with_2_lanes": 6,
+      "objectives_with_sniper_perch": 6,
+      "pairs_with_2_lanes": 72
+    }
+  },
+  "mp_012sr": {
+    "tactical": {
+      "objectives": 2,
+      "objectives_with_2_lanes": 2,
+      "objectives_with_sniper_perch": 2,
+      "pairs_with_2_lanes": 8
+    }
+  }
+}

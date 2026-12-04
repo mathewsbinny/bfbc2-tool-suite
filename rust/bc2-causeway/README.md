@@ -8,6 +8,8 @@ The Battlefield: Bad Company 2 level adapter for causeway (round CW4; causeway's
 bc2tools causeway scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--root <folder>]
 bc2tools causeway bake <level> [--out <file.cwnav>] [--threads <n>] ...
 bc2tools causeway batch [--levels a,b] [--out-dir <folder>] [--bake] [--report <file.json>] [--expect <baseline.json>] ...
+bc2tools causeway measure <plan.json> [--root <folder>] [--bakes <folder>] [--out <results.json>] [--detail <routes.json>]
+                           [--baseline <results.json>] [--tactical-out <file>] [--tactical-baseline <file>] [--about <text>]
 ```
 
 `--root` (old name `--opfor`) is the root the level was prepared from (default `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside
@@ -17,6 +19,37 @@ is written to it. `--extent core` (the default) is round CW0's
 core box: the soldier spawns and objective areas plus `--margin` (250 m), inside NavKit's box; `full` is NavKit's box.
 `bake` writes the scene beside the `.cwnav`; today causeway-build writes the rasterised tile cache (CW1), the navmesh
 once causeway's CW2 stages exist, with no change here.
+
+## The bot gate: `measure` (round CW14)
+
+causeway's doc 05, 5.2: botmeasure's figures (routes spawn -> objective, median detour, islands, main-island share,
+walkable area) on causeway's infantry layer, written in BOTM-GATE-3's one-way format (`bfbc2-botmeasure` v1) so
+`bc2-navbuild`'s gate compares them. `<plan.json>` lists the levels:
+
+```json
+{"about": "...", "levels": [{"name": "mp_002", "points": {"level_dir": "<OPFOR>/work/levels/mp_002"},
+  "cwnav": "bakes/mp_002.cwnav", "meshes": {"navkit_work": "<OPFOR>/work/navkit/mp_002/pathdata.hpd"},
+  "reference": "navkit_work"}]}
+```
+
+`points` is a prepared level's folder (BOTM-PTS / AIR rules) or a stock-MP config (`{"config": "<config.json>"}`);
+relative paths are relative to `--root` (default: the plan's folder), `.cwnav` files to `--bakes` (default:
+`--root`). Each level is measured on its `.cwnav` (label `causeway`) and on every listed
+`.hpd` with the same points, so the rows compare like for like. `--out` writes the results, `--detail` the failed
+routes and the tactical summary per level (lanes per objective from each spawn group, sniper perches within 150 m),
+`--baseline` gates against stored results (exit 1 when a figure got worse), `--tactical-baseline` against stored
+tactical counts (objectives with two lanes and with a sniper perch may not fall; `--tactical-out` writes them). The
+stored gate (round CW14; bake the plan's levels first, `batch --bake --out-dir <folder>`):
+
+```text
+bc2tools causeway measure tests/botmeasure/causeway_plan.json --root <Project OPFOR BFBC2> --bakes <folder>
+    --baseline tests/botmeasure/causeway_baseline.json --tactical-baseline tests/botmeasure/causeway_tactical.json
+```
+
+Semantics that differ from NavKit's on purpose (`src/measure.rs`): a point joins the mesh as the runtime snaps it
+(within 15 m across and 4 m up or down, preferring a pair on one island), route lengths are the string-pulled path's
+(shorter than NavKit's node chains, so the detour is lower for the same route), and islands are the runtime's
+(portals and links), weighed by polygon area.
 
 ## What the scene holds
 
