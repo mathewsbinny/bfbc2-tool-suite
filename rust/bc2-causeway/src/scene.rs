@@ -38,8 +38,9 @@ use causeway_format::scene::{
 
 use crate::level::{BODIES, Blueprint, Level, Placed, Tri};
 
-/// The adapter's identity, in every scene's `META` and source hash.
-pub const ADAPTER: &str = concat!("bc2-causeway ", env!("CARGO_PKG_VERSION"), " scene-1");
+/// The adapter's identity, in every scene's `META` and source hash (scene-2, round CW7: quays and harbour pieces are
+/// dock sites).
+pub const ADAPTER: &str = concat!("bc2-causeway ", env!("CARGO_PKG_VERSION"), " scene-2");
 
 /// Which part of the level the scene covers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -486,7 +487,14 @@ pub fn object_site(bp: &str) -> Option<SiteKind> {
         Some(SiteKind::Deck)
     } else if last.contains("airstrip") || last.contains("runway") {
         Some(SiteKind::Airstrip)
-    } else if last.contains("jetty") || last.contains("pier") || last.contains("dock") {
+    } else if last.contains("jetty")
+        || last.contains("pier")
+        || last.contains("dock")
+        || last.contains("quay")
+        || last.contains("wharf")
+        // Arica Harbor's (MP_006) quay pieces, `harbour_02` / `_04` / `_07_45angle_01` (round CW7); not its fences
+        || (last.starts_with("harbour") && !last.contains("fence"))
+    {
         Some(SiteKind::Dock)
     } else {
         None
@@ -1335,6 +1343,11 @@ mod tests {
             object_site("objects/objects/jettysmall_2/jettysmall_2"),
             Some(SiteKind::Dock)
         );
+        assert_eq!(
+            object_site("objects/objects/harbour_04/harbour_04"),
+            Some(SiteKind::Dock)
+        );
+        assert_eq!(object_site("objects/objects/harbour_fence_1/harbour_fence_1"), None);
         assert_eq!(
             object_site("terrains/sp_008/props/airstrip/sp08_airstrip"),
             Some(SiteKind::Airstrip)

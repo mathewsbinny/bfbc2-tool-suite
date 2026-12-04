@@ -117,12 +117,20 @@ name = "causeway-build"
 version = "0.1.0"
 dependencies = [
  "causeway-format",
+ "causeway-runtime",
  "rayon",
 ]
 
 [[package]]
 name = "causeway-format"
 version = "0.1.0"
+
+[[package]]
+name = "causeway-runtime"
+version = "0.1.0"
+dependencies = [
+ "causeway-format",
+]
 
 [[package]]
 name = "crossbeam-deque"
