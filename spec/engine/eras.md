@@ -61,7 +61,7 @@ for the Pacific War today (DICE's 1943 slot), and battlefield-opfor maps 2 or 3 
 (ERA-RISK-5).
 
 [inferred: from the fixed lengths at 0x9422C8 - 0x9422FD, 0x77C9B2 - 0x77C9E2 and 0x77D0E1 - 0x77D111 (alloc 8, copy 7, end +7; the `BC2` branches alloc 4, copy 3, end +3), and ERA-UI-1]
-[code: opfor:src/tools/ww2/ww2_level_install.py:128] [code: opfor:src/dll/gamemode_rules.h:16]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_level_install.py:128] [code: opfor@5d0feba23202:src/dll/gamemode_rules.h:16]
 
 ### ERA-NAT-2: The era value is 0 - 3 everywhere; GM2's thunks keep registers and the stack
 
@@ -165,7 +165,7 @@ depends on it.
 [test: retired: core/tests/test_spec_probes.py::game_modes]
 [data: spec/probes/gamemodes.py, 2026-11-27: patch ranges `setter.entry` 0x75FCB0+8 and `setter.gate` 0x75FCC0+15]
 [exe: BFBC2Game.exe 0x75FCC0 - 0x75FCEE; 0x920C00 - 0x920C61 (stores its argument to +0xC8C90 at 0x920C0E, posts message 0x25 when +0xC38D4 is 0); 0x94EB2E - 0x94EB3F]
-[code: opfor:src/dll/patches.cpp:87-109]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:87-109]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -528,7 +528,7 @@ both for era 2.
 Vietnam's levels keep `nam`. No check changes, so nothing is bypassed; the new content is simply not gated.
 
 [inferred: from ERA-LIC-1 and GMD-DATA-3]
-[code: opfor:src/tools/ww2/ww2_level_install.py:128]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_level_install.py:128]
 
 ## 6. Risks
 
@@ -627,7 +627,7 @@ Status: **inferred** · Variants: PC
   era 2.
 
 [inferred: from ERA-NAT-1, ERA-UI-3 and ERA-LIC-3 against OPFOR's module and installer as read on 2026-11-27]
-[code: opfor:src/dll/gamemode_rules.h:44] [code: opfor:src/tools/ww2/ww2_level_install.py:128]
+[code: opfor@5d0feba23202:src/dll/gamemode_rules.h:44] [code: opfor@5d0feba23202:src/tools/ww2/ww2_level_install.py:128]
 
 ## Pending playtests (in-game tests are paused)
 

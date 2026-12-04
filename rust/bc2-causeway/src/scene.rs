@@ -39,8 +39,8 @@ use causeway_format::scene::{
 use crate::level::{BODIES, Blueprint, Level, Placed, Tri};
 
 /// The adapter's identity, in every scene's `META` and source hash (scene-2, round CW7: quays and harbour pieces are
-/// dock sites).
-pub const ADAPTER: &str = concat!("bc2-causeway ", env!("CARGO_PKG_VERSION"), " scene-2");
+/// dock sites; scene-3, round CW14: `DisablePathfinding = PdtWhenAlive` objects' intact pieces are no solid).
+pub const ADAPTER: &str = concat!("bc2-causeway ", env!("CARGO_PKG_VERSION"), " scene-3");
 
 /// Which part of the level the scene covers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -90,6 +90,9 @@ pub struct Counts {
     pub objects_in_extent: usize,
     /// Dynamic objects left out of the solids.
     pub dynamic_objects: usize,
+    /// Objects whose blueprint says `DisablePathfinding = PdtWhenAlive` (doors, gates): their intact pieces left out
+    /// of the solids (round CW14).
+    pub pass_when_alive: usize,
     /// Destructible objects, parts, states.
     pub dest_objects: usize,
     /// Parts.
@@ -136,7 +139,7 @@ impl Counts {
     pub fn line(&self) -> String {
         format!(
             "pieces={} solid_tris={} static={} dest_intact={} dest_later={} no_nav={} ladder_tris={} objects={} \
-             dynamic_skipped={} dest_objects={} parts={} states={} ruins={} hf={}x{} hf_clamped={} water_bodies={} \
+             dynamic_skipped={} pass_when_alive={} dest_objects={} parts={} states={} ruins={} hf={}x{} hf_clamped={} water_bodies={} \
              water_tris={} ladders={} spawners={} seats={} spawners_unresolved={} scripted={} helipads={} docks={} \
              airstrips={} decks={} soldier_spawns={} vehicle_spawns={} objectives={} classes={}",
             self.pieces,
@@ -148,6 +151,7 @@ impl Counts {
             self.ladder_tris,
             self.objects_in_extent,
             self.dynamic_objects,
+            self.pass_when_alive,
             self.dest_objects,
             self.dest_parts,
             self.dest_states,
@@ -593,9 +597,18 @@ pub fn build_scene(lv: &Level, opts: &Options) -> (Scene, Counts) {
             sites.push((k, o));
         }
         let no_nav = o.flags.as_ref().is_some_and(|f| f.forbid || f.exclude);
+        // DICE's DisablePathfinding = PdtWhenAlive (every door and gate of the stock levels): the object does not
+        // exist for pathfinding while it is alive, so its intact pieces are no solid; its later (damaged,
+        // destroyed) states' pieces stay, tagged as usual. NavKit's levelobjects drops the same objects
+        // (dynamic_tris.npy: "path data treats them as absent"). Round CW14: without this every door closed a
+        // house, and M-COMs inside houses joined 40-70 m2 islands.
+        let pass_alive = o.flags.as_ref().is_some_and(|f| f.disable == "PdtWhenAlive");
+        if pass_alive {
+            b.c.pass_when_alive += 1;
+        }
         let ladder = ladder_bps.contains(o.bp.as_str());
         for p in &bp.pieces {
-            if !BODIES.contains(&p.body) {
+            if !BODIES.contains(&p.body) || (pass_alive && p.part.is_none_or(|(_, st)| st == 0)) {
                 continue;
             }
             let tris: Vec<Tri> = p

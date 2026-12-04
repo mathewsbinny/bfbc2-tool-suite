@@ -252,7 +252,7 @@ child index while walking an object's part tree: a cull tree that does not descr
 the AI as well as by the renderer (CULL-SLOT-3).
 
 [exe: BFBC2Game.exe AI sphere query 0x577390 -> cull-tree walk 0x56C4E0, fault at level load (console Nelson Bay, 2026-10-29)]
-[doc: opfor:src/dll/levelfix.cpp:86-90]
+[doc: opfor@5d0feba23202:src/dll/levelfix.cpp:86-90]
 
 ### AI-CRASH-2: The AI start can wait for a resource that never loads
 
@@ -262,7 +262,7 @@ During the AI's start Kynapse waits for each resource it asks for (0x010074E0); 
 sub-files under another level's name, LOAD-PART-5) is a hang there rather than a crash.
 
 [exe: BFBC2Game.exe Kynapse wait-ready 0x010074E0 (probe "AI: Kynapse wait-ready"; the crash reader's symbol table)]
-[doc: opfor:src/dll/probes.cpp:113] [doc: rust/bc2-cli/src/crash/symbols_795745.txt:47]
+[doc: opfor@5d0feba23202:src/dll/probes.cpp:113] [doc: rust/bc2-cli/src/crash/symbols_795745.txt:47]
 
 ### AI-CRASH-3: An AI level needs the server's static-group physics
 
@@ -287,7 +287,7 @@ wrote each sector's nodes sorted (HPD-NODE-2); DICE's files never hit it. The cr
 the original path data).
 
 [exe: BFBC2Game.exe purecall handler 0x401090 from 0x01046AB3 (Kynapse release 0x01046AA0, from 0x010A248A in the container destructor 0x010A2450), at exit after a NavKit play test, 2026-10-19]
-[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:450-461] [doc: opfor:src/dll/probes.cpp:118-119]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:450-461] [doc: opfor@5d0feba23202:src/dll/probes.cpp:118-119]
 [doc: rust/bc2-cli/src/crash/symbols_795745.txt:48]
 
 ## Open questions

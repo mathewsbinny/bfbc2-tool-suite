@@ -156,7 +156,7 @@ fails and would break the installers. Three measures cover it instead:
   retail in minutes.
 
 **One root against per-project data folders.** Keeping data in each project means:
-- every cross-project consumer needs a sibling path: bfo reads OPFOR's game\, three projects read the BF1943
+- every cross-project consumer needs a sibling path: the suite's tools read bfo's engine\, three projects read the BF1943
   extraction, bfo and xenolith read the ISO;
 - every project keeps its own copies (the 64 GB);
 - every repository delete is a data delete.

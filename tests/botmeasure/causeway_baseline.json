@@ -1,0 +1,878 @@
+{
+  "format": "bfbc2-botmeasure",
+  "version": 1,
+  "rules": {
+    "join_xz": 15.0,
+    "join_y": 4.0,
+    "run_speed": 3.5,
+    "sprint_speed": 6.3,
+    "cell_area_m2": 0.64,
+    "large_island_nodes": 25
+  },
+  "tolerance": {
+    "found_pct": 0.0,
+    "len_median_pct": 2.0,
+    "detour_median": 0.02,
+    "islands_ge25": 0,
+    "main_nodes_pct": 1.0,
+    "walkable_area_pct": 2.0,
+    "one_way_trap_nodes": 0
+  },
+  "generator": "causeway cw14 + bc2-causeway cw14",
+  "about": "CW14 (2026-12-04): the causeway baseline of the bot gate (doc 05, 5.2; plan causeway_plan.json): causeway's infantry layer (0.2 m, scene-3 adapter) on 22 rows. It may only improve (BOTM-GATE-3). Against NavKit's work builds with the same points: 1 better (mp_006cq), 20 equal, 1 worse (mp_012gr: one spawn on an upper floor whose floors are an island of their own, 2 routes). main_nodes_pct is the polygon share of the largest island (by area); causeway keeps roofs and interiors as their own islands and its polygons are not NavKit's nodes, so it is not comparable with NavKit's node share.",
+  "levels": {
+    "mp_001": {
+      "points": {
+        "source": "MP_001.xml",
+        "spawns": 67,
+        "objectives": 4,
+        "pairs": 268,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 54883,
+          "edges": 0,
+          "islands": 1302,
+          "islands_ge25": 94,
+          "main_nodes_pct": 68.82,
+          "cells_0p8": 1166596,
+          "walkable_area_m2": 746621,
+          "main_area_m2": 512818,
+          "spawn_to_objective": {
+            "pairs": 268,
+            "found": 268,
+            "found_pct": 100.0,
+            "len_median_m": 192.4,
+            "detour_median": 1.127,
+            "run_s_median": 55.0,
+            "sprint_s_median": 30.5,
+            "run_s_max": 145.2,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_001.cwnav",
+          "sha1": "6b5b83ede07671ee"
+        }
+      }
+    },
+    "mp_001sr": {
+      "points": {
+        "source": "MP_001SR.xml",
+        "spawns": 16,
+        "objectives": 2,
+        "pairs": 16,
+        "advance_pairs": 1
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 54922,
+          "edges": 0,
+          "islands": 1302,
+          "islands_ge25": 94,
+          "main_nodes_pct": 68.84,
+          "cells_0p8": 1166463,
+          "walkable_area_m2": 746536,
+          "main_area_m2": 512733,
+          "spawn_to_objective": {
+            "pairs": 16,
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 87.2,
+            "detour_median": 1.329,
+            "run_s_median": 24.9,
+            "sprint_s_median": 13.8,
+            "run_s_max": 49.1,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 1,
+            "found": 1,
+            "found_pct": 100.0,
+            "len_median_m": 144.7,
+            "detour_median": 1.255,
+            "run_s_median": 41.3,
+            "sprint_s_median": 23.0,
+            "run_s_max": 41.3,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_001sr.cwnav",
+          "sha1": "f2d83647ba6b0199"
+        }
+      }
+    },
+    "mp_002": {
+      "points": {
+        "source": "MP_002.xml",
+        "spawns": 111,
+        "objectives": 10,
+        "pairs": 222,
+        "advance_pairs": 16
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 43243,
+          "edges": 0,
+          "islands": 901,
+          "islands_ge25": 76,
+          "main_nodes_pct": 55.12,
+          "cells_0p8": 645463,
+          "walkable_area_m2": 413096,
+          "main_area_m2": 256446,
+          "spawn_to_objective": {
+            "pairs": 222,
+            "found": 222,
+            "found_pct": 100.0,
+            "len_median_m": 118.2,
+            "detour_median": 1.142,
+            "run_s_median": 33.8,
+            "sprint_s_median": 18.8,
+            "run_s_max": 86.7,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 16,
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 211.4,
+            "detour_median": 1.13,
+            "run_s_median": 60.4,
+            "sprint_s_median": 33.5,
+            "run_s_max": 79.5,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_002.cwnav",
+          "sha1": "4db8158bcfc7dc1a"
+        }
+      }
+    },
+    "mp_002_rush": {
+      "points": {
+        "source": "config.json",
+        "spawns": 40,
+        "objectives": 10,
+        "pairs": 80,
+        "advance_pairs": 16
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 43243,
+          "edges": 0,
+          "islands": 901,
+          "islands_ge25": 76,
+          "main_nodes_pct": 55.12,
+          "cells_0p8": 645463,
+          "walkable_area_m2": 413096,
+          "main_area_m2": 256446,
+          "spawn_to_objective": {
+            "pairs": 80,
+            "found": 80,
+            "found_pct": 100.0,
+            "len_median_m": 109.2,
+            "detour_median": 1.172,
+            "run_s_median": 31.2,
+            "sprint_s_median": 17.3,
+            "run_s_max": 78.7,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 16,
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 211.4,
+            "detour_median": 1.13,
+            "run_s_median": 60.4,
+            "sprint_s_median": 33.5,
+            "run_s_max": 79.5,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_002.cwnav",
+          "sha1": "4db8158bcfc7dc1a"
+        }
+      }
+    },
+    "mp_002sr": {
+      "points": {
+        "source": "MP_002SR.xml",
+        "spawns": 21,
+        "objectives": 2,
+        "pairs": 21,
+        "advance_pairs": 1
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 43185,
+          "edges": 0,
+          "islands": 903,
+          "islands_ge25": 76,
+          "main_nodes_pct": 55.04,
+          "cells_0p8": 645288,
+          "walkable_area_m2": 412984,
+          "main_area_m2": 256300,
+          "spawn_to_objective": {
+            "pairs": 21,
+            "found": 21,
+            "found_pct": 100.0,
+            "len_median_m": 107.5,
+            "detour_median": 1.184,
+            "run_s_median": 30.7,
+            "sprint_s_median": 17.1,
+            "run_s_max": 44.7,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 1,
+            "found": 1,
+            "found_pct": 100.0,
+            "len_median_m": 169.5,
+            "detour_median": 1.162,
+            "run_s_median": 48.4,
+            "sprint_s_median": 26.9,
+            "run_s_max": 48.4,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_002sr.cwnav",
+          "sha1": "12260fabced88fc1"
+        }
+      }
+    },
+    "mp_003": {
+      "points": {
+        "source": "MP_003.xml",
+        "spawns": 50,
+        "objectives": 3,
+        "pairs": 150,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 61937,
+          "edges": 0,
+          "islands": 1238,
+          "islands_ge25": 137,
+          "main_nodes_pct": 60.98,
+          "cells_0p8": 888538,
+          "walkable_area_m2": 568664,
+          "main_area_m2": 453908,
+          "spawn_to_objective": {
+            "pairs": 150,
+            "found": 150,
+            "found_pct": 100.0,
+            "len_median_m": 200.9,
+            "detour_median": 1.232,
+            "run_s_median": 57.4,
+            "sprint_s_median": 31.9,
+            "run_s_max": 87.7,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_003.cwnav",
+          "sha1": "7fa7f163f019fe9c"
+        }
+      }
+    },
+    "mp_004": {
+      "points": {
+        "source": "MP_004.xml",
+        "spawns": 79,
+        "objectives": 6,
+        "pairs": 158,
+        "advance_pairs": 8
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 75264,
+          "edges": 0,
+          "islands": 1511,
+          "islands_ge25": 191,
+          "main_nodes_pct": 50.55,
+          "cells_0p8": 1217658,
+          "walkable_area_m2": 779301,
+          "main_area_m2": 470388,
+          "spawn_to_objective": {
+            "pairs": 158,
+            "found": 158,
+            "found_pct": 100.0,
+            "len_median_m": 233.9,
+            "detour_median": 1.195,
+            "run_s_median": 66.8,
+            "sprint_s_median": 37.1,
+            "run_s_max": 210.2,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 8,
+            "found": 8,
+            "found_pct": 100.0,
+            "len_median_m": 292.8,
+            "detour_median": 1.322,
+            "run_s_median": 83.6,
+            "sprint_s_median": 46.5,
+            "run_s_max": 112.3,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_004.cwnav",
+          "sha1": "5bff8704de70618e"
+        }
+      }
+    },
+    "mp_004sdm": {
+      "points": {
+        "source": "MP_004SDM.xml",
+        "spawns": 19,
+        "objectives": 0,
+        "pairs": 0,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 75004,
+          "edges": 0,
+          "islands": 1505,
+          "islands_ge25": 191,
+          "main_nodes_pct": 50.42,
+          "cells_0p8": 1217795,
+          "walkable_area_m2": 779389,
+          "main_area_m2": 470548,
+          "spawn_to_objective": {
+            "pairs": 0,
+            "found": 0,
+            "found_pct": null,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_004sdm.cwnav",
+          "sha1": "eaa1f39cb631b382"
+        }
+      }
+    },
+    "mp_005": {
+      "points": {
+        "source": "MP_005.xml",
+        "spawns": 41,
+        "objectives": 3,
+        "pairs": 123,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 31413,
+          "edges": 0,
+          "islands": 387,
+          "islands_ge25": 39,
+          "main_nodes_pct": 87.21,
+          "cells_0p8": 2122125,
+          "walkable_area_m2": 1358160,
+          "main_area_m2": 1338793,
+          "spawn_to_objective": {
+            "pairs": 123,
+            "found": 108,
+            "found_pct": 87.8,
+            "len_median_m": 193.8,
+            "detour_median": 1.063,
+            "run_s_median": 55.4,
+            "sprint_s_median": 30.8,
+            "run_s_max": 179.2,
+            "fail_reasons": {
+              "the points are on different islands": 15
+            }
+          },
+          "file": "bakes5/mp_005.cwnav",
+          "sha1": "33f4661716553b59"
+        }
+      }
+    },
+    "mp_005_conquest": {
+      "points": {
+        "source": "config.json",
+        "spawns": 16,
+        "objectives": 3,
+        "pairs": 48,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 31413,
+          "edges": 0,
+          "islands": 387,
+          "islands_ge25": 39,
+          "main_nodes_pct": 87.21,
+          "cells_0p8": 2122125,
+          "walkable_area_m2": 1358160,
+          "main_area_m2": 1338793,
+          "spawn_to_objective": {
+            "pairs": 48,
+            "found": 48,
+            "found_pct": 100.0,
+            "len_median_m": 465.4,
+            "detour_median": 1.055,
+            "run_s_median": 133.0,
+            "sprint_s_median": 73.9,
+            "run_s_max": 190.6,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_005.cwnav",
+          "sha1": "33f4661716553b59"
+        }
+      }
+    },
+    "mp_005sr": {
+      "points": {
+        "source": "MP_005SR.xml",
+        "spawns": 23,
+        "objectives": 2,
+        "pairs": 23,
+        "advance_pairs": 1
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 20534,
+          "edges": 0,
+          "islands": 311,
+          "islands_ge25": 30,
+          "main_nodes_pct": 85.81,
+          "cells_0p8": 1241346,
+          "walkable_area_m2": 794461,
+          "main_area_m2": 779514,
+          "spawn_to_objective": {
+            "pairs": 23,
+            "found": 23,
+            "found_pct": 100.0,
+            "len_median_m": 63.9,
+            "detour_median": 1.162,
+            "run_s_median": 18.3,
+            "sprint_s_median": 10.1,
+            "run_s_max": 47.4,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 1,
+            "found": 1,
+            "found_pct": 100.0,
+            "len_median_m": 127.9,
+            "detour_median": 1.178,
+            "run_s_median": 36.5,
+            "sprint_s_median": 20.3,
+            "run_s_max": 36.5,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_005sr.cwnav",
+          "sha1": "eb32712455c1440e"
+        }
+      }
+    },
+    "mp_006": {
+      "points": {
+        "source": "MP_006.xml",
+        "spawns": 104,
+        "objectives": 10,
+        "pairs": 208,
+        "advance_pairs": 16
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 97407,
+          "edges": 0,
+          "islands": 1292,
+          "islands_ge25": 100,
+          "main_nodes_pct": 85.75,
+          "cells_0p8": 2481158,
+          "walkable_area_m2": 1587941,
+          "main_area_m2": 1522995,
+          "spawn_to_objective": {
+            "pairs": 208,
+            "found": 208,
+            "found_pct": 100.0,
+            "len_median_m": 143.8,
+            "detour_median": 1.152,
+            "run_s_median": 41.1,
+            "sprint_s_median": 22.8,
+            "run_s_max": 154.3,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 16,
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 198.5,
+            "detour_median": 1.171,
+            "run_s_median": 56.7,
+            "sprint_s_median": 31.5,
+            "run_s_max": 87.7,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_006.cwnav",
+          "sha1": "59412882e4b824f9"
+        }
+      }
+    },
+    "mp_006cq": {
+      "points": {
+        "source": "MP_006CQ.xml",
+        "spawns": 65,
+        "objectives": 3,
+        "pairs": 195,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 97015,
+          "edges": 0,
+          "islands": 1285,
+          "islands_ge25": 101,
+          "main_nodes_pct": 85.74,
+          "cells_0p8": 2482355,
+          "walkable_area_m2": 1588707,
+          "main_area_m2": 1523824,
+          "spawn_to_objective": {
+            "pairs": 195,
+            "found": 195,
+            "found_pct": 100.0,
+            "len_median_m": 124.5,
+            "detour_median": 1.107,
+            "run_s_median": 35.6,
+            "sprint_s_median": 19.8,
+            "run_s_max": 95.1,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_006cq.cwnav",
+          "sha1": "6b2d49615dba23ee"
+        }
+      }
+    },
+    "mp_006sdm": {
+      "points": {
+        "source": "MP_006SDM.xml",
+        "spawns": 30,
+        "objectives": 0,
+        "pairs": 0,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 96903,
+          "edges": 0,
+          "islands": 1282,
+          "islands_ge25": 101,
+          "main_nodes_pct": 85.73,
+          "cells_0p8": 2482789,
+          "walkable_area_m2": 1588985,
+          "main_area_m2": 1524136,
+          "spawn_to_objective": {
+            "pairs": 0,
+            "found": 0,
+            "found_pct": null,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_006sdm.cwnav",
+          "sha1": "6b32df807b72f930"
+        }
+      }
+    },
+    "mp_007": {
+      "points": {
+        "source": "MP_007.xml",
+        "spawns": 49,
+        "objectives": 3,
+        "pairs": 147,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 40504,
+          "edges": 0,
+          "islands": 677,
+          "islands_ge25": 98,
+          "main_nodes_pct": 71.96,
+          "cells_0p8": 539321,
+          "walkable_area_m2": 345165,
+          "main_area_m2": 281058,
+          "spawn_to_objective": {
+            "pairs": 147,
+            "found": 147,
+            "found_pct": 100.0,
+            "len_median_m": 171.4,
+            "detour_median": 1.16,
+            "run_s_median": 49.0,
+            "sprint_s_median": 27.2,
+            "run_s_max": 108.5,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_007.cwnav",
+          "sha1": "b974f9437358ed11"
+        }
+      }
+    },
+    "mp_007sdm": {
+      "points": {
+        "source": "MP_007SDM.xml",
+        "spawns": 19,
+        "objectives": 0,
+        "pairs": 0,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 38788,
+          "edges": 0,
+          "islands": 611,
+          "islands_ge25": 90,
+          "main_nodes_pct": 73.21,
+          "cells_0p8": 505488,
+          "walkable_area_m2": 323512,
+          "main_area_m2": 266288,
+          "spawn_to_objective": {
+            "pairs": 0,
+            "found": 0,
+            "found_pct": null,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_007sdm.cwnav",
+          "sha1": "a7f289025d1511e1"
+        }
+      }
+    },
+    "mp_008": {
+      "points": {
+        "source": "MP_008.xml",
+        "spawns": 52,
+        "objectives": 6,
+        "pairs": 104,
+        "advance_pairs": 8
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 42953,
+          "edges": 0,
+          "islands": 405,
+          "islands_ge25": 59,
+          "main_nodes_pct": 86.09,
+          "cells_0p8": 763474,
+          "walkable_area_m2": 488623,
+          "main_area_m2": 454184,
+          "spawn_to_objective": {
+            "pairs": 104,
+            "found": 104,
+            "found_pct": 100.0,
+            "len_median_m": 101.3,
+            "detour_median": 1.252,
+            "run_s_median": 29.0,
+            "sprint_s_median": 16.1,
+            "run_s_max": 61.7,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 8,
+            "found": 8,
+            "found_pct": 100.0,
+            "len_median_m": 170.0,
+            "detour_median": 1.272,
+            "run_s_median": 48.6,
+            "sprint_s_median": 27.0,
+            "run_s_max": 53.6,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_008.cwnav",
+          "sha1": "9d88c2eb59690fea"
+        }
+      }
+    },
+    "mp_009cq": {
+      "points": {
+        "source": "MP_009CQ.xml",
+        "spawns": 50,
+        "objectives": 3,
+        "pairs": 150,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 75838,
+          "edges": 0,
+          "islands": 1965,
+          "islands_ge25": 213,
+          "main_nodes_pct": 38.21,
+          "cells_0p8": 691259,
+          "walkable_area_m2": 442406,
+          "main_area_m2": 202875,
+          "spawn_to_objective": {
+            "pairs": 150,
+            "found": 150,
+            "found_pct": 100.0,
+            "len_median_m": 143.5,
+            "detour_median": 1.113,
+            "run_s_median": 41.0,
+            "sprint_s_median": 22.8,
+            "run_s_max": 78.4,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_009cq.cwnav",
+          "sha1": "38990f83ad121541"
+        }
+      }
+    },
+    "mp_009gr": {
+      "points": {
+        "source": "MP_009GR.xml",
+        "spawns": 140,
+        "objectives": 10,
+        "pairs": 280,
+        "advance_pairs": 16
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 75954,
+          "edges": 0,
+          "islands": 1986,
+          "islands_ge25": 212,
+          "main_nodes_pct": 32.8,
+          "cells_0p8": 691554,
+          "walkable_area_m2": 442595,
+          "main_area_m2": 168706,
+          "spawn_to_objective": {
+            "pairs": 280,
+            "found": 280,
+            "found_pct": 100.0,
+            "len_median_m": 108.4,
+            "detour_median": 1.218,
+            "run_s_median": 31.0,
+            "sprint_s_median": 17.2,
+            "run_s_max": 111.2,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 16,
+            "found": 16,
+            "found_pct": 100.0,
+            "len_median_m": 210.8,
+            "detour_median": 1.301,
+            "run_s_median": 60.2,
+            "sprint_s_median": 33.5,
+            "run_s_max": 96.9,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_009gr.cwnav",
+          "sha1": "f20224d5f0abab09"
+        }
+      }
+    },
+    "mp_009sdm": {
+      "points": {
+        "source": "MP_009SDM.xml",
+        "spawns": 18,
+        "objectives": 0,
+        "pairs": 0,
+        "advance_pairs": 0
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 75813,
+          "edges": 0,
+          "islands": 1964,
+          "islands_ge25": 213,
+          "main_nodes_pct": 38.19,
+          "cells_0p8": 691268,
+          "walkable_area_m2": 442411,
+          "main_area_m2": 202888,
+          "spawn_to_objective": {
+            "pairs": 0,
+            "found": 0,
+            "found_pct": null,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_009sdm.cwnav",
+          "sha1": "4477fd88dd973af1"
+        }
+      }
+    },
+    "mp_012gr": {
+      "points": {
+        "source": "MP_012GR.xml",
+        "spawns": 89,
+        "objectives": 8,
+        "pairs": 178,
+        "advance_pairs": 12
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 49379,
+          "edges": 0,
+          "islands": 435,
+          "islands_ge25": 55,
+          "main_nodes_pct": 88.72,
+          "cells_0p8": 773703,
+          "walkable_area_m2": 495170,
+          "main_area_m2": 448779,
+          "spawn_to_objective": {
+            "pairs": 178,
+            "found": 176,
+            "found_pct": 98.88,
+            "len_median_m": 94.0,
+            "detour_median": 1.195,
+            "run_s_median": 26.9,
+            "sprint_s_median": 14.9,
+            "run_s_max": 92.7,
+            "fail_reasons": {
+              "the points are on different islands": 2
+            }
+          },
+          "objective_to_next_stage": {
+            "pairs": 12,
+            "found": 12,
+            "found_pct": 100.0,
+            "len_median_m": 272.8,
+            "detour_median": 1.145,
+            "run_s_median": 77.9,
+            "sprint_s_median": 43.3,
+            "run_s_max": 89.7,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_012gr.cwnav",
+          "sha1": "dcb93a24193d16f2"
+        }
+      }
+    },
+    "mp_012sr": {
+      "points": {
+        "source": "MP_012SR.xml",
+        "spawns": 25,
+        "objectives": 2,
+        "pairs": 25,
+        "advance_pairs": 1
+      },
+      "mesh": {
+        "causeway": {
+          "nodes": 49492,
+          "edges": 0,
+          "islands": 426,
+          "islands_ge25": 62,
+          "main_nodes_pct": 88.4,
+          "cells_0p8": 774493,
+          "walkable_area_m2": 495675,
+          "main_area_m2": 448703,
+          "spawn_to_objective": {
+            "pairs": 25,
+            "found": 25,
+            "found_pct": 100.0,
+            "len_median_m": 171.3,
+            "detour_median": 1.369,
+            "run_s_median": 49.0,
+            "sprint_s_median": 27.2,
+            "run_s_max": 71.2,
+            "fail_reasons": {}
+          },
+          "objective_to_next_stage": {
+            "pairs": 1,
+            "found": 1,
+            "found_pct": 100.0,
+            "len_median_m": 196.5,
+            "detour_median": 1.16,
+            "run_s_median": 56.1,
+            "sprint_s_median": 31.2,
+            "run_s_max": 56.1,
+            "fail_reasons": {}
+          },
+          "file": "bakes5/mp_012sr.cwnav",
+          "sha1": "29f911039748b3cd"
+        }
+      }
+    }
+  }
+}

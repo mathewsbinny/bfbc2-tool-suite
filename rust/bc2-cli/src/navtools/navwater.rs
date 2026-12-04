@@ -1,4 +1,4 @@
-//! `bfbc2 navwater [level ...] [--candidate <pattern with {lv}>] [--json out.json] [--opfor <folder>]`: NavKit's
+//! `bfbc2 navwater [level ...] [--candidate <pattern with {lv}>] [--json out.json] [--root <folder>]`: NavKit's
 //! `tools\navwater.py` (round PX1) over `bc2_navbuild::waterdepth` - water depth against path-data coverage, per
 //! level and over all, printed and saved as the Python does. A level without DICE path data, a file the core does not
 //! read and a terrain the port does not name as the Python does hand the command line to the Python.
@@ -57,7 +57,10 @@ pub fn water_mesh(folder: &str, name: &str) -> PyResult<Option<bc2_formats::wate
 fn navwater_terrain(root: &str, lv: &str) -> PyResult<Option<String>> {
     for b in ["pkg", "dist"] {
         let mut name = None;
-        for f in pyos::glob(&pyos::join(root, &["work", "levels", lv, b, "levels", "*.dbx"])?)? {
+        for f in pyos::glob(&pyos::join(
+            &bc2_navbuild::inputs::work_of(root),
+            &["levels", lv, b, "levels", "*.dbx"],
+        )?)? {
             if pyos::splitext(&pyos::basename(&f)?).0.to_lowercase() == lv {
                 name = terrain_name(&f)?;
                 break;
@@ -79,17 +82,8 @@ fn hpd_cells(path: &str) -> PyResult<waterdepth::CellMap> {
 /// `level_report(root, lv, candidate)`: the report, or `None` (no water: its line printed).
 fn level_report(py: &mut Py, root: &str, lv: &str, candidate: &str) -> PyResult<Option<Vec<(String, Value)>>> {
     let installed = pyos::join(
-        root,
-        &[
-            "game",
-            "Output",
-            "win32",
-            "ai",
-            "levels",
-            lv,
-            "infantry",
-            "pathdata.hpd",
-        ],
+        &bc2_navbuild::inputs::game_of(root),
+        &["Output", "win32", "ai", "levels", lv, "infantry", "pathdata.hpd"],
     )?;
     let reference = original_file(&installed)?;
     let name = navwater_terrain(root, lv)?;
@@ -102,7 +96,7 @@ fn level_report(py: &mut Py, root: &str, lv: &str, candidate: &str) -> PyResult<
     }
     let hf = bc2_navbuild::inputs::level_terrain(root, lv, tool).map_err(crate::navshared::fail)?;
     let w = water_mesh(
-        &pyos::join(root, &["work", "levels", lv, "terrain"])?,
+        &pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, "terrain"])?,
         name.as_deref().unwrap_or(lv),
     )?;
     let Some(w) = w.filter(|w| !w.triangles.is_empty()) else {
@@ -142,12 +136,12 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             Some(i) => args.get(i + 1).map(|s| Some(s.as_str())).ok_or(Fail::Python),
         }
     };
-    let root = find_opfor(opt("--opfor")?, "NavKitError")?;
+    let root = find_opfor(opt("--root")?, "NavKitError")?;
     let pattern = match opt("--candidate")? {
         Some(p) => p.to_owned(),
-        None => pyos::join(&root, &["work", "navbuild", "{lv}_W.hpd"])?,
+        None => pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navbuild", "{lv}_W.hpd"])?,
     };
-    let skip = [opt("--candidate")?, opt("--json")?, opt("--opfor")?];
+    let skip = [opt("--candidate")?, opt("--json")?, opt("--root")?];
     let mut levels: Vec<String> = args
         .iter()
         .filter(|a| !a.starts_with("--") && !skip.contains(&Some(a.as_str())))

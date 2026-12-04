@@ -11,4 +11,5 @@
 
 pub mod cli;
 pub mod level;
+pub mod measure;
 pub mod scene;

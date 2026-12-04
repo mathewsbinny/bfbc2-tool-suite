@@ -91,6 +91,13 @@ impl Project {
 
     /// `level_dirs()`: {lower-case name: folder} of the game's levels, sorted by name.
     pub fn level_dirs(&self) -> PyResult<Vec<(String, String)>> {
+        let root = std::path::Path::new(&self.root);
+        if bc2_gamefs::game::is_bfo_layout(root) {
+            return Ok(bc2_gamefs::game::bfo_level_dirs(root)
+                .into_iter()
+                .map(|(lv, p)| (lv, p.to_string_lossy().into_owned()))
+                .collect());
+        }
         let base = join(&self.game, &["Dist", "win32", "levels"])?;
         let mut names = pyos::listdir(&base)?;
         names.sort();

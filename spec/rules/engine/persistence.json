@@ -9,11 +9,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:1-13"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:1-13"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:47-64"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:47-64"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -30,11 +30,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:60-64"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:60-64"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:248-265"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:248-265"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -51,7 +51,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:345-356"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:345-356"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -68,7 +68,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:120-130"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:120-130"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -110,15 +110,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:104-119"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:104-119"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:210-215"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:210-215"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:15-20"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:15-20"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -131,11 +131,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:348-357"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:348-357"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:401-410"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:401-410"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -152,7 +152,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/patches.cpp:115-123"
+     "ref": "opfor@5d0feba23202:src/dll/patches.cpp:115-123"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -199,7 +199,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence_rules.h:10-21"
+     "ref": "opfor@5d0feba23202:src/dll/persistence_rules.h:10-21"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -216,11 +216,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/stats_model.h:120-136"
+     "ref": "opfor@5d0feba23202:src/dll/stats_model.h:120-136"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/stats_screens.cpp:172-179"
+     "ref": "opfor@5d0feba23202:src/dll/stats_screens.cpp:172-179"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -258,7 +258,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/stats_model.h:55-81"
+     "ref": "opfor@5d0feba23202:src/dll/stats_model.h:55-81"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -402,7 +402,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/persistence.cpp:269-277"
+     "ref": "opfor@5d0feba23202:src/dll/persistence.cpp:269-277"
     },
     {
      "kind": "data",
@@ -419,11 +419,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/ww2_awards.py:154-211"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:154-211"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -436,11 +436,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/ww2_awards.py:212-225"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:212-225"
     },
     {
      "kind": "doc",
@@ -457,11 +457,11 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_awards.py::test_members_map_onto_opfor_names_and_leave_the_tutorial_out"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_awards.py::test_members_map_onto_opfor_names_and_leave_the_tutorial_out"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/ww2_awards.py:50-97"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:50-97"
     }
    ],
    "file": "spec/engine/persistence.md",
@@ -474,7 +474,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode_rules.h:134-139"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode_rules.h:134-139"
     },
     {
      "kind": "doc",

@@ -1,5 +1,5 @@
 //! `bfbc2 navwater_mesh <level> [--profile pbl|pwc] [--pitch 2] [--box minx,minz,maxx,maxz] [--infantry <pathdata.hpd>]
-//! [--out <folder>] [--opfor <folder>] [--no-objects] [--no-samples]`: NavKit's `tools\navwater_mesh.py` (round PX1,
+//! [--out <folder>] [--root <folder>] [--no-objects] [--no-samples]`: NavKit's `tools\navwater_mesh.py` (round PX1,
 //! ported as it is: the boats' side file is a prototype the ROADMAP's later rounds replace) over
 //! `bc2_navbuild::watermesh`. The side file, the report and the printed lines are the Python's value for value; two
 //! deliberate differences: the grids' zlib streams are flate2's (zlib-rs) at level 9, not CPython's zlib - the same
@@ -37,7 +37,7 @@ use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file};
 const SOURCE: &str = r#""""NavKit: navigation mesh for boats on a level's water - a side file for OPFOR's bot layer (prototype, 2026-10-26).
 
   navwater_mesh.py <level> [--profile pbl|pwc] [--pitch 2] [--box minx,minz,maxx,maxz] [--infantry <pathdata.hpd>]
-                   [--out <folder>] [--opfor <folder>] [--no-objects] [--no-samples]
+                   [--out <folder>] [--root <folder>] [--no-objects] [--no-samples]
 
 Why a side file and not Kynapse data: BC2 has no water pathfinding. The AI's vehicle profiles
 (mp_common / sp_common AI/Behaviours, AIVehicleBehaviourData) carry a Navigation type of NTNone, NTGround or
@@ -62,7 +62,7 @@ within reach of infantry ground at the water line (beach: ground down to 1.5 m u
 limit, navwater.py) or just above it (dock: object ground up to 3 m above), one per 20 m of shore, each with the
 infantry route node and island at its land end. Sea-vehicle spawns of the level are attached to the mesh.
 
-Output (only under the --out folder, default OPFOR's work\\navwater\\<level>\\):
+Output (only under the --out folder, default the root's work\\navwater\\<level>\\):
   <level>.<profile>.watermesh.json   the side file (format 'opfor-watermesh' 1, described in WATERMESH_FORMAT)
   <level>.<profile>.png              a picture of it
   <level>.<profile>.report.json      the validation figures""""#;
@@ -195,12 +195,15 @@ fn object_triangles(py: &mut Py, root: &str, lv: &str, cache: &str) -> PyResult<
     if pyos::isfile(cache) {
         return load_npy(cache);
     }
-    let l = pyos::join(root, &["work", "levels", lv])?;
+    let l = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv])?;
     let objs = objects_of(&pyos::join2(&l, "objects.json")?)?;
     let groups = objects_of(&pyos::join2(&l, "group_instances.json")?)?;
     let mut bases = vec![pyos::join2(&l, "pkg")?, pyos::join2(&l, "dist")?];
     for c in ["sp_common", "mp_common"] {
-        bases.push(pyos::join(root, &["work", "navkit", "common", c])?);
+        bases.push(pyos::join(
+            &bc2_navbuild::inputs::work_of(root),
+            &["navkit", "common", c],
+        )?);
     }
     bases.retain(|b| pyos::isdir(b));
     let havok = bc2_scene::collision::havok_index(&bases);
@@ -315,7 +318,7 @@ fn level_xml_text(root: &str, lv: &str) -> PyResult<Option<String>> {
     let want = format!("{lv}.xml");
     let mut saw_dir = false;
     for sub in ["dist", "pkg"] {
-        let d = pyos::join(root, &["work", "levels", lv, sub, "levels"])?;
+        let d = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, sub, "levels"])?;
         let Ok(names) = pyos::listdir(&d) else {
             continue;
         };
@@ -349,7 +352,7 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let t0 = std::time::Instant::now();
     let out_dir = match o.out_dir.filter(|s| !s.is_empty()) {
         Some(d) => d.to_owned(),
-        None => pyos::join(root, &["work", "navwater", lv])?,
+        None => pyos::join(&bc2_navbuild::inputs::work_of(root), &["navwater", lv])?,
     };
     pyos::makedirs(&out_dir)?;
     let tool = &bc2_navbuild::inputs::quiet_tool;
@@ -367,7 +370,10 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
         py.print(l)?;
     }
     let name = name.map_err(crate::navshared::fail)?;
-    let w = water_mesh(&pyos::join(root, &["work", "levels", lv, "terrain"])?, &name)?;
+    let w = water_mesh(
+        &pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv, "terrain"])?,
+        &name,
+    )?;
     let Some(w) = w.filter(|w| !w.triangles.is_empty()) else {
         py.print(&format!("{lv}: no water"))?;
         return Ok(None);
@@ -375,7 +381,7 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let hf = bc2_navbuild::inputs::level_terrain(root, lv, tool).map_err(crate::navshared::fail)?;
     let mut samples = None;
     for n in [format!("{lv}_navkit.bin"), format!("{lv}_full.bin")] {
-        let p = pyos::join(root, &["work", "navsample", &n])?;
+        let p = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navsample", &n])?;
         if o.use_samples && pyos::isfile(&p) {
             samples = Some(Samples::load(std::path::Path::new(&p)).map_err(|_| Fail::Python)?.0);
             break;
@@ -439,17 +445,8 @@ fn level_run(py: &mut Py, root: &str, lv: &str, o: &Run<'_>) -> PyResult<Option<
     let inf = match o.infantry.filter(|p| !p.is_empty()) {
         Some(p) => Some(p.to_owned()),
         None => original_file(&pyos::join(
-            root,
-            &[
-                "game",
-                "Output",
-                "win32",
-                "ai",
-                "levels",
-                lv,
-                "infantry",
-                "pathdata.hpd",
-            ],
+            &bc2_navbuild::inputs::game_of(root),
+            &["Output", "win32", "ai", "levels", lv, "infantry", "pathdata.hpd"],
         )?)?,
     };
     let mut links = Vec::new();
@@ -697,7 +694,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             Some(i) => args.get(i + 1).map(|s| Some(s.as_str())).ok_or(Fail::Python),
         }
     };
-    let root = find_opfor(opt("--opfor")?, "NavKitError")?;
+    let root = find_opfor(opt("--root")?, "NavKitError")?;
     if !args[0].is_ascii() {
         return Err(Fail::Python);
     }

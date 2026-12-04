@@ -47,7 +47,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:193-197"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:193-197"
     },
     {
      "kind": "doc",
@@ -84,7 +84,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:193-206"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:193-206"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -101,7 +101,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:98-101"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:98-101"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -118,11 +118,11 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:98-101"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:98-101"
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:147-149"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:147-149"
     },
     {
      "kind": "code",

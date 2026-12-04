@@ -45,7 +45,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/navsample.cpp:292-296"
+     "ref": "opfor@5d0feba23202:src/dll/navsample.cpp:292-296"
     },
     {
      "kind": "data",
@@ -77,7 +77,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/navsample.cpp:178-190"
+     "ref": "opfor@5d0feba23202:src/dll/navsample.cpp:178-190"
     },
     {
      "kind": "code",
@@ -149,7 +149,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/navsample.cpp:57"
+     "ref": "opfor@5d0feba23202:src/dll/navsample.cpp:57"
     },
     {
      "kind": "code",
@@ -165,7 +165,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/navsample.cpp:144-195"
+     "ref": "opfor@5d0feba23202:src/dll/navsample.cpp:144-195"
     },
     {
      "kind": "code",

@@ -35,7 +35,7 @@ line and leaves the head block alone; a block with an empty or whitespace-only l
 
 [code: rust/bc2-scene/src/levelprep.rs:100-121] [code: rust/bc2-levelwrite/src/export.rs:326-339]
 [test: rust/bc2-editor/src/package.rs::registry_and_paths] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[test: opfor:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused]
+[test: opfor@5d0feba23202:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused]
 
 ### REG-MFT-3: Sources are `game:` names, unique
 
@@ -85,7 +85,7 @@ blocks than stock and the stock `Signature` line unchanged, and the game starts 
 the head block as it is.
 
 [data: current package.mft: 960 blocks against stock 899, Signature line identical to stock; OPFOR's levels load in game]
-[code: opfor:src/tools/opforcore/slots.py:94-97]
+[code: opfor@5d0feba23202:src/tools/opforcore/slots.py:94-97]
 
 ## 2. bundleManifest
 
@@ -101,7 +101,7 @@ repairs it).
 
 [data: stock: 835 lines, 3 tab-separated fields on all 835, the zero GUID on 835, third field 1 on 835, no CR, no BOM]
 [code: rust/bc2-levelwrite/src/export.rs:603-613] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[code: opfor:src/tools/ww2/wake_install.py:2422-2425]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:2422-2425]
 
 ### REG-BM-2: What stock lists
 

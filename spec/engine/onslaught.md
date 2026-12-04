@@ -23,7 +23,7 @@ Bay, MP_008). OPFOR's console port of ONS_MP_002 has 5 `CapturePointEntityData`,
 fifth PC level, `ons_mp_005gr`, on SP_005's terrain.
 
 [doc: bfo:docs/research/opfor/BFBC2_CONSOLE_RESEARCH.md:144-153]
-[code: opfor:src/tools/onslaught/console_common.py:20-23]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_common.py:20-23]
 [data: round SPG2, 2026-11-22: the game copy's Package ONS_MP_002 level partition: 5 CapturePointEntityData, 1 MissionEntityData, 1 SpawnPointManagerData, 1 reference to gamemodes/onslaught]
 
 ### ONS-MODE-1: Onslaught is flags taken in sequence; the mode is data, its name read only by the UI
@@ -37,7 +37,7 @@ id (the mode owner 0x92AB10, +0x6C) through the string compare 0x4304D0; server 
 
 [exe: 0x4304D0 the string compare; 0x142ABD8 the "conquest" literal; 0x92AB10 the mode owner, its id at +0x6C]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1279-1285]
-[code: opfor:src/tools/onslaught/console_mode.py:9-22]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_mode.py:9-22]
 
 ### ONS-MODE-2: OPFOR's GameModes/Onslaught is PC Conquest re-identified, matchmaking CONQUEST
 
@@ -60,8 +60,8 @@ Status: **implemented** · Variants: PC
 OPFOR's module hooks the string compare 0x4304D0: compared with the "conquest" literal at 0x142ABD8 it also answers
 true for "onslaught" and "airsuperiority", which gives Onslaught the flag HUD and Conquest's loading text (MOD-FIX-1).
 
-[code: opfor:src/dll/levelfix.cpp:57-84]
-[code: opfor:src/dll/levelfix.cpp:848-853]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:57-84]
+[code: opfor@5d0feba23202:src/dll/levelfix.cpp:848-853]
 
 ## 2. What the PC engine does with it
 
@@ -128,12 +128,12 @@ stats are committed) and keeps best times in `game\onslaught_times.ini`. On the 
 is taken: the console's whole-squad-dead loss is absent (`LoseOnWholeTeamDead`, `AutobalanceTeams` are console-only
 fields the port strips).
 
-[code: opfor:src/dll/onslaught_hud.cpp:3-15]
-[code: opfor:src/dll/onslaught_hud.cpp:106-147]
-[code: opfor:src/dll/onslaught_hud_format.h:8-16]
-[code: opfor:src/tools/onslaught/console_hud.py:8-25]
+[code: opfor@5d0feba23202:src/dll/onslaught_hud.cpp:3-15]
+[code: opfor@5d0feba23202:src/dll/onslaught_hud.cpp:106-147]
+[code: opfor@5d0feba23202:src/dll/onslaught_hud_format.h:8-16]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_hud.py:8-25]
 [test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
-[test: opfor:src/tools/tests/test_onslaught.py::test_hud_passes_each_bundles_source_and_writes_the_records_after_the_install]
+[test: opfor@5d0feba23202:src/tools/tests/test_onslaught.py::test_hud_passes_each_bundles_source_and_writes_the_records_after_the_install]
 
 ### ONS-WAVE-1: Waves are spawners switched on by events
 
@@ -174,7 +174,7 @@ shipped on the PC (the extent rule `floor(min / 100) - 1` fails on 7 of 13 vehic
 -3, -7; ons_mp_005 -9, -4; ons_mp_008 -3, -5 (vehicle -2, -5). The executable builds the name
 `<level>/Precomputed/<Kind>/SectorOffsets` (0x14A93D0); DICE writes it lower case and it still resolves.
 
-[code: opfor:src/tools/onslaught/apply_sector_offsets.py:78-87]
+[code: opfor@5d0feba23202:src/tools/onslaught/apply_sector_offsets.py:78-87]
 [doc: bfo:docs/procedures/ONSLAUGHT_PROCEDURE.md:148-153]
 [exe: 0x14A93D0 the SectorOffsets path format]
 
@@ -203,7 +203,7 @@ The PC client's multiplayer maps lack the static-group physics parts the AI's se
 Linux dedicated server's levels have them. The port keeps the Linux level's world (its world types and everything they
 reference) and grafts every non-world console instance onto it.
 
-[code: opfor:src/tools/onslaught/console_linux_base.py:9-20]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:9-20]
 [code: rust/bc2-install/src/onslaught/linux.rs:27-48]
 [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:268-271]
 
@@ -232,9 +232,9 @@ a placeholder: "FAIL No Template", no field of view, so bots aim and never fire;
 `spawntemplate_enemy_grunt`). It refuses a console-ported level unless forced. `console_port.py` refuses to start
 without `work\backups\napisal_ons_*`. ONS_MP_005GR exists only as Napisal's.
 
-[code: opfor:import_onslaught.bat:42-103]
-[code: opfor:src/tools/onslaught/console_port.py:75-76]
-[code: opfor:src/tools/onslaught/apply_ai_template.py:14-16]
+[code: opfor@5d0feba23202:import_onslaught.bat:42-103]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:75-76]
+[code: opfor@5d0feba23202:src/tools/onslaught/apply_ai_template.py:14-16]
 [test: rust/bc2-install/src/onslaught/napisal.rs::templates_spawners_and_counts]
 
 ## Open questions

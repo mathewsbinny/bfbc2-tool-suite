@@ -73,7 +73,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/bf1943_weapons.py:393-397"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/bf1943_weapons.py:393-397"
     }
    ],
    "file": "spec/engine/weapons.md",
@@ -237,7 +237,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapons.py:318-332"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:318-332"
     }
    ],
    "file": "spec/engine/weapons.md",
@@ -519,19 +519,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/bf1943_weapons.py:209-291"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/bf1943_weapons.py:209-291"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_balance.py::test_class_overrides_take_the_donors_values"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_class_overrides_take_the_donors_values"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_balance.py::test_class_overrides_refuse_unknown_shapes"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_class_overrides_refuse_unknown_shapes"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_balance.py::test_built_bolt_action_rifles_in_dices_class_ranges"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_built_bolt_action_rifles_in_dices_class_ranges"
     },
     {
      "kind": "doc",
@@ -548,15 +548,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/bf1943_weapons.py:294-332"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/bf1943_weapons.py:294-332"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_balance.py::test_wrench_on_the_power_tools_rates"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_wrench_on_the_power_tools_rates"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_balance.py::test_built_wrench_on_the_power_tool"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_balance.py::test_built_wrench_on_the_power_tool"
     }
    ],
    "file": "spec/engine/weapons.md",
@@ -569,7 +569,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/weapons.py:318-332"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:318-332"
     }
    ],
    "file": "spec/engine/weapons.md",

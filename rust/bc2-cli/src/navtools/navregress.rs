@@ -1,4 +1,4 @@
-//! `bfbc2 navregress [--levels a,b] [--reference <run>] [--save <run>] [--tolerance 0.05] [--opfor <folder>]`:
+//! `bfbc2 navregress [--levels a,b] [--reference <run>] [--save <run>] [--tolerance 0.05] [--root <folder>]`:
 //! NavKit's `tools\navregress.py` in Rust (round PX1). Per level the build of `navregress.build_level`
 //! (`bc2_navbuild::inputs::regress_inputs`, then `bc2_navbuild::build::build`) into `work\navkit\regress\<lv>.hpd`, its
 //! structure (`hpdcheck.check`), the DICE-parity row (`navparity.run_level`: `crate::navshared::parityrow::row`), the
@@ -36,11 +36,11 @@ use crate::pyproc::{Fail, Py, PyErr, PyResult, read_file};
 const SOURCE: &str = r#""""NavKit regression test: rebuilds levels with the current code and checks that no DICE-parity measure got
 worse than a saved reference run.
 
-  navregress.py [--levels sp_004_b,sp_009] [--reference <run>] [--save <run>] [--tolerance 0.05] [--opfor <folder>]
+  navregress.py [--levels sp_004_b,sp_009] [--reference <run>] [--save <run>] [--tolerance 0.05] [--root <folder>]
 
 Per level: build with the same inputs as `navkit.py build` (in-game samples, ForbidPathfinding, dynamic-object
 and stair triangles, the high-capsule samples, soldier spawns as seeds; the level's SectorOffsets), into
-OPFOR's work\\navkit\\regress\\<level>.hpd; its structure (hpdcheck.py: closed boundaries, node order, edges - a
+the root's work\\navkit\\regress\\<level>.hpd; its structure (hpdcheck.py: closed boundaries, node order, edges - a
 problem fails the level); then navparity's measures (navparity.py) against DICE's file.
 
 Each measure is compared with the reference run (default \"regression\"; navparity.py's work\\navkit\\parity\\
@@ -94,7 +94,7 @@ const COUNTS: [&str; 8] = [
 /// `DEFAULT_SECONDS`: a level with no earlier timing.
 const DEFAULT_SECONDS: f64 = 210.0;
 /// The options the Python reads, each with a value.
-const OPTIONS: [&str; 5] = ["--levels", "--reference", "--save", "--tolerance", "--opfor"];
+const OPTIONS: [&str; 5] = ["--levels", "--reference", "--save", "--tolerance", "--root"];
 
 /// `duration(s)`.
 pub fn duration(s: f64) -> String {
@@ -378,7 +378,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
                 .ok_or_else(|| Fail::Err(PyErr::new("IndexError", "list index out of range"))),
         }
     };
-    let root = find_opfor(opt("--opfor")?, "NavKitError")?;
+    let root = find_opfor(opt("--root")?, "NavKitError")?;
     let levels: Vec<String> = match opt("--levels")? {
         Some(l) if !l.is_empty() => l.split(',').map(str::to_owned).collect(),
         _ => {
@@ -410,7 +410,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         Vec::new()
     };
     let r = Root::new(&root).map_err(crate::navshared::fail)?;
-    let outdir = pyos::join(&root, &["work", "navkit", "regress"])?;
+    let outdir = pyos::join(&inputs::work_of(&root), &["navkit", "regress"])?;
     let last_path = save_path(&root, "regression_last")?;
     let last_rows = if pyos::isfile(&last_path) {
         load_run(&last_path)?
@@ -628,7 +628,7 @@ mod tests {
         let (code, out) = run_args(&["--help"]);
         assert_eq!(code, 0);
         assert!(out.contains("NavKit regression test"), "{out}");
-        let (code, out) = run_args(&["--opfor", "C:\\nowhere", "-h"]);
+        let (code, out) = run_args(&["--root", "C:\\nowhere", "-h"]);
         assert_eq!(code, 0);
         assert!(out.contains("navregress.py [--levels"), "{out}");
         let (code, out) = run_args(&["--levles", "sp_009"]);

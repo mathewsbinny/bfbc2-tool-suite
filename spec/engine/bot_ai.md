@@ -52,7 +52,7 @@ runs 0x595190 for every entry of the bot list (posting the proxies' pending mess
 and 0xEBF460. Everything AI happens on the server's thread, inside this call.
 
 [exe: BFBC2Game.exe AI update 0x59E190 (thiscall(this, dt)): `this+0x18` skip flag, `this+0x19` busy flag, setting Server.IsAiEnabled via 0x4F4C40; callees 0x599E70, 0xEBF3B0, 0x59A040, 0x595190, 0xEBF460]
-[doc: opfor:src/dll/probes.cpp:128]
+[doc: opfor@5d0feba23202:src/dll/probes.cpp:128]
 
 ### BOT-RT-3: The AI step's subsystems, in order
 
@@ -725,7 +725,7 @@ to GAME-CQ-8: `OnlyTakeableByTeam` +0x84, `MinNrToTakeControl` +0x88, times +0x9
 BOT-GS-4 (counters and objectives); the event graph stays the simplest interface.
 
 [inferred: from AIO-MODE-1 and the gameplay rules; the capture point data offsets are OPFOR's captureprobe reading]
-[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:582-583] [doc: opfor:src/dll/captureprobe.cpp:3-12]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:582-583] [doc: opfor@5d0feba23202:src/dll/captureprobe.cpp:3-12]
 
 ### BOT-GS-2: Positions, players and kills
 
