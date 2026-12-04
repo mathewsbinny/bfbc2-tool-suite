@@ -41,7 +41,7 @@ without causeway. So:
 - `bc2tools causeway ...` runs `bc2-causeway.exe` (beside `bc2tools.exe`, or `BC2_CAUSEWAY_EXE`) and says how to build
   it when it is missing.
 
-Build and test: `cargo build --release`, `cargo test --release` (with `OPFOR_ROOT` set the real-level tests compare
+Build and test: `cargo build --release`, `cargo test --release` (with `BFO_ROOT` set, battlefield-opfor's folder, the real-level tests compare
 MP_005, MP_002 and MP_006 against CW0's measurements; without it they pass with a note), `cargo clippy --all-targets
 -- -D warnings`, `cargo fmt --check`, all in this folder.
 

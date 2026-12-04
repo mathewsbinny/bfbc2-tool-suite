@@ -1858,12 +1858,15 @@ source = "_rounds/bfo-data1/results.json inventory"
 id = "bfo-data6"
 code = "BFO-DATA6"
 title = "Docs: NavKit QUICKSTART, the editor's README / EDITOR_ARCHITECTURE, bfo README on bfo + the data root"
-lane = "later"
+lane = "done"
 repos = ["suite", "bfo"]
 category = "docs"
 tags = ["repos"]
 raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-04"
 depends = ["bfo-data1"]
+version = "unreleased"
 body = "Still telling users to find project-opfor-bfbc2 / run its setup_game.bat / cache into OPFOR's work\\: docs/navkit/QUICKSTART.md (30-32, 169-175, 207-210), docs/editor/README.md (50, 259-292), EDITOR_ARCHITECTURE.md (35, 583-619), docs/editor/placement/README.md:19; bfo README.md:41 (saves folder). The goldens keyed to OPFOR's work\\ paths (tests/goldens/core/dbxedit_golden_game_*, culltree_golden, sd1_golden_*_game, f3/f4 hkpack, navbuild_golden) are to be re-recorded from the data root's prepared levels when a test reads them again."
 source = "_rounds/bfo-data1/results.json inventory"
 
@@ -8756,11 +8759,12 @@ source = "suite merge rust-rv1; TR0 group EDITOR-R"
 id = "rx-bc1-1"
 code = "RX-BC1-1"
 title = "BFBC1 terrain holes: translated patch VS reads TEXCOORD2 per-instance from stream 2 (9 levels, Dx10/11)"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "shaders"
 tags = ["bfbc1", "render-audit", "blocks-play"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0
@@ -8773,14 +8777,28 @@ decisions = [
 ]
 
 [[task]]
+id = "rx-bc1-10"
+code = "RX-BC1-10"
+title = "Re-port the 15 BFBC1 levels with xenolith 48d9a63 (RX-BC1-1/2/9) and settle RX-BC1-A's WorldRenderSettings decisions"
+lane = "later"
+repos = ["bfo", "xenolith"]
+category = "shaders"
+tags = ["bfbc1", "render-audit"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 3.0 }
+body = "RX-BC1-A fixed the terrain holes (patch stream per vertex: D3D11 refused draws to 0 on all 15 levels), cloned + translated 36 water / undergrowth-cache entries, and translates WorldRenderSettings (92 fields kept, 4 Xbox-only dropped, 6 PC-only defaulted). Left: re-port the 15 levels with opfor-cli port-bfbc1 on xenolith 48d9a63, then RX-LIVE-1's in-game checks (Dx9 water, SP_03's dark-brown lake, grass). The user's rulings needed (_rounds/rx-bc1-a/wrs.json D1-D5): drop XenonFloatDepthBufferEnable, PointLightViewDistance and two debug draws (no PC member); the level settings now translate but PC reads them only for the minimap: accept, or a DLL round to apply them at level load; cf7d1ea's post-process symptom needs a live A/B at mp_monastery_day2's hill spawn. Also unchecked: whether BF1943's build_onto path has the same missing-water gap; Dx9 UgMask X4579 (16 entries) and MatMask SM3 packing are separate."
+source = "_rounds/rx-bc1-a/results.json + wrs.json (round RX-BC1-A, 2026-12-04)"
+
+[[task]]
 id = "rx-bc1-2"
 code = "RX-BC1-2"
 title = "BFBC1 water and undergrowth-cache system entries missing on every level and API"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "shaders"
 tags = ["bfbc1", "render-audit", "blocks-play"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0
@@ -8911,11 +8929,12 @@ decisions = [
 id = "rx-bc1-9"
 code = "RX-BC1-9"
 title = "BFBC1 WorldRenderSettings: translate BFBC1's own values (undo xenolith cf7d1ea's silent PC defaults)"
-lane = "next"
+lane = "done"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["bfbc1", "render-audit", "weather"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 3, t = 2, h = 4.0 }
 needs_slot = false
 est_h = 4.0

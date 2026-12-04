@@ -2603,7 +2603,7 @@
 "bfo-data1"
 ],
 "id": "bfo-data6",
-"lane": "later",
+"lane": "done",
 "note": "Still telling users to find project-opfor-bfbc2 / run its setup_game.bat / cache into OPFOR's work\\: docs/navkit/QUICKSTART.md (30-32, 169-175, 207-210), docs/editor/README.md (50, 259-292), EDITOR_ARCHITECTURE.md (35, 583-619), docs/editor/placement/README.md:19; bfo README.md:41 (saves folder). The goldens keyed to OPFOR's work\\ paths (tests/goldens/core/dbxedit_golden_game_*, culltree_golden, sd1_golden_*_game, f3/f4 hkpack, navbuild_golden) are to be re-recorded from the data root's prepared levels when a test reads them again.",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -2612,7 +2612,7 @@
 "repos"
 ],
 "title": "Docs: NavKit QUICKSTART, the editor's README / EDITOR_ARCHITECTURE, bfo README on bfo + the data root",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "tooling",
@@ -12876,7 +12876,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-bc1-1",
-"lane": "next",
+"lane": "done",
 "note": "Play blocker (AUD-BC1 cluster C-PATCH-IL, item T1; 25 unique patch programs). D3D11 CreateInputLayout refuses 66-343 patch draws per level on Beachhead, Harbour, Ignition, Monastery (day 1 and 2) and SP_03: the translated patch VS declares TEXCOORD2 per-instance on stream 2, which the patch vertex layout (layouts section, 0x59) never supplies and no DICE PC patch program reads. Blocks play: yes: holes in the terrain on 9 levels.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
@@ -12895,13 +12895,37 @@
 },
 {
 "category": "shaders",
+"code": "RX-BC1-10",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "rx-bc1-10",
+"lane": "later",
+"note": "RX-BC1-A fixed the terrain holes (patch stream per vertex: D3D11 refused draws to 0 on all 15 levels), cloned + translated 36 water / undergrowth-cache entries, and translates WorldRenderSettings (92 fields kept, 4 Xbox-only dropped, 6 PC-only defaulted). Left: re-port the 15 levels with opfor-cli port-bfbc1 on xenolith 48d9a63, then RX-LIVE-1's in-game checks (Dx9 water, SP_03's dark-brown lake, grass). The user's rulings needed (_rounds/rx-bc1-a/wrs.json D1-D5): drop XenonFloatDepthBufferEnable, PointLightViewDistance and two debug draws (no PC member); the level settings now translate but PC reads them only for the minimap: accept, or a DLL round to apply them at level load; cf7d1ea's post-process symptom needs a live A/B at mp_monastery_day2's hill spawn. Also unchecked: whether BF1943's build_onto path has the same missing-water gap; Dx9 UgMask X4579 (16 entries) and MatMask SM3 packing are separate.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 2
+},
+"tags": [
+"bfbc1",
+"render-audit"
+],
+"title": "Re-port the 15 BFBC1 levels with xenolith 48d9a63 (RX-BC1-1/2/9) and settle RX-BC1-A's WorldRenderSettings decisions",
+"version": ""
+},
+{
+"category": "shaders",
 "code": "RX-BC1-2",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
 "depends": [],
 "id": "rx-bc1-2",
-"lane": "next",
+"lane": "done",
 "note": "Play blocker (AUD-BC1 cluster C-WATER, items W1 + W2; 14 water + 11 UgCache unique entries, 20 + 16 level instances). The level water entries (Harbor_Waterlake, MP_BeachHead_Water, sp0x_Water*, Shaders/WaterRiver, sp08_River) and the *_UgCache entries are in the Xbox databases and absent from all three PC databases; bc1view draws 0 water on every level where DICE's mp_005 draws 2 through the same renderer. Blocks play: yes: no water on any level (Harbour / Beachhead sea).",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
@@ -13073,7 +13097,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-bc1-9",
-"lane": "next",
+"lane": "done",
 "note": "AUD-BC1 item S1: xenolith cf7d1ea drops the Xbox WorldRenderSettings for native PC Dx11 defaults on all 15 levels, a console setting substituted silently (fog, exposure, shadow parameters may differ). Blocks play: no.",
 "onRoadmap": true,
 "repo": "xenolith",
