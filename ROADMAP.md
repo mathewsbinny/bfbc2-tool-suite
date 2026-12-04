@@ -31,8 +31,9 @@ The groups in the order the user ranked them, each with the ruling it comes from
 3. **battlefield-opfor complete: Setup and fresh install, and the Rust / xenolith porting they need** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `SETUP-REH`, `BFO-DATA7`, `BFO-TIDY1` (done: 48).
 4. **battlefield-opfor's phase (the bfo lane)** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `STOCKMP-NEXT`, `AIRRAID`, `CV11c`, `HUB0-HUB5`, `QM`, `HK-R1-R7`, `LV4`.
 5. **Supporting bfo: the specification, the reverse-engineering oracles, the post-Rust rest** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `PR1c`, `AU6`, `ER0-ERn`, `RC0-RC3`, `SPG-rests`, `UI0-UI3`, `DC1`, `RX-TOOLS-4`, `RX-TOOLS-5` (done: 2).
-6. **Medium term, after bfo is complete: classic-map remakes to polish the tool suite, the terrain generator, other games (MOH, MOH:WF, BF3, BF4, BF:HL, BF1, BFV)** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `E6`, `VW3`, `AUT0-AUT7`, `WW2-MAP`, `CM0`, `RCX0-RCXn`, `AE1`, `ASSET-VIEWER`, `AURORA`, `QT1`, `SPL1`, `E5-rest2`, `TG-rest`, `MM-PKG1`, `AIW`, `AUD-CV2`.
-7. **Last: the full suite release (ask the user first)** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `Release`.
+6. **Medium term, after bfo is complete: classic-map remakes to polish the tool suite, the terrain generator, other games (MOH, MOH:WF, BF3, BF4, BF:HL, BF1, BFV)** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `E6`, `VW3`, `AUT0-AUT7`, `WW2-MAP`, `CM0`, `AE1`, `ASSET-VIEWER`, `AURORA`, `QT1`, `SPL1`, `E5-rest2`, `TG-rest`, `MM-PKG1`, `AIW`, `AUD-CV2`.
+7. **Long term: the static x64 recompilation of BFBC2Game.exe (RCX)** (the user, 2026-12-04; the user, in conversation (2026-12-04): RCX is a long-term goal): `RCX0-RCXn`.
+8. **Last: the full suite release (ask the user first)** (the user, 2026-12-04; the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')): `Release`.
 
 ## In progress
 
@@ -110,7 +111,6 @@ The groups in the order the user ranked them, each with the ruling it comes from
 | VW3 | suite | The weather editor: Editor lighting and weather workspace: edit and export custom weather states beside DICE's. Absorbs VW2-rest (lamp placement tool, rain/snow emitters, VW1 leftovers) ... |  |
 | AUT0-AUT7 | suite | The authoring block (logic graph, minimap, destruction, prefabs, cross-game picker, factions, strings and presets): After CM0; scope ruled 2026-11-27: vehicles / weapons / fx / sound / anim only chosen and modified; SP missions out. |  |
 | WW2-MAP | suite, OPFOR, bfo | A custom WW2 multiplayer map from the collated assets: The original WW2 side goal (Zero, Kurogane, Corsair, Chi-Ha, Bofors, B-25); now an editor job (E-rounds, TG, CM0); includes its causeway nav bake and Nemesis bots (no ... |  |
-| RCX0-RCXn | private, suite | Static x64 recompilation of BFBC2Game.exe: Readable, modifiable, private; an end-user replay tool; no EA-derived code distributed. |  |
 | AE1 | suite | Resource workbench: browse, preview, export and import any bundle resource: An editor workspace: the game copy's bundles read-only beside a mod project's overrides, Copy to project and Restore original, export / import to common formats (PNG ... |  |
 | QT1 | suite | Level look panel: typed forms for post-processing, sun, minimap / HUD and camera: Typed fields for post-processing per channel, sun angles / size / colour, minimap and HUD placement, camera distance and FOV; each change one project-log operation ... |  |
 | SPL1 | suite | Spline tool: draw, edit and export DICE terrain splines (roads, rivers, shores, lakes): Full terrain spline & road tool on DICE's TerrainSplineData / PlaneData classes (roads, rivers, shores, lakes). Absorbs SPL-PROBE1 (1,372-plane PlaneType census vs ... |  |
@@ -119,6 +119,7 @@ The groups in the order the user ranked them, each with the ruling it comes from
 | MM-PKG1 | bfo, suite | Conflict resolution for mod packages and editor exports; third-party packages and a load order: Unified mod-package & editor-export manager: conflict detection and load-order resolution across third-party mod packages and map-editor exports ... |  |
 | AIW | suite, OPFOR | The AI behaviour simulator, Nemesis bot debugger and tactical map authoring as editor workspaces: Named in the ROADMAP's priority text and EDITOR_ARCHITECTURE section 10, but no queued row. Now built on Nemesis replays and causeway's data: the bot debugger reads ... |  |
 | AUD-CV2 | suite | The full conversion audit sweep through the asset viewer's headless batch: Every AUD-CV1 check on every one of the 985 tracker items (MESH / TEX / DBX first with P1, P2, P13; then the other panels' checks), renders on two build slots ... | ASSET-VIEWER |
+| RCX0-RCXn | private, suite | Static x64 recompilation of BFBC2Game.exe: Readable, modifiable, private; an end-user replay tool; no EA-derived code distributed. |  |
 
 ## battlefield-opfor's and Project OPFOR's own queue
 

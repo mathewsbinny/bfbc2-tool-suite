@@ -12771,7 +12771,7 @@
 "code": "RCX0-RCXn",
 "contention": false,
 "date": "2026-11-27",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "rcx0-rcxn",
 "lane": "later",
@@ -12783,7 +12783,9 @@
 "h": 90.0,
 "t": 5
 },
-"tags": [],
+"tags": [
+"long-term"
+],
 "title": "Static x64 recompilation of BFBC2Game.exe",
 "version": ""
 },

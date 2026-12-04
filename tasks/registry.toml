@@ -142,10 +142,18 @@ title = "Medium term, after bfo is complete: classic-map remakes to polish the t
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "rcx0-rcxn", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2"]
+tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2"]
 
 [[priority]]
 rank = 7
+title = "Long term: the static x64 recompilation of BFBC2Game.exe (RCX)"
+ruled = "2026-12-04"
+by = "the user"
+source = "the user, in conversation (2026-12-04): RCX is a long-term goal"
+tasks = ["rcx0-rcxn"]
+
+[[priority]]
+rank = 8
 title = "Last: the full suite release (ask the user first)"
 ruled = "2026-12-04"
 by = "the user"
@@ -8691,12 +8699,16 @@ title = "Static x64 recompilation of BFBC2Game.exe"
 lane = "later"
 repos = ["private", "suite"]
 category = "re"
+tags = ["long-term"]
 raised = "2026-11-27"
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 15.0
 body = "Readable, modifiable, private; an end-user replay tool; no EA-derived code distributed."
 scope = "later (the user, 2026-11-27): static recompilation of BFBC2Game.exe to x64 on DC0's database - the lifter chosen and proven function by function (a 32-bit DLL replacing originals behind hooks, each compared with the original on the same inputs), then the 64-bit guest-space build with its Win32 / D3D9-11 / middleware bridges, then readable (names, types, structure) and modifiable code kept private, NavKit tuned against it, and an end-user tool that replays the recipe on the user's own executable (no EA-derived code distributed)"
 source = "TR0; ROADMAP Queued RCX0 - RCXn; memory x64-recompilation-goal"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04): RCX is a long-term goal", choice = "RCX is a long-term goal (after bfo complete and the medium-term work)" },
+]
 
 [[task]]
 id = "rd1"
