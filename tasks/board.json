@@ -253,7 +253,7 @@
 "depends": [],
 "id": "airraid",
 "lane": "bfo",
-"note": "OPFOR's branch ww2/air-raid (reference only; OPFOR is retired as a working repo) parked (34 ahead / 176 behind, last 2026-11-15) with a 19.7 GB game / work copy in _rounds/airraid; next a human run. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling).",
+"note": "OPFOR's branch ww2/air-raid (reference only, kept in _archive/opfor-bfbc2's bundle at 99db092; 34 ahead / 176 behind, last 2026-11-15, never run in a human game; the _rounds/airraid copy is gone). Audit 2026-12-04: its DLL half (airraid.cpp / airraid_rules.h, about 840 lines) is already ported to bfo's crates/opfor-host/src/eras/airraid.rs (class registration, the 0x90A920 minimap hook, bunker auto-fire) and extended there; its data half (Python: air_raid.py, minimap_icons.py, the bf1943_vehicles / material_grid / wake_level / wake_install changes, about 1,000 lines) exists nowhere in bfo or xenolith, so nothing today puts the raid into the levels. The branch's research/AIR_RAID_SPEC.md (570 lines) is the useful part: addresses and BF1943 behaviour. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -8609,6 +8609,29 @@
 },
 {
 "category": "navai",
+"code": "NAV-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "nav-05",
+"lane": "next",
+"note": "OPFOR-EXIT0 (2026-12-04) evaluated OPFOR's three in-game recorders for causeway. navgen (runs DICE's orphaned Kynapse generator) stops at a FLEXnet developer-licence check, a dead end under the no-bypass rule: dropped. navquery (path queries on the game's Kynapse runtime) only served NavKit-vs-DICE parity, which is retired: dropped. navsample (407 lines of C++: down-rays through every grid column, all surfaces, a standing-soldier capsule test, through the engine's own physics-query helper, no Kynapse) is useful: it records what the game actually loads, so causeway's offline voxels can be checked against the real collision world (destructibles, streamed parts, objects causeway reads differently). All three stay in _archive/opfor-bfbc2's bundle.",
+"onRoadmap": false,
+"repo": "bfo · causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Collision ground truth for causeway: rewrite OPFOR's in-game navsample recorder as a bfo host [dev] probe in Rust that samples the loaded level's Havok world",
+"version": ""
+},
+{
+"category": "navai",
 "code": "NAV-FEAT",
 "contention": false,
 "date": "2026-11-28",
@@ -13050,6 +13073,30 @@
 "version": ""
 },
 {
+"category": "repos",
+"code": "REPO-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-05",
+"lane": "next",
+"note": "OPFOR-EXIT0 item B4. The spec pins 390 citations to opfor@5d0feba and reads them with git cat-file from OPFOR's checkout; about 55 suite code paths still fall back to OPFOR's folder. Also retired since 2026-12-04: OPFOR's game copy (deleted; data_registry.json's opfor-game set, legacy {projects}/project-opfor-bfbc2/game), its work junction (removed), operation-rising-sun (junction and folder gone: data_registry.json's legacy {projects}/operation-rising-sun/work/extracted, the scope entry in registry.rs / data_registry.json:13, spec/formats/bf1943.md:29).",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 2,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"retired"
+],
+"title": "Stop the suite reading OPFOR's working folder: spec citations from a clone of the archived bundle, then repoint or remove the about 55 OPFOR fallbacks and the retired data-registry entries",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "RETIRE-E1",
 "contention": false,
@@ -14747,6 +14794,29 @@
 },
 "tags": [],
 "title": "Server settings file",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "setup-03",
+"lane": "next",
+"note": "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The baseline makes causeway a bfo dependency, so the product should not need the editor suite at run time for navmeshes. The navmeshes are built from EA level geometry, so like every other built asset they are baked on the player's machine (recipes ship, built output does not).",
+"onRoadmap": false,
+"repo": "bfo · causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Fresh-install navmeshes without the editor suite: bfo's Setup bakes causeway navmeshes through its pinned causeway crate, checked against published hashes",
 "version": ""
 },
 {

@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05"]
 
 [[priority]]
 rank = 2
@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05"]
 
 [[priority]]
 rank = 4
@@ -267,12 +267,14 @@ renamed_from = ["AIRRAID"]
 kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 11.2
-body = "OPFOR's branch ww2/air-raid (reference only; OPFOR is retired as a working repo) parked (34 ahead / 176 behind, last 2026-11-15) with a 19.7 GB game / work copy in _rounds/airraid; next a human run. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling)."
+body = "OPFOR's branch ww2/air-raid (reference only, kept in _archive/opfor-bfbc2's bundle at 99db092; 34 ahead / 176 behind, last 2026-11-15, never run in a human game; the _rounds/airraid copy is gone). Audit 2026-12-04: its DLL half (airraid.cpp / airraid_rules.h, about 840 lines) is already ported to bfo's crates/opfor-host/src/eras/airraid.rs (class registration, the 0x90A920 minimap hook, bunker auto-fire) and extended there; its data half (Python: air_raid.py, minimap_icons.py, the bf1943_vehicles / material_grid / wake_level / wake_install changes, about 1,000 lines) exists nowhere in bfo or xenolith, so nothing today puts the raid into the levels. The branch's research/AIR_RAID_SPEC.md (570 lines) is the useful part: addresses and BF1943 behaviour. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling)."
 source = "TR0; ROADMAP On hold; memory pacific-war-queue-order, air-raid-exact-fidelity; OPFOR git ww2/air-raid 99db092; PACIFIC_GAP_ANALYSIS G3; OPFOR git 85b4a81; PACIFIC_GAP_ANALYSIS roadmap 1"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite as a bfo round on the host (with BFBC-M4's entity factory) and keep the branch as reference", note = "Rewrite as a bfo round on the host; fix the stale ROADMAP hold line." },
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Pacific War is retired; the air raid is BF1943 Vanilla work (exact BF1943 fidelity)" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "air-raid bunkers usable by bots in both Vanilla and BF1943+; a later balancing pass may add a way to stop bots abusing them" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering OPFOR-EXIT0's leftover questions", choice = "the air raid branch is quite stale and may need to be deleted or rewritten from scratch" },
+    { date = "2026-12-04", by = "the coordinator (proposal)", source = "OPFOR-EXIT0 air-raid audit (2026-12-04)", choice = "do not merge or port the branch's Python: rewrite the data half from scratch in Rust as part of bfo's BF1943 port (translate BF1943's own raid entries - mitchell_bomber, sally_bomber, cockpit_bombingraid_us, airraiddummy - through xenolith, as Vanilla fidelity wants), keep bfo's airraid.rs as the DLL half, and move AIR_RAID_SPEC.md's facts into bfo's docs (addresses and behaviour only)" },
 ]
 
 [[task]]
@@ -1677,6 +1679,7 @@ source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefie
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "BF1943 Vanilla (100% faithful, minimal QoL) or BF1943+ (donor weapons, gadgets, kit and soldier variants, extra guns), chosen at install" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "Vanilla: BF1943's original 3 kits, no new weapons, BF1943's own balance, the tutorial included. BF1943+: BFBC2 balance, 4 kits, the new weapons" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering OPFOR-EXIT0's leftover questions", choice = "yes, the WW2 rebuild code is needed; port it refactored to the new design baseline (the Vanilla / BF1943+ split, Rust, bfo's Setup), not as a line-by-line copy of OPFOR's Python. OPFOR's src/tools/ww2 stays as the reference until then (also in _archive/opfor-bfbc2's bundle)" },
 ]
 
 [[task]]
@@ -5944,6 +5947,25 @@ body = "MP_SP_001GR (SP_01 world) and MP_SP_003GR (SP_03 world), plus MP-area co
 source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
 
 [[task]]
+id = "nav-05"
+code = "NAV-05"
+title = "Collision ground truth for causeway: rewrite OPFOR's in-game navsample recorder as a bfo host [dev] probe in Rust that samples the loaded level's Havok world"
+lane = "next"
+repos = ["bfo", "causeway"]
+category = "navai"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "OPFOR-EXIT0 (2026-12-04) evaluated OPFOR's three in-game recorders for causeway. navgen (runs DICE's orphaned Kynapse generator) stops at a FLEXnet developer-licence check, a dead end under the no-bypass rule: dropped. navquery (path queries on the game's Kynapse runtime) only served NavKit-vs-DICE parity, which is retired: dropped. navsample (407 lines of C++: down-rays through every grid column, all surfaces, a standing-soldier capsule test, through the engine's own physics-query helper, no Kynapse) is useful: it records what the game actually loads, so causeway's offline voxels can be checked against the real collision world (destructibles, streamed parts, objects causeway reads differently). All three stay in _archive/opfor-bfbc2's bundle."
+scope = "Port navsample's method to opfor-host as a [dev] probe (off by default), written fresh for causeway's needs: output in a causeway-readable, game-agnostic sample format (versioned, documented in causeway), per-tile rectangles, a time budget per frame. In causeway: a check that compares a baked navmesh with a sample file (walkable surfaces missed or invented, by tile). Proof: one stock MP level sampled live (needs a live slot) and compared. Engine addresses stay in bfo's glue, not in causeway. Est 8 h."
+source = "OPFOR-EXIT0 recorder evaluation (2026-12-04); OPFOR src/dll/navsample.cpp, navgen.cpp, navquery.cpp"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering OPFOR-EXIT0's leftover questions", choice = "old in-game recorders: keep them if they would be of use for causeway or need to be rewritten to better fit causeway's needs; otherwise delete them" },
+]
+
+[[task]]
 id = "nav-feat"
 code = "NAV-FEAT"
 title = "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways"
@@ -8957,6 +8979,25 @@ decisions = [
 ]
 
 [[task]]
+id = "repo-05"
+code = "REPO-05"
+title = "Stop the suite reading OPFOR's working folder: spec citations from a clone of the archived bundle, then repoint or remove the about 55 OPFOR fallbacks and the retired data-registry entries"
+lane = "next"
+repos = ["suite"]
+category = "repos"
+tags = ["baseline", "retired"]
+raised = "2026-12-04"
+score = { d = 2, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "OPFOR-EXIT0 item B4. The spec pins 390 citations to opfor@5d0feba and reads them with git cat-file from OPFOR's checkout; about 55 suite code paths still fall back to OPFOR's folder. Also retired since 2026-12-04: OPFOR's game copy (deleted; data_registry.json's opfor-game set, legacy {projects}/project-opfor-bfbc2/game), its work junction (removed), operation-rising-sun (junction and folder gone: data_registry.json's legacy {projects}/operation-rising-sun/work/extracted, the scope entry in registry.rs / data_registry.json:13, spec/formats/bf1943.md:29)."
+scope = "1) Clone _archive/opfor-bfbc2/project-opfor-bfbc2.bundle to a fixed archive path, make spec.rs's default (or BFBC2_OPFOR_ROOT) point at it, prove bc2tools spec --check 390/390 with OPFOR's folder absent. 2) Each fallback: repoint to the data root or bfo, or delete with a test. 3) Retire the opfor-game set and the ORS legacy paths in the data registry; fix the spec text. CI's spec-without-OPFOR step stays green. Est 6 h."
+source = "OPFOR-EXIT0 (2026-12-04), item B4"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering OPFOR-EXIT0's leftover questions", choice = "approved: clone the bundle, repoint the spec, then a round for the about 55 fallbacks" },
+]
+
+[[task]]
 id = "retire-e1"
 code = "RETIRE-E1"
 title = "Texture conversion's and NavKit's E1d Python retired"
@@ -10202,6 +10243,22 @@ source = "DEVELOPMENT_NOTES section 4 'Server settings file'"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into AUT7" },
 ]
+
+[[task]]
+id = "setup-03"
+code = "SETUP-03"
+title = "Fresh-install navmeshes without the editor suite: bfo's Setup bakes causeway navmeshes through its pinned causeway crate, checked against published hashes"
+lane = "next"
+repos = ["bfo", "causeway"]
+category = "release"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The baseline makes causeway a bfo dependency, so the product should not need the editor suite at run time for navmeshes. The navmeshes are built from EA level geometry, so like every other built asset they are baked on the player's machine (recipes ship, built output does not)."
+scope = "Setup runs causeway's bake from bfo's own pinned causeway crate for every level that needs injected bots (BFBC2 MP, Vietnam, BFBC1, BF1943, Onslaught friendlies; campaign and Onslaught keep DICE's .hpd, NAV-02). Bakes are deterministic: the release carries a hash per level, Setup verifies, mismatches are reported. Measure bake time per level and in all; resume and progress. Proof: a fresh install from empty data with no suite exe on PATH. Est 8 h. Pending the user's answer on shipping pre-baked navmeshes."
+source = "PORT-FRESH1 interim report (2026-12-04); the user's packaging question (2026-12-04)"
 
 [[task]]
 id = "setup-aud0"
