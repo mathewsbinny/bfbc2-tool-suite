@@ -8860,6 +8860,29 @@ raised = "2026-12-04"
 score = { d = 2, t = 2, h = 3.0 }
 body = "RX-BC1-A fixed the terrain holes (patch stream per vertex: D3D11 refused draws to 0 on all 15 levels), cloned + translated 36 water / undergrowth-cache entries, and translates WorldRenderSettings (92 fields kept, 4 Xbox-only dropped, 6 PC-only defaulted). Left: re-port the 15 levels with opfor-cli port-bfbc1 on xenolith 48d9a63, then RX-LIVE-1's in-game checks (Dx9 water, SP_03's dark-brown lake, grass). The user's rulings needed (_rounds/rx-bc1-a/wrs.json D1-D5): drop XenonFloatDepthBufferEnable, PointLightViewDistance and two debug draws (no PC member); the level settings now translate but PC reads them only for the minimap: accept, or a DLL round to apply them at level load; cf7d1ea's post-process symptom needs a live A/B at mp_monastery_day2's hill spawn. Also unchecked: whether BF1943's build_onto path has the same missing-water gap; Dx9 UgMask X4579 (16 entries) and MatMask SM3 packing are separate."
 source = "_rounds/rx-bc1-a/results.json + wrs.json (round RX-BC1-A, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on RX-BC1-A's wrs.json D1-D4", choice = "D1-D3: drop XenonFloatDepthBufferEnable, PointLightViewDistance and the two Xbox debug draws (no PC member); D4: do the DLL round (RX-BC1-11) so the level's translated WorldRenderSettings apply on PC" },
+]
+
+[[task]]
+id = "rx-bc1-11"
+code = "RX-BC1-11"
+title = "bfo host applies a BFBC1 level's translated WorldRenderSettings at level load (BFBC2 PC never reads the partition's copy)"
+lane = "next"
+repos = ["bfo"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "dll"]
+raised = "2026-12-04"
+depends = ["rx-bc1-10"]
+score = { d = 4, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "RX-BC1-A (wrs.json D4): the 92 translated BFBC1 WorldRenderSettings fields are inert on PC. BFBC2 PC never reads a level partition's WorldRenderSettings; the main view runs on code-made settings plus the user's graphics options. 7 levels and sp_02 differ (fog off, MfmBox, red-tinted clear colour), so BFBC1's look is lost. Blocks play: no."
+scope = "Fix home: bfo opfor-host: at level load of a BFBC1 level, copy a chosen set of the partition's WorldRenderSettings (candidates: FogEnable, ForegroundBlurEnable, MinScreenArea, ShadowmapExtrusionLength, clear colour, post-process box) onto the WorldRender settings object; leave ShadowmapSliceCount, MultisampleCount and shadow sizes with the user's graphics options. Restore BFBC2's values when a BFBC2 level loads. Proof: the field set with the RE evidence for each write; live A/B on one fog-off level and one standard level (LIVE.lock), screenshots vs the Xbox / Xenia look where available. Est 8 h."
+source = "_rounds/rx-bc1-a/wrs.json D4 (round RX-BC1-A, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on RX-BC1-A's wrs.json D1-D4", choice = "do the DLL round: apply BFBC1's own level WorldRenderSettings on PC" },
+]
 
 [[task]]
 id = "rx-bc1-2"

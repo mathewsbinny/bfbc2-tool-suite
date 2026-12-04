@@ -12976,7 +12976,7 @@
 "code": "RX-BC1-10",
 "contention": false,
 "date": "2026-12-04",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "rx-bc1-10",
 "lane": "later",
@@ -12993,6 +12993,33 @@
 "render-audit"
 ],
 "title": "Re-port the 15 BFBC1 levels with xenolith 48d9a63 (RX-BC1-1/2/9) and settle RX-BC1-A's WorldRenderSettings decisions",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "RX-BC1-11",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [
+"rx-bc1-10"
+],
+"id": "rx-bc1-11",
+"lane": "next",
+"note": "RX-BC1-A (wrs.json D4): the 92 translated BFBC1 WorldRenderSettings fields are inert on PC. BFBC2 PC never reads a level partition's WorldRenderSettings; the main view runs on code-made settings plus the user's graphics options. 7 levels and sp_02 differ (fog off, MfmBox, red-tinted clear colour), so BFBC1's look is lost. Blocks play: no.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 4,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"render-audit",
+"dll"
+],
+"title": "bfo host applies a BFBC1 level's translated WorldRenderSettings at level load (BFBC2 PC never reads the partition's copy)",
 "version": ""
 },
 {
