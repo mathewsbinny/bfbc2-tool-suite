@@ -4112,7 +4112,7 @@
 "cw0"
 ],
 "id": "cw-re1",
-"lane": "later",
+"lane": "done",
 "note": "Static RE on the exedb database for causeway's event feed: where a destructible part changes health state (from the part damage paths 0x722990 / 0x8D6730 / 0x6A19A0) so the host can report PartState / ObjectCollapsed events, and whether a crater (DSTR-TERR-3) changes the height field's collision or only its look (DSTR open questions). Addresses and facts only in public text.",
 "onRoadmap": false,
 "repo": "bfo · private",
@@ -4139,7 +4139,7 @@
 "cw6"
 ],
 "id": "cw-re2",
-"lane": "next",
+"lane": "done",
 "note": "CW6 found DICE's vehicle files carry slope grip and wheel spans but no turning radius or top speed, so causeway's vehicle classes use rsnvhybrid's 4.5 m radius and estimated speeds. Read the vehicle physics DBX data (wheel / engine / gearbox / steering / tracks / hover and boat propulsion; air vehicles' speeds and turn rates for CW8) and, where values are computed, the code that turns them into motion (exedb, addresses and facts only in public text). Derive per vehicle: minimum turning radius (from steering angle and wheelbase or yaw rate vs speed), top speed forward / reverse, acceleration and braking, pivot ability, boat draft; replace the estimates in causeway's class tables with cited values; CW13 tunes what remains in the live run.",
 "onRoadmap": true,
 "repo": "causeway · suite · private",
@@ -4191,7 +4191,7 @@
 "cw0"
 ],
 "id": "cw1",
-"lane": "next",
+"lane": "done",
 "note": "The Rust workspace (causeway-format, -build, -runtime, -steer, -nemesis), the versioned chunked formats of docs/02-integration.md, a synthetic test corpus (stairs, multi-storey house, bridge, destructible wall, pier, ladder, carrier deck), byte-identical bake goldens with a one-way ratchet, CI for x86_64 and i686.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4217,7 +4217,7 @@
 "cw3"
 ],
 "id": "cw10",
-"lane": "later",
+"lane": "done",
 "note": "causeway-steer; vehicle velocity-obstacle checks that slow or stop only; outputs desired velocities / poses that Nemesis's controllers turn into input axes through a per-vehicle input model calibrated in the host.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4243,7 +4243,7 @@
 "cw5"
 ],
 "id": "cw11",
-"lane": "later",
+"lane": "run",
 "note": "Half / full cover along navmesh boundaries tagged by the part that provides them, sparse visibility sets per tile pair within 300 m, voxel line of sight at run time; queries for Nemesis's cover, perch and flank logic. Added 2026-12-03 (the user): (1) vantage points - perch candidates (towers, roofs, upper-floor windows, ridgelines; reachable on the mesh incl. ladder links) scored per role: sniper (sightlines ~100-300 m onto objectives, lanes and enemy approaches; height advantage; cover at the perch; low exposure; escape route), MG overwatch (shorter range, wide arc), AT ambush (overlooking vehicle roads); stored in TACT, tagged with the supporting part so destruction removes them; run-time query vantage_points(area, role, team) with scores reweighted by the current front (Rush stage). (2) lanes - k (3-4) distinct corridors per spawn -> objective pair per class (penalty method over the abstract graph, minimum-overlap rule), stored in TACT for squad lane assignment.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4301,7 +4301,7 @@
 ],
 "id": "cw13",
 "lane": "later",
-"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_006 Conquest with boats). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model).",
+"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model).",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
@@ -4383,7 +4383,7 @@
 "cw1"
 ],
 "id": "cw2",
-"lane": "next",
+"lane": "done",
 "note": "Our own implementation of Recast's stages (docs/03-techniques.md 3.2) with per-span part tags, layer regions for stacked floors, infantry 0.25 m cells (0.2 m detailed tiles), vehicle classes at 0.5 m sharing one rasterisation; deterministic integer outputs; parallel per tile with identical single-threaded bytes.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4409,7 +4409,7 @@
 "cw2"
 ],
 "id": "cw3",
-"lane": "later",
+"lane": "done",
 "note": "causeway-runtime: loading .cwnav tiles, point location, polygon A* with deterministic tie-breaks, string pulling, on-mesh raycast, the abstract HPA* graph per class with intra-tile costs, cost overlays (Nemesis learning layers), version stamps on plans; zero external dependencies, i686.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4462,7 +4462,7 @@
 "cw4"
 ],
 "id": "cw5",
-"lane": "later",
+"lane": "done",
 "note": "docs/03-techniques.md 3.4: compressed pre-filter spans with part tags and later-state spans, exact local rebuilds without rasterisation, path invalidation by tile version, Breach links for deliberate route opening, dynamic blockers for wrecks and bangers, crater patches if CW-RE1 finds deformation.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4489,7 +4489,7 @@
 "cw3"
 ],
 "id": "cw6",
-"lane": "later",
+"lane": "done",
 "note": "Car / tracked (pivot) / boat kinds with BF1943's parameters as the start, receding 60-100 m horizon along the class corridor, analytic Reeds-Shepp / Dubins shots, curvature and slope speed limits; parity tests against rsnvhybrid's made-up strips.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4517,7 +4517,7 @@
 "cw6"
 ],
 "id": "cw7",
-"lane": "later",
+"lane": "run",
 "note": "BF1943 seanav's rules in causeway: navigable where water depth >= draft and no collision in the waterline band, eroded by the hull; landing zones every 25 m of beachable shore, docks; the boat hybrid kind.",
 "onRoadmap": true,
 "repo": "causeway · suite",
@@ -4544,7 +4544,7 @@
 "cw3"
 ],
 "id": "cw8",
-"lane": "later",
+"lane": "done",
 "note": "docs/03-techniques.md 3.7; SVO only if a measured map needs free-space obstacles (decided in this round with numbers); landing spots, helipads, carrier decks; BF1943 airnav's lane search and envelope rule.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4559,6 +4559,33 @@
 "air"
 ],
 "title": "causeway: air - 2.5-D flight floor field, helicopter A* on altitude bands, Dubins-airplane for fixed wing, take-off / landing lanes, parachute links",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CW8B",
+"contention": false,
+"date": "2026-12-03",
+"decided": false,
+"depends": [
+"cw8"
+],
+"id": "cw8b",
+"lane": "run",
+"note": "The user (2026-12-03). Threat zones (range limited by line of sight over the flight field via CW8's Exposure hook); a fast transit plan first (weight 1.5, DICE's 50 m evasive altitude); only stretches inside zones plus a margin re-planned nap-of-the-earth (weight 1.1, 5 m bands), descending before and climbing after; preferred height graded by danger with no yo-yo between near zones; the transit plan returned at once and the low stretches refined time-sliced ahead of the helicopter; re-plan only the stretch a moving or new threat affects.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"causeway",
+"nav",
+"air"
+],
+"title": "causeway: hybrid helicopter flight - transit height where safe, nap-of-the-earth only inside threat zones, graded by danger, refined while flying",
 "version": ""
 },
 {
