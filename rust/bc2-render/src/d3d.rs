@@ -99,6 +99,9 @@ pub struct Device {
     vs: HashMap<[u8; 16], ID3D11VertexShader>,
     ps: HashMap<[u8; 16], ID3D11PixelShader>,
     layouts: HashMap<([u8; 16], Vec<[u32; 5]>), ID3D11InputLayout>,
+    /// The (vertex shader, elements) pairs `CreateInputLayout` refused, with its words: such a draw is left out of
+    /// every frame and recorded ([`Rendered::refused`]), never tried again (round RX-TOOLS-1).
+    refused: HashMap<([u8; 16], Vec<[u32; 5]>), String>,
     /// Vertex and index buffers by their data's address, length and binding, each with its data kept alive (a
     /// freed address taken by other data of the same length would get this buffer).
     buffers: HashMap<(usize, usize, u32), Kept>,
@@ -232,6 +235,7 @@ impl Device {
             vs: HashMap::new(),
             ps: HashMap::new(),
             layouts: HashMap::new(),
+            refused: HashMap::new(),
             buffers: HashMap::new(),
             cbuffers: HashMap::new(),
             textures: HashMap::new(),
@@ -550,6 +554,9 @@ impl Device {
             .map(|e: &Element| [e.semantic, e.format, e.slot, e.offset, e.instance])
             .collect();
         let lk = (kv, els);
+        if let Some(why) = self.refused.get(&lk) {
+            return Err(RenderError::Shader(why.clone()));
+        }
         if !self.layouts.contains_key(&lk) {
             let descs: Vec<D3D11_INPUT_ELEMENT_DESC> = elements
                 .iter()
@@ -569,7 +576,20 @@ impl Device {
                 .collect();
             let mut l = None;
             // SAFETY: the descriptions name a static semantic string; the code is the vertex shader's
-            unsafe { self.device.CreateInputLayout(&descs, vs, Some(&raw mut l)) }.map_err(err("CreateInputLayout"))?;
+            if let Err(e) = unsafe { self.device.CreateInputLayout(&descs, vs, Some(&raw mut l)) } {
+                // the device refuses the vertex shader's inputs for these elements (an input the layout does not
+                // give): this draw's failure, not the frame's (round RX-TOOLS-1, AUD-BC1's refused patches)
+                let why = format!(
+                    "CreateInputLayout: {e} (vertex shader {}, elements {:?})",
+                    kv.iter().fold(String::new(), |mut h, b| {
+                        let _ = std::fmt::Write::write_fmt(&mut h, format_args!("{b:02x}"));
+                        h
+                    }),
+                    lk.1
+                );
+                self.refused.insert(lk, why.clone());
+                return Err(RenderError::Shader(why));
+            }
             self.layouts.insert(lk.clone(), some(l, "CreateInputLayout")?);
         }
         Ok((
@@ -1188,6 +1208,7 @@ impl Device {
         }
         self.bind_scene()?;
         let mut drawn = 0;
+        let mut refused = Vec::new();
         let mut depth_made = false;
         for d in &frame.draws {
             if !depth_made && d.textures.iter().any(|(_, n)| n == crate::water::DEPTH) {
@@ -1197,7 +1218,15 @@ impl Device {
                     self.bind_scene()?;
                 }
             }
-            let (vs, ps, layout) = self.shaders(d)?;
+            let (vs, ps, layout) = match self.shaders(d) {
+                Ok(s) => s,
+                // a refused input layout leaves this draw out, recorded; any other failure is the frame's
+                Err(RenderError::Shader(why)) => {
+                    refused.push(why);
+                    continue;
+                }
+                Err(e) => return Err(e),
+            };
             let vb = self.buffer(&d.vertices, D3D11_BIND_VERTEX_BUFFER.0 as u32)?;
             let ib = self.buffer(&d.indices, D3D11_BIND_INDEX_BUFFER.0 as u32)?;
             let cv = self.cbuffer(&d.cb_vs, 0)?;
@@ -1230,18 +1259,25 @@ impl Device {
                 }
             }
             let (blend, depth, raster) = self.states(d)?;
-            let stride = d.stride;
-            let offset = d.vertex_offset;
-            let vbs = [Some(vb)];
+            // an instanced program's one instance at stream 1 (`frame::instance_data`)
+            let inst = match &d.instance {
+                // made per draw, not cached: each frame makes new instance data
+                Some((data, stride)) => Some((self.make_buffer(data, D3D11_BIND_VERTEX_BUFFER.0 as u32)?, *stride)),
+                None => None,
+            };
+            let strides = [d.stride, inst.as_ref().map_or(0, |i| i.1)];
+            let offsets = [d.vertex_offset, 0];
+            let vbs = [Some(vb), inst.map(|i| i.0)];
+            let streams = if d.instance.is_some() { 2 } else { 1 };
             // SAFETY: objects made by this device; every array outlives its call
             unsafe {
                 ctx.IASetInputLayout(&layout);
                 ctx.IASetVertexBuffers(
                     0,
-                    1,
+                    streams,
                     Some(vbs.as_ptr()),
-                    Some(&raw const stride),
-                    Some(&raw const offset),
+                    Some(strides.as_ptr()),
+                    Some(offsets.as_ptr()),
                 );
                 ctx.IASetIndexBuffer(
                     &ib,
@@ -1263,7 +1299,11 @@ impl Device {
                 ctx.OMSetBlendState(&blend, None, 0xffff_ffff);
                 ctx.OMSetDepthStencilState(&depth, u32::from(d.class));
                 ctx.RSSetState(&raster);
-                ctx.DrawIndexed(d.index_count, d.first_index, 0);
+                if d.instance.is_some() {
+                    ctx.DrawIndexedInstanced(d.index_count, 1, d.first_index, 0, 0);
+                } else {
+                    ctx.DrawIndexed(d.index_count, d.first_index, 0);
+                }
             }
             drawn += 1;
         }
@@ -1288,6 +1328,7 @@ impl Device {
             classes: Vec::with_capacity(w * h),
             ldr,
             draws: drawn,
+            refused,
             submit,
             post: post_time,
             readback: 0.0,
@@ -1329,6 +1370,182 @@ impl Device {
 mod tests {
     use super::*;
     use windows::core::Interface;
+
+    /// `source`'s `main` compiled for `target` (the system's `d3dcompiler_47`).
+    fn compiled(source: &str, target: windows::core::PCSTR) -> Vec<u8> {
+        use windows::Win32::Graphics::Direct3D::Fxc::D3DCompile;
+        let mut code: Option<windows::Win32::Graphics::Direct3D::ID3DBlob> = None;
+        // SAFETY: the source outlives the call; the blob is read within its own size
+        unsafe {
+            D3DCompile(
+                source.as_ptr().cast(),
+                source.len(),
+                windows::core::PCSTR::null(),
+                None,
+                None,
+                s!("main"),
+                target,
+                0,
+                0,
+                &raw mut code,
+                None,
+            )
+            .unwrap();
+            let b = code.unwrap();
+            std::slice::from_raw_parts(b.GetBufferPointer().cast::<u8>(), b.GetBufferSize()).to_vec()
+        }
+    }
+
+    /// Round RX-TOOLS-1 (AUD-BC1: one refused patch program ended `renderqa patches` and every whole-level frame): a
+    /// draw whose elements leave out an input its vertex shader reads is refused by `CreateInputLayout`, recorded in
+    /// [`Rendered::refused`] (once per vertex shader and elements) and left out; the frame's other draws are drawn.
+    #[test]
+    fn a_refused_input_layout_leaves_out_only_its_draw() {
+        let Ok(mut dev) = Device::new(false) else {
+            println!("skipped: no Direct3D 11 device");
+            return;
+        };
+        let vs = Arc::new(compiled(
+            "float4 main(float3 p : TEXCOORD0, float4 i : TEXCOORD2) : SV_Position { return float4(p, 1) + i * 0; }",
+            s!("vs_4_0"),
+        ));
+        let ps = Arc::new(compiled(
+            "float4 main() : SV_Target { return float4(1, 0, 0, 1); }",
+            s!("ps_4_0"),
+        ));
+        // a triangle over the whole target, each vertex its position (float3) and a float4
+        let mut vertices = Vec::new();
+        for p in [[-1.0f32, -1.0, 0.5], [-1.0, 3.0, 0.5], [3.0, -1.0, 0.5]] {
+            for v in p.iter().chain(&[0.0f32; 4]) {
+                vertices.extend_from_slice(&v.to_le_bytes());
+            }
+        }
+        let el = |semantic, format, offset| Element {
+            semantic,
+            format,
+            slot: 0,
+            offset,
+            instance: 0,
+            usage: crate::material::USAGE_TEXCOORD,
+        };
+        let draw = |elements: Vec<Element>| DrawCall {
+            vs: vs.clone(),
+            ps: ps.clone(),
+            elements,
+            instance: None,
+            vertices: Arc::new(vertices.clone()),
+            vertex_offset: 0,
+            stride: 28,
+            indices: Arc::new([0u16, 1, 2].iter().flat_map(|i| i.to_le_bytes()).collect()),
+            wide: false,
+            index_count: 3,
+            first_index: 0,
+            cb_vs: vec![0; 16],
+            cb_ps: vec![0; 16],
+            samplers: Vec::new(),
+            vs_samplers: Vec::new(),
+            textures: Vec::new(),
+            vs_textures: Vec::new(),
+            state: None,
+            class: 1,
+        };
+        // R32G32B32_FLOAT (6) at 0; R32G32B32A32_FLOAT (2) at 12
+        let missing = draw(vec![el(0, 6, 0)]);
+        let whole = draw(vec![el(0, 6, 0), el(2, 2, 12)]);
+        let frame = Frame {
+            width: 8,
+            height: 8,
+            draws: vec![missing.clone(), whole, missing],
+            ..Frame::default()
+        };
+        let r = dev.render(&frame, &TextureFiles::new(), &HashMap::new()).unwrap();
+        assert_eq!(r.draws, 1, "the whole draw is drawn");
+        assert_eq!(r.refused.len(), 2, "each refused draw recorded: {:?}", r.refused);
+        assert!(
+            r.refused.first().is_some_and(|w| w.starts_with("CreateInputLayout")),
+            "{:?}",
+            r.refused
+        );
+        assert!(r.mask().iter().all(|&m| m), "the drawn triangle covers the frame");
+    }
+
+    /// Round RX-TOOLS-1: an instanced program's draw is placed by its stream-1 world rows (`frame::instance_data`),
+    /// drawn once with `DrawIndexedInstanced`.
+    #[test]
+    fn an_instanced_draw_is_placed_by_its_rows() {
+        let Ok(mut dev) = Device::new(false) else {
+            println!("skipped: no Direct3D 11 device");
+            return;
+        };
+        let vs = Arc::new(compiled(
+            concat!(
+                "float4 main(float3 p : TEXCOORD0, float4 r0 : TEXCOORD8, float4 r1 : TEXCOORD9, ",
+                "float4 r2 : TEXCOORD10) : SV_Position { float4 q = float4(p, 1); ",
+                "return float4(dot(r0, q), dot(r1, q), dot(r2, q), 1); }"
+            ),
+            s!("vs_4_0"),
+        ));
+        let ps = Arc::new(compiled(
+            "float4 main() : SV_Target { return float4(1, 0, 0, 1); }",
+            s!("ps_4_0"),
+        ));
+        // a quad over the left half of the target; the instance moves it one unit right
+        let vertices: Vec<u8> = [
+            [-1.0f32, -1.0, 0.5],
+            [-1.0, 1.0, 0.5],
+            [0.0, 1.0, 0.5],
+            [0.0, -1.0, 0.5],
+        ]
+        .iter()
+        .flatten()
+        .flat_map(|v| v.to_le_bytes())
+        .collect();
+        let el = |semantic, slot, offset| Element {
+            semantic,
+            format: if slot == 0 { 6 } else { 2 },
+            slot,
+            offset,
+            instance: slot,
+            usage: crate::material::USAGE_TEXCOORD,
+        };
+        let elements = vec![el(0, 0, 0), el(8, 1, 0), el(9, 1, 16), el(10, 1, 32)];
+        let mut world = crate::frame::IDENTITY;
+        world[3] = 1.0;
+        let draw = DrawCall {
+            vs,
+            ps,
+            instance: crate::frame::instance_data(&elements, &world),
+            elements,
+            vertices: Arc::new(vertices),
+            vertex_offset: 0,
+            stride: 12,
+            indices: Arc::new([0u16, 1, 2, 0, 2, 3].iter().flat_map(|i| i.to_le_bytes()).collect()),
+            wide: false,
+            index_count: 6,
+            first_index: 0,
+            cb_vs: vec![0; 16],
+            cb_ps: vec![0; 16],
+            samplers: Vec::new(),
+            vs_samplers: Vec::new(),
+            textures: Vec::new(),
+            vs_textures: Vec::new(),
+            state: None,
+            class: 1,
+        };
+        assert!(draw.instance.is_some());
+        let frame = Frame {
+            width: 8,
+            height: 8,
+            draws: vec![draw],
+            ..Frame::default()
+        };
+        let r = dev.render(&frame, &TextureFiles::new(), &HashMap::new()).unwrap();
+        assert_eq!((r.draws, r.refused.len()), (1, 0), "{:?}", r.refused);
+        let mask = r.mask();
+        for (i, m) in mask.iter().enumerate() {
+            assert_eq!(*m, i % 8 >= 4, "pixel {i}: the right half drawn, the left half not");
+        }
+    }
 
     /// Round DF1 (audit AU4-BUG-26): only four-8-bit-channel formats are read back as RGBA8 rows.
     #[test]

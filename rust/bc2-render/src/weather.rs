@@ -242,33 +242,79 @@ pub fn entity(files: &Files, blueprint: &str) -> Option<EntityRefs> {
     entities_in(&dbx::to_xml(&bytes).ok()?).into_iter().next()
 }
 
-/// The active weather state of a weather folder (`weather/r_mp005`), its `WeatherSettings*` and `WeatherSystem*`
-/// partitions found by name (renderqa's rule; DICE's stock folders follow it, OPFOR's WW2 levels do not: use
-/// [`entity`] and [`read_system`]).
+/// The active weather state of a weather folder (`weather/r_mp005`): its `WeatherSettings*` and `WeatherSystem*`
+/// partitions found by name (renderqa's rule; DICE's stock folders follow it), else - a folder whose partitions are
+/// not named so (BF1943's `weather/wake_island`: `weathersystem_wake`, the settings `guadal_canal`) - the first
+/// partition of the folder that is a weather entity ([`entity`]), by the system and settings it names (round
+/// RX-TOOLS-1, AUD-BF43: renderqa could not read a WW2 weather folder).
 ///
 /// # Errors
-/// No `WeatherSettings` / `WeatherSystem` partition, or the state's partitions are missing.
+/// Neither, or the state's partitions are missing.
 pub fn read(files: &Files, folder: &str) -> Result<Weather, RenderError> {
     let folder = folder.trim_matches('/').to_lowercase();
-    let mut names: Vec<&str> = files.names().collect();
+    let mut names: Vec<&str> = files
+        .names()
+        .filter(|n| {
+            n.starts_with(&format!("{folder}/"))
+                && std::path::Path::new(n)
+                    .extension()
+                    .is_some_and(|e| e.eq_ignore_ascii_case("dbx"))
+        })
+        .collect();
     names.sort_unstable();
     let find = |kind: &str| {
         names
             .iter()
-            .find(|n| {
-                n.starts_with(&format!("{folder}/{kind}"))
-                    && std::path::Path::new(n)
-                        .extension()
-                        .is_some_and(|e| e.eq_ignore_ascii_case("dbx"))
-            })
+            .find(|n| n.starts_with(&format!("{folder}/{kind}")))
             .map(|n| n.trim_end_matches(".dbx").to_owned())
     };
-    let (Some(settings), Some(system)) = (find("weathersettings"), find("weathersystem")) else {
-        return Err(RenderError::Data(format!(
-            "no WeatherSettings / WeatherSystem partition under {folder}/"
-        )));
-    };
-    read_system(files, &system, &settings, None)
+    if let (Some(settings), Some(system)) = (find("weathersettings"), find("weathersystem")) {
+        return read_system(files, &system, &settings, None);
+    }
+    // every partition is asked for before giving up, so bundles read in place fetch them in one round
+    let found: Vec<EntityRefs> = names
+        .iter()
+        .filter_map(|n| entity(files, n.trim_end_matches(".dbx")))
+        .collect();
+    match found.first() {
+        Some(e) => read_system(files, &e.system, &e.settings, None),
+        None => Err(RenderError::Data(format!(
+            "no WeatherSettings / WeatherSystem partition and no weather entity under {folder}/"
+        ))),
+    }
+}
+
+/// A level's weather from its partition alone (`levels/<level>`, no placements; round RX-TOOLS-1, renderqa's light
+/// for `--db level:<lv>`): the partition's own weather entities, then those of the `weather/` partitions it
+/// references (a placed weather blueprint: Guadalcanal's `weather/wake_island/guadal_canal_e`), the first that reads.
+///
+/// # Errors
+/// The partition is not found (or not read yet), or no weather entity it names reads.
+pub fn of_level(files: &Files, level: &str) -> Result<Weather, RenderError> {
+    let partition = format!("levels/{level}");
+    let xml = xml_of(files, &partition).ok_or_else(|| RenderError::Data(format!("{partition}: not found")))?;
+    let mut found = entities_in(&xml);
+    let mut seen = std::collections::HashSet::new();
+    for (r, _) in refs(&xml) {
+        let low = r.to_lowercase();
+        if low.starts_with("weather/")
+            && seen.insert(low.clone())
+            && let Some(e) = entity(files, &low)
+        {
+            found.push(e);
+        }
+    }
+    let mut tried = Vec::new();
+    for e in &found {
+        match read_system(files, &e.system, &e.settings, None) {
+            Ok(w) => return Ok(w),
+            Err(x) => tried.push(x.to_string()),
+        }
+    }
+    if found.is_empty() {
+        tried.push("no weather entity (WeatherSystemEntityData)".to_owned());
+    }
+    Err(RenderError::Data(format!("{partition}: {}", tried.join("; "))))
 }
 
 /// The active state of a `WeatherSystem` partition: `state` when given (the level's spawn transition,

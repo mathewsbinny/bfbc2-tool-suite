@@ -120,6 +120,7 @@ fn draw(vs: Vec<u8>, ps: Vec<u8>, format: u32, colour: [f32; 4]) -> DrawCall {
             instance: 0,
             usage: USAGE_TEXCOORD,
         }],
+        instance: None,
         vertices: Arc::new(vertices),
         vertex_offset: 0,
         stride: 12,

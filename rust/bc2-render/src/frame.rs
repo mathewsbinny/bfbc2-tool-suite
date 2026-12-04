@@ -234,8 +234,10 @@ pub struct DrawCall {
     pub vs: Arc<Vec<u8>>,
     /// Pixel shader code.
     pub ps: Arc<Vec<u8>>,
-    /// Input layout (stream 0).
+    /// Input layout: stream 0, and stream 1 for an instanced program (its per-instance world rows).
     pub elements: Vec<Element>,
+    /// An instanced program's one instance (stream 1, [`instance_data`]): its data and stride; `None` for the rest.
+    pub instance: Option<(Arc<Vec<u8>>, u32)>,
     /// Vertex data.
     pub vertices: Arc<Vec<u8>>,
     /// Where the draw's vertices start.
@@ -332,6 +334,61 @@ pub fn placed_bones(rest: &[[f32; 4]], world: &Mat) -> Vec<[f32; 4]> {
         .collect()
 }
 
+/// `DXGI_FORMAT_R32G32B32A32_FLOAT`: instance world rows as floats (the `StreamInstancingFloat` layouts).
+const ROW_FLOAT4: u32 = 2;
+/// `DXGI_FORMAT_R16G16B16A16_FLOAT`: instance world rows as halves (the `StreamInstancingHalf` layouts; a PC
+/// database holds both, BF1943's undergrowth programs one of each).
+const ROW_HALF4: u32 = 10;
+
+/// A float as a half (round to nearest; the tiny values a half would hold as subnormals become zero).
+fn half(v: f32) -> u16 {
+    let b = v.to_bits();
+    let sign = ((b >> 16) & 0x8000) as u16;
+    if b & 0x7fff_ffff > 0x7f80_0000 {
+        return sign | 0x7e00;
+    }
+    let exp = i64::from((b >> 23) & 0xff) - 127 + 15;
+    let man = i64::from(b & 0x7f_ffff) + 0x1000;
+    let (exp, man) = if man & 0x80_0000 == 0 { (exp, man) } else { (exp + 1, 0) };
+    if exp >= 31 {
+        sign | 0x7c00
+    } else if exp <= 0 {
+        sign
+    } else {
+        sign | ((exp as u16) << 10) | ((man >> 13) as u16 & 0x3ff)
+    }
+}
+
+/// An instanced program's one instance (round RX-TOOLS-1, spec SHDB-KEY-1: key byte `0x34`; the engine draws
+/// undergrowth and other repeated meshes only with such programs): stream 1's per-instance elements, in offset order,
+/// are the instance's world rows 0, 1 and 2 (the `[R | t]` rows, as a bone's), each written at its element's offset
+/// as `float4` or `half4`; `(data, stride)`. `None` when the layout has no per-instance element, or one in another
+/// format.
+#[must_use]
+pub fn instance_data(elements: &[Element], world: &Mat) -> Option<(Arc<Vec<u8>>, u32)> {
+    let mut rows: Vec<&Element> = elements.iter().filter(|e| e.slot == 1).collect();
+    if rows.is_empty() || rows.iter().any(|e| e.format != ROW_FLOAT4 && e.format != ROW_HALF4) {
+        return None;
+    }
+    rows.sort_by_key(|e| e.offset);
+    let size = |e: &Element| if e.format == ROW_FLOAT4 { 16 } else { 8 };
+    let stride = rows.iter().map(|e| e.offset + size(e)).max()?;
+    let mut data = vec![0u8; stride as usize];
+    for (r, e) in rows.iter().enumerate().take(3) {
+        for c in 0..4 {
+            let v = world.get(r * 4 + c).copied().unwrap_or(0.0) as f32;
+            if e.format == ROW_FLOAT4 {
+                let at = e.offset as usize + c * 4;
+                data.get_mut(at..at + 4)?.copy_from_slice(&v.to_le_bytes());
+            } else {
+                let at = e.offset as usize + c * 2;
+                data.get_mut(at..at + 2)?.copy_from_slice(&half(v).to_le_bytes());
+            }
+        }
+    }
+    Some((Arc::new(data), stride))
+}
+
 /// The draw calls of placed meshes seen by a camera, in the renderer's order: opaque, alpha-tested, then blended
 /// farthest first (by each part's centre), the given order among equals.
 #[must_use]
@@ -395,6 +452,13 @@ pub fn draw_calls_offset(
                 _ => 0.0,
             };
             bone_values(d, &inst.world, &mut vals);
+            // an instanced program is placed by its instance's rows: its `worldMatrix` is the identity, so the
+            // placement is applied once whichever of the two the shader multiplies by
+            let instance = instance_data(&d.elements, &inst.world);
+            if instance.is_some() {
+                vals.insert("worldMatrix".into(), floats(&IDENTITY));
+                vals.insert("worldViewProjMatrix".into(), floats(&vp));
+            }
             let named: Vec<(u8, [f32; 4])> = d
                 .named
                 .iter()
@@ -409,6 +473,7 @@ pub fn draw_calls_offset(
                 vs: Arc::clone(&d.vs),
                 ps: Arc::clone(&d.ps),
                 elements: d.elements.clone(),
+                instance,
                 vertices: Arc::clone(&p.vertices),
                 vertex_offset: d.vertex_offset,
                 stride: d.stride,
@@ -425,6 +490,10 @@ pub fn draw_calls_offset(
                 state: d.state,
                 class: d.class,
             };
+            if call.instance.is_some() {
+                vals.insert("worldMatrix".into(), floats(&inst.world));
+                vals.insert("worldViewProjMatrix".into(), floats(&mul(&vp, &inst.world)));
+            }
             keyed.push(((d.class, -far), call));
         }
     }
@@ -501,6 +570,9 @@ pub struct Rendered {
     pub ldr: Vec<u8>,
     /// Draw calls made.
     pub draws: usize,
+    /// The draws the device refused and left out, one line each (Direct3D 11's `CreateInputLayout` refusing the
+    /// vertex shader's inputs; round RX-TOOLS-1): the rest of the frame is drawn.
+    pub refused: Vec<String>,
     /// Seconds spent on the post-process passes (their submit; the GPU's time is in `readback`).
     pub post: f64,
     /// Seconds spent making the draw calls (objects made on first use included).
@@ -655,5 +727,37 @@ mod tests {
         // no window: nothing of the material written (R5d's black sea)
         let none = cbuffer(&r, &v, &material, None, &[]);
         assert!(none.iter().all(|&b| b == 0));
+    }
+
+    /// An instanced program's stream-1 rows are the instance's world rows; a stream-0-only layout has no instance.
+    #[test]
+    fn an_instanced_layout_gets_the_world_rows() {
+        let el = |semantic, format, slot, offset| Element {
+            semantic,
+            format,
+            slot,
+            offset,
+            instance: u32::from(slot == 1),
+            usage: crate::material::USAGE_TEXCOORD,
+        };
+        let mut world = IDENTITY;
+        world[3] = 5.0;
+        world[7] = -2.0;
+        world[11] = 7.5;
+        assert!(instance_data(&[el(0, 6, 0, 0)], &world).is_none());
+        // the rows listed out of order: placed by offset
+        let layout = [el(0, 6, 0, 0), el(10, 2, 1, 32), el(8, 2, 1, 0), el(9, 2, 1, 16)];
+        let (data, stride) = instance_data(&layout, &world).unwrap();
+        assert_eq!(stride, 48);
+        let f: Vec<f32> = data.as_chunks::<4>().0.iter().map(|c| f32::from_le_bytes(*c)).collect();
+        assert_eq!(f, [1.0, 0.0, 0.0, 5.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 1.0, 7.5]);
+        // half rows (stride 24): 5.0 is 0x4500, -2.0 0xc000, 7.5 0x4780
+        let halves = [el(4, 10, 1, 0), el(5, 10, 1, 8), el(6, 10, 1, 16)];
+        let (data, stride) = instance_data(&halves, &world).unwrap();
+        assert_eq!(stride, 24);
+        let h: Vec<u16> = data.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect();
+        assert_eq!(h, [0x3c00, 0, 0, 0x4500, 0, 0x3c00, 0, 0xc000, 0, 0, 0x3c00, 0x4780]);
+        // another format is not written
+        assert!(instance_data(&[el(8, 6, 1, 0)], &world).is_none());
     }
 }

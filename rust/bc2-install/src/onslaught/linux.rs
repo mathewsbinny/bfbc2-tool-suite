@@ -20,7 +20,7 @@ use std::collections::{HashMap, HashSet};
 
 use bc2_formats::dbxedit::{Node, parse_xml};
 
-use super::{OnsError, R, Source, dbx, fbrb, join, joins, pack, read, rmtree, size, stem4, write};
+use super::{OnsError, R, Source, builds, dbx, fbrb, join, joins, pack, read, rmtree, size, stem4, write};
 use crate::onslaught::port::{StageOut, find, read_text_utf8, write_text_utf8};
 
 /// The instance types that make the world (kept from the Linux level).
@@ -454,7 +454,7 @@ pub struct Args {
 pub fn build(a: &Args) -> R<StageOut> {
     let (lv, pc) = (a.lv.as_str(), a.pc.as_str());
     let (ons_up, pc_up) = (lv.to_uppercase(), pc.to_uppercase());
-    let b = joins(&a.root, &["work", "onslaught", &format!("build_{lv}")]);
+    let b = joins(&builds(&a.root), &[&format!("build_{lv}")]);
     let first = joins(&b, &["out", "Levels", &format!("{ons_up}.dbx")]);
     if !std::path::Path::new(&first).is_file() {
         return Err(OnsError::Exit(format!(
@@ -465,7 +465,7 @@ pub fn build(a: &Args) -> R<StageOut> {
     let ctl = join(&b, "control");
     std::fs::create_dir_all(&ctl).map_err(|e| super::io_err(&ctl, &e))?;
     // 1. the Linux base (unpacked again when the Linux bundle changed)
-    let lx = joins(&a.root, &["work", "onslaught", &format!("linux_{pc}"), "level"]);
+    let lx = joins(&builds(&a.root), &[&format!("linux_{pc}"), "level"]);
     super::port::unpack_cached(&a.linux_bundle, &lx)?;
     let linux_level = find(&lx, &format!("Levels/{pc_up}.dbx"))?;
     let ltree = tree(&linux_level)?;

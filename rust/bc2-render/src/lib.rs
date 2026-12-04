@@ -19,6 +19,7 @@
 //! - [`frame`]: the camera, the engine constants and the draw list of a frame.
 //! - [`post`]: DICE's own post-process shaders as full-screen passes; [`tonemap`]: the harness's CPU tonemap.
 //! - [`world`]: a level's whole drawable world (objects, group members, terrain, strips, water, post shaders).
+//! - [`level`]: a level of any root placed and loaded - battlefield-opfor's modules too (round RX-TOOLS-1).
 //! - [`simple`]: the same meshes as plain geometry with their alpha-tested parts and diffuse tints, for the editor's
 //!   simplified view (round SV1).
 //! - [`job`]: a frame as a job for the C++ harness (`shaderview`), for the pixel-for-pixel proofs.
@@ -47,6 +48,7 @@ pub mod error;
 pub mod files;
 pub mod frame;
 pub mod job;
+pub mod level;
 pub mod live;
 pub mod material;
 pub mod placement;

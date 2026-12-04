@@ -120,10 +120,29 @@ files (the ROADMAP's generated part, `board.json`, battlefield-opfor's `TASKS.md
 conflict, take either side, run `bc2tools tasks` on the merged registry and commit the result. `--check` proves
 it is right. CHANGELOG fragments are one file per task and never conflict.
 
+## Naming
+
+Open tasks (lanes `next`, `later`, `hold`, `bfo`) use one code scheme (round TASKS-TIDY1, 2026-12-04):
+
+- `<GAME>-<AREA>-<NN>` for work on one game's content, `<AREA>-<NN>` for work that serves several games or none.
+- **GAME:** `BC2` (BFBC2), `NAM` (Vietnam), `BC1` (BFBC1), `BF43` (BF1943; Vanilla or BF1943+ is a tag, `bf1943-vanilla` /
+  `bf1943-plus`, never part of the code), `ONS` (Onslaught).
+- **AREA:** `SHD` shaders and rendering of ported content, `PORT` content conversion, `FIX` crashes and bugs, `MENU`
+  menus, UI, front end and prompts, `BOT` bot behaviour (nemesis), `NAV` navmesh (causeway), `HOST` the DLL and engine
+  patches, `SETUP` installer and fresh install, `LIVE` in-game checks, `TOOL` suite tools and the offline renderer,
+  `EDIT` Sandtable, `SPEC` the specification, `RE` reverse engineering, `REPO` repo hygiene, CI, tests and docs, `USER`
+  sessions with the user, `REL` release and licensing.
+- `NN` is two digits, sequential per prefix and never reused, even after the task is done or dropped. A range or a
+  family (`HUB0-HUB5`) is one code.
+- Examples: `BC1-SHD-01` (BFBC1's Dx9 terrain), `BF43-PORT-07` (BF1943's tutorial), `NAV-02` (NavKit's retirement).
+- A renamed task keeps its old code in `renamed_from`, so `show <old code>` still finds it; the `id` never changes.
+  Done and dropped tasks keep the codes they had: they are history. A new task takes the next free number of its prefix.
+
 ## Renamed codes
 
 | Old code | Date | Now | Why |
 |---|---|---|---|
+| every open task | 2026-12-04 | the Naming scheme above | round TASKS-TIDY1; each task's old code is in its `renamed_from` (rounds in flight that day are renamed at their merge) |
 | E3b | 2026-11-19 | `E3b-ED` | reused: `E3b` is the Rust core's DbxEdit round of 2026-11-17 (BENCHMARKS "E3b"); this was the map export's profiles round |
 | E3c | 2026-11-19 | `E3c-ED` | reused: `E3c` is the Rust core's NavKit hot-paths round of 2026-11-17; this was the export's announcer voice-over |
 | E3d | 2026-11-20 | `E3d-ED` | reused: `E3d` is the Rust core's HLSL-compiles round of 2026-11-17; this was "any map, any era, any mode" (BENCHMARKS "E3d (map export)") |

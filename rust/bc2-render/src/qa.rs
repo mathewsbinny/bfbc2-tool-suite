@@ -188,6 +188,8 @@ pub struct View {
     pub exposure: f32,
     /// Draw calls made.
     pub draws: usize,
+    /// The draws the device refused and left out ([`crate::frame::Rendered::refused`], round RX-TOOLS-1).
+    pub refused: Vec<String>,
 }
 
 /// A thing drawn in its views on one API.
@@ -283,6 +285,7 @@ pub fn shoot_camera(
         mask,
         exposure,
         draws: r.draws,
+        refused: r.refused,
     })
 }
 

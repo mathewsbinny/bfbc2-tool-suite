@@ -275,6 +275,30 @@ pub fn work_dir(root: &Path) -> PathBuf {
     root.join("work")
 }
 
+/// Round BFO-DATA2: the folder of a root's in-game navigation samples (the DLL's play recordings,
+/// `<lv>_navkit.bin`). `<work>/navsample` when that is there (a legacy root, or one whose `work/navsample` is a
+/// junction to the data set), else the registered `opfor-navsample` set's home (battlefield-opfor has no such
+/// folder: the recordings live only in the data root), else `<work>/navsample` again.
+#[must_use]
+pub fn samples_dir(root: &Path, lv: &str) -> PathBuf {
+    let own = work_dir(root).join("navsample");
+    let home = crate::data::registry::data_path("sources", "opfor-navsample").ok();
+    pick_samples(own, home, lv)
+}
+
+/// [`samples_dir`]'s choice for level `lv`: the first of the root's own folder and the set's home that holds the
+/// level's recording (`<lv>_navkit.bin`, else `<lv>_full.bin`); else the own folder, else the home.
+fn pick_samples(own: PathBuf, home: Option<PathBuf>, lv: &str) -> PathBuf {
+    let has = |d: &Path| d.join(format!("{lv}_navkit.bin")).is_file() || d.join(format!("{lv}_full.bin")).is_file();
+    if has(&own) {
+        return own;
+    }
+    match home.filter(|h| h.is_dir()) {
+        Some(h) if has(&h) || !own.is_dir() => h,
+        _ => own,
+    }
+}
+
 /// Whether `dir` uses battlefield-opfor's Option B layout (`engine\` + `modules\`).
 #[must_use]
 pub fn is_bfo_layout(dir: &Path) -> bool {
@@ -667,6 +691,55 @@ pub fn resolve_bundle_ref(opfor: &Path, reference: &str) -> Option<PathBuf> {
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn samples_come_from_the_roots_folder_else_the_sets_home() {
+        let d = std::env::temp_dir().join(format!("bfo-data2-samples-{}", std::process::id()));
+        let (own, home) = (d.join("work").join("navsample"), d.join("home"));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&home).unwrap();
+        let (o, h) = (own.clone(), Some(home.clone()));
+        assert_eq!(
+            pick_samples(o.clone(), h.clone(), "x"),
+            home,
+            "no folder of its own: the home"
+        );
+        assert_eq!(pick_samples(o.clone(), None, "x"), own);
+        std::fs::create_dir_all(&own).unwrap();
+        assert_eq!(
+            pick_samples(o.clone(), h.clone(), "x"),
+            own,
+            "neither has it: its own folder"
+        );
+        std::fs::write(home.join("x_navkit.bin"), b"h").unwrap();
+        assert_eq!(pick_samples(o.clone(), h.clone(), "x"), home, "only the home has it");
+        std::fs::write(own.join("x_navkit.bin"), b"o").unwrap();
+        assert_eq!(pick_samples(o, h, "x"), own, "its own recording wins");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Round BFO-DATA2, on this machine's data root (skipped without one): battlefield-opfor has no `work/navsample`,
+    /// and its readers find the recordings in the registered set's home.
+    #[test]
+    fn bfo_finds_the_navsample_recordings_in_the_data_root() {
+        let Ok(home) = crate::data::registry::data_path("sources", "opfor-navsample") else {
+            return;
+        };
+        let Ok(given) = std::env::var("BFBC2_BFO_ROOT") else {
+            return;
+        };
+        let bfo = PathBuf::from(given);
+        if !home.is_dir() {
+            return;
+        }
+        assert!(is_bfo_layout(&bfo), "BFBC2_BFO_ROOT is not a battlefield-opfor layout");
+        assert_eq!(
+            samples_dir(&bfo, "mp_001"),
+            home,
+            "mp_001's recording is only in the set's home"
+        );
+        assert!(samples_dir(&bfo, "mp_001").join("mp_001_navkit.bin").is_file());
+    }
 
     #[test]
     fn opfor_is_looked_for_in_order() {

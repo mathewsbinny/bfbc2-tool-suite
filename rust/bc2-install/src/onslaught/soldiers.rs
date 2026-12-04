@@ -31,7 +31,7 @@ use regex::{NoExpand, Regex};
 use super::port::{
     StageOut, drop_xml, find, manifest_lines, set_sizes, under, write_manifest, write_text_utf8, xml_cached,
 };
-use super::{OnsError, R, Source, copy, dbx, fbrb, join, joins, pack, read, res_files, rmtree, size, write};
+use super::{OnsError, R, Source, builds, copy, dbx, fbrb, join, joins, pack, read, res_files, rmtree, size, write};
 
 /// The console fields every class gets (`SoldierEntityData`).
 pub const SPOTTING: [&str; 5] = [
@@ -391,7 +391,7 @@ pub fn build(a: &Args) -> R<StageOut> {
     let name = lv.to_uppercase();
     let work = joins(&a.root, &["work", "console_soldiers"]);
     let shared = joins(&a.root, &["work", "console_shaders", "shared"]);
-    let b = joins(&a.root, &["work", "onslaught", &format!("build_{lv}")]);
+    let b = joins(&builds(&a.root), &[&format!("build_{lv}")]);
     let con_mp2 = join(&b, "con_mp2");
     let console = join(&b, "con_level");
     let con_level = joins(&console, &["levels", &format!("{name}.dbx")]);

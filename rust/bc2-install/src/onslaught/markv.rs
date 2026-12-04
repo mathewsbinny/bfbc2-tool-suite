@@ -26,7 +26,7 @@ use regex::Regex;
 
 use super::files::{glob_fbrb, opfor_installed};
 use super::port::{StageOut, drop_xml, find, manifest_lines, under, write_manifest, write_text_utf8, xml_of};
-use super::{OnsError, R, Source, dbx, fbrb, join, joins, pack, read, rmtree, size, write};
+use super::{OnsError, R, Source, builds, dbx, fbrb, join, joins, pack, read, rmtree, size, write};
 
 /// The level the Mark V is Valparaiso's.
 pub const LV: &str = "ons_mp_002";
@@ -176,8 +176,8 @@ struct Paths {
 
 impl Paths {
     fn new(a: &Args) -> Self {
-        let con = joins(&a.root, &["work", "onslaught", &format!("build_{LV}"), "con_level"]);
-        let con_mp2 = joins(&a.root, &["work", "onslaught", &format!("build_{LV}"), "con_mp2"]);
+        let con = joins(&builds(&a.root), &[&format!("build_{LV}"), "con_level"]);
+        let con_mp2 = joins(&builds(&a.root), &[&format!("build_{LV}"), "con_mp2"]);
         Self {
             work: joins(&a.root, &["work", "console_markv"]),
             bundle: joins(&a.game, &["Package", "levels", LV, "level-00.fbrb"]),

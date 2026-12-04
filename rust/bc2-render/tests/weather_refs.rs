@@ -51,8 +51,9 @@ fn placed_blueprints(files: &Files, level: &str) -> Option<Vec<Placed>> {
 
 /// A Package level's weather from its bundles in place: read, fetch what was asked for, again, until nothing more
 /// is asked for (as `World::load_package` does).
-fn package_weather(game: &Path, lv: &str) -> Option<(Weather, Option<String>)> {
-    let stack = files::package_stack(game, lv)?;
+fn package_weather(opfor: &Path, lv: &str) -> Option<(Weather, Option<String>)> {
+    // the root's registry: battlefield-opfor's `cache\package.mft` and modules, or a legacy root's game copy
+    let stack = files::package_stack_for_opfor(opfor, lv)?;
     let files = Files::bundles(&stack).unwrap();
     for _ in 0..12 {
         let placed = placed_blueprints(&files, lv).unwrap_or_default();
@@ -70,7 +71,7 @@ fn package_weather(game: &Path, lv: &str) -> Option<(Weather, Option<String>)> {
 #[ignore = "game tier: the WW2 levels; run_tests.py game runs it (tests/test_rust.py run --game)"]
 fn ww2_levels_find_their_weather_through_the_entity() {
     let _gate = crate::gate();
-    let game = bc2_gamefs::game::game_dir(&common::opfor());
+    let game = common::opfor();
     for (lv, state) in [
         ("guadal_canal", "weather/wake_island/states/guadal_canal"),
         ("iwo_jima_s", "weather/wake_island/states/iwo_jima"),
@@ -105,7 +106,7 @@ fn ww2_levels_find_their_weather_through_the_entity() {
 #[ignore = "game tier: every Package level; run_tests.py game runs it (tests/test_rust.py run --game)"]
 fn other_package_levels_find_a_weather_state() {
     let _gate = crate::gate();
-    let game = bc2_gamefs::game::game_dir(&common::opfor());
+    let game = common::opfor();
     let wanted = std::env::var("BC2_GW1_PACKAGE_LEVELS").unwrap_or_else(|_| "nam_mp_002cq,ons_mp_002".into());
     for lv in wanted.split(',') {
         let Some((w, note)) = package_weather(&game, lv) else {
@@ -190,4 +191,41 @@ fn a_level_without_weather_gets_the_default_sky() {
         light["outdoorLightKeyColor"].iter().take(3).all(|c| *c > 1.0),
         "a lit default"
     );
+}
+
+/// Round RX-TOOLS-1 (AUD-BF43: renderqa could not read a WW2 weather folder, nor find a level's own weather from its
+/// database's level): a WW2 level's weather from its partition alone ([`weather::of_level`]) is the state the entity
+/// chain gives ([`resolve_weather`] with its placed blueprints); the shared folder `weather/wake_island` (no
+/// `WeatherSettings*` partition) reads through its first weather entity ([`weather::read`]).
+#[test]
+#[ignore = "game tier: the WW2 levels' bundles (battlefield-opfor or a legacy root); bc2tools test game runs it"]
+fn ww2_weather_reads_from_the_level_and_from_its_folder() {
+    let _gate = crate::gate();
+    let opfor = common::opfor();
+    let mut read = 0;
+    for lv in ["wake_island_s", "guadal_canal", "iwo_jima_s", "coral_sea"] {
+        let Some(stack) = files::package_stack_for_opfor(&opfor, lv) else {
+            println!("{lv}: skipped, not in the root's registry");
+            continue;
+        };
+        let Some((by_entity, _)) = package_weather(&opfor, lv) else {
+            continue;
+        };
+        let files = Files::bundles(&stack).unwrap();
+        let level = bc2_render::qa::settle(&files, || weather::of_level(&files, lv)).unwrap();
+        let level = level.unwrap_or_else(|e| panic!("{lv}: {e}"));
+        println!("{lv}: of_level {} (entity chain {})", level.state, by_entity.state);
+        assert_eq!(level.state, by_entity.state, "{lv}");
+        let folder = bc2_render::qa::settle(&files, || weather::read(&files, "weather/wake_island")).unwrap();
+        let folder = folder.unwrap_or_else(|e| panic!("{lv}: weather/wake_island: {e}"));
+        println!("{lv}: weather/wake_island reads {}", folder.state);
+        assert!(
+            folder.state.starts_with("weather/wake_island/states/"),
+            "{}",
+            folder.state
+        );
+        assert!(!folder.sun.is_empty() && !folder.outdoor_light.is_empty());
+        read += 1;
+    }
+    println!("{read} WW2 levels read");
 }
