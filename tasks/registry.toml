@@ -2989,16 +2989,19 @@ source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.j
 [[task]]
 id = "cw11"
 code = "CW11"
-title = "causeway: tactical layer - cover points, visibility clusters, exposure from the voxels, destruction-aware"
+title = "causeway: tactical layer - cover points, visibility clusters, exposure, role-scored vantage points and baked spawn-to-objective lanes, destruction-aware"
 lane = "later"
 repos = ["causeway"]
 category = "navai"
 tags = ["causeway", "nav", "tactics"]
 raised = "2026-12-03"
 depends = ["cw5"]
-score = { d = 4, t = 3, h = 24.0 }
-body = "Half / full cover along navmesh boundaries tagged by the part that provides them, sparse visibility sets per tile pair within 300 m, voxel line of sight at run time; queries for Nemesis's cover, perch and flank logic."
+score = { d = 4, t = 3, h = 32.0 }
+body = "Half / full cover along navmesh boundaries tagged by the part that provides them, sparse visibility sets per tile pair within 300 m, voxel line of sight at run time; queries for Nemesis's cover, perch and flank logic. Added 2026-12-03 (the user): (1) vantage points - perch candidates (towers, roofs, upper-floor windows, ridgelines; reachable on the mesh incl. ladder links) scored per role: sniper (sightlines ~100-300 m onto objectives, lanes and enemy approaches; height advantage; cover at the perch; low exposure; escape route), MG overwatch (shorter range, wide arc), AT ambush (overlooking vehicle roads); stored in TACT, tagged with the supporting part so destruction removes them; run-time query vantage_points(area, role, team) with scores reweighted by the current front (Rush stage). (2) lanes - k (3-4) distinct corridors per spawn -> objective pair per class (penalty method over the abstract graph, minimum-overlap rule), stored in TACT for squad lane assignment."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "coordinator proposal on route diversity and vantage points (2026-12-03)", choice = "approved: CW11 adds role-scored vantage points and baked spawn-to-objective lanes" },
+]
 
 [[task]]
 id = "cw12"
@@ -3010,10 +3013,11 @@ category = "navai"
 tags = ["causeway", "nav", "nemesis"]
 raised = "2026-12-03"
 depends = ["cw9", "cw10"]
-score = { d = 4, t = 3, h = 24.0 }
-body = "Needs the user's approval for the nemesis changes: NavWorld in nemesis-nav, TacticalAgentManager on a dyn NavWorld, legs driving SeatCommand / JUMP / DEPLOY_CHUTE / domain-controller swaps, a recorded nav-event variant in nemesis-proto; headless nemesis-sim scenarios (destruction reroute, board and dismount, beach landing)."
+score = { d = 4, t = 3, h = 30.0 }
+body = "Needs the user's approval for the nemesis changes: NavWorld in nemesis-nav, TacticalAgentManager on a dyn NavWorld, legs driving SeatCommand / JUMP / DEPLOY_CHUTE / domain-controller swaps, a recorded nav-event variant in nemesis-proto; headless nemesis-sim scenarios (destruction reroute, board and dismount, beach landing). Added 2026-12-03 (the user): anti-mobbing and perch use - objective approach slots per squad (flank left / right, direct, overwatch, on nemesis's squad roles and influence-map flanking), squads dealt across CW11's baked lanes, a decaying crowding cost overlay on ground teammates' planned routes use, a small seeded per-bot cost jitter (replay-deterministic), death-zone costs from nemesis's learning; snipers / MG / AT query CW11 vantage points, reserve one (one bot per perch), hold, relocate after kills or when spotted; baked perches seed nemesis's PerchRecord learning."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
 decisions = [
+    { date = "2026-12-03", by = "the user", source = "coordinator proposal on route diversity and vantage points (2026-12-03)", choice = "approved: CW12 wires objective slots, lane assignment, crowding overlay, perch reservation and perch-learning seeding into nemesis" },
     { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "approved: CW12 may add the NavWorld trait to nemesis-nav, put TacticalAgentManager on it and add a recorded nav-event variant to nemesis-proto" },
 ]
 
@@ -3041,8 +3045,8 @@ category = "navai"
 tags = ["causeway", "nav", "gates"]
 raised = "2026-12-03"
 depends = ["cw4", "cw9"]
-score = { d = 3, t = 3, h = 20.0 }
-body = "The baseline must meet or beat NavKit's navmp1 baseline on routes found, islands and walkable area; bake time and size budgets; byte-identical rebakes; one-way ratchet like the goldens."
+score = { d = 3, t = 3, h = 22.0 }
+body = "The baseline must meet or beat NavKit's navmp1 baseline on routes found, islands and walkable area; bake time and size budgets; byte-identical rebakes; one-way ratchet like the goldens. Added 2026-12-03 (the user): tactical gates - squads sent to one objective use at least 2 distinct lanes (route overlap measured), and a sniper bot reaches and holds a vantage point on test maps (nemesis-sim, headless); these two gates switch on once CW11 and CW12 land."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
 
 [[task]]
