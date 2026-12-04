@@ -296,6 +296,15 @@ The asset viewer's Menus & HUD (APT) panel (round AV-P17): any menu or HUD movie
 - CI (`checks.yml`) runs `bc2tools tasks --check` and `bc2tools spec --check` (the latter not yet a gate:
   SPEC-CITES1).
 
+### Added
+
+- `bc2tools causeway scene|bake|batch` (round CW4): a prepared BFBC2 level as causeway's source scene (`.cwscene`):
+  the AI's collision bodies tagged static / destructible (object `Enumeration`, `PartComponentData` ordinal, health
+  state) / no-nav / ladder, the destruction graph, the terrain as a grid, water surfaces, ladders, vehicle spawners
+  with seat entry and exit points, helipads and docks, spawns, objectives and agent classes, Frostbite's Y up turned
+  Z up; `bake` runs causeway-build on it. The adapter is `rust/bc2-causeway`, its own cargo workspace (causeway has no
+  remote, so the suite's workspace and CI do not depend on it); `bc2tools causeway` runs its binary.
+
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's

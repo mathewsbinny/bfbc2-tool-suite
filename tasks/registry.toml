@@ -3094,12 +3094,15 @@ source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.j
 id = "cw4"
 code = "CW4"
 title = "bc2-causeway: the BFBC2 adapter (level -> source scene: collision, parts and states, terrain, water, ladders, vehicle seats, spawns) and the bake command"
-lane = "next"
+lane = "done"
 repos = ["suite", "causeway"]
 category = "navai"
 tags = ["causeway", "nav"]
 raised = "2026-12-03"
+started = "2026-12-03"
+done = "2026-12-03"
 depends = ["cw2"]
+version = "unreleased"
 score = { d = 3, t = 3, h = 24.0 }
 body = "A new suite crate on bc2-scene / bc2-formats / bc2-navbuild's readers writing causeway's source scene (Frostbite Y-up to Z-up once), bfbc2 causeway bake <level>, and the editor (Sandtable) baking in process; all 73 levels NavKit builds today."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"

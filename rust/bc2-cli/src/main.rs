@@ -27,6 +27,8 @@
 //!                                             round BOT-MEAS1: the bot navigation measurement gate
 //! bfbc2 levelcheck <level> [--stage ..] [--server ..] [--compare ..] [--deep] [--json] | --all
 //!                                             round AV-P18: a built level's wiring into the game copy
+//! bfbc2 causeway scene|bake|batch ...         round CW4: a level as causeway's source scene and its bake
+//!                                             (runs rust/bc2-causeway's own binary: src/causeway_cli.rs)
 //! bfbc2 --source-hash                        the Rust sources' fingerprint it was built from (bfbc2core.native)
 //! bfbc2 --version                            the suite's version (the VERSION file at the repository's root)
 //! ```
@@ -112,6 +114,8 @@ mod import;
 mod assetview_cli;
 // round PX7: functionality, performance, and accuracy baselines (`bfbc2 baseline`)
 mod baseline_cli;
+// round CW4: the BFBC2 level adapter for causeway (`bc2tools causeway`), its own binary
+mod causeway_cli;
 // round DC1: private decompiled database tools (`bc2tools exedb`)
 mod exedb_cli;
 // Standalone end-to-end Kynapse CMapBuilder + Linker pipeline (`bfbc2 knavbuild`)
@@ -269,6 +273,7 @@ const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
      levelcheck <level> [--stage|--server|--compare|--deep|--json] | --all   a built level's wiring into the game copy\n  \
+     causeway scene|bake <level> [--out ..] | batch ...   a level as causeway's source scene and its bake (bc2-causeway)\n  \
      assetview <asset> [--panel <p>] [--against <asset>] [--json]   the asset viewer's panels and checks (P1, P2, P13)\n  \
      decomp <addr|name|plan|index|run> ...   the private decompiled database lookup and Ghidra builder (DC0 / DC1)\n  \
      aptcheck, aptrefs, bc2loc ...   the menu tools (bfbc2-menu-tools\\<tool>.py)\n  \
@@ -423,8 +428,10 @@ fn main() -> ExitCode {
     if first == "assetview" {
         return assetview_cli::main(rest);
     }
-    if first == "baseline" {
-        return baseline_cli::main(rest);
+    match first.as_str() {
+        "baseline" => return baseline_cli::main(rest),
+        "causeway" => return causeway_cli::main(rest),
+        _ => {}
     }
     if first == "exedb" {
         return exedb_cli::main(rest);

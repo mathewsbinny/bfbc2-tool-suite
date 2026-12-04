@@ -4407,7 +4407,7 @@
 "cw2"
 ],
 "id": "cw4",
-"lane": "next",
+"lane": "done",
 "note": "A new suite crate on bc2-scene / bc2-formats / bc2-navbuild's readers writing causeway's source scene (Frostbite Y-up to Z-up once), bfbc2 causeway bake <level>, and the editor (Sandtable) baking in process; all 73 levels NavKit builds today.",
 "onRoadmap": true,
 "repo": "suite · causeway",
@@ -4421,7 +4421,7 @@
 "nav"
 ],
 "title": "bc2-causeway: the BFBC2 adapter (level -> source scene: collision, parts and states, terrain, water, ladders, vehicle seats, spawns) and the bake command",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "navai",

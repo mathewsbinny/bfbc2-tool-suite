@@ -1,0 +1,71 @@
+[package]
+name = "bc2-causeway"
+description = "The BFBC2 level adapter for causeway (round CW4): a prepared level -> causeway's source scene (.cwscene), and the bake"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+# Outside the suite's workspace on purpose (rust/Cargo.toml `exclude`): causeway is a local repository without a
+# remote, so the suite's workspace (and its CI) must build without it. This crate is its own workspace with its own
+# lock and is built on its own (`cargo build --release` in this folder); `bc2tools causeway ...` forwards to the
+# `bc2-causeway` binary it builds (rust/bc2-cli/src/causeway_cli.rs). README.md has how CI is meant to get causeway
+# once it has a remote.
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bc2-causeway"
+path = "src/main.rs"
+
+[features]
+default = ["parallel"]
+# causeway-build's rayon tile bake (the bytes equal the single-threaded bake's)
+parallel = ["causeway-build/parallel"]
+
+[dependencies]
+# causeway, by path: beside the suite's checkout (C:\...\Projects\causeway from rust\bc2-causeway; a round's worktree
+# reaches it through a junction at the same relative place)
+causeway-format = { path = "../../../causeway/crates/causeway-format" }
+causeway-build = { path = "../../../causeway/crates/causeway-build" }
+# the suite's readers (their exact dependency versions come from the suite's workspace)
+bc2-formats = { path = "../bc2-formats" }
+bc2-scene = { path = "../bc2-scene" }
+bc2-navbuild = { path = "../bc2-navbuild" }
+rayon = "=1.12.0"
+regex = { version = "=1.13.1", default-features = false, features = ["std", "perf", "unicode"] }
+libm = "=0.2.16"
+serde_json = "=1.0.151"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+module_name_repetitions = "allow"
+too_many_lines = "allow"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+dbg_macro = "warn"
+iter_over_hash_type = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

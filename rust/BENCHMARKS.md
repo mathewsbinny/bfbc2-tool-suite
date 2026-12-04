@@ -7539,3 +7539,46 @@ Not ported: `python_status.json`'s check (the file went with PX2-PX7). `bc2tools
 corpus tests) plus a `goldens` / `goldens:game` hook for round GOLD1; `--list` names the 248 retired entries.
 `spec --check` on today's spec: 1,471 problems, nearly all citations of the deleted Python (task SPEC-CITES1); CI runs
 it without failing on it until then.
+
+## CW4: bc2-causeway, a BFBC2 level as causeway's source scene (2026-12-03, branch `cw4`)
+
+`rust/bc2-causeway` (its own cargo workspace: causeway has no remote) on the levels NavKit's prepare left in Project
+OPFOR's `work\levels` (35: 20 multiplayer, 2 Onslaught, 13 campaign), read only; release build, 4 rayon threads, this
+PC; causeway at `4349ca5` (CW1's bake: the rasterised tile cache, no navmesh yet).
+
+### Against CW0's measurements (whole level; `tests/real.rs`, gated on `OPFOR_ROOT`)
+
+| | MP_005 | MP_002 | MP_006 |
+|---|---|---|---|
+| placed objects / group members | 2,540 / 2,292 | 1,285 / 4,890 | 2,548 / 2,730 |
+| collision triangles, all bodies, all states | 1,857,033 | 4,329,112 | 2,492,932 |
+| 'h' / 'c' intact / later-state triangles | 286,788 / 85,021 | 441,410 / 57,674 | 349,482 / 123,146 |
+| ladders, ruin objects | 36, 75 | 6, 129 | 71, 226 |
+| water bodies (sea height) | 2 (58.0 m) | 1 (64.2 m) | 2 (60.6 m) |
+| core box (m) | 1,309 x 1,504 | 966 x 1,484 | 2,084 x 1,550 |
+
+All equal to CW0's. Destructible instances / parts: 2,873 / 9,200, 3,863 / 11,464, 3,096 / 12,829, against CW0's
+3,311 / 9,638, 4,003 / 11,604, 3,412 / 13,145: the difference is exactly the dynamic physics props (438 / 140 / 316
+instances: a `DynamicModelEntityData` with empty `Components` beside an unused `PartComponentData` that CW0's regex
+counted). Object references come from the level partition on all 35 levels (`ReferenceObjectData.Enumeration`,
+the group assets' `Enums`); every spawner's vehicle blueprint resolves.
+
+Winding: the collision pieces' signed volume in Frostbite's frame is positive on 94-99 % of pieces (MP_005 10,484 /
+434 in the core box): DICE winds outward, so the corners are reordered when Y up becomes Z up.
+
+### All 35 prepared levels (core box)
+
+| step | time |
+|---|---|
+| read the level (objects, 1,000+ Havok packfiles, blueprints, terrain, water, partition) | 0.64 - 1.30 s |
+| build the scene and its bytes | 0.04 - 0.67 s |
+| the whole batch, scenes only (`bc2tools causeway batch`) | 42.7 s (43.7 s full extent) |
+| scene + CW1 bake, per level (`bake --threads 4`, separate processes) | 2.3 - 42.4 s, 457.5 s for all 35 |
+| peak working set of a bake | 74 - 2,292 MB (MP_005 1,203, MP_002 587, MP_006 1,795) |
+
+Scenes are 3.7 - 51 MB. CW1's bake caches every rasterised ground tile, terrain-only ones included: MP_005 3,180
+tiles, 59.1 M spans (0.95 M part-tagged), 286 MB `.cwnav`; MP_002 137 MB; MP_006 434 MB; 8.4 GB over the 35 levels.
+CW0's design keeps cache entries for the 8-15 % of tiles a destructible touches (about 6 MB a level): for CW5.
+
+Not run: the 66 entries of NAV-MP1's baseline (`tests/botmeasure/navmp1_baseline.json`) whose level is not prepared
+in OPFOR's `work\levels` (the package-only variants, Vietnam, BFBC1, BF1943); `batch --expect` lists them.
