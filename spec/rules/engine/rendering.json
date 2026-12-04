@@ -805,12 +805,20 @@
   {
    "evidence": [
     {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00BE2040 builds the dome: the radii, the centre and the two hit roots"
+    },
+    {
      "kind": "test",
      "ref": "rust/bc2-render/tests/r5d.rs::the_sky_dome_is_drawn_behind_the_level"
     },
     {
+     "kind": "test",
+     "ref": "rust/bc2-render/src/sky.rs::the_dome_is_a_closed_unit_sphere"
+    },
+    {
      "kind": "code",
-     "ref": "rust/bc2-render/src/sky.rs:220-345"
+     "ref": "rust/bc2-render/src/sky.rs:85-157"
     },
     {
      "kind": "data",
@@ -826,23 +834,27 @@
   {
    "evidence": [
     {
-     "kind": "inferred",
-     "ref": "the constants' names pair with the fields' names, and the shader's use fits each (a cubic horizon gradient in the elevation, a Gaussian halo with a power, a Henyey-Greenstein sun disc of g = 1 - Size)"
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00BE33C0 resolves the names (strings from 0x0147B814) into slot / handle pairs at the renderer's +0x6E8 (+0x4 g_mainPassAndMore .. +0xD4 g_panoramicRotation, +0xDC g_viewDistance .. +0x11C, textures +0x124 .. +0x144); 0x00BDDA10 (main pass) writes them from WeatherSystemState +0x5C Sky, +0x60 Sun, +0x64 Clouds, +0x6C Zmin, +0x70 Zmax, +0x7C ViewDistance"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-render/src/sky.rs::values_follow_the_sky_state_by_name"
+     "ref": "rust/bc2-render/src/sky.rs::values_follow_the_engine_feed_by_field"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-render/src/sky.rs:122-200"
+     "ref": "rust/bc2-render/src/sky.rs:159-356"
+    },
+    {
+     "kind": "data",
+     "ref": "MP_005's Sunny state (HorizontalCoefficientsB 0 / 0 / -0.098 / 0.295, HorizontalGain 2, Sun.Size 0.007, Zmin 0.9) drawn by programs 20003 / 13737 / 8627"
     }
    ],
    "file": "spec/engine/rendering.md",
    "id": "RNDR-SKY-2",
-   "status": "inferred",
-   "title": "The sky's constants are the state's Sky, Sun and Clouds values by name",
-   "variants": "PC"
+   "status": "implemented",
+   "title": "The sky's constants are the state's Sky, Sun and Clouds fields, written by offset every frame",
+   "variants": "PC, BF1943"
   },
   {
    "evidence": [
@@ -856,6 +868,52 @@
    "status": "observed",
    "title": "The panoramic cloud layer's composite is open",
    "variants": "PC"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00BE33C0: the two loops and their sizes; the renderer's id from the display's vtable +0xC selects the write path"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-render/src/sky.rs::the_luts_are_the_engines"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-render/src/sky.rs:369-420"
+    }
+   ],
+   "file": "spec/engine/rendering.md",
+   "id": "RNDR-SKY-4",
+   "status": "verified",
+   "title": "The weather renderer makes its own two LUTs",
+   "variants": "PC, BF1943"
+  },
+  {
+   "evidence": [
+    {
+     "kind": "exe",
+     "ref": "BFBC2Game.exe 0x00BC2F50 picks the layout and the shadow resources; 0x00BBA3A0 resolves the constant handles (g_pixelShaderId at +0x70 from the flag byte +0xBD, particleVertexShadowMap at +0x8C bound on renderer 0); 0x00BBE700 writes the template vectors; 0x00BBF950 the camera"
+    },
+    {
+     "kind": "data",
+     "ref": "MP_005's and Wake Island's Systems/Emitter/Shaders/Simple: Dx9 VTex programs 13698 / 19944 fetch the map at v8; Dx10 / 11 ShaderFragment programs 9557 / 5986 and 13948 / 8866 read v9.x; Dx10 / 11 VTex programs read neither; Harbour and Greenacres rebuilt by xenolith f0284ec (`--emitter-vtex dice`: DICE Dx9 VTex 9185 / 8838 beside translated ShaderFragment 17157 / 11104 and 16587 / 10564)"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-render/examples/emitter_view.rs:529-543"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-render/examples/emitter_view.rs:738-760"
+    }
+   ],
+   "file": "spec/engine/rendering.md",
+   "id": "RNDR-EMIT-1",
+   "status": "observed",
+   "title": "Emitters draw on the VTex layout on Dx9 alone; the key light's shadow factor reaches every API",
+   "variants": "PC, BF1943, BFBC1"
   },
   {
    "evidence": [
