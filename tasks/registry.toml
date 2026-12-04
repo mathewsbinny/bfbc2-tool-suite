@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09"]
 
 [[priority]]
 rank = 4
@@ -9322,6 +9322,25 @@ scope = "Audit both repos for engine addresses, BFBC2 / Frostbite types, level f
 source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "causeway and nemesis become game- and engine-agnostic, game-specific glue in bfo's host" },
+]
+
+[[task]]
+id = "repo-09"
+code = "REPO-09"
+title = "The standard bfo layout for BFBC2: engine/ keeps only the runtime and the shared base, BFBC2's own content moves to modules/bfbc2 (stockmp folded in), BFBC1 entries leave engine/"
+lane = "next"
+repos = ["bfo", "suite"]
+category = "repos"
+tags = ["baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "Every other era is self-contained under modules/<era>, but BFBC2's own content lives in engine/ (10 GB: OPFOREngine.exe, frostbite.bin and DLLs together with every BFBC2 MP and campaign level, its menus, VO and streaming sounds in Package/ and Dist/win32/), while modules/bfbc2 holds only overlays (ai, menu) and modules/stockmp (0.8 GB) is a separate BFBC2 stock-MP bots overlay. engine/Package/levels also holds BFBC1 entries (bc1_harvest_day_*, bc1_oasis_*, mp1_common, mp2_common)."
+scope = "1) Classify every engine/ file: runtime (exe, DLLs, frostbite.bin, dfe), shared base every era reads (common bundles: shaders, soldiers, weapons, mp_common / sp_common, async, overlay, package lists) or BFBC2-only (its levels, campaign, menus, VO, sounds); evidence from what each era's sessions open (opfor-vfs log) and the bundle manifests. 2) Move BFBC2-only content to modules/bfbc2 and fold modules/stockmp into it; move the BFBC1 entries to modules/bfbc1. 3) opfor-vfs: serve modules/bfbc2 in BFBC2 and Vietnam mode (Vietnam builds on BFBC2), the shared base in every mode; package.mft and bundleManifest keep every served level registered per mode (missing entries crash on the checksum check). 4) Setup and opfor-cli stage BFBC2 into its module; write-manifests updated; the suite's layered view (TOOL-11) and docs (architecture, install layout) follow. Proof: a fresh install into an empty folder (PORT-FRESH1's harness), then a live boot and one match in every era (BFBC2, Vietnam, BFBC1, BF1943, Onslaught) with no missing-file or checksum errors; engine/ holds no era-specific content. Starts after PORT-FRESH1 merges. Est 10 h."
+source = "coordinator layout check (2026-12-04): engine/ 10 GB, modules/bfbc2 0.9 GB overlays only, modules/stockmp 0.8 GB"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04): do the standard bfo layout on BFBC2 content as well", choice = "organise BFBC2's content in the standard bfo module layout, like the other games and DLC" },
 ]
 
 [[task]]

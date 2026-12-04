@@ -13548,6 +13548,29 @@
 "version": ""
 },
 {
+"category": "repos",
+"code": "REPO-09",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-09",
+"lane": "next",
+"note": "Every other era is self-contained under modules/<era>, but BFBC2's own content lives in engine/ (10 GB: OPFOREngine.exe, frostbite.bin and DLLs together with every BFBC2 MP and campaign level, its menus, VO and streaming sounds in Package/ and Dist/win32/), while modules/bfbc2 holds only overlays (ai, menu) and modules/stockmp (0.8 GB) is a separate BFBC2 stock-MP bots overlay. engine/Package/levels also holds BFBC1 entries (bc1_harvest_day_*, bc1_oasis_*, mp1_common, mp2_common).",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"baseline"
+],
+"title": "The standard bfo layout for BFBC2: engine/ keeps only the runtime and the shared base, BFBC2's own content moves to modules/bfbc2 (stockmp folded in), BFBC1 entries leave engine/",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "RETIRE-E1",
 "contention": false,
