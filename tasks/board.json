@@ -4237,13 +4237,13 @@
 "category": "navai",
 "code": "CW11",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": true,
 "depends": [
 "cw5"
 ],
 "id": "cw11",
-"lane": "run",
+"lane": "done",
 "note": "Half / full cover along navmesh boundaries tagged by the part that provides them, sparse visibility sets per tile pair within 300 m, voxel line of sight at run time; queries for Nemesis's cover, perch and flank logic. Added 2026-12-03 (the user): (1) vantage points - perch candidates (towers, roofs, upper-floor windows, ridgelines; reachable on the mesh incl. ladder links) scored per role: sniper (sightlines ~100-300 m onto objectives, lanes and enemy approaches; height advantage; cover at the perch; low exposure; escape route), MG overwatch (shorter range, wide arc), AT ambush (overlooking vehicle roads); stored in TACT, tagged with the supporting part so destruction removes them; run-time query vantage_points(area, role, team) with scores reweighted by the current front (Rush stage). (2) lanes - k (3-4) distinct corridors per spawn -> objective pair per class (penalty method over the abstract graph, minimum-overlap rule), stored in TACT for squad lane assignment.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4571,7 +4571,7 @@
 "cw8"
 ],
 "id": "cw8b",
-"lane": "run",
+"lane": "done",
 "note": "The user (2026-12-03). Threat zones (range limited by line of sight over the flight field via CW8's Exposure hook); a fast transit plan first (weight 1.5, DICE's 50 m evasive altitude); only stretches inside zones plus a margin re-planned nap-of-the-earth (weight 1.1, 5 m bands), descending before and climbing after; preferred height graded by danger with no yo-yo between near zones; the transit plan returned at once and the low stretches refined time-sliced ahead of the helicopter; re-plan only the stretch a moving or new threat affects.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -4592,7 +4592,7 @@
 "category": "navai",
 "code": "CW9",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": true,
 "depends": [
 "cw5",
@@ -4601,7 +4601,7 @@
 "cw8"
 ],
 "id": "cw9",
-"lane": "later",
+"lane": "done",
 "note": "Search over (node, mode, vehicle) on the abstract graphs, dynamic board nodes on predicted vehicle poses, reservations with deadlines and deterministic arbitration, lazy leg refinement, invalidation by tile versions and reservations. Added 2026-12-03 (the user): leg costs take a danger term as well as time - a pluggable exposure / threat cost overlay per mode (fed by CW11's exposure and nemesis's influence and death-zone data through CW12), so choices such as a sheltered boat flank over an exposed road come out of the search; replanning from any mode and position (a bail-out in the air or on water continues from the nearest ground, water or parachute state). Helicopters (the user, 2026-12-03): the danger term charges for being seen by known AA / launcher / tank positions (CW11 visibility + CW8's exposure hook on the flight field), not for height alone, so threatened helicopters fly nap-of-the-earth routes masked by terrain.",
 "onRoadmap": false,
 "repo": "causeway",
