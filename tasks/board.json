@@ -4264,14 +4264,14 @@
 "category": "navai",
 "code": "CW12",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": true,
 "depends": [
 "cw9",
 "cw10"
 ],
 "id": "cw12",
-"lane": "later",
+"lane": "done",
 "note": "Needs the user's approval for the nemesis changes: NavWorld in nemesis-nav, TacticalAgentManager on a dyn NavWorld, legs driving SeatCommand / JUMP / DEPLOY_CHUTE / domain-controller swaps, a recorded nav-event variant in nemesis-proto; headless nemesis-sim scenarios (destruction reroute, board and dismount, beach landing). Added 2026-12-03 (the user): anti-mobbing and perch use - objective approach slots per squad (flank left / right, direct, overwatch, on nemesis's squad roles and influence-map flanking), squads dealt across CW11's baked lanes, a decaying crowding cost overlay on ground teammates' planned routes use, a small seeded per-bot cost jitter (replay-deterministic), death-zone costs from nemesis's learning; snipers / MG / AT query CW11 vantage points, reserve one (one bot per perch), hold, relocate after kills or when spotted; baked perches seed nemesis's PerchRecord learning.",
 "onRoadmap": false,
 "repo": "causeway",

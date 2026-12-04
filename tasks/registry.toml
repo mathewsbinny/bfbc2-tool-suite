@@ -3026,11 +3026,12 @@ decisions = [
 id = "cw12"
 code = "CW12"
 title = "causeway + nemesis: NavWorld trait (a nemesis round, the user's repo), causeway-nemesis bridge, leg executor, nav events in replays"
-lane = "later"
+lane = "done"
 repos = ["causeway"]
 category = "navai"
 tags = ["causeway", "nav", "nemesis"]
 raised = "2026-12-03"
+done = "2026-12-04"
 depends = ["cw9", "cw10"]
 score = { d = 4, t = 3, h = 30.0 }
 body = "Needs the user's approval for the nemesis changes: NavWorld in nemesis-nav, TacticalAgentManager on a dyn NavWorld, legs driving SeatCommand / JUMP / DEPLOY_CHUTE / domain-controller swaps, a recorded nav-event variant in nemesis-proto; headless nemesis-sim scenarios (destruction reroute, board and dismount, beach landing). Added 2026-12-03 (the user): anti-mobbing and perch use - objective approach slots per squad (flank left / right, direct, overwatch, on nemesis's squad roles and influence-map flanking), squads dealt across CW11's baked lanes, a decaying crowding cost overlay on ground teammates' planned routes use, a small seeded per-bot cost jitter (replay-deterministic), death-zone costs from nemesis's learning; snipers / MG / AT query CW11 vantage points, reserve one (one bot per perch), hold, relocate after kills or when spotted; baked perches seed nemesis's PerchRecord learning."
