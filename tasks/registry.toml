@@ -2048,6 +2048,26 @@ body = "BOT0's round plan item 4: spawns routed to objectives on .hpd files (rou
 source = "BOT0 report, round plan item 4 (2026-11-28)"
 
 [[task]]
+id = "bot-move1"
+code = "BOT-MOVE1"
+title = "Bots move on battlefield-opfor: Nemesis emits movement and asks causeway for paths; EntryInputState reaches the soldier; MP_012GR score-award crash diagnosed"
+lane = "next"
+repos = ["bfo", "nemesis", "causeway"]
+category = "navai"
+tags = ["bots", "live"]
+raised = "2026-12-04"
+depends = ["cw13"]
+score = { d = 5, t = 4, h = 16.0 }
+needs_slot = true
+est_h = 16.0
+body = "CW13-LIVE: bots spawn but do not move on either backend (legacy at most 7.5 m in 240 s on MP_005, causeway 0 m in 600 s). Nemesis outputs zero movement for most bots and never asks causeway for a path; the non-zero EntryInputState it does send does not move the soldier. MP_012GR Rush crashed 7 s after bots spawned at 0x86A82D in the score award (null scorer), not in one of our hooks. Also open: INF-1 (destruction message ids do not match the bake's object ids; 176 unknown vs 111 part events on MP_005), the bridge counted 0 of 151 destruction events, the installed opfor-cli.exe predates causeway-bake. Blocks play: yes (no working bots)."
+scope = "Fix home: bfo opfor-host (input path into the soldier), nemesis (decision output + path requests), causeway bridge. Live: take _rounds/LIVE.lock; MP_012GR once on legacy and once without bots to see whether our virtual bots cause the crash. Then repeat CW13-LIVE's plan (MP_005 / MP_004 / MP_012GR: vehicle speeds, steering tuning, INF-1 threshold). Starts on bfo main after cw13-live's three fixes are merged. Est 16 h."
+source = "_rounds/cw13-live/results.json (round CW13-LIVE, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation after CW13-LIVE", choice = "queue the live sessions and fix the bots" },
+]
+
+[[task]]
 id = "bot-setup1"
 code = "BOT-SETUP1"
 title = "Setup's bots stage: suite stockmp generate / build / validate / install per level into the era's overlay"
@@ -5119,6 +5139,25 @@ est_h = 0.7
 reason = "Folded into LV4 (remaining Wireshark DNS/Winsock and Gunrack live checks)"
 body = "Rescoped (2026-12-02): BFBC1/BF1943 boot, Documents redirect, and retired-guard checks superseded by VR4-ERA-SCR and 73af5ab. Remaining unverified checks not covered by LV4 / LIVE-CT1: Wireshark DNS/Winsock offline traffic audit and Gunrack live scene verification."
 source = "TR0; XBM0, MC0, XB3D0, HK0, EP0, MV0 reports"
+
+[[task]]
+id = "live-sky1"
+code = "LIVE-SKY1"
+title = "Live check of BF1943's translated sky (and emitters) on battlefield-opfor"
+lane = "next"
+repos = ["bfo"]
+category = "shaders"
+tags = ["pacific", "render-audit", "live"]
+raised = "2026-12-04"
+depends = ["rx-bf43-2"]
+score = { d = 2, t = 3, h = 3.0 }
+est_h = 3.0
+body = "RX-BF43-2 (xenolith f0284ec) translates BF1943's own sky Environment programs; they rely on the converted DynamicCloudLayerData carrying the volumetric-cloud values the PC engine writes at 0x00BDDA10. Check in game on Wake, Iwo, Guadalcanal and Coral Sea, after xenolith.exe is redeployed and the BF1943 port is rebuilt (PORT-FRESH1). Capture emitters too while there. Blocks play: no."
+scope = "Live: take _rounds/LIVE.lock; screenshots at fixed cameras on the four maps, Dx10/11 and Dx9; compare against RX-BF43-12's offline sky frames. Est 3 h."
+source = "_rounds/rx-bf43-2/results.json (round RX-BF43-2, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation after RX-BF43-2", choice = "check BF1943's sky with a live session too (in addition to RX-BF43-12's offline sky)" },
+]
 
 [[task]]
 id = "loc1"
