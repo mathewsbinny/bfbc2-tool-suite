@@ -63,14 +63,12 @@ classes. Frostbite's Y-up frame is turned Z-up (`(x, y, z)` -> `(x, z, y)`) and 
 
 ## Building, and why this crate is outside the workspace
 
-causeway is a local repository without a remote. A path dependency, even an optional one behind a feature, must exist
-for cargo to resolve a workspace, so a suite crate depending on it would break every suite build (and CI) on a machine
-without causeway. So:
+causeway is public (github.com/mathewsbinny/causeway). This crate depends on it by git revision (`rev` in
+`Cargo.toml`; causeway pins nemesis by git too), so a clean clone and CI resolve it. It is still its own workspace:
 
-- `rust/Cargo.toml` excludes this folder; it is its own workspace (its own `Cargo.lock`, started from the suite's so
-  the shared dependencies have the suite's versions). The suite's workspace, its tests and CI never read it.
-- causeway is found by path at `..\..\..\causeway` (the suite's checkout's sibling `causeway`; a round's worktree
-  reaches it through a junction at the same relative place).
+- `rust/Cargo.toml` excludes this folder; it has its own `Cargo.lock`. The suite's workspace job does not read it;
+  the `bc2-causeway` job of `.github/workflows/checks.yml` checks it (`cargo metadata --locked`, `cargo fmt --all
+  --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked`).
 - `bc2tools causeway ...` runs `bc2-causeway.exe` (beside `bc2tools.exe`, or `BC2_CAUSEWAY_EXE`) and says how to build
   it when it is missing.
 
@@ -78,10 +76,17 @@ Build and test: `cargo build --release`, `cargo test --release` (with `BFO_ROOT`
 MP_005, MP_002 and MP_006 against CW0's measurements; without it they pass with a note), `cargo clippy --all-targets
 -- -D warnings`, `cargo fmt --check`, all in this folder.
 
-### How CI should get causeway later
+### Building against a local causeway checkout
 
-When causeway gets a remote, pin it like xenolith (`git = "...", tag = "vX.Y.Z"` in `[workspace.dependencies]`), move
-this crate into the workspace and replace the forwarding command by an in-process call (`bc2-cli` depending on
-`bc2-causeway`). Until then the alternative is vendoring a pinned copy of `causeway-format` (zero dependencies, about
-3,300 lines) and `causeway-build` under `rust/vendor/causeway` with a recorded upstream commit; the path dependency
-above is the smaller change for a local-only repository.
+Put a `.cargo/config.toml` in this folder (gitignored; never commit it):
+
+```toml
+[patch."https://github.com/mathewsbinny/causeway"]
+causeway-format = { path = "C:/Programming/Projects/causeway/crates/causeway-format" }
+causeway-build = { path = "C:/Programming/Projects/causeway/crates/causeway-build" }
+causeway-runtime = { path = "C:/Programming/Projects/causeway/crates/causeway-runtime" }
+```
+
+Trap: a `Cargo.lock` written while a patch is active loses the git sources, and `cargo metadata --locked` then fails
+on CI. Change the pinned `rev` and regenerate `Cargo.lock` only in a clean checkout with no `.cargo/config.toml`,
+and verify `cargo metadata --locked` there before committing.

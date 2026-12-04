@@ -1,6 +1,6 @@
 //! `bc2tools causeway scene|bake|batch ...` (round CW4): the BFBC2 level adapter for causeway, run as its own binary.
 //!
-//! The adapter (`rust/bc2-causeway`) depends on causeway, a repository the suite's workspace and CI cannot see, so it
+//! The adapter (`rust/bc2-causeway`) depends on causeway (a git dependency), so it
 //! is a separate cargo workspace and this binary does not link it: the command runs `bc2-causeway.exe` with the
 //! same arguments and its exit code. The program is `BC2_CAUSEWAY_EXE` when set, else `bc2-causeway.exe` beside this
 //! binary. Its commands are in `rust/bc2-causeway/src/cli.rs` and `rust/bc2-causeway/README.md`.
@@ -18,8 +18,7 @@ fn program() -> Option<PathBuf> {
     p.is_file().then_some(p)
 }
 
-const NOT_BUILT: &str = "bc2tools causeway: the adapter is not built. It needs causeway beside the suite \
-(..\\causeway); build it with `cargo build --release` in rust\\bc2-causeway and put bc2-causeway.exe beside \
+const NOT_BUILT: &str = "bc2tools causeway: the adapter is not built. Build it with `cargo build --release` in rust\\bc2-causeway and put bc2-causeway.exe beside \
 bc2tools.exe, or set BC2_CAUSEWAY_EXE to it (rust/bc2-causeway/README.md).\n";
 
 /// `bc2tools causeway <arguments>`.

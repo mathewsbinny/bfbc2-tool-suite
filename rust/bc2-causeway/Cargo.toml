@@ -7,11 +7,11 @@ rust-version = "1.100"
 license = "MIT"
 publish = false
 
-# Outside the suite's workspace on purpose (rust/Cargo.toml `exclude`): causeway is a local repository without a
-# remote, so the suite's workspace (and its CI) must build without it. This crate is its own workspace with its own
-# lock and is built on its own (`cargo build --release` in this folder); `bc2tools causeway ...` forwards to the
-# `bc2-causeway` binary it builds (rust/bc2-cli/src/causeway_cli.rs). README.md has how CI is meant to get causeway
-# once it has a remote.
+# Outside the suite's workspace on purpose (rust/Cargo.toml `exclude`): this crate is its own workspace with its own
+# lock, built on its own (`cargo build --release` in this folder), and checked by its own CI job (round CW-CI1,
+# .github/workflows/checks.yml). `bc2tools causeway ...` forwards to the `bc2-causeway` binary it builds
+# (rust/bc2-cli/src/causeway_cli.rs). causeway is public (github.com/mathewsbinny/causeway) and pinned by git revision.
+# README.md has how to build against a local causeway checkout.
 [workspace]
 
 [lib]
@@ -27,11 +27,10 @@ default = ["parallel"]
 parallel = ["causeway-build/parallel"]
 
 [dependencies]
-# causeway, by path: beside the suite's checkout (C:\...\Projects\causeway from rust\bc2-causeway; a round's worktree
-# reaches it through a junction at the same relative place)
-causeway-format = { path = "../../../causeway/crates/causeway-format" }
-causeway-build = { path = "../../../causeway/crates/causeway-build" }
-causeway-runtime = { path = "../../../causeway/crates/causeway-runtime" }
+# causeway, by git revision (its own nemesis dependency resolves by git too); a local checkout: README.md
+causeway-format = { git = "https://github.com/mathewsbinny/causeway", rev = "83a8aad727a9d27806515ca28d3dbc3f5eb49f84" }
+causeway-build = { git = "https://github.com/mathewsbinny/causeway", rev = "83a8aad727a9d27806515ca28d3dbc3f5eb49f84" }
+causeway-runtime = { git = "https://github.com/mathewsbinny/causeway", rev = "83a8aad727a9d27806515ca28d3dbc3f5eb49f84" }
 # the suite's readers (their exact dependency versions come from the suite's workspace)
 bc2-formats = { path = "../bc2-formats" }
 bc2-scene = { path = "../bc2-scene" }
