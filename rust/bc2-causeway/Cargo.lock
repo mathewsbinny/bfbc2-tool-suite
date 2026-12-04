@@ -20,6 +20,7 @@ dependencies = [
  "bc2-scene",
  "causeway-build",
  "causeway-format",
+ "causeway-runtime",
  "libm",
  "rayon",
  "regex",

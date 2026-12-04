@@ -8,6 +8,14 @@
 //! batch [--levels a,b,..] [--out-dir <folder>] [--bake] [--threads <n>] [--report <file.json>]
 //!       [--expect <navmp1_baseline.json>] [--extent ..] [--margin ..] [--opfor ..]
 //!     every prepared level (or the ones named): counts and timings; scenes (and bakes) written only with --out-dir
+//! measure <plan.json> [--root <folder>] [--bakes <folder>] [--out <results.json>] [--detail <routes.json>]
+//!         [--baseline <baseline.json>] [--tactical-out <file>] [--tactical-baseline <file>] [--about <text>]
+//!     the bot navigation gate on causeway's infantry layer (round CW14, [`crate::measure`]): each plan level's
+//!     spawns routed to its objectives on its `.cwnav` (and on NavKit's / DICE's files beside it), results in
+//!     BOTM-GATE-3's format; with --baseline gated one way (exit 1 on a loss). The plan's points and meshes are
+//!     relative to --root (default: the plan's folder), its `.cwnav` files to --bakes (default: --root);
+//!     --tactical-out writes the tactical counts per level, --tactical-baseline gates them (objectives with two
+//!     lanes and with a sniper perch may not fall)
 //! ```
 //!
 //! `--opfor` names Project OPFOR BFBC2's folder (its `work\levels\<lv>` prepared by NavKit); default `OPFOR_ROOT`,
@@ -25,7 +33,10 @@ use crate::scene::{Counts, Extent, Options, build_scene};
 pub const USAGE: &str = "usage: bc2-causeway scene <level> [--out <file>] [--extent core|full] [--margin <m>] [--opfor <folder>]\n       \
      bc2-causeway bake <level> [--out <file.cwnav>] [--threads <n>] [--extent ..] [--margin ..] [--opfor ..]\n       \
      bc2-causeway batch [--levels a,b] [--out-dir <folder>] [--bake] [--threads <n>] [--report <file.json>] \
-     [--expect <baseline.json>] [--extent ..] [--margin ..] [--opfor ..]\n";
+     [--expect <baseline.json>] [--extent ..] [--margin ..] [--opfor ..]\n       \
+     bc2-causeway measure <plan.json> [--root <folder>] [--bakes <folder>] [--out <results.json>] \
+     [--detail <routes.json>] [--baseline <results.json>] [--tactical-out <file>] [--tactical-baseline <file>] \
+     [--about <text>]\n";
 
 struct Args {
     pos: Vec<String>,
@@ -313,6 +324,7 @@ fn run(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         "batch" => batch(&a, &opts),
+        "measure" => measure(&a),
         _ => Err(USAGE.to_owned()),
     }
 }
@@ -412,6 +424,126 @@ fn batch(a: &Args, opts: &Options) -> Result<(), String> {
             format!("; {} expected levels not prepared", not_prepared.len())
         }
     );
+    Ok(())
+}
+
+/// `measure`: a plan's levels on causeway (and the other files named), the results, the gate. A loss is an error
+/// (exit code 1) after the results are written.
+#[allow(clippy::print_stdout, reason = "a command line")]
+fn measure(a: &Args) -> Result<(), String> {
+    use bc2_navbuild::botmeasure::{self, Results, Tolerance};
+    let plan_path = PathBuf::from(a.pos.first().ok_or_else(|| USAGE.to_owned())?);
+    let plan: Value =
+        serde_json::from_slice(&std::fs::read(&plan_path).map_err(|e| format!("{}: {e}", plan_path.display()))?)
+            .map_err(|e| format!("{}: {e}", plan_path.display()))?;
+    let base = a.get("root").map_or_else(
+        || plan_path.parent().map_or_else(PathBuf::new, Path::to_path_buf),
+        PathBuf::from,
+    );
+    let bakes = a.get("bakes").map_or_else(|| base.clone(), PathBuf::from);
+    let levels = crate::measure::read_plan(&plan, &base, &bakes)?;
+    let mut results = Results {
+        about: a
+            .get("about")
+            .map(str::to_owned)
+            .or_else(|| plan.get("about").and_then(Value::as_str).map(str::to_owned)),
+        generator: plan.get("generator").and_then(Value::as_str).map(str::to_owned),
+        tolerance: Some(Tolerance::default()),
+        ..Results::default()
+    };
+    let mut details = serde_json::Map::new();
+    let mut skipped = Vec::new();
+    for l in &levels {
+        let t = Instant::now();
+        if l.cwnav.as_ref().is_some_and(|p| !p.is_file()) {
+            println!("{}: skipped, no .cwnav", l.name);
+            skipped.push(l.name.clone());
+            continue;
+        }
+        let (rep, detail) = crate::measure::measure_level(l)?;
+        for line in botmeasure::summary_lines(&l.name, &rep) {
+            println!("{line}");
+        }
+        println!("  ({:.1} s)", t.elapsed().as_secs_f64());
+        let points = crate::measure::plan_points(l)?;
+        let tact = match &l.cwnav {
+            Some(p) => {
+                let b = std::fs::read(p).map_err(|e| format!("{}: {e}", p.display()))?;
+                crate::measure::tactical_summary(&b)?
+            }
+            None => Value::Null,
+        };
+        if let Some(o) = tact.get("objectives") {
+            println!(
+                "  tactical: {o} objectives, {} with >= 2 lanes from a spawn group, {} with a sniper perch within 150 m",
+                tact["objectives_with_2_lanes"], tact["objectives_with_sniper_perch"]
+            );
+        }
+        details.insert(
+            l.name.clone(),
+            json!({"failed_routes": crate::measure::detail_json(&points, &detail), "tactical": tact}),
+        );
+        results.levels.insert(l.name.clone(), rep);
+    }
+    let text = serde_json::to_string_pretty(&results).map_err(|e| e.to_string())?;
+    if let Some(p) = a.get("out") {
+        write(Path::new(p), text.as_bytes())?;
+    }
+    if let Some(p) = a.get("tactical-out") {
+        let v = crate::measure::tactical_counts(&details);
+        write(
+            Path::new(p),
+            serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?.as_bytes(),
+        )?;
+    }
+    let mut tact_losses = 0usize;
+    if let Some(p) = a.get("tactical-baseline") {
+        let b: Value = serde_json::from_slice(&std::fs::read(p).map_err(|e| format!("{p}: {e}"))?)
+            .map_err(|e| format!("{p}: {e}"))?;
+        let (losses, missing) = crate::measure::tactical_gate(&b, &details);
+        for l in &losses {
+            println!("LOSS tactical {l}");
+        }
+        for m in &missing {
+            println!("missing tactical: {m}");
+        }
+        println!("tactical gate: {} losses, {} missing", losses.len(), missing.len());
+        tact_losses = losses.len();
+    }
+    if let Some(p) = a.get("detail") {
+        let v = Value::Object(details);
+        write(
+            Path::new(p),
+            serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?.as_bytes(),
+        )?;
+    }
+    if let Some(p) = a.get("baseline") {
+        let b: Results = serde_json::from_slice(&std::fs::read(p).map_err(|e| format!("{p}: {e}"))?)
+            .map_err(|e| format!("{p}: {e}"))?;
+        let tol = b.tolerance.unwrap_or_default();
+        let g = botmeasure::gate(&b, &results, &tol);
+        for l in &g.losses {
+            println!("LOSS {l}");
+        }
+        for m in &g.missing {
+            println!("missing: {m}");
+        }
+        println!(
+            "gate: {} compared, {} losses, {} missing",
+            g.compared,
+            g.losses.len(),
+            g.missing.len()
+        );
+        if !g.losses.is_empty() {
+            return Err(format!("{} losses against {p}", g.losses.len()));
+        }
+    }
+    if tact_losses > 0 {
+        return Err(format!("{tact_losses} tactical losses"));
+    }
+    if !skipped.is_empty() {
+        println!("skipped (no .cwnav): {}", skipped.join(", "));
+    }
     Ok(())
 }
 
