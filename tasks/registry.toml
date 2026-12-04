@@ -98,82 +98,58 @@ definition = "Release packaging, installers, licences and credits, licensing rul
 
 [[priority]]
 rank = 1
-title = "Bots in offline MP and the BFBC2 single-player in battlefield-opfor's host"
-ruled = "2026-11-28"
+title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFBC2 single player"
+ruled = "2026-12-04"
 by = "the user"
-source = "chat, 2026-11-28: \"let's focus on the priority order (bots + single-player first); use the bot work from BF1943 as a point of reference to start from, and measure where we could improve and how\""
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2"]
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3"]
 
 [[priority]]
 rank = 2
-title = "Bug fixing"
-ruled = "2026-11-28"
+title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla and BF1943+, Onslaught (faithful port), Vietnam (ports, rendering, crashes, menus)"
+ruled = "2026-12-04"
 by = "the user"
-source = "chat, 2026-11-28: after bots + single-player come the bug-fixing rounds (FIX6, CV1-CV3, the Onslaught DLPP slots, XBM5, XBM6, D4), then decoupling (XM4, XM6, XM7 plus the SETUP core), then porting (PX2-PX7)"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3"]
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc"]
 
 [[priority]]
 rank = 3
-title = "Decoupling: the xenolith migration and the Setup core"
-ruled = "2026-11-28"
+title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xenolith porting they need"
+ruled = "2026-12-04"
 by = "the user"
-source = "chat, 2026-11-28 (XM4, XM6, XM7 plus the SETUP core); the three-repo plan step 2 (2026-11-27); the pinned-suite-tool ruling (SETUP-SUITE-CLI)"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "ons-hand1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "bot-gate1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4"]
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1"]
 
 [[priority]]
 rank = 4
-title = "Porting: finish the OR rounds, then the Python exit (PX2-PX7)"
-ruled = "2026-11-28"
+title = "battlefield-opfor's phase (the bfo lane)"
+ruled = "2026-12-04"
 by = "the user"
-source = "three-repo plan step 1; the Python exit goal PX1-PX7 (PY1 became PX4, Tests in Rust PX5); the user's order of 2026-11-28 (PX1 stays with the bots group)"
-tasks = ["or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7"]
-
-[[priority]]
-rank = 5
-title = "battlefield-opfor's phase"
-ruled = "2026-11-27"
-by = "the user"
-source = "three-repo plan step 3; XBM0, MC0, XB3D0, HK0"
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
 lanes = ["bfo"]
 
 [[priority]]
-rank = 6
-title = "The post-Rust improvements' rest"
-ruled = "2026-11-19"
+rank = 5
+title = "Supporting bfo: the specification, the reverse-engineering oracles, the post-Rust rest"
+ruled = "2026-12-04"
 by = "the user"
-source = "priority 4, re-scoped 2026-11-20 (PR0) and 2026-11-21 (AU5)"
-tasks = ["pr1c", "au6"]
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+tasks = ["pr1c", "au6", "nkm0-nkmn", "er0-ern", "rc0-rc3", "spg-rests", "gm0-rest", "ui0-ui3", "nk5-rest2", "dc1", "rx-tools-4", "rx-tools-5"]
+
+[[priority]]
+rank = 6
+title = "Medium term, after bfo is complete: classic-map remakes to polish the tool suite, the terrain generator, other games (MOH, MOH:WF, BF3, BF4, BF:HL, BF1, BFV)"
+ruled = "2026-12-04"
+by = "the user"
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "rcx0-rcxn", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2"]
 
 [[priority]]
 rank = 7
-title = "The editor, its export and the rendering"
-ruled = "2026-11-19"
-by = "the user"
-source = "priority 7, with the 2026-11-21 to 2026-11-27 additions (VW, TG, AUT); RD1 and CM0 at the end of the queue"
-tasks = ["e6", "renderdoc", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0"]
-
-[[priority]]
-rank = 8
-title = "The specification, NavKit parity and the reverse-engineering oracles"
-ruled = "2026-11-27"
-by = "the user"
-source = "NKM / ER / RC beside DC0 (2026-11-27); the spec follow-ups (2026-11-23 to 2026-11-27)"
-tasks = ["nkm0-nkmn", "er0-ern", "rc0-rc3", "spg-rests", "gm0-rest", "ui0-ui3", "nk5-rest2"]
-
-[[priority]]
-rank = 9
-title = "After the BFBC2 editor is complete"
-ruled = "2026-11-22"
-by = "the user"
-source = "the multi-game goal; the x64 recompilation (2026-11-27)"
-tasks = ["mg0", "rcx0-rcxn"]
-
-[[priority]]
-rank = 10
 title = "Last: the full suite release (ask the user first)"
-ruled = "2026-11-22"
+ruled = "2026-12-04"
 by = "the user"
-source = "priority 8; \"check in with me before full release\""
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
 tasks = ["release"]
 
 [[task]]
@@ -250,6 +226,7 @@ title = "Resource workbench: browse, preview, export and import any bundle resou
 lane = "later"
 repos = ["suite"]
 category = "editor"
+tags = ["medium-term"]
 raised = "2026-11-28"
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 1.6
@@ -275,6 +252,7 @@ title = "Pacific War: the air raid as a battlefield-opfor host round (with BFBC-
 lane = "bfo"
 repos = ["bfo", "OPFOR"]
 category = "pacific"
+tags = ["bf1943-vanilla"]
 raised = "2026-11-12"
 kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
 score = { d = 5, t = 5, h = 90.0 }
@@ -283,6 +261,7 @@ body = "Branch ww2/air-raid parked (34 ahead / 176 behind, last 2026-11-15) with
 source = "TR0; ROADMAP On hold; memory pacific-war-queue-order, air-raid-exact-fidelity; OPFOR git ww2/air-raid 99db092; PACIFIC_GAP_ANALYSIS G3; OPFOR git 85b4a81; PACIFIC_GAP_ANALYSIS roadmap 1"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite as a bfo round on the host (with BFBC-M4's entity factory) and keep the branch as reference", note = "Rewrite as a bfo round on the host; fix the stale ROADMAP hold line." },
+    { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Pacific War is retired; the air raid is BF1943 Vanilla work (exact BF1943 fidelity)" },
 ]
 
 [[task]]
@@ -505,7 +484,7 @@ title = "The AI behaviour simulator, Nemesis bot debugger and tactical map autho
 lane = "later"
 repos = ["suite", "OPFOR"]
 category = "navai"
-tags = ["editor"]
+tags = ["editor", "medium-term"]
 raised = "2026-11-16"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 8.0
@@ -566,7 +545,7 @@ title = "The asset viewer: one audit and modding viewer in the editor's asset br
 lane = "next"
 repos = ["suite"]
 category = "editor"
-tags = ["audit", "ref1"]
+tags = ["audit", "ref1", "medium-term"]
 raised = "2026-11-28"
 links = ["AE1", "AUD-CV1"]
 score = { d = 4, t = 5, h = 303.0 }
@@ -596,7 +575,7 @@ title = "Audit: algorithm and speed improvements across the suite, editor and OP
 lane = "later"
 repos = ["suite", "xenolith", "bfo"]
 category = "tooling"
-tags = ["navai", "editor"]
+tags = ["navai", "editor", "medium-term"]
 raised = "2026-11-21"
 depends = ["px7"]
 score = { d = 3, t = 3, h = 4.8 }
@@ -615,7 +594,7 @@ title = "The full conversion audit sweep through the asset viewer's headless bat
 lane = "later"
 repos = ["suite"]
 category = "tooling"
-tags = ["audit"]
+tags = ["audit", "medium-term"]
 raised = "2026-11-28"
 depends = ["asset-viewer"]
 score = { d = 3, t = 3, h = 20.0 }
@@ -658,7 +637,7 @@ title = "The first in-game test of an exported Aurora level"
 lane = "hold"
 repos = ["suite", "bfo"]
 category = "editor"
-tags = ["tooling"]
+tags = ["tooling", "medium-term"]
 raised = "2026-11-16"
 depends = ["mv0-12"]
 score = { d = 3, t = 2, h = 1.8 }
@@ -676,7 +655,7 @@ title = "The authoring block (logic graph, minimap, destruction, prefabs, cross-
 lane = "later"
 repos = ["suite"]
 category = "editor"
-tags = ["menus", "formats"]
+tags = ["menus", "formats", "medium-term"]
 raised = "2026-11-27"
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 15.0
@@ -1626,6 +1605,24 @@ body = "Status: levels rebuilt with NavKit's settled rules, rsbot and navhost bu
 source = "project-opfor-bf1943 bundle fa00ca2"
 
 [[task]]
+id = "bf43-variants"
+code = "BF43-VARIANTS"
+title = "BF1943 Vanilla vs BF1943+: Setup's install choice, the content split, and Vanilla's faithful defaults (3 classes, BF1943 balance, its own weapons' shaders)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["bf1943-vanilla", "bf1943-plus", "baseline"]
+raised = "2026-12-04"
+score = { d = 4, t = 3, h = 16.0 }
+est_h = 16.0
+body = "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content."
+scope = "Fix home: bfo Setup + port (opfor-cli port-bf1943) + xenolith. Split the module into a Vanilla base and a + layer; Setup asks which; Vanilla: BF1943's 3 classes, its own balance and award rules, BF1943's own hand-held weapons translated; +: the custom guns, kit bags, 4-class kits, donor weapons, stars. Port the + content's builders to Rust (XM7-W1..W10 gap). Pending user answers: the Pacific War rulings listed in the baseline doc (tutorial, bunker bots, achievements)."
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "BF1943 Vanilla (100% faithful, minimal QoL) or BF1943+ (donor weapons, gadgets, kit and soldier variants, extra guns), chosen at install" },
+]
+
+[[task]]
 id = "bf43-veh"
 code = "BF43-VEH"
 title = "rsnav vehicles: worlds, transfers, trips, driver"
@@ -2141,7 +2138,7 @@ title = "botmeasure on causeway: multimodal routes (carrier to objective by craf
 lane = "later"
 repos = ["suite"]
 category = "navai"
-tags = ["bots", "navigation", "gate", "pacific"]
+tags = ["bots", "navigation", "gate", "pacific", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "bot-meas1"
 depends = ["cw9"]
@@ -2381,7 +2378,7 @@ title = "Classic BF1942 / BF Vietnam maps remade with BFBC2 and BF1943 assets"
 lane = "hold"
 repos = ["suite"]
 category = "editor"
-tags = ["pacific", "eras"]
+tags = ["pacific", "eras", "medium-term"]
 raised = "2026-11-23"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 8.0
@@ -2773,7 +2770,7 @@ title = "Coral Sea plane-death crash: fault-report decode (needs the live repro 
 lane = "bfo"
 repos = ["bfo"]
 category = "pacific"
-tags = ["ct1"]
+tags = ["ct1", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "ctr1"
 depends = ["lv4"]
@@ -2789,7 +2786,7 @@ title = "BF1943 tripod pose tree from its own data (KORD window)"
 lane = "later"
 repos = ["xenolith"]
 category = "pacific"
-tags = ["ct1"]
+tags = ["ct1", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "ctr1"
 depends = ["ww2b0"]
@@ -2821,7 +2818,7 @@ title = "BF1943 weapon animation audit -> per-weapon conversion list"
 lane = "later"
 repos = ["xenolith"]
 category = "pacific"
-tags = ["ct1"]
+tags = ["ct1", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "ctr1"
 depends = ["ww2b0"]
@@ -4237,7 +4234,7 @@ title = "What E5-rest left in the terrain paint"
 lane = "later"
 repos = ["suite"]
 category = "terrain"
-tags = ["shaders", "editor"]
+tags = ["shaders", "editor", "medium-term"]
 raised = "2026-11-27"
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
@@ -4251,7 +4248,7 @@ title = "Vegetation in the map editor: what TG4 did not cover (painting, editing
 lane = "later"
 repos = ["suite"]
 category = "terrain"
-tags = ["editor", "formats"]
+tags = ["editor", "formats", "medium-term"]
 raised = "2026-11-16"
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 1.6
@@ -5166,7 +5163,7 @@ title = "Live check of BF1943's translated sky (and emitters) on battlefield-opf
 lane = "next"
 repos = ["bfo"]
 category = "shaders"
-tags = ["pacific", "render-audit", "live"]
+tags = ["pacific", "render-audit", "live", "bf1943-vanilla"]
 raised = "2026-12-04"
 depends = ["rx-bf43-2"]
 score = { d = 2, t = 3, h = 3.0 }
@@ -5414,6 +5411,24 @@ decisions = [
 ]
 
 [[task]]
+id = "menu-x360"
+code = "MENU-X360"
+title = "Dedicated session with the user: each Xbox 360-specific menu / UI button in the ported games, rewire or remove, one by one"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["user-session", "baseline"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 4.0 }
+est_h = 4.0
+body = "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision."
+scope = "Prepare: an inventory per game of every Xbox-specific button / page / overlay (Xbox Live, sign-in, marketplace, achievements, leaderboards, party, trial, Xbox guide), with where it lives, what it opens and the candidate PC or offline equivalent. Then the session with the user. Then one task per decided change. Est 4 h preparation."
+source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "queue a dedicated, detailed session; decide each button one by one there, not before" },
+]
+
+[[task]]
 id = "mg0"
 code = "MG0"
 title = "The multi-game plan around the GameProfile design (MOH 2010, BFBC1, BF3, MOH WF, BF4), and the suite's rename decided"
@@ -5440,6 +5455,7 @@ title = "Conflict resolution for mod packages and editor exports; third-party pa
 lane = "later"
 repos = ["bfo", "suite"]
 category = "release"
+tags = ["medium-term"]
 raised = "2026-11-28"
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 1.6
@@ -6589,15 +6605,18 @@ source = "OPFOR git 679024b, 8a66088; DEVELOPMENT_NOTES section 4"
 id = "ons-faithful"
 code = "ONS-FAITHFUL"
 title = "A faithful Xbox Onslaught port without the community mod's work"
-lane = "hold"
+lane = "next"
 repos = ["OPFOR", "xenolith", "bfo"]
 category = "onslaught"
-tags = ["shaders", "release", "formats"]
+tags = ["shaders", "release", "formats", "onslaught"]
 raised = "2026-11-19"
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 11.2
 body = "Keep the mod install and its backups for now; the night lamps of ONS_MP_002 to be converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-FAITHFUL / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught."
 source = "TR0; ROADMAP On hold; memory onslaught-without-napisal-goal; OPFOR git 3f6ecbc; STOCK_MP_AI_PLAN 11"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "the faithful Onslaught port from Xbox data is the only Onslaught path; Napisal's work is retired" },
+]
 
 [[task]]
 id = "ons-hand1"
@@ -8067,7 +8086,7 @@ title = "Pre-release Rust naming hygiene: remove round codes from public names a
 lane = "later"
 repos = ["suite"]
 category = "release"
-tags = ["menus", "tooling"]
+tags = ["menus", "tooling", "medium-term"]
 raised = "2026-11-20"
 score = { d = 2, t = 3, h = 4.0 }
 est_h = 0.4
@@ -8423,6 +8442,7 @@ title = "Level look panel: typed forms for post-processing, sun, minimap / HUD a
 lane = "later"
 repos = ["suite"]
 category = "editor"
+tags = ["medium-term"]
 raised = "2026-11-28"
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
@@ -8714,7 +8734,7 @@ title = "The full suite release"
 lane = "hold"
 repos = ["suite"]
 category = "release"
-tags = ["tooling"]
+tags = ["tooling", "medium-term"]
 raised = "2026-11-17"
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
@@ -9067,7 +9087,7 @@ title = "BF1943 Dx9: SM3 sampler allocation and silent Dx9 donor fallbacks (sold
 lane = "next"
 repos = ["xenolith"]
 category = "shaders"
-tags = ["pacific", "render-audit", "dx9"]
+tags = ["pacific", "render-audit", "dx9", "bf1943-vanilla"]
 raised = "2026-12-04"
 score = { d = 4, t = 4, h = 16.0 }
 needs_slot = true
@@ -9086,7 +9106,7 @@ title = "BF1943 terrain decals disabled (27 spline, 69 quad, 60 strips) and dead
 lane = "later"
 repos = ["bfo", "xenolith"]
 category = "terrain"
-tags = ["pacific", "render-audit"]
+tags = ["pacific", "render-audit", "bf1943-vanilla"]
 raised = "2026-12-04"
 score = { d = 3, t = 3, h = 12.0 }
 needs_slot = true
@@ -9105,7 +9125,7 @@ title = "BF1943 mesh converter keeps the binormal sign (position.w) on mirrored 
 lane = "later"
 repos = ["xenolith"]
 category = "pacific"
-tags = ["pacific", "render-audit"]
+tags = ["pacific", "render-audit", "bf1943-vanilla"]
 raised = "2026-12-04"
 score = { d = 2, t = 2, h = 4.0 }
 body = "RX-BF43-A computes the missing binormal for DICE's skinned layout as cross(tangent, normal) * position.w, as DICE's shaders do; it matches the Xbox binormal on 98% of 2,994 matched M1 Garand vertices. The converter writes position.w = 1.0, so mirrored-UV vertices get the wrong binormal sign. Carry the Xbox handedness into position.w and prove it on the mirrored vertices against the Xbox binormal. Open questions for the user from the same round (in _rounds/rx-bf43-a/results.json): accept ~45 DICE NAM gadget donors per level as native, Coral Boulder_10-13 / Cliff_02 (no Xbox Boulder_wake program), the native-weapon list, and whether the 1p M1 Garand's DICE Metal part should match the Xbox's single M1Garand_Main draw."
@@ -9118,7 +9138,7 @@ title = "bc2-render draws the sky: volumetric cloud constants fed from the level
 lane = "next"
 repos = ["suite"]
 category = "shaders"
-tags = ["pacific", "render-audit", "tooling"]
+tags = ["pacific", "render-audit", "tooling", "bf1943-vanilla"]
 raised = "2026-12-04"
 depends = ["rx-bf43-2"]
 score = { d = 3, t = 4, h = 10.0 }
@@ -9159,7 +9179,7 @@ title = "BF1943 far ocean: deep water near-black and no ocean beyond the terrain
 lane = "next"
 repos = ["bfo", "xenolith"]
 category = "pacific"
-tags = ["pacific", "render-audit", "water"]
+tags = ["pacific", "render-audit", "water", "bf1943-vanilla"]
 raised = "2026-12-04"
 depends = ["rx-bf43-2"]
 score = { d = 4, t = 4, h = 16.0 }
@@ -9220,7 +9240,7 @@ title = "BF1943: port its own buildings and 56 smaller objects (drop the BFBC2 l
 lane = "next"
 repos = ["bfo", "xenolith"]
 category = "pacific"
-tags = ["pacific", "render-audit", "conversion"]
+tags = ["pacific", "render-audit", "conversion", "bf1943-vanilla"]
 raised = "2026-12-04"
 score = { d = 5, t = 5, h = 38.0 }
 needs_slot = true
@@ -9259,7 +9279,7 @@ title = "BF1943 depth-only programs and billboards: distant tree cards drawn as 
 lane = "later"
 repos = ["xenolith"]
 category = "shaders"
-tags = ["pacific", "render-audit"]
+tags = ["pacific", "render-audit", "bf1943-vanilla"]
 raised = "2026-12-04"
 score = { d = 3, t = 3, h = 10.0 }
 needs_slot = true
@@ -9278,7 +9298,7 @@ title = "BF1943 minimap ocean image: the console shader has no PC entry (streake
 lane = "later"
 repos = ["bfo", "xenolith"]
 category = "pacific"
-tags = ["pacific", "render-audit"]
+tags = ["pacific", "render-audit", "bf1943-vanilla"]
 raised = "2026-12-04"
 score = { d = 3, t = 2, h = 6.0 }
 needs_slot = false
@@ -9432,7 +9452,7 @@ title = "BF1943 Xenia reference captures: console truth for the audit's in-game 
 lane = "next"
 repos = ["bfo"]
 category = "pacific"
-tags = ["pacific", "render-audit", "xenia"]
+tags = ["pacific", "render-audit", "xenia", "bf1943-vanilla"]
 raised = "2026-12-04"
 links = ["battlefield-opfor docs/eras/render-audit-2026-12-04.md"]
 score = { d = 2, t = 2, h = 3.0 }
@@ -9716,7 +9736,7 @@ title = "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out)"
 lane = "next"
 repos = ["xenolith"]
 category = "shaders"
-tags = ["ct1"]
+tags = ["ct1", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "ctr1"
 depends = ["scr4a"]
@@ -10471,6 +10491,7 @@ title = "Spline tool: draw, edit and export DICE terrain splines (roads, rivers,
 lane = "later"
 repos = ["suite"]
 category = "editor"
+tags = ["medium-term"]
 raised = "2026-11-28"
 score = { d = 4, t = 4, h = 16.0 }
 est_h = 1.6
@@ -10796,7 +10817,7 @@ title = "The terrain generator's leftovers"
 lane = "later"
 repos = ["suite"]
 category = "terrain"
-tags = ["pacific", "editor", "formats"]
+tags = ["pacific", "editor", "formats", "medium-term"]
 raised = "2026-11-27"
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
@@ -11051,7 +11072,7 @@ title = "APT menu viewer and editor: static RE, formats, viewer, edit + export"
 lane = "later"
 repos = ["suite"]
 category = "menus"
-tags = ["editor", "repos", "formats"]
+tags = ["editor", "repos", "formats", "medium-term"]
 raised = "2026-11-27"
 links = ["AV-P17"]
 score = { d = 4, t = 5, h = 48.0 }
@@ -11332,7 +11353,7 @@ title = "BF1943: every level crashes 2 s into the load at 0x980480 after the hos
 lane = "next"
 repos = ["bfo"]
 category = "bf1943-native"
-tags = ["vr4"]
+tags = ["vr4", "bf1943-vanilla"]
 raised = "2026-12-03"
 parent = "vr4"
 depends = ["gm2"]
@@ -11347,7 +11368,7 @@ title = "BF1943: native menu services (XLA quits, Achievements overlay invisible
 lane = "next"
 repos = ["bfo"]
 category = "menus"
-tags = ["vr4"]
+tags = ["vr4", "bf1943-vanilla"]
 raised = "2026-12-03"
 parent = "vr4"
 score = { d = 3, t = 3, h = 4.0 }
@@ -11361,7 +11382,7 @@ title = "BF1943: menu polish (raw keys, stats subtitle, overlaps, trial time, tu
 lane = "later"
 repos = ["bfo"]
 category = "menus"
-tags = ["vr4"]
+tags = ["vr4", "bf1943-vanilla"]
 raised = "2026-12-03"
 parent = "vr4"
 score = { d = 3, t = 3, h = 4.0 }
@@ -11463,7 +11484,7 @@ title = "The weather editor"
 lane = "later"
 repos = ["suite"]
 category = "shaders"
-tags = ["editor"]
+tags = ["editor", "medium-term"]
 raised = "2026-11-21"
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
@@ -11601,7 +11622,7 @@ title = "WW2 bot behaviour as Nemesis controllers in the host: roles, seat claim
 lane = "later"
 repos = ["bfo"]
 category = "navai"
-tags = ["pacific", "bots", "host"]
+tags = ["pacific", "bots", "host", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "veh-ai"
 depends = ["cw9", "cw6", "cw8", "cw13", "ww2-re1", "nem-veh1"]
@@ -11666,13 +11687,16 @@ title = "Deferred WW2 asset items"
 lane = "hold"
 repos = ["bfo"]
 category = "pacific"
-tags = ["shaders", "persistence", "host"]
+tags = ["shaders", "persistence", "host", "bf1943-plus"]
 raised = "2026-10-31"
 kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
 body = "Rescoped (2026-12-02, moved from retired OPFOR to bfo; old OPFOR install test bed dropped): optional deferred Pacific War polish items — free BAR / Type 99 glTF models, Type 38 Arisaka, bazooka rendering (G23), destroyer fire support, US battle chatter, and remaining WW2 kit unlock/call-out polish."
 source = "TR0; memory ww2-map-side-goal; PACIFIC_GAP_ANALYSIS G23; PACIFIC_GAP_ANALYSIS 3.1; bfo docs/plans/opfor/WW2_KITS.md; PACIFIC_GAP_ANALYSIS roadmap 2"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Pacific War as a side project is retired; these items belong to BF1943+ (custom models and donor content)" },
+]
 
 [[task]]
 id = "ww2-domes"
@@ -11876,7 +11900,7 @@ title = "Per-map learning for WW2 bots (landing zones, AA danger, craft stuck sp
 lane = "later"
 repos = ["bfo"]
 category = "navai"
-tags = ["pacific", "bots"]
+tags = ["pacific", "bots", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "ww2-nav"
 depends = ["ww2-live1", "cw13"]
@@ -11909,7 +11933,7 @@ title = "WW2 bots live block (Nemesis on causeway): carrier to beach by LCVP, pi
 lane = "later"
 repos = ["bfo"]
 category = "navai"
-tags = ["pacific", "bots", "live"]
+tags = ["pacific", "bots", "live", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "veh-ai"
 depends = ["ww2-bots1"]
@@ -11943,7 +11967,7 @@ title = "A custom WW2 multiplayer map from the collated assets"
 lane = "later"
 repos = ["suite", "OPFOR", "bfo"]
 category = "editor"
-tags = ["pacific", "navai", "formats"]
+tags = ["pacific", "navai", "formats", "medium-term"]
 raised = "2026-10-30"
 score = { d = 4, t = 5, h = 48.0 }
 est_h = 8.0
@@ -12220,7 +12244,7 @@ title = "Static RE for WW2 vehicle bots: plane input, air exit, parachute, bot c
 lane = "later"
 repos = ["suite"]
 category = "navai"
-tags = ["pacific", "bots", "re"]
+tags = ["pacific", "bots", "re", "bf1943-vanilla"]
 raised = "2026-11-28"
 parent = "veh-ai"
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
