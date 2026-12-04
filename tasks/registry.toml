@@ -3195,8 +3195,11 @@ tags = ["causeway", "nav", "multimodal"]
 raised = "2026-12-03"
 depends = ["cw5", "cw6", "cw7", "cw8"]
 score = { d = 5, t = 4, h = 36.0 }
-body = "Search over (node, mode, vehicle) on the abstract graphs, dynamic board nodes on predicted vehicle poses, reservations with deadlines and deterministic arbitration, lazy leg refinement, invalidation by tile versions and reservations."
+body = "Search over (node, mode, vehicle) on the abstract graphs, dynamic board nodes on predicted vehicle poses, reservations with deadlines and deterministic arbitration, lazy leg refinement, invalidation by tile versions and reservations. Added 2026-12-03 (the user): leg costs take a danger term as well as time - a pluggable exposure / threat cost overlay per mode (fed by CW11's exposure and nemesis's influence and death-zone data through CW12), so choices such as a sheltered boat flank over an exposed road come out of the search; replanning from any mode and position (a bail-out in the air or on water continues from the nearest ground, water or parachute state)."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "coordinator proposal on multimodal decisions (2026-12-03)", choice = "approved: CW9 takes a danger cost alongside time" },
+]
 
 [[task]]
 id = "d1"
@@ -5834,6 +5837,48 @@ owner = "px1"
 parent = "px1"
 body = "Found 2026-11-28: the Python navregress.py treats --help as a level filter and runs every level. Answered in Rust by PX1 (bfbc2.exe navregress parses its arguments first; --help prints the usage and exits 0; unknown flags exit 2; Python navregress.py also prints usage on --help/-h//?)"
 source = "the coordinator, 2026-11-28"
+
+[[task]]
+id = "nem-fire1"
+code = "NEM-FIRE1"
+title = "Nemesis targeting per seat and weapon: every vehicle seat and hand-held weapon picks, leads and engages its own targets"
+lane = "later"
+repos = ["nemesis"]
+category = "navai"
+tags = ["nemesis", "bots", "vehicles", "combat"]
+raised = "2026-12-03"
+depends = ["cw12", "cw11"]
+score = { d = 4, t = 4, h = 28.0 }
+body = "The user (2026-12-03): each crew member targets on its own. Per seat and weapon: target selection by capability and threat (tank main gun vs armour, coax / MG vs infantry, AA vs aircraft, helicopter gunner vs ground, pilot rockets / bombs / guns), priority (threat to own vehicle, objective value, squad calls), weak-spot aim (armour rear / top), lead and ballistic drop from DICE's weapon and projectile data (read through the suite), ammo type choice, line of fire from CW11's visibility and causeway raycasts, friendly-fire avoidance, crew coordination (the driver positions the hull for the gunner, spotting shared in the crew). Skill tiers keep it human-like. Headless gates: hit rates per weapon class within set bands, no friendly fire, gunner and driver coordination."
+source = "the user (2026-12-03), on multimodal bot scenarios"
+
+[[task]]
+id = "nem-sup1"
+code = "NEM-SUP1"
+title = "Nemesis support fire and gadgets: air raids (when and where), mortar strikes, UAV, tracer darts, mines, C4, repair, medkits, ammo, motion sensors"
+lane = "later"
+repos = ["nemesis"]
+category = "navai"
+tags = ["nemesis", "bots", "gadgets", "pacific"]
+raised = "2026-12-03"
+depends = ["cw12", "cw11"]
+score = { d = 4, t = 4, h = 30.0 }
+body = "The user (2026-12-03): bots decide when to call support and where to aim it. Target choice from nemesis's influence maps, CW11's visibility and exposure, the team's spotted enemies and objective state (clusters of enemies, defended objectives, armour, AA); timing (cooldowns, before an assault, to break a defence), friendly-fire checks. Covers: BF1943 air raids (who goes to the raid bunker, when, which target; on AIRRAID's runtime, exact BF1943 mechanics), BFBC2 mortar strikes and UAV, tracer darts for AT, AT mines on vehicle routes (CW6 / CW9 road data), C4 on armour and breach points (CW5), repair tool, medkit / defibrillator, ammo box, motion sensors on approaches. Headless gates: strikes land on enemy clusters with no friendly casualties, mines on used routes, support gadgets used where teammates are."
+source = "the user (2026-12-03), on multimodal bot scenarios"
+
+[[task]]
+id = "nem-veh1"
+code = "NEM-VEH1"
+title = "Nemesis combined arms: when to take, crew and leave every vehicle - tanks, APCs, boats, helicopters, planes, stationary weapons - with escorts and bail-out"
+lane = "later"
+repos = ["nemesis"]
+category = "navai"
+tags = ["nemesis", "bots", "vehicles", "causeway"]
+raised = "2026-12-03"
+depends = ["cw12"]
+score = { d = 5, t = 4, h = 32.0 }
+body = "The user (2026-12-03): bots decide vehicle use themselves, in any combination of domains. Vehicle utility (a vehicle spawning or idle near an objective or hotspot, the role it fills, travel time and danger saved via CW9's costs); crewing every vehicle and seat (driver / pilot exclusive, gunners, passengers, AA and stationary weapons), waiting for or recruiting crew before departure, multi-crew helicopters and tanks; armour support for a capture point with engineers escorting (follow a moving vehicle within repair range, repair when damaged, medics and ammo with it); damage policy for all vehicles (bail on critical damage, retreat to repair, abandon a disabled vehicle) and seamless continuation on foot through CW9's replanning; multimodal option choice (boat or helicopter flanks, landing craft to a beach, paradrops) from CW9's time + danger costs and the commander's intent; mounted assaults (the user, 2026-12-03): a vehicle carries a squad to an objective, the passengers dismount at a covered drop point for the ground assault while the driver and gunner stay mounted as fire support (overwatch of the dismounts' route, hull-down or covered firing positions from CW11, suppressing defenders, shifting fire as the infantry advance, re-embarking or extracting them afterwards, falling back if the vehicle is threatened). Era-general: WW2-BOTS1 adds only the WW2 specifics (cradle release, WW2 pilot missions). Headless nemesis-sim scenario gates: mounted assault (passengers dismount and take the point while the crew gives fire support), tank + engineer escort to a point, helicopter crew bail-out continuing as infantry, boat flank chosen over the road, landing craft to the beach."
+source = "the user (2026-12-03), on multimodal bot scenarios"
 
 [[task]]
 id = "net-wireshark"
@@ -10719,7 +10764,7 @@ category = "navai"
 tags = ["pacific", "bots", "host"]
 raised = "2026-11-28"
 parent = "veh-ai"
-depends = ["cw9", "cw6", "cw8", "cw13", "ww2-re1"]
+depends = ["cw9", "cw6", "cw8", "cw13", "ww2-re1", "nem-veh1"]
 kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 4.5
 body = "Role allocator (pilot / AA gunner / boat crew / infantry) as Nemesis decision layers over virtual ServerPlayers, planning through causeway's multimodal planner and seat reservations (CW9) and driving legs with CW6 / CW8 / CW10; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release (WW2-RE1); pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; headless nemesis-sim scenarios instead of a separate offline simulator."

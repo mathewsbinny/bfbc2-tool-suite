@@ -46,8 +46,8 @@ pub const LANES: [(&str, &str); 8] = [
 /// The open lanes.
 pub const OPEN: [&str; 6] = ["run", "merge", "next", "bfo", "later", "hold"];
 /// The repositories a task may name.
-pub const REPOS: [&str; 8] = [
-    "suite", "bfo", "OPFOR", "xenolith", "bf1943", "private", "all", "causeway",
+pub const REPOS: [&str; 9] = [
+    "suite", "bfo", "OPFOR", "xenolith", "bf1943", "private", "all", "causeway", "nemesis",
 ];
 /// A task's keys in their canonical order (empty values are left out of the file).
 pub const TASK_KEYS: [&str; 33] = [
