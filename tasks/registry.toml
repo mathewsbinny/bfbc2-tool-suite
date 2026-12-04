@@ -1795,8 +1795,10 @@ repos = ["suite"]
 category = "repos"
 tags = ["repos"]
 raised = "2026-12-04"
+started = "2026-12-04"
 done = "2026-12-04"
 depends = ["xm9-xm11", "da0"]
+version = "unreleased"
 body = "The user's request (2026-12-04), after AUD-BF43 had to take WW2 placements from OPFOR's work\\editor\\levels and AUD-BC1 found bc2-render could not load bfo's module levels. bc2_gamefs::game: find_opfor never discovers project-opfor-bfbc2 (only --opfor / OPFOR_ROOT name it; test the_legacy_opfor_folder_is_never_discovered); a game install is a root (game_dir); work_dir puts the prepared levels of the registered battlefield-opfor and of a game install in the data root (work\\prepared-levels\\<source>, new data set prepared-levels), a legacy root's in its work\\; resolve_bundle_ref serves game: refs from a module's dist layer first (bfo's router; Onslaught). The editor's Package-level prepare moved to bc2_scene::levelprep (the editor keeps its API) so bfbc2 prepare_level prepares every level: one by name (Dist through NavKit, Package / module levels as the editor does), --all / --era <era> with an index (prepared-levels.json). NavKit prepare, bc2-navbuild inputs, the editor, bc2-render (src, examples, tests), bc2-causeway read work_dir; bc2-render draws campaign terrains Terrains/<T>/Terrain. Proofs in rust/BENCHMARKS.md (BFO-DATA1) and _rounds/bfo-data1/results.json."
 source = "_rounds/bfo-data1/results.json (round BFO-DATA1, 2026-12-04)"
 
