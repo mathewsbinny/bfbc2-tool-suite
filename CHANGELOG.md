@@ -346,6 +346,13 @@ The test suite is leaner and faster (round TEST-PRUNE1): the quick tier's test r
   the Port Valdez Rush test leaves the every-stage checks to the game tier's sweep, which runs its levels side by side;
   the vegetation tests make each biome's terrain once.
 
+### Changed
+
+- Docs: the NavKit QUICKSTART, the editor README and EDITOR_ARCHITECTURE, the placement README, the README's caches
+  section, DATA_ARCHITECTURE and the causeway README now name battlefield-opfor (`BFO_ROOT`, `--opfor`, `Setup.exe` /
+  `opfor-cli setup-engine`, `engine\`) instead of project-opfor-bfbc2 and `setup_game.bat`, and say that prepared
+  levels live in the data root (`<data root>\work\prepared-levels\bfo`).
+
 ## [0.38.0] - 2026-11-28
 
 Round OR13 retires the rest of Project OPFOR's Python of the console Onslaught port: OPFOR now needs this version's

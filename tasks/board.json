@@ -2603,7 +2603,7 @@
 "bfo-data1"
 ],
 "id": "bfo-data6",
-"lane": "later",
+"lane": "done",
 "note": "Still telling users to find project-opfor-bfbc2 / run its setup_game.bat / cache into OPFOR's work\\: docs/navkit/QUICKSTART.md (30-32, 169-175, 207-210), docs/editor/README.md (50, 259-292), EDITOR_ARCHITECTURE.md (35, 583-619), docs/editor/placement/README.md:19; bfo README.md:41 (saves folder). The goldens keyed to OPFOR's work\\ paths (tests/goldens/core/dbxedit_golden_game_*, culltree_golden, sd1_golden_*_game, f3/f4 hkpack, navbuild_golden) are to be re-recorded from the data root's prepared levels when a test reads them again.",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -2612,7 +2612,7 @@
 "repos"
 ],
 "title": "Docs: NavKit QUICKSTART, the editor's README / EDITOR_ARCHITECTURE, bfo README on bfo + the data root",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "tooling",
