@@ -9206,11 +9206,14 @@ source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (
 id = "rx-tools-1"
 code = "RX-TOOLS-1"
 title = "Render QA on bfo's install: bc2-render loads bfo modules, SP terrains, placements; renderqa / shaderdb / coverage fixes"
-lane = "next"
+lane = "done"
 repos = ["suite", "xenolith"]
 category = "shaders"
 tags = ["render-audit", "tooling"]
 raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-04"
+version = "unreleased"
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0

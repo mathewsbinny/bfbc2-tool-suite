@@ -13442,7 +13442,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-tools-1",
-"lane": "next",
+"lane": "done",
 "note": "Tooling gaps of AUD-BC1 (C-TOOLS) and AUD-BF43 (CL8): bc2-render has no loader for battlefield-opfor's modules layout (the audit's bc1view shows the fix: Files::bundles + missed() / fetch() + scene placements from the unpacked level partition); terrain.rs:792 hard-codes Terrains/{name}/{name} (SP terrains are Terrains/<T>/Terrain); common::placed needs unpacked editor folders (bfo has none for WW2); renderqa patches aborts on one refused input layout; renderqa cannot read WW2 weather folders and draws instanced-only parts as nothing; xenolith shaderdb-entry panics on an empty part (bundles.rs:745); coverage group() files 'Sweetwater' heads under water; coverage --meshes-of never hash-checks (BF1943's 530 'missing'); shader-inventory skips scene dbs without a shaders.dbx route (Gunrack, minimap). Blocks play: no.",
 "onRoadmap": true,
 "repo": "suite · xenolith",
@@ -13456,7 +13456,7 @@
 "tooling"
 ],
 "title": "Render QA on bfo's install: bc2-render loads bfo modules, SP terrains, placements; renderqa / shaderdb / coverage fixes",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "shaders",
