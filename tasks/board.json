@@ -13140,6 +13140,30 @@
 "version": ""
 },
 {
+"category": "pacific",
+"code": "RX-BF43-11",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "rx-bf43-11",
+"lane": "later",
+"note": "RX-BF43-A computes the missing binormal for DICE's skinned layout as cross(tangent, normal) * position.w, as DICE's shaders do; it matches the Xbox binormal on 98% of 2,994 matched M1 Garand vertices. The converter writes position.w = 1.0, so mirrored-UV vertices get the wrong binormal sign. Carry the Xbox handedness into position.w and prove it on the mirrored vertices against the Xbox binormal. Open questions for the user from the same round (in _rounds/rx-bf43-a/results.json): accept ~45 DICE NAM gadget donors per level as native, Coral Boulder_10-13 / Cliff_02 (no Xbox Boulder_wake program), the native-weapon list, and whether the 1p M1 Garand's DICE Metal part should match the Xbox's single M1Garand_Main draw.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 2
+},
+"tags": [
+"pacific",
+"render-audit"
+],
+"title": "BF1943 mesh converter keeps the binormal sign (position.w) on mirrored UVs",
+"version": ""
+},
+{
 "category": "shaders",
 "code": "RX-BF43-2",
 "contention": false,
@@ -13198,7 +13222,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-bf43-4",
-"lane": "next",
+"lane": "done",
 "note": "AUD-BF43 cluster CL4 without its undergrowth part (that stays SCR4b, reopened): DragonTeeth (LOD1 has no program: streaks), PillboxBunker, WallWooden_t01v01_Br (DICE names on modified meshes), House_06_8x8 MatMask bricks_t01 (no program for its layout), ConcreteShard (pass 0 instanced vs pass 5), Coral Sea Boulder_10-13 / Cliff_02. Blocks play: no (dragon-teeth streaks at LOD1).",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -13222,7 +13246,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-bf43-5",
-"lane": "next",
+"lane": "done",
 "note": "AUD-BF43 cluster CL5: with --weapons, 49 BF1943 weapon entries stay donor on Wake: 19 'would lose a permutation' (the M1 Garand 3p family draws pass 0 instanced; the translator offers pass 5 only), 30 have no BF1943 Xbox source (Type 38, M1897, Type 100 flamethrower, the scope / iron 'Glass' materials, 1p M1 Garand 'Metal'). Blocks play: no.",
 "onRoadmap": true,
 "repo": "xenolith",
@@ -13272,7 +13296,7 @@
 "decided": true,
 "depends": [],
 "id": "rx-bf43-7",
-"lane": "next",
+"lane": "done",
 "note": "AUD-BF43 cluster CL7, item O-missing-textures: 32 textures (Metal_Hedgehog, Oildrum, Pallet, GardenFurniture, Tire, PilePlanks, LadderMetal, harbour fences ...) are not found through bfo's package.mft stack; the metal hedgehogs draw black. Blocks play: no.",
 "onRoadmap": false,
 "repo": "bfo",

@@ -8965,8 +8965,8 @@ decisions = [
 ]
 
 [[task]]
-id = "rx-bf43-10"
-code = "RX-BF43-10"
+id = "rx-bf43-11"
+code = "RX-BF43-11"
 title = "BF1943 mesh converter keeps the binormal sign (position.w) on mirrored UVs"
 lane = "later"
 repos = ["xenolith"]
