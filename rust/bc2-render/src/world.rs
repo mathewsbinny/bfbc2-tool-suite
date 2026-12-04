@@ -523,7 +523,7 @@ impl World {
                     .and_then(|n| n.rsplit('/').next())
                     .map(|n| n.trim_end_matches(".visual.res").to_owned())
             });
-        let terrain = match terrain_name
+        let mut terrain = match terrain_name
             .as_deref()
             .map(|n| Terrain::load(&files, &db, n, &envmap, &mut textures))
         {
@@ -541,6 +541,10 @@ impl World {
             }
             None => None,
         };
+        // the weather renderer's LUTs the sky reads (round RX-REND1, RNDR-SKY-4)
+        if let Some(t) = terrain.as_mut() {
+            t.raw.extend(crate::sky::luts());
+        }
         let strips: Vec<Arc<Prepared>> = terrain
             .as_ref()
             .map_or_else(Vec::new, |t| t.strips.iter().cloned().map(Arc::new).collect());
@@ -613,7 +617,7 @@ impl World {
             lods: HashMap::new(),
             terrain_radius: None,
             patches: HashMap::new(),
-            no_raw: HashMap::new(),
+            no_raw: crate::sky::luts(),
             meshes: HashMap::new(),
             blueprints: HashMap::new(),
             envmap,
@@ -934,7 +938,7 @@ impl World {
         true
     }
 
-    /// The engine textures the frame's draws read (the terrain's height map and empty mask).
+    /// The engine textures the frame's draws read (the terrain's height map and empty mask, the sky's LUTs).
     #[must_use]
     pub fn raw(&self) -> &HashMap<String, crate::terrain::RawTexture> {
         self.terrain.as_ref().map_or(&self.no_raw, |t| &t.raw)

@@ -509,27 +509,54 @@ and one vertex layout (`TEXCOORD0` half4 position, 44 bytes). The vertex shader 
 `0.9 x g_viewDistance.x` around the camera (`worldViewProjMatrix`, `worldMatrix`); the pixel shader takes the view
 direction from `cameraPos` and gives the horizon gradient, the sun's halo and disc and the panoramic clouds where the
 scene drew nothing (the depth taken back with `g_depthFactors.zw` at 0.999999 or more), else the haze and horizon
-colour alone; alpha 1. The engine's dome mesh is not in the data (the suite draws a UV sphere); it is drawn after the
-opaque and tested draws, first of the blended ones.
+colour alone; alpha 1. The engine's dome mesh is not in the data: the weather renderer builds it (0x00BE2040), a unit
+sphere whose 44-byte vertices carry, after the half4 position, the cloud shell each direction crosses: the earth's
+centre at (0, -6,374,500, 0) below the camera and the shell between radii 6,379,500 and 6,380,000 (5,000 and 5,500 m
+up), the position's w the shell's thickness along the ray, a half3 normal (minus the earth's normal at the top hit),
+then floats (x, z), (x, z) and (x, y, z) of the top hit. DICE's PC vertex shaders read the position alone; BF1943's
+translated programs read `TEXCOORD1` - `TEXCOORD3` too and draw a flat haze without them (round RX-REND1). The suite
+builds the same vertices on a UV sphere. It is drawn after the opaque and tested draws, first of the blended ones.
 
-[test: rust/bc2-render/tests/r5d.rs::the_sky_dome_is_drawn_behind_the_level] [code: rust/bc2-render/src/sky.rs:220-345]
+[exe: BFBC2Game.exe 0x00BE2040 builds the dome: the radii, the centre and the two hit roots]
+[test: rust/bc2-render/tests/r5d.rs::the_sky_dome_is_drawn_behind_the_level] [test: rust/bc2-render/src/sky.rs::the_dome_is_a_closed_unit_sphere] [code: rust/bc2-render/src/sky.rs:85-157]
 [data: MP_005's and Wake Island's databases: 8 programs each, the four main-pass variants, state 0x481, the 44-byte layout]
 
-### RNDR-SKY-2: The sky's constants are the state's Sky, Sun and Clouds values by name
+### RNDR-SKY-2: The sky's constants are the state's Sky, Sun and Clouds fields, written by offset every frame
 
-Status: **inferred** · Variants: PC
+Status: **implemented** · Variants: PC, BF1943
 
-The entry's block names its constants (`g_horizontalGainAndMore`, `g_haloBleedPowerAndMore`,
-`g_haloColorAndHaloBleedGain`, `g_sunDirectionAndHazeFadeMax`, `g_hazeColorAndHazeFadeMin`, `g_muAndSigma`,
-`g_horizontalCoefficientsR/G/B`, `g_mainPassAndMore`, `g_sunColorAndGain`, `g_panoramicRotation`,
-`g_panoramicUVRanges`, `g_tileFactor`, `g_additiveThreshhold`, `g_panoramicTransparency`), stored 0 but for the
-panoramic layer's defaults. The suite fills them from the weather state's `Sky` (`HorizontalGain`, `HaloAlphaGain`,
-`HaloAlphaPower`, `HaloGain`, `HaloBleedPower`, `HaloBackReflectionGain`, `HaloColor`, `HaloBleedGain`, `HazeColor`,
-`HazeFadeMin` / `Max`, `Mu`, `Sigma`, `HorizontalCoefficients*`), `Sun` (`Color`, `Gain`, `Size`), `Clouds`
-(`PanoramicCloudLayer`) and the light's direction (RNDR-WTHR-4's placeholder).
+The weather renderer resolves 36 named constants and five textures of the sky's entries once (0x00BE33C0) and
+writes them every frame in its main pass (0x00BDDA10, each through 0x005BB850) from the active `WeatherSystemState`
+(its `Sky`, `Sun`, `Clouds`, `Zmin`, `Zmax`, `ViewDistance`) and the settings' `VolumetricCloudsEnable`, by field
+offset: `g_mainPassAndMore` (1, 0, `Sun.Size`, `VolumetricCloudsEnable`); `g_sunColorAndGain`;
+`g_horizontalGainAndMore` (`HorizontalGain`, `HaloAlphaGain`, `HaloAlphaPower`, `HaloGain`); `g_muAndSigma`;
+`g_horizontalCoefficientsR/G/B` (a cubic in the view's elevation, highest power first); `g_haloColorAndHaloBleedGain`;
+`g_haloBleedPowerAndMore` (`HaloBleedPower`, `HaloBackReflectionGain`, 0, 0); `g_hazeColorAndHazeFadeMin`;
+`g_sunDirectionAndHazeFadeMax` (the sun's direction of travel, `HazeFadeMax`); the cloud layer's `g_cloudMasks`
+(`LinearMaskMin`, `LinearMaskMax`, `LinearMaskRotation` x 2 pi, `DistanceFadeRatio`), `g_uv01Offset`, `g_uv23Offset`,
+`g_uv23Tiling` (1, 1, 1, 1); its volumetric plane's `g_invVolTextureSizeAndScale` (1 / width, 1 / height of
+`g_volTexture`, `ParallaxScale`, 0), `g_ambientColorDenseAndGlowSize`, `g_ambientColorThin` (with `WrapAmount`),
+`g_shadingConstants` (`Ka`, `Kd`, `Kg`, `Ksc`), `g_alphaLevels` (`LevelLow`, `LevelHigh`, `LevelMid`, `Krim`),
+`g_gradient`, `g_uv01Tiling` (1, 1, `VolumetricLayerTiling`), `g_minSamplesAndMore` (`MinSamples`, `MaxSamples`,
+`NormalMipBias`, `NormalWrapBias`); its panoramic layer's `g_panoramicUVRanges` (`PanoramicUVMinX`, `MaxX`, `MinY`,
+`MaxY`, each x 2 pi: the pixel shader maps the view's azimuth and its angle from the zenith into them),
+`g_tileFactor`, `g_additiveThreshhold`, `g_panoramicTransparency` (each in all four), `g_panoramicRotation`
+(`Rotation` / 360 x 2 pi); the state's `g_viewDistance` (near + (min(far, `ViewDistance`) - near) x `Zmin`),
+`g_zFadeParams` (`Zmax`, `Zmin`, 0, 0) and the camera's `g_depthFactors` (near, far, far / (far - near),
+-far near / (far - near)). The textures are `DepthBuffer`, `g_volTexture` (the static cloud layer's
+`VolumetricCloudPlane.Alphamap`), the panoramic texture and its alpha (bound for `PcbmMultiplyAddAlpha`) and the two
+LUTs (RNDR-SKY-4). Fed so, MP_005's own Dx9, Dx10 and Dx11 programs draw its hazy blue sky with the sun's halo,
+the three APIs within one 8-bit step of each other (round RX-REND1); BF1943's translated programs are the volumetric
+variant and read `g_volTexture` and the HG LUT: on Dx10 and Dx11 Wake Island, Iwo Jima, Guadalcanal and Coral Sea
+(xenolith f0284ec) draw their sky with the level's skydome mesh in front, Dx10 and Dx11 the same picture; their Dx9
+`EnvironmentMain` programs are one-instruction stubs that draw solid green (a translator gap, not the feed). The
+translated programs' engine names are their reflection names (`texture_` stripped), not the block's map, which
+names DICE's points. Still placeholders: the sun's direction (RNDR-WTHR-4) and the cloud layer's wind-driven offsets
+(written 0).
 
-[inferred: the constants' names pair with the fields' names, and the shader's use fits each (a cubic horizon gradient in the elevation, a Gaussian halo with a power, a Henyey-Greenstein sun disc of g = 1 - Size)]
-[test: rust/bc2-render/src/sky.rs::values_follow_the_sky_state_by_name] [code: rust/bc2-render/src/sky.rs:122-200]
+[exe: BFBC2Game.exe 0x00BE33C0 resolves the names (strings from 0x0147B814) into slot / handle pairs at the renderer's +0x6E8 (+0x4 g_mainPassAndMore .. +0xD4 g_panoramicRotation, +0xDC g_viewDistance .. +0x11C, textures +0x124 .. +0x144); 0x00BDDA10 (main pass) writes them from WeatherSystemState +0x5C Sky, +0x60 Sun, +0x64 Clouds, +0x6C Zmin, +0x70 Zmax, +0x7C ViewDistance]
+[test: rust/bc2-render/src/sky.rs::values_follow_the_engine_feed_by_field] [code: rust/bc2-render/src/sky.rs:159-356]
+[data: MP_005's Sunny state (HorizontalCoefficientsB 0 / 0 / -0.098 / 0.295, HorizontalGain 2, Sun.Size 0.007, Zmin 0.9) drawn by programs 20003 / 13737 / 8627]
 
 ### RNDR-SKY-3: The panoramic cloud layer's composite is open
 
@@ -543,6 +570,53 @@ black band the game does not show: a value is read differently by the engine. Th
 until a capture settles it.
 
 [data: MP_005's Sunny state: AdditiveThreshhold 0.3, Trancparency 1, UV range 0 .. 0.3; the texture's rows 111 - 130 of 255 on average; the alpha texture white]
+
+### RNDR-SKY-4: The weather renderer makes its own two LUTs
+
+Status: **verified** · Variants: PC, BF1943
+
+The sky's Henyey-Greenstein and elliptic Gaussian look-up textures are not in the data: the weather renderer makes
+them when it starts (0x00BE33C0) as 16-bit float textures, written through the device's own lock (Dx9
+`LockRect`, Dx10 `Map`, Dx11 `ID3D11DeviceContext::Map`, by the renderer's id). `g_henyeyGreensteinDotLUT` is 1,024
+wide and 128 high, texel (j, i) = (1 - g^2)^2 / (4 pi (1 + g^2 - 2 g c)^1.5) with g = i / 128, c = j / 1,024;
+`g_gaussian2dEllipticLUT` is 256 x 256, texel (j, i) = exp(-(x^2 + y^2) / (2 s^2)) / (2 pi s^2) with
+x = j / 256 x 2 - 1, y = i / 256 x 2 - 1, s = 0.5. The suite makes the same values, rounded to halves, as engine
+textures (`Weather/HenyeyGreensteinDotLUT`, `Weather/Gaussian2DEllipticLUT`) for the sky and the level's draws.
+
+[exe: BFBC2Game.exe 0x00BE33C0: the two loops and their sizes; the renderer's id from the display's vtable +0xC selects the write path]
+[test: rust/bc2-render/src/sky.rs::the_luts_are_the_engines] [code: rust/bc2-render/src/sky.rs:369-420]
+
+### RNDR-EMIT-1: Emitters draw on the VTex layout on Dx9 alone; the key light's shadow factor reaches every API
+
+Status: **observed** · Variants: PC, BF1943, BFBC1
+
+The emitter renderer picks its programs' layout once (0x00BC2F50): `EmitterVTex` with
+`Systems/Emitter/EmitterShaderFragmentVTex` only when the renderer's id (the display's vtable +0xC) is 0 (Dx9) and
+0x009D6170 answers no, else `Systems/Emitter/ShaderFragment` with the layout `Emitter`; on Dx10 and Dx11 (ids 1 and
+2) it makes the particle shadow resources (`EmitterQuadWPR/ShadowDataTexture`, the shadow vertex buffer) instead. A
+particle's key-light shadow factor reaches the vertex shader either way: DICE's Dx9 VTex program fetches it from
+`particleVertexShadowMap` (bound on Dx9 alone) at the particle's SHORT2N `TEXCOORD9`, or takes 1 when
+`g_pixelShaderId.y` is 0 (`g_pixelShaderId` is the sum of the emitter's flag bits: 4, 8, 2, 1); DICE's Dx10 / 11
+ShaderFragment programs read it per vertex (`TEXCOORD9`, filled from the shadow vertex buffer). DICE's Dx10 / 11 VTex
+programs read no factor, but the engine never draws them. The factor scales the key light and `ambientKeyLight` of
+lit particles (the template's lighting mode in (-2.5, -0.5)) and is the texture's modulation weight. The vertex
+constants (`c185` - `c210` on Dx9) carry the view-projection by columns (`g_parentViewProjTransform*`), the inverse
+view, `deltaTime`, `camPos`, the light, the fade, the projection-scale ramp, `g_kz` / `g_kw` (far / (far - near) and
+-near far / (far - near)), `g_pixelShaderId` and the template's vector count; the pixel shader's soft edge compares
+the bound `DepthBuffer`, a linear depth, with the particle's own (`g_kw` / (z / w - `g_kz`)): without the camera
+columns the soft factor is NaN and the particle draws nothing on Dx10 / 11. Drawn so (round RX-REND1), a lit smoke
+template at factor 0 instead of 1 keeps 17 - 24 % of its HDR light (8-bit luminance x 0.44 - 0.52: MP_005, Wake
+Island, Harbour, Greenacres), all over the smoke and most in its dense lower column, which turns from the sun's warm
+colour to the ambient grey: a factor of 0 is not neutral on PC. Translated programs (BF1943, BFBC1; xenolith
+f0284ec): the ShaderFragment ones match DICE's donors to one 8-bit step at both factors, but only when the bound
+depth is a device depth (they take it back with `g_kz` / `g_kw` as the console did); the PC binds a linear depth,
+with which they draw nothing. Their Dx10 / 11 VTex programs read no factor (as DICE's own); their Dx9 programs
+draw nothing offline, the pixel shaders reading `invScreenSize`, a name BFBC2Game.exe does not hold (rust/BENCHMARKS.md,
+RX-REND1).
+
+[exe: BFBC2Game.exe 0x00BC2F50 picks the layout and the shadow resources; 0x00BBA3A0 resolves the constant handles (g_pixelShaderId at +0x70 from the flag byte +0xBD, particleVertexShadowMap at +0x8C bound on renderer 0); 0x00BBE700 writes the template vectors; 0x00BBF950 the camera]
+[data: MP_005's and Wake Island's Systems/Emitter/Shaders/Simple: Dx9 VTex programs 13698 / 19944 fetch the map at v8; Dx10 / 11 ShaderFragment programs 9557 / 5986 and 13948 / 8866 read v9.x; Dx10 / 11 VTex programs read neither; Harbour and Greenacres rebuilt by xenolith f0284ec (`--emitter-vtex dice`: DICE Dx9 VTex 9185 / 8838 beside translated ShaderFragment 17157 / 11104 and 16587 / 10564)]
+[code: rust/bc2-render/examples/emitter_view.rs:529-543] [code: rust/bc2-render/examples/emitter_view.rs:738-760]
 
 ## 7. Post-process and shadows
 
@@ -804,6 +878,10 @@ both make BC3 and stay pixel for pixel equal. The suite's converters and checker
   CPU-side input of the frame the same by hash in all 400 (the draws, constants, textures, samplers, buffers): not
   reproduced since, cause not settled.
 - **Dx9 fog**: whether fog and the transparency fade reach Dx9 shaders through the same constants as Dx10 / 11.
+- **Particles** (RNDR-EMIT-1): the shadow factor's real values (the Dx9 vertex-shadow map and the Dx10 / 11 shadow
+  vertex buffer are filled at run time: a capture), 0x009D6170's check, and why BF1943's translated Dx9 emitter
+  vertex program places no particle on screen. The sky's volumetric clouds (`g_volTexture`) show no detail of
+  their own in BF1943's skies, and the translated Dx9 `EnvironmentMain` is a stub (RNDR-SKY-2).
 - **Formats 19 / 20 in the converters** (RNDR-DX9-7): the game reads BC3 (x in alpha, y in green). Rounds AUD-CV1 /
   AUD-FIX1 (2026-11-28): no converted normal map is BC5 data (all 80 installed BFBC1 / BF1943 / Onslaught ones of
   these formats read as unit normals as BC3: the console and BF1943 conversions move the blocks with their format
