@@ -150,3 +150,45 @@ jobs:
 
       - name: cargo test without xma (bc2-convert)
         run: cargo test -p bc2-convert --no-default-features
+
+  bc2-causeway:
+    # round CW-CI1: the causeway level adapter is its own cargo workspace (rust/bc2-causeway; causeway by git revision)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: rust/bc2-causeway
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Rust toolchain (rust/rust-toolchain.toml)
+        run: |
+          $channel = (Select-String -Path ../rust-toolchain.toml -Pattern '^channel = "(.+)"').Matches[0].Groups[1].Value
+          rustup toolchain install $channel --profile minimal --component rustfmt --component clippy
+          rustup default $channel
+          cargo --version
+
+      - name: Cargo cache (registry and target)
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2.9.3
+        with:
+          workspaces: rust/bc2-causeway -> target
+          shared-key: bc2-causeway
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: cargo metadata --locked (the git sources are in Cargo.lock)
+        run: cargo metadata --locked --format-version 1 > $null
+
+      - name: cargo fmt --check
+        run: cargo fmt --all --check
+
+      - name: cargo clippy -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --locked
