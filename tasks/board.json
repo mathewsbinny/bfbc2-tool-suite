@@ -13608,13 +13608,13 @@
 "repo": "bfo · suite",
 "score": {
 "d": 3,
-"h": 10.0,
+"h": 12.0,
 "t": 4
 },
 "tags": [
 "baseline"
 ],
-"title": "The standard bfo layout for BFBC2: engine/ keeps only the runtime and the shared base, BFBC2's own content moves to modules/bfbc2 (stockmp folded in), BFBC1 entries leave engine/",
+"title": "The standard bfo layout: BFBC2's own content to modules/bfbc2 (stockmp folded in), BFBC1 entries out of engine/, layer stacking declared in the module manifests, conversion intermediates out of modules/",
 "version": ""
 },
 {
