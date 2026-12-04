@@ -102,7 +102,7 @@ title = "Bots in offline MP and the BFBC2 single-player in battlefield-opfor's h
 ruled = "2026-11-28"
 by = "the user"
 source = "chat, 2026-11-28: \"let's focus on the priority order (bots + single-player first); use the bot work from BF1943 as a point of reference to start from, and measure where we could improve and how\""
-tasks = ["bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2"]
 
 [[priority]]
 rank = 2
@@ -279,7 +279,7 @@ raised = "2026-11-12"
 kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 11.2
-body = "Branch ww2/air-raid parked (34 ahead / 176 behind, last 2026-11-15) with a 19.7 GB game / work copy in _rounds/airraid; next a human run. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G)"
+body = "Branch ww2/air-raid parked (34 ahead / 176 behind, last 2026-11-15) with a 19.7 GB game / work copy in _rounds/airraid; next a human run. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling)."
 source = "TR0; ROADMAP On hold; memory pacific-war-queue-order, air-raid-exact-fidelity; OPFOR git ww2/air-raid 99db092; PACIFIC_GAP_ANALYSIS G3; OPFOR git 85b4a81; PACIFIC_GAP_ANALYSIS roadmap 1"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite as a bfo round on the host (with BFBC-M4's entity factory) and keep the branch as reference", note = "Rewrite as a bfo round on the host; fix the stale ROADMAP hold line." },
@@ -8640,6 +8640,510 @@ body = "The terrain no longer drawn only in a window around the camera's target;
 source = "suite merge rust-rv1; TR0 group EDITOR-R"
 
 [[task]]
+id = "rx-bc1-1"
+code = "RX-BC1-1"
+title = "BFBC1 terrain holes: translated patch VS reads TEXCOORD2 per-instance from stream 2 (9 levels, Dx10/11)"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "blocks-play"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Play blocker (AUD-BC1 cluster C-PATCH-IL, item T1; 25 unique patch programs). D3D11 CreateInputLayout refuses 66-343 patch draws per level on Beachhead, Harbour, Ignition, Monastery (day 1 and 2) and SP_03: the translated patch VS declares TEXCOORD2 per-instance on stream 2, which the patch vertex layout (layouts section, 0x59) never supplies and no DICE PC patch program reads. Blocks play: yes: holes in the terrain on 9 levels."
+scope = "Root cause: the translator maps the Xbox vfetch of the patch instance stream to a semantic the PC layout lacks. Fix home: xenolith frostbite-shaders translate.rs (vfetch -> DICE PC patch VS input signature), then re-port the 9 levels. Proof: bc1view / renderqa patches on all 9 levels with 0 refused draws; VS input-signature diff equal to DICE mp_005's patch VS; level renders (visual verdict today: fail, mp_beachhead_day1 high view). Reference: DXVK src/dxbc signature handling (zlib, read-only). Est 8 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "the stream-2 TEXCOORD2 patch input layout is a translator bug (no DICE PC patch does it): fix it to DICE's PC patch input" },
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-2"
+code = "RX-BC1-2"
+title = "BFBC1 water and undergrowth-cache system entries missing on every level and API"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "blocks-play"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Play blocker (AUD-BC1 cluster C-WATER, items W1 + W2; 14 water + 11 UgCache unique entries, 20 + 16 level instances). The level water entries (Harbor_Waterlake, MP_BeachHead_Water, sp0x_Water*, Shaders/WaterRiver, sp08_River) and the *_UgCache entries are in the Xbox databases and absent from all three PC databases; bc1view draws 0 water on every level where DICE's mp_005 draws 2 through the same renderer. Blocks play: yes: no water on any level (Harbour / Beachhead sea)."
+scope = "Root cause: xenolith frostbite-shaders build.rs 548-575 translates engine entries only when the entry already exists in the base database, and build.rs 123-129 is_system_entry (suffix _water / _ugcache) keeps level water out of the per-entry clone path, so no template is cloned from mp_012gr's MP12_Water / MP12_UGcache. Fix home: build.rs (clone the base water / UgCache template under the level's name, then translate BFBC1's own Xbox programs into it; no donor program). Proof: shader-inventory shows the 20 + 16 instances on Dx9/10/11; bc1view water draws > 0 on Harbour and Beachhead, compared against DICE mp_005's water; in-game check queued in RX-LIVE-1. Est 8 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-3"
+code = "RX-BC1-3"
+title = "BFBC1 emitters: translate BFBC1's own emitter VTex by default (12 Systems/Emitter entries ship mixed)"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["bfbc1", "render-audit"]
+raised = "2026-12-04"
+score = { d = 4, t = 3, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "AUD-BC1 cluster C-EMIT, item E1: all 12 Systems/Emitter entries ship DICE's BFBC2 PC VTex programs (compiler 9.27.952.3022) mixed with our ShaderFragment programs on all three APIs, although port.rs runs bfbc1-level-shaders without --emitter-vtex (the faithful path is meant to apply). Blocks play: no (particles draw via the donor; unverified in game)."
+scope = "Root cause: xenolith plan.rs (~791) does not recognise BFBC1's vertex-texture-fetch emitter fragment as the VTex role, so translate.rs (1122) keeps the donor VTex programs. Fix home: plan.rs + translate.rs (map BFBC1's emitter VTex role; DICE VTex only behind the emitter_vtex_dice switch). Proof: shdb.py shows 0 DICE-compiler programs in Systems/Emitter/* by default and 4 with the switch; in-game capture of smoke, muzzle flash, explosions and destruction dust (RX-LIVE-1; no offline particle path until RX-TOOLS-3). Est 10 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "emitters are fixed first, then shipped: the faithful BFBC1 translation becomes the default; the mixed emitters do not ship as the default; the BFBC2-VTex backup switch stays" },
+]
+
+[[task]]
+id = "rx-bc1-4"
+code = "RX-BC1-4"
+title = "BFBC1 Dx9 terrain: binding renumbering, two-pass for the 20-sampler Harbour patches (host detour), no silent base programs"
+lane = "next"
+repos = ["xenolith", "bfo", "suite"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "dx9"]
+raised = "2026-12-04"
+score = { d = 4, t = 4, h = 20.0 }
+needs_slot = true
+est_h = 20.0
+body = "AUD-BC1 cluster C-DX9-TERR, items T2-T4 (236 unique entries). Dx9 patches draw false colour / magenta / black on Harbour, Ignition, Monastery and SP_03 (208 entries); Harbour's 4 twenty-sampler patches drop a colour layer (Test_seabed4); 5 patches on SP_01 / SP_03 / SP_08 silently keep mp_012gr base programs. Blocks play: Dx9 only (Harbour, Ignition, Monastery, SP_03 terrain wrong)."
+scope = "Root causes: (a) after the SCR9 ladder drops samplers the remaining samplers are renumbered but the bindings section is not (inferred from colour swaps; confirm by a register dump); (b) the ladder's layer fallback cuts colour layers where the ruling requires two passes (D3D9 MaxTexturesPS = 16, DXVK d3d9_caps.h:40); (c) a failed Dx9 translation leaves the merged base program in place. Fix homes: xenolith frostbite-shaders dx9.rs (keep sampler index and binding table in step; split 17+ sampler patches into two passes; fail loudly instead of keeping base programs) + a battlefield-opfor host DLL detour that draws the second terrain pass, registered in the suite's patch-site table (spec/engine/patch_sites). Proof: renderqa patches --api dx9 vs dx11 per patch on 9 levels (SSIM), 0 colour roles dropped in terrain_drops.tsv, 0 DICE-compiler patch programs; the detour's row in the patch-site table and verify_detour_abi. Est 20 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "Dx9 two-pass terrain for the 20-sampler Harbour patches via a host DLL detour (approved), registered in the patch-site table" },
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-5"
+code = "RX-BC1-5"
+title = "BFBC1: 23 meshes render black offline (CAV, cockpits, SPAS15 3p, MEC/US heads, edge models)"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["bfbc1", "render-audit"]
+raised = "2026-12-04"
+score = { d = 4, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "AUD-BC1 cluster C-BLACK, item V1 (57 entries, 23 meshes): renderqa apicompare draws the CAV 82% black on Dx9/10/11 where DICE's PC CAV is bright (mean luminance 134). The offline half of VR4-BC1-3. Blocks play: visible (vehicles and heads black)."
+scope = "Root cause unconfirmed: a diffuse texture binding or a lighting constant in the translated vehicle / character / edge-model programs. Fix home: xenolith frostbite-shaders translate.rs, found by a register / constant diff of our CAV program against DICE's PC CAV. Proof: renderqa apicompare CAV mean luminance within 15% of the DICE reference; 0 black flags outside the rotor / lamp exemptions; then the in-game check (RX-LIVE-1, mp_ignition_day1 CAV). Est 6 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-6"
+code = "RX-BC1-6"
+title = "BFBC1 Dx9 meshes: 96 meshes differ from Dx11 (47 with SSIM < 0.8)"
+lane = "next"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "dx9"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "AUD-BC1 cluster C-DX9-MESH, item V2 (474 entries): renderqa apicompare Dx9 vs Dx11 fails 96 of 735 meshes (vegetation alpha, backdrops, screens / billboards); Dx10 vs Dx11 passes 735 / 735. Blocks play: Dx9 only."
+scope = "Root cause unconfirmed: alpha-test / clip and sRGB handling in the Dx9 path. First baseline the renderqa Dx9 harness with DICE's own meshes; then fix xenolith dx9.rs (or the harness if DICE's baseline fails the same way). DXVK's src/dxso is a read-only reference for SM3 semantics. Proof: apicompare --api dx9 735 / 735 pass against Dx11 (or the same delta as the DICE baseline). Est 8 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-7"
+code = "RX-BC1-7"
+title = "BFBC1 Dx9 donors: MatMask (41), UgMask (16), Lotus_01, Smallstones, Debug entries"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "dx9"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 7.0 }
+needs_slot = true
+est_h = 7.0
+body = "AUD-BC1 cluster C-DX9-DONOR, items M1, U1, D1 (61 entries): the Dx9 path keeps DICE / base programs for 41 MatMask overlays (200 level instances), 16 UgMask entries (SP_05, SP_06, Ignition), Lotus_01 (no main-pass program, all APIs), Smallstones_01_brighter and Shaders/Debug/*. SCR7a/b's MatMask Dx9 fix is not in the installed bundles. Blocks play: no."
+scope = "Fix home: xenolith frostbite-shaders dx9.rs / plan.rs (MatMask and UgMask fragments on Dx9; a main-pass program for Lotus_01). Debug entries stay only if sha1-identical to DICE's PC copy, on a named allow-list. Proof: shdb.py shows 0 DICE-compiler programs outside that allow-list. Est 7 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-8"
+code = "RX-BC1-8"
+title = "BFBC1 layouts: programs for every PC layout, SP_01 _Keep_Shader_Green as the Xbox draws it, missing _JUNGLE textures"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["bfbc1", "render-audit"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 7.0 }
+needs_slot = true
+est_h = 7.0
+body = "AUD-BC1 clusters C-LAYOUT and C-TEX, items O1-O3: about 30 shared materials per level have no program for another mesh's vertex layout (Sandbags_Top, FenceCattle_Wood, Harbour_01, ExplosiveCrate; bc1view layout-fallback 8-25 per level); SP_01's `_Keep_Shader_Green` placeholder entry on 10 objects plus no-layout ChickenRun / BarrierBlock (SP_01 / SP_02); stair_t01v01 *_JUNGLE textures not exported (Ignition, Monastery). Blocks play: possible (a mesh with no program for its layout is invisible)."
+scope = "Fix homes: xenolith plan.rs (emit programs for every PC layout the converted meshes use, after UG-LAYOUT's layouts; or keep the Xbox layout GUIDs in the mesh converter); resolve `_Keep_Shader_Green` to what the Xbox build draws (find its resolution on Xbox, then translate); battlefield-opfor port-bfbc1 texture export of override variants. Proof: bc1view 0 layout-fallback / no-layout / no-entry notes and 0 missing textures on 15 levels. Est 7 h (6 + 1)."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "SP_01's `_Keep_Shader_Green` is resolved the way the Xbox build draws it" },
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bc1-9"
+code = "RX-BC1-9"
+title = "BFBC1 WorldRenderSettings: translate BFBC1's own values (undo xenolith cf7d1ea's silent PC defaults)"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "weather"]
+raised = "2026-12-04"
+score = { d = 3, t = 2, h = 4.0 }
+needs_slot = false
+est_h = 4.0
+body = "AUD-BC1 item S1: xenolith cf7d1ea drops the Xbox WorldRenderSettings for native PC Dx11 defaults on all 15 levels, a console setting substituted silently (fog, exposure, shadow parameters may differ). Blocks play: no."
+scope = "Fix home: xenolith's BFBC1 upgrader: map each BFBC1 WorldRenderSettings field to its BFBC2 PC field and keep BFBC1's value; a field with no PC meaning (Xbox-only) is listed with evidence (field, value, what it does on Xbox, the PC default) for the user's ruling, never dropped silently. Proof: a field-by-field report per level; the in-game comparison at mp_monastery_day2's hill spawn (RX-LIVE-1). Est 4 h (the audit's 2 h plus the evidence report)."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "translate BFBC1's own WorldRenderSettings, undoing xenolith cf7d1ea's silent PC defaults; Xbox-only settings go to the user with evidence" },
+]
+
+[[task]]
+id = "rx-bf43-1"
+code = "RX-BF43-1"
+title = "BF1943 Dx9: SM3 sampler allocation and silent Dx9 donor fallbacks (soldiers, trees, cliffs, trenches, godrays)"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["pacific", "render-audit", "dx9"]
+raised = "2026-12-04"
+score = { d = 4, t = 4, h = 16.0 }
+needs_slot = true
+est_h = 16.0
+body = "AUD-BF43 cluster CL1: Dx9 fails the Dx11 comparison on 3p / 1p soldiers (SSIM 0.03-0.88 against the DICE donor baseline p10 0.933), fill_tree, beech_01, cliff_01, poleground / stoneground, straight_18m trench and branchwithleaves; Dx9-only donors remain for nambu, Bark, Trench_wood, Concrete_t01 and godRays. Blocks play: no (Dx9 look: soldiers' textures wrong)."
+scope = "Root cause: the SM3 'layer fallback' sampler allocation picks the wrong textures, and failed Dx9 translations silently keep donor programs. Fix home: xenolith translator SM3 mode (sampler allocation the DICE way where D3D9's 16-sampler limit forces a cut; fail loudly instead of keeping donors). Proof: renderqa apicompare Dx9 vs Dx11 SSIM >= 0.933 on all 163 meshes; zero Dx9-only donors in the build log. Est 16 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-10"
+code = "RX-BF43-10"
+title = "BF1943 terrain decals disabled (27 spline, 69 quad, 60 strips) and dead MP_005 entries"
+lane = "later"
+repos = ["bfo", "xenolith"]
+category = "terrain"
+tags = ["pacific", "render-audit"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "AUD-BF43 item T-terrain: terrain patches and masks render plausibly on all 4 levels (Dx11 pass), but terrain decals are not converted (27 spline decals, 69 quad decals, 60 strips disabled) and Terrains/MP_005 leftovers ship unused (96 + 13 + 7 + 5 entries). Blocks play: no."
+scope = "Fix home: battlefield-opfor build (convert the decals) + xenolith (drop the unused MP_005 entries). Proof: bc2-render World frames with decals; entry count. Est 12 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-2"
+code = "RX-BF43-2"
+title = "BF1943 engine-contract systems: translate its own 12 emitter programs, WaterOcean and 3 weather Environment programs"
+lane = "next"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["pacific", "render-audit"]
+raised = "2026-12-04"
+score = { d = 5, t = 4, h = 30.0 }
+needs_slot = true
+est_h = 30.0
+body = "AUD-BF43 cluster CL2: Systems/Emitter/Shaders/* (12), Shaders/WaterOcean and Systems/Weather/Shaders/Surface/Environment{Main,CubemapMain,HalfResMain} are kept on DICE's BFBC2 programs: the xenolith log says 'system kept on donor: EngineContract: reads constants BF1943's blocks give no value and the PC engine does not write by name'. Blocks play: no (DICE emitters, ocean and sky environment drawn instead of BF1943's)."
+scope = "Fix home: xenolith translator: map BF1943's constant blocks to the names the PC engine writes and translate BF1943's own Xbox programs for all 16 (no DICE donors here). Shaders/Debug/* stay only as sha1-identical DICE entries on an allow-list. Proof: build log 0 'system kept on donor' outside the allow-list; bc2-render ocean / sky frames; emitters through RX-TOOLS-3's preview; console truth from RX-XENIA-1's captures. Est 30 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "translate BF1943's own 12 emitter programs, WaterOcean and the 3 weather programs: no DICE donors there" },
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-3"
+code = "RX-BF43-3"
+title = "BF1943 far ocean: deep water near-black and no ocean beyond the terrain square"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["pacific", "render-audit", "water"]
+raised = "2026-12-04"
+depends = ["rx-bf43-2"]
+score = { d = 4, t = 4, h = 16.0 }
+needs_slot = true
+est_h = 16.0
+body = "AUD-BF43 cluster CL3, item W-ocean-far: bc2-render World draws the deep water near-black (Wake: 48.8% of the overview frame, 58.3% of the carrier frame) and the sky past the terrain edge; this matches PLAY1's live Dx11 dark horizon band. Blocks play: no (visual: dark horizon band, the carrier looks afloat on black)."
+scope = "Root cause: the far / deep ocean uses DICE's WaterOcean program fed by BF1943 water data whose constants the PC engine does not write (RX-BF43-2), and BF1943's infinite ocean has no far-field plane in the converted levels. Fix home: battlefield-opfor build (far-ocean plane / water entity in the level data) + the WaterOcean translation from RX-BF43-2. Proof: bc2-render frames wake_v5 / v6 show ocean to the horizon; in-game horizon band gone (RX-LIVE-1); compared with RX-XENIA-1's horizon shots. Est 16 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-4"
+code = "RX-BF43-4"
+title = "BF1943 matched donors: DragonTeeth, Pillbox, WallWooden, House_06 bricks, ConcreteShard, Coral boulders"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["pacific", "render-audit"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "AUD-BF43 cluster CL4 without its undergrowth part (that stays SCR4b, reopened): DragonTeeth (LOD1 has no program: streaks), PillboxBunker, WallWooden_t01v01_Br (DICE names on modified meshes), House_06_8x8 MatMask bricks_t01 (no program for its layout), ConcreteShard (pass 0 instanced vs pass 5), Coral Sea Boulder_10-13 / Cliff_02. Blocks play: no (dragon-teeth streaks at LOD1)."
+scope = "Fix home: xenolith translator: hash-check DICE-named meshes (a changed mesh gets its own BF1943 entry translated), instanced / pass-0 permutations, MatMask layouts. Proof: build log 0 'matched kept on donor'; renderqa of each; dragon-teeth LOD1 in game (RX-LIVE-1) and on Xenia (RX-XENIA-1). Est 10 h (CL4's 14 h less SCR4b's undergrowth)."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "keep a BFBC2 asset only if byte-identical to DICE's PC copy" },
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-5"
+code = "RX-BF43-5"
+title = "BF1943 weapons translated mode: M1 Garand 3p family pass 5 vs pass 0; non-BF1943 weapons native on the BFBC2 shader"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["pacific", "render-audit", "weapons"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "AUD-BF43 cluster CL5: with --weapons, 49 BF1943 weapon entries stay donor on Wake: 19 'would lose a permutation' (the M1 Garand 3p family draws pass 0 instanced; the translator offers pass 5 only), 30 have no BF1943 Xbox source (Type 38, M1897, Type 100 flamethrower, the scope / iron 'Glass' materials, 1p M1 Garand 'Metal'). Blocks play: no."
+scope = "Fix home: xenolith translator (pass 0 / instanced permutations for kind-1 skinned 3p weapons). By ruling, Type 38, M1897, Type 100 and the glass materials use the BFBC2 weapon shader as native and are excluded from the 100% count; the M1 Garand pass bug is still fixed. Proof: the --weapons build's weapons-handheld donors are only DICE twins and the ruled exclusions; renderqa of the M1 Garand 3p family. Est 8 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "weapons with no BF1943 source (Type 38, M1897, Type 100, glass materials) use the BFBC2 weapon shader as native and are excluded from the 100% count; the M1 Garand 3p pass-5 vs pass-0 bug still gets fixed" },
+]
+
+[[task]]
+id = "rx-bf43-6"
+code = "RX-BF43-6"
+title = "BF1943: port its own buildings and 56 smaller objects (drop the BFBC2 look-alike swap)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["pacific", "render-audit", "conversion"]
+raised = "2026-12-04"
+score = { d = 5, t = 5, h = 38.0 }
+needs_slot = true
+est_h = 38.0
+body = "AUD-BF43 cluster CL6 (items B-buildings-substituted, X-not-converted): Airtower, Hangar, Factory, Storeroom, BeachHouse_t01, GuardTower, Warehouse, Bunker_1, RepairPlatform and 56 smaller objects (JettyBig, Boat_House, FenceCattle, sandbags, oildrums, hedgehog, gas cylinders, acacia, edge models) are shipped as BFBC2 twins; coverage counts them 'native' (CV4), hiding the swap. Not converted at all: expack, shingunto knife, m18 projectile, cruiseplatform, mp_flagpole, bamboo_debris, brick_chunk. The air raid's meshes stay with AIRRAID. Blocks play: no (BFBC2 buildings stand in for BF1943's)."
+scope = "Fix home: battlefield-opfor build (the conversion mapping ports BF1943's own meshes) + xenolith (translate their Xbox entries). A BFBC2 asset is kept only where byte-identical to DICE's PC copy. Proof: absent_rows.tsv 0 'replaced-by-dice-twin' / 'not-in-pc-level' (air raid excepted); renderqa of every new mesh on Dx9/10/11. Est 38 h (CL6's 40 h less the air raid)."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "port BF1943's own buildings and the 56 smaller objects; drop the BFBC2 look-alike swap; keep a BFBC2 asset only if byte-identical to DICE's PC copy" },
+]
+
+[[task]]
+id = "rx-bf43-7"
+code = "RX-BF43-7"
+title = "BF1943: 32 DICE textures missing from the WW2 level stack (hedgehogs black)"
+lane = "next"
+repos = ["bfo"]
+category = "pacific"
+tags = ["pacific", "render-audit", "textures"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 4.0 }
+needs_slot = false
+est_h = 4.0
+body = "AUD-BF43 cluster CL7, item O-missing-textures: 32 textures (Metal_Hedgehog, Oildrum, Pallet, GardenFurniture, Tire, PilePlanks, LadderMetal, harbour fences ...) are not found through bfo's package.mft stack; the metal hedgehogs draw black. Blocks play: no."
+scope = "Fix home: battlefield-opfor build (texture dependency closure for every placed DICE asset). Most of these objects are replaced by BF1943's own in RX-BF43-6; the closure is still needed for the byte-identical DICE assets that stay. Proof: bc2-render World notes 0 missing-texture on 4 levels. Est 4 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-8"
+code = "RX-BF43-8"
+title = "BF1943 depth-only programs and billboards: distant tree cards drawn as squares"
+lane = "later"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["pacific", "render-audit"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "AUD-BF43 items V-tree-cards and D-kind9-layout-depth: 107 / 117 / 122 / 81 translated entries per level have no depth-only program (MatMask bricks, mesh-particle fronds, palm / acacia fronds, billboards, decals); distant tree cards draw as squares in game (not renderable offline: no LOD switching). Blocks play: no."
+scope = "Fix home: xenolith translator (depth pass for alpha-tested entries; billboard alpha), judged per entry against what BF1943 draws (fronds and billboards write depth / cast shadows there). Proof: per-entry depth-program list; RX-TOOLS-5's LOD views; palm groves from 300 m in game and on Xenia. Est 10 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-bf43-9"
+code = "RX-BF43-9"
+title = "BF1943 minimap ocean image: the console shader has no PC entry (streaked image)"
+lane = "later"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["pacific", "render-audit"]
+raised = "2026-12-04"
+score = { d = 3, t = 2, h = 6.0 }
+needs_slot = false
+est_h = 6.0
+body = "AUD-BF43 item W-minimap: PLAY1's live log 'Wake ocean minimap shader unavailable; native image retained'; the minimap image is streaked on Wake, Guadalcanal and Iwo Jima. Blocks play: no."
+scope = "Fix home: xenolith (translate BF1943's minimap ocean shader) or the battlefield-opfor build (bake the minimap as BF1943 draws it). Proof: the deploy-screen minimap against RX-XENIA-1's capture. Est 6 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-live-1"
+code = "RX-LIVE-1"
+title = "In-game render pass: the audits' in-game-only items on BFBC1 and BF1943 (live)"
+lane = "hold"
+repos = ["bfo"]
+category = "shaders"
+tags = ["render-audit", "live"]
+raised = "2026-12-04"
+links = ["battlefield-opfor docs/eras/render-audit-2026-12-04.md"]
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+reason = "a live run: needs the user's approval and the live slot, which PLAY1 holds"
+body = "The items only a live game can verify: 11 from AUD-BC1 (emitters, real shadows, WorldRenderSettings fog / exposure, Gunrack scene, 3D minimap, water and refused patches after RX-BC1-1/2, SP terrains, skinned characters in motion, destruction + LOD, black vehicles / heads after RX-BC1-5) and 11 from AUD-BF43 (far ocean horizon band, emitters, distant tree cards, dragon-teeth LOD1, undergrowth, LCVP colour, scopes / zoom overlays, carrier moving shadow, 1p arms on Dx9, minimap image, black hedgehogs). The full list with level, place and view is in the AUD-REG tracker and the KB page. Blocks play: no."
+scope = "RenderDoc (or DXVK + RenderDoc on Vulkan where a D3D9/11 capture fails) captures at each listed place, per API, after the fixes they wait for; a verdict per item. Follow agent_rules' live-run rules. Est 6 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+
+[[task]]
+id = "rx-tools-1"
+code = "RX-TOOLS-1"
+title = "Render QA on bfo's install: bc2-render loads bfo modules, SP terrains, placements; renderqa / shaderdb / coverage fixes"
+lane = "next"
+repos = ["suite", "xenolith"]
+category = "shaders"
+tags = ["render-audit", "tooling"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Tooling gaps of AUD-BC1 (C-TOOLS) and AUD-BF43 (CL8): bc2-render has no loader for battlefield-opfor's modules layout (the audit's bc1view shows the fix: Files::bundles + missed() / fetch() + scene placements from the unpacked level partition); terrain.rs:792 hard-codes Terrains/{name}/{name} (SP terrains are Terrains/<T>/Terrain); common::placed needs unpacked editor folders (bfo has none for WW2); renderqa patches aborts on one refused input layout; renderqa cannot read WW2 weather folders and draws instanced-only parts as nothing; xenolith shaderdb-entry panics on an empty part (bundles.rs:745); coverage group() files 'Sweetwater' heads under water; coverage --meshes-of never hash-checks (BF1943's 530 'missing'); shader-inventory skips scene dbs without a shaders.dbx route (Gunrack, minimap). Blocks play: no."
+scope = "Fix home: suite bc2-render / renderqa, xenolith coverage / shader-inventory. Proof: bc2tools renderqa world on bfo modules for the 15 BFBC1 and 4 BF1943 levels (SP terrains drawn); renderqa patches logs and skips refused layouts; coverage shows 0 'missing' for hash-identical twins. Est 8 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-tools-2"
+code = "RX-TOOLS-2"
+title = "bc2-render: whole-level World path on Dx9 and Dx10"
+lane = "next"
+repos = ["suite"]
+category = "shaders"
+tags = ["render-audit", "tooling", "dx9"]
+raised = "2026-12-04"
+depends = ["rx-tools-1"]
+score = { d = 4, t = 4, h = 14.0 }
+needs_slot = true
+est_h = 14.0
+body = "bc2-render's World is Dx11 only; Dx9 is checked only per mesh (renderqa render / apicompare / patches on D3D9Ex), so the audits could not verify whole levels on Dx9 (BF1943 item Dx9-whole) or Dx10. Blocks play: no."
+scope = "Fix home: suite bc2-render (a D3D9 and a D3D10-level World back end). DXVK (zlib) is a read-only reference. Proof: rerun the audits' world scripts on dx9 / dx10 with cross-API compares per view. Est 14 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-tools-3"
+code = "RX-TOOLS-3"
+title = "bc2-render: emitter / particle renderer for offline emitter checks"
+lane = "next"
+repos = ["suite"]
+category = "shaders"
+tags = ["render-audit", "tooling"]
+raised = "2026-12-04"
+depends = ["rx-tools-1"]
+score = { d = 4, t = 4, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "No offline particle path exists, so neither audit could verify emitters (BFBC1's 12 Systems/Emitter entries, BF1943's 12 emitter programs, houseeffects fire / fog / smoke). Blocks play: no."
+scope = "Fix home: suite bc2-render (emitter data -> particles drawn with the level's own emitter programs on Dx9/10/11). Proof: an emitter preview of each translated emitter program, compared with in-game (RX-LIVE-1) and Xenia (RX-XENIA-1) captures. Est 12 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-tools-4"
+code = "RX-TOOLS-4"
+title = "bc2-render: real shadow maps (cascades) instead of the 1x1 always-lit map"
+lane = "later"
+repos = ["suite"]
+category = "shaders"
+tags = ["render-audit", "tooling"]
+raised = "2026-12-04"
+depends = ["rx-tools-1"]
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "bc2-render's shadow map is 1x1 and always lit, so shadows (and the depth-only programs RX-BF43-8 adds) cannot be checked offline. Blocks play: no."
+scope = "Fix home: suite bc2-render (the engine's shadow cascades with the levels' depth programs). Proof: World frames with shadows against in-game captures at the same views. Est 6 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-tools-5"
+code = "RX-TOOLS-5"
+title = "bc2-render: LOD and impostor switching by distance"
+lane = "later"
+repos = ["suite"]
+category = "shaders"
+tags = ["render-audit", "tooling"]
+raised = "2026-12-04"
+depends = ["rx-tools-1"]
+score = { d = 3, t = 2, h = 5.0 }
+needs_slot = true
+est_h = 5.0
+body = "bc2-render stays on LOD0, so LOD1 faults (dragon-teeth streaks), distant tree cards and impostors cannot be seen offline. Blocks play: no."
+scope = "Fix home: suite bc2-render (LOD selection by screen size / distance as the engine does, impostors). Proof: World views at 40-300 m on Wake and Iwo Jima against in-game captures. Est 5 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+]
+
+[[task]]
+id = "rx-xenia-1"
+code = "RX-XENIA-1"
+title = "BF1943 Xenia reference captures: console truth for the audit's in-game / no-reference items (the user drives)"
+lane = "next"
+repos = ["bfo"]
+category = "pacific"
+tags = ["pacific", "render-audit", "xenia"]
+raised = "2026-12-04"
+links = ["battlefield-opfor docs/eras/render-audit-2026-12-04.md"]
+score = { d = 2, t = 2, h = 3.0 }
+needs_slot = false
+est_h = 3.0
+body = "No BF1943 console reference exists for sky, ocean, emitters, tree cards, dragon-teeth LOD, undergrowth, scopes, minimap and the no-reference meshes. The user captures them in Xenia with their own BF1943 copy, from the exact shot list written by AUD-REG (tracker and KB page: 18 shots with level, place, camera and what each settles). Needs the user present. Blocks play: no."
+scope = "Output: one screenshot per shot (plus a GPU frame trace where Xenia offers one), filed by shot id beside the round's JSON; then each item's visual verdict against our renders. Est 3 h (about 1.5 h of the user's time)."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "plan a Xenia reference-capture round: the user drives with their own BF1943 copy; the shot list comes from the audit's in-game / no-reference items" },
+]
+
+[[task]]
 id = "s1"
 code = "S1"
 title = "Streamed bundle packing, process-wide BF1943 restart points, the shader coverage index"
@@ -8745,19 +9249,18 @@ source = "TK1 (2026-11-28) from _rounds/bfo-shaders/stage/sc1a.json"
 id = "sc1b-1"
 code = "SC1b-1"
 title = "SC1b-1: the BFBC1 level shaders' remaining causes A-H and the FB1.0 emitter / weather decisions"
-lane = "done"
+lane = "next"
 repos = ["xenolith", "suite"]
 category = "shaders"
 tags = ["bfbc1"]
 raised = "2026-11-28"
 started = "2026-11-28"
-done = "2026-11-29"
 owner = "sc1b-1 (xenolith, suite)"
 parent = "sc1"
+depends = ["rx-bc1-4", "rx-bc1-3"]
 score = { d = 4, t = 4, h = 6.0 }
 needs_slot = true
-agent_state = "done"
-body = "Running (_rounds/sc1b-1). Plan: case alias (A), the generalised template-layout path and fragment alias (B / C), the (stream, offset) element map (D), the Dx9 cut, sampler count and shadow contract (E-H), FB1.0 weather check and emitters (faithful BFBC1 ShaderFragment translation by default, optional VTex backup behind a build switch), the two-pass split for the harbour's 20-sampler Dx9 patches. Proof: coverage per level and API plus read-back."
+body = "Running (_rounds/sc1b-1). Plan: case alias (A), the generalised template-layout path and fragment alias (B / C), the (stream, offset) element map (D), the Dx9 cut, sampler count and shadow contract (E-H), FB1.0 weather check and emitters (faithful BFBC1 ShaderFragment translation by default, optional VTex backup behind a build switch), the two-pass split for the harbour's 20-sampler Dx9 patches. Proof: coverage per level and API plus read-back. Reopened 2026-12-04 (AUD-BC1): the two-pass split for 17+ sampler Dx9 patches was never made: Harbour's 4 twenty-sampler patches cut Test_seabed4 on Dx9, and no Dx9 database holds a second pass. The emitters' faithful default is not in effect either (RX-BC1-3). The rest of A-H stands. Closes with RX-BC1-4 and RX-BC1-3."
 source = "TK1 (2026-11-28) from _rounds/sc1b-1/results.json"
 
 [[task]]
@@ -8908,16 +9411,15 @@ source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 id = "scr4b"
 code = "SCR4b"
 title = "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out)"
-lane = "done"
+lane = "next"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["ct1"]
 raised = "2026-11-28"
-done = "2026-12-01"
 parent = "ctr1"
 depends = ["scr4a"]
 score = { d = 3, t = 3, h = 8.0 }
-body = "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate. With AUD-CV1's AUD-D5 (2026-11-28): the installed Beach_grass_01 / Fern02 meshes are not BF1943's either (installed 1 part, 60 tris / 120 verts and 56 / 56; Xbox 2 parts with ZOnly, 12 / 24 and 40 / 40; no DICE retail mesh of that name matches): the UG_STANDIN step of OPFOR's wake_install replaced the geometry too. Port BF1943's own undergrowth meshes first, then translate their own entries (8 h with AUD-D5)."
+body = "SC1-rest: BF1943 undergrowth from its own Xbox entries (O6 out). CT1 impact: donor; when: after SCR4a; 3 tracker items; groups: undergrowth-translate. With AUD-CV1's AUD-D5 (2026-11-28): the installed Beach_grass_01 / Fern02 meshes are not BF1943's either (installed 1 part, 60 tris / 120 verts and 56 / 56; Xbox 2 parts with ZOnly, 12 / 24 and 40 / 40; no DICE retail mesh of that name matches): the UG_STANDIN step of OPFOR's wake_install replaced the geometry too. Port BF1943's own undergrowth meshes first, then translate their own entries (8 h with AUD-D5). Reopened 2026-12-04 (AUD-BF43): marked done 2026-12-01, but the undergrowth Beach_grass_01 / Fern02 are still donors (mp04_grass / smalleaf) on every API ('no program could be made for its layouts'). Port BF1943's own undergrowth meshes, then translate their own entries (the user's ruling of 2026-12-04: drop the BFBC2 look-alikes). Proof: build log 0 undergrowth donors; an instanced-capable renderqa view (RX-TOOLS-1)."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
@@ -9007,32 +9509,30 @@ decisions = [
 id = "scr7a"
 code = "SCR7a"
 title = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9"
-lane = "done"
+lane = "next"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["ct1"]
 raised = "2026-11-28"
-done = "2026-12-01"
 parent = "sc1-sm3"
-depends = ["sc1b-1"]
+depends = ["sc1b-1", "rx-bc1-7"]
 score = { d = 3, t = 3, h = 4.0 }
-body = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9. CT1 impact: donor; when: after SC1; 48 tracker items; groups: sm3-interpolator-packing."
+body = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9. CT1 impact: donor; when: after SC1; 48 tracker items; groups: sm3-interpolator-packing. Reopened 2026-12-04 (AUD-BC1): the MatMask Dx9 fix is not in the installed bundles: 41 unique MatMask entries (200 level instances) are still DICE programs on Dx9. Closes with RX-BC1-7."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
 id = "scr7b"
 code = "SCR7b"
 title = "SC1-rest: interpolator packing, the 47 objects compiled + render QA"
-lane = "done"
+lane = "next"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["ct1"]
 raised = "2026-11-28"
-done = "2026-12-01"
 parent = "sc1-sm3"
-depends = ["scr7a"]
+depends = ["scr7a", "rx-bc1-7"]
 score = { d = 3, t = 3, h = 4.0 }
-body = "SC1-rest: interpolator packing, the 47 objects compiled + render QA. CT1 impact: donor; when: after SCR7a; 48 tracker items; groups: sm3-interpolator-packing."
+body = "SC1-rest: interpolator packing, the 47 objects compiled + render QA. CT1 impact: donor; when: after SCR7a; 48 tracker items; groups: sm3-interpolator-packing. Reopened 2026-12-04 (AUD-BC1): as SCR7a: the MatMask objects' installed Dx9 programs are still DICE's (41 unique donor entries). Closes with RX-BC1-7."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
 [[task]]
@@ -9071,13 +9571,13 @@ source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 id = "scr9-donors"
 code = "SCR9-DONORS"
 title = "Translate remaining BF1943/BFBC1 donor shader families (rotors, propellers, glass, particles) & DX10/DX11 parity"
-lane = "done"
+lane = "next"
 repos = ["xenolith", "bfo"]
 category = "shaders"
 tags = ["shaders"]
 raised = "2026-12-01"
-done = "2026-12-02"
-body = "Completed (xenolith de56612, ccf8ec4, c90e062 + bfo dbad782): retired BF1943_KEEP_DONOR ([], rotors/propellers/glass translate natively across Dx9/Dx10/Dx11), landed SCR9a/b/c 4-tier SM3.0 Dx9 sampler ladder, wired SCR4b BF1943 undergrowth into opfor-cli port-bf1943, and verified 15/15 BFBC1 hybrid DX11 ShaderDatabases + 63/63 x360-frostbite-shaders unit tests."
+depends = ["rx-bc1-3", "rx-bc1-4", "rx-bc1-7", "rx-bf43-2", "rx-bf43-4"]
+body = "Completed (xenolith de56612, ccf8ec4, c90e062 + bfo dbad782): retired BF1943_KEEP_DONOR ([], rotors/propellers/glass translate natively across Dx9/Dx10/Dx11), landed SCR9a/b/c 4-tier SM3.0 Dx9 sampler ladder, wired SCR4b BF1943 undergrowth into opfor-cli port-bf1943, and verified 15/15 BFBC1 hybrid DX11 ShaderDatabases + 63/63 x360-frostbite-shaders unit tests. Reopened 2026-12-04 (AUD-BC1, AUD-BF43): '15/15 verified' does not hold. BFBC1 still has 77 unique donor entries on Dx9 (MatMask 41, UgMask, 5 terrain patches, emitters 12, Lotus_01, Smallstones, Debug) and 15 on Dx10/11 (emitters 12, Lotus_01, Debug); BF1943 keeps DICE donors for its emitters, WaterOcean and weather (EngineContract) and matched meshes. The remaining work is RX-BC1-3, RX-BC1-4, RX-BC1-7, RX-BF43-2 and RX-BF43-4; this closes with them."
 source = "chat, 2026-12-01"
 
 [[task]]
@@ -10447,7 +10947,7 @@ tags = ["vr4"]
 raised = "2026-12-03"
 parent = "vr4"
 score = { d = 4, t = 4, h = 10.0 }
-body = "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits."
+body = "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits. AUD-BC1 (2026-12-04): offline renders of the same installed bundles draw terrain and lit objects, so the in-game no-terrain / black symptom is mostly runtime (ShaderStateCache / ShaderParameterBlock guards, HK-R6), except the 23 black meshes (RX-BC1-5) and the refused patches (RX-BC1-1)."
 source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
 
 [[task]]
