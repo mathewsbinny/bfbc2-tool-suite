@@ -2518,7 +2518,7 @@
 "bfo-data1"
 ],
 "id": "bfo-data2",
-"lane": "next",
+"lane": "done",
 "note": "BFO-DATA1's inventory: the only data that exists solely in project-opfor-bfbc2 is work\\navsample (12.7 GB of DLL play recordings: the 165-file spec corpus, f3_golden_navsample), work\\onslaught (17.5 GB of Onslaught builds the console stages start from), work\\backups\\napisal_ons_2026-10-29, and work\\ww2's rebuild oracle and step records (XDEP / WW2 spec evidence). Registered sets opfor-navsample, opfor-onslaught-builds, napisal-ons-backup, ww2 already name their homes: run bfbc2 data plan / apply for them (needs the user's go: OPFOR is read-only; the plan copies, then the user removes).",
 "onRoadmap": true,
 "repo": "suite · OPFOR",
@@ -2527,7 +2527,7 @@
 "repos"
 ],
 "title": "Move the data that only OPFOR has into the data root (navsample, Onslaught builds, Napisal backup, the WW2 oracle)",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "docs",

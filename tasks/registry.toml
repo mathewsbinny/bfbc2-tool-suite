@@ -1806,12 +1806,15 @@ source = "_rounds/bfo-data1/results.json (round BFO-DATA1, 2026-12-04)"
 id = "bfo-data2"
 code = "BFO-DATA2"
 title = "Move the data that only OPFOR has into the data root (navsample, Onslaught builds, Napisal backup, the WW2 oracle)"
-lane = "next"
+lane = "done"
 repos = ["suite", "OPFOR"]
 category = "repos"
 tags = ["repos"]
 raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-04"
 depends = ["bfo-data1"]
+version = "unreleased"
 body = "BFO-DATA1's inventory: the only data that exists solely in project-opfor-bfbc2 is work\\navsample (12.7 GB of DLL play recordings: the 165-file spec corpus, f3_golden_navsample), work\\onslaught (17.5 GB of Onslaught builds the console stages start from), work\\backups\\napisal_ons_2026-10-29, and work\\ww2's rebuild oracle and step records (XDEP / WW2 spec evidence). Registered sets opfor-navsample, opfor-onslaught-builds, napisal-ons-backup, ww2 already name their homes: run bfbc2 data plan / apply for them (needs the user's go: OPFOR is read-only; the plan copies, then the user removes)."
 source = "_rounds/bfo-data1/results.json inventory"
 

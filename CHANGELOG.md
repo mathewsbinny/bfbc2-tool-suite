@@ -101,6 +101,17 @@ drawn from their bundles in place, with nothing unpacked by hand.
 - A draw whose input layout the Direct3D 11 device refuses is recorded (`Rendered::refused`, renderqa's
   `refused:` notes) and the frame goes on; one refused layout used to abort the whole render.
 
+The data only Project OPFOR had (the navsample recordings, the Onslaught builds, Napisal's backup) is read from the
+data root (round BFO-DATA2).
+
+### Changed
+
+- The NavKit tools (navkit, navbuild, navair, navnaval, navvehicle, navwater_mesh, parity rows) read the in-game
+  samples from `<root>\work\navsample`, else from the registered `opfor-navsample` set's home, so a battlefield-opfor
+  root (which has no `work\navsample`) finds them; `bc2_gamefs::game::samples_dir`.
+- The Onslaught console stages read the builds from `<root>\work\onslaught`, else from the registered
+  `opfor-onslaught-builds` set's home (`bc2_install::onslaught::builds`).
+
 ## [0.39.0] - 2026-12-04
 
 ### Added
