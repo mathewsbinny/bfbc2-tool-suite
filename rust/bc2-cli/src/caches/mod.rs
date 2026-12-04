@@ -357,7 +357,7 @@ fn off(s: &Spec, hint: bool) -> String {
     if s.project.is_empty() {
         format!("off ({}=0)", s.env)
     } else if hint {
-        "no project folder (--opfor, OPFOR_ROOT)".to_owned()
+        "no project folder (--root, OPFOR_ROOT)".to_owned()
     } else {
         "no project folder".to_owned()
     }
@@ -425,7 +425,7 @@ fn report(py: &mut Py, opfor: Option<&str>, work: bool) -> PyResult<()> {
     }
     let rows2 = work_by_kind(opfor)?;
     if rows2.is_empty() {
-        return py.print("Project OPFOR's work\\: not found (--opfor, OPFOR_ROOT)");
+        return py.print("Project OPFOR's work\\: not found (--root, OPFOR_ROOT)");
     }
     let root = project_root(opfor).unwrap_or_default();
     py.print(&format!("Project OPFOR's work\\ ({}) by kind", join(&root, &["work"])))?;
@@ -458,7 +458,7 @@ fn report(py: &mut Py, opfor: Option<&str>, work: bool) -> PyResult<()> {
 const PROG: &str = "python -m bfbc2core.caches";
 const USAGE: &str = "usage: python -m bfbc2core.caches [-h] [--list | --prune | --clear |
                                   --report | --prune-targets] [--yes]
-                                  [--no-work] [--opfor DIR]
+                                  [--no-work] [--root DIR]
                                   [name ...]
 ";
 const HELP: &str = "
@@ -484,8 +484,8 @@ options:
                    delete them)
   --yes            with --prune-targets: delete the folders listed
   --no-work        with --report: leave out work\\ (its scan takes a while)
-  --opfor DIR      Project OPFOR BFBC2's folder (default: as the tools find
-                   it)
+  --root DIR       the root: battlefield-opfor, a game install or a legacy
+                   folder (default: as the tools find it)
 ";
 const GROUP: [&str; 5] = ["--list", "--prune", "--clear", "--report", "--prune-targets"];
 const FLAGS: [&str; 7] = [
@@ -509,7 +509,7 @@ const STRINGS: [&str; 10] = [
     "--prune-targets",
     "--yes",
     "--no-work",
-    "--opfor",
+    "--root",
 ];
 
 #[derive(Default)]
@@ -592,7 +592,7 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<Args>> {
                 continue;
             }
         };
-        if name == "--opfor" {
+        if name == "--root" {
             match inline {
                 Some(v) => a.opfor = Some(v.to_owned()),
                 None => match argv.get(i + 1) {
@@ -600,7 +600,7 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<Args>> {
                         a.opfor = Some(v.clone());
                         i += 1;
                     }
-                    _ => return error(py, "argument --opfor: expected one argument"),
+                    _ => return error(py, "argument --root: expected one argument"),
                 },
             }
             i += 1;
@@ -625,7 +625,7 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<Args>> {
             i += 1;
             continue;
         }
-        return Err(Fail::Python); // no option string here is not in FLAGS or --opfor
+        return Err(Fail::Python); // no option string here is not in FLAGS or --root
     }
     if !extras.is_empty() {
         return error(py, &format!("unrecognized arguments: {}", extras.join(" ")));
@@ -761,9 +761,10 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         a.names.clone()
     };
     if let Some(o) = a.opfor.as_deref().filter(|o| !o.is_empty())
-        && !isdir(&join(o, &["game"]))
+        && !bc2_gamefs::game::is_root(std::path::Path::new(o))
     {
-        let msg = format!("--opfor {o}: no game\\ folder there (not Project OPFOR BFBC2's folder)");
+        // round BFO-DATA4: battlefield-opfor, a game install or a legacy folder with game\
+        let msg = format!("--root {o}: no game there (not battlefield-opfor, a game install or a game\\ folder)");
         return Ok(system_exit(py, &msg));
     }
     match a.mode {

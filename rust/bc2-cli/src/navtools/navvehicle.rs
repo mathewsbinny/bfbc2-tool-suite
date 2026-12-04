@@ -58,13 +58,13 @@ vehicle walkability grid:
 
 Usage:
   navvehicle.py info <pathdata.hpd> ...                 vehicle-file summary (sectors, areas, nodes, settings)
-  navvehicle.py build <level> [--out <file>] [--sectors reference|all|<hex,...>] [--opfor <folder>]
+  navvehicle.py build <level> [--out <file>] [--sectors reference|all|<hex,...>] [--root <folder>]
                                                        [--seeds land|land+static|all] [--no-detail]
   navvehicle.py compare <reference.hpd> <candidate.hpd>  parity: ground, extra ground, areas, bounds, graph, islands
-  navvehicle.py parity [--levels a,b] [--opfor <folder>] [--save <name>]
+  navvehicle.py parity [--levels a,b] [--root <folder>] [--save <name>]
                                                        build + compare on every level with DICE vehicle data and samples
 
-Output goes to OPFOR's work\\navvehicle\\<level>\\pathdata.hpd (never into the game folder).
+Output goes to the root's work\\navvehicle\\<level>\\pathdata.hpd (never into the game folder).
 Integration into navkit.py (planned, see README \"Vehicle path data\"). The Rust stage takes the ready walkability
 grid (surfaces, keep, gradients) and the vehicle settings (vehicle_settings: overrides of the build's Rust defaults) -
 stage_on_grid.""""#;
@@ -114,7 +114,7 @@ fn reference_sectors(data: &[u8], xoff: i64, zoff: i64) -> Option<HashSet<(i64, 
 
 fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
     for suffix in ["_navkit.bin", "_full.bin"] {
-        let p = root.join("work").join("navsample").join(format!("{lv}{suffix}"));
+        let p = bc2_gamefs::game::work_dir(&root).join("navsample").join(format!("{lv}{suffix}"));
         if p.is_file() {
             return Some(p);
         }
@@ -123,8 +123,7 @@ fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
 }
 
 fn reference_of(root: &Path, lv: &str) -> Option<PathBuf> {
-    let p = root
-        .join("game")
+    let p = bc2_gamefs::game::game_dir(&root)
         .join("Output")
         .join("win32")
         .join("ai")
@@ -195,7 +194,7 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         return Ok(1);
     }
     let lv = args[1].to_ascii_lowercase();
-    let root_str = find_opfor(opt_arg(args, "--opfor"), "RuntimeError")?;
+    let root_str = find_opfor(opt_arg(args, "--root"), "RuntimeError")?;
     let root = Path::new(&root_str);
     let sp = samples_of(root, &lv).ok_or(Fail::Python)?;
     let ref_path = reference_of(root, &lv);
@@ -203,7 +202,7 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         let data = std::fs::read(p).map_err(|_| Fail::Python)?;
         file_offsets(&data).ok_or(Fail::Python)?
     } else {
-        let nav_json = root.join("work").join("navkit").join(&lv).join("navkit.json");
+        let nav_json = bc2_gamefs::game::work_dir(&root).join("navkit").join(&lv).join("navkit.json");
         let txt = std::fs::read_to_string(&nav_json).map_err(|_| Fail::Python)?;
         let get_i64 = |key: &str| -> Option<i64> {
             let pat = format!("\"{key}\"");
@@ -220,7 +219,7 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
         )
     };
 
-    let lv_dir = root.join("work").join("levels").join(&lv);
+    let lv_dir = bc2_gamefs::game::work_dir(&root).join("levels").join(&lv);
     let load_tris = |name: &str| {
         let p = lv_dir.join(name);
         if p.is_file() {
@@ -351,7 +350,7 @@ fn build_cmd(mut py: Option<&mut Py>, args: &[String]) -> PyResult<i32> {
     }
 
     let out_path = opt_arg(args, "--out").map_or_else(
-        || root.join("work").join("navvehicle").join(&lv).join("pathdata.hpd"),
+        || bc2_gamefs::game::work_dir(&root).join("navvehicle").join(&lv).join("pathdata.hpd"),
         PathBuf::from,
     );
     if let Some(parent) = out_path.parent() {
@@ -677,7 +676,7 @@ fn compare_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
 }
 
 fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
-    let root_str = find_opfor(opt_arg(args, "--opfor"), "RuntimeError")?;
+    let root_str = find_opfor(opt_arg(args, "--root"), "RuntimeError")?;
     let root = Path::new(&root_str);
     let legacy = args.iter().any(|a| a == "--legacy");
     let levels: Vec<String> = if let Some(list) = opt_arg(args, "--levels") {
@@ -687,7 +686,7 @@ fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
             .collect()
     } else {
         let mut out = Vec::new();
-        let ai_dir = root.join("game").join("Output").join("win32").join("ai").join("levels");
+        let ai_dir = bc2_gamefs::game::game_dir(&root).join("Output").join("win32").join("ai").join("levels");
         if let Ok(rd) = std::fs::read_dir(&ai_dir) {
             for ent in rd.flatten() {
                 let lv = ent.file_name().to_string_lossy().to_ascii_lowercase();
@@ -712,13 +711,13 @@ fn parity_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     ))?;
     let mut rows: Vec<VehMetrics> = Vec::new();
     for lv in &levels {
-        let out_path = root.join("work").join("navvehicle").join(lv).join("pathdata.hpd");
+        let out_path = bc2_gamefs::game::work_dir(&root).join("navvehicle").join(lv).join("pathdata.hpd");
         let mut bargs = vec![
             "build".to_owned(),
             lv.clone(),
             "--sectors".to_owned(),
             "reference".to_owned(),
-            "--opfor".to_owned(),
+            "--root".to_owned(),
             root_str.clone(),
             "--out".to_owned(),
             out_path.to_string_lossy().into_owned(),

@@ -214,7 +214,14 @@ pub fn prepare(
     {
         pkg = p.to_string_lossy().into_owned();
     }
-    if pyos::isfile(&pkg) {
+    // round BFO-DATA4: a module level whose one bundle is both (BFBC1's, BF1943's, Vietnam's without a bots layer)
+    // has no Package overlay: not unpacked twice
+    let dist_bundle = join2(&ldir, "level-00.fbrb")?;
+    let same = |a: &str, b: &str| match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
+        (Ok(x), Ok(y)) => x == y,
+        _ => false,
+    };
+    if pyos::isfile(&pkg) && !same(&pkg, &dist_bundle) {
         pr.unpack(py, &pkg, &join2(&l, "pkg")?, log)?;
     } else {
         pyos::makedirs(&join2(&l, "pkg")?)?;

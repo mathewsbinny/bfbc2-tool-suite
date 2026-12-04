@@ -1,4 +1,4 @@
-//! `bfbc2 sample_all [--pitch 0.2] [--levels a,b] [--smoke lv] [--budget N] [--log <file>]`:
+//! `bfbc2 sample_all [--pitch 0.2] [--levels a,b] [--smoke lv] [--budget N] [--log <file>] [--root <folder>]`:
 //! Batch sampler over `crate::navkit::sample::offline` (zero Python).
 
 use std::io::Write;
@@ -50,15 +50,15 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     if let Some(b) = get("--budget") {
         let _ = py_int(b)?;
     }
-    let root = find_opfor(None, "navkit.NavKitError")?;
-    let game = pyos::join2(&root, "game")?;
-    if !pyos::isfile(&pyos::join2(&game, "BFBC2Game.exe")?) {
-        return Err(PyErr::new(
-            "navkit.NavKitError",
-            format!("no game copy in {game} (run OPFOR's setup_game.bat first)"),
-        )
-        .into());
-    }
+    // round BFO-DATA4: --root (battlefield-opfor, a game install or a legacy folder), its game data and work folder
+    let root = find_opfor(get("--root").filter(|r| !r.is_empty()), "navkit.NavKitError")?;
+    let pr = match Project::new(Some(&root)) {
+        Ok(pr) => pr,
+        Err(crate::pyproc::Fail::Err(e)) if e.kind == "NavKitError" => {
+            return Err(PyErr::new("navkit.NavKitError", e.msg).into());
+        }
+        Err(e) => return Err(e),
+    };
     let levels: Vec<String> = match get("--levels") {
         Some(s) => s.split(',').filter(|x| !x.is_empty()).map(ToOwned::to_owned).collect(),
         None => LEVELS.iter().map(|&s| s.to_owned()).collect(),
@@ -73,8 +73,10 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             order.push(lv);
         }
     }
-    let pr = Project::new(Some(&root))?;
-    let log_path = get("--log").map_or_else(|| format!("{root}\\work\\navsample\\sample_all.log"), ToOwned::to_owned);
+    let log_path = get("--log").map_or_else(
+        || format!("{}\\navsample\\sample_all.log", pr.work),
+        ToOwned::to_owned,
+    );
     if let Some(parent) = std::path::Path::new(&log_path).parent() {
         let _ = std::fs::create_dir_all(parent);
     }

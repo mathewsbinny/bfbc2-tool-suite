@@ -1,5 +1,5 @@
 Stock multiplayer maps with an AI layer: generate a per-map configuration, author it into the level data, package it
-and check it offline (STOCK_MP_AI_PLAN.md, option c). Nothing is written outside <OPFOR>\work\stockmp\<lv>\ except
+and check it offline (STOCK_MP_AI_PLAN.md, option c). Nothing is written outside <work>\stockmp\<lv>\ except
 by `install --apply`, which is for the user to run (never run by the build).
 
   bfbc2 stockmp summary  <lv>                       the level as the tool reads it: mode, teams, flags, stages
@@ -10,7 +10,9 @@ by `install --apply`, which is for the user to run (never run by the build).
   bfbc2 stockmp all      <lv> [generate options]    generate (unless config.json exists), build, validate
   bfbc2 stockmp install  <lv> [--apply | --revert] [--game <game folder>]
                                                     copy out\game into the game with backups (default: --plan)
-  common options: --variant <name> (a second build, e.g. exp0: work\stockmp\<lv>-<name>), --work <folder>
+  common options: --variant <name> (a second build, e.g. exp0: work\stockmp\<lv>-<name>), --work <folder>,
+                  --root <folder> (battlefield-opfor, a game install or a legacy folder; <work> is its work folder:
+                  battlefield-opfor's and a game install's in the data root's prepared levels)
 
 --pathdata names a folder under the game's Output\win32\ai\levels (default: the level's own, else the DICE folder of
 the same world known for it: mp_005 -> ons_mp_005gr). The output keeps the game's own paths, so an install is a plain

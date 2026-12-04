@@ -15,9 +15,9 @@ const USAGE: &str = "\
 bfbc2 navair - build free-3D aerial obstacle floors, LZs, portals, and expanded Air CombatArea XML.
 
 Usage:
-    bfbc2 navair inspect <level> [--pitch <m>] [--pad <m>] [--opfor <root>]
-    bfbc2 navair build <level> [--pitch <m>] [--pad <m>] [--out <path>] [--opfor <root>]
-    bfbc2 navair expand-airspace <level> [--pad <m>] [--spawn-height <m>] [--speed <m/s>] [--vehicles <v1,v2,...>] [--out <path.xml>] [--opfor <root>]";
+    bfbc2 navair inspect <level> [--pitch <m>] [--pad <m>] [--root <root>]
+    bfbc2 navair build <level> [--pitch <m>] [--pad <m>] [--out <path>] [--root <root>]
+    bfbc2 navair expand-airspace <level> [--pad <m>] [--spawn-height <m>] [--speed <m/s>] [--vehicles <v1,v2,...>] [--out <path.xml>] [--root <root>]";
 
 const DEFAULT_AIR_VEHICLES: &[&str] = &[
     "Objects/Vehicles/Air/UH60/UH60",
@@ -37,7 +37,7 @@ fn opt_arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
 
 fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
     for suffix in ["_navkit.bin", "_full.bin"] {
-        let p = root.join("work").join("navsample").join(format!("{lv}{suffix}"));
+        let p = bc2_gamefs::game::work_dir(&root).join("navsample").join(format!("{lv}{suffix}"));
         if p.is_file() {
             return Some(p);
         }
@@ -46,7 +46,7 @@ fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
 }
 
 fn resolve_root(args: &[String]) -> PyResult<PathBuf> {
-    find_opfor(opt_arg(args, "--opfor"), "RuntimeError").map(PathBuf::from)
+    find_opfor(opt_arg(args, "--root"), "RuntimeError").map(PathBuf::from)
 }
 
 fn load_spawns(root_str: &str, lv: &str) -> Vec<vehicle::VehicleSpawn> {
@@ -120,7 +120,7 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let (lv, root, env) = build_env_for(args)?;
     let out_path = opt_arg(args, "--out").map_or_else(
         || {
-            root.join("work")
+            bc2_gamefs::game::work_dir(&root)
                 .join("navair")
                 .join(&lv)
                 .join(format!("{lv}.air.traversal.json"))
@@ -173,7 +173,7 @@ fn expand_airspace_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
     );
     let out_path = opt_arg(args, "--out").map_or_else(
         || {
-            root.join("work")
+            bc2_gamefs::game::work_dir(&root)
                 .join("navair")
                 .join(&lv)
                 .join(format!("{lv}_air_combat_area.xml"))

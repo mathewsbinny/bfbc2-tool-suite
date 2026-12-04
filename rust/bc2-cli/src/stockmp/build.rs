@@ -336,7 +336,8 @@ fn sector_asset(ref_path: &str, upper: &str, kind: &str, lv: &str, xz: (i64, i64
 
 /// `pipeline.loads_sp_common(paths)`.
 fn loads_sp_common(paths: &Paths) -> PyResult<bool> {
-    let mft = join(&join(&join(&paths.game, "Dist"), "win32"), "package.mft");
+    // round BFO-DATA4: the root's bundle registry (battlefield-opfor's cache\package.mft)
+    let mft = bc2_gamefs::game::package_mft(std::path::Path::new(&paths.opfor)).to_string_lossy().into_owned();
     if !isfile(&mft) {
         return Ok(false);
     }
@@ -378,7 +379,7 @@ fn template_parts(paths: &Paths, parts: &[String]) -> PyResult<Vec<(String, Stri
 /// `pipeline.donor(paths)`: DICE's `SP_004_B` level partition and its Infantry `SectorOffsets` asset.
 fn donor(paths: &Paths) -> PyResult<(String, String)> {
     for v in ["pkg", "dist"] {
-        let base = join(&join(&join(&join(&paths.opfor, "work"), "levels"), "sp_004_b"), v);
+        let base = join(&join(&join(&paths.opfor_work, "levels"), "sp_004_b"), v);
         let lvl = join(&join(&base, "levels"), "SP_004_B.dbx");
         let inf = ["levels", "sp_004_b", "Precomputed", "Infantry", "SectorOffsets.dbx"]
             .iter()

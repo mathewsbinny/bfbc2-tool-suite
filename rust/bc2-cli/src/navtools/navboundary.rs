@@ -1,4 +1,4 @@
-//! `bfbc2 navboundary <level> [<candidate.hpd>] [--out <folder>] [--region x0,z0,x1,z1] [--opfor <folder>]`: NavKit's
+//! `bfbc2 navboundary <level> [<candidate.hpd>] [--out <folder>] [--region x0,z0,x1,z1] [--root <folder>]`: NavKit's
 //! `tools\navboundary.py` (round PX1) over `bc2_navbuild::boundary::diagnose` - the cell-by-cell area boundary
 //! diagnostic against DICE's path data. cells.csv, edges.csv, portals.csv and summary.json are the Python's byte for
 //! byte (its `csv` module's rows, `round` - numpy's on the edges' coordinates -, `json.dump(indent=1)`); the maps
@@ -30,9 +30,9 @@ use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file};
 
 const SOURCE: &str = r#""""NavKit: cell-by-cell area boundary diagnostic against DICE's path data (normal pitch, single-layer columns).
 
-  navboundary.py <level> [<candidate.hpd>] [--out <folder>] [--region x0,z0,x1,z1] [--opfor <folder>]
+  navboundary.py <level> [<candidate.hpd>] [--out <folder>] [--region x0,z0,x1,z1] [--root <folder>]
 
-The candidate defaults to OPFOR's work\\navkit\\regress\\<level>.hpd (navregress.py's build). Every straight
+The candidate defaults to the root's work\\navkit\\regress\\<level>.hpd (navregress.py's build). Every straight
 neighbour edge between two cells that both datasets have is classified:
   match      a boundary in both (the two cells are in different areas in DICE's data and in NavKit's)
   missing    a DICE boundary NavKit does not have (NavKit merges the two DICE areas there)
@@ -46,7 +46,7 @@ Measures (summary.json): boundary precision / recall at 0, 1 and 2 cells' tolera
 merged / split, portal count and displacement (each portal's midpoint to the nearest portal midpoint of the other
 dataset, both ways), ground in one dataset only.
 
-Writes to --out (default OPFOR's work\\navkit\\boundary\\<level>): cells.csv, edges.csv (non-interior edges),
+Writes to --out (default the root's work\\navkit\\boundary\\<level>): cells.csv, edges.csv (non-interior edges),
 portals.csv, summary.json, and maps: overview.png (whole level) and worst_sector.png (the 100 m square with the
 most missing + extra edges), or region.png for --region.""""#;
 
@@ -303,10 +303,10 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         return Err(Fail::Python);
     }
     let lv = pos[0].to_ascii_lowercase();
-    let root = find_opfor(opt("--opfor")?, "NavKitError")?;
+    let root = find_opfor(opt("--root")?, "NavKitError")?;
     let cand_path = match pos.get(1) {
         Some(p) => (*p).clone(),
-        None => pyos::join(&root, &["work", "navkit", "regress", &format!("{lv}.hpd")])?,
+        None => pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "regress", &format!("{lv}.hpd")])?,
     };
     if !pyos::isfile(&cand_path) {
         return Err(Fail::Err(PyErr::new(
@@ -316,14 +316,13 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
     }
     let out = match opt("--out")?.filter(|s| !s.is_empty()) {
         Some(o) => o.to_owned(),
-        None => pyos::join(&root, &["work", "navkit", "boundary", &lv])?,
+        None => pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "boundary", &lv])?,
     };
     pyos::makedirs(&out)?;
     let t = std::time::Instant::now();
     let installed = pyos::join(
-        &root,
+        &bc2_navbuild::inputs::game_of(&root),
         &[
-            "game",
             "Output",
             "win32",
             "ai",

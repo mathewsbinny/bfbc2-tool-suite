@@ -11,8 +11,8 @@ pub static SPECS: &[Spec] = &[
     Spec {
         key: "caches",
         prog: "python -m bfbc2core.caches",
-        usage: "python -m bfbc2core.caches [-h] [--list | --prune | --clear | --report | --prune-targets] [--yes] [--no-work] [--opfor DIR] [name ...]",
-        opt_parts: &["[-h]", "[--list |", "--prune |", "--clear |", "--report |", "--prune-targets]", "[--yes]", "[--no-work]", "[--opfor DIR]"],
+        usage: "python -m bfbc2core.caches [-h] [--list | --prune | --clear | --report | --prune-targets] [--yes] [--no-work] [--root DIR] [name ...]",
+        opt_parts: &["[-h]", "[--list |", "--prune |", "--clear |", "--report |", "--prune-targets]", "[--yes]", "[--no-work]", "[--root DIR]"],
         pos_parts: &["[name ...]"],
         description: Some(Text::Fill(&["The", " ", "suite's", " ", "on-", "disk", " ", "caches,", " ", "the", " ", "project", " ", "caches", " ", "in", " ", "Project", " ", "OPFOR", " ", "BFBC2's", " ", "work\\", " ", "folder", " ", "and", " ", "the", " ", "logs:", " ", "list", " ", "them,", " ", "prune", " ", "them", " ", "to", " ", "their", " ", "caps,", " ", "or", " ", "clear", " ", "them."])),
         sections: &[
@@ -28,7 +28,7 @@ pub static SPECS: &[Spec] = &[
                 Item { invocation: "--prune-targets", help: Help::Chunks(&["list", " ", "the", " ", "Rust", " ", "build", " ", "folders", " ", "whose", " ", "checkout", " ", "is", " ", "gone", " ", "(--yes:", " ", "delete", " ", "them)"]), subs: &[] },
                 Item { invocation: "--yes", help: Help::Chunks(&["with", " ", "--prune-", "targets:", " ", "delete", " ", "the", " ", "folders", " ", "listed"]), subs: &[] },
                 Item { invocation: "--no-work", help: Help::Chunks(&["with", " ", "--report:", " ", "leave", " ", "out", " ", "work\\", " ", "(its", " ", "scan", " ", "takes", " ", "a", " ", "while)"]), subs: &[] },
-                Item { invocation: "--opfor DIR", help: Help::Chunks(&["Project", " ", "OPFOR", " ", "BFBC2's", " ", "folder", " ", "(default:", " ", "as", " ", "the", " ", "tools", " ", "find", " ", "it)"]), subs: &[] },
+                Item { invocation: "--root DIR", help: Help::Chunks(&["the", " ", "root:", " ", "battlefield-", "opfor,", " ", "a", " ", "game", " ", "install", " ", "or", " ", "a", " ", "legacy", " ", "folder", " ", "(default:", " ", "as", " ", "the", " ", "tools", " ", "find", " ", "it)"]), subs: &[] },
             ] },
         ],
         epilog: None,

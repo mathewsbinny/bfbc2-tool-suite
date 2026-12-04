@@ -62,7 +62,7 @@ fn usize_of(n: i64) -> PyResult<usize> {
 
 /// `navparity.save_path(root, name)` (the folder made).
 fn save_path(root: &str, name: &str) -> PyResult<String> {
-    let dir = pyos::join(root, &["work", "navkit", "parity"])?;
+    let dir = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "parity"])?;
     pyos::makedirs(&dir)?;
     pyos::join2(&dir, &format!("{}.json", name.replace(' ', "_")))
 }
@@ -649,10 +649,10 @@ fn host() -> PyResult<String> {
 
 /// `harness.py run [<name>] ...`.
 pub fn cmd_run(py: &mut Py, args: &[String]) -> PyResult<i32> {
-    let root = crate::navshared::find_opfor(opt(args, "--opfor")?, "NavKitError")?;
+    let root = crate::navshared::find_opfor(opt(args, "--root")?, "NavKitError")?;
     let folder = match opt(args, "--runs")?.filter(|g| !g.is_empty()) {
         Some(g) => g.to_owned(),
-        None => pyos::join(&root, &["work", "harness", "runs"])?,
+        None => pyos::join(&bc2_navbuild::inputs::work_of(&root), &["harness", "runs"])?,
     };
     pyos::makedirs(&folder)?;
     let pos = positional(args);
@@ -756,7 +756,7 @@ pub fn cmd_run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         ("suite".to_owned(), suite_version(&suite)),
         ("options".to_owned(), options),
     ];
-    let cache = pyos::join(&root, &["work", "harness", "cache"])?;
+    let cache = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["harness", "cache"])?;
     pyos::makedirs(&cache)?;
     let start = Instant::now();
     py.print(&format!(

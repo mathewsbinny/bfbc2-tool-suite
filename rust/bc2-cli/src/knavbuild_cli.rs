@@ -1,4 +1,4 @@
-//! `bfbc2 knavbuild <level> [--out <path>] [--opfor <dir>] [--no-linker] [--strict-seams] [--compare]`:
+//! `bfbc2 knavbuild <level> [--out <path>] [--root <dir>] [--no-linker] [--strict-seams] [--compare]`:
 //! CLI entry point for `k-navbuild` (a Rust navmesh builder producing BFBC2 `.hpd` path data).
 
 use std::path::PathBuf;
@@ -14,7 +14,7 @@ use crate::navtools::pycommon::find_opfor;
 use crate::pystdio;
 
 const USAGE: &str = "\
-Usage: bfbc2 knavbuild <level> [--out <path>] [--opfor <dir>] [--no-linker] [--strict-seams] [--compare]
+Usage: bfbc2 knavbuild <level> [--out <path>] [--root <dir>] [--no-linker] [--strict-seams] [--compare]
 
 Builds <level> with k-navbuild (the Rust navmesh builder),
 writes work\\navkit\\knavbuild\\<level>.hpd (or --out), runs hpdcheck, and with --compare prints
@@ -82,10 +82,10 @@ pub fn main(args: &[String]) -> ExitCode {
                 };
                 out_arg = Some(v.clone());
             }
-            "--opfor" => {
+            "--root" => {
                 i += 1;
                 let Some(v) = args.get(i) else {
-                    pystdio::emit("", "knavbuild: --opfor requires a directory\n");
+                    pystdio::emit("", "knavbuild: --root requires a directory\n");
                     return ExitCode::from(2);
                 };
                 opfor_arg = Some(v.clone());

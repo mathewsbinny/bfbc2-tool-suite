@@ -20,8 +20,8 @@ const USAGE: &str = "\
 bfbc2 navnaval - build Kynapse water navigation meshes and beach-landing links for boats/landing craft.
 
 Usage:
-    bfbc2 navnaval inspect <level> [--class rhib|jetski|landingcraft] [--draft <m>] [--clearance <m>] [--mast <m>] [--opfor <root>]
-    bfbc2 navnaval build <level> [--class rhib|jetski|landingcraft] [--draft <m>] [--clearance <m>] [--mast <m>] [--out <path>] [--opfor <root>]";
+    bfbc2 navnaval inspect <level> [--class rhib|jetski|landingcraft] [--draft <m>] [--clearance <m>] [--mast <m>] [--root <root>]
+    bfbc2 navnaval build <level> [--class rhib|jetski|landingcraft] [--draft <m>] [--clearance <m>] [--mast <m>] [--out <path>] [--root <root>]";
 
 struct PyLog<'a>(Option<&'a mut Py>);
 
@@ -46,7 +46,7 @@ fn opt_arg<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
 
 fn samples_of(root: &Path, lv: &str) -> Option<PathBuf> {
     for suffix in ["_navkit.bin", "_full.bin"] {
-        let p = root.join("work").join("navsample").join(format!("{lv}{suffix}"));
+        let p = bc2_gamefs::game::work_dir(&root).join("navsample").join(format!("{lv}{suffix}"));
         if p.is_file() {
             return Some(p);
         }
@@ -71,7 +71,7 @@ fn parse_profile(args: &[String]) -> NavalProfile {
 }
 
 fn resolve_root(args: &[String]) -> PyResult<PathBuf> {
-    find_opfor(opt_arg(args, "--opfor"), "RuntimeError").map(PathBuf::from)
+    find_opfor(opt_arg(args, "--root"), "RuntimeError").map(PathBuf::from)
 }
 
 fn load_spawns(root_str: &str, lv: &str) -> Vec<vehicle::VehicleSpawn> {
@@ -148,7 +148,7 @@ fn build_cmd(py: &mut Py, args: &[String]) -> PyResult<i32> {
 
     let (xoff, zoff) = ((s8.min_x / 100.0).floor() as i64, (s8.min_z / 100.0).floor() as i64);
     let out_path = opt_arg(args, "--out").map_or_else(
-        || root.join("work").join("navnaval").join(&lv).join("pathdata.hpd"),
+        || bc2_gamefs::game::work_dir(&root).join("navnaval").join(&lv).join("pathdata.hpd"),
         PathBuf::from,
     );
     if let Some(parent) = out_path.parent() {

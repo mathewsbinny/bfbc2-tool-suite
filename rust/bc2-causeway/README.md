@@ -5,12 +5,12 @@ The Battlefield: Bad Company 2 level adapter for causeway (round CW4; causeway's
 `causeway-build`.
 
 ```text
-bc2tools causeway scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--opfor <folder>]
+bc2tools causeway scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--root <folder>]
 bc2tools causeway bake <level> [--out <file.cwnav>] [--threads <n>] ...
 bc2tools causeway batch [--levels a,b] [--out-dir <folder>] [--bake] [--report <file.json>] [--expect <baseline.json>] ...
 ```
 
-`--opfor` is the root the level was prepared from (default `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside
+`--root` (old name `--opfor`) is the root the level was prepared from (default `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside
 the current folder); the level must be prepared (`bfbc2 prepare_level <lv>`: battlefield-opfor's levels go to
 `<data root>\work\prepared-levels\bfo\levels\<lv>`, a legacy root's to its `work\levels\<lv>`; round BFO-DATA1). Nothing
 is written to it. `--extent core` (the default) is round CW0's

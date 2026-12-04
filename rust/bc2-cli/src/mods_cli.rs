@@ -19,7 +19,7 @@
 //!
 //! `<mod>`: `ww2`, `pacific-menus`, `vietnam`, `onslaught` (every level's) or `onslaught:<level>`, `mapedit`,
 //! `navkit:<level>` / `stockmp:<level>` (or `navkit` / `stockmp`: every level's), `base`. The game copy is
-//! `--game`, else Project OPFOR's `game\` (`OPFOR_ROOT`, or `project-opfor-bfbc2` beside the suite).
+//! `--game`, else a legacy Project OPFOR root's `game\` (`OPFOR_ROOT`; never battlefield-opfor's `engine\`).
 //!
 //! Exit codes: 0 done; 1 refused or failed (the reason on stderr, nothing written unless it says so); 2 usage, or a
 //! confirmation is needed (run again with `--yes`); 3 another operation holds the lock.
@@ -49,16 +49,14 @@ fn usage() -> ExitCode {
     ExitCode::from(2)
 }
 
-/// Project OPFOR's folder: `OPFOR_ROOT`, else `project-opfor-bfbc2` beside the suite.
+/// A legacy Project OPFOR folder (its `game\` copy is what this manager installs into) as the tools find their root
+/// ([`bc2_gamefs::game::find_opfor`]: `BFO_ROOT`, `OPFOR_ROOT`, battlefield-opfor above the suite). Round BFO-DATA4:
+/// `project-opfor-bfbc2` beside the suite is no longer looked for, and battlefield-opfor is not one: its `engine\` is
+/// never written (its mods are modules, installed by its own Setup) - give `--game` for any other game copy.
 fn opfor_root() -> Option<PathBuf> {
-    if let Ok(v) = std::env::var("OPFOR_ROOT")
-        && !v.is_empty()
-    {
-        return Some(PathBuf::from(v));
-    }
     let suite = bc2_pyrt::py::suite_root();
-    let c = suite.parent()?.join("project-opfor-bfbc2");
-    c.join("game").is_dir().then_some(c)
+    let root = bc2_gamefs::game::find_opfor(None, true, bc2_gamefs::game::Beside::Above(&[suite.as_path()])).ok()?;
+    (!bc2_gamefs::game::is_bfo_layout(&root) && root.join("game").is_dir()).then_some(root)
 }
 
 fn fail(e: &ModError) -> ExitCode {
@@ -149,7 +147,8 @@ pub fn main(args: &[String]) -> ExitCode {
     let opfor = opfor_root();
     let Some(game) = game.or_else(|| opfor.as_ref().map(|o| o.join("game"))) else {
         eprintln!(
-            "mods: no game copy: give --game <folder>, set OPFOR_ROOT, or put the suite beside project-opfor-bfbc2"
+            "mods: no game copy: give --game <folder>, or set OPFOR_ROOT to a Project OPFOR folder \
+             (battlefield-opfor's engine\\ is never written: its mods are modules)"
         );
         return ExitCode::from(2);
     };

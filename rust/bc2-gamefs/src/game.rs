@@ -129,8 +129,8 @@ pub fn opfor_candidates(given: Option<&str>, env: bool, beside: Beside<'_>) -> V
 /// battlefield-opfor (or a game folder) was not found: the folders tried, in order.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[error(
-    "battlefield-opfor not found - pass --opfor <folder> or set BFO_ROOT (looked for engine\\ + modules\\, a game\\ \
-     folder or a game install in: {})",
+    "battlefield-opfor not found - pass --root <folder> (--opfor in the older tools) or set BFO_ROOT (looked for \
+     engine\\ + modules\\, a game\\ folder or a game install in: {})",
     .looked.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join(", ")
 )]
 pub struct OpforNotFound {
@@ -323,6 +323,76 @@ pub fn bfo_module_dirs(opfor: &Path) -> Vec<PathBuf> {
         .collect();
     dirs.sort();
     dirs
+}
+
+/// Round BFO-DATA4: every level of a battlefield-opfor root by its lower-case name, sorted, and the folder holding its
+/// level bundle (`level-00.fbrb`) - the folder NavKit and the nav tools read as the level's Dist folder:
+///
+/// 1. a module's Dist layer (`modules\<m>\dist\levels\<lv>`: the base half of a level built as a base + patch pair,
+///    Onslaught's), as [`resolve_bundle_ref`] serves `game:` references;
+/// 2. `engine\Dist\win32\levels\<lv>` (the game's own levels);
+/// 3. `engine\Package\levels\<lv>` (the levels the game has only in its Package layer: the extra modes);
+/// 4. a module's `levels\<lv>` (Vietnam, BFBC1, BF1943, Onslaught's patch half), except `stockmp`'s, which only
+///    overlays a level that is elsewhere.
+///
+/// The first holding a level wins. `*_common` and `opfor_*` folders are not levels. These are the folders
+/// battlefield-opfor used to link into its NavKit roots (`work\navkit_mp`, `work\navkit_bf1943`) before this round.
+#[must_use]
+pub fn bfo_level_dirs(root: &Path) -> Vec<(String, PathBuf)> {
+    let modules = bfo_module_dirs(root);
+    let mut bases: Vec<PathBuf> = modules.iter().map(|m| m.join("dist").join("levels")).collect();
+    let engine = root.join("engine");
+    bases.push(engine.join("Dist").join("win32").join("levels"));
+    bases.push(engine.join("Package").join("levels"));
+    bases.extend(
+        modules
+            .iter()
+            .filter(|m| m.file_name().is_none_or(|n| !n.eq_ignore_ascii_case("stockmp")))
+            .map(|m| m.join("levels")),
+    );
+    let mut out: std::collections::BTreeMap<String, PathBuf> = std::collections::BTreeMap::new();
+    for base in bases {
+        let Ok(rd) = std::fs::read_dir(&base) else {
+            continue;
+        };
+        let mut dirs: Vec<PathBuf> = rd.flatten().map(|e| e.path()).collect();
+        dirs.sort();
+        for d in dirs {
+            let low = d
+                .file_name()
+                .map_or_else(String::new, |n| n.to_string_lossy().to_lowercase());
+            if low.is_empty()
+                || low.ends_with("_common")
+                || low.starts_with("opfor_")
+                || !d.join("level-00.fbrb").is_file()
+            {
+                continue;
+            }
+            out.entry(low).or_insert(d);
+        }
+    }
+    out.into_iter().collect()
+}
+
+/// Round BFO-DATA4: the folder of a level's bundle in a root - [`bfo_level_dirs`]' on battlefield-opfor, else
+/// `<game_dir>\Dist\win32\levels\<lv>` (any case of the folder's name).
+#[must_use]
+pub fn level_bundle_dir(root: &Path, lv: &str) -> Option<PathBuf> {
+    let lv = lv.to_lowercase();
+    if is_bfo_layout(root) {
+        return bfo_level_dirs(root).into_iter().find(|(k, _)| *k == lv).map(|(_, p)| p);
+    }
+    let base = game_dir(root).join("Dist").join("win32").join("levels");
+    let mut dirs: Vec<PathBuf> = std::fs::read_dir(&base)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .collect();
+    dirs.sort();
+    dirs.into_iter()
+        .rfind(|d| d.file_name().is_some_and(|n| n.to_string_lossy().to_lowercase() == lv))
+        .filter(|d| d.join("level-00.fbrb").is_file())
 }
 
 /// Resolves a `package.mft` bundle reference (`game:<rest>` or `package:<rest>`) against

@@ -78,9 +78,11 @@ pub fn main(args: &[String]) -> ExitCode {
         let up = std::path::Path::new(&game)
             .parent()
             .map_or_else(String::new, |p| p.to_string_lossy().into_owned());
-        let opfor_layout = std::path::Path::new(&game)
-            .file_name()
-            .is_some_and(|n| n.eq_ignore_ascii_case("game"));
+        // round BFO-DATA4: battlefield-opfor's engine\ too (its map export's stages in <bfo>\work, as the editor's)
+        let opfor_layout = std::path::Path::new(&game).file_name().is_some_and(|n| {
+            n.eq_ignore_ascii_case("game")
+                || (n.eq_ignore_ascii_case("engine") && bc2_gamefs::game::is_bfo_layout(std::path::Path::new(&up)))
+        });
         default_work(&up, opfor_layout)
     });
     let Some((cmd, names)) = rest.split_first() else {

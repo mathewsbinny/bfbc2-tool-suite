@@ -459,7 +459,6 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     for k in [
         "--box",
         "--y",
-        "--opfor",
         "--root",
         "--reference",
         "--candidate",
@@ -519,13 +518,16 @@ pub fn navkit(py: &mut Py, argv: &[String]) -> PyResult<i32> {
 Options: --box minX,minZ,maxX,maxZ and --y bottom,top (prepare / sample: override the sampling box),
          --pitch 0.8 / 0.2 (sample: that pass only; 0.2 = a detailed-zone run over the level's detailed sectors;
          writes <level>_navkit_p02.bin / _hi_p02.bin, the level's settings and its 0.8 m samples untouched),
-         --opfor <Project OPFOR BFBC2 folder> (default: OPFOR_ROOT, else \"project-opfor-bfbc2\" next to the suite),
+         --root <folder> (battlefield-opfor, a game install, or a legacy folder with game\\ and work\\; default:
+                BFO_ROOT, OPFOR_ROOT, else battlefield-opfor beside or above the suite),
          --no-detail (build / apply / all: no D lines or F cells - the build setting detail_features off).
 
-NavKit works on Project OPFOR BFBC2's game copy and uses its in-game sampler. FbrbTool's and DbxEdit's commands run
-in process (bfbc2core.fbrbtool / dbxedit: the suite's Rust core, which NavKit needs).
+NavKit works on the root's game data (battlefield-opfor's engine\\ and modules\\, a game install, or a legacy game\\)
+and uses its in-game sampler. FbrbTool's and DbxEdit's commands run in process (the suite's Rust core).
+python navkit.py where prints the root's folders as JSON ({"root", "game", "work"}): its prepared levels and NavKit's
+outputs are in work (battlefield-opfor's and a game install's in the data root's prepared levels).
 
-Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), work\\navkit\\<level>\\
+Files (in the root's work folder): work\\levels\\<level>\\ (unpacked level, objects), work\\navkit\\<level>\\
 (settings, pathdata.hpd, check report), work\\navsample\\<level>_navkit*.bin (samples, written by OPFOR's
 [dev] navsample). See QUICKSTART.md.""""#,
         ))?;
@@ -549,11 +551,18 @@ Files (in the OPFOR folder): work\\levels\\<level>\\ (unpacked level, objects), 
     let bx = opt("--box").map(floats_arg).transpose()?;
     let y = opt("--y").map(floats_arg).transpose()?;
     let r = (|| -> PyResult<i32> {
-        let given = opt("--opfor").filter(|v| !v.is_empty()).or(opt("--root"));
+        let given = opt("--root").filter(|v| !v.is_empty());
         let pr = Project::new(given)?;
         let cmd = args[0].as_str();
         if cmd == "levels" {
             levels(py, &pr)?;
+            return Ok(0);
+        }
+        if cmd == "where" {
+            // round BFO-DATA4: where a root's prepared levels and NavKit's outputs are (battlefield-opfor reads its
+            // built path data from there)
+            let v = serde_json::json!({ "root": pr.root, "game": pr.game, "work": pr.work });
+            py.print(&v.to_string())?;
             return Ok(0);
         }
         if args.len() < 2 {
@@ -796,7 +805,7 @@ fn write_index(work: &Path, root: &Path, done: &[Done]) -> std::io::Result<()> {
     std::fs::write(&path, text + "\n")
 }
 
-/// Round BFO-DATA1: `prepare_level --all [--era <era>]... [--opfor <root>]`: every level of the root, or of the eras
+/// Round BFO-DATA1: `prepare_level --all [--era <era>]... [--root <root>]`: every level of the root, or of the eras
 /// named - the game's Dist levels through NavKit's prepare and the terrain unpack, the Package / module levels
 /// (Vietnam, BFBC1, BF1943, Onslaught, the extra modes) as the editor prepares them - into the root's work folder
 /// (the data root's prepared levels for battlefield-opfor and a game install), with an index. A level that fails is
@@ -869,12 +878,12 @@ fn prepare_many(py: &mut Py, opfor: Option<&str>, eras: &[String]) -> PyResult<i
     Ok(i32::from(failed > 0))
 }
 
-/// `prepare_level.py <level> [--opfor <folder>] [--terrain-only]`; round BFO-DATA1: also `--all` / `--era <era>`
+/// `prepare_level.py <level> [--root <folder>] [--terrain-only]`; round BFO-DATA1: also `--all` / `--era <era>`
 /// ([`prepare_many`]), and a Package / module level by name ([`prepare_package`]).
 pub fn prepare_level(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let mut args: Vec<String> = argv.to_vec();
     let mut opfor: Option<String> = None;
-    if let Some(i) = args.iter().position(|a| a == "--opfor") {
+    if let Some(i) = args.iter().position(|a| a == "--root") {
         opfor = args.get(i + 1).cloned();
         let end = (i + 2).min(args.len());
         args.drain(i..end);
@@ -903,7 +912,7 @@ pub fn prepare_level(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         emit(
             py,
             "error",
-            "Which level? (prepare_level.py <level> [--opfor <folder>] [--terrain-only])",
+            "Which level? (prepare_level.py <level> [--root <folder>] [--terrain-only])",
         )?;
         return Ok(1);
     }

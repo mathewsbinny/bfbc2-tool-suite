@@ -1,7 +1,7 @@
 //! `bfbc2 navparity run <name> <level>=<candidate.hpd> ... | --pattern "<path with {lv}>" [--levels ...]` and
 //! `bfbc2 navparity show <name> [<other>]`: NavKit's `tools\navparity.py` - each level's candidate path data measured
 //! against DICE's (round OR16: `bc2_navbuild::navparity::level_row`, every measure in Rust), the run saved in
-//! `<OPFOR>\work\navkit\parity\<name>.json`, and the table of saved runs. Handed to the Python: a level the core
+//! `<the root's work folder>\navkit\parity\<name>.json`, and the table of saved runs. Handed to the Python: a level the core
 //! refuses (no DICE file, a converted partition or terrain that does not read, a mesh or value the Python would raise
 //! on), and a saved run whose values Python's formatting would treat in its own way (a missing or non-numeric
 //! measure, a file that is not plain JSON).
@@ -27,7 +27,7 @@ use bc2_navbuild::pyjson::Value as NValue;
 
 const SOURCE: &str = r#""""NavKit: DICE-parity report over many levels, saved per named run so runs can be compared.
 
-  navparity.py run <name> <level>=<candidate.hpd> ... [--opfor <folder>]
+  navparity.py run <name> <level>=<candidate.hpd> ... [--root <folder>]
   navparity.py run <name> --pattern \"<path with {lv}>\" [--levels sp_01,sp_02,...]
   navparity.py show <name> [<other name>]        a table; with two names, the second against the first
 
@@ -54,7 +54,7 @@ Each level is compared with its original (DICE) path data in OPFOR's game copy, 
   D and F        D lines and F cells (navdf.py): precision / recall of D sides and F cells, all and per pitch
                  (columns df_*)
 
-Runs are saved in OPFOR's work\\navkit\\parity\\<name>.json.""""#;
+Runs are saved in the root's work\\navkit\\parity\\<name>.json.""""#;
 
 pub use crate::navshared::parityrow::LEVELS;
 
@@ -108,7 +108,7 @@ const TOTALS: [&str; 19] = [
 
 /// `navparity.save_path(root, name)` (its folder made).
 pub fn save_path(root: &str, name: &str) -> PyResult<String> {
-    let d = pyos::join(root, &["work", "navkit", "parity"])?;
+    let d = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["navkit", "parity"])?;
     pyos::makedirs(&d)?;
     pyos::join2(&d, &format!("{}.json", name.replace(' ', "_")))
 }
@@ -362,7 +362,7 @@ fn table(py: &mut Py, run: &Value, other: Option<&Value>) -> PyResult<()> {
 pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let mut args: Vec<String> = argv.to_vec();
     let mut opfor = None;
-    if let Some(i) = args.iter().position(|a| a == "--opfor") {
+    if let Some(i) = args.iter().position(|a| a == "--root") {
         opfor = Some(
             args.get(i + 1)
                 .cloned()

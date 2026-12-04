@@ -15,17 +15,18 @@ use crate::pyfmt::docstring;
 use crate::pyproc::{Py, PyResult, Tool};
 
 const SOURCE: &str = r#""""bf1943import.py - bring Battlefield 1943 (Xbox 360) resources into Bad Company 2's PC formats, from the user's own
-copy (nothing is shipped: the outputs stay in Project OPFOR BFBC2's work folder).
+copy (nothing is shipped: the outputs stay in the root's work folder; --root: battlefield-opfor, a game install or
+a legacy folder).
 
   python bf1943import.py list [<filter>...] [--source <folder>]
                                         the BF1943 resources whose names contain every filter (any case): type,
                                         size, bundle, and what import would do with it
-  python bf1943import.py import <filter>... [--source <folder>] [--opfor <folder>] [--out <folder>]
+  python bf1943import.py import <filter>... [--source <folder>] [--root <folder>] [--out <folder>]
                                         converts every matching resource into <out>\\<resource name> and writes
                                         <out>\\import.json (one record per resource: source bundle and SHA-256,
                                         type, what was done, output SHA-256, notes); default <out>:
-                                        <OPFOR>\\work\\bf1943\\import
-  python bf1943import.py check [--source <folder>] [--opfor <folder>]
+                                        <work>\\bf1943\\import
+  python bf1943import.py check [--source <folder>] [--root <folder>]
                                         converts every animation and skeleton of the source in memory and checks
                                         each output (reads as a PC file; the same object tree as the source; the
                                         bone table renumbered onto BFBC2's soldier); exit code 1 on a failure
@@ -264,7 +265,7 @@ fn run_import(py: &mut Py, source: &Source, filters: &[String], out_dir: &Path, 
         )));
     }
     if let Ok(root) = gameindex::find_opfor(opfor) {
-        let game = Path::new(&root).join("game");
+        let game = bc2_gamefs::game::game_dir(Path::new(&root));
         if is_inside(out_dir, &game) {
             return Err(import_error(format!(
                 "{}: the output folder may not lie inside {}",
@@ -384,12 +385,12 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
             let out_dir = if let Some(d) = opt("--out") {
                 PathBuf::from(d)
             } else {
-                let root = gameindex::find_opfor(opt("--opfor"))?;
-                Path::new(&root).join("work").join("bf1943").join("import")
+                let root = gameindex::find_opfor(opt("--root"))?;
+                bc2_gamefs::game::work_dir(Path::new(&root)).join("bf1943").join("import")
             };
-            run_import(py, &source, &filters, &out_dir, opt("--opfor"))
+            run_import(py, &source, &filters, &out_dir, opt("--root"))
         }
-        "check" => run_check(py, &source, opt("--opfor")),
+        "check" => run_check(py, &source, opt("--root")),
         _ => unreachable!(),
     }
 }

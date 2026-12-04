@@ -67,6 +67,8 @@ fn find_opfor() -> PyResult<String> {
 struct Paths {
     lv: String,
     opfor: String,
+    /// Round BFO-DATA4: the root's work folder ([`bc2_gamefs::game::work_dir`]: its prepared levels, NavKit's).
+    opfor_work: String,
     game: String,
     work: String,
     variant: Option<String>,
@@ -86,7 +88,7 @@ impl Paths {
 
     /// `paths.common`: NavKit's shared unpacks.
     fn common(&self) -> String {
-        join(&join(&join(&self.opfor, "work"), "navkit"), "common")
+        join(&join(&self.opfor_work, "navkit"), "common")
     }
 
     /// `paths.config()`.
@@ -136,6 +138,15 @@ impl Paths {
                 out.push((v, s));
             }
         }
+        // round BFO-DATA4: a battlefield-opfor module's level (Vietnam's, BFBC1's) as its Package layer
+        let root = std::path::Path::new(&self.opfor);
+        if out.is_empty()
+            && bc2_gamefs::game::is_bfo_layout(root)
+            && let Some(d) = bc2_gamefs::game::level_bundle_dir(root, &self.lv)
+            && let Some(s) = level::stock_file(&d.join("level-00.fbrb").to_string_lossy())?
+        {
+            out.push(("pkg", s));
+        }
         Ok(out)
     }
 }
@@ -154,13 +165,13 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         return Err(Fail::Python);
     }
     let lv = lv.to_lowercase();
-    let opfor = match opt(args, "--opfor") {
+    let opfor = match opt(args, "--root") {
         Some(o) => o.to_owned(),
         None => find_opfor()?,
     };
     let work = match opt(args, "--work") {
         Some(w) if !w.is_empty() => w.to_owned(),
-        _ => join(&join(&opfor, "work"), "stockmp"),
+        _ => join(&bc2_navbuild::inputs::work_of(&opfor), "stockmp"),
     };
     let variant = opt(args, "--variant").filter(|v| !v.is_empty()).map(str::to_owned);
     let root = join(
@@ -168,7 +179,8 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
         &format!("{lv}{}", variant.as_ref().map_or(String::new(), |v| format!("-{v}"))),
     );
     let paths = Paths {
-        game: join(&opfor, "game"),
+        game: bc2_navbuild::inputs::game_of(&opfor),
+        opfor_work: bc2_navbuild::inputs::work_of(&opfor),
         opfor,
         work,
         lv,

@@ -372,6 +372,50 @@ fn py_tool(name: &str) -> Option<&'static pyproc::Tool> {
     groups.iter().flat_map(|g| g.iter()).find(|t| t.name == name)
 }
 
+/// Round BFO-DATA4: the tools that name their root (battlefield-opfor, a game install, or a legacy `game\` + `work\`
+/// folder) with `--root`; `--opfor`, the old name, is still taken (not in their usage).
+const ROOT_TOOLS: &[&str] = &[
+    "navkit",
+    "prepare_level",
+    "levelobjects",
+    "ladders",
+    "ordercheck",
+    "navcompare",
+    "detailed",
+    "navparity",
+    "navregress",
+    "navboundary",
+    "navsample_offline",
+    "navvehicle",
+    "navnaval",
+    "navair",
+    "navwater",
+    "navwater_mesh",
+    "sample_all",
+    "harness",
+    "stockmp",
+    "bf1943import",
+    "caches",
+    "knavbuild",
+    "terrain",
+    "causeway",
+];
+
+/// Round BFO-DATA4: `--opfor <dir>` / `--opfor=<dir>` read as `--root` for [`ROOT_TOOLS`] (the hidden alias); every
+/// other tool's arguments as given.
+fn root_alias(tool: &str, args: &[String]) -> Vec<String> {
+    if !ROOT_TOOLS.contains(&tool) {
+        return args.to_vec();
+    }
+    args.iter()
+        .map(|a| match a.strip_prefix("--opfor") {
+            Some("") => "--root".to_owned(),
+            Some(v) if v.starts_with('=') => format!("--root{v}"),
+            _ => a.clone(),
+        })
+        .collect()
+}
+
 fn exit(code: i32) -> ExitCode {
     // the tools' codes are 0..=3; anything else is clamped as a process exit code would truncate it
     ExitCode::from(u8::try_from(code & 0xFF).unwrap_or(1))
@@ -389,6 +433,8 @@ fn main() -> ExitCode {
         pystdio::emit("", USAGE);
         return exit(2);
     };
+    let rest_owned = root_alias(first, rest);
+    let rest = rest_owned.as_slice();
     if first == "--source-hash" && rest.is_empty() {
         pystdio::emit(&format!("{SOURCE_HASH}\n"), "");
         return exit(0);

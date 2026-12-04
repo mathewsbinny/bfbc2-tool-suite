@@ -29,7 +29,7 @@ between runs (DESIGN.md section 4.5, milestone M5; this folder's README).
 
   harness.py run [<name>] [--levels sp_004_b,sp_009] [--files dice,navkit,installed] [--navkit auto|regress|build|<path {lv}>]
                  [--tests structure,reachability,battery,orders,offsets,parity,level] [--pairs 200] [--level-pairs 100]
-                 [--seed 1] [--reference <run>] [--scale 1] [--opfor <folder>] [--runs <folder>]
+                 [--seed 1] [--reference <run>] [--scale 1] [--root <folder>] [--runs <folder>]
   harness.py show <run> [--details 3]          a saved run as text (a name in the runs folder, or a .json path)
   harness.py compare <base> <new> [--scale 1]  what got worse or better; exit code 1 on a regression
   harness.py list                              the saved runs
@@ -53,7 +53,7 @@ and per level the AI-readiness checks from files (HasAI, AI spawners, templates 
 kits, AreaOrders, the SectorOffsets asset, installed path data); the in-game checks stay on hold.
 Default levels: every level with DICE path data (NavKit's 13 campaign levels and ONS_MP_002 / 004) - over an hour on
 the first run (DICE-parity of NavKit's builds, about 1-15 minutes per level, is cached); --levels for a subset.
-Saved as <OPFOR>\\work\\harness\\runs\\<name>.json (default name \"last\"); with --reference, compared with that run.
+Saved as <the root's work folder>\\harness\\runs\\<name>.json (default name \"last\"); with --reference, compared with that run.
 Exit code: 0 nothing failed (and no regression), 1 a test failed, something got worse, or a run was not
 found (run --reference with an unknown run: 2).""""#;
 
@@ -95,14 +95,14 @@ pub(super) fn positional(args: &[String]) -> Vec<&str> {
     out
 }
 
-/// `runs_folder(args)`: --runs, else <OPFOR>\work\harness\runs (made), else the working folder.
+/// `runs_folder(args)`: --runs, else <the root's work folder>\harness\runs (made), else the working folder.
 fn runs_folder(args: &[String]) -> PyResult<String> {
     if let Some(g) = opt(args, "--runs")?.filter(|g| !g.is_empty()) {
         return Ok(g.to_owned());
     }
     let found = (|| -> PyResult<String> {
-        let root = find_opfor(opt(args, "--opfor")?, "NavKitError")?;
-        let d = pyos::join(&root, &["work", "harness", "runs"])?;
+        let root = find_opfor(opt(args, "--root")?, "NavKitError")?;
+        let d = pyos::join(&bc2_navbuild::inputs::work_of(&root), &["harness", "runs"])?;
         pyos::makedirs(&d)?;
         Ok(d)
     })();
@@ -381,7 +381,7 @@ fn cmd_import_log(py: &mut Py, args: &[String]) -> PyResult<i32> {
     let log_path = match opt(args, "--log")?.filter(|l| !l.is_empty()) {
         Some(l) => l.to_owned(),
         None => pyos::join(
-            &find_opfor(opt(args, "--opfor")?, "NavKitError")?,
+            &find_opfor(opt(args, "--root")?, "NavKitError")?,
             &["game", "logs", "opfor.log"],
         )?,
     };
