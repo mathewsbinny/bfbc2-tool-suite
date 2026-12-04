@@ -167,23 +167,23 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:128-156"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_build.py::test_rebuild_step_order"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_rebuild_step_order"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_build.py::test_every_install_root_has_a_producer"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_every_install_root_has_a_producer"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_build.py::test_from_selects_exactly"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_from_selects_exactly"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_failed_fidelity_gate_stops_rebuild_before_hashes_and_qa"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_failed_fidelity_gate_stops_rebuild_before_hashes_and_qa"
     }
    ],
    "file": "spec/transforms/ww2.md",
@@ -196,7 +196,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:256-275"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:256-275"
     },
     {
      "kind": "data",
@@ -221,19 +221,19 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_first_run_runs_all_then_nothing"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_first_run_runs_all_then_nothing"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_code_change_reruns_the_step_and_cuts_off_when_its_output_is_the_same"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_code_change_reruns_the_step_and_cuts_off_when_its_output_is_the_same"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_a_failed_step_has_no_record_and_reruns"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_failed_step_has_no_record_and_reruns"
     }
    ],
    "file": "spec/transforms/ww2.md",
@@ -246,15 +246,15 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_runs_last_after_all_its_producers"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_runs_last_after_all_its_producers"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_missing_flag_skeleton_without_reading_staging"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_missing_flag_skeleton_without_reading_staging"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_opaque_wave_and_bunker_programs"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_fidelity_gate.py::test_fidelity_gate_rejects_opaque_wave_and_bunker_programs"
     }
    ],
    "file": "spec/transforms/ww2.md",
@@ -504,7 +504,7 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_sound_fills.py::test_fills_rederived_from_dices_conversions"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_sound_fills.py::test_fills_rederived_from_dices_conversions"
     }
    ],
    "file": "spec/transforms/ww2.md",
@@ -542,23 +542,23 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_installer.py::test_apply_order_records_and_verify_failure"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_apply_order_records_and_verify_failure"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_installer.py::test_revert_refuses_before_changing_anything"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_revert_refuses_before_changing_anything"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_levels.py::test_a_failing_shared_patch_runs_no_installer"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_levels.py::test_a_failing_shared_patch_runs_no_installer"
     }
    ],
    "file": "spec/transforms/ww2.md",

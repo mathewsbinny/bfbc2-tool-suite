@@ -605,7 +605,7 @@
 },
 "tags": [],
 "title": "xenolith's AptSwapper swaps DefineFunction2's register count and flags as two u16s (FIX6 V1 at the source); patch site lf.ui.sp_f9caa0_guard registered",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -737,7 +737,7 @@
 "audit"
 ],
 "title": "AUD-CV1's small fixes: undergrowth / vertex strides, Wake's L8 tails, the WW2 weapon palettes, TEX-FMT-1",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -827,7 +827,7 @@
 "asset-viewer"
 ],
 "title": "Asset viewer core: panel framework in the Asset preview, compare mode, bfbc2 assetview --json, P1 Geometry and P2 Textures",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "editor",
@@ -1054,7 +1054,7 @@
 "menus"
 ],
 "title": "Asset viewer P17: Menus & HUD (APT) - timeline, display list, byte code, engine names, strings, compare",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "editor",
@@ -1078,7 +1078,7 @@
 "asset-viewer"
 ],
 "title": "Asset viewer P18: Level & bundle inspector (a built or installed level's wiring into the game copy)",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "editor",
@@ -2506,7 +2506,7 @@
 "repos"
 ],
 "title": "battlefield-opfor and the suite's tools independent of Project OPFOR: prepared levels from bfo into the data root",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -2539,7 +2539,7 @@
 "bfo-data1"
 ],
 "id": "bfo-data3",
-"lane": "later",
+"lane": "done",
 "note": "bc2-devtools spec.rs resolves opfor: citations to <projects>\\project-opfor-bfbc2 (spec/README.md:95): about 1,300 in 77 spec files (src/tools 506, docs/engine 474 - deleted in DOC1, src/dll 298). Re-cite to battlefield-opfor docs/research/opfor, private:, or a pinned git hash, or freeze them, so spec --check needs no OPFOR checkout.",
 "onRoadmap": true,
 "repo": "suite",
@@ -2548,7 +2548,7 @@
 "spec"
 ],
 "title": "spec: re-cite the ~1,300 opfor: citations that resolve to the OPFOR checkout",
-"version": ""
+"version": "0.39.0"
 },
 {
 "category": "tooling",
@@ -2560,7 +2560,7 @@
 "bfo-data1"
 ],
 "id": "bfo-data4",
-"lane": "later",
+"lane": "done",
 "note": "BFO-DATA1 repointed NavKit's prepare / Project, bc2-navbuild's inputs, the editor, bc2-render and bc2-causeway. Still joining <root>\\game and <root>\\work directly: bc2-cli navtools (navvehicle, navair, navnaval, navwater, navwater_mesh, navboundary, navregress, navparity, detailed, sample_all), harness (levelinfo, hrun, cli), stockmp, mods, import, bf1943 cache, terrain_cli, knavbuild_cli, mapedit_cli. They work today because battlefield-opfor passes its own legacy-shaped roots (work\\navkit_mp / navkit_bf1943, stockmp_ai.rs). Repoint them, rename --opfor to --root (keep --opfor as an alias), update bfo's suite_cli.rs contract and the CLI goldens (cli_o4_navkit, argfmt), and drop bfo's fake roots.",
 "onRoadmap": true,
 "repo": "suite · bfo",
@@ -2570,7 +2570,7 @@
 "navai"
 ],
 "title": "The other NavKit / nav / harness / stockmp tools on game_dir / work_dir, --opfor renamed --root",
-"version": ""
+"version": "0.39.0"
 },
 {
 "category": "shaders",
@@ -2612,7 +2612,7 @@
 "repos"
 ],
 "title": "Docs: NavKit QUICKSTART, the editor's README / EDITOR_ARCHITECTURE, bfo README on bfo + the data root",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "tooling",
@@ -2870,7 +2870,7 @@
 "gate"
 ],
 "title": "The bot navigation measurement gate in Rust (bfbc2 botmeasure)",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "release",
@@ -2979,7 +2979,7 @@
 "gate"
 ],
 "title": "botmeasure: Vietnam M-COMs and BFBC1 Gold Rush crates read as objectives, with their stages (BOTM-PTS-4)",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "navai",
@@ -3330,7 +3330,7 @@
 "score": null,
 "tags": [],
 "title": "The conversion tracker triaged with evidence (round CT1, 2026-11-28)",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "input",
@@ -3669,7 +3669,7 @@
 "shaders"
 ],
 "title": "Shader-database merge takes the mesh-part names of every entry it takes (the road-sign crash C1, 0x98BD6E)",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "eras",
@@ -4598,7 +4598,7 @@
 "nav"
 ],
 "title": "bc2-causeway: the BFBC2 adapter (level -> source scene: collision, parts and states, terrain, water, ladders, vehicle seats, spawns) and the bake command",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "navai",
@@ -4828,7 +4828,7 @@
 },
 "tags": [],
 "title": "The data architecture: one data root, its registry, bfbc2 data where / doctor / plan / apply",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -6342,7 +6342,7 @@
 "bfbc1"
 ],
 "title": "The crash fixes from VR-fix4: BFBC1 / BF1943 level game modes, the engine-frame filter and the host crash report",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "host",
@@ -6390,7 +6390,7 @@
 "pacific"
 ],
 "title": "Fixes for VR3's findings, part a: offline JOIN GAME / quick match, crash exit codes, BF1943 HUD icon set and hud_root parts, BF1943 menu rows",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "host",
@@ -6412,7 +6412,7 @@
 "onslaught"
 ],
 "title": "Fixes for VR3's findings, part b: BFBC1 profile handshake, BFBC1 reference case (console-refs-case), Onslaught Dist base layer",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "editor",
@@ -6882,7 +6882,7 @@
 "score": null,
 "tags": [],
 "title": "Agent-harness scheduling in the task registry: needs_slot / est_h / actual_h / tokens / worktrees / agent_state, build.py next / stale / budget, merge --actual-h --tokens",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "tooling",
@@ -8159,7 +8159,7 @@
 "score": null,
 "tags": [],
 "title": "The community mod's Onslaught install taken apart: provenance of 286,427 entries and the recipe",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "onslaught",
@@ -8356,7 +8356,7 @@
 "ladders"
 ],
 "title": "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "navai",
@@ -8469,7 +8469,7 @@
 "navkit"
 ],
 "title": "NavKit path data rebuilt for every multiplayer level with the current generator, SectorOffsets, and the baseline",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "navai",
@@ -12659,7 +12659,7 @@
 "score": null,
 "tags": [],
 "title": "Registry update from the research rounds of 2026-11-28",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "release",
@@ -12765,7 +12765,7 @@
 "shaders"
 ],
 "title": "renderqa on Direct3D 9: the Dx9 programs drawn offline (D3D9Ex) and held against Dx10 / 11",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "tooling",
@@ -13704,7 +13704,7 @@
 "pacific"
 ],
 "title": "SC1's first part: the PC shader databases for the Gunrack and the BFBC1 levels, and the BF1943 translation counts",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "shaders",
@@ -14350,7 +14350,7 @@
 "score": null,
 "tags": [],
 "title": "The full Setup pipeline audited and the rounds to build it planned",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "release",
@@ -14694,7 +14694,7 @@
 "persistence"
 ],
 "title": "The BFBC2 menu patches and the persistence work of MV0-9 / MV0-11 in bfo's host",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "docs",
@@ -15497,7 +15497,7 @@
 "score": null,
 "tags": [],
 "title": "Prune the tests that slow the suite down: duplicates, screenshot-only tests, the kill sweeps run side by side",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "tooling",
@@ -15809,7 +15809,7 @@
 "python-exit"
 ],
 "title": "Rust replacements for the retired tasks/build.py, spec/trace.py and run_tests.py",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -16123,7 +16123,7 @@
 "bfbc1"
 ],
 "title": "The second verification run: BFBC2 campaign and MP pass in game, BFBC1 and BF1943 still crash at level load",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "host",
@@ -16718,7 +16718,7 @@
 "navigation"
 ],
 "title": "WW2 bots design: water meshes, nearest capable vehicle, multimodal planner, pilots",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "navai",
@@ -17928,7 +17928,7 @@
 "onslaught"
 ],
 "title": "The WW2 asset inventory and the Setup-side design (read-only)",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "pacific",
@@ -17945,7 +17945,7 @@
 "score": null,
 "tags": [],
 "title": "bfo's assets/ww2: the own and CC-BY assets split under 1 MB with manifest, licences and credits",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "pacific",
@@ -17962,7 +17962,7 @@
 "score": null,
 "tags": [],
 "title": "bfo's BF1943 kit_count 4 to match the content and the rulings",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "pacific",
@@ -18137,7 +18137,7 @@
 "score": null,
 "tags": [],
 "title": "The deep trace of the BFBC1 and BF1943 console menus, movie script to PC handler to data source",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "menus",
@@ -18175,7 +18175,7 @@
 "score": null,
 "tags": [],
 "title": "The console-call rewrite pass for the Xbox menus: movie walk, its gate and normalised command lists",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "menus",
@@ -18746,7 +18746,7 @@
 "tooling"
 ],
 "title": "bfo hygiene: the lock without the local patch, rust-toolchain / rust-version, launch.ini as a template, CI workflow",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -18810,7 +18810,7 @@
 "tooling"
 ],
 "title": "xenolith CI, an MIT-only build, an xma feature in the suite's bc2-convert",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",
@@ -18835,7 +18835,7 @@
 "tooling"
 ],
 "title": "bc2-formats into xenolith's frostbite-core, family by family, deleting xenolith's rewrites",
-"version": "unreleased"
+"version": "0.39.0"
 },
 {
 "category": "repos",

@@ -40,7 +40,7 @@ copying `settings.ini`, `GameSettings.ini`, `GameSettings.bin` and `input\` from
 so the base game's settings are never touched (the user-data redirect, MOD-IMP-1).
 
 [exe: BFBC2Game.exe imports SHGetSpecialFolderPathA (IAT 0x14057C4, called at 0x4E25BB and 0x518174); "/data/local/" 0x14107C8, "/data/local/input/" 0x1419E08, "/data/local/GameSettings.ini" 0x1432448, "\settings.ini" 0x142FABC, "/data/local/Screenshots/" 0x147737C, "/data/local/crashreport.xml" 0x1419CF8]
-[code: opfor:src/dll/userdata.cpp:170-200]
+[code: opfor@5d0feba23202:src/dll/userdata.cpp:170-200]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:187-205] [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:52-62]
 
 ### SET-INI-1: settings.ini: four sections, 29 keys

@@ -1,7 +1,7 @@
 //! Round O3's `caches` group: `bfbc2 caches ...`, the command line of `python -m bfbc2core.caches`
 //! (`core\bfbc2core\caches.py`): each cache's folder, size and cap (`--list`, the default), `--prune` / `--clear` of
 //! the caches, the project caches and the logs (the pruned logs archived first: `logs.rs`), the overall budget, the
-//! D1 `--report` (caches, budget, logs, every checkout's Rust build folder, Project OPFOR's `work\` by kind) and
+//! D1 `--report` (caches, budget, logs, every checkout's Rust build folder, the root's `work\` by kind) and
 //! `--prune-targets [--yes]`. The cache table and the overall budget's rules are `budget.rs`'s (one copy, shared with
 //! the tools that read bundles).
 //!
@@ -58,17 +58,28 @@ fn total_cap() -> u64 {
     (pylog::number(budget::TOTAL_ENV, 20.0) * 1_073_741_824.0) as u64
 }
 
-/// `project_root(given)`: Project OPFOR BFBC2's folder as the tools find it, or None.
+/// `project_root(given)`: the root (battlefield-opfor, a game install or a legacy folder) as the tools find it, or
+/// None.
 fn project_root(given: Option<&str>) -> Option<String> {
     bc2_menu::common::find_opfor(given).ok()
 }
 
-/// `folder(name, opfor)`.
+/// `work_root(given)`: the root's work folder (round BFO-DATA4: `bc2_gamefs::game::work_dir`, the data root's
+/// prepared-levels folder for the registered battlefield-opfor, else `<root>\work`), or None.
+fn work_root(given: Option<&str>) -> Option<String> {
+    project_root(given).map(|r| {
+        bc2_gamefs::game::work_dir(std::path::Path::new(&r))
+            .to_string_lossy()
+            .into_owned()
+    })
+}
+
+/// `folder(name, opfor)`: a project cache (`work\...`) under the root's work folder ([`work_root`]).
 fn folder(s: &Spec, opfor: Option<&str>) -> Option<String> {
-    if s.project.is_empty() {
-        budget::folder(s, None)
-    } else {
-        budget::folder(s, project_root(opfor).as_deref())
+    match s.project.split_first() {
+        None => budget::folder(s, None),
+        Some((&"work", rest)) => work_root(opfor).map(|w| join(&w, rest)),
+        Some(_) => budget::folder(s, project_root(opfor).as_deref()),
     }
 }
 
@@ -293,10 +304,9 @@ type WorkRow = (String, &'static str, u64, u64);
 
 /// `work_by_kind(opfor)`: (folder, kind, bytes, files), biggest first.
 fn work_by_kind(opfor: Option<&str>) -> PyResult<Vec<WorkRow>> {
-    let Some(root) = project_root(opfor) else {
+    let Some(work) = work_root(opfor) else {
         return Ok(Vec::new());
     };
-    let work = join(&root, &["work"]);
     if !isdir(&work) {
         return Ok(Vec::new());
     }
@@ -357,7 +367,7 @@ fn off(s: &Spec, hint: bool) -> String {
     if s.project.is_empty() {
         format!("off ({}=0)", s.env)
     } else if hint {
-        "no project folder (--opfor, OPFOR_ROOT)".to_owned()
+        "no project folder (--root, BFO_ROOT)".to_owned()
     } else {
         "no project folder".to_owned()
     }
@@ -425,10 +435,12 @@ fn report(py: &mut Py, opfor: Option<&str>, work: bool) -> PyResult<()> {
     }
     let rows2 = work_by_kind(opfor)?;
     if rows2.is_empty() {
-        return py.print("Project OPFOR's work\\: not found (--opfor, OPFOR_ROOT)");
+        return py.print("the root's work\\: not found (--root, BFO_ROOT)");
     }
-    let root = project_root(opfor).unwrap_or_default();
-    py.print(&format!("Project OPFOR's work\\ ({}) by kind", join(&root, &["work"])))?;
+    py.print(&format!(
+        "the root's work\\ ({}) by kind",
+        work_root(opfor).unwrap_or_default()
+    ))?;
     let mut all = 0;
     for kind in KINDS {
         let of: Vec<&WorkRow> = rows2.iter().filter(|r| r.1 == kind).collect();
@@ -458,12 +470,12 @@ fn report(py: &mut Py, opfor: Option<&str>, work: bool) -> PyResult<()> {
 const PROG: &str = "python -m bfbc2core.caches";
 const USAGE: &str = "usage: python -m bfbc2core.caches [-h] [--list | --prune | --clear |
                                   --report | --prune-targets] [--yes]
-                                  [--no-work] [--opfor DIR]
+                                  [--no-work] [--root DIR]
                                   [name ...]
 ";
 const HELP: &str = "
-The suite's on-disk caches, the project caches in Project OPFOR BFBC2's work\\
-folder and the logs: list them, prune them to their caps, or clear them.
+The suite's on-disk caches, the project caches in the root's work\\ folder and
+the logs: list them, prune them to their caps, or clear them.
 
 positional arguments:
   name             caches to act on: hlsl, fbrb, collision, effectport,
@@ -479,13 +491,13 @@ options:
   --clear          delete the cached files (every suite cache when no name;
                    project caches and logs only when named)
   --report         every cache with its size and cap, the overall budget, the
-                   logs, the Rust build folders, Project OPFOR's work\\ by kind
+                   logs, the Rust build folders, the root's work\\ by kind
   --prune-targets  list the Rust build folders whose checkout is gone (--yes:
                    delete them)
   --yes            with --prune-targets: delete the folders listed
   --no-work        with --report: leave out work\\ (its scan takes a while)
-  --opfor DIR      Project OPFOR BFBC2's folder (default: as the tools find
-                   it)
+  --root DIR       the root: battlefield-opfor, a game install or a legacy
+                   folder (default: as the tools find it)
 ";
 const GROUP: [&str; 5] = ["--list", "--prune", "--clear", "--report", "--prune-targets"];
 const FLAGS: [&str; 7] = [
@@ -509,7 +521,7 @@ const STRINGS: [&str; 10] = [
     "--prune-targets",
     "--yes",
     "--no-work",
-    "--opfor",
+    "--root",
 ];
 
 #[derive(Default)]
@@ -592,7 +604,7 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<Args>> {
                 continue;
             }
         };
-        if name == "--opfor" {
+        if name == "--root" {
             match inline {
                 Some(v) => a.opfor = Some(v.to_owned()),
                 None => match argv.get(i + 1) {
@@ -600,7 +612,7 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<Args>> {
                         a.opfor = Some(v.clone());
                         i += 1;
                     }
-                    _ => return error(py, "argument --opfor: expected one argument"),
+                    _ => return error(py, "argument --root: expected one argument"),
                 },
             }
             i += 1;
@@ -625,7 +637,7 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<Args>> {
             i += 1;
             continue;
         }
-        return Err(Fail::Python); // no option string here is not in FLAGS or --opfor
+        return Err(Fail::Python); // no option string here is not in FLAGS or --root
     }
     if !extras.is_empty() {
         return error(py, &format!("unrecognized arguments: {}", extras.join(" ")));
@@ -761,9 +773,10 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
         a.names.clone()
     };
     if let Some(o) = a.opfor.as_deref().filter(|o| !o.is_empty())
-        && !isdir(&join(o, &["game"]))
+        && !bc2_gamefs::game::is_root(std::path::Path::new(o))
     {
-        let msg = format!("--opfor {o}: no game\\ folder there (not Project OPFOR BFBC2's folder)");
+        // round BFO-DATA4: battlefield-opfor, a game install or a legacy folder with game\
+        let msg = format!("--root {o}: no game there (not battlefield-opfor, a game install or a game\\ folder)");
         return Ok(system_exit(py, &msg));
     }
     match a.mode {

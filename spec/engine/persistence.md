@@ -6,7 +6,7 @@ rank table), licence items, the stats commit at round end, and the WW2 / Vietnam
 screens offline are GAME-AWARD-1; the menu runtime is `engine/menus.md`.
 
 **Corpus.** Static reverse engineering of `BFBC2Game.exe` (PC retail, build 795745) recorded in Project OPFOR
-BFBC2's game module (`opfor:src/dll/persistence.cpp`, `stats_screens.cpp`), which hooks these functions and has run
+BFBC2's game module (`opfor@5d0feba23202:src/dll/persistence.cpp`, `stats_screens.cpp`), which hooks these functions and has run
 in game since October 2026 (before the in-game pause of 2026-11-20). The module's C++ rule tests are `int main()`
 programs that `trace.py` cannot cite, so the rules cite the module's code. Nothing new was run in game this round.
 
@@ -22,7 +22,7 @@ its default; constructor 0x7E9960, 0x140F8 bytes), asks EA's stats service for t
 answers, so a stock game offline has default kits and nothing unlocked.
 
 [exe: 0x865D70 join; 0x85F7B0 stats defaults; 0x7E9960 stats constructor; 0x8639D0 Unlocks::compute]
-[code: opfor:src/dll/persistence.cpp:1-13] [code: opfor:src/dll/persistence.cpp:47-64]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:1-13] [code: opfor@5d0feba23202:src/dll/persistence.cpp:47-64]
 
 ### PERS-UNLK-1: Unlocks come from kit score buckets and the rank table
 
@@ -36,7 +36,7 @@ words, +0x9C count, +0xA4 changed). The unlock bits follow the order of the Unlo
 `Persistence/Weapons.dbx` (rank reward u12 is bit 7, checked against the rank table at run time).
 
 [exe: 0x86BEB0 stats handler; Unlocks manager +0x12F8 buckets, +0x1324 / +0x1328 rank table]
-[code: opfor:src/dll/persistence.cpp:60-64] [code: opfor:src/dll/persistence.cpp:248-265]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:60-64] [code: opfor@5d0feba23202:src/dll/persistence.cpp:248-265]
 
 ### PERS-LIC-1: Licence items are added after the computation
 
@@ -47,7 +47,7 @@ player holds a licence named in its `Licenses` or `AdditionalLicenses` (space-se
 shortcut packs, Limited Edition, Veteran, Vietnam). Licences are account items from EA; offline nobody holds one.
 
 [exe: 0x8527D0 Unlocks::applyLicenses]
-[code: opfor:src/dll/persistence.cpp:345-356]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:345-356]
 
 ### PERS-SAVE-1: The round's stats are committed through the stats listener
 
@@ -57,7 +57,7 @@ Stats finalize (0x84CB90, at round end and other points) hands every changed sta
 listener (`*(0x01566B68)`, vtable slot +0x20), whose job online is the upload to EA.
 
 [exe: 0x84CB90 stats finalize; listener global 0x01566B68 (server singleton 0x01566B18 + 0x50), slot +0x20]
-[code: opfor:src/dll/persistence.cpp:120-130]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:120-130]
 
 ### PERS-SAVE-2: Checkpoints every 300 seconds, a finalize at round end and at each campaign save
 
@@ -96,8 +96,8 @@ unlocked; it replaces the listener's commit slot so that the local player's comm
 with maximum kit scores (every rank and kit-score reward, never a licence item except PERS-OPF-2); `[redeemed]` holds
 the five public promo codes' weapons.
 
-[code: opfor:src/dll/persistence.cpp:104-119] [code: opfor:src/dll/persistence.cpp:210-215]
-[code: opfor:src/dll/persistence.cpp:15-20]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:104-119] [code: opfor@5d0feba23202:src/dll/persistence.cpp:210-215]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:15-20]
 
 ### PERS-OPF-2: Licence items: none on stock levels, Vietnam's on Vietnam, all on WW2 levels
 
@@ -109,7 +109,7 @@ BFBC2's unlock entries - the WW2 Garand is the M1's, Veteran; the M1911 and Thom
 otherwise locked); on BFBC2's stock levels none. The flag is set per hosted level, so a stock level after a WW2 one
 grants nothing extra.
 
-[code: opfor:src/dll/persistence.cpp:348-357] [code: opfor:src/dll/persistence.cpp:401-410]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:348-357] [code: opfor@5d0feba23202:src/dll/persistence.cpp:401-410]
 
 ### PERS-OPF-3: Kills of bots score nothing offline
 
@@ -120,7 +120,7 @@ Scoring and stats run only with 4 or more clients connected (`call 0x53F430; cmp
 module patches the five tests. See AI-NEED-5.
 
 [exe: 0x53F430 client count; the five tests as listed]
-[code: opfor:src/dll/patches.cpp:115-123]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:115-123]
 
 ## 3. Planned: the Pacific War career (the user's decisions, 2026-11-15)
 
@@ -179,7 +179,7 @@ A `PersistentWeapon` (`Name`, `WeaponType`, `Cost`, `Id`, `BitIndex`, `Dependenc
 as whole words by the module. `PersistentSpecialization` (41) adds `SpecializationType`, `Modifier`, `KitCategory`.
 
 [data: round SPG2's read of the patched and Dist Weapons / Specializations, 2026-11-22: the values listed]
-[code: opfor:src/dll/persistence_rules.h:10-21]
+[code: opfor@5d0feba23202:src/dll/persistence_rules.h:10-21]
 
 ### PERS-RANK-1: BFBC2's 50 ranks are inline in PointSystemParams
 
@@ -193,8 +193,8 @@ entry 0 is the start (rank -1), the points for rank r are entry r + 1; a fresh o
 values in Dist and Package.
 
 [data: round SPG2's read of PointSystemParams in both start-up bundles, 2026-11-22]
-[code: opfor:src/dll/stats_model.h:120-136]
-[code: opfor:src/dll/stats_screens.cpp:172-179]
+[code: opfor@5d0feba23202:src/dll/stats_model.h:120-136]
+[code: opfor@5d0feba23202:src/dll/stats_screens.cpp:172-179]
 
 ### PERS-AWD-1: BFBC2's awards: stars, insignias, pins and achievements
 
@@ -224,7 +224,7 @@ collected); a star's proficiency (0x924070) comes from the `br` / `si` / `go` / 
 
 [data: round SPG2's read of the patched MP_Awards, 2026-11-22: 440 criteria as listed]
 [exe: 0x843310 the stat-name builder; 0x924070 the proficiency level]
-[code: opfor:src/dll/stats_model.h:55-81]
+[code: opfor@5d0feba23202:src/dll/stats_model.h:55-81]
 
 ### PERS-AWD-3: BFBC2's award data descends from BF1943's
 
@@ -416,7 +416,7 @@ to the scoring record the way the game does, by 0x866240(player, stats, flag) on
 observed.
 
 [exe: BFBC2Game.exe record constructor 0x862A90 (+0x24 = 0 at 0x862ABF; 0x570 bytes from 0x8634E0 at 0x863560); 0x866240 (`mov [eax+0x24], esi` at 0x86627B; "score" 0x142B144 and "veteran" 0x1433AD8 read from the stats); its one caller 0x86BF30 in 0x86BEB0; the uses of +0x24: 0x86C0AC, 0x86C175, 0x86D46E, 0x86A9BE; 0x7D27A0 adds only to an existing name (0x7D0C70, a string-keyed map at stats +0x98)]
-[code: opfor:src/dll/persistence.cpp:269-277]
+[code: opfor@5d0feba23202:src/dll/persistence.cpp:269-277]
 [data: game copy's stats.txt and opfor.log, 2026-11-23: saves after the scoring patch name no kills, deaths or score (the file holds two sc_* values whose origin the log does not show); MP_Template (startup-00): kills, deaths, teamkills Increment / Checkpoint, score a derived template, all in PersistenceData.Final (1,756)]
 
 ## 5. BF1943's awards for the Pacific War career
@@ -432,8 +432,8 @@ round (30), over 15 stat events, two of which BFBC2 lacks (`CaptureCapturePoint`
 score 10 - 50 points (20 on 17), postcards and trophies 0. The awards grid is 8 x 6: rows 0 - 2 postcards, 3 - 5
 stamps.
 
-[test: opfor:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set]
-[code: opfor:src/tools/ww2/ww2_awards.py:154-211]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:154-211]
 
 ### PERS-WW2-2: BF1943's ranks, point scale and dog tags
 
@@ -444,8 +444,8 @@ BF1943 has 50 ranks from 50 to 160,000 points, strictly ascending (BFBC2: 6,500 
 15, a team kill -15, a suicide -10 (BFBC2's kill: 50). Its dog tags come at ranks 0, 10 and 20 (BFBC2's 0, 21, 41).
 These are the Pacific War career's scale (the user's decision of 2026-11-15).
 
-[test: opfor:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set]
-[code: opfor:src/tools/ww2/ww2_awards.py:212-225]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_awards.py::test_the_table_is_bf1943s_set]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:212-225]
 [doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:138-157]
 
 ### PERS-WW2-3: BF1943's categories map onto OPFOR's weapons and kits
@@ -457,8 +457,8 @@ refuses; OPFOR weapons with no BF1943 role (the M1897, the flamethrowers) count 
 kits map onto four (Assault -> Assault, Support -> Demolition and Support, Specialist -> Recon); the tutorial level is
 left out (the ruling of 2026-11-15).
 
-[test: opfor:src/tools/tests/test_ww2_awards.py::test_members_map_onto_opfor_names_and_leave_the_tutorial_out]
-[code: opfor:src/tools/ww2/ww2_awards.py:50-97]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_awards.py::test_members_map_onto_opfor_names_and_leave_the_tutorial_out]
+[code: opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:50-97]
 
 ### PERS-WW2-4: The award stings on Pacific levels
 
@@ -469,7 +469,7 @@ BF1943 plays a sting per award kind (rank-up `USSting02A`, dog tag `USSting02B`,
 plays (by name, 0xF909C0) to BF1943's and tells a rank-up apart at the HUD's rank call (MOD-MODE-1). Never heard in
 game yet.
 
-[code: opfor:src/dll/gamemode_rules.h:134-139]
+[code: opfor@5d0feba23202:src/dll/gamemode_rules.h:134-139]
 [doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:71-72]
 
 ## Open questions

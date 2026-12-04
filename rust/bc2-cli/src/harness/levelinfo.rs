@@ -154,21 +154,31 @@ fn splitlines(t: &str) -> PyResult<Vec<&str>> {
     Ok(out)
 }
 
-/// `bundle_path(root, target)`.
+/// `bundle_path(root, target)`; round BFO-DATA4: on battlefield-opfor where its bundle registry resolves the target
+/// (a module's layer before `engine\`, [`bc2_gamefs::game::resolve_bundle_ref`]).
 fn bundle_path(root: &str, target: &str) -> PyResult<String> {
     let (where_, rel) = target.split_once(':').unwrap_or((target, ""));
-    let base = if where_.to_lowercase() == "package" {
-        pyos::join(root, &["game", "Package"])?
+    let package = where_.to_lowercase() == "package";
+    let key = format!("{}:{rel}", if package { "package" } else { "game" });
+    if let Some(p) = bc2_gamefs::game::resolve_bundle_ref(std::path::Path::new(root), &key) {
+        return Ok(p.to_string_lossy().into_owned());
+    }
+    let game = bc2_navbuild::inputs::game_of(root);
+    let base = if package {
+        pyos::join(&game, &["Package"])?
     } else {
-        pyos::join(root, &["game", "Dist", "win32"])?
+        pyos::join(&game, &["Dist", "win32"])?
     };
     let parts: Vec<&str> = rel.split('/').collect();
     pyos::join(&base, &parts)
 }
 
-/// `load_set(root, lv)`.
+/// `load_set(root, lv)`; round BFO-DATA4: the root's bundle registry ([`bc2_gamefs::game::package_mft`]:
+/// battlefield-opfor's `cache\package.mft`).
 pub fn load_set(root: &str, lv: &str) -> PyResult<Vec<(String, String, bool)>> {
-    let mft = pyos::join(root, &["game", "Dist", "win32", "package.mft"])?;
+    let mft = bc2_gamefs::game::package_mft(std::path::Path::new(root))
+        .to_string_lossy()
+        .into_owned();
     let data = pyos::read(&mft)?;
     let text = String::from_utf8_lossy(&data);
     let lines = splitlines(&text)?;
@@ -384,7 +394,10 @@ fn game_level(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
 /// `levelinfo.level_xml(root, lv)`: the converted partition, Package copy first.
 fn level_xml(root: &str, lv: &str) -> PyResult<Option<String>> {
     for b in ["pkg", "dist"] {
-        for f in pyos::glob(&pyos::join(root, &["work", "levels", lv, b, "levels", "*.xml"])?)? {
+        for f in pyos::glob(&pyos::join(
+            &bc2_navbuild::inputs::work_of(root),
+            &["levels", lv, b, "levels", "*.xml"],
+        )?)? {
             if pyos::splitext(&pyos::basename(&f)?).0.to_lowercase() == lv {
                 return Ok(Some(f));
             }
@@ -549,12 +562,15 @@ fn target_class(e: &bc2_scene::scene::Entity, rush_like: bool) -> (&'static str,
 
 /// `points(root, lv, info)`: spawns, AI targets and orders from the prepared level (`level.load`, geometry off).
 fn points(root: &str, lv: &str, info: &mut LevelInfo) -> PyResult<()> {
-    let base = pyos::join(root, &["work", "levels", lv])?;
+    let base = pyos::join(&bc2_navbuild::inputs::work_of(root), &["levels", lv])?;
     if !pyos::isdir(&pyos::join2(&base, "dist")?) {
         return Err(Fail::Python); // level.load prepares the level first (NavKit's prepare)
     }
     let mut bases = vec![pyos::join2(&base, "pkg")?, pyos::join2(&base, "dist")?];
-    for d in pyos::glob(&pyos::join(root, &["work", "navkit", "common", "*"])?)? {
+    for d in pyos::glob(&pyos::join(
+        &bc2_navbuild::inputs::work_of(root),
+        &["navkit", "common", "*"],
+    )?)? {
         if pyos::isdir(&d) {
             bases.push(d);
         }
@@ -711,8 +727,11 @@ pub fn pathdata_files(root: &str, lv: &str, which: &[String], navkit: &str) -> P
                 out.push(("installed".to_owned(), inst.clone()));
             }
         } else if key == "navkit" {
-            let regress = pyos::join(root, &["work", "navkit", "regress", &format!("{lv}.hpd")])?;
-            let build = pyos::join(root, &["work", "navkit", lv, "pathdata.hpd"])?;
+            let regress = pyos::join(
+                &bc2_navbuild::inputs::work_of(root),
+                &["navkit", "regress", &format!("{lv}.hpd")],
+            )?;
+            let build = pyos::join(&bc2_navbuild::inputs::work_of(root), &["navkit", lv, "pathdata.hpd"])?;
             let cands = match navkit {
                 "regress" => vec![regress],
                 "build" => vec![build],

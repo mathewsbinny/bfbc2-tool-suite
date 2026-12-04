@@ -47,7 +47,7 @@ uses it).
 
 [test: retired: core/tests/test_spec_probes.py::spg_vehicles]
 [data: spec/probes/vehicles.py on the game copy, 2026-11-22: HUD type / build from the components: Car/wheeled 22, Helicopter/helicopter 18, Stationary/stationary 15, Tank/tracked 11, Dummy/stationary 7, Dummy/helicopter 3, Boat/boat 5, Boat/helicopter 4, StationaryUAV 4, Strategic 4, UAV/helicopter 3, Count 1]
-[doc: opfor:src/tools/ww2/bf1943_vehicles.py:237-241]
+[doc: opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:237-241]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -191,7 +191,7 @@ entry, a driver's, so every ported gunner seat drove the vehicle (the LCVP's gun
 `gunner_input` sets each seat by its BF1943 action map: gunners on `BFBC2GunnerInputMapping`, pilots on the air
 concepts and mapping; the Sherman's seats (donor: the campaign Chi-Ha) on the multiplayer tanks' pair (VEH-SEAT-2).
 
-[code: opfor:src/tools/ww2/bf1943_vehicles.py:212-236] [code: opfor:src/tools/ww2/bf1943_vehicles.py:323-349]
+[code: opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:212-236] [code: opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:323-349]
 
 ## 5. Weapons and materials
 
@@ -249,7 +249,7 @@ physics with each part on BF1943's material of the part of that name (`Aircraft_
 `Aircraft_Airframe_corsair`, the propellers' invisible material, the canopy's bulletproof glass), appending the
 materials DICE's list lacks; the bombers keep their own `Bomber_Airframe` physics.
 
-[code: opfor:src/tools/ww2/bf1943_vehicles.py:352-395]
+[code: opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:352-395]
 [doc: bfo:docs/research/opfor/PHYSICS_MATERIALS.md:42] [doc: bfo:docs/research/opfor/PHYSICS_MATERIALS.md:134-135]
 [doc: bfo:docs/research/opfor/WW2_FIELD_PARITY_AUDIT.md:32]
 
@@ -313,8 +313,8 @@ input check (its levels use it for health only), so the boats hung in their crad
 onto the trigger's vehicle spawner, keeping the event name; OPFOR's DLL raises it from the spawner when the driver
 opens the throttle. Without the DLL the boats stay in their cradles.
 
-[code: opfor:src/tools/ww2/wake_level.py:819-850]
-[test: opfor:src/tools/tests/test_ww2_boat_release.py::test_boat_release_comes_from_the_spawner_on_bf1943s_event]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_level.py:819-850]
+[test: opfor@5d0feba23202:src/tools/tests/test_ww2_boat_release.py::test_boat_release_comes_from_the_spawner_on_bf1943s_event]
 
 ### VEH-PART-1: Composite parts are stored about their own origins
 
@@ -326,7 +326,7 @@ composite part's number itself, not a slot of a bone palette (DICE's M1A2 body c
 identity matrices the Sherman's turret and wheels sat inside the hull; with part 0 for every vertex the Zero's
 propeller drew at the plane's origin.
 
-[code: opfor:src/tools/ww2/wake_preview.py:407-420]
+[code: opfor@5d0feba23202:src/tools/ww2/wake_preview.py:407-420]
 [doc: bfo:docs/research/opfor/WW2_VISUAL_PARITY.md:179-185]
 
 ### VEH-CON-1: The Mark V boat is console-only

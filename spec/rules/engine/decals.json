@@ -26,11 +26,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_shaders.py:298-320"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:298-320"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_terrain_patches.py::test_strip_and_patch_position_contracts"
     },
     {
      "kind": "data",
@@ -68,7 +68,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_install.py:390-398"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:390-398"
     }
    ],
    "file": "spec/engine/decals.md",

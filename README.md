@@ -26,7 +26,7 @@ not convert), and the checks workflow proves that build on every push (`cargo tr
    - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-cli` → `bfbc2.exe` (all CLI tools, converters, NavKit, QA harness, and `bfbc2 baseline`).
    - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-editor` → `bfbc2-editor.exe` (the 3D map editor, DBX inspector, and AI navigation workspace).
    - `cargo build --release --manifest-path rust/Cargo.toml -p bc2-levelwrite` → `mapexport.exe` (standalone map exporter).
-3. Put this folder next to your `battlefield-opfor` folder (or set `BFO_ROOT` / `bfbc2 settings game-folder <dir>`): the tools read the game there. Levels are prepared from it (`bfbc2 prepare_level <level>` or `--all [--era <era>]`) into the data root (`<data root>\work\prepared-levels`, round BFO-DATA1). The legacy `project-opfor-bfbc2` folder is only read when named (`--opfor` / `OPFOR_ROOT`).
+3. Put this folder next to your `battlefield-opfor` folder (or set `BFO_ROOT` / `bfbc2 settings game-folder <dir>`): the tools read the game there. Levels are prepared from it (`bfbc2 prepare_level <level>` or `--all [--era <era>]`) into the data root (`<data root>\work\prepared-levels`, round BFO-DATA1). The legacy `project-opfor-bfbc2` folder is only read when named (`--root` / `OPFOR_ROOT`; `--opfor` is the old name of `--root`).
 4. Run **`bfbc2.exe`** for CLI workflows (`bfbc2 --help` lists all subcommands; `bfbc2 baseline` runs the pure-Rust smoke/timing baseline) or **`bfbc2-editor.exe`** for the visual map editor (`bfbc2-editor.exe mp_005`; `--navmesh` opens its navigation view; `--dbx <file>` opens the DBX inspector). On a laptop with two GPUs, see "The 3D tools and your GPU" below.
 
 ### When something goes wrong
@@ -130,7 +130,7 @@ folded into it and retired (`RETIRED.md`).
 Run it (Rust as in "The Rust core" below; the first build takes a few minutes):
 
     python rust\build_native.py --editor
-    bin\bfbc2-editor.exe [level | --project <name>.mapedit.json] [--opfor <folder>] [--theme light] [--navmesh]
+    bin\bfbc2-editor.exe [level | --project <name>.mapedit.json] [--root <folder>] [--theme light] [--navmesh]
 
 (`--editor` builds `bfbc2-editor.exe` and `mapexport.exe` in this checkout's build folder and copies them to the
 suite's `bin\`: "Where Rust builds", below.) Or from the hub: Levels > "Open in Map Editor" / "Open navigation", or
@@ -683,7 +683,7 @@ python -m bfbc2core.caches --prune [name...]  delete the least recently used fil
 python -m bfbc2core.caches --clear [name...]  delete the cached files (every shared cache when no name is given;
                                               the project caches navstudio, harness, navwater, editor and logs by
                                               name only)
-python -m bfbc2core.caches --opfor <folder>   battlefield-opfor's folder for the project caches (default: as the
+python -m bfbc2core.caches --root <folder>    battlefield-opfor's folder for the project caches (default: as the
                                               tools find it - BFO_ROOT, else walking up from the suite)
 python -m bfbc2core.caches --report           every cache with its size and cap, the overall budget, the logs, every
                                               checkout's Rust build folder, the root's work\ by kind (input,

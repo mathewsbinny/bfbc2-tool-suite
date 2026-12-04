@@ -1,16 +1,16 @@
 //! The command line (`bc2-causeway`, run by `bc2tools causeway`):
 //!
 //! ```text
-//! scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--opfor <folder>]
+//! scene <level> [--out <file.cwscene>] [--extent core|full] [--margin <m>] [--root <folder>]
 //!     the level's source scene (default: <level>.cwscene in the current folder)
-//! bake <level> [--out <file.cwnav>] [--threads <n>] [--extent ..] [--margin ..] [--opfor ..]
+//! bake <level> [--out <file.cwnav>] [--threads <n>] [--extent ..] [--margin ..] [--root ..]
 //!     the scene, then causeway-build's bake (CW1: the rasterised tile cache) beside it
 //! batch [--levels a,b,..] [--out-dir <folder>] [--bake] [--threads <n>] [--report <file.json>]
-//!       [--expect <navmp1_baseline.json>] [--extent ..] [--margin ..] [--opfor ..]
+//!       [--expect <navmp1_baseline.json>] [--extent ..] [--margin ..] [--root ..]
 //!     every prepared level (or the ones named): counts and timings; scenes (and bakes) written only with --out-dir
 //! ```
 //!
-//! `--opfor` names the root the level was prepared from (`bfbc2 prepare_level`: battlefield-opfor's levels in the
+//! `--root` (round BFO-DATA4; `--opfor`, its old name, still taken) names the root the level was prepared from (`bfbc2 prepare_level`: battlefield-opfor's levels in the
 //! data root's prepared levels, a legacy folder's `work\levels\<lv>`); default `BFO_ROOT`, `OPFOR_ROOT`, else
 //! `battlefield-opfor` beside one of the current folder's parents (round BFO-DATA1). Nothing is written there.
 
@@ -23,10 +23,10 @@ use crate::level::{Source, prepared_levels, read_level};
 use crate::scene::{Counts, Extent, Options, build_scene};
 
 /// Usage text.
-pub const USAGE: &str = "usage: bc2-causeway scene <level> [--out <file>] [--extent core|full] [--margin <m>] [--opfor <folder>]\n       \
-     bc2-causeway bake <level> [--out <file.cwnav>] [--threads <n>] [--extent ..] [--margin ..] [--opfor ..]\n       \
+pub const USAGE: &str = "usage: bc2-causeway scene <level> [--out <file>] [--extent core|full] [--margin <m>] [--root <folder>]\n       \
+     bc2-causeway bake <level> [--out <file.cwnav>] [--threads <n>] [--extent ..] [--margin ..] [--root ..]\n       \
      bc2-causeway batch [--levels a,b] [--out-dir <folder>] [--bake] [--threads <n>] [--report <file.json>] \
-     [--expect <baseline.json>] [--extent ..] [--margin ..] [--opfor ..]\n";
+     [--expect <baseline.json>] [--extent ..] [--margin ..] [--root ..]\n";
 
 struct Args {
     pos: Vec<String>,
@@ -86,11 +86,11 @@ impl Args {
     }
 }
 
-/// The root the levels were prepared from (round BFO-DATA1): `--opfor` (battlefield-opfor, a game install or a
+/// The root the levels were prepared from (round BFO-DATA1): `--root` (or its old name `--opfor`) (battlefield-opfor, a game install or a
 /// legacy folder), else `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside the current folder or one of its
 /// parents ([`bc2_gamefs::game::find_opfor`]). The legacy `project-opfor-bfbc2` is never discovered.
 fn opfor(a: &Args) -> Result<PathBuf, String> {
-    if let Some(p) = a.get("opfor") {
+    if let Some(p) = a.get("root").or_else(|| a.get("opfor")) {
         return Ok(PathBuf::from(p));
     }
     let cwd = std::env::current_dir().map_err(|e| e.to_string())?;

@@ -36,7 +36,7 @@ a few minutes). From the suite's folder:
 This builds `bfbc2-editor.exe` and `mapexport.exe` in this checkout's build folder (`rust-targets\<checkout>`, the
 suite README's "Where Rust builds") and copies them to the suite's `bin\`. Then:
 
-    bin\bfbc2-editor.exe [level | --project <name>.mapedit.json] [--opfor <folder>] [--theme dark|light] [--navmesh]
+    bin\bfbc2-editor.exe [level | --project <name>.mapedit.json] [--root <folder>] [--theme dark|light] [--navmesh]
     bin\bfbc2-editor.exe --dbx <file.dbx>
 
 | Argument | What it does |
@@ -47,7 +47,7 @@ suite README's "Where Rust builds") and copies them to the suite's `bin\`. Then:
 | `--project <file>` | opens a map project on its base level |
 | `--dbx <file.dbx>` | opens the DBX inspector on a binary `.dbx` file (round GR4, DbxEditGUI's successor; the hub's More tools > **DBX inspector**) |
 | `--mode bfbc1\|bfbc2\|vietnam\|ww2` | the start screen opens on that set's multiplayer maps |
-| `--opfor <folder>` | battlefield-opfor's folder, or a Bad Company 2 install (else `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite; `--bfo` means the same). The old `project-opfor-bfbc2` folder is read only when named here or by `OPFOR_ROOT`. |
+| `--root <folder>` | battlefield-opfor's folder, or a Bad Company 2 install (else `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite; `--opfor` and `--bfo`, the old names, mean the same). The old `project-opfor-bfbc2` folder is read only when named here or by `OPFOR_ROOT`. |
 | `--theme dark\|light` | the theme for this run |
 | `--version` | prints the version |
 | `--source-hash` | prints the Rust sources' fingerprint it was built from |
@@ -255,7 +255,7 @@ tactical authoring, bot AI debugger and AI behaviour simulator workspaces after 
 
 **Viewing a map (rounds G1 and G2).**
 
-- **Opening a level:** the start screen's levels are the game copy's (found as the suite finds them: `--opfor`,
+- **Opening a level:** the start screen's levels are the game copy's (found as the suite finds them: `--root` (`--opfor` still works),
   `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite). A level NavKit has not
   prepared yet, or whose terrain unpack is missing or older than its bundle, is **prepared first, in the editor**:
   "Preparing MP_005 - Step 2 of 4: Unpacking the level", a progress bar, the tools' last line and Cancel, then the

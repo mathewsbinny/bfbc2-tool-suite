@@ -37,7 +37,7 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused"
+     "ref": "opfor@5d0feba23202:src/tools/opforcore/tests/test_slots.py::test_mft_block_with_blank_line_refused"
     }
    ],
    "file": "spec/model/registration.md",
@@ -113,7 +113,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/opforcore/slots.py:94-97"
+     "ref": "opfor@5d0feba23202:src/tools/opforcore/slots.py:94-97"
     }
    ],
    "file": "spec/model/registration.md",
@@ -137,7 +137,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_install.py:2422-2425"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:2422-2425"
     }
    ],
    "file": "spec/model/registration.md",

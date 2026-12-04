@@ -7620,3 +7620,21 @@ The index (`bfo\prepared-levels.json`): vietnam 20, bfbc1 15, stockmp 13, onslau
 
 The source folder names are short (`bfo`, `bfbc2`) on purpose: `sp_common`'s deepest entry is 175 characters below
 `work\`, and with `battlefield-bad-company-2` the unpacker passed Windows' 260.
+
+## BFO-DATA4: the remaining tools on game_dir / work_dir, `--root` (2026-12-04, branch `bfo-data4`)
+
+Before: main's `bc2tools` (de11651b) with `--opfor` on the legacy-shaped NavKit roots battlefield-opfor used to build
+(`work\navkit_bf1943`, `work\navkit_mp`: junctions into `engine\` and `modules\`, rebuilt outside bfo for the run).
+After: this branch's `bc2tools --root <battlefield-opfor>`, whose work folder is the data root's
+`prepared-levels\bfo`. Outputs compared with the roots' paths, times and dates normalised; files by sha256.
+
+- **navkit prepare**: `wake_island_s` 7,433 files, `sp_005` 7,674, `mp_harbour_day1` 5,893 and each `navkit.json`:
+  identical. `mp_005` and `nam_mp_002cq`: the same but 4 changed and 6 added files in `pkg` (the stockmp overlay,
+  BFO-DATA1's by-design difference); `mp_005`'s 9 extra `terrain\` files are BFO-DATA1's earlier unpack.
+- **navkit sample --offline / build `wake_island_s`**: the 4 sample bins identical; `pathdata.hpd` 7,554,420 bytes,
+  171 bytes apart: the 57 sectors' build-clock word (the build's time), nothing else.
+- **same output**: detailed, navvehicle build (`.hpd` identical), navair inspect / build, navnaval inspect,
+  navwater_mesh (mesh identical but the `seconds` field), navwater, navparity, navboundary (but the `date`), harness run
+  (bfo: DICE's file under `engine\Output`), stockmp summary, terrain generate --donor mp_005 (identical), caches --list.
+- **navkit where** (new): `{"root", "game", "work"}` as the tools resolve them; battlefield-opfor reads its work folder
+  from it.

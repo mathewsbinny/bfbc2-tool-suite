@@ -129,7 +129,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/stepstamps.py:1-38"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps.py:1-38"
     },
     {
      "kind": "code",
@@ -141,7 +141,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:128-156"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156"
     },
     {
      "kind": "test",
@@ -177,19 +177,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:128-156"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:158-171"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:158-171"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:45-53"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:45-53"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76"
     },
     {
      "kind": "code",
@@ -197,19 +197,19 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_build.py::test_ours_readers_after_every_ours_producer"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_ours_readers_after_every_ours_producer"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_tracker.py::test_a_run_from_an_empty_work_settles"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_a_run_from_an_empty_work_settles"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_tracker.py::test_the_install_indexes_are_not_tracked"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_the_install_indexes_are_not_tracked"
     },
     {
      "kind": "data",
@@ -253,23 +253,23 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:128-160"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-160"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:205-225"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:205-225"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_install.py:2205-2220"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:2205-2220"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_external_inputs_cover_the_hand_placed_files_and_the_plan_staging"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_external_inputs_cover_the_hand_placed_files_and_the_plan_staging"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_a_run_stops_on_a_missing_external_input_unless_told"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_a_run_stops_on_a_missing_external_input_unless_told"
     }
    ],
    "file": "spec/transforms/dependencies.md",
@@ -289,31 +289,31 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:192-196"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:192-196"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/wake_shaders.py:734-783"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_shaders.py:734-783"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/archive_relics.py:37-58"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/archive_relics.py:37-58"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_hashes_leave_out_the_caches_inside_outputs"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_hashes_leave_out_the_caches_inside_outputs"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_rebuild_inputs.py::test_relics_are_the_files_a_seeded_rebuild_does_not_make"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_rebuild_inputs.py::test_relics_are_the_files_a_seeded_rebuild_does_not_make"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_textures.py::test_convert_textures_redoes_a_conversion_the_converter_now_writes_otherwise"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_textures.py::test_convert_textures_redoes_a_conversion_the_converter_now_writes_otherwise"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_textures.py::test_l8_conversions_follow_dices_level_sizes_and_flags"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_textures.py::test_l8_conversions_follow_dices_level_sizes_and_flags"
     }
    ],
    "file": "spec/transforms/dependencies.md",
@@ -341,11 +341,11 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_a_step_editing_a_file_in_place_reruns_on_the_version_it_edited"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_step_editing_a_file_in_place_reruns_on_the_version_it_edited"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer"
     }
    ],
    "file": "spec/transforms/dependencies.md",
@@ -369,7 +369,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/rebuild_all.py:357-398"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:357-398"
     },
     {
      "kind": "test",
@@ -381,11 +381,11 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_tracker.py::test_the_levels_run_in_two_parts_and_the_graph_declares_their_reads"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_the_levels_run_in_two_parts_and_the_graph_declares_their_reads"
     },
     {
      "kind": "data",
@@ -421,15 +421,15 @@
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_tracker.py::test_independent_steps_run_side_by_side_and_a_failure_stops_the_run"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_independent_steps_run_side_by_side_and_a_failure_stops_the_run"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer"
     },
     {
      "kind": "test",
-     "ref": "opfor:src/tools/tests/test_rebuild_changed.py::test_a_writer_a_rerun_leaves_unchanged_is_still_sent_back_to"
+     "ref": "opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_writer_a_rerun_leaves_unchanged_is_still_sent_back_to"
     },
     {
      "kind": "data",
@@ -445,11 +445,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:38-44"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:38-44"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/tools/ww2/stepstamps_hook/sitecustomize.py:250-281"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:250-281"
     },
     {
      "kind": "code",

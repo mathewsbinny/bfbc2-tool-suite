@@ -316,7 +316,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/levelfix.cpp:86-90"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:86-90"
     }
    ],
    "file": "spec/engine/ai.md",
@@ -333,7 +333,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/probes.cpp:113"
+     "ref": "opfor@5d0feba23202:src/dll/probes.cpp:113"
     },
     {
      "kind": "doc",
@@ -379,7 +379,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/probes.cpp:118-119"
+     "ref": "opfor@5d0feba23202:src/dll/probes.cpp:118-119"
     },
     {
      "kind": "doc",

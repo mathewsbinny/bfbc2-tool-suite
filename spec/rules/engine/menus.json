@@ -152,7 +152,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/menus/main_root.patch:14"
+     "ref": "bfo:crates/opfor-cli/menus/bfbc2/main_root.patch:14"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -363,11 +363,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/menutree.cpp:1-25"
+     "ref": "opfor@5d0feba23202:src/dll/menutree.cpp:1-25"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/menutree.cpp:112-118"
+     "ref": "opfor@5d0feba23202:src/dll/menutree.cpp:112-118"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -464,11 +464,11 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/stats_screens.cpp:604-606"
+     "ref": "opfor@5d0feba23202:src/dll/stats_screens.cpp:604-606"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:623-634"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:623-634"
     },
     {
      "kind": "retired-doc",
@@ -587,23 +587,23 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/onslaught_hud.cpp:62-75"
+     "ref": "opfor@5d0feba23202:src/dll/onslaught_hud.cpp:62-75"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:369-377"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:369-377"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/levelfix.cpp:57-70"
+     "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:57-70"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:462"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:462"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:511"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:511"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -616,19 +616,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:16-19"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:16-19"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/gamemode.cpp:52"
+     "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:52"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/input.cpp:638"
+     "ref": "opfor@5d0feba23202:src/dll/input.cpp:638"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/input.cpp:679"
+     "ref": "opfor@5d0feba23202:src/dll/input.cpp:679"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -641,19 +641,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:src/menus/main_root.patch:9-13"
+     "ref": "bfo:crates/opfor-cli/menus/bfbc2/main_root.patch:9-13"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/menus/main_root.patch:24-30"
+     "ref": "bfo:crates/opfor-cli/menus/bfbc2/main_root.patch:24-30"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/menus/wag.patch:7-13"
+     "ref": "bfo:crates/opfor-cli/menus/bfbc2/wag.patch:7-13"
     },
     {
      "kind": "code",
-     "ref": "opfor:src/menus/main_nav.patch:88"
+     "ref": "bfo:crates/opfor-cli/menus/bfbc2/main_nav.patch:88"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -741,7 +741,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/onslaught_hud.cpp:62-75"
+     "ref": "opfor@5d0feba23202:src/dll/onslaught_hud.cpp:62-75"
     }
    ],
    "file": "spec/engine/menus.md",
@@ -754,11 +754,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "opfor:build_menus.bat:27-42"
+     "ref": "opfor@5d0feba23202:build_menus.bat:27-42"
     },
     {
      "kind": "code",
-     "ref": "opfor:build_menus.bat:49-50"
+     "ref": "opfor@5d0feba23202:build_menus.bat:49-50"
     }
    ],
    "file": "spec/engine/menus.md",

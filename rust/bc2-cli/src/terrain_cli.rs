@@ -6,7 +6,7 @@
 //! ```text
 //! bfbc2 terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder>
 //!                        [--name <T>] [--border <m>] [--water <share>] [--pad <x>,<z>[,<r>]] ... [--erosion <k>]
-//!                        [--rough <0-1>] [--no-ring] [--water-level <m>] [--donor <level> [--opfor <folder>]]
+//!                        [--rough <0-1>] [--no-ring] [--water-level <m>] [--donor <level> [--root <folder>]]
 //! ```
 //!
 //! `--name`: the terrain's name (default `TG_<BIOME>_<seed>`): the files are `<T>.Heightfield-000.res`,
@@ -23,7 +23,8 @@
 //! other terrain resources, and the level bundle's `level/<T>_AmbientOcclusion.res` and `level/Dx9_Single.res`,
 //! `Dx10_...`, `Dx11_...` (the donor level's databases with its terrain's entries cloned under `<T>`); the water then
 //! lies at the donor's water level unless `--water-level` says otherwise (the donor's rule layers shade by height).
-//! The game copy is `--opfor`'s, else `OPFOR_ROOT`'s, else Project OPFOR BFBC2's beside the suite; it is only read.
+//! The game data is `--root`'s (battlefield-opfor, a game install or a legacy folder), else `BFO_ROOT`'s or
+//! `OPFOR_ROOT`'s, else battlefield-opfor's above the tool; it is only read.
 //!
 //! Nothing is written into a game folder. Exit codes: 0 written; 1 refused or failed; 2 usage.
 
@@ -38,7 +39,7 @@ use serde_json::{Value, json};
 const USAGE: &str = "usage: bfbc2 terrain generate --biome arid|jungle|snow|temperate|vietnam --size 1024|2048 \
                      --seed <n> --out <folder>\n         [--name <T>] [--border <m>] [--water <share>] \
                      [--pad <x>,<z>[,<radius>]] ... [--erosion <droplets per 1000 samples>]\n         \
-                     [--rough <0-1>] [--no-ring] [--water-level <m>] [--donor <level> [--opfor <folder>]]\n\
+                     [--rough <0-1>] [--no-ring] [--water-level <m>] [--donor <level> [--root <folder>]]\n\
                      A new terrain from a seed: the main height field and its ring, the material map and the water \
                      mesh;\nwith --donor, its visual side from a DICE level (visual terrain, atlas, visual water, \
                      colour / occlusion map,\nthe shader databases' entries).\n";
@@ -87,7 +88,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
             "--rough" => rough = Some(num(val()?)?),
             "--water-level" => level = Some(num(val()?)?),
             "--donor" => donor = Some(val()?.to_lowercase()),
-            "--opfor" => opfor = Some(val()?),
+            "--root" => opfor = Some(val()?),
             "--no-ring" => ring = false,
             "--pad" => {
                 let text = val()?;
@@ -134,7 +135,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
         return Err(format!("--name {name:?}: a plain name (no path, no dot)"));
     }
     if opfor.is_some() && donor.is_none() {
-        return Err("--opfor is for --donor".into());
+        return Err("--root is for --donor".into());
     }
     Ok(Args {
         settings,
@@ -340,8 +341,16 @@ impl DonorFiles {
         let starts: Vec<&Path> = here.iter().map(PathBuf::as_path).collect();
         let root = bc2_gamefs::game::find_opfor(opfor, true, bc2_gamefs::game::Beside::Above(&starts))
             .map_err(|e| e.to_string())?;
-        let levels = root.join("game").join("Dist").join("win32").join("levels");
-        let bundle = |lv: &str, b: &str| levels.join(lv).join(b);
+        // round BFO-DATA4: the donor level's folder in the root (battlefield-opfor's engine\ or modules\, a game
+        // install, a legacy game\)
+        let dir = bc2_gamefs::game::level_bundle_dir(&root, level).unwrap_or_else(|| {
+            bc2_gamefs::game::game_dir(&root)
+                .join("Dist")
+                .join("win32")
+                .join("levels")
+                .join(level)
+        });
+        let bundle = |_: &str, b: &str| dir.join(b);
         let terr = bundle_entries(&bundle(level, "terrain-00.fbrb"), &|n, _| {
             n.to_lowercase().starts_with("terrains/")
         })?;

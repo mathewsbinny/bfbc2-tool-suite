@@ -43,7 +43,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/patches.cpp:3-17"
+     "ref": "opfor@5d0feba23202:src/dll/patches.cpp:3-17"
     },
     {
      "kind": "doc",
@@ -140,7 +140,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/server_browser.cpp:421-431"
+     "ref": "opfor@5d0feba23202:src/dll/server_browser.cpp:421-431"
     }
    ],
    "file": "spec/engine/network.md",
@@ -195,7 +195,7 @@
     },
     {
      "kind": "code",
-     "ref": "opfor:src/dll/net.cpp:321-349"
+     "ref": "opfor@5d0feba23202:src/dll/net.cpp:321-349"
     }
    ],
    "file": "spec/engine/network.md",

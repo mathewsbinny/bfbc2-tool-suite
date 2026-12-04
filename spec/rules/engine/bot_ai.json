@@ -26,7 +26,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/probes.cpp:128"
+     "ref": "opfor@5d0feba23202:src/dll/probes.cpp:128"
     }
    ],
    "file": "spec/engine/bot_ai.md",
@@ -637,7 +637,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/dll/captureprobe.cpp:3-12"
+     "ref": "opfor@5d0feba23202:src/dll/captureprobe.cpp:3-12"
     }
    ],
    "file": "spec/engine/bot_ai.md",

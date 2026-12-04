@@ -84,7 +84,7 @@
     },
     {
      "kind": "doc",
-     "ref": "opfor:src/tools/ww2/wake_audit.py:107"
+     "ref": "opfor@5d0feba23202:src/tools/ww2/wake_audit.py:107"
     }
    ],
    "file": "spec/engine/vegetation.md",

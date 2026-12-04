@@ -58,7 +58,7 @@ campaign and `hostMultiplayerLocal` set it); with it the user reached a running 
 about 7 s) with no socket opened. A remote join passes 0 and is unchanged.
 
 [exe: BFBC2Game.exe createClient 0x54AEE0, selection at 0x54AF2C (22 bytes, continuing at 0x54AF42); setTransportMode 0x650E60: 0 in-memory 0x4F1E00, 1 sockets 0x4F1E60, 2 remote 0x5F0F40; play test 2026-10-12]
-[code: opfor:src/dll/patches.cpp:3-17] [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:98]
+[code: opfor@5d0feba23202:src/dll/patches.cpp:3-17] [doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:98]
 
 ### NET-SES-4: Offline matches open no sockets
 
@@ -127,7 +127,7 @@ DICE's alike) showed no map and no mode. A new mode must either take a key of it
 catalogue's mode name (OPFOR's DLL does the latter at 0x956C2F).
 
 [exe: BFBC2Game.exe row writer 0x956A80; key -> name walk 0x9293C0 (thiscall(UiManager+0xC3F34), ret 8) called at 0x956C2F; level lookup 0x918990; blank Conquest rows, 2026-11-16]
-[code: opfor:src/dll/server_browser.cpp:421-431]
+[code: opfor@5d0feba23202:src/dll/server_browser.cpp:421-431]
 
 ### NET-SB-3: Which levels a menu offers is the level's declaration
 
@@ -181,7 +181,7 @@ guard (MOD-IMP-1) wraps the executable's Winsock imports, which the UDP transpor
 DirtySock reaches Winsock through its own thunks, which call the same import slots.
 
 [exe: BFBC2Game.exe UDP socket methods 0x4E3290 (socket 0x4E32E9, bind 0x4E3301), 0x4E3350 (socket 0x4E337F, bind 0x4E33B6), sendto 0x4E3025, recvfrom 0x4EF52F; Havok socket 0xC6A3C0 (string 0x1481F80); DirtySock thunks 0xC55604-0xC5568E called from 0xD7DB7A-0xD7F963; WS2_32 IAT 0x14059AC-0x1405A4C]
-[code: opfor:src/dll/net.cpp:321-349]
+[code: opfor@5d0feba23202:src/dll/net.cpp:321-349]
 
 ### NET-TRN-3: The connection layer: a challenge handshake, ghosts, moves and voice
 
