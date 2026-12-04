@@ -2286,7 +2286,7 @@
 ],
 "id": "bf43-tutorial",
 "lane": "next",
-"note": "The 2026-11-15 ruling left the tutorial out of Pacific War. Under the baseline, Vanilla BF1943 is a 100% faithful reconstruction, and the user ruled on 2026-12-04 that it includes the tutorial.",
+"note": "The 2026-11-15 ruling left the tutorial out of Pacific War. Under the baseline, Vanilla BF1943 is a 100% faithful reconstruction, and the user ruled on 2026-12-04 that it includes the tutorial. USER-01-PREP (2026-12-04): BF1943's PLAY TUTORIAL menu entry is still routed as dropped in bfo's menu route tables; un-drop it as part of this task.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2920,7 +2920,7 @@
 "depends": [],
 "id": "bfo-tidy1",
 "lane": "next",
-"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no.",
+"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no. USER-01-PREP (2026-12-04): opfor-host's ui_state.rs and menu_canvas.rs (a host-drawn 7-button BF1943 menu) have no caller found; confirm and delete if dead.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -7976,7 +7976,7 @@
 "depends": [],
 "id": "menu-05",
 "lane": "later",
-"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory.",
+"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8021,7 +8021,7 @@
 "depends": [],
 "id": "menu-x360",
 "lane": "next",
-"note": "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision.",
+"note": "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision. Inventory ready 2026-12-04 (_rounds/user-01-prep/inventory.md (+ inventory.json)): per game the screen tree, movies, every item, Xbox-flagged items in 13 categories (gamer card, sign-in, achievements, leaderboards, friends/party, lobby, quick match, store, trial, storage device, voice, guide/veteran, redeem) with what bfo does today and a candidate option; BFBC1 111, BF1943 124, Onslaught Xbox front end 149 distinct flagged ids. Static only (no live walk past VR4's of 2026-12-03); button order and extern-gated conditions not recovered; whether LV3's hide filters (console.rs default_lv3_filters) reach the installed bundles is unproven (VR4 still saw some items). Noticed: BF1943's XBOX LIVE ARCADE entry sends quit; the trial timer still shows.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
