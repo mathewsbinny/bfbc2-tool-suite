@@ -1887,8 +1887,11 @@ category = "tooling"
 tags = ["repos"]
 raised = "2026-12-04"
 depends = ["bfo-data1"]
-body = "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json."
+body = "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json. Also (the user, 2026-12-04): the 8 env-gated opt-in tests become ordinary game-tier tests that discover their data (asset_preview_screenshots, g3 card_art / real_package_levels, g4 real_counts, g2 prepare on a stand-in root, game_view_package, project_versions canaries via small canary projects in tests/data, aptview real_bfbc1_xbox_movie skipping with a message when the console files are absent); and nav_parity::navigation_as_the_studio_showed_it is re-recorded on bfo after confirming ons_mp_002's 95 soldier spawns against DICE's Xbox data (the old 271 likely came from Napisal's PC level, as INSP-ONS1 found for ons_mp_004)."
 source = "_rounds/test-prune1/results.json (round TEST-PRUNE1, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user's answer to the coordinator, 2026-12-04", choice = "env-gated opt-in tests become ordinary game-tier tests; nav_parity is re-recorded (not removed)" },
+]
 
 [[task]]
 id = "bfo-defects"
@@ -9297,6 +9300,20 @@ source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
 ]
+
+[[task]]
+id = "rx-tools-6"
+code = "RX-TOOLS-6"
+title = "RX-TOOLS-1's data findings: nam_mp_002cq prepared without weather; renderqa's instanced undergrowth drawn without ugCacheColormap"
+lane = "next"
+repos = ["suite"]
+category = "tooling"
+tags = ["render-audit"]
+raised = "2026-12-04"
+depends = ["rx-tools-1"]
+score = { d = 2, t = 2, h = 4.0 }
+body = "RX-TOOLS-1 (2026-12-04): (1) the game-tier test stock_levels_resolve_as_their_folder_did fails on bfo because the prepared nam_mp_002cq copy has no weather data: find why prepare_level drops the Vietnam level's weather (where the game reads it from on bfo's install) and fix the preparation, not the test; (2) renderqa world draws instanced-only undergrowth dark because the ugCacheColormap texture isn't supplied: supply it the way the game's undergrowth cache does. Coral Sea's beach_grass_01_mesh part names not matching its database (layouts taken from mp_004) belong to SCR4b (BF1943's own undergrowth). The user asked for the best fix (2026-12-04)."
+source = "_rounds/rx-tools-1/results.json (round RX-TOOLS-1, 2026-12-04)"
 
 [[task]]
 id = "rx-xenia-1"
