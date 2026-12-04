@@ -4635,7 +4635,7 @@
 "nav",
 "retire"
 ],
-"title": "Retire NavKit / k-navbuild from OPFOR's multiplayer path (after CW14), freeze the DICE-parity rounds",
+"title": "Retire NavKit and k-navbuild altogether once causeway can replace them (MP, campaign and Onslaught paths); archive them inside bfbc2-tool-suite, not deleted",
 "version": ""
 },
 {

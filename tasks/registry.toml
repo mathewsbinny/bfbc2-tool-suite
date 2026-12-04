@@ -3246,7 +3246,7 @@ source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.j
 [[task]]
 id = "cw15"
 code = "CW15"
-title = "Retire NavKit / k-navbuild from OPFOR's multiplayer path (after CW14), freeze the DICE-parity rounds"
+title = "Retire NavKit and k-navbuild altogether once causeway can replace them (MP, campaign and Onslaught paths); archive them inside bfbc2-tool-suite, not deleted"
 lane = "later"
 repos = ["suite", "bfo"]
 category = "navai"
@@ -3259,6 +3259,7 @@ source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.j
 decisions = [
     { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; CW15 removes only the MP bot path's use of them" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "NavKit / DICE path-data parity is retired as a desired outcome; causeway must be a good navkit built to professional, industry-standard quality" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) after the project baseline", choice = "retire NavKit and k-navbuild altogether once causeway is ready to replace them (overrides the 2026-12-03 freeze for campaign / Onslaught .hpd); keep them archived within bfbc2-tool-suite, not deleted" },
 ]
 
 [[task]]
