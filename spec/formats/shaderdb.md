@@ -488,7 +488,7 @@ constant table offset (0x24); 0x14 literal (definition) table offset or 0; 0x18 
 The constant table, literal table and header tile `[0x24, virtual size)` without gaps. The header's physical offset +
 physical size must equal the physical section: the microcode ends the blob.
 
-Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1914-1975] [test: rust/bc2-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::quick] [data: all 735 vertex and 815 pixel shaders of BF1943's Wake database (doc)] [doc: docs/formats/xenos.md:11-23]
+Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1914-1975] [test: xenolith:platform/x360-xenos-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::quick] [data: all 735 vertex and 815 pixel shaders of BF1943's Wake database (doc)] [doc: docs/formats/xenos.md:11-23]
 
 ### XENOS-CON-2: Constant and literal tables
 
@@ -529,7 +529,7 @@ exec address; then ALU and fetch instructions, 3 words each, decoded as Xenia do
 BF1943 uses only exec, exec_end, predicated execs, predicated jumps and alloc: no loops, calls or memexport. The suite
 decodes every program of BF1943's and BFBC2's Xbox 360 databases and translates them to HLSL.
 
-Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1448] [test: rust/bc2-shader/tests/robust.rs::random_microcode] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::game] [doc: docs/formats/xenos.md:82-110]
+Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1448] [test: xenolith:platform/x360-xenos-shader/tests/robust.rs::random_microcode] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::game] [doc: docs/formats/xenos.md:82-110]
 
 ## Resource types
 

@@ -141,8 +141,10 @@ fn the_command_lines_and_their_exit_codes() {
 }
 
 /// `args` killed before each write step in turn, then `bfbc2 mods resume` and the command again: the files end as an
-/// uninterrupted run leaves them.
+/// uninterrupted run leaves them. Each step's run has a fake game copy of its own, so the steps run side by side
+/// (round TEST-PRUNE1); every step before the first run that is not stopped is checked.
 fn killed(tag: &str, prepare: &[&[&str]], args: &[&str]) {
+    use std::sync::atomic::{AtomicU32, Ordering};
     let g = game(tag);
     for p in prepare {
         assert_eq!(g.run(p, None).status.code(), Some(0));
@@ -150,24 +152,39 @@ fn killed(tag: &str, prepare: &[&[&str]], args: &[&str]) {
     assert_eq!(g.run(args, None).status.code(), Some(0));
     let want = g.files();
     drop(g);
-    for k in 1.. {
-        let g = game(tag);
-        for p in prepare {
-            assert_eq!(g.run(p, None).status.code(), Some(0));
+    let workers = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(1, 8));
+    let workers = u32::try_from(workers).unwrap_or(1);
+    // the first step past the command's last write step: its run is not stopped
+    let end = AtomicU32::new(u32::MAX);
+    let (want, end) = (&want, &end);
+    std::thread::scope(|s| {
+        for w in 1..=workers {
+            s.spawn(move || {
+                let mut k = w;
+                while k < end.load(Ordering::SeqCst) {
+                    let g = game(&format!("{tag}-{k}"));
+                    for p in prepare {
+                        assert_eq!(g.run(p, None).status.code(), Some(0));
+                    }
+                    let o = g.run(args, Some(k));
+                    if o.status.code() == Some(0) {
+                        end.fetch_min(k, Ordering::SeqCst);
+                        return;
+                    }
+                    assert_eq!(o.status.code(), Some(9), "{tag} step {k}: {}", text(&o));
+                    let r = g.run(&["resume"], None);
+                    assert_eq!(r.status.code(), Some(0), "{tag} step {k}: {}", text(&r));
+                    let again = g.run(args, None);
+                    assert_eq!(again.status.code(), Some(0), "{tag} step {k}: {}", text(&again));
+                    assert_eq!(&g.files(), want, "{tag}: killed before step {k}");
+                    assert!(!g.0.join("opfor/mods/.lock").exists() && !g.0.join("opfor/ledger/.lock").exists());
+                    k += workers;
+                }
+            });
         }
-        let o = g.run(args, Some(k));
-        if o.status.code() == Some(0) {
-            assert!(k > 3, "{tag}: {k} steps");
-            return;
-        }
-        assert_eq!(o.status.code(), Some(9), "{tag} step {k}: {}", text(&o));
-        let r = g.run(&["resume"], None);
-        assert_eq!(r.status.code(), Some(0), "{tag} step {k}: {}", text(&r));
-        let again = g.run(args, None);
-        assert_eq!(again.status.code(), Some(0), "{tag} step {k}: {}", text(&again));
-        assert_eq!(g.files(), want, "{tag}: killed before step {k}");
-        assert!(!g.0.join("opfor/mods/.lock").exists() && !g.0.join("opfor/ledger/.lock").exists());
-    }
+    });
+    let k = end.load(Ordering::SeqCst);
+    assert!(k > 3 && k < u32::MAX, "{tag}: {k} steps");
 }
 
 #[test]

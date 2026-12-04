@@ -41,7 +41,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 Bytes 4-7 are a BE u32 *H*: the number of bytes of the header part (the gzip member and any zero padding after it).
 The payload starts at byte 8 + *H*.
 
-Evidence: [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:173-178] [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:186] [code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:264-272] [test: xenolith:engines/frostbite-core/src/fbrb/header.rs::read_header_refuses] [test: rust/bc2-formats/tests/fbrb_robustness.rs::built_bundles_read_back]
+Evidence: [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:173-178] [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:186] [code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:264-272] [test: xenolith:engines/frostbite-core/src/fbrb/header.rs::read_header_refuses] [test: xenolith:engines/frostbite-core/tests/fbrb_robustness.rs::built_bundles_read_back]
 
 ### FBRB-HDR-3: The header part is one gzip member, then zeros
 
@@ -235,7 +235,7 @@ offset + size must not pass the payload's end. The suite refuses to read such an
 first missing byte; FbrbTool's unpack leaves the empty file it had created, then fails). Since offsets and sizes are
 u32, the decompressed payload is less than 4 GiB; the packer refuses a larger one.
 
-Evidence: [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:41-43] [test: xenolith:engines/frostbite-core/src/fbrb/read.rs::short_payload_is_refused] [test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::too_large] [test: rust/bc2-formats/tests/fbrb_robustness.rs::every_truncation_is_an_error_or_a_prefix]
+Evidence: [code: xenolith:engines/frostbite-core/src/fbrb/header.rs:41-43] [test: xenolith:engines/frostbite-core/src/fbrb/read.rs::short_payload_is_refused] [test: xenolith:engines/frostbite-core/src/fbrb/pack.rs::too_large] [test: xenolith:engines/frostbite-core/tests/fbrb_robustness.rs::every_truncation_is_an_error_or_a_prefix]
 
 ### FBRB-ENT-9: Names are looked up without case, the later entry winning
 
@@ -345,7 +345,7 @@ FBRB-HDR-8) as one gzip member with zlib level-6 deflate and .NET's member heade
 the payload, the entries in manifest order with the layout's padding, as one gzip member when zipped. Any bundle it
 writes reads back to the entries it was given.
 
-Evidence: [code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:222-272] [test: rust/bc2-formats/tests/writers.rs::packed_entries_come_back] [test: rust/bc2-gamefs/src/bundles_tests.rs::packs_a_folder] [test: rust/bc2-formats/tests/fbrb_robustness.rs::built_bundles_read_back]
+Evidence: [code: xenolith:engines/frostbite-core/src/fbrb/pack.rs:222-272] [test: xenolith:engines/frostbite-core/tests/writers.rs::packed_entries_come_back] [test: rust/bc2-gamefs/src/bundles_tests.rs::packs_a_folder] [test: xenolith:engines/frostbite-core/tests/fbrb_robustness.rs::built_bundles_read_back]
 
 ## Worked example
 

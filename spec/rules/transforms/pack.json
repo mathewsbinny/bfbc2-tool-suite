@@ -197,7 +197,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/tests/writers.rs::packed_entries_come_back"
+     "ref": "xenolith:engines/frostbite-core/tests/writers.rs::packed_entries_come_back"
     },
     {
      "kind": "retired-test",

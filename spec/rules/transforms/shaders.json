@@ -105,11 +105,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter"
+     "ref": "xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before"
+     "ref": "xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before"
     }
    ],
    "file": "spec/transforms/shaders.md",

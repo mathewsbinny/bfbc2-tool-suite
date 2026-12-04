@@ -14,6 +14,7 @@ use bc2_terragen::vegetation::{
     BiomeStats, Ground, Instance, Kind, Placed, Pose, TypeChoice, central, measure, place_biome,
 };
 use bc2_terragen::{Biome, Settings, generate};
+use std::sync::{Arc, Mutex, PoisonError};
 
 /// Three types of each kind, upright, standing on the ground.
 fn types() -> Vec<TypeChoice> {
@@ -41,8 +42,21 @@ fn types() -> Vec<TypeChoice> {
     out
 }
 
-fn placed(biome: Biome, seed: u64) -> (Ground, Vec<Placed>) {
-    let g = Ground::of_generated(&generate(&Settings::new(biome, 1024, 7)).unwrap());
+/// The biome's generated terrain (seed 7), made once for the binary's tests (round TEST-PRUNE1: the seed test made
+/// the same terrain three times).
+fn ground(biome: Biome) -> Arc<Ground> {
+    static MADE: Mutex<Vec<(Biome, Arc<Ground>)>> = Mutex::new(Vec::new());
+    let mut made = MADE.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some((_, g)) = made.iter().find(|(b, _)| *b == biome) {
+        return g.clone();
+    }
+    let g = Arc::new(Ground::of_generated(&generate(&Settings::new(biome, 1024, 7)).unwrap()));
+    made.push((biome, g.clone()));
+    g
+}
+
+fn placed(biome: Biome, seed: u64) -> (Arc<Ground>, Vec<Placed>) {
+    let g = ground(biome);
     let (_, out) = place_biome(&g, biome, &types(), &central(g.side()), seed, 1.0);
     (g, out)
 }

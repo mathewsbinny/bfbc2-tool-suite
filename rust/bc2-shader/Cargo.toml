@@ -12,7 +12,6 @@ repository.workspace = true
 x360-xenos-shader.workspace = true
 
 [dev-dependencies]
-proptest.workspace = true
 rayon.workspace = true
 
 [lints]

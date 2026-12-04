@@ -1742,7 +1742,7 @@ says which part.
 
 Its offline tests (`tests/test_inspector_offline.py`) and its part of `tests/test_viewers.py` went with it. What the
 editor shows was compared with what it showed before it went: the outliner in G1 (`inspector_parity.rs`), the
-property tree, references and referrers in GR1 (`inspect_parity.rs`: 1,074 objects of SP_01, MP_005, MP_009GR and
+property tree, references and referrers in GR1 (`inspector_parity.rs` since round TEST-PRUNE1, on the same load: 1,074 objects of SP_01, MP_005, MP_009GR and
 ONS_MP_004 - of every type the first, middle and last, every 50th group member, the most referencing and most
 referenced - 102,243 fields, 35,263 references, 1,939 referrers, all identical; the inspector's answers kept as
 digests in `rust/bc2-editor/tests/data/inspector_props_*.json.gz`). The folder kept this plan and a README saying

@@ -45,7 +45,6 @@ mod gameplay_tools;
 mod gr1;
 mod gr2;
 mod group_members;
-mod inspect_parity;
 mod inspector_parity;
 mod nav_parity;
 mod problems_panel;

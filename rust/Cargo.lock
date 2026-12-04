@@ -661,7 +661,6 @@ dependencies = [
 name = "bc2-shader"
 version = "0.1.0"
 dependencies = [
- "proptest",
  "rayon",
  "x360-xenos-shader",
 ]

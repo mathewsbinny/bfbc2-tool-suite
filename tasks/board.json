@@ -15415,6 +15415,23 @@
 },
 {
 "category": "tooling",
+"code": "TEST-PRUNE1",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "test-prune1",
+"lane": "run",
+"note": "The user's request (2026-12-04): remove the nonsensical tests that slow us down. Every test timed (per binary, per test) in the quick and game tiers; removed: bc2-formats' robustness / dbxedit_robustness / fbrb_robustness / writers and bc2-shader's forward_jumps / robust (byte-identical copies of xenolith's frostbite-core and x360-xenos-shader tests over the re-exported code; spec citations moved to xenolith:), the screenshot-only editor tests asset_browser_screenshots and g4::screenshots, inspect_parity.rs folded into inspector_parity.rs (the same four levels loaded once). Sped up: the mod manager's, bfbc2 mods' and the map installer's kill-at-every-step sweeps run their steps side by side, the Port Valdez Rush test leaves the every-stage checks to the game tier's sweep, which now runs its levels side by side, the vegetation tests make each biome's terrain once. Numbers in _rounds/test-prune1/results.json.",
+"onRoadmap": true,
+"repo": "suite · xenolith · bfo",
+"score": null,
+"tags": [],
+"title": "Prune the tests that slow the suite down: duplicates, screenshot-only tests, the kill sweeps run side by side",
+"version": ""
+},
+{
+"category": "tooling",
 "code": "TESTRUN",
 "contention": false,
 "date": "2026-10-16",

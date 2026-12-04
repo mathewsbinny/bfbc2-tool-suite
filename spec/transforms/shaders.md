@@ -109,8 +109,8 @@ vertex shader, and a translation with a jump's target moved by one block differs
 [data: 20 of 8,320 distinct Xbox programs take the forward emitter (all vertex shaders, one if / else shape); their 20 translations exact against xenos_exec on 512 vertices, both sides of each if / else run]
 [test: retired: bfbc2-shader-tools/tests/test_xdiff.py::forward_jumps]
 [test: retired: bfbc2-shader-tools/tests/test_xdiff.py::forward_programs]
-[test: rust/bc2-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter]
-[test: rust/bc2-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before]
+[test: xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::overlapping_forward_jumps_take_the_forward_emitter]
+[test: xenolith:platform/x360-xenos-shader/tests/forward_jumps.rs::what_the_forward_emitter_does_not_take_fails_as_before]
 
 ## 3. Around the code
 

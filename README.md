@@ -149,7 +149,7 @@ themes; the outliner against the retired Python Map Inspector's lists for SP_01,
 view drawn offscreen (not blank, the outline in the `selection` colour and nowhere else, picking, a click selecting,
 the command palette opening a top view) and each of the four levels drawn with a flag selected; round GR1's property
 tree, references and referrers against what the Map Inspector showed for 1,074 objects of the same four levels
-(`tests\inspect_parity.rs`, its answers kept as digests) and its Links, All fields and Measure driven headless
+(`tests\inspector_parity.rs`, its answers kept as digests) and its Links, All fields and Measure driven headless
 (`tests\gr1.rs`). Round G2's
 (`tests\g2.rs`, `tests\factions.rs`): every `view-*` / `scene-*` token found in a rendered frame, the overlays'
 contrast measured on the frame's own pixels, panel contrast and the third neutral's hue distance, the faction labels
