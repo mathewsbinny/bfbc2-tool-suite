@@ -10,12 +10,24 @@
     {
      "kind": "code",
      "ref": "opfor@5d0feba23202:src/tools/ww2/wake_translate.py:72-77"
+    },
+    {
+     "kind": "code",
+     "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_char_shaders.py:1-40"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite-shaders/src/translate.rs:243"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:apps/xenolith/src/cli.rs:857-859"
     }
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-SCOPE-1",
    "status": "implemented",
-   "title": "Dx10 / Dx11 entries of ported objects, terrain patches and strips",
+   "title": "Dx9, Dx10 and Dx11 entries of ported objects, terrain patches and strips",
    "variants": "PC, BF1943"
   },
   {
@@ -295,12 +307,20 @@
     {
      "kind": "doc",
      "ref": "bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:30-64"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite-shaders/src/dx9.rs:1-37"
+    },
+    {
+     "kind": "code",
+     "ref": "xenolith:engines/frostbite-shaders/src/translate.rs:1701"
     }
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-DX-1",
-   "status": "observed",
-   "title": "Dx10 and Dx11 take the same translation; Dx9 keeps donors",
+   "status": "implemented",
+   "title": "Dx10 and Dx11 take the same translation; Dx9 takes an SM3 translation",
    "variants": "PC"
   },
   {
