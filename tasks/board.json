@@ -9926,6 +9926,29 @@
 },
 {
 "category": "onslaught",
+"code": "ONS-PORT-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-port-03",
+"lane": "next",
+"note": "OPFOR-EXIT0 item B5. OPFOR's game copy kept Onslaught best times (onslaught_times.ini [best] Levels_ONS_MP_008 / _002) and profile flags ([redeemed] f2000, [unlocks] all_progression, [gamemode] pacific); archived in _archive/opfor-bfbc2/game-state-2026-12-04.tar.gz. The best times were copied to bfo's user/onslaught_times.ini (2026-12-04), which opfor-host's eras/onslaught_hud.rs already reads and writes for the PC-menu Onslaught page (ONS-M1). bfo reads [unlocks] all_progression from opfor.ini; [redeemed] f2000 is not read; [gamemode] pacific belongs to the retired Pacific War.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Onslaught personal bests and profile flags on the faithful Xbox port: keep them local and updated, wired to the port's own best-time UI",
+"version": ""
+},
+{
+"category": "onslaught",
 "code": "ONS-REPO-01",
 "contention": false,
 "date": "2026-12-04",
@@ -14801,11 +14824,11 @@
 "code": "SETUP-03",
 "contention": false,
 "date": "2026-12-04",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "setup-03",
 "lane": "next",
-"note": "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The baseline makes causeway a bfo dependency, so the product should not need the editor suite at run time for navmeshes. The navmeshes are built from EA level geometry, so like every other built asset they are baked on the player's machine (recipes ship, built output does not).",
+"note": "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The user ruled: navmeshes are a neutral data format for nemesis to read; package our causeway navmeshes with the bfo release rather than having Setup build them.",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
@@ -14816,7 +14839,7 @@
 "tags": [
 "baseline"
 ],
-"title": "Fresh-install navmeshes without the editor suite: bfo's Setup bakes causeway navmeshes through its pinned causeway crate, checked against published hashes",
+"title": "Ship pre-built causeway navmeshes with the battlefield-opfor release: the release pipeline bakes them with the pinned causeway, Setup installs and hash-checks them; no editor suite at install or run time",
 "version": ""
 },
 {
