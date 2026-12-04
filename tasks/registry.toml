@@ -1819,12 +1819,15 @@ source = "_rounds/bfo-data1/results.json inventory"
 id = "bfo-data3"
 code = "BFO-DATA3"
 title = "spec: re-cite the ~1,300 opfor: citations that resolve to the OPFOR checkout"
-lane = "later"
+lane = "done"
 repos = ["suite"]
 category = "docs"
 tags = ["spec"]
 raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-04"
 depends = ["bfo-data1"]
+version = "unreleased"
 body = "bc2-devtools spec.rs resolves opfor: citations to <projects>\\project-opfor-bfbc2 (spec/README.md:95): about 1,300 in 77 spec files (src/tools 506, docs/engine 474 - deleted in DOC1, src/dll 298). Re-cite to battlefield-opfor docs/research/opfor, private:, or a pinned git hash, or freeze them, so spec --check needs no OPFOR checkout."
 source = "_rounds/bfo-data1/results.json inventory"
 
