@@ -33,10 +33,10 @@ use bc2_levelwrite::{LevelWriter, MapProject, Op, Profile};
 use bc2_terragen::Biome;
 use bc2_terragen::vegetation::{BiomeStats, Kind, measure};
 
-/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
-/// beside / above the suite).
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+    bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// DICE's vegetation statistics per biome (TGEN-VEG-2): measured on the game copy's multiplayer terrains, printed,

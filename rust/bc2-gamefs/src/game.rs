@@ -415,6 +415,106 @@ pub fn test_game_copy(start: &Path) -> Option<PathBuf> {
         .filter(|g| g.join("Dist").join("win32").join("package.mft").is_file())
 }
 
+/// Round BFO-DATA7: the whole game a game-tier test reads as one flat game copy (`Dist\win32` + `Package` +
+/// `package.mft`, as levelwrite's export reads one): for battlefield-opfor its [`flat_view`] (the game copy with its
+/// modules - Vietnam, BF1943, BFBC1, Onslaught, the stock-MP overlay - laid over it as the game's router serves them),
+/// otherwise [`test_game_copy`]. None without one.
+#[must_use]
+pub fn test_game_view(start: &Path) -> Option<PathBuf> {
+    let root = test_root(start)?;
+    if !is_bfo_layout(&root) {
+        return test_game_copy(start);
+    }
+    static VIEW: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
+    VIEW.get_or_init(|| flat_view(&root).ok())
+        .clone()
+        .filter(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+}
+
+/// Round BFO-DATA7: battlefield-opfor's game as one flat folder, for the readers that take a flat game copy
+/// (`Dist\win32`, `Package`, `Dist\win32\package.mft`: levelwrite's export and its tests). Each file is a hard link to
+/// the file the game's router serves at that path - [`resolve_bundle_ref`]'s order: a module's `dist\<rel>` before
+/// `engine\Dist\win32\<rel>`, a module's `<rel>` before `engine\Package\<rel>` - and `package.mft` /
+/// `bundleManifest` are copies of the merged ones in `cache\` (when there). Nothing in battlefield-opfor is written;
+/// the view is `%TEMP%\bfbc2-game-view\<folder name>`, brought up to date on each call (a link whose size or time is
+/// not its source's is made again). Its readers only read it.
+///
+/// # Errors
+/// The view could not be made (no temporary folder, a link refused).
+pub fn flat_view(root: &Path) -> std::io::Result<PathBuf> {
+    fn files(dir: &Path, rel: &Path, skip_top: &[&str], out: &mut Vec<(PathBuf, PathBuf)>) {
+        let Ok(rd) = std::fs::read_dir(dir) else { return };
+        for e in rd.flatten() {
+            let name = e.file_name();
+            if rel.as_os_str().is_empty() && skip_top.iter().any(|s| name.eq_ignore_ascii_case(s)) {
+                continue;
+            }
+            let p = e.path();
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
+                files(&p, &rel.join(&name), skip_top, out);
+            } else {
+                out.push((rel.join(&name), p));
+            }
+        }
+    }
+    let same = |a: &Path, b: &Path| match (std::fs::metadata(a), std::fs::metadata(b)) {
+        (Ok(x), Ok(y)) => x.len() == y.len() && x.modified().ok() == y.modified().ok(),
+        _ => false,
+    };
+    let abs = std::path::absolute(root).unwrap_or_else(|_| root.to_path_buf());
+    let name = abs
+        .file_name()
+        .map_or_else(|| "root".to_owned(), |n| n.to_string_lossy().to_lowercase());
+    let view = std::env::temp_dir().join("bfbc2-game-view").join(name);
+    let engine = root.join("engine");
+    let modules = bfo_module_dirs(root);
+    let dist = Path::new("Dist").join("win32");
+    // (path in the view, source): the first source of a path wins, in the router's order
+    let mut want: std::collections::BTreeMap<String, (PathBuf, PathBuf)> = std::collections::BTreeMap::new();
+    let mut layer = |base: &Path, under: &Path, skip: &[&str]| {
+        let mut v = Vec::new();
+        files(base, Path::new(""), skip, &mut v);
+        for (rel, src) in v {
+            let at = under.join(&rel);
+            want.entry(at.to_string_lossy().to_lowercase()).or_insert((at, src));
+        }
+    };
+    for m in &modules {
+        layer(&m.join("dist"), &dist, &[]);
+    }
+    layer(&engine.join("Dist").join("win32"), &dist, &["package.mft", "bundleManifest"]);
+    for m in &modules {
+        layer(m, Path::new("Package"), &["dist"]);
+    }
+    layer(&engine.join("Package"), Path::new("Package"), &[]);
+    for (at, src) in want.values() {
+        let to = view.join(at);
+        if to.is_file() && same(&to, src) {
+            continue;
+        }
+        if let Some(parent) = to.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        if to.exists() {
+            std::fs::remove_file(&to)?;
+        }
+        std::fs::hard_link(src, &to)?;
+    }
+    std::fs::create_dir_all(view.join(&dist))?;
+    for f in ["package.mft", "bundleManifest"] {
+        let merged = root.join("cache").join(f);
+        let src = if merged.is_file() {
+            merged
+        } else {
+            engine.join("Dist").join("win32").join(f)
+        };
+        if src.is_file() {
+            std::fs::copy(&src, view.join(&dist).join(f))?;
+        }
+    }
+    Ok(view)
+}
+
 /// The environment variable naming the suite's command-line binary to run (round BFO-DATA7).
 pub const CLI_EXE_ENV: &str = "BFBC2_EXE";
 
