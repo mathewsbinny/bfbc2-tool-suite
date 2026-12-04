@@ -13214,13 +13214,40 @@
 },
 {
 "category": "shaders",
+"code": "RX-BF43-12",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [
+"rx-bf43-2"
+],
+"id": "rx-bf43-12",
+"lane": "next",
+"note": "RX-BF43-2 translates BF1943's own sky Environment programs. The PC engine resolves their 36 volumetric-cloud constants at 0x00BE33C0 and writes them every frame at 0x00BDDA10 (through 0x005BB850) from the level's DynamicCloudLayerData. bc2-render does not feed them, so its sky frame proves nothing either way. Blocks play: no.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"pacific",
+"render-audit",
+"tooling"
+],
+"title": "bc2-render draws the sky: volumetric cloud constants fed from the level's DynamicCloudLayerData, as the PC engine does",
+"version": ""
+},
+{
+"category": "shaders",
 "code": "RX-BF43-2",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
 "depends": [],
 "id": "rx-bf43-2",
-"lane": "next",
+"lane": "done",
 "note": "AUD-BF43 cluster CL2: Systems/Emitter/Shaders/* (12), Shaders/WaterOcean and Systems/Weather/Shaders/Surface/Environment{Main,CubemapMain,HalfResMain} are kept on DICE's BFBC2 programs: the xenolith log says 'system kept on donor: EngineContract: reads constants BF1943's blocks give no value and the PC engine does not write by name'. Blocks play: no (DICE emitters, ocean and sky environment drawn instead of BF1943's).",
 "onRoadmap": true,
 "repo": "xenolith · suite",

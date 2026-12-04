@@ -9030,14 +9030,35 @@ body = "RX-BF43-A computes the missing binormal for DICE's skinned layout as cro
 source = "_rounds/rx-bf43-a/results.json (round RX-BF43-A, 2026-12-04)"
 
 [[task]]
+id = "rx-bf43-12"
+code = "RX-BF43-12"
+title = "bc2-render draws the sky: volumetric cloud constants fed from the level's DynamicCloudLayerData, as the PC engine does"
+lane = "next"
+repos = ["suite"]
+category = "shaders"
+tags = ["pacific", "render-audit", "tooling"]
+raised = "2026-12-04"
+depends = ["rx-bf43-2"]
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "RX-BF43-2 translates BF1943's own sky Environment programs. The PC engine resolves their 36 volumetric-cloud constants at 0x00BE33C0 and writes them every frame at 0x00BDDA10 (through 0x005BB850) from the level's DynamicCloudLayerData. bc2-render does not feed them, so its sky frame proves nothing either way. Blocks play: no."
+scope = "Fix home: suite bc2-render: resolve and write the volumetric-cloud constants from the level's DynamicCloudLayerData the way 0x00BDDA10 does, so the sky draws offline on Dx9/10/11. Proof: sky frames of Wake, Iwo, Guadalcanal and Coral Sea with BF1943's translated programs, plus a BFBC2 level against DICE's own programs as the control; compare with Xenia (RX-XENIA-1) or in-game captures when they exist. Est 10 h."
+source = "_rounds/rx-bf43-2/results.json (round RX-BF43-2, 2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation after RX-BF43-2", choice = "teach our offline renderers to draw the sky, rather than proving it with a live session" },
+]
+
+[[task]]
 id = "rx-bf43-2"
 code = "RX-BF43-2"
 title = "BF1943 engine-contract systems: translate its own 12 emitter programs, WaterOcean and 3 weather Environment programs"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "suite"]
 category = "shaders"
 tags = ["pacific", "render-audit"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 5, t = 4, h = 30.0 }
 needs_slot = true
 est_h = 30.0
@@ -9265,6 +9286,7 @@ scope = "Fix home: suite bc2-render (emitter data -> particles drawn with the le
 source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's rulings of 2026-12-04, relayed by the coordinator (AUD-REG brief)", choice = "every shaded element 100% translated on Dx9/10/11; fix at the translator root cause; donors only where sha1-identical to DICE's PC copy; Dx9 cuts the DICE way only where D3D9's 16-sampler limit forces them" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation after RX-BF43-2", choice = "the emitter VTex vertex-shadow factor may be 0 (as DICE's PC VTex programs read it) only if it does not change how the particles look; prove it with an A/B against DICE's donor programs in this renderer" },
 ]
 
 [[task]]
