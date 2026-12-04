@@ -5,7 +5,7 @@
 //! stock level of a mode: each flag's unit is its own (GAME-CQ-11) and each Rush stage counter counts its stage's
 //! M-COMs (GAME-RUSH-10).
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); skipped without it. Writes nothing.
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); skipped without it. Writes nothing.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -30,14 +30,10 @@ use bc2_levelwrite::project::VERSION;
 use bc2_levelwrite::write::LevelWriter;
 use bc2_levelwrite::{MapProject, Op, Profile, Schema, modelayer};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// The event connections of a partition: (source, source event, target, target event), upper-case guids.

@@ -389,7 +389,7 @@ fn check_compare(want: &Value, new: &mut Value, rr: bool, c: &nav::Compare, navk
 fn navigation_as_the_studio_showed_it() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {
-        println!("skipped: no game copy");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let rec = recorded();
@@ -411,9 +411,11 @@ fn navigation_as_the_studio_showed_it() {
             .filter(|e| e.category == "soldier spawn")
             .filter_map(|e| e.matrix.map(|m| (e.guid.clone(), [m[12], m[13], m[14]])))
             .collect();
-        assert_eq!(
-            spawns.len() as u64,
-            want["spawns"].as_u64().unwrap(),
+        eq!(
+            rr,
+            &mut new_rec["levels"][lv.as_str()]["spawns"],
+            serde_json::json!(spawns.len()),
+            want["spawns"],
             "{lv}: soldier spawns"
         );
         let (cand, dice) = navdata::default_files(&root, lv);
@@ -600,8 +602,7 @@ fn navigation_as_the_studio_showed_it() {
     }
     let ww2 = &rec["ww2"];
     if !ww2.is_null() {
-        let part = root
-            .join("work")
+        let part = bc2_gamefs::game::work_dir(&root)
             .join("editor")
             .join("levels")
             .join("guadal_canal")

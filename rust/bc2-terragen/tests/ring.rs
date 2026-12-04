@@ -102,13 +102,11 @@ fn a_generated_ring_reads_back_stitched_as_dices() {
 
 const DICE_BEFORE: u64 = 1_356_998_400;
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// above the suite).
 fn game() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let g = root.join("game");
-    g.join("Dist").join("win32").join("levels").is_dir().then_some(g)
+    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) {

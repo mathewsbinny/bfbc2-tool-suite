@@ -267,27 +267,22 @@ fn level_xml_spawn_stages() {
     assert_eq!(p.pairs(), vec![(0, 0), (1, 0), (2, 1), (3, 1)]);
 }
 
-/// OPFOR's game copy (`OPFOR_GAME`, or `project-opfor-bfbc2\game` beside the suite) and battlefield-opfor's BFBC1
-/// module (`BFO_BFBC1`, or `battlefield-opfor\modules\bfbc1` beside it): the real levels' bundles.
+/// The real levels' bundles where the tools find them (round BFO-DATA7: battlefield-opfor - `BFO_ROOT`, or above the
+/// suite - its Vietnam and BFBC1 modules and its game copy's Package layer).
 fn level_bundle(lv: &str) -> Option<PathBuf> {
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let game = std::env::var_os("OPFOR_GAME").map(PathBuf::from).or_else(|| {
-        here.ancestors()
-            .map(|a| a.join("project-opfor-bfbc2").join("game"))
-            .find(|g| g.join("Package").is_dir())
-    });
-    let bc1 = std::env::var_os("BFO_BFBC1").map(PathBuf::from).or_else(|| {
-        here.ancestors()
-            .map(|a| a.join("battlefield-opfor").join("modules").join("bfbc1"))
-            .find(|g| g.join("levels").is_dir())
-    });
+    let root = bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR")))?;
     [
-        game.map(|g| g.join("Package").join("levels")),
-        bc1.map(|b| b.join("levels")),
+        bc2_gamefs::game::level_bundle_dir(&root, lv),
+        Some(
+            bc2_gamefs::game::game_dir(&root)
+                .join("Package")
+                .join("levels")
+                .join(lv),
+        ),
     ]
     .into_iter()
     .flatten()
-    .map(|d| d.join(lv).join("level-00.fbrb"))
+    .map(|d| d.join("level-00.fbrb"))
     .find(|p| p.is_file())
 }
 

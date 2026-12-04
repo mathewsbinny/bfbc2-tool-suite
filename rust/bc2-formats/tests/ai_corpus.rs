@@ -1,10 +1,10 @@
 //! The AI specification's data rules (`spec/engine/bot_ai.md`, `spec/model/ai_orders.md`) checked on DICE's AI
-//! partitions and campaign levels in Project OPFOR BFBC2's game copy (run by `run_tests.py game`; ignored by a plain
+//! partitions and campaign levels in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a plain
 //! `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test ai_corpus -- --ignored --nocapture
 //!
-//! The game copy is `OPFOR_ROOT`'s `game`, else `project-opfor-bfbc2\game` beside the suite. A test passes with a note
+//! The game copy is battlefield-opfor's `engine\` (`BFO_ROOT`, or found above the suite). A test passes with a note
 //! when it is missing. The measurements behind the observed rules are `examples/ai_probe.rs`.
 #![allow(
     // names are lower-cased before the extension test
@@ -24,18 +24,15 @@ use std::path::{Path, PathBuf};
 
 use bc2_formats::{dbx, fbrb};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// above the suite).
 fn game() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let g = root.join("game");
-    if g.join("Dist").join("win32").join("levels").is_dir() {
-        Some(g)
-    } else {
-        println!("skipped: no game copy (OPFOR_ROOT or beside the suite)");
-        None
-    }
+    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
+        .or_else(|| {
+            println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
+            None
+        })
 }
 
 fn bundles(dir: &Path) -> Vec<PathBuf> {

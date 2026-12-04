@@ -1,4 +1,4 @@
-//! The terrain codec (`bc2_formats::terrain_codec`, round E5) on DICE's terrains in Project OPFOR BFBC2's game copy
+//! The terrain codec (`bc2_formats::terrain_codec`, round E5) on DICE's terrains in battlefield-opfor's game copy
 //! (run by `run_tests.py game`; ignored by a plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test terrain_corpus -- --ignored --nocapture
@@ -7,7 +7,7 @@
 //! block decodes and encodes byte for byte and its min / max tree is the computed one (TERR-HF-9 - 11); a sub-terrain
 //! block's quadtree is the computed one and the block decodes and encodes byte for byte (TERR-HF-5; round TG2's
 //! sub-terrain writer); a material map decodes and encodes byte for byte (TERR-MM-1 - 4).
-//! The game copy is `OPFOR_ROOT`'s `game`, else `project-opfor-bfbc2\game` beside the suite; the test passes with a
+//! The game copy is battlefield-opfor's `engine` (`BFO_ROOT`, or found above the suite); the test passes with a
 //! note when it is missing.
 #![allow(
     clippy::unwrap_used,
@@ -25,13 +25,11 @@ use bc2_formats::{fbrb, terrain};
 
 const DICE_BEFORE: u64 = 1_356_998_400;
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// above the suite).
 fn game() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let g = root.join("game");
-    g.join("Dist").join("win32").join("levels").is_dir().then_some(g)
+    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) {

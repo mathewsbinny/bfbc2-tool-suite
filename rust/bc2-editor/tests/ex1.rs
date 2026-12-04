@@ -145,7 +145,7 @@ fn names_form_and_the_export_preview() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let _prepared = PreparedCopy(bc2_editor::package::cache_dir(&root, &id()));
     let dir = temp("preview");
     let (path, spec) = atacama(&game, &dir);
@@ -284,7 +284,7 @@ fn diff_panel_on_aurora_made_ww2_conquest() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let dir = temp("diff");
     let (path, bunker) = aurora_ww2(&game, &dir);
     for theme in ThemeId::ALL {

@@ -1,6 +1,6 @@
 //! Round TG4: vegetation, rocks and props on a generated terrain (spec `transforms/terrain_gen.md` TGEN-VEG-*).
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes only into a temporary folder; skipped without
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes only into a temporary folder; skipped without
 //! a game copy. Nothing is loaded in game.
 #![allow(
     clippy::unwrap_used,
@@ -33,14 +33,10 @@ use bc2_levelwrite::{LevelWriter, MapProject, Op, Profile};
 use bc2_terragen::Biome;
 use bc2_terragen::vegetation::{BiomeStats, Kind, measure};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// DICE's vegetation statistics per biome (TGEN-VEG-2): measured on the game copy's multiplayer terrains, printed,

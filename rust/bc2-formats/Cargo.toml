@@ -30,6 +30,8 @@ bumpalo.workspace = true
 [dev-dependencies]
 proptest.workspace = true
 stats_alloc.workspace = true
+# round BFO-DATA7: the game tier's tests find battlefield-opfor as the tools do
+bc2-gamefs.workspace = true
 
 [lints]
 workspace = true

@@ -1,6 +1,6 @@
 //! Team labels by faction on levels of each content profile, from the game copy's own data (read only): BFBC2
 //! levels from NavKit's unpack (`work\levels\<lv>`), the Package-only Vietnam and Pacific War (WW2) levels straight
-//! from their `level-00.fbrb` in memory. Skipped (with a note) without Project OPFOR BFBC2.
+//! from their `level-00.fbrb` in memory. Skipped (with a note) without battlefield-opfor.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::print_stdout, missing_docs)]
 
 use std::path::{Path, PathBuf};
@@ -18,9 +18,11 @@ fn opfor() -> Option<PathBuf> {
     }
 }
 
-/// The level partition: NavKit's unpack (a Package overlay first), else the Package bundle, else the Dist bundle.
+/// The level partition: NavKit's unpack (a Package overlay first), else the Package bundle, else the level's bundle
+/// where the tools find it (round BFO-DATA7: battlefield-opfor's modules - Vietnam's, BF1943's, Onslaught's - or the
+/// Dist layer).
 fn partition(root: &Path, lv: &str) -> Option<Vec<u8>> {
-    let work = root.join("work").join("levels").join(lv);
+    let work = bc2_gamefs::game::work_dir(root).join("levels").join(lv);
     for b in ["pkg", "dist"] {
         if let Ok(rd) = std::fs::read_dir(work.join(b).join("levels")) {
             for e in rd.flatten() {
@@ -34,11 +36,16 @@ fn partition(root: &Path, lv: &str) -> Option<Vec<u8>> {
             }
         }
     }
-    for top in [
-        root.join("game").join("Package").join("levels"),
-        root.join("game").join("Dist").join("win32").join("levels"),
-    ] {
-        let bundle = top.join(lv).join("level-00.fbrb");
+    let game = bc2_gamefs::game::game_dir(root);
+    for bundle in [
+        Some(game.join("Package").join("levels").join(lv)),
+        bc2_gamefs::game::level_bundle_dir(root, lv),
+        Some(game.join("Dist").join("win32").join("levels").join(lv)),
+    ]
+    .into_iter()
+    .flatten()
+    .map(|d| d.join("level-00.fbrb"))
+    {
         if bundle.is_file() {
             return partition_from_bundle(&bundle, lv).ok();
         }

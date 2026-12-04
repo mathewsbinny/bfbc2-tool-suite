@@ -62,13 +62,10 @@ pub fn plan(opfor: &Path, lv: &str) -> Plan {
     }
 }
 
-/// `<suite>\bin\bfbc2.exe` of the suite this editor was built in.
+/// `<suite>\bin\bfbc2.exe` of the suite this editor was built in (round BFO-DATA7: else the `bfbc2.exe` cargo built
+/// beside it, as in a round's worktree; `BFBC2_EXE` names another - [`bc2_gamefs::game::cli_exe`]).
 fn bin_exe() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("..")
-        .join("bin")
-        .join("bfbc2.exe")
+    bc2_gamefs::game::cli_exe(&Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join(".."))
 }
 
 /// The suite's command-line binary when it can prepare (round O4: `bfbc2.exe prepare_level`, NavKit's prepare and

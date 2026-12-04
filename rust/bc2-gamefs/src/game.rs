@@ -395,6 +395,72 @@ pub fn level_bundle_dir(root: &Path, lv: &str) -> Option<PathBuf> {
         .filter(|d| d.join("level-00.fbrb").is_file())
 }
 
+// ------------------------------------------------------------------------------------------- the game tier's data
+
+/// Round BFO-DATA7: the root a game-tier test reads, as the tools find it ([`find_opfor`] with no folder given):
+/// `BFO_ROOT`, a set `OPFOR_ROOT` (the explicit legacy override), then `battlefield-opfor` in `start` (a test's
+/// `CARGO_MANIFEST_DIR`) or any folder above it - so a round's worktree under `_rounds\` finds the projects folder's
+/// battlefield-opfor. None: no root (the test skips with a note).
+#[must_use]
+pub fn test_root(start: &Path) -> Option<PathBuf> {
+    find_opfor(None, true, Beside::Above(&[start])).ok()
+}
+
+/// Round BFO-DATA7: the game copy a game-tier test reads - [`game_dir`] of [`test_root`] (battlefield-opfor's
+/// `engine\`, a legacy root's `game\`), when it holds `Dist\win32\package.mft`.
+#[must_use]
+pub fn test_game_copy(start: &Path) -> Option<PathBuf> {
+    test_root(start)
+        .map(|r| game_dir(&r))
+        .filter(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+}
+
+/// The environment variable naming the suite's command-line binary to run (round BFO-DATA7).
+pub const CLI_EXE_ENV: &str = "BFBC2_EXE";
+
+/// Round BFO-DATA7: the suite's command-line binary (`bfbc2.exe`) the tools run: `BFBC2_EXE` when set, else
+/// `<suite>\bin\bfbc2.exe` (the prebuilt one in a checkout), else the one cargo built beside the running program (a
+/// round's worktree has no prebuilt `bin\`: a test's `target\<profile>\deps\<test>.exe` finds
+/// `target\<profile>\bfbc2.exe`). The `bin\` path when none is there (the caller says what is missing).
+#[must_use]
+pub fn cli_exe(suite: &Path) -> PathBuf {
+    if let Some(v) = std::env::var_os(CLI_EXE_ENV).filter(|v| !v.is_empty()) {
+        return PathBuf::from(v);
+    }
+    let bin = suite.join("bin").join("bfbc2.exe");
+    if bin.is_file() {
+        return bin;
+    }
+    std::env::current_exe()
+        .ok()
+        .and_then(|exe| {
+            exe.ancestors()
+                .skip(1)
+                .take(3)
+                .map(|d| d.join("bfbc2.exe"))
+                .find(|p| p.is_file())
+        })
+        .unwrap_or(bin)
+}
+
+/// The environment variable naming a retail BFBC2 install for the tests that need DICE's own files (round BFO-DATA7).
+pub const RETAIL_ENV: &str = "BFBC2_RETAIL";
+
+/// Round BFO-DATA7: the retail BFBC2 install (DICE's files as shipped, read only): `BFBC2_RETAIL`, else the data
+/// registry's `sources/bfbc2-retail` set (the user's install: `<drive>\Games\Battlefield Bad Company 2`). None when
+/// neither is a game install.
+#[must_use]
+pub fn retail_install() -> Option<PathBuf> {
+    if let Some(v) = std::env::var_os(RETAIL_ENV).filter(|v| !v.is_empty()) {
+        let p = PathBuf::from(v);
+        return Game::of_copy(&p).is_some().then_some(p);
+    }
+    let (reg, _) = crate::data::registry::open(None, None).ok()?;
+    let set = reg.get("sources", "bfbc2-retail").ok()?;
+    let p = reg.locate(set).path;
+    Game::of_copy(&p).is_some().then_some(p)
+}
+
 /// Resolves a `package.mft` bundle reference (`game:<rest>` or `package:<rest>`) against
 /// `opfor`, checking `modules\<era>\<rest>` first on Option B battlefield-opfor before
 /// falling back to `<game_dir>\Package\<rest>`.

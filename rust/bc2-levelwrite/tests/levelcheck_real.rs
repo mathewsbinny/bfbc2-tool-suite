@@ -4,7 +4,7 @@
 //! registration, and the stock level is wired as DICE shipped it: no crash, nothing broken. The compare view of
 //! the stock level against itself is empty and against the port lists the wiring that differs.
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes nothing; skipped without a game copy.
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes nothing; skipped without a game copy.
 #![allow(clippy::unwrap_used, clippy::print_stdout, clippy::indexing_slicing, missing_docs)]
 
 use std::path::PathBuf;
@@ -12,14 +12,10 @@ use std::time::Instant;
 
 use bc2_levelwrite::levelcheck::{self, Install, Options, Report, Severity};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn show(r: &Report, secs: f64) {
@@ -44,7 +40,7 @@ fn timed(inst: &Install, lv: &str) -> Report {
 fn av_p18_stock_opfor_and_bfbc1_levels() {
     let _gate = crate::gate();
     let Some(game) = game_dir() else {
-        println!("skipped: no game copy (project-opfor-bfbc2)");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let inst = Install::open(&game, "the game copy");

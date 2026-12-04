@@ -67,7 +67,7 @@ fn the_auto_layout_is_proposed_drawn_accepted_and_validated() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let dir = std::env::temp_dir().join(format!("bc2_editor_a1_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -197,7 +197,7 @@ fn several_proposals_side_by_side_with_vehicles_and_the_areas_after_accept() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let dir = std::env::temp_dir().join(format!("bc2_editor_proposals_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();

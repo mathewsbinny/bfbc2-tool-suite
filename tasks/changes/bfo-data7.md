@@ -1,0 +1,25 @@
+The game tier's tests read battlefield-opfor (or a retail install, or the data root) instead of Project OPFOR's
+folders, so they run again in a round's worktree and once OPFOR is gone (round BFO-DATA7).
+
+### Added
+- `bc2_gamefs::game::test_root` / `test_game_copy` (the root and game copy a game-tier test reads, found as the tools
+  find battlefield-opfor: `BFO_ROOT`, or above the suite), `retail_install` (`BFBC2_RETAIL`, else the data registry's
+  `sources/bfbc2-retail`) and `cli_exe` (`BFBC2_EXE`, else `<suite>\bin\bfbc2.exe`, else the `bfbc2.exe` cargo built
+  beside the running program: a worktree has no prebuilt `bin\`).
+- `tests/data/canary_projects` in bc2-levelwrite: small canary projects for `project_versions` (no game content).
+
+### Changed
+- About 35 game-tier tests (bc2-formats' corpus tests, bc2-levelwrite's export / gameplay / terrain tests, culltool,
+  real_levels, bc2-scene's kynapse_rect, bc2-terragen's ring / visual, bc2-cli's leveldiff, bc2-navbuild's
+  real_levels_mcom_stages) find their data through those helpers, never OPFOR's `game\` / `work\`. The DBX corpus test
+  reads the level bundles in memory instead of OPFOR's 14 GB of unpacked levels.
+- The editor's game-tier tests open `game_dir` (battlefield-opfor's `engine\`) instead of `<root>\game`; stand-in roots
+  link battlefield-opfor's `engine`, `modules` and `cache`.
+- The opt-in tests are ordinary game-tier tests that find their data: asset_preview_screenshots, g3's
+  card_art_on_the_real_game_copy and real_package_levels, g4's real_counts, g2's prepare on a stand-in root (MP_005),
+  game_view_package, project_versions (the committed canaries), aptview's real_bfbc1_xbox_movie (the data root's
+  extracted BFBC1; skipped with a message when absent). aptview's real_pc_movie reads DICE's main menu bundle.
+- dbxedit_parity compares against DICE's files read from the retail install's bundles.
+- nav_parity's baseline re-recorded on battlefield-opfor: ONS_MP_002 has 95 soldier spawns, DICE's Xbox count (the
+  old 271 were Napisal's PC level).
+- The editor's prepare and NavKit commands and levelwrite's stage sampler run `bc2_gamefs::game::cli_exe`.

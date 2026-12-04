@@ -15,7 +15,7 @@
 //!   colour / occlusion map shaded: XVAL-TERR-2 and XVAL-TERR-3 pass, the staged height field keeps the sculpted ground
 //!   in the wider range, the painted cells draw a DryGrass patch shader, the level bundle holds the shaded map.
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes only into a temporary folder; skipped without a
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes only into a temporary folder; skipped without a
 //! game copy. Nothing here is loaded in game: `spec/transforms/terrain_edit.md` section 5 is the playtest.
 #![allow(
     clippy::unwrap_used,
@@ -39,14 +39,10 @@ use bc2_levelwrite::mpconvert::LayerSpec;
 use bc2_levelwrite::terrainedit::{check_heights, check_materials, material_raster, write_heights, write_materials};
 use bc2_levelwrite::{MapProject, Op, Profile};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// A hill raised (+20 m over a 30 m disc) and a pit dug (-10 m over a 16 m square) on a height raster.

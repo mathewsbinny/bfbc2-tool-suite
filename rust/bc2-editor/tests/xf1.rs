@@ -66,7 +66,7 @@ fn undo_on_a_mode_project() {
             return;
         }
     };
-    let Ok(game) = bc2_levelwrite::export::Game::open(&root.join("game")) else {
+    let Ok(game) = bc2_levelwrite::export::Game::open(&bc2_gamefs::game::game_dir(&root)) else {
         println!("skipped: no game copy");
         return;
     };

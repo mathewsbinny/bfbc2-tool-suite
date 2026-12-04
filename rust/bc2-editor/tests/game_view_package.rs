@@ -2,9 +2,10 @@
 //! as the editor opens them (G3: prepared from their bundles), drawn with their own Dx11 databases read from the
 //! bundles in place. What each level is missing is printed (the view's notes), with its frame costs.
 //!
-//! Runs only with `BC2_R5C_PACKAGE_OPFOR` naming an OPFOR folder (a stand-in whose `game` is the game copy: the
-//! editor prepares the levels into its `work\editor\levels`), and `BC2_R5C_PACKAGE_LEVELS` (default
-//! `nam_mp_002cq,wake_island_s`). `BC2_EDITOR_SHOTS=<folder>` saves each view.
+//! Round BFO-DATA7: a game-tier test on battlefield-opfor as the editor finds it (`BFO_ROOT`, or above the suite; the
+//! editor prepares the levels into the root's work folder, in the data root), or the root `BC2_R5C_PACKAGE_OPFOR`
+//! names; `BC2_R5C_PACKAGE_LEVELS` (default `nam_mp_002cq,wake_island_s`). `BC2_EDITOR_SHOTS=<folder>` saves each
+//! view.
 #![cfg(windows)]
 #![allow(
     clippy::unwrap_used,
@@ -26,15 +27,20 @@ use bc2_editor::camera::{Camera, Projection};
 use bc2_editor::headless::Headless;
 
 #[test]
+#[ignore = "game tier: opens Package levels in the game-accurate view"]
 fn package_levels_in_the_game_accurate_view() {
     let _gate = crate::gate();
-    let Some(root) = std::env::var_os("BC2_R5C_PACKAGE_OPFOR").map(PathBuf::from) else {
-        println!("skipped: BC2_R5C_PACKAGE_OPFOR not set");
+    let given = std::env::var_os("BC2_R5C_PACKAGE_OPFOR").map(PathBuf::from);
+    let Ok(root) = bc2_editor::levels::find_opfor(given.as_deref()) else {
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let levels = std::env::var("BC2_R5C_PACKAGE_LEVELS").unwrap_or_else(|_| "nam_mp_002cq,wake_island_s".into());
     let shots = std::env::var_os("BC2_EDITOR_SHOTS").map(PathBuf::from);
-    let mut h = Headless::new([1600, 950]).unwrap();
+    let Ok(mut h) = Headless::new([1600, 950]) else {
+        println!("skipped: no graphics adapter");
+        return;
+    };
     for lv in levels.split(',') {
         let mut app = EditorApp::new(Some(&root), None).unwrap();
         h.settle(&mut app, 2);

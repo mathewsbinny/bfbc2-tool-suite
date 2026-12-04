@@ -1,11 +1,11 @@
 //! The Kynapse specification's corpus rules (`spec/formats/kynapse.md`, `spec/transforms/kynapse_generation.md`)
-//! checked on DICE's path data in Project OPFOR BFBC2's game copy (run by `run_tests.py game`; ignored by a plain
+//! checked on DICE's path data in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a plain
 //! `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test kynapse_corpus -- --ignored --nocapture
 //!
-//! Every `Output\win32\ai\levels\<level>\{infantry,vehicle}\pathdata.hpd` of the game copy (`OPFOR_ROOT`, else
-//! `project-opfor-bfbc2` beside the suite) is read. A test passes with a note when the folder is missing. The
+//! Every `Output\win32\ai\levels\<level>\{infantry,vehicle}\pathdata.hpd` of the game copy (`BFO_ROOT`'s `engine`,
+//! else battlefield-opfor's above the suite) is read. A test passes with a note when the folder is missing. The
 //! measurements behind the observed rules are `examples/kynapse_probe.rs`.
 #![allow(
     clippy::many_single_char_names,
@@ -23,7 +23,7 @@
 )]
 
 use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use bc2_formats::{hpd, kymesh};
 
@@ -34,13 +34,10 @@ struct File {
 }
 
 fn corpus() -> Vec<File> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let dir = root.join("game").join("Output").join("win32").join("ai").join("levels");
+    let game = bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap_or_default();
+    let dir = game.join("Output").join("win32").join("ai").join("levels");
     let Ok(rd) = std::fs::read_dir(&dir) else {
-        println!("skipped: no game copy's path data (OPFOR_ROOT or beside the suite)");
+        println!("skipped: no game copy's path data (battlefield-opfor: BFO_ROOT, or above the suite)");
         return Vec::new();
     };
     let mut levels: Vec<_> = rd.flatten().collect();

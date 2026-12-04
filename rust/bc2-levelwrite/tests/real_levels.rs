@@ -1,5 +1,6 @@
-//! levelwrite on real level partitions (round E2's proof): MP_005 and SP_01 from OPFOR's prepared levels and a WW2
-//! level (Guadalcanal) from OPFOR's `work\ww2`, each copied to a temp folder first (OPFOR's files are only read).
+//! levelwrite on real level partitions (round E2's proof): MP_005, SP_01 and a WW2 level (Guadalcanal, from the BF1943
+//! module) from battlefield-opfor's prepared levels, each copied to a temp folder first (the prepared files are only
+//! read).
 //!
 //! A project's log of moves, rotates, duplicates (with and without event connections), deletes (with and without)
 //! and typed field sets is applied to each base, and the edited partition:
@@ -37,39 +38,42 @@ use bc2_levelwrite::ops::{Duplicated, FieldSet, Moved};
 use bc2_levelwrite::write::refers_to;
 use bc2_levelwrite::{FieldType, FieldValue, LevelWriter, MapProject, Op, Profile, Rows, Schema, apply};
 
+/// The work folder holding the prepared levels (round BFO-DATA7: battlefield-opfor's, in the data root -
+/// `bfbc2 prepare_level --root <bfo> mp_005 sp_01 guadal_canal` prepares them).
 fn opfor() -> Option<PathBuf> {
-    if let Some(r) = std::env::var_os("OPFOR_ROOT").map(PathBuf::from).filter(|p| p.is_dir()) {
-        return Some(r);
-    }
-    let here = Path::new(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2"))
-        .find(|p| p.join("work").is_dir())
+    bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR"))).map(|r| bc2_gamefs::game::work_dir(&r))
 }
 
-/// The bases: (name, level, the partition in OPFOR's work folder).
-fn bases(root: &Path) -> Vec<(&'static str, &'static str, PathBuf)> {
+/// A file of a folder whatever the case of its name.
+fn any_case(dir: &Path, name: &str) -> PathBuf {
+    std::fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| {
+            p.file_name()
+                .is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case(name))
+        })
+        .unwrap_or_else(|| dir.join(name))
+}
+
+/// The bases: (name, level, the partition in the prepared levels; the WW2 level Guadalcanal from battlefield-opfor's
+/// BF1943 module, as OPFOR's `work\ww2` rebuild wrote it).
+fn bases(work: &Path) -> Vec<(&'static str, &'static str, PathBuf)> {
     let lv = |lv: &str, file: &str| -> PathBuf {
-        let b = root.join("work").join("levels").join(lv);
-        let pkg = b.join("pkg").join("levels").join(file);
+        let b = work.join("levels").join(lv);
+        let pkg = any_case(&b.join("pkg").join("levels"), file);
         if pkg.is_file() {
             pkg
         } else {
-            b.join("dist").join("levels").join(file)
+            any_case(&b.join("dist").join("levels"), file)
         }
     };
     vec![
         ("MP_005", "mp_005", lv("mp_005", "MP_005.dbx")),
         ("SP_01", "sp_01", lv("sp_01", "SP_01.dbx")),
-        (
-            "guadal_canal",
-            "guadal_canal",
-            root.join("work")
-                .join("ww2")
-                .join("guadal_canal")
-                .join("levels")
-                .join("guadal_canal.dbx"),
-        ),
+        ("guadal_canal", "guadal_canal", lv("guadal_canal", "guadal_canal.dbx")),
     ]
 }
 
@@ -210,7 +214,7 @@ fn moved(r: &Rows, by: [f32; 3]) -> Rows {
 fn edits_on_real_levels() {
     let _gate = crate::gate();
     let Some(root) = opfor() else {
-        println!("skipped: no game copy (project-opfor-bfbc2)");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let mut done = 0;

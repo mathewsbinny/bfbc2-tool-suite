@@ -1,8 +1,8 @@
 //! Round VW2's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12, "Round VW2"): the mode view layer's Rush stages
 //! as they are played, against L1's own simulation (`bfbc2-map-editor/placement/scripts/l1_measure.py` `simulate`,
 //! run on the same game copy: each stage's M-COMs and the bases and combat areas enabled while it is played); the
-//! weather states of a level and the export's weather choice. Reads OPFOR's game copy (found beside the suite, or
-//! `OPFOR_GAME`), writes only to a temporary folder; skipped where there is no game copy.
+//! weather states of a level and the export's weather choice. Reads bfo's game copy (`BFO_ROOT`, or found above the
+//! suite), writes only to a temporary folder; skipped where there is no game copy.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -21,14 +21,10 @@ use bc2_levelwrite::LevelWriter;
 use bc2_levelwrite::export::{self, Game};
 use bc2_levelwrite::modelayer;
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn level(game: &Game, lv: &str) -> LevelWriter {

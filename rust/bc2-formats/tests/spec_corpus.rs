@@ -1,13 +1,13 @@
 //! The specification's corpus rules (`spec/formats/*.md`, `spec/model/types.md`, `spec/model/references.md`) checked
-//! on DICE's bundles in Project OPFOR BFBC2's game copy (run by `run_tests.py game`; ignored by a plain `cargo test`):
+//! on DICE's bundles in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test spec_corpus -- --ignored --nocapture
 //!
 //! The corpus is DICE's: every `.fbrb` under the game copy dated before 2013 (OPFOR's installs and the bundles it
 //! changed are newer), read once in one pass that every test shares. The level corpus is every `.dbx` copy in those
 //! bundles under `levels/` (Dist and Package). Each test names the rules it proves (`// spec:`); the counts are those
-//! of 2026-11-22, the rules' `[data: ...]` lines. The game copy is `OPFOR_ROOT`'s `game`, else
-//! `project-opfor-bfbc2\game` beside the suite; a test passes with a note when it is missing.
+//! of 2026-11-22, the rules' `[data: ...]` lines. The game copy is battlefield-opfor's
+//! `engine` (`BFO_ROOT`, or found above the suite); a test passes with a note when it is missing.
 #![allow(
     clippy::case_sensitive_file_extension_comparisons,
     clippy::indexing_slicing,
@@ -46,13 +46,11 @@ const EMPTY_MEMBER: [u8; 20] = [
 /// 2013-01-01 00:00 UTC: DICE's last bundles are from 2012, OPFOR's from 2026.
 const DICE_BEFORE: u64 = 1_356_998_400;
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// above the suite).
 fn game() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let g = root.join("game");
-    g.join("Dist").join("win32").join("levels").is_dir().then_some(g)
+    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -968,7 +966,7 @@ fn map(pairs: &[(&str, u64)]) -> BTreeMap<String, u64> {
 macro_rules! need_corpus {
     () => {{
         let Some(c) = corpus() else {
-            println!("skipped: no game copy (OPFOR_ROOT or beside the suite)");
+            println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
             return;
         };
         c

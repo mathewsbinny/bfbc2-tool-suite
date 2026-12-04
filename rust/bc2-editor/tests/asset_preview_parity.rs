@@ -341,19 +341,22 @@ fn the_asset_preview_panel_draws_picks_and_hides() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The asset preview on the game copy in Dark and Light (`BC2_EDITOR_SHOTS`): `MP_005`'s guard tower from Place
-/// Objects with its edges and bounds, its destroyed state, and two rifles from the Meshes mode stacked, Side.
+/// The asset preview on the game copy in Dark and Light: `MP_005`'s guard tower from Place Objects with its edges and
+/// bounds, its destroyed state, and two rifles from the Meshes mode stacked, Side; Save picture is the command line's
+/// picture. Round BFO-DATA7: a game-tier test (it was opt-in); the pictures go to `BC2_EDITOR_SHOTS`, else a temporary
+/// folder removed at the end.
 #[test]
+#[ignore = "game tier: the asset preview on MP_005 in the editor"]
 fn asset_preview_screenshots() {
     let _gate = crate::gate();
-    let Some(shots) = shots() else {
-        println!("skipped: BC2_EDITOR_SHOTS is not set");
-        return;
-    };
     let Ok(root) = bc2_editor::levels::find_opfor(None) else {
-        println!("skipped: no game copy");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
+    let own_shots = shots().is_none();
+    let shots =
+        shots().unwrap_or_else(|| std::env::temp_dir().join(format!("bc2_gr3_pictures_{}", std::process::id())));
+    std::fs::create_dir_all(&shots).unwrap();
     if !crate::level_here("mp_005") {
         println!("skipped: MP_005 is not in this game copy");
         return;
@@ -457,4 +460,7 @@ fn asset_preview_screenshots() {
     assert!(saved.rgb == want.rgb, "Save picture is the command line's picture");
     println!("saved {} ({w} x {hh}), the command line's picture", file.display());
     let _ = std::fs::remove_dir_all(&tmp);
+    if own_shots {
+        let _ = std::fs::remove_dir_all(&shots);
+    }
 }

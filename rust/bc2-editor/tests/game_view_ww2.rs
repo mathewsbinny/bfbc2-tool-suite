@@ -9,10 +9,10 @@
 //! partition after the level (`weather/wake_island/guadal_canal`), not `weathersettings*`, which the view looked for
 //! by name in a folder it guessed.
 //!
-//! The levels live only in the game copy's `game\Package`; the editor prepares them into its `work\editor\levels`.
-//! So that nothing is written to OPFOR's `work\`, the test makes a stand-in OPFOR folder in temp whose `game` is a
-//! junction to the game copy (removed again at the end, the junction first), or uses `BC2_GW1_OPFOR` (a stand-in
-//! kept between runs: the levels stay prepared). `BC2_EDITOR_SHOTS=<folder>` saves each level's view
+//! The levels are Package levels (battlefield-opfor's BF1943 module); the editor prepares them into its
+//! `work\editor\levels`. So that nothing is written to the real root's work folder, the test makes a stand-in root in
+//! temp whose game folders are junctions to the real ones (removed again at the end, the junctions first), or uses
+//! `BC2_GW1_OPFOR` (a stand-in kept between runs: the levels stay prepared). `BC2_EDITOR_SHOTS=<folder>` saves each level's view
 //! in the dark and the light theme.
 //!
 //! Skipped (with a note) without the game copy's WW2 levels, a graphics adapter or Direct3D 11.
@@ -159,42 +159,63 @@ fn coverage(dev: &mut Device, world: &mut World, cam: &frame::Camera, target: [f
     (hits, drawn, on)
 }
 
-/// A stand-in OPFOR folder: `game` a junction to the game copy, an empty `work`.
+/// A stand-in root: the real root's game folders as junctions (battlefield-opfor's `engine`, `modules` and `cache`;
+/// a legacy root's `game`), an empty `work` (round BFO-DATA7: battlefield-opfor's WW2 levels are in its BF1943
+/// module, not `engine\Package`).
 struct StandIn {
     root: PathBuf,
-    made: bool,
+    links: Vec<PathBuf>,
 }
 
 impl StandIn {
-    fn new(game: &Path) -> Option<Self> {
+    fn new(real: &Path) -> Option<Self> {
         if let Some(r) = std::env::var_os("BC2_GW1_OPFOR").map(PathBuf::from) {
-            return Some(Self { root: r, made: false });
+            return Some(Self {
+                root: r,
+                links: Vec::new(),
+            });
         }
         let root = std::env::temp_dir().join(format!("bc2_gw1_{}", std::process::id()));
         std::fs::create_dir_all(root.join("work")).ok()?;
-        let ok = std::process::Command::new("cmd")
-            .args(["/c", "mklink", "/J"])
-            .arg(root.join("game"))
-            .arg(game)
-            .output()
-            .ok()?
-            .status
-            .success();
-        ok.then_some(Self { root, made: true })
+        let names: &[&str] = if bc2_gamefs::game::is_bfo_layout(real) {
+            &["engine", "modules", "cache"]
+        } else {
+            &["game"]
+        };
+        let mut me = Self {
+            root,
+            links: Vec::new(),
+        };
+        for n in names.iter().filter(|n| real.join(n).is_dir()) {
+            let link = me.root.join(n);
+            let ok = std::process::Command::new("cmd")
+                .args(["/c", "mklink", "/J"])
+                .arg(&link)
+                .arg(real.join(n))
+                .output()
+                .ok()?
+                .status
+                .success();
+            if !ok {
+                return None;
+            }
+            me.links.push(link);
+        }
+        Some(me)
     }
 }
 
 impl Drop for StandIn {
     fn drop(&mut self) {
-        if self.made {
-            // the junction first (never through it), then the prepared copies
+        // the junctions first (never through them), then the prepared copies
+        for link in &self.links {
             let _ = std::process::Command::new("cmd")
                 .args(["/c", "rmdir"])
-                .arg(self.root.join("game"))
+                .arg(link)
                 .output();
-            if !self.root.join("game").exists() {
-                let _ = std::fs::remove_dir_all(&self.root);
-            }
+        }
+        if !self.links.is_empty() && self.links.iter().all(|l| !l.exists()) {
+            let _ = std::fs::remove_dir_all(&self.root);
         }
     }
 }
@@ -207,19 +228,14 @@ fn ww2_levels_open_in_the_game_accurate_view() {
         println!("skipped: no game copy");
         return;
     };
-    let game = opfor.join("game");
     let wanted = std::env::var("BC2_GW1_LEVELS").unwrap_or_else(|_| "guadal_canal,iwo_jima_s".into());
     let lvs: Vec<&str> = wanted
         .split(',')
         .filter(|lv| {
-            let there = game
-                .join("Package")
-                .join("levels")
-                .join(lv)
-                .join("level-00.fbrb")
-                .is_file();
+            // round BFO-DATA7: a Package level of the game copy or of a battlefield-opfor module (BF1943's)
+            let there = bc2_editor::package::find(&opfor, lv).is_some();
             if !there {
-                println!("{lv}: skipped, not in the game copy's Package");
+                println!("{lv}: skipped, not an installed Package level of the game copy");
             }
             there
         })
@@ -238,7 +254,7 @@ fn ww2_levels_open_in_the_game_accurate_view() {
         println!("skipped: {e}");
         return;
     }
-    let stand_in = StandIn::new(&game).expect("a stand-in OPFOR folder with a junction to the game copy");
+    let stand_in = StandIn::new(&opfor).expect("a stand-in root with junctions to the game copy");
     // the editor falls back to OPFOR itself when the folder it is given has no `game`: the levels would then be
     // prepared into OPFOR's own work\editor\levels (it happened once, with a stand-in that had gone)
     let used = levels::find_opfor(Some(&stand_in.root)).unwrap();

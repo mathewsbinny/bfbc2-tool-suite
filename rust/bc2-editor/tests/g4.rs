@@ -502,15 +502,14 @@ fn top_bar_fits() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Every set's levels on the real game copy counted by kind (multiplayer, campaign, unknown); Edit existing level lists
+/// the multiplayer ones. Round BFO-DATA7: a game-tier test (it was opt-in, `BC2_EDITOR_G4_REAL`).
 #[test]
+#[ignore = "game tier: counts the real game copy's levels"]
 fn real_counts() {
     let _gate = crate::gate();
-    if std::env::var_os("BC2_EDITOR_G4_REAL").is_none() {
-        println!("skipped: set BC2_EDITOR_G4_REAL=1 to count the real game copy's levels");
-        return;
-    }
     let Ok(root) = levels::find_opfor(None) else {
-        println!("skipped: no Project OPFOR BFBC2");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let app = app_on(&root, None);

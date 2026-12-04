@@ -9,7 +9,7 @@
 //!   verification and the database checks); its cull leaves are the bunker's shape in Guadalcanal (two leaves), not
 //!   the template's (one); `mapexport check` passes every line, the new shader and cull lines among them.
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes only into a temporary folder (or
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes only into a temporary folder (or
 //! `BC2_XF1_STAGE`, kept for the install round trip); skipped without a game copy.
 #![allow(
     clippy::unwrap_used,
@@ -29,14 +29,10 @@ use bc2_levelwrite::mpconvert::LayerSpec;
 use bc2_levelwrite::ops::Placed;
 use bc2_levelwrite::{MapProject, Op, Profile, shaders};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 const BUNKER: &str = "objects/architecture/beach/radarbunker_t01/radarbunker_t01";

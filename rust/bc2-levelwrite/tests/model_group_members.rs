@@ -11,7 +11,7 @@
 //!   added one and a new client leaf for the second (the exclusive tree's slots moved up by one), the other groups'
 //!   files the same bytes as an export of the same project without the member edits.
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes only into a temporary folder (or
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes only into a temporary folder (or
 //! `BC2_MEMBER_EDIT_STAGE\<level>`, kept for the install round trip); skipped without a game copy.
 #![allow(
     clippy::unwrap_used,
@@ -31,14 +31,10 @@ use bc2_levelwrite::members::{self, GroupPhysics};
 use bc2_levelwrite::mpconvert::LayerSpec;
 use bc2_levelwrite::{LevelWriter, MapProject, Op, Profile};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's `engine\`, found as the tools find it - `BFO_ROOT`, or
+/// beside / above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// A level's own files (`levels/<lv>/...`, lower case) from its level bundles.

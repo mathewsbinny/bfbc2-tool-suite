@@ -495,7 +495,7 @@ fn suite() -> PathBuf {
 /// (`BFBC2_CLI_PYTHON=1`: always the Python).
 #[must_use]
 pub fn navkit_command() -> Vec<String> {
-    let exe = suite().join("bin").join("bfbc2.exe");
+    let exe = bc2_gamefs::game::cli_exe(&suite());
     if exe.is_file() && std::env::var("BFBC2_CLI_PYTHON").as_deref() != Ok("1") {
         vec![exe.display().to_string(), "navkit".to_owned()]
     } else {
