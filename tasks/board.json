@@ -7813,6 +7813,30 @@
 },
 {
 "category": "eras",
+"code": "GFX-04",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "gfx-04",
+"lane": "later",
+"note": "User 2026-12-05: improve anti-aliasing and shadow quality for BFBC1, BF1943 and BFBC2. All three draw through BFBC2 PC's renderer, so one host change covers them. BC1-RENDER-RE found the WorldRender settings (created 0x566050, WorldRenderer+0x94); shadow map size, slice count, cascade box and MSAA are read once when the renderer is made, so they must be set at creation, not live. Coordinator decisions: Hub option 'Graphics: Stock / Enhanced', Stock default (QoL, fidelity default); Dx10 / Dx11 only (GFX-01 scope); no TAA (no motion vectors); after the BFBC1 / BF1943 rendering-correctness work so comparisons are meaningful. Registered as medium term; the user may promote it to v1.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 19.0,
+"t": 3
+},
+"tags": [
+"graphics",
+"qol"
+],
+"title": "Opt-in Enhanced graphics for BFBC2, BFBC1 and BF1943 (Dx10 / Dx11): sharper, longer shadows, alpha-to-coverage on foliage, an SMAA pass, HBAO for the ported eras",
+"version": ""
+},
+{
+"category": "eras",
 "code": "GM0",
 "contention": false,
 "date": "2026-11-27",
