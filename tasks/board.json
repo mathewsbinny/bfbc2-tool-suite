@@ -3657,7 +3657,7 @@
 "depends": [],
 "id": "bot-11",
 "lane": "next",
-"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. No task covered commands yet. Research half (2026-12-05, _rounds/bot-11-12/design.md): all eras run BFBC2's squad / order / spot / radio code; squads +0xA8 team, +0xAC squad (24 none), +0xBC8 leader flags; join 0x54F430, make leader 0x548E60; orders per member (+0xB8C target, +0xB90 seq, +0xD78 attack/defend); server handler 0x659400; spotting 0x6B6A10; commo rose playback 0x800CF0 (client->server path open). Design: game squads as nemesis squad nodes, bot leaders turn the team plan into orders (20 s hysteresis), human orders override, per-team request board, skill-rated spotting. KEY GAP (hurts BOT-01 too): bfo creates only two nemesis commanders and no squads, so the team plan never runs live; host supports teams 1-2 only. Spec fix: bot_ai.md BOT-CTL-1 0x54F2A0 sets the squad, not the team. Estimate revised 12 h -> 24 h (RE 6, nemesis 8, host 6, live 4).",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. No task covered commands yet. Research half (2026-12-05, _rounds/bot-11-12/design.md): all eras run BFBC2's squad / order / spot / radio code; squads +0xA8 team, +0xAC squad (24 none), +0xBC8 leader flags; join 0x54F430, make leader 0x548E60; orders per member (+0xB8C target, +0xB90 seq, +0xD78 attack/defend); server handler 0x659400; spotting 0x6B6A10; commo rose playback 0x800CF0 (client->server path open). Design: game squads as nemesis squad nodes, bot leaders turn the team plan into orders (20 s hysteresis), human orders override, per-team request board, skill-rated spotting. KEY GAP (hurts BOT-01 too): bfo creates only two nemesis commanders and no squads, so the team plan never runs live; host supports teams 1-2 only. Spec fix: bot_ai.md BOT-CTL-1 0x54F2A0 sets the squad, not the team. Estimate revised 12 h -> 24 h (RE 6, nemesis 8, host 6, live 4). User decisions 2026-12-05: B1 in BFBC1 and BF1943 Vanilla offer BOTH: bots coordinate internally (faithful, default) or show BFBC2's orders, request wheel and spot markers; a choice in Setup and in the OPFOR Hub (BOT-14); BF1943+ may show them. B2 a bot squad leader hands the lead to a human who joins (opfor.ini switch to turn off); B3 only a squad's own leader orders it (BFBC2 rule); B4 acceptance at full DICE round lengths plus one shortened smoke pass; B5 Air Superiority: spare bots man the carrier AA.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -3682,7 +3682,7 @@
 "depends": [],
 "id": "bot-12",
 "lane": "next",
-"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not. Research half (2026-12-05, _rounds/bot-11-12/design.md): per-mode team planners (Conquest, Rush stage incl. BFBC1 Gold Rush, Squad Rush, Squad Deathmatch needs 4 teams in the host, Air Superiority = one 448.87 m capture sphere over the sea, Onslaught co-op follow). Estimate revised 10 h -> 22 h (planners 8, host readers 7, live 7). About 34 h of BOT-11/12 can be built and tested offline before a live slot.",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not. Research half (2026-12-05, _rounds/bot-11-12/design.md): per-mode team planners (Conquest, Rush stage incl. BFBC1 Gold Rush, Squad Rush, Squad Deathmatch needs 4 teams in the host, Air Superiority = one 448.87 m capture sphere over the sea, Onslaught co-op follow). Estimate revised 10 h -> 22 h (planners 8, host readers 7, live 7). About 34 h of BOT-11/12 can be built and tested offline before a live slot. User decisions 2026-12-05: B1 in BFBC1 and BF1943 Vanilla offer BOTH: bots coordinate internally (faithful, default) or show BFBC2's orders, request wheel and spot markers; a choice in Setup and in the OPFOR Hub (BOT-14); BF1943+ may show them. B2 a bot squad leader hands the lead to a human who joins (opfor.ini switch to turn off); B3 only a squad's own leader orders it (BFBC2 rule); B4 acceptance at full DICE round lengths plus one shortened smoke pass; B5 Air Superiority: spare bots man the carrier AA.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -3707,7 +3707,7 @@
 "depends": [],
 "id": "bot-13",
 "lane": "next",
-"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. The bar needs one measurable proof before release.",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. The bar needs one measurable proof before release. User decisions 2026-12-05: B1 in BFBC1 and BF1943 Vanilla offer BOTH: bots coordinate internally (faithful, default) or show BFBC2's orders, request wheel and spot markers; a choice in Setup and in the OPFOR Hub (BOT-14); BF1943+ may show them. B2 a bot squad leader hands the lead to a human who joins (opfor.ini switch to turn off); B3 only a squad's own leader orders it (BFBC2 rule); B4 acceptance at full DICE round lengths plus one shortened smoke pass; B5 Air Superiority: spare bots man the carrier AA.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -3722,6 +3722,31 @@
 "release"
 ],
 "title": "v1 bot acceptance gate: a live matrix per era x mode x vehicle class (objectives taken, every vehicle used, commands given and followed), run unattended",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-14",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bot-14",
+"lane": "next",
+"note": "User decision B1 (2026-12-05): incorporate both. Faithful is the default (matches the original games); BFBC2-style shows BFBC2's order / request / spotting UI in those eras. BF1943+ may show them either way. Builds on BOT-11's command layer.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 2,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"baseline"
+],
+"title": "Squad command display choice for BFBC1 and BF1943 Vanilla: Faithful (bots coordinate internally) or BFBC2-style (orders, request wheel, spot markers shown), chosen in Setup and in the OPFOR Hub",
 "version": ""
 },
 {
@@ -9085,7 +9110,7 @@
 "depends": [],
 "id": "menu-05",
 "lane": "next",
-"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01). User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar. Study 2026-12-05 (_rounds/menu-05/study.md): buildable per era via the engine's own menu teardown / reload (0x956650, 0x909710, 0x9294E0); 43-59 h after an 8-10 h Phase 0. User 2026-12-05 (A1): the BFBC2 / Vietnam console menu set comes from the user's BFBC2 Limited Edition Xbox 360 disc (battlefield-opfor original/bfbc2, gitignored), BFBC2's own console front end, instead of Onslaught's; Onslaught keeps its own front end (ONS-MENU-01) for Onslaught.",
+"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01). User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar. Study 2026-12-05 (_rounds/menu-05/study.md): buildable per era via the engine's own menu teardown / reload (0x956650, 0x909710, 0x9294E0); 43-59 h after an 8-10 h Phase 0. User 2026-12-05 (A1): the BFBC2 / Vietnam console menu set comes from the user's BFBC2 Limited Edition Xbox 360 disc (battlefield-opfor original/bfbc2, gitignored), BFBC2's own console front end, instead of Onslaught's; Onslaught keeps its own front end (ONS-MENU-01) for Onslaught. User decisions 2026-12-05: A1 BFBC2 / Vietnam console set from the BFBC2 Limited Edition Xbox 360 disc (MENU-12); A2 retire BF1943's Pacific-War PC-style menu, BF1943 uses its faithful Xbox menu only (MENU-13); A3 BFBC1 no PC menu, its console menus with MENU-06's mouse; A4 swap after matches AND on the idle top page (2 deliberate presses from the new device within 2 s, never on mouse motion alone, at most one per 30 s), Hub setting 'Menu style: Automatic / PC / Console', default Automatic; A5 Phase 0 live proof approved; A6 only the main menu swaps, HUD and in-match menus stay each era's own.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9274,6 +9299,31 @@
 "menus"
 ],
 "title": "BFBC2 Xbox 360 front end: inventory and port of the Limited Edition disc's console menus as the BFBC2 / Vietnam console menu set",
+"version": ""
+},
+{
+"category": "eras",
+"code": "MENU-13",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "menu-13",
+"lane": "next",
+"note": "User decision A2 (2026-12-05): retire it. The only 'PC set' BF1943 has is the retired Pacific War menu; BF1943 now has full mouse support in its Xbox menu (MENU-06, bfo 96b8248), so no swap is needed for it.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 1,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"menus",
+"bf1943-vanilla",
+"baseline"
+],
+"title": "Retire BF1943's Pacific-War PC-style menu: BF1943 boots its faithful Xbox menu only; drop [bf1943] native_menu and the PC-style mainmenu-00 bundle from install",
 "version": ""
 },
 {
