@@ -11,7 +11,8 @@
 //!
 //! The recorded files are DICE's, as NavKit's prepare unpacked them (`work\levels\<lv>\dist\...`): round BFO-DATA7
 //! reads them from the retail install's level bundles ([`bc2_gamefs::game::retail_install`]; battlefield-opfor's
-//! stockmp layer changes its levels) into a temporary folder laid out as the recording names them. Skipped (with a
+//! stockmp layer changes its levels) - the shipped or the patch's copy, whichever has the recorded SHA-1 (round
+//! TOOL-12, [`dice_files`]) - into a temporary folder laid out as the recording names them. Skipped (with a
 //! note) without the retail install; a recorded file that is no longer there unchanged is skipped and named, and at
 //! least half must be checked.
 #![allow(
@@ -173,39 +174,65 @@ impl Replay {
     }
 }
 
-/// DICE's files the recording names (`work\levels\<lv>\dist\<entry>`), read from the retail install's bundles of
-/// that level (`Dist\win32\levels\<lv>\*.fbrb`) and written under a temporary folder at the recorded paths (round
-/// BFO-DATA7). None without the retail install.
+/// DICE's files the recording names (`work\levels\<lv>\dist\<entry>`), read from the retail install and written under
+/// a temporary folder at the recorded paths (round BFO-DATA7). A level's files come in two DICE versions: the shipped
+/// one (`Dist\win32\levels\<lv>`, `game:` in the registry) and the patch's (`Package\levels\<lv>`, `package:`, which
+/// the game reads first). The copies NavKit's prepare had unpacked when DbxEditGUI was recorded mixed them -
+/// `levels\MP_005.dbx`, `MP_005_description.dbx` and `shaders.dbx` are the patch's, `levels\SP_01.dbx` and
+/// `Terrains\MP_005\MP_005.dbx` the shipped ones - so each file is taken from the bundle of the level's registered
+/// stacks (`level-00.fbrb`'s, then `terrain-00.fbrb`'s, in `Dist\win32\package.mft`'s order) whose copy has the
+/// recorded SHA-1; with none, the first copy found (the patch's before the shipped one), which the replay then skips
+/// and names. Round TOOL-12: reading `Dist\win32` alone gave the shipped `levels\MP_005.dbx` (1,278,046 bytes; the
+/// patch's has 1,281,569 and three more instances) as every graft's source, so each graft from it copied 3 fewer
+/// instances than DbxEditGUI's (194 differences). None without the retail install.
 fn dice_files(files: &[Value]) -> Option<PathBuf> {
     let retail = bc2_gamefs::game::retail_install()?;
     let root = std::env::temp_dir().join(format!("bc2_gr4_dice_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
-    let mut by_level: std::collections::BTreeMap<String, Vec<String>> = std::collections::BTreeMap::new();
-    for rel in files.iter().filter_map(|f| f["path"].as_str()) {
+    let mut by_level: std::collections::BTreeMap<String, Vec<(String, String)>> = std::collections::BTreeMap::new();
+    for f in files {
+        let (Some(rel), Some(want)) = (f["path"].as_str(), f["sha1"].as_str()) else {
+            continue;
+        };
         let parts: Vec<&str> = rel.split('\\').collect();
         if let ["work", "levels", lv, "dist", ..] = parts.as_slice() {
-            by_level.entry((*lv).to_owned()).or_default().push(rel.to_owned());
+            by_level
+                .entry((*lv).to_owned())
+                .or_default()
+                .push((rel.to_owned(), want.to_owned()));
         }
     }
     for (lv, rels) in by_level {
-        let dir = retail.join("Dist").join("win32").join("levels").join(&lv);
-        let mut bundles: Vec<PathBuf> = std::fs::read_dir(&dir).ok()?.flatten().map(|e| e.path()).collect();
-        bundles.sort();
-        for rel in rels {
+        let Some(level) = bc2_scene::levelprep::find_registered(&retail, &lv) else {
+            continue;
+        };
+        let bundles: Vec<(PathBuf, Vec<bc2_formats::fbrb::Entry>)> = level
+            .level
+            .iter()
+            .chain(&level.terrain)
+            .filter_map(|b| Some((b.path.clone(), bc2_formats::fbrb::entries_path(&b.path).ok()?.entries)))
+            .collect();
+        for (rel, want) in rels {
             let entry = rel.split('\\').skip(4).collect::<Vec<_>>().join("/");
-            let found = bundles.iter().find_map(|b| {
-                let h = bc2_formats::fbrb::entries_path(b).ok()?;
-                let e = h
-                    .entries
-                    .iter()
-                    .find(|e| !e.is_deleted() && e.name.eq_ignore_ascii_case(&entry))?;
-                bc2_gamefs::bundles::read_path(b, &[e.name.as_str()]).ok()?.pop()
-            });
-            if let Some(data) = found {
-                let to = root.join(rel.replace('\\', std::path::MAIN_SEPARATOR_STR));
-                std::fs::create_dir_all(to.parent().unwrap()).unwrap();
-                std::fs::write(to, data).unwrap();
-            }
+            let copies: Vec<(&Path, Vec<u8>)> = bundles
+                .iter()
+                .filter_map(|(b, entries)| {
+                    let e = entries
+                        .iter()
+                        .find(|e| !e.is_deleted() && e.name.eq_ignore_ascii_case(&entry))?;
+                    Some((
+                        b.as_path(),
+                        bc2_gamefs::bundles::read_path(b, &[e.name.as_str()]).ok()?.pop()?,
+                    ))
+                })
+                .collect();
+            let Some((from, data)) = copies.iter().find(|(_, d)| sha1(d) == want).or_else(|| copies.first()) else {
+                continue;
+            };
+            println!("{rel}: {}", from.display());
+            let to = root.join(rel.replace('\\', std::path::MAIN_SEPARATOR_STR));
+            std::fs::create_dir_all(to.parent().unwrap()).unwrap();
+            std::fs::write(to, data).unwrap();
         }
     }
     Some(root)
@@ -218,7 +245,7 @@ fn source(root: &Path, rel: &str) -> (String, EditDbx) {
 }
 
 #[test]
-#[ignore = "TOOL-12: 194 graft answers on MP_005SR differ from DbxEditGUI's (likely since 7221e524, the EditDbx arena merge: graft's model rewritten after the record); see results.json"]
+#[ignore = "game tier: DbxEditGUI's recorded answers on DICE's files from the retail install (bc2tools test game)"]
 fn the_inspector_gives_dbxeditguis_answers() {
     let _gate = crate::gate();
     let rec = recorded();

@@ -17253,8 +17253,8 @@
 "decided": false,
 "depends": [],
 "id": "tool-12",
-"lane": "next",
-"note": "BFO-DATA7: inputs identical to the record, but 194 graft answers differ; likely since 7221e524 (EditDbx arena merge, 2026-11-22: graft's model rewritten) the day after the answers were recorded (04da7174). Ignored under this task.",
+"lane": "merge",
+"note": "BFO-DATA7: inputs identical to the record, but 194 graft answers differ; likely since 7221e524 (EditDbx arena merge, 2026-11-22: graft's model rewritten) the day after the answers were recorded (04da7174). Ignored under this task. Round TOOL-12 (2026-12-04): not graft. The graft source levels\\MP_005.dbx was not the recorded file: the replay skipped it as a file under test (its SHA-1 differs) but still used it as every graft's source. DbxEditGUI was recorded on the patch's copy (Package\\levels\\mp_005, 1,281,569 bytes); the test read Dist\\win32 only (the shipped copy, 1,278,046 bytes, 3 instances fewer), so each graft from it copied 4,268 instances instead of 4,271 (1,112 instead of 1,115 into MP_005SR). graft is DbxEdit.cs's Graft step for step and unchanged since 7221e524. The test now takes each recorded file from the level's registered stacks by its recorded SHA-1 (the recording mixes patch and shipped copies): 19 of 19 files, 1,232 steps identical.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {

@@ -7676,3 +7676,26 @@ The change covers the whole plume; the dense lower column loses the sun's warm k
   nothing (HDR sum 0), with a device depth of 0 (far) they draw as above. DICE's draw nothing the other way round.
 - **Translated Dx9** (Wake Island, Harbour, Greenacres; both layouts): nothing drawn; the pixel shaders read
   `invScreenSize` (c3), which the PC engine never names; Wake Island's vertex program places no pixel at all.
+
+## TOOL-12: dbxedit_parity's 194 graft differences were the test's input, not graft (2026-12-04, branch `tool-12`)
+
+DbxEditGUI's recording (round GR4) against the inspector, replayed on DICE's files from the retail install.
+
+| Run | Files checked | Steps | Differences | Every graft from `levels\MP_005.dbx` copies |
+|---|---|---|---|---|
+| main (`Dist\win32` bundles only) | 16 of 19 (skipped: `MP_005.dbx`, `MP_005_description.dbx`, `shaders.dbx`) | 1,045 | 194 | 4,268 (1,112 into MP_005SR) |
+| DbxEditGUI's record (the log lines' SHA-1 matched by count) | 19 | 1,232 | - | 4,271 (1,115 into MP_005SR) |
+| `package.mft`'s stacks, `Package\` first (the game's order) | 17 of 19 (skipped: `SP_01.dbx`, `Terrains\MP_005\MP_005.dbx`) | 1,077 | 0 | 4,271 |
+| this round: each file by its recorded SHA-1 from the level's stacks | 19 of 19 | 1,232 | 0 | 4,271 |
+
+- `levels\MP_005.dbx`: shipped copy (`Dist\win32\levels\mp_005\level-00.fbrb`), 1,278,046 bytes, 4,681 instances,
+  SHA-1 `b1b3f3cf`. Patch's copy (`Package\levels\mp_005\level-00.fbrb`, which `package.mft` lists first),
+  1,281,569 bytes, SHA-1 `c71fab5c`: the recorded one.
+- The graft closure on the shipped copy is 4,268 instances under DbxEdit.cs's rule and under a looser rule (any
+  attribute or text containing a known guid). On the patch's copy the same code copies DbxEditGUI's 4,271.
+- `editor::graft`, `import_element` and `local_references` are DbxEdit.cs's `Graft` / `Import` / `Collect` step for
+  step. They are unchanged from the suite's copy at 7221e524 to xenolith v0.3.0 (`c90e062`).
+- The recorded set mixes the two versions. From `Package\`: `levels\MP_005.dbx`, `MP_005_description.dbx`,
+  `levels\mp_005\shaders.dbx`. From `Dist\win32`: `levels\SP_01.dbx`, `Terrains\MP_005\MP_005.dbx` (both also in
+  `Package\` with other bytes); every other file matched its `Dist\win32` copy.
+- The data root's prepared `work\opfor-bfbc2\levels\mp_005\dist\levels\MP_005.dbx` (Dec 1) is the shipped copy.
