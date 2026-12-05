@@ -55,7 +55,7 @@ fn laguna(game: &Game, dir: &Path) -> PathBuf {
 }
 
 #[test]
-#[ignore = "task to be opened (BFO-DATA7 finding): export reader reads engine MP_003, editor the routed one (XVAL-EDIT-1)"]
+#[ignore = "TOOL-11: export reader reads engine MP_003, editor the routed one (XVAL-EDIT-1)"]
 // spec: XVAL-PLACE-2, XVAL-PLACE-3, XVAL-PLACE-4, XLAY-AUTO-1
 fn the_auto_layout_is_proposed_drawn_accepted_and_validated() {
     let _gate = crate::gate();

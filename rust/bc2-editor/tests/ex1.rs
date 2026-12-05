@@ -277,7 +277,7 @@ fn aurora_ww2(game: &Game, dir: &Path) -> (PathBuf, String) {
 }
 
 #[test]
-#[ignore = "task to be opened (BFO-DATA7 finding): the export reader opens only bfo's engine, not its modules (empty WW2 layer)"]
+#[ignore = "TOOL-11: the export reader opens only bfo's engine, not its modules (empty WW2 layer)"]
 fn diff_panel_on_aurora_made_ww2_conquest() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {

@@ -218,7 +218,7 @@ fn source(root: &Path, rel: &str) -> (String, EditDbx) {
 }
 
 #[test]
-#[ignore = "task to be opened (BFO-DATA7 finding): 194 graft answers on MP_005SR differ from DbxEditGUI's (likely since 7221e524, the EditDbx arena merge: graft's model rewritten after the record); see results.json"]
+#[ignore = "TOOL-12: 194 graft answers on MP_005SR differ from DbxEditGUI's (likely since 7221e524, the EditDbx arena merge: graft's model rewritten after the record); see results.json"]
 fn the_inspector_gives_dbxeditguis_answers() {
     let _gate = crate::gate();
     let rec = recorded();
