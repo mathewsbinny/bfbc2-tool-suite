@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12", "bf43-setup-02", "repo-10", "tool-13", "tool-14", "setup-06", "bf43-port-09", "bf43-port-10", "bf43-port-11", "bf43-port-12", "bf43-setup-04", "bf43-setup-05"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12", "bf43-setup-02", "repo-10", "tool-13", "tool-14", "setup-06", "bf43-port-09", "bf43-port-10", "bf43-port-11", "bf43-port-12", "bf43-setup-04", "bf43-setup-05", "bf43-port-13"]
 
 [[priority]]
 rank = 4
@@ -1825,7 +1825,7 @@ tags = ["bf1943-vanilla", "bf1943-plus", "release"]
 raised = "2026-12-05"
 score = { d = 3, t = 4, h = 7.0 }
 est_h = 7.0
-body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files."
+body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. Done in part 2026-12-05 (xenolith 34c1efa): `xenolith bf1943-made` (reads only stock BFBC2 PC + xenolith's BF1943 XBLA port; --no-vietnam-donor gates the one Vietnam-donor P1 entry, the pause-menu music) proves 64 of 140 P1 entries byte-exact (gametips 10/10, menu-music 2/3, loading-music 4/8, stings 33/69, terrain 4/17, ui 11/33). 35 wave .res cannot be byte-exact (recipe hashes come from older SIMD-decoder conversions, 10-25 bytes off) and 12 ui entries come from bfo's era-parity, not the rebuild: BF43-PORT-13. Not ported (P4): terrain dbx / Visual.res, Concrete_01_RGB, 6 radio SoundTemplates, 4 minimap .res, icons_nam0, 4 weapon icons."
 scope = "Port the P1 producers from OPFOR's archived src/tools/ww2 (read-only reference) to xenolith; bf1943-assemble proves every P1 entry's SHA-1 from the player's files. Est 6-8 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
 
@@ -1873,6 +1873,21 @@ est_h = 50.0
 body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. About 9,000 entries."
 scope = "Split into rounds by producer family; first move the suite's bc2-convert pieces the producers need into xenolith (suite keeps depending on xenolith, never back). Each family proven by SHA-1 through bf1943-assemble. Est 40-60 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
+
+[[task]]
+id = "bf43-port-13"
+code = "BF43-PORT-13"
+title = "BF1943 recipes: re-derive the 35 wave entries from today's decoder, source 12 ui entries from era-parity, find hud_root.dbx's producer, and wire bf1943-made into bfo's port-bf1943"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["bf1943-vanilla", "bf1943-plus", "release"]
+raised = "2026-12-05"
+score = { d = 1, t = 3, h = 3.0 }
+est_h = 3.0
+body = "BF43-PORT-09: (1) 35 wave .res recipe lines hold hashes from older conversions made with the SIMD decoder path; today's Rust decoder matches ffmpeg's C path (the 2026-11-22 oracle sound ruling), so the recipe lines are re-derived from today's converter, not chased. (2) 12 ui entries are bfo era-parity output (mp_common ingame-00), so the recipe sources them from there or era-parity runs before assembly. (3) hud_root.dbx (3a72...) matches no known output. (4) bfo's port-bf1943 must call bf1943-made before assemble, and bfo's xenolith pin moves to 34c1efa or later."
+scope = "Re-derive the 35 lines with a recorded reason; route the 12 ui entries; trace hud_root.dbx's producer (old rebuild source, archived) and port or re-derive it; wire bf1943-made + pin bump in bfo (with REPO-07's one-pin rule). Proof: bf1943-assemble on a scratch target reports only P2-P4 entries missing. Est 3 h."
+source = "round BF43-PORT-09 (2026-12-05), _rounds/bf43-port-09/results.json; xenolith 34c1efa"
 
 [[task]]
 id = "bf43-review"

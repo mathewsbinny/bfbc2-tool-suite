@@ -2541,7 +2541,7 @@
 "depends": [],
 "id": "bf43-port-09",
 "lane": "next",
-"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files.",
+"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. Done in part 2026-12-05 (xenolith 34c1efa): `xenolith bf1943-made` (reads only stock BFBC2 PC + xenolith's BF1943 XBLA port; --no-vietnam-donor gates the one Vietnam-donor P1 entry, the pause-menu music) proves 64 of 140 P1 entries byte-exact (gametips 10/10, menu-music 2/3, loading-music 4/8, stings 33/69, terrain 4/17, ui 11/33). 35 wave .res cannot be byte-exact (recipe hashes come from older SIMD-decoder conversions, 10-25 bytes off) and 12 ui entries come from bfo's era-parity, not the rebuild: BF43-PORT-13. Not ported (P4): terrain dbx / Visual.res, Concrete_01_RGB, 6 radio SoundTemplates, 4 minimap .res, icons_nam0, 4 weapon icons.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -2630,6 +2630,31 @@
 "release"
 ],
 "title": "BF1943 fresh install, producers P4: the level build (weapons, vehicles, objects, fx, sounds, soldiers, weather, shaders), several rounds; moves the suite's bc2-convert code into xenolith",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-PORT-13",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-port-13",
+"lane": "next",
+"note": "BF43-PORT-09: (1) 35 wave .res recipe lines hold hashes from older conversions made with the SIMD decoder path; today's Rust decoder matches ffmpeg's C path (the 2026-11-22 oracle sound ruling), so the recipe lines are re-derived from today's converter, not chased. (2) 12 ui entries are bfo era-parity output (mp_common ingame-00), so the recipe sources them from there or era-parity runs before assembly. (3) hud_root.dbx (3a72...) matches no known output. (4) bfo's port-bf1943 must call bf1943-made before assemble, and bfo's xenolith pin moves to 34c1efa or later.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 1,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "BF1943 recipes: re-derive the 35 wave entries from today's decoder, source 12 ui entries from era-parity, find hud_root.dbx's producer, and wire bf1943-made into bfo's port-bf1943",
 "version": ""
 },
 {
