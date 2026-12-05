@@ -1956,7 +1956,7 @@
 "depends": [],
 "id": "bc1-fix-06",
 "lane": "next",
-"note": "User 2026-12-04: the BFBC1 campaign is required for v1.0. MENU-09's live runs: every BFBC1 SP level reaches the in-game load marker, then faults reading null+0x24 inside a recursive type-check tree walk (0x58F9F0, from 0x5ABA10 / 0x5AC4C0) or in 0x5AC4C0 itself (stack via 0x5AD83C, 0x5AF60F); one first-chance fault before each. Those runs went through RenderDoc; LIVE-CRASH1 ran SP_06 / SP_07 without RenderDoc and did not crash, so RenderDoc (timing or hooks) is a suspect, not a proof.",
+"note": "User 2026-12-04: the BFBC1 campaign is required for v1.0. MENU-09's live runs: every BFBC1 SP level reaches the in-game load marker, then faults reading null+0x24 inside a recursive type-check tree walk (0x58F9F0, from 0x5ABA10 / 0x5AC4C0) or in 0x5AC4C0 itself (stack via 0x5AD83C, 0x5AF60F); one first-chance fault before each. Those runs went through RenderDoc; LIVE-CRASH1 ran SP_06 / SP_07 without RenderDoc and did not crash, so RenderDoc (timing or hooks) is a suspect, not a proof. MENU-09 (2026-12-05): SP_06 also crashes WITHOUT RenderDoc (sessions/097_bfbc1_sp_06_hot_zone_nord): RenderDoc is not the cause.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2178,6 +2178,30 @@
 "fidelity"
 ],
 "title": "BF1943 Vanilla installs stand-in weapons (expack, wrench, k98) and possibly BFBC2-balanced rebuild blueprints: Vanilla must use BF1943's own weapons and gadgets",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-FIX-06",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-06",
+"lane": "next",
+"note": "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"menus"
+],
+"title": "BF1943 loading screens show the donor level's name (PORT VALDEZ); Coral Sea shows 'Missing GM tag: airsuperiority'",
 "version": ""
 },
 {
@@ -9008,7 +9032,7 @@
 "depends": [],
 "id": "menu-09",
 "lane": "next",
-"note": "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too.",
+"note": "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too. Done in part 2026-12-05 (bfo menu-09 bbf1ba9): every installed level is listed in its era's menus and registered (BFBC2 54/54, Vietnam 20/20, BFBC1 15/15, BF1943 4/4, Onslaught 4 of 5 with ONS_MP_005GR kept out); live, 98 sessions with a RenderDoc capture each: all 41 BFBC2 MP, 20 Vietnam and 4 Onslaught levels reach SELECT SPAWN POINT in the right mode, 8 BFBC1 MP reach the in-game menu, BF1943's 4 reach CHOOSE KIT, all 13 BFBC2 SP load (6 black at 90 s with 490-1215 draws, likely intro movie / fade); all 7 BFBC1 SP crash in the load, also without RenderDoc (BC1-FIX-06). Fixed: BFBC1 console map / server lists from maps.ini (8 maps, not 4); BFBC1 row index starts the chosen row; BFBC1 server browser no longer lists campaign missions; sync-cache adds module base-layer bundles to bundleManifest. Not tested: spawning and walking the menu pages (a Windows Firewall prompt held focus all run).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
