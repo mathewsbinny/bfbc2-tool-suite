@@ -17331,7 +17331,7 @@
 "decided": false,
 "depends": [],
 "id": "tool-12",
-"lane": "merge",
+"lane": "done",
 "note": "BFO-DATA7: inputs identical to the record, but 194 graft answers differ; likely since 7221e524 (EditDbx arena merge, 2026-11-22: graft's model rewritten) the day after the answers were recorded (04da7174). Ignored under this task. Round TOOL-12 (2026-12-04): not graft. The graft source levels\\MP_005.dbx was not the recorded file: the replay skipped it as a file under test (its SHA-1 differs) but still used it as every graft's source. DbxEditGUI was recorded on the patch's copy (Package\\levels\\mp_005, 1,281,569 bytes); the test read Dist\\win32 only (the shipped copy, 1,278,046 bytes, 3 instances fewer), so each graft from it copied 4,268 instances instead of 4,271 (1,112 instead of 1,115 into MP_005SR). graft is DbxEdit.cs's Graft step for step and unchanged since 7221e524. The test now takes each recorded file from the level's registered stacks by its recorded SHA-1 (the recording mixes patch and shipped copies): 19 of 19 files, 1,232 steps identical.",
 "onRoadmap": true,
 "repo": "suite",
@@ -17344,6 +17344,53 @@
 "editor"
 ],
 "title": "dbxedit_parity: 194 graft answers on MP_005SR differ from DbxEditGUI's recorded ones",
+"version": "unreleased"
+},
+{
+"category": "tooling",
+"code": "TOOL-13",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "tool-13",
+"lane": "next",
+"note": "TOOL-12: the data root's prepared work/opfor-bfbc2/levels/mp_005/dist/levels/MP_005.dbx (Dec 1) is Dist/win32's shipped copy (1,278,046 bytes), while the game loads Package/levels/mp_005/level-00.fbrb first (package.mft order; 1,281,569 bytes, the patch). Any tool that treats prepared work levels as what the game loads may read unpatched data.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 1,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"tooling"
+],
+"title": "Prepared work levels hold the shipped (Dist) copy, not the patched Package copy the game loads first: tools may read unpatched levels",
+"version": ""
+},
+{
+"category": "tooling",
+"code": "TOOL-14",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "tool-14",
+"lane": "next",
+"note": "TOOL-12's test run: vw2 failed twice with no editor code change since bfo-data7, where it passed. It renders mp_002sr from bfo's live install, which other rounds were changing at the time.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 1,
+"h": 1.5,
+"t": 2
+},
+"tags": [
+"tooling",
+"tests"
+],
+"title": "bc2-editor vw2::weather_states_in_both_views fails (brightness correlation 0.41, needs over 0.8) on battlefield-opfor's live mp_002sr",
 "version": ""
 },
 {

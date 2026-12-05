@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12", "bf43-setup-02", "repo-10"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12", "bf43-setup-02", "repo-10", "tool-13", "tool-14"]
 
 [[priority]]
 rank = 4
@@ -12035,19 +12035,51 @@ source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
 id = "tool-12"
 code = "TOOL-12"
 title = "dbxedit_parity: 194 graft answers on MP_005SR differ from DbxEditGUI's recorded ones"
-lane = "merge"
+lane = "done"
 repos = ["suite"]
 category = "tooling"
 tags = ["editor"]
 raised = "2026-12-04"
 started = "2026-12-04"
+done = "2026-12-04"
 owner = "tool-12 (suite)"
+version = "unreleased"
 benchmarks = ["TOOL-12"]
 score = { d = 2, t = 2, h = 3.0 }
 est_h = 3.0
 body = "BFO-DATA7: inputs identical to the record, but 194 graft answers differ; likely since 7221e524 (EditDbx arena merge, 2026-11-22: graft's model rewritten) the day after the answers were recorded (04da7174). Ignored under this task. Round TOOL-12 (2026-12-04): not graft. The graft source levels\\MP_005.dbx was not the recorded file: the replay skipped it as a file under test (its SHA-1 differs) but still used it as every graft's source. DbxEditGUI was recorded on the patch's copy (Package\\levels\\mp_005, 1,281,569 bytes); the test read Dist\\win32 only (the shipped copy, 1,278,046 bytes, 3 instances fewer), so each graft from it copied 4,268 instances instead of 4,271 (1,112 instead of 1,115 into MP_005SR). graft is DbxEdit.cs's Graft step for step and unchanged since 7221e524. The test now takes each recorded file from the level's registered stacks by its recorded SHA-1 (the recording mixes patch and shipped copies): 19 of 19 files, 1,232 steps identical."
 scope = "Bisect 04da7174..main on the test; decide per difference whether the new model or the recording is right (DICE's data decides); fix the code or re-record with the evidence. Proof: dbxedit_parity passes un-ignored. Est 3 h."
 source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
+
+[[task]]
+id = "tool-13"
+code = "TOOL-13"
+title = "Prepared work levels hold the shipped (Dist) copy, not the patched Package copy the game loads first: tools may read unpatched levels"
+lane = "next"
+repos = ["suite"]
+category = "tooling"
+tags = ["tooling"]
+raised = "2026-12-04"
+score = { d = 1, t = 3, h = 3.0 }
+est_h = 3.0
+body = "TOOL-12: the data root's prepared work/opfor-bfbc2/levels/mp_005/dist/levels/MP_005.dbx (Dec 1) is Dist/win32's shipped copy (1,278,046 bytes), while the game loads Package/levels/mp_005/level-00.fbrb first (package.mft order; 1,281,569 bytes, the patch). Any tool that treats prepared work levels as what the game loads may read unpatched data."
+scope = "Find every reader of prepared work levels (editor, levelcheck, NavKit / causeway bake inputs, inspector, renderqa) and the preparer; make preparation follow the game's bundle order (package.mft) so the patched copy wins, or record per tool why the shipped copy is right. Proof: prepared MP_005.dbx matches the Package copy's hash; a list of the levels whose prepared copy changes, and which tools' outputs move. Est 3 h."
+source = "round TOOL-12 (2026-12-04), _rounds/tool-12/results.json"
+
+[[task]]
+id = "tool-14"
+code = "TOOL-14"
+title = "bc2-editor vw2::weather_states_in_both_views fails (brightness correlation 0.41, needs over 0.8) on battlefield-opfor's live mp_002sr"
+lane = "next"
+repos = ["suite"]
+category = "tooling"
+tags = ["tooling", "tests"]
+raised = "2026-12-04"
+score = { d = 1, t = 2, h = 1.5 }
+est_h = 1.5
+body = "TOOL-12's test run: vw2 failed twice with no editor code change since bfo-data7, where it passed. It renders mp_002sr from bfo's live install, which other rounds were changing at the time."
+scope = "Rerun when no round is changing bfo's install; if it still fails, find what changed in mp_002sr's prepared data or the install and fix the test's input or the cause. Proof: vw2 passes twice in a row. Est 1.5 h."
+source = "round TOOL-12 (2026-12-04), _rounds/tool-12/results.json"
 
 [[task]]
 id = "tool-bundlemgr"
