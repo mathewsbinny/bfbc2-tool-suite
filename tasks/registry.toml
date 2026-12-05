@@ -1390,10 +1390,10 @@ repos = ["bfo", "nemesis", "causeway"]
 category = "navai"
 tags = ["bots", "v1-bots", "bfbc1"]
 raised = "2026-12-04"
-score = { d = 3, t = 3, h = 8.0 }
+score = { d = 3, t = 3, h = 18.0 }
 needs_slot = true
-est_h = 8.0
-body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer."
+est_h = 18.0
+body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): BFBC1 runs BFBC2's entities, squads, seats, objectives, 0x29 orders and destruction events. Bakes: causeway prepare unpacks only BFBC2's sp_common / mp_common, so BFBC1's own common bundles never reach the bake (needs era common sets without overwriting BFBC2's); BFBC1 levels are single bundles, so BOT-09 must fall back when there is no overlay. 8 maps ~1 h in one heavy slot. Gaps: fifth kit unreachable (clamp caps at 4, caches hold 0-3; sent to BOT-LIVE1), no BFBC1 kit-role table, no health regen (bots use the auto-injector), vehicle classing by name substrings misses BFBC1 names, BC1-PORT-04's console seat inputs may leave bot driving dead; Gold Rush crates match BOT-08's scanner (check all 8 maps). Mode: Gold Rush only (Rush-stage planner over crates + reinforcement bonus). Coordinator decisions: acceptance on all 8 maps at full length (user B4). Estimate 8 -> 18 h."
 scope = "causeway bakes for the BFBC1 MP maps, host glue for BFBC1's player and vehicle entities, BFBC1's 5 kits in the bot kit choice (BOT-10's kit-set rule). Proof live: bots spawn, move, take objectives and use vehicles on every BFBC1 MP map. Live slot. Est 8 h."
 source = "user ruling 2026-12-04 (coordinator session): v1.0 = all five games; v1 bot bar"
 
@@ -7737,10 +7737,10 @@ repos = ["bfo", "nemesis", "causeway"]
 category = "navai"
 tags = ["baseline", "v1-bots"]
 raised = "2026-12-04"
-score = { d = 3, t = 3, h = 10.0 }
+score = { d = 3, t = 3, h = 17.0 }
 needs_slot = true
-est_h = 10.0
-body = "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar."
+est_h = 17.0
+body = "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): Onslaught's enemies are DICE's Kynapse AI on the Xbox .hpd (event-enabled spawner waves, Ons_* difficulty profiles); our bots are only the human's squadmates. GAP: opfor_nemesis.rs drives every AI-flagged player through nemesis, so it would take over Onslaught's enemies; needs an observe-only gate for DICE AI in Onslaught (and the campaign); friendlies must all join the attacking team in the human's squad (4 minus humans), not split i % 2. Unproven: whether DICE's AI targets our connectionless bots, and the player-slot cap. Mode: co-op on 4 levels x 4 difficulties, co-op follow planner for team 1 only. Gated by ONS-PORT-01 (never played a round). Coordinator decisions: acceptance full length on Normal, the other difficulties as smoke passes; friendlies' deaths cost the attackers' lives as DICE's counter does. Estimate 10 -> 17 h."
 scope = "On the faithful port (ONS-PORT-01): add up to the co-op squad size of Nemesis friendlies as virtual players on the players' team, following the human, reviving and engaging; causeway navmeshes for the four Onslaught levels (shipped per SETUP-03); both AIs run side by side without sharing state. Proof: a live round on one level with 1 human + friendlies to the end. Est 10 h."
 source = "the user, in conversation (2026-12-04) on .hpd and causeway"
 decisions = [
@@ -11448,10 +11448,10 @@ repos = ["bfo", "causeway"]
 category = "release"
 tags = ["baseline"]
 raised = "2026-12-04"
-score = { d = 3, t = 3, h = 8.0 }
+score = { d = 3, t = 3, h = 11.0 }
 needs_slot = true
-est_h = 8.0
-body = "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The user ruled: navmeshes are a neutral data format for nemesis to read; package our causeway navmeshes with the bfo release rather than having Setup build them. PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes because the suite exe is not pinned; decision (coordinator): do not pin the suite in release.yml, since shipping pre-built navmeshes (this task) and REPO-06 remove the need."
+est_h = 11.0
+body = "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The user ruled: navmeshes are a neutral data format for nemesis to read; package our causeway navmeshes with the bfo release rather than having Setup build them. PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes because the suite exe is not pinned; decision (coordinator): do not pin the suite in release.yml, since shipping pre-built navmeshes (this task) and REPO-06 remove the need. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): the shipped navmesh carries a digest of only the inputs the bake reads (not whole bundles: xenolith rewrites BFBC1 bundles for unrelated reasons); Onslaught ships with and without the DLC (a second ONS_MP_008 bake if its tunnel changes collision). Coordinator decision: on a digest mismatch Setup reports it and still loads the navmesh, and Setup repair offers a re-bake. +3 h (digest and era common sets)."
 scope = "Release pipeline: bake every level that needs injected bots (BFBC2 MP, Vietnam, BFBC1, BF1943, Onslaught friendlies; campaign and Onslaught's stock enemies keep DICE's .hpd, NAV-02) with bfo's pinned causeway, record a hash per file, publish them as a release asset (outside git; split if a host limit needs it). Setup: install them into the module folders and verify the hashes; a level whose own data differs from what the bake used is reported. Drop the unpinned suite-exe fetch from release.yml for navmeshes. Proof: fresh install from empty data with no suite exe present, bots path on one level per game. Est 8 h."
 source = "PORT-FRESH1 interim report (2026-12-04); the user, in conversation (2026-12-04) on navmesh packaging"
 decisions = [
