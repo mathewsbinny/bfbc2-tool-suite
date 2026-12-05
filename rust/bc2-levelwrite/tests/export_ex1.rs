@@ -10,7 +10,7 @@
 //!   `OPFOR - <name> (<mode>)`); the on-screen name in every language of a patched copy of the overlay, French and
 //!   Russian with their own letters; `mapexport check` passing its names lines.
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes only into a temporary folder; skipped without a
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes only into a temporary folder; skipped without a
 //! game copy.
 #![allow(
     clippy::unwrap_used,
@@ -31,14 +31,10 @@ use bc2_levelwrite::mpconvert::LayerSpec;
 use bc2_levelwrite::names::{self, LangText, Languages, Taken};
 use bc2_levelwrite::{MapProject, Op, Profile};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// The canary project: `MP_005GR` with the BFBC2 Conquest target.

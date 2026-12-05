@@ -65,7 +65,7 @@ fn problems_panel_shows_the_rules_live() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let dir = std::env::temp_dir().join(format!("bc2_editor_v1_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();

@@ -335,7 +335,7 @@ tree, references and referrers against what the Map Inspector showed for 1,074 o
 contrast measured on the frame's own pixels, panel contrast and the third neutral's hue distance, the faction labels
 on BFBC2, Vietnam and WW2 levels (read only), Help generated from the registry (an action without a description
 fails), and opening a level that needs preparing (a stand-in script: its steps, then the level; a failure in words).
-`BC2_EDITOR_PREPARE=<level>` also runs the real preparation on a stand-in OPFOR folder in temp.
+The game tier also runs the real preparation (MP_005, or `BC2_EDITOR_PREPARE=<level>`) on a stand-in root in temp (round BFO-DATA7).
 Round E2 adds levelwrite's proofs (`cargo test -p bc2-levelwrite`: the project log, its file, undo / redo, autosave and recovery,
 the base-changed report; edits on MP_005, SP_01 and Guadalcanal copied to a temp folder: they parse, differ from the
 base exactly where the operations say, round-trip through the Rust DBX writers, load in the scene with each object

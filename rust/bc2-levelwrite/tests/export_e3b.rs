@@ -1,6 +1,6 @@
 //! Round E3b's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12): the campaign checklist, a Vietnam-profile export
 //! of Operation Aurora (`SP_01`) with its own name and picture, and the two shared bundles an install patches (the
-//! localization overlay, the on-demand awards). Reads OPFOR's game copy (found beside the suite, or `OPFOR_GAME`),
+//! localization overlay, the on-demand awards). Reads bfo's game copy (`BFO_ROOT`, or found above the suite),
 //! writes only temporary folders; skipped where there is no game copy.
 #![allow(
     clippy::unwrap_used,
@@ -18,14 +18,10 @@ use bc2_levelwrite::export::{self, ExportSpec, Game, Identity};
 use bc2_levelwrite::mpconvert::{self, Anchor, CAMPAIGN_VEHICLES, Converted, LayerSpec, Strip};
 use bc2_levelwrite::{LevelWriter, MapProject, Op, Profile};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn sp01(game: &Game) -> Vec<u8> {

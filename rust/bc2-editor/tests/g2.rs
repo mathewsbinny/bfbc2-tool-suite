@@ -447,21 +447,23 @@ fn preparing_then_opening() {
     let _ = std::fs::remove_dir_all(&root2);
 }
 
-/// The real thing, on a stand-in Project OPFOR BFBC2 folder in temp (the game copy linked read-only by a junction,
-/// its own work folder): opening a level that was never prepared there runs the suite's `bfbc2.exe prepare_level`
-/// (NavKit's prepare and the terrain unpack) with its progress, then shows the map with its terrain. Minutes, so only with
-/// `BC2_EDITOR_PREPARE=<level>` (rust/BENCHMARKS.md, G2, has a run); the junction is removed before the folder.
+/// The real thing, on a stand-in root in temp (battlefield-opfor's game copy, `engine\`, linked read-only by a junction
+/// as the stand-in's `game\`; its own work folder): opening a level that was never prepared there runs the suite's
+/// `bfbc2.exe prepare_level` (NavKit's prepare and the terrain unpack) with its progress, then shows the map with its
+/// terrain. Minutes (rust/BENCHMARKS.md, G2, has a run). Round BFO-DATA7: a game-tier test on MP_005
+/// (`BC2_EDITOR_PREPARE=<level>` picks another); the junction is removed before the folder.
 #[test]
+#[ignore = "game tier: prepares a level on a stand-in root in temp (minutes)"]
 fn prepare_a_level_on_a_stand_in_opfor() {
     let _gate = crate::gate();
-    let Some(lv) = std::env::var_os("BC2_EDITOR_PREPARE").map(|v| v.to_string_lossy().to_lowercase()) else {
-        println!("skipped: set BC2_EDITOR_PREPARE=<level> to prepare a level on a stand-in OPFOR folder");
-        return;
-    };
+    let lv = std::env::var_os("BC2_EDITOR_PREPARE")
+        .filter(|v| !v.is_empty())
+        .map_or_else(|| "mp_005".to_owned(), |v| v.to_string_lossy().to_lowercase());
     let Ok(real) = bc2_editor::levels::find_opfor(None) else {
-        println!("skipped: no Project OPFOR BFBC2");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
+    let real_game = bc2_gamefs::game::game_dir(&real);
     let Ok(mut h) = Headless::new([1280, 800]) else {
         println!("skipped: no graphics adapter");
         return;
@@ -471,14 +473,14 @@ fn prepare_a_level_on_a_stand_in_opfor() {
     let made = std::process::Command::new("cmd")
         .args(["/c", "mklink", "/J"])
         .arg(&game)
-        .arg(real.join("game"))
+        .arg(&real_game)
         .output()
         .unwrap();
     assert!(made.status.success(), "{}", String::from_utf8_lossy(&made.stderr));
     let cleanup = |root: &Path| {
         // the junction first (its target is the real game copy), then the stand-in's own files
         std::fs::remove_dir(root.join("game")).unwrap();
-        assert!(real.join("game").is_dir());
+        assert!(real_game.is_dir());
         let _ = std::fs::remove_dir_all(root);
     };
     let mut app = EditorApp::new(Some(&root), None).unwrap();

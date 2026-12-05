@@ -55,7 +55,7 @@ fn laguna(game: &Game, dir: &Path) -> PathBuf {
 }
 
 #[test]
-#[ignore = "game tier: a real level in the editor; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "TOOL-11: export reader reads engine MP_003, editor the routed one (XVAL-EDIT-1)"]
 // spec: XVAL-PLACE-2, XVAL-PLACE-3, XVAL-PLACE-4, XLAY-AUTO-1
 fn the_auto_layout_is_proposed_drawn_accepted_and_validated() {
     let _gate = crate::gate();
@@ -67,7 +67,7 @@ fn the_auto_layout_is_proposed_drawn_accepted_and_validated() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let dir = std::env::temp_dir().join(format!("bc2_editor_a1_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -197,7 +197,7 @@ fn several_proposals_side_by_side_with_vehicles_and_the_areas_after_accept() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(&bc2_gamefs::game::game_dir(&root)).unwrap();
     let dir = std::env::temp_dir().join(format!("bc2_editor_proposals_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();

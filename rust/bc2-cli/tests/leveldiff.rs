@@ -4,7 +4,7 @@
 //! - Two small levels made from XML here (LevelDiff's own test levels: a changed field, a placed object re-created
 //!   under a new GUID, reference lists with entries added, removed or reordered, instances added and removed): every
 //!   switch and the bad input, against LevelDiff.exe's full texts (`tests/data/leveldiff/synth`).
-//! - Real level pairs of OPFOR's game copy and the E3d export stages (stock against export, mode variants, a WW2 level
+//! - Real level pairs of battlefield-opfor's game copy and the E3d export stages (stock against export, mode variants, a WW2 level
 //!   against its rebuild): against the digests of LevelDiff.exe's answers (`tests/data/leveldiff/leveldiff_golden.tsv`;
 //!   no game content in the repository). Skipped where the game copy or a stage is not there.
 #![allow(
@@ -123,39 +123,40 @@ fn the_test_levels_as_leveldiff_exe_answered() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The root (round BFO-DATA7: battlefield-opfor, found as the tools find it - `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
-/// The file a golden `file` line names: (bundle path, entry).
-fn source(game: &Path, where_: &str, bundle: &str) -> PathBuf {
-    let opfor = game.parent().unwrap();
+/// The file a golden `file` line names: (bundle path, entry). `game` bundles (`game:` under `Dist\win32`, `package:`
+/// under `Package`) are read from the game tier's flat view of battlefield-opfor's game
+/// ([`bc2_gamefs::game::test_game_view`]: the modules first - Vietnam's and BF1943's levels - but not the stock-MP
+/// bots overlay, whose `MP_005` / `MP_005GR` are not the DICE levels the answers were recorded on); `stage` is a map
+/// export's stage in the root's `work\mapedit`; `work` a file of the root's work folder.
+fn source(root: &Path, where_: &str, bundle: &str) -> PathBuf {
     match where_ {
         "game" => {
-            let (root, rest) = match bundle.split_once(':') {
-                Some(("package", r)) => (game.join("Package"), r),
-                Some((_, r)) => (game.join("Dist").join("win32"), r),
-                None => (game.join("Dist").join("win32"), bundle),
+            let view = bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
+                .unwrap_or_else(|| bc2_gamefs::game::game_dir(root));
+            let (base, rel) = match bundle.split_once(':') {
+                Some(("package", rel)) => (view.join("Package"), rel),
+                Some((_, rel)) => (view.join("Dist").join("win32"), rel),
+                None => (view.join("Dist").join("win32"), bundle),
             };
-            rest.split('/').fold(root, |p, s| p.join(s))
+            rel.split('/').fold(base, |p, s| p.join(s))
         }
-        "stage" => opfor
+        "stage" => root
             .join("work")
             .join("mapedit")
             .join(bundle)
             .join("stage")
             .join("level-00.fbrb"),
-        _ => bundle.split('/').fold(opfor.join("work"), |p, s| p.join(s)),
+        _ => bundle.split('/').fold(root.join("work"), |p, s| p.join(s)),
     }
 }
 
 #[test]
+#[ignore = "game tier: reads levels of the game copy (round BFO-DATA7)"]
 fn real_level_pairs_as_leveldiff_exe_answered() {
     let Some(game) = game_dir() else {
         println!("skipped: no game copy");

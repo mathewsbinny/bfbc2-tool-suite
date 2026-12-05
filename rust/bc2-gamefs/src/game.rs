@@ -419,6 +419,247 @@ pub fn level_bundle_dir(root: &Path, lv: &str) -> Option<PathBuf> {
         .filter(|d| d.join("level-00.fbrb").is_file())
 }
 
+// ------------------------------------------------------------------------------------------- the game tier's data
+
+/// Round BFO-DATA7: the root a game-tier test reads, as the tools find it ([`find_opfor`] with no folder given):
+/// `BFO_ROOT`, a set `OPFOR_ROOT` (the explicit legacy override), then `battlefield-opfor` in `start` (a test's
+/// `CARGO_MANIFEST_DIR`) or any folder above it - so a round's worktree under `_rounds\` finds the projects folder's
+/// battlefield-opfor. None: no root (the test skips with a note).
+#[must_use]
+pub fn test_root(start: &Path) -> Option<PathBuf> {
+    find_opfor(None, true, Beside::Above(&[start])).ok()
+}
+
+/// Round BFO-DATA7: the game copy a game-tier test reads - [`game_dir`] of [`test_root`] (battlefield-opfor's
+/// `engine\`, a legacy root's `game\`), when it holds `Dist\win32\package.mft`.
+#[must_use]
+pub fn test_game_copy(start: &Path) -> Option<PathBuf> {
+    test_root(start)
+        .map(|r| game_dir(&r))
+        .filter(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+}
+
+/// Round BFO-DATA7: DICE's own data for the corpus tests that measure it (bc2-formats' spec / terrain / AI corpora,
+/// bc2-terragen's ring and visual): the retail install ([`retail_install`]: DICE's BFBC2 with its Vietnam levels, as
+/// those tests' counts were recorded), else [`test_game_copy`] (battlefield-opfor's `engine\`, which holds BFBC2
+/// without Vietnam: Vietnam is its module there).
+#[must_use]
+pub fn test_dice_copy(start: &Path) -> Option<PathBuf> {
+    retail_install()
+        .filter(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+        .or_else(|| test_game_copy(start))
+}
+
+/// Round BFO-DATA7: the whole game a game-tier test reads as one flat game copy (`Dist\win32` + `Package` +
+/// `package.mft`, as levelwrite's export reads one): for battlefield-opfor its [`flat_view`] (the game copy with its
+/// modules - Vietnam, BF1943, BFBC1, Onslaught - laid over it as the game's router serves them; not the stock-MP
+/// overlay), otherwise [`test_game_copy`]. None without one.
+#[must_use]
+pub fn test_game_view(start: &Path) -> Option<PathBuf> {
+    static VIEW: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
+    let root = test_root(start)?;
+    if !is_bfo_layout(&root) {
+        return test_game_copy(start);
+    }
+    VIEW.get_or_init(|| flat_view(&root).ok())
+        .clone()
+        .filter(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+}
+
+/// Round BFO-DATA7: battlefield-opfor's game as one flat folder, for the readers that take a flat game copy
+/// (`Dist\win32`, `Package`, `Dist\win32\package.mft`: levelwrite's export and its tests). Each file is a hard link to
+/// the file the game's router serves at that path - [`resolve_bundle_ref`]'s order: a module's `dist\<rel>` before
+/// `engine\Dist\win32\<rel>`, a module's `<rel>` before `engine\Package\<rel>`, a module's `ai\<rel>` before
+/// `engine\Output\win32\ai\<rel>`, and the host's merged `cache\startup-00.fbrb` / `cache\overlay-00.fbrb` (the
+/// modules' level descriptions) over `Package\async\startup-00.fbrb` / `Dist\win32\overlay-00.fbrb`, as
+/// `levelcheck`'s routed view has them - and `package.mft` / `bundleManifest` are copies of the merged ones in
+/// `cache\` (when there), `maps.ini` of `config\maps.ini`; the stock-MP bots layer (`modules\stockmp`,
+/// battlefield-opfor's own overlay on DICE's levels, and its path data in `modules\bfbc2\ai`) is left out. Nothing in battlefield-opfor is written; the view is
+/// `%TEMP%\bfbc2-game-view\<folder name>`, brought up to date on each call (a link whose size or time is not its
+/// source's is made again, a file no source has any more is removed). Its readers only read it.
+///
+/// # Errors
+/// The view could not be made (no temporary folder, a link refused).
+#[allow(
+    clippy::too_many_lines,
+    reason = "the router's layers in order, then the view brought up to date"
+)]
+pub fn flat_view(root: &Path) -> std::io::Result<PathBuf> {
+    fn files(dir: &Path, rel: &Path, skip_top: &[&str], out: &mut Vec<(PathBuf, PathBuf)>) {
+        let Ok(rd) = std::fs::read_dir(dir) else { return };
+        for e in rd.flatten() {
+            let name = e.file_name();
+            if rel.as_os_str().is_empty() && skip_top.iter().any(|s| name.eq_ignore_ascii_case(s)) {
+                continue;
+            }
+            let p = e.path();
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
+                files(&p, &rel.join(&name), skip_top, out);
+            } else {
+                out.push((rel.join(&name), p));
+            }
+        }
+    }
+    let same = |a: &Path, b: &Path| match (std::fs::metadata(a), std::fs::metadata(b)) {
+        (Ok(x), Ok(y)) => x.len() == y.len() && x.modified().ok() == y.modified().ok(),
+        _ => false,
+    };
+    let abs = std::path::absolute(root).unwrap_or_else(|_| root.to_path_buf());
+    let name = abs
+        .file_name()
+        .map_or_else(|| "root".to_owned(), |n| n.to_string_lossy().to_lowercase());
+    let view = std::env::temp_dir().join("bfbc2-game-view").join(name);
+    let engine = root.join("engine");
+    // not the stock-MP bots layer: battlefield-opfor's own overlay on DICE's multiplayer levels (the tests measure
+    // DICE's levels, as the legacy game copy held them)
+    let modules: Vec<PathBuf> = bfo_module_dirs(root)
+        .into_iter()
+        .filter(|m| m.file_name().is_none_or(|n| !n.eq_ignore_ascii_case("stockmp")))
+        .collect();
+    let dist = Path::new("Dist").join("win32");
+    // (path in the view, source): the first source of a path wins, in the router's order
+    let mut want: std::collections::BTreeMap<String, (PathBuf, PathBuf)> = std::collections::BTreeMap::new();
+    // the host's merged startup and overlay bundles first: they hold every module's level descriptions
+    for (file, at) in [
+        (
+            "startup-00.fbrb",
+            Path::new("Package").join("async").join("startup-00.fbrb"),
+        ),
+        ("overlay-00.fbrb", dist.join("overlay-00.fbrb")),
+    ] {
+        let src = root.join("cache").join(file);
+        if src.is_file() {
+            want.insert(at.to_string_lossy().to_lowercase(), (at, src));
+        }
+    }
+    let mut layer = |base: &Path, under: &Path, skip: &[&str]| {
+        let mut v = Vec::new();
+        files(base, Path::new(""), skip, &mut v);
+        for (rel, src) in v {
+            let at = under.join(&rel);
+            want.entry(at.to_string_lossy().to_lowercase()).or_insert((at, src));
+        }
+    };
+    let ai = Path::new("Output").join("win32").join("ai");
+    for m in &modules {
+        layer(&m.join("dist"), &dist, &[]);
+    }
+    layer(
+        &engine.join("Dist").join("win32"),
+        &dist,
+        &["package.mft", "bundleManifest"],
+    );
+    for m in &modules {
+        layer(m, Path::new("Package"), &["dist", "ai", "manifest.toml", "module.toml"]);
+    }
+    layer(&engine.join("Package"), Path::new("Package"), &[]);
+    // not the BFBC2 module's path data either: the stock-MP bots' (built for the stock-MP layer's levels and their
+    // SectorOffsets), not DICE's
+    for m in modules
+        .iter()
+        .filter(|m| m.file_name().is_none_or(|n| !n.eq_ignore_ascii_case("bfbc2")))
+    {
+        layer(&m.join("ai"), &ai, &[]);
+    }
+    layer(
+        &engine.join("Output").join("win32"),
+        &Path::new("Output").join("win32"),
+        &[],
+    );
+    // a file no source has any more (a module's file gone, a layer left out) removed; the view's own copies stay
+    let own: Vec<String> = ["package.mft", "bundleManifest"]
+        .iter()
+        .map(|f| dist.join(f).to_string_lossy().to_lowercase())
+        .chain(std::iter::once("maps.ini".to_owned()))
+        .collect();
+    let mut had = Vec::new();
+    files(&view, Path::new(""), &[], &mut had);
+    for (rel, p) in had {
+        let key = rel.to_string_lossy().to_lowercase();
+        if !own.contains(&key) && !want.contains_key(&key) {
+            std::fs::remove_file(&p)?;
+        }
+    }
+    for (at, src) in want.values() {
+        let to = view.join(at);
+        if to.is_file() && same(&to, src) {
+            continue;
+        }
+        if let Some(parent) = to.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        if to.exists() {
+            std::fs::remove_file(&to)?;
+        }
+        std::fs::hard_link(src, &to)?;
+    }
+    std::fs::create_dir_all(view.join(&dist))?;
+    for f in ["package.mft", "bundleManifest"] {
+        let merged = root.join("cache").join(f);
+        let src = if merged.is_file() {
+            merged
+        } else {
+            engine.join("Dist").join("win32").join(f)
+        };
+        if src.is_file() {
+            std::fs::copy(&src, view.join(&dist).join(f))?;
+        }
+    }
+    // the server browser's list, where a flat game copy has it
+    let maps = root.join("config").join("maps.ini");
+    if maps.is_file() {
+        std::fs::copy(&maps, view.join("maps.ini"))?;
+    }
+    Ok(view)
+}
+
+/// The environment variable naming the suite's command-line binary to run (round BFO-DATA7).
+pub const CLI_EXE_ENV: &str = "BFBC2_EXE";
+
+/// Round BFO-DATA7: the suite's command-line binary (`bfbc2.exe`) the tools run: `BFBC2_EXE` when set, else
+/// `<suite>\bin\bfbc2.exe` (the prebuilt one in a checkout), else the one cargo built beside the running program (a
+/// round's worktree has no prebuilt `bin\`: a test's `target\<profile>\deps\<test>.exe`, or
+/// `target\<profile>\build\<crate>\<hash>\out\<test>.exe`, finds `target\<profile>\bfbc2.exe`). The `bin\` path when
+/// none is there (the caller says what is missing).
+#[must_use]
+pub fn cli_exe(suite: &Path) -> PathBuf {
+    if let Some(v) = std::env::var_os(CLI_EXE_ENV).filter(|v| !v.is_empty()) {
+        return PathBuf::from(v);
+    }
+    let bin = suite.join("bin").join("bfbc2.exe");
+    if bin.is_file() {
+        return bin;
+    }
+    std::env::current_exe()
+        .ok()
+        .and_then(|exe| {
+            exe.ancestors()
+                .skip(1)
+                .take(5)
+                .map(|d| d.join("bfbc2.exe"))
+                .find(|p| p.is_file())
+        })
+        .unwrap_or(bin)
+}
+
+/// The environment variable naming a retail BFBC2 install for the tests that need DICE's own files (round BFO-DATA7).
+pub const RETAIL_ENV: &str = "BFBC2_RETAIL";
+
+/// Round BFO-DATA7: the retail BFBC2 install (DICE's files as shipped, read only): `BFBC2_RETAIL`, else the data
+/// registry's `sources/bfbc2-retail` set (the user's install: `<drive>\Games\Battlefield Bad Company 2`). None when
+/// neither is a game install.
+#[must_use]
+pub fn retail_install() -> Option<PathBuf> {
+    if let Some(v) = std::env::var_os(RETAIL_ENV).filter(|v| !v.is_empty()) {
+        let p = PathBuf::from(v);
+        return Game::of_copy(&p).is_some().then_some(p);
+    }
+    let (reg, _) = crate::data::registry::open(None, None).ok()?;
+    let set = reg.get("sources", "bfbc2-retail").ok()?;
+    let p = reg.locate(set).path;
+    Game::of_copy(&p).is_some().then_some(p)
+}
+
 /// Resolves a `package.mft` bundle reference (`game:<rest>` or `package:<rest>`) against
 /// `opfor`, checking `modules\<era>\<rest>` first on Option B battlefield-opfor before
 /// falling back to `<game_dir>\Package\<rest>`.

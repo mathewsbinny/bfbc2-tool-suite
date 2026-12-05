@@ -647,7 +647,7 @@ pub fn sample_stage(
     out: &mut dyn bc2_navbuild::inputs::Out,
 ) -> Result<(), String> {
     use std::io::BufRead as _;
-    let exe = bc2_pyrt::py::suite_root().join("bin").join("bfbc2.exe");
+    let exe = bc2_gamefs::game::cli_exe(&bc2_pyrt::py::suite_root());
     let mut c = std::process::Command::new(&exe);
     c.args(["navkit", "sample", level, "--offline", "--stage"])
         .arg(stage)

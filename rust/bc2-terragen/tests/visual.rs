@@ -22,13 +22,11 @@ use bc2_formats::{fbrb, itexture, terrain, water};
 use bc2_terragen::visual::{self, Donor, RuleKind};
 use bc2_terragen::{Biome, Settings, Terrain};
 
+/// DICE's data (round BFO-DATA7, `bc2_gamefs::game::test_dice_copy`: the retail install - BFBC2 with Vietnam, as
+/// the counts were recorded - else battlefield-opfor's `engine\`).
 fn game() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let g = root.join("game");
-    g.join("Dist").join("win32").join("levels").is_dir().then_some(g)
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 
 /// Entries of a level's bundle by a test on (name, type): name -> data.

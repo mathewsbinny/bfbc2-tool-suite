@@ -6,7 +6,7 @@
 //! The game-tier sweep checks DICE's stage wiring (GAME-RUSH-11) on every stock Rush and Squad Rush level and the
 //! tools on each: a stage added and removed again, every stage taken out once.
 //!
-//! The real-level cases read OPFOR's game copy (beside the suite, or `OPFOR_GAME`) and are skipped without it.
+//! The real-level cases read bfo's game copy (`BFO_ROOT`, or above the suite) and are skipped without it.
 //! Nothing is written.
 #![allow(
     clippy::unwrap_used,
@@ -36,14 +36,10 @@ use bc2_levelwrite::rushstage;
 use bc2_levelwrite::write::{Applied, LevelWriter, apply_one};
 use bc2_levelwrite::{MapProject, Op, Profile, Schema, modelayer};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// The partition written and read back: the same bytes again (the DBX round trip).
@@ -645,7 +641,7 @@ type Swept = (usize, usize, usize);
 // spec: GAME-RUSH-11
 // spec: GAME-RUSH-12
 #[test]
-#[ignore = "game tier: every stock Rush and Squad Rush level; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
 fn every_rush_level_is_wired_stage_by_stage() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

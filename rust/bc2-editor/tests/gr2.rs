@@ -1,10 +1,9 @@
 //! Round GR2's proofs in the running editor, without a window: the Navigation Studio folded into the AI workspace.
 //!
-//! - `ONS_MP_004` viewed (skipped without the game copy): the navmesh mode reads NavKit's build and DICE's file on its
-//!   worker, draws the ground (the view changes with each colouring), the outlines layer adds lines, the path test
-//!   between two soldier spawns finds each file's route, a reference AI layer (`level:ons_mp_002`) is drawn and a
-//!   marker selected, the Navigation, Islands and spawns and Navigation edits panels show; Dark and Light, saved with
-//!   `BC2_EDITOR_SHOTS=<folder>`.
+//! (Round BFO-DATA7 retired the `ONS_MP_004` NavKit-against-DICE workspace view, `ai_workspace_on_ons_mp_004`: it
+//! needed NavKit's build beside DICE's file, and NavKit parity is retired; DICE's `ONS_MP_004` path data is still drawn
+//! by `view_toggles::ons_mp_004_navmesh_and_cull_tree`.)
+//!
 //! - The edit, build, install and restore round trip on a scratch copy (never the game copy): `SP_009` as a project
 //!   whose navigation folder is a scratch OPFOR folder holding a copy of DICE's file (a DICE base: additive edits);
 //!   edits drawn with the tools by clicks in the view go into the project's log (undo and redo them, saved with the
@@ -25,16 +24,13 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use bc2_editor::actions::{Action, PanelKind};
-use bc2_editor::app::{EditorApp, Tab, Then};
+use bc2_editor::actions::Action;
+use bc2_editor::app::{EditorApp, Then};
 use bc2_editor::headless::Headless;
 use bc2_editor::levels;
 use bc2_editor::nav::NavTool;
-use bc2_editor::navview::ColourMode;
 use bc2_editor::render;
-use bc2_editor::theme::ThemeId;
-use bc2_editor::workspace::{ViewMode, Workspace};
-use eframe::egui::{Color32, Rect};
+use bc2_editor::workspace::Workspace;
 
 const SIZE: [u32; 2] = [1600, 1000];
 
@@ -43,184 +39,6 @@ fn shot(name: &str, h: &mut Headless) {
         let p = Path::new(&dir).join(name);
         render::write_png(&p, SIZE, &h.image().unwrap()).unwrap();
         println!("saved {}", p.display());
-    }
-}
-
-/// Pixels within `tol` of `colour` inside `rect` of the last frame.
-fn count(h: &mut Headless, rect: Rect, colour: Color32, tol: u8) -> usize {
-    let img = h.image().unwrap();
-    let mut n = 0;
-    for y in rect.top().max(0.0) as u32..(rect.bottom() as u32).min(SIZE[1]) {
-        for x in rect.left().max(0.0) as u32..(rect.right() as u32).min(SIZE[0]) {
-            let k = ((y * SIZE[0] + x) * 4) as usize;
-            let near = |a: u8, b: u8| a.abs_diff(b) <= tol;
-            if near(img[k], colour.r()) && near(img[k + 1], colour.g()) && near(img[k + 2], colour.b()) {
-                n += 1;
-            }
-        }
-    }
-    n
-}
-
-/// The view's pixels (the 3D view's rectangle of the last frame).
-fn view_pixels(h: &mut Headless, rect: Rect) -> Vec<u8> {
-    let img = h.image().unwrap();
-    let mut out = Vec::new();
-    for y in rect.top() as u32..(rect.bottom() as u32).min(SIZE[1]) {
-        for x in rect.left() as u32..(rect.right() as u32).min(SIZE[0]) {
-            let k = ((y * SIZE[0] + x) * 4) as usize;
-            out.extend_from_slice(&img[k..k + 3]);
-        }
-    }
-    out
-}
-
-/// Two soldier spawns far apart (scene indices), on screen.
-fn two_spawns(app: &EditorApp) -> (usize, usize) {
-    let v = app.view().unwrap();
-    let spawns: Vec<usize> = v
-        .scene()
-        .entities
-        .iter()
-        .filter(|e| e.category == "soldier spawn" && e.matrix.is_some())
-        .map(|e| e.index)
-        .filter(|&k| {
-            app.project_entity(k)
-                .is_some_and(|p| v.view_rect().unwrap().shrink(40.0).contains(p))
-        })
-        .collect();
-    let mut best = (0.0, spawns[0], spawns[0]);
-    for &a in &spawns {
-        for &b in &spawns {
-            let (pa, pb) = (app.project_entity(a).unwrap(), app.project_entity(b).unwrap());
-            let d = pa.distance(pb);
-            if d > best.0 {
-                best = (d, a, b);
-            }
-        }
-    }
-    (best.1, best.2)
-}
-
-#[test]
-#[ignore = "game tier: opens ONS_MP_004; run_tests.py game runs it (tests/test_rust.py run --game)"]
-fn ai_workspace_on_ons_mp_004() {
-    let _gate = crate::gate();
-    if levels::find_opfor(None).is_err() {
-        println!("skipped: no game copy");
-        return;
-    }
-    let Ok(mut h) = Headless::new(SIZE) else {
-        println!("skipped: no graphics adapter");
-        return;
-    };
-    for theme in ThemeId::ALL {
-        let mut app = EditorApp::new(None, None).unwrap();
-        app.theme = theme;
-        h.settle(&mut app, 2);
-        let gpu = h.gpu.clone();
-        let ctx = h.ctx.clone();
-        if let Err(e) = app.open_level_blocking(&gpu, "ons_mp_004") {
-            println!("skipped ons_mp_004: {e}");
-            return;
-        }
-        h.settle(&mut app, 3);
-        let rect = app.view().unwrap().view_rect().unwrap();
-        let plain = view_pixels(&mut h, rect);
-        // the navmesh mode: both files read on the worker, the ground drawn
-        app.run_action(&gpu, &ctx, Action::SetViewMode(ViewMode::Navmesh));
-        let p = app.palette();
-        app.view_mut().unwrap().nav_wait(&gpu, &p);
-        h.settle(&mut app, 4);
-        let v = app.view().unwrap();
-        let d = v.navs.data().expect("read");
-        assert_eq!(d.files.iter().map(|f| f.name).collect::<Vec<_>>(), ["NavKit", "DICE"]);
-        assert!(d.same.is_some() && d.anomalies.is_some());
-        assert!(v.mode_note.contains("NavKit and DICE"), "{}", v.mode_note);
-        let island = view_pixels(&mut h, rect);
-        assert_ne!(plain, island, "the navmesh drawn over the level");
-        let main = count(&mut h, rect, p.view_nav_main, 40);
-        assert!(main > 2000, "{main} main-network pixels");
-        // each colouring draws differently
-        let mut seen = vec![island];
-        for mode in [
-            ColourMode::Sector,
-            ColourMode::Pitch,
-            ColourMode::Difference,
-            ColourMode::Anomaly,
-        ] {
-            assert_eq!(app.why_not(Action::NavColour(mode)), None, "{mode:?}");
-            app.run_action(&gpu, &ctx, Action::NavColour(mode));
-            h.settle(&mut app, 3);
-            let img = view_pixels(&mut h, rect);
-            assert!(seen.iter().all(|s| *s != img), "{mode:?} draws its own colours");
-            seen.push(img);
-        }
-        app.run_action(&gpu, &ctx, Action::NavColour(ColourMode::Island));
-        // a line layer: the outlines add lines
-        let lines_before = app.view().unwrap().navs.lines.len();
-        app.view_mut().unwrap().navs.hidden.remove("NavKit outlines");
-        app.view_mut().unwrap().nav_refresh(&gpu, &p);
-        h.settle(&mut app, 3);
-        assert!(
-            app.view().unwrap().navs.lines.len() > lines_before,
-            "the outlines' lines made"
-        );
-        // the panels
-        for k in [PanelKind::Navigation, PanelKind::NavIslands, PanelKind::NavEdits] {
-            app.run_action(&gpu, &ctx, Action::ShowPanel(k));
-        }
-        assert!(app.tabs().contains(&Tab::Navigation) && app.tabs().contains(&Tab::NavIslands));
-        // the path test between two spawns far apart: each file's route
-        let (a, b) = two_spawns(&app);
-        app.run_action(&gpu, &ctx, Action::PathTest);
-        assert!(app.view().unwrap().navs.path.active);
-        for k in [a, b] {
-            let at = app.project_entity(k).unwrap();
-            h.click(&mut app, at);
-        }
-        h.settle(&mut app, 3);
-        let v = app.view().unwrap();
-        assert_eq!(v.navs.path.points.len(), 2);
-        assert_eq!(v.navs.path.routes.len(), 2, "a route (or why not) for each file");
-        let found = v.navs.path.routes.iter().filter(|(_, r)| r.found).count();
-        let costs: Vec<String> = v
-            .navs
-            .path
-            .routes
-            .iter()
-            .map(|(n, r)| {
-                if r.found {
-                    format!("{n} {:.1} m", r.cost)
-                } else {
-                    format!("{n}: {}", r.reason)
-                }
-            })
-            .collect();
-        app.run_action(&gpu, &ctx, Action::PathTest);
-        // the compare: a reference level's AI layer, a marker selected
-        let root = levels::find_opfor(None).unwrap();
-        let c = bc2_editor::nav::open_compare("level:ons_mp_002", &root).unwrap();
-        let n_items = c.items().len();
-        app.view_mut().unwrap().navs.compare = Some(c);
-        app.view_mut().unwrap().nav_refresh(&gpu, &p);
-        h.settle(&mut app, 3);
-        let ref_px = count(&mut h, rect, p.view_ref_ai, 40);
-        assert!(ref_px > 20, "{ref_px} reference AI spawner pixels");
-        shot(&format!("gr2_ai_workspace_ons_mp_004_{}.png", theme.key()), &mut h);
-        // the islands panel in front, the anomaly colouring
-        app.run_action(&gpu, &ctx, Action::NavColour(ColourMode::Anomaly));
-        app.run_action(&gpu, &ctx, Action::ShowPanel(PanelKind::NavIslands));
-        h.settle(&mut app, 4);
-        shot(&format!("gr2_islands_anomaly_ons_mp_004_{}.png", theme.key()), &mut h);
-        app.run_action(&gpu, &ctx, Action::NavColour(ColourMode::Difference));
-        h.settle(&mut app, 3);
-        shot(&format!("gr2_difference_ons_mp_004_{}.png", theme.key()), &mut h);
-        println!(
-            "gr2 ons_mp_004 {theme:?}: NavKit and DICE read and drawn ({main} main-network pixels), 5 colourings, \
-             outlines, path test ({found} of 2 found: {}), {n_items} reference markers ({ref_px} pixels)",
-            costs.join(", ")
-        );
     }
 }
 

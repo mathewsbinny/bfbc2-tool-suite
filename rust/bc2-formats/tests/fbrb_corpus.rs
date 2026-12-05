@@ -4,9 +4,9 @@
 //! cargo test --release -p bc2-formats --test fbrb_corpus -- --ignored --nocapture
 //! ```
 //!
-//! Every `.fbrb` under Project OPFOR BFBC2's `game` folder (read only) and `work\ww2` is opened and every entry
-//! extracted without an error or a panic; each entry's data has its header's size. The folder is `OPFOR_ROOT`,
-//! else `project-opfor-bfbc2` beside the suite; the test passes with a note when neither has the bundles. The full
+//! Every `.fbrb` under battlefield-opfor's `engine` and `modules` folders (read only) is opened and every entry
+//! extracted without an error or a panic; each entry's data has its header's size. The folder is `BFO_ROOT`,
+//! else battlefield-opfor above the suite; the test passes with a note when neither has the bundles. The full
 //! parity with the Python reader (the same entries and bytes) is `core/tests/test_fbrb_native.py --game`.
 #![allow(
     clippy::unwrap_used,
@@ -22,15 +22,9 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use bc2_formats::fbrb;
 use rayon::prelude::*;
 
+/// The root (round BFO-DATA7: battlefield-opfor, found as the tools find it - `BFO_ROOT`, or above the suite).
 fn opfor() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let candidates = [
-        std::env::var_os("OPFOR_ROOT")
-            .filter(|v| !v.is_empty())
-            .map(PathBuf::from),
-        Some(suite.join("..").join("project-opfor-bfbc2")),
-    ];
-    candidates.into_iter().flatten().find(|p| p.join("game").is_dir())
+    bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -49,12 +43,13 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 #[ignore = "reads every bundle of the game copy (about 11 GB); run_tests.py game runs it"]
 fn every_bundle_extracts() {
     let Some(root) = opfor() else {
-        println!("skipped: no Project OPFOR BFBC2 game folder (OPFOR_ROOT or beside the suite)");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let mut files = Vec::new();
-    walk(&root.join("game"), &mut files);
-    walk(&root.join("work").join("ww2"), &mut files);
+    // the game copy and battlefield-opfor's modules (BF1943's rebuilt levels among them: OPFOR's `work\ww2`)
+    walk(&bc2_gamefs::game::game_dir(&root), &mut files);
+    walk(&root.join("modules"), &mut files);
     assert!(files.len() > 1000, "only {} bundles found", files.len());
     let (entries, bytes) = (AtomicU64::new(0), AtomicU64::new(0));
     // four at a time keeps the memory in hand (each bundle is held whole while it is checked: up to 600 MB)

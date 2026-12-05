@@ -2,7 +2,7 @@
 //! 3.4): a flag added takes its letter's capture messages (`HUD_MP_CQ_TOOK_BASE_<letter>`) and spawn-name key; the
 //! export words the keys the game has no text for (GAME-CQ-12); a flag renamed; a spawner added to a flag with its
 //! spawn points, wired as the flag's own, and deleted again. On a synthetic level (CI) and on Valparaiso (`MP_001`,
-//! read from OPFOR's game copy beside the suite or `OPFOR_GAME`; skipped without it). Nothing is written.
+//! read from bfo's game copy, `BFO_ROOT` or above the suite; skipped without it). Nothing is written.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -29,14 +29,10 @@ use bc2_levelwrite::ops::Operation;
 use bc2_levelwrite::write::{Applied, LevelWriter, apply_one};
 use bc2_levelwrite::{Op, Schema};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn applied(w: &LevelWriter, schema: &Schema, op: &Op) -> LevelWriter {

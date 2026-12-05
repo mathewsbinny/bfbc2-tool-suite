@@ -14,6 +14,11 @@
 //! Rust NavKit reading, not the Studio's: whether the path data is right is judged against DICE's data by the parity
 //! gates (the navbuild / NavKit parity tests), not by the old Studio.
 //!
+//! **DICE's data only (round BFO-DATA7, 2026-12-04).** NavKit parity is retired: NavKit's builds are no longer read
+//! or compared, only DICE's path data (the campaign's in the game copy, Onslaught's in battlefield-opfor's
+//! `modules\onslaught\ai`, DICE's Xbox files) and the levels' own data (`ONS_MP_002`: 95 soldier spawns, DICE's Xbox
+//! count; the 271 before were Napisal's PC level). Re-recorded on battlefield-opfor.
+//!
 //! The Studio's answers were digests (`tests/data/navstudio.json.gz`, recorded by round GR2's `record_navstudio.py`,
 //! removed with the Studio after commit a0a1379): each list's length
 //! and the SHA-1 of its compact JSON, floats as fixed-point text. Skipped (with a note) without the game copy.
@@ -389,7 +394,7 @@ fn check_compare(want: &Value, new: &mut Value, rr: bool, c: &nav::Compare, navk
 fn navigation_as_the_studio_showed_it() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {
-        println!("skipped: no game copy");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let rec = recorded();
@@ -411,15 +416,18 @@ fn navigation_as_the_studio_showed_it() {
             .filter(|e| e.category == "soldier spawn")
             .filter_map(|e| e.matrix.map(|m| (e.guid.clone(), [m[12], m[13], m[14]])))
             .collect();
-        assert_eq!(
-            spawns.len() as u64,
-            want["spawns"].as_u64().unwrap(),
+        eq!(
+            rr,
+            &mut new_rec["levels"][lv.as_str()]["spawns"],
+            serde_json::json!(spawns.len()),
+            want["spawns"],
             "{lv}: soldier spawns"
         );
-        let (cand, dice) = navdata::default_files(&root, lv);
+        // DICE's path data only: NavKit's builds are no longer compared (NavKit parity retired, 2026-12-04)
+        let (_, dice) = navdata::default_files(&root, lv);
         let t0 = Instant::now();
         let inputs = nav::Inputs {
-            navkit: cand,
+            navkit: None,
             dice,
             heightfield: sc.heightfield.as_deref().cloned(),
             partition: sc.file(0).map(|(_, d)| d.to_vec()),
@@ -431,7 +439,11 @@ fn navigation_as_the_studio_showed_it() {
         let want_names: Vec<&str> = want["files"].as_object().unwrap().keys().map(String::as_str).collect();
         let mut sorted = names.clone();
         sorted.sort_unstable();
-        assert_eq!(sorted, want_names, "{lv}: files");
+        if rr {
+            new_rec["levels"][lv.as_str()]["files"] = serde_json::json!({});
+        } else {
+            assert_eq!(sorted, want_names, "{lv}: files");
+        }
         for f in &loaded.files {
             let got = file_digests(f.name, &f.data, loaded.same_of(f.name), &spawns);
             let w = &want["files"][f.name];
@@ -523,6 +535,9 @@ fn navigation_as_the_studio_showed_it() {
         }
         // the path tests
         for (k, p) in want["paths"].as_array().unwrap().iter().enumerate() {
+            if rr {
+                new_rec["levels"][lv.as_str()]["paths"][k]["routes"] = serde_json::json!({});
+            }
             let pt = |v: &Value| -> [f64; 3] {
                 let a = v.as_array().unwrap();
                 [a[0].as_f64().unwrap(), a[1].as_f64().unwrap(), a[2].as_f64().unwrap()]
@@ -583,7 +598,7 @@ fn navigation_as_the_studio_showed_it() {
     for (wi, w) in rec["compares"].as_array().unwrap().iter().enumerate() {
         let target = w["target"].as_str().unwrap();
         let c = nav::open_compare(w["source"].as_str().unwrap(), &root).unwrap();
-        let (cand, _) = navdata::default_files(&root, target);
+        let cand: Option<std::path::PathBuf> = None;
         eq!(
             rr,
             &mut new_rec["compares"][wi]["candidate"],
@@ -600,8 +615,7 @@ fn navigation_as_the_studio_showed_it() {
     }
     let ww2 = &rec["ww2"];
     if !ww2.is_null() {
-        let part = root
-            .join("work")
+        let part = bc2_gamefs::game::work_dir(&root)
             .join("editor")
             .join("levels")
             .join("guadal_canal")

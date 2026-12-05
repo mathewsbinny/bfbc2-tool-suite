@@ -4,9 +4,9 @@
 //!
 //!   cargo test --release -p bc2-scene --test kynapse_rect -- --ignored --nocapture
 //!
-//! It reads DICE's `Output\win32\ai\levels\sp_*\{infantry,vehicle}\pathdata.hpd` in Project OPFOR BFBC2's game copy
-//! (`OPFOR_ROOT`, else `project-opfor-bfbc2` beside the suite) and each level's partition as NavKit prepared it
-//! (`work\levels\<level>\dist`); a level that is not prepared is skipped with a note. The measurements behind the rule
+//! It reads DICE's `Output\win32\ai\levels\sp_*\{infantry,vehicle}\pathdata.hpd` in battlefield-opfor's game copy
+//! (`BFO_ROOT`, else battlefield-opfor above the suite) and each level's partition as NavKit prepared it
+//! (its work folder's `levels\<level>\dist`, in the data root); a level that is not prepared is skipped with a note. The measurements behind the rule
 //! are `examples/kynapse_geom.rs`'s `rect` fit.
 #![allow(
     clippy::unwrap_used,
@@ -24,17 +24,9 @@ use std::path::{Path, PathBuf};
 use bc2_formats::{hpd, kymesh};
 use bc2_scene::scene;
 
+/// The root (round BFO-DATA7: battlefield-opfor, found as the tools find it - `BFO_ROOT`, or above the suite).
 fn opfor() -> PathBuf {
-    std::env::var_os("OPFOR_ROOT").filter(|v| !v.is_empty()).map_or_else(
-        || {
-            Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("..")
-                .join("..")
-                .join("..")
-                .join("project-opfor-bfbc2")
-        },
-        PathBuf::from,
-    )
+    bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap_or_default()
 }
 
 fn files_in(dir: &Path) -> Vec<PathBuf> {
@@ -47,7 +39,7 @@ fn files_in(dir: &Path) -> Vec<PathBuf> {
 /// The box (min x, max x, min z, max z) of the level's soldier spawns (the player's alternate spawns left out:
 /// round NKS-deep D) and vehicle spawns.
 fn spawn_box(root: &Path, lv: &str) -> Option<[f64; 4]> {
-    let base = root.join("work").join("levels").join(lv);
+    let base = bc2_gamefs::game::work_dir(root).join("levels").join(lv);
     let bases = vec![base.join("pkg"), base.join("dist")];
     let partition = bases.iter().flat_map(|b| files_in(&b.join("levels"))).find(|p| {
         p.file_name()
@@ -89,14 +81,18 @@ fn ground_box(path: &Path) -> Option<[f64; 4]> {
 #[ignore = "game tier: reads DICE's path data and the prepared campaign levels"]
 fn ground_stops_25_m_beyond_the_spawns() {
     let root = opfor();
-    let ai = root.join("game").join("Output").join("win32").join("ai").join("levels");
+    let ai = bc2_gamefs::game::game_dir(&root)
+        .join("Output")
+        .join("win32")
+        .join("ai")
+        .join("levels");
     let levels: Vec<String> = files_in(&ai)
         .iter()
         .map(|p| p.file_name().unwrap().to_string_lossy().to_lowercase())
         .filter(|n| n.starts_with("sp_"))
         .collect();
     if levels.is_empty() {
-        println!("skipped: no game copy's path data (OPFOR_ROOT or beside the suite)");
+        println!("skipped: no game copy's path data (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     }
     // per kind: sides measured, sides at the box (the ground's last cells), least slack

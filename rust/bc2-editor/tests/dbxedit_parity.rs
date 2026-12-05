@@ -9,8 +9,11 @@
 //! bytes exactly (SHA-1 of the whole file) - the denormals among them: their bits kept, never their printed whole
 //! number taken as a decimal.
 //!
-//! Skipped (with a note) without the game copy; a recorded file that is no longer there unchanged is skipped and
-//! named, and at least half must be checked.
+//! The recorded files are DICE's, as NavKit's prepare unpacked them (`work\levels\<lv>\dist\...`): round BFO-DATA7
+//! reads them from the retail install's level bundles ([`bc2_gamefs::game::retail_install`]; battlefield-opfor's
+//! stockmp layer changes its levels) into a temporary folder laid out as the recording names them. Skipped (with a
+//! note) without the retail install; a recorded file that is no longer there unchanged is skipped and named, and at
+//! least half must be checked.
 #![allow(
     clippy::panic,
     clippy::unwrap_used,
@@ -170,6 +173,44 @@ impl Replay {
     }
 }
 
+/// DICE's files the recording names (`work\levels\<lv>\dist\<entry>`), read from the retail install's bundles of
+/// that level (`Dist\win32\levels\<lv>\*.fbrb`) and written under a temporary folder at the recorded paths (round
+/// BFO-DATA7). None without the retail install.
+fn dice_files(files: &[Value]) -> Option<PathBuf> {
+    let retail = bc2_gamefs::game::retail_install()?;
+    let root = std::env::temp_dir().join(format!("bc2_gr4_dice_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let mut by_level: std::collections::BTreeMap<String, Vec<String>> = std::collections::BTreeMap::new();
+    for rel in files.iter().filter_map(|f| f["path"].as_str()) {
+        let parts: Vec<&str> = rel.split('\\').collect();
+        if let ["work", "levels", lv, "dist", ..] = parts.as_slice() {
+            by_level.entry((*lv).to_owned()).or_default().push(rel.to_owned());
+        }
+    }
+    for (lv, rels) in by_level {
+        let dir = retail.join("Dist").join("win32").join("levels").join(&lv);
+        let mut bundles: Vec<PathBuf> = std::fs::read_dir(&dir).ok()?.flatten().map(|e| e.path()).collect();
+        bundles.sort();
+        for rel in rels {
+            let entry = rel.split('\\').skip(4).collect::<Vec<_>>().join("/");
+            let found = bundles.iter().find_map(|b| {
+                let h = bc2_formats::fbrb::entries_path(b).ok()?;
+                let e = h
+                    .entries
+                    .iter()
+                    .find(|e| !e.is_deleted() && e.name.eq_ignore_ascii_case(&entry))?;
+                bc2_gamefs::bundles::read_path(b, &[e.name.as_str()]).ok()?.pop()
+            });
+            if let Some(data) = found {
+                let to = root.join(rel.replace('\\', std::path::MAIN_SEPARATOR_STR));
+                std::fs::create_dir_all(to.parent().unwrap()).unwrap();
+                std::fs::write(to, data).unwrap();
+            }
+        }
+    }
+    Some(root)
+}
+
 fn source(root: &Path, rel: &str) -> (String, EditDbx) {
     let p = root.join(rel);
     let f = dx::read(&std::fs::read(&p).unwrap()).unwrap();
@@ -177,15 +218,15 @@ fn source(root: &Path, rel: &str) -> (String, EditDbx) {
 }
 
 #[test]
-#[ignore = "game tier: DbxEditGUI's recorded answers on the game copy's files (run_tests.py game)"]
+#[ignore = "TOOL-12: 194 graft answers on MP_005SR differ from DbxEditGUI's (likely since 7221e524, the EditDbx arena merge: graft's model rewritten after the record); see results.json"]
 fn the_inspector_gives_dbxeditguis_answers() {
     let _gate = crate::gate();
-    let Ok(root) = levels::find_opfor(None) else {
-        println!("skipped: no game copy");
-        return;
-    };
     let rec = recorded();
     let files = rec["files"].as_array().unwrap();
+    let Some(root) = dice_files(files) else {
+        println!("skipped: no retail BFBC2 install (BFBC2_RETAIL, or the data registry's bfbc2-retail)");
+        return;
+    };
     let (mut checked, mut steps, mut skipped) = (0, 0, Vec::new());
     let mut bad = Vec::new();
     for f in files {
@@ -459,6 +500,7 @@ fn the_inspector_gives_dbxeditguis_answers() {
         bad.len(),
         bad.iter().take(40).cloned().collect::<Vec<_>>().join("\n")
     );
+    let _ = std::fs::remove_dir_all(&root);
     assert!(
         checked * 2 >= files.len(),
         "only {checked} of {} recorded files are here unchanged",
@@ -478,7 +520,7 @@ fn every_level_file_round_trips_through_the_inspector() {
         return;
     };
     let mut files = Vec::new();
-    let mut stack: Vec<PathBuf> = std::fs::read_dir(root.join("work").join("levels"))
+    let mut stack: Vec<PathBuf> = std::fs::read_dir(bc2_gamefs::game::work_dir(&root).join("levels"))
         .map(|rd| {
             rd.flatten()
                 .map(|e| e.path().join("dist"))

@@ -13,5 +13,9 @@ repository.workspace = true
 bc2-formats.workspace = true
 rayon.workspace = true
 
+[dev-dependencies]
+# round BFO-DATA7: the game tier's tests find battlefield-opfor as the tools do
+bc2-gamefs.workspace = true
+
 [lints]
 workspace = true

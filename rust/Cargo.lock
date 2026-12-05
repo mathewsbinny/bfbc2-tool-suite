@@ -501,6 +501,7 @@ dependencies = [
 name = "bc2-formats"
 version = "0.1.0"
 dependencies = [
+ "bc2-gamefs",
  "bumpalo",
  "flate2",
  "frostbite-core",
@@ -681,6 +682,7 @@ name = "bc2-terragen"
 version = "0.1.0"
 dependencies = [
  "bc2-formats",
+ "bc2-gamefs",
  "rayon",
 ]
 

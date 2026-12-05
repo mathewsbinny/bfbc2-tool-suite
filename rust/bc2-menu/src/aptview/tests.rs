@@ -177,39 +177,51 @@ fn clear_errors() {
     assert!(View::from_members("cut.res", &m, &Context::default()).is_err());
 }
 
-// --------------------------------------------------------------------------------------- gated real data
+// --------------------------------------------------------------------------------------- the game tier's real data
 
-fn opfor() -> Option<std::path::PathBuf> {
-    let suite = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    [
-        std::env::var_os("OPFOR_ROOT")
-            .filter(|v| !v.is_empty())
-            .map(std::path::PathBuf::from),
-        Some(suite.join("..").join("project-opfor-bfbc2")),
-    ]
-    .into_iter()
-    .flatten()
-    .find(|p| p.join("work").is_dir())
+/// The PC main menu bundle DICE shipped: battlefield-opfor's `engine\Package\menu\main\mainmenu-00.fbrb` (round
+/// BFO-DATA7: byte for byte the retail install's, SHA-1 15722b50...; battlefield-opfor's own menus are in its modules),
+/// found as the tools find battlefield-opfor (`BFO_ROOT`, or above the suite).
+fn pc_menu_bundle() -> Option<std::path::PathBuf> {
+    let root = bc2_gamefs::game::test_root(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))?;
+    let p = bc2_gamefs::game::game_dir(&root)
+        .join("Package")
+        .join("menu")
+        .join("main")
+        .join("mainmenu-00.fbrb");
+    p.is_file().then_some(p)
 }
 
-/// A BFBC2 PC menu movie (Project OPFOR's unpacked main menu: `work\menus\mainmenu\Menu\main_popups.res`).
+/// BFBC1's Xbox 360 main menu bundle: `BFBC1_XBOX_MOVIE` (a `.res` or `bundle.fbrb:name`), else
+/// `dist\xenon\menu\main\mainmenu-00.fbrb:main_root` in the data root's extracted BFBC1 (`extracted/bfbc1`, which
+/// battlefield-opfor's opfor-cli extracts from the user's disc image).
+fn bfbc1_xbox_movie() -> Option<String> {
+    if let Some(v) = std::env::var_os("BFBC1_XBOX_MOVIE").filter(|v| !v.is_empty()) {
+        return Some(v.to_string_lossy().into_owned());
+    }
+    let (reg, _) = bc2_gamefs::data::registry::open(None, None).ok()?;
+    let set = reg.get("extracted", "bfbc1").ok()?;
+    let b = reg
+        .locate(set)
+        .path
+        .join("dist")
+        .join("xenon")
+        .join("menu")
+        .join("main")
+        .join("mainmenu-00.fbrb");
+    b.is_file().then(|| format!("{}:main_root", b.display()))
+}
+
+/// A BFBC2 PC menu movie: DICE's `main_popups` from the PC main menu bundle (spec FIX6's evidence).
 #[test]
+#[ignore = "game tier: reads the game copy's main menu bundle (round BFO-DATA7)"]
 fn real_pc_movie() {
-    let Some(root) = opfor() else {
-        println!("skipped: no Project OPFOR BFBC2 folder (OPFOR_ROOT)");
+    let Some(bundle) = pc_menu_bundle() else {
+        println!("skipped: no game copy's main menu bundle (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
-    let p = root
-        .join("work")
-        .join("menus")
-        .join("mainmenu")
-        .join("Menu")
-        .join("main_popups.res");
-    if !p.is_file() {
-        println!("skipped: {} not there", p.display());
-        return;
-    }
-    let v = View::load(&p.to_string_lossy(), None, &Context::default()).expect("the PC movie");
+    let spec = format!("{}:main_popups", bundle.display());
+    let v = View::load(&spec, None, &Context::default()).expect("the PC movie");
     assert!(!v.big_endian);
     assert!(v.timelines.len() > 1 && !v.characters.is_empty() && !v.functions.is_empty());
     assert!(!v.engine.is_empty() && !v.strings.is_empty());
@@ -219,15 +231,19 @@ fn real_pc_movie() {
     assert!(diff(&v, &v).is_empty());
 }
 
-/// A BFBC1 Xbox 360 movie: `BFBC1_XBOX_MOVIE` = a `.res` or `bundle.fbrb:name` (e.g. BFBC1's
-/// `assets\dist\xenon\menu\main\mainmenu-00.fbrb:main_root`).
+/// A BFBC1 Xbox 360 movie: BFBC1's `main_root` (see [`bfbc1_xbox_movie`]); skipped with a note when BFBC1's console
+/// files are not on this machine.
 #[test]
+#[ignore = "game tier: reads BFBC1's extracted Xbox 360 files (round BFO-DATA7)"]
 fn real_bfbc1_xbox_movie() {
-    let Some(spec) = std::env::var_os("BFBC1_XBOX_MOVIE").filter(|v| !v.is_empty()) else {
-        println!("skipped: BFBC1_XBOX_MOVIE not set");
+    let Some(spec) = bfbc1_xbox_movie() else {
+        println!(
+            "skipped: BFBC1's Xbox 360 files are absent (no extracted/bfbc1 set with dist/xenon/menu/main/mainmenu-00.fbrb \
+             in the data root; battlefield-opfor's opfor-cli extracts them from the disc image; or set BFBC1_XBOX_MOVIE)"
+        );
         return;
     };
-    let v = View::load(&spec.to_string_lossy(), None, &Context::default()).expect("the Xbox movie");
+    let v = View::load(&spec, None, &Context::default()).expect("the Xbox movie");
     assert!(v.big_endian);
     assert_ne!(v.functions.len(), 0);
     // the Xbox movie's own headers are not exchanged (that is a converter's bug)

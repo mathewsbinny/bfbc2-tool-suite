@@ -328,24 +328,21 @@ fn mode_cards_fall_back_to_the_tile() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
-/// The cards' art on the real game copy (`BC2_EDITOR_G3_ART=1`): each set's loading screen found and decoded, the
-/// level thumbnails and game modes read, then the same from the cache; on a stand-in OPFOR folder in temp (the game
-/// copy linked read only, the junction removed first).
+/// The cards' art on the real game copy: each set's loading screen found and decoded, the level thumbnails and game
+/// modes read, then the same from the cache; on a stand-in root in temp ([`stand_in_root`]: the real root's game
+/// folders linked read only, the junctions removed first). Round BFO-DATA7: a game-tier test (it was opt-in).
 #[test]
+#[ignore = "game tier: reads every set's card art from the game copy"]
 fn card_art_on_the_real_game_copy() {
     use bc2_editor::catalog;
     use bc2_editor::levels::ContentSet;
     let _gate = crate::gate();
-    if std::env::var_os("BC2_EDITOR_G3_ART").is_none() {
-        println!("skipped: set BC2_EDITOR_G3_ART=1 to read the cards' art from the real game copy");
-        return;
-    }
     let Ok(real) = levels::find_opfor(None) else {
-        println!("skipped: no Project OPFOR BFBC2");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let root = temp("art");
-    junction(&root.join("game"), &real.join("game"));
+    let links = stand_in_root(&real, &root);
     let names: Vec<String> = levels::list_levels(&root).into_iter().map(|l| l.lv).collect();
     let t = std::time::Instant::now();
     let c = catalog::load(&root, &names);
@@ -353,8 +350,7 @@ fn card_art_on_the_real_game_copy() {
     let t = std::time::Instant::now();
     let warm = catalog::load(&root, &names);
     let warm_s = t.elapsed().as_secs_f64();
-    std::fs::remove_dir(root.join("game")).unwrap();
-    assert!(real.join("game").is_dir());
+    unlink(&links);
     let _ = std::fs::remove_dir_all(&root);
     for set in ContentSet::ALL {
         let p = c.cards.get(&set).unwrap_or_else(|| panic!("{set:?}: no card art"));
@@ -495,29 +491,64 @@ fn junction(link: &Path, target: &Path) {
     assert!(made.status.success(), "{}", String::from_utf8_lossy(&made.stderr));
 }
 
+/// Round BFO-DATA7: a stand-in of the real root at `root` (its own work folder, so the editor's caches and copies stay
+/// in temp): battlefield-opfor's `engine`, `modules` and `cache` (its merged `package.mft`) linked read only, or a
+/// legacy root's `game`. The junctions made, for [`unlink`].
+fn stand_in_root(real: &Path, root: &Path) -> Vec<(PathBuf, PathBuf)> {
+    std::fs::create_dir_all(root).unwrap();
+    let names: &[&str] = if bc2_gamefs::game::is_bfo_layout(real) {
+        &["engine", "modules", "cache"]
+    } else {
+        &["game"]
+    };
+    let mut links = Vec::new();
+    for n in names {
+        let target = real.join(n);
+        if target.is_dir() && !root.join(n).exists() {
+            junction(&root.join(n), &target);
+            links.push((root.join(n), target));
+        }
+    }
+    links
+}
+
+/// The junctions removed (each link only: its target, the real folder, is still there).
+fn unlink(links: &[(PathBuf, PathBuf)]) {
+    for (link, target) in links {
+        std::fs::remove_dir(link).unwrap();
+        assert!(target.is_dir());
+    }
+}
+
+/// The real Package levels [`real_package_levels`] prepares and opens by default: one of each set that has them
+/// (Vietnam's Conquest on Laguna Presa-like `nam_mp_002cq`, the Pacific War's Wake Island, a Bad Company 1 map).
+const REAL_PACKAGE_LEVELS: &str = "nam_mp_002cq,wake_island_s,bc1_oasis_sdm";
+
+/// The real Package levels prepared and opened on a stand-in root ([`stand_in_root`]): [`REAL_PACKAGE_LEVELS`], or
+/// `BC2_EDITOR_G3=all` (or a comma list). Round BFO-DATA7: a game-tier test (it was opt-in).
 #[test]
+#[ignore = "game tier: prepares and opens real Package levels (minutes)"]
 fn real_package_levels() {
     let _gate = crate::gate();
-    let Some(which) = std::env::var_os("BC2_EDITOR_G3").map(|v| v.to_string_lossy().to_lowercase()) else {
-        println!("skipped: set BC2_EDITOR_G3=all (or a comma list) to prepare and open the real Package levels");
-        return;
-    };
+    let which = std::env::var_os("BC2_EDITOR_G3").filter(|v| !v.is_empty()).map_or_else(
+        || REAL_PACKAGE_LEVELS.to_owned(),
+        |v| v.to_string_lossy().to_lowercase(),
+    );
     let Ok(real) = levels::find_opfor(None) else {
-        println!("skipped: no Project OPFOR BFBC2");
+        println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");
         return;
     };
     let root = std::env::var_os("BC2_EDITOR_G3_ROOT").map_or_else(|| temp("real"), PathBuf::from);
-    let made_link = !root.join("game").exists();
-    if made_link {
-        std::fs::create_dir_all(&root).unwrap();
-        junction(&root.join("game"), &real.join("game"));
-    }
+    let links = stand_in_root(&real, &root);
     let all = package::package_levels(&root);
     let chosen: Vec<&package::PackageLevel> = all
         .iter()
         .filter(|l| which == "all" || which.split(',').any(|w| w.trim() == l.lv))
         .collect();
     println!("{} installed Package levels, {} chosen", all.len(), chosen.len());
+    if which != "all" {
+        assert_eq!(chosen.len(), which.split(',').count(), "{which}: not all installed");
+    }
     let mut rows = Vec::new();
     for l in &chosen {
         let t = std::time::Instant::now();
@@ -672,9 +703,10 @@ fn real_package_levels() {
             bc2_editor::render::write_png(&p, [1600, 950], &h.image().unwrap()).unwrap();
         }
     }
-    if made_link && std::env::var_os("BC2_EDITOR_G3_KEEP").is_none() {
-        std::fs::remove_dir(root.join("game")).unwrap();
-        assert!(real.join("game").is_dir());
-        let _ = std::fs::remove_dir_all(&root);
+    if std::env::var_os("BC2_EDITOR_G3_KEEP").is_none() {
+        unlink(&links);
+        if !links.is_empty() {
+            let _ = std::fs::remove_dir_all(&root);
+        }
     }
 }

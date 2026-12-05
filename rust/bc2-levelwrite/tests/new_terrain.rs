@@ -15,7 +15,7 @@
 //!   heights under the new name, with DICE's water mesh, give the path data DICE's terrain under DICE's name gives
 //!   (TGEN-OUT-5's canary); with the import's own water (one quad over the square) they differ by the water rule.
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); writes only into a temporary folder and the stage
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); writes only into a temporary folder and the stage
 //! sampler's tree (removed); skipped without a game copy. Nothing is loaded in game (terrain_edit.md section 5 step 7).
 #![allow(
     clippy::unwrap_used,
@@ -42,14 +42,10 @@ use bc2_levelwrite::newterrain;
 use bc2_levelwrite::project::{GenerateSpec, HeightFormat, KeptFile, TerrainImport};
 use bc2_levelwrite::{MapProject, Op, Profile};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn temp(name: &str) -> PathBuf {

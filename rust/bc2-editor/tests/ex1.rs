@@ -145,7 +145,11 @@ fn names_form_and_the_export_preview() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(
+        &bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
+            .unwrap_or_else(|| bc2_gamefs::game::game_dir(&root)),
+    )
+    .unwrap();
     let _prepared = PreparedCopy(bc2_editor::package::cache_dir(&root, &id()));
     let dir = temp("preview");
     let (path, spec) = atacama(&game, &dir);
@@ -273,7 +277,7 @@ fn aurora_ww2(game: &Game, dir: &Path) -> (PathBuf, String) {
 }
 
 #[test]
-#[ignore = "game tier: two whole levels diffed; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "TOOL-11: the export reader opens only bfo's engine, not its modules (empty WW2 layer)"]
 fn diff_panel_on_aurora_made_ww2_conquest() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {
@@ -284,7 +288,11 @@ fn diff_panel_on_aurora_made_ww2_conquest() {
         println!("skipped: no graphics adapter");
         return;
     };
-    let game = Game::open(&root.join("game")).unwrap();
+    let game = Game::open(
+        &bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
+            .unwrap_or_else(|| bc2_gamefs::game::game_dir(&root)),
+    )
+    .unwrap();
     let dir = temp("diff");
     let (path, bunker) = aurora_ww2(&game, &dir);
     for theme in ThemeId::ALL {

@@ -17,7 +17,7 @@
 //!   ring blocks byte for byte; a hill on the main block's edge and a dug ring block leave the ring stitched as DICE
 //!   stitches it (TERR-HF-12); a widened range keeps the ground within a stored unit (TEDIT-HF-2).
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); skipped without one. Nothing is written but to the
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); skipped without one. Nothing is written but to the
 //! process's memory, and nothing is loaded in game.
 #![allow(
     clippy::unwrap_used,
@@ -45,14 +45,10 @@ use bc2_levelwrite::terrainpaint::{
 
 const DICE_BEFORE: u64 = 1_356_998_400;
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 fn dice(p: &Path) -> bool {

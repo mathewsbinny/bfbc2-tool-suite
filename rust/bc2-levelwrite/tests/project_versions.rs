@@ -3,8 +3,9 @@
 //! files - their `version` set to 1, the format before GR2's navigation operations - with every operation kept, and
 //! as the current version; a file from a newer editor and an operation of an unknown kind are refused in words.
 //!
-//! `BC2_PROJECTS=<folder>`: the projects to read (`*.mapedit.json`, made by the examples outside the repository);
-//! without it, skipped with a note.
+//! The projects read are `tests/data/canary_projects` (round BFO-DATA7: made once by the examples on battlefield-opfor's
+//! game copy, their machine names and times replaced; no game content, only operations, GUIDs and numbers), or the
+//! folder `BC2_PROJECTS` names (`*.mapedit.json`).
 #![allow(clippy::unwrap_used, clippy::print_stdout, clippy::indexing_slicing, missing_docs)]
 
 use bc2_levelwrite::MapProject;
@@ -13,10 +14,13 @@ use bc2_levelwrite::project::{ProjectError, VERSION};
 #[test]
 fn canary_projects_load_as_version_1() {
     let _gate = crate::gate();
-    let Some(dir) = std::env::var_os("BC2_PROJECTS") else {
-        println!("skipped: BC2_PROJECTS not set (the canary examples' projects)");
-        return;
-    };
+    let dir = std::env::var_os("BC2_PROJECTS").unwrap_or_else(|| {
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests")
+            .join("data")
+            .join("canary_projects")
+            .into_os_string()
+    });
     let mut n = 0;
     for e in std::fs::read_dir(&dir).unwrap().flatten() {
         let p = e.path();

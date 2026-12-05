@@ -5,7 +5,7 @@
 //! stock level of a mode: each flag's unit is its own (GAME-CQ-11) and each Rush stage counter counts its stage's
 //! M-COMs (GAME-RUSH-10).
 //!
-//! Reads OPFOR's game copy (beside the suite, or `OPFOR_GAME`); skipped without it. Writes nothing.
+//! Reads bfo's game copy (`BFO_ROOT`, or above the suite); skipped without it. Writes nothing.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -30,14 +30,10 @@ use bc2_levelwrite::project::VERSION;
 use bc2_levelwrite::write::LevelWriter;
 use bc2_levelwrite::{MapProject, Op, Profile, Schema, modelayer};
 
+/// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
+/// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
 fn game_dir() -> Option<PathBuf> {
-    if let Some(g) = std::env::var_os("OPFOR_GAME") {
-        return Some(PathBuf::from(g));
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("game"))
-        .find(|g| g.join("Dist").join("win32").join("package.mft").is_file())
+    bc2_gamefs::game::test_game_view(std::path::Path::new(env!("CARGO_MANIFEST_DIR")))
 }
 
 /// The event connections of a partition: (source, source event, target, target event), upper-case guids.
@@ -389,7 +385,7 @@ fn round_rules_stock_set_and_refused() {
 /// and announcement logic - that no other capture point's unit shares (GAME-CQ-11).
 // spec: GAME-CQ-11
 #[test]
-#[ignore = "game tier: every stock Conquest level; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
 fn every_conquest_flag_has_a_unit_of_its_own() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

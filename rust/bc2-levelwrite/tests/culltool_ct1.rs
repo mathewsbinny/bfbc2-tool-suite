@@ -1,6 +1,6 @@
 //! Round CT1's proof that the streamed readers answer as the whole-document ones: `scan_level` against
 //! `Level::read` and `CullTree::read_only` against `CullTree::read`, on every level partition and cull tree of
-//! Project OPFOR's `work\levels` (found beside the suite, or `OPFOR_ROOT`), and on damaged copies of some of them
+//! battlefield-opfor's prepared levels (`BFO_ROOT`, or above the suite), and on damaged copies of some of them
 //! (cut short, bytes changed) - the same values, or the same error (kind and text); and (round PR1b-2-rest2) every
 //! file the document reads written back byte for byte. Writes only a temporary folder; skipped where there is no
 //! `work\levels`.
@@ -16,15 +16,11 @@ use std::path::{Path, PathBuf};
 
 use bc2_levelwrite::culltool::{CullTree, Level, level_partitions, read_doc, scan_level};
 
+/// The prepared levels (round BFO-DATA7: battlefield-opfor's work folder in the data root, `bfbc2 prepare_level`).
 fn levels_dir() -> Option<PathBuf> {
-    if let Some(r) = std::env::var_os("OPFOR_ROOT") {
-        let d = PathBuf::from(r).join("work").join("levels");
-        return d.is_dir().then_some(d);
-    }
-    let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    here.ancestors()
-        .map(|a| a.join("project-opfor-bfbc2").join("work").join("levels"))
-        .find(|d| d.is_dir())
+    bc2_gamefs::game::test_root(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .map(|r| bc2_gamefs::game::work_dir(&r).join("levels"))
+        .filter(|d| d.is_dir())
 }
 
 /// `Level::read`'s answer as `scan_level` gives it (objects, tree references), or the error.

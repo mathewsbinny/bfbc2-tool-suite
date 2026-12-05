@@ -1,4 +1,4 @@
-//! Round TG2's writers on DICE's data in Project OPFOR BFBC2's game copy (run by `run_tests.py game`; ignored by a
+//! Round TG2's writers on DICE's data in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a
 //! plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test terrain_visual_corpus -- --ignored --nocapture
@@ -12,7 +12,7 @@
 //!   terrain's name into `MP_005`'s three databases keep their programs' keys, shaders and vertex layouts, with the
 //!   occlusion map renamed; DICE's own twin `SP_008_B` has `SP_008`'s program keys under its own name.
 //!
-//! The game copy is `OPFOR_ROOT`'s `game`, else `project-opfor-bfbc2\game` beside the suite; the tests pass with a
+//! The game copy is battlefield-opfor's `engine` (`BFO_ROOT`, or found above the suite); the tests pass with a
 //! note when it is missing.
 #![allow(
     clippy::unwrap_used,
@@ -35,13 +35,11 @@ use bc2_formats::{fbrb, itexture, water};
 
 const DICE_BEFORE: u64 = 1_356_998_400;
 
+/// DICE's data (round BFO-DATA7, `bc2_gamefs::game::test_dice_copy`: the retail install - BFBC2 with Vietnam, as
+/// the counts were recorded - else battlefield-opfor's `engine\`).
 fn game() -> Option<PathBuf> {
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    let g = root.join("game");
-    g.join("Dist").join("win32").join("levels").is_dir().then_some(g)
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .filter(|g| g.join("Dist").join("win32").join("levels").is_dir())
 }
 
 fn walk(dir: &Path, name: &str, out: &mut Vec<PathBuf>) {
