@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10"]
 
 [[priority]]
 rank = 2
@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-06", "bc1-shd-07", "setup-05", "host-07"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-06", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05"]
 
 [[priority]]
 rank = 3
@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12", "bf43-setup-02"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12", "bf43-setup-02", "repo-10"]
 
 [[priority]]
 rank = 4
@@ -1415,6 +1415,22 @@ scope = "Tell driver from game: deploy by hand or with the fixed driver; if the 
 source = "round LIVE-CRASH1 (2026-12-04), _rounds/live-crash1/results.json; bfo 721d0f6"
 
 [[task]]
+id = "bc1-fix-05"
+code = "BC1-FIX-05"
+title = "BFBC1: crash after spawning on MP_Harbour_Day1 (eip 0x7A957B, read of +0xC through a null object)"
+lane = "next"
+repos = ["bfo"]
+category = "eras"
+tags = ["bfbc1"]
+raised = "2026-12-04"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "Seen in BF43-FIX-03's comparison run: BFBC1 spawned on MP_Harbour_Day1, then crashed at eip 0x7A957B reading +0xC through a null pointer; likely the open BFBC1 null-object bug from the earlier live runs."
+scope = "Reproduce, find the object that is null and why the converted level lacks it, fix in the port or host at the root. Proof: 10 minutes of play after spawning on all 8 Gold Rush maps without a crash. Live slot. Est 4 h."
+source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
+
+[[task]]
 id = "bc1-port-03"
 code = "BC1-PORT-03"
 title = "xenolith builds BFBC1's 3.2 GB streaming bundle in one memory buffer: stream it to disk"
@@ -1507,17 +1523,34 @@ source = "TR0; memory bf1943-repos-retired, decomp-private-repo"
 id = "bf43-fix-03"
 code = "BF43-FIX-03"
 title = "BF1943: no spawn - kit selection sends selectKit('undefined') after the levels load"
+lane = "done"
+repos = ["bfo"]
+category = "pacific"
+tags = ["bf1943-vanilla", "bf1943-plus"]
+raised = "2026-12-04"
+done = "2026-12-04"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "LIVE-CRASH1: with BF43-FIX-01 fixed, Wake loads on engine mode 2 to the kit / spawn screen, but deploying fails: the HUD sends selectKit('undefined'). Likely the kit list the BF1943 spawn screen reads is empty or keyed differently (BF1943's 3 kits vs BFBC2's 4; BF43-SETUP-01's Vanilla / + split decides the final kit set). Done in part 2026-12-04 (bfo bf43-fix-03 7d93d35, merged): Wake already showed BF1943's own Xbox-ported deploy menu (Menu/igm_mp_cq); it keeps only kits named Infantry / Rifleman / Scout from extern.kits, and the installed levels still carried the retired Pacific War's 4 KIT_*_NAM kits, so it sent selectKit('undefined'). Fix: the kit set is data (opfor-vfs data/kitsets/bf1943_vanilla.kits; kit_count from it), `opfor-cli era-tags --era bf1943` writes it into the installed levels (idempotent, --check); the host passes BF1943's auto-spawn selectSpawnPoint('-1') on as point 0 so doSpawn sends its request. Live on all four levels: the three cards show, each kit sends selectKit + doSpawn. Nobody spawns yet: the request leaves the client and is refused (BF43-FIX-04)."
+scope = "Find what the BF1943 deploy screen reads for its kit entries and what the host or the ported data feeds it; fix at the root so Vanilla spawns with BF1943's own kits. Proof: live spawn on all four BF1943 levels. Needs a live slot (approved with the LIVE-CRASH1 tasks). Est 6 h."
+source = "round LIVE-CRASH1 (2026-12-04), _rounds/live-crash1/results.json; bfo 721d0f6"
+
+[[task]]
+id = "bf43-fix-04"
+code = "BF43-FIX-04"
+title = "BF1943: the in-process server refuses every spawn request (all kits, all spawn points, all four levels)"
 lane = "next"
 repos = ["bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "bf1943-plus"]
 raised = "2026-12-04"
-score = { d = 3, t = 4, h = 6.0 }
+score = { d = 3, t = 5, h = 6.0 }
 needs_slot = true
 est_h = 6.0
-body = "LIVE-CRASH1: with BF43-FIX-01 fixed, Wake loads on engine mode 2 to the kit / spawn screen, but deploying fails: the HUD sends selectKit('undefined'). Likely the kit list the BF1943 spawn screen reads is empty or keyed differently (BF1943's 3 kits vs BFBC2's 4; BF43-SETUP-01's Vanilla / + split decides the final kit set)."
-scope = "Find what the BF1943 deploy screen reads for its kit entries and what the host or the ported data feeds it; fix at the root so Vanilla spawns with BF1943's own kits. Proof: live spawn on all four BF1943 levels. Needs a live slot (approved with the LIVE-CRASH1 tasks). Est 6 h."
-source = "round LIVE-CRASH1 (2026-12-04), _rounds/live-crash1/results.json; bfo 721d0f6"
+body = "BF43-FIX-03: with BF1943's own deploy menu working, doSpawn returns 1 with kit and spawn point set and the request (message 0x23, vtable 0x141DE50) leaves the client, but no soldier spawns. Not the kit set (Wake's original Pacific War data fails too), not the spawn point (0-5 incl. the carrier), not Vietnam licences (Rifleman carries none), not weapon pairs (BFBC1 spawns with the same commands)."
+scope = "Trace the spawn request on the server side of the in-process host (private decomp of BFBC2Game.exe): where it is checked and refused (team / kit validity, spawn-point ownership, level game-mode data, unlocks) and what BF1943's ported level lacks; fix at the root in the port or the host. Proof live: spawn with each kit on all four BF1943 levels. Live slot (approved with the LIVE-CRASH1 tasks). Est 6 h."
+source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
 
 [[task]]
 id = "bf43-flight"
@@ -1816,7 +1849,7 @@ raised = "2026-12-04"
 renamed_from = ["BF43-VARIANTS"]
 score = { d = 4, t = 3, h = 16.0 }
 est_h = 16.0
-body = "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content. PORT-FRESH1 (2026-12-04, bfo 1bad269): the BF1943 reimport is proven on a copy of live (210 of 215 files byte-identical; only the 4 level-00 files change and were deployed), but a FRESH BF1943 install fails at bf1943-level-shaders ('no Dx9 database' in the raw .ww2base): every file only the WW2 rebuild makes is listed in _rounds/port-fresh1/results.json under XM7-W1..W10 and must be ported to Rust here."
+body = "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content. PORT-FRESH1 (2026-12-04, bfo 1bad269): the BF1943 reimport is proven on a copy of live (210 of 215 files byte-identical; only the 4 level-00 files change and were deployed), but a FRESH BF1943 install fails at bf1943-level-shaders ('no Dx9 database' in the raw .ww2base): every file only the WW2 rebuild makes is listed in _rounds/port-fresh1/results.json under XM7-W1..W10 and must be ported to Rust here. BF43-FIX-03 (2026-12-04): Vanilla's kits use substitutes for BF1943's own expack, wrench and k98 for now; BF1943+ needs its own kit file beside bf1943_vanilla.kits and a 4th card in the deploy movie."
 scope = "Fix home: bfo Setup + port (opfor-cli port-bf1943) + xenolith. Split the module into a Vanilla base and a + layer; Setup asks which; Vanilla: BF1943's 3 classes, its own balance and award rules, BF1943's own hand-held weapons translated; +: the custom guns, kit bags, 4-class kits, donor weapons, stars. Port the + content's builders to Rust (XM7-W1..W10 gap). Settled 2026-12-04: Vanilla has BF1943's 3 kits, no new weapons, its own balance and the tutorial (BF43-PORT-07); BF1943+ has BFBC2 balance, 4 kits and the new weapons (stars and WW2 licence grants go with +); air-raid bunkers usable by bots in both. Still open: Xbox achievements -> trophies (USER-01)."
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
 decisions = [
@@ -2280,6 +2313,21 @@ est_h = 5.0
 body = "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed."
 scope = "Map the game's part list (+0x50) to the bake's parts at bake time or in the host, so destruction events cut the right navmesh pieces; decide whether the bake should keep the dynamic objects it now skips. Proof: unknown objects near 0 and part events matched on MP_005 and MP_004 in a live round with destruction. Est 5 h."
 source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
+
+[[task]]
+id = "bot-10"
+code = "BOT-10"
+title = "Bots pick kit index 3 in eras with 3 kits: clamp the bot kit choice to the era's kit set"
+lane = "next"
+repos = ["bfo"]
+category = "navai"
+tags = ["bots", "bf1943-vanilla"]
+raised = "2026-12-04"
+score = { d = 1, t = 2, h = 1.0 }
+est_h = 1.0
+body = "BF43-FIX-03: the bot kit choice can still be index 3, invalid in BF1943 Vanilla's 3-kit set."
+scope = "Read the kit count from the era's kit set (opfor-vfs kitsets / module kit_count) wherever bots choose a kit; unit test per era. Est 1 h."
+source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
 
 [[task]]
 id = "bot-gate1"
@@ -5938,7 +5986,7 @@ raised = "2026-12-04"
 renamed_from = ["MENU-X360"]
 score = { d = 2, t = 2, h = 4.0 }
 est_h = 4.0
-body = "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision. Inventory ready 2026-12-04 (_rounds/user-01-prep/inventory.md (+ inventory.json)): per game the screen tree, movies, every item, Xbox-flagged items in 13 categories (gamer card, sign-in, achievements, leaderboards, friends/party, lobby, quick match, store, trial, storage device, voice, guide/veteran, redeem) with what bfo does today and a candidate option; BFBC1 111, BF1943 124, Onslaught Xbox front end 149 distinct flagged ids. Static only (no live walk past VR4's of 2026-12-03); button order and extern-gated conditions not recovered; whether LV3's hide filters (console.rs default_lv3_filters) reach the installed bundles is unproven (VR4 still saw some items). Noticed: BF1943's XBOX LIVE ARCADE entry sends quit; the trial timer still shows."
+body = "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision. Inventory ready 2026-12-04 (_rounds/user-01-prep/inventory.md (+ inventory.json)): per game the screen tree, movies, every item, Xbox-flagged items in 13 categories (gamer card, sign-in, achievements, leaderboards, friends/party, lobby, quick match, store, trial, storage device, voice, guide/veteran, redeem) with what bfo does today and a candidate option; BFBC1 111, BF1943 124, Onslaught Xbox front end 149 distinct flagged ids. Static only (no live walk past VR4's of 2026-12-03); button order and extern-gated conditions not recovered; whether LV3's hide filters (console.rs default_lv3_filters) reach the installed bundles is unproven (VR4 still saw some items). Noticed: BF1943's XBOX LIVE ARCADE entry sends quit; the trial timer still shows. BF43-FIX-03 (2026-12-04): for the session: which spawn point the Xbox auto-spawn really picked (bfo uses point 0), the PS3 button glyphs and the analog-stick mappings on BF1943's deploy menu."
 scope = "Prepare: an inventory per game of every Xbox-specific button / page / overlay (Xbox Live, sign-in, marketplace, achievements, leaderboards, party, trial, Xbox guide), with where it lives, what it opens and the candidate PC or offline equivalent. Then the session with the user. Then one task per decided change. Est 4 h preparation."
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
 decisions = [
@@ -9602,6 +9650,21 @@ decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04): do the standard bfo layout on BFBC2 content as well", choice = "organise BFBC2's content in the standard bfo module layout, like the other games and DLC" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on the bfo layout", choice = "REPO-09 takes on the manifest stacking while keeping the engine/ and modules/ names; and do the rescoped cleanup (move bf1943/ported out of the install)" },
 ]
+
+[[task]]
+id = "repo-10"
+code = "REPO-10"
+title = "Remove the retired Pacific War's dead leftovers from bfo: EP2 redirect, opforKitCount, the launcher's PACIFIC_KITS, the Pacific main-menu bundle, pacific HUD config and icons"
+lane = "next"
+repos = ["bfo"]
+category = "repos"
+tags = ["baseline", "retired"]
+raised = "2026-12-04"
+score = { d = 1, t = 2, h = 3.0 }
+est_h = 3.0
+body = "BF43-FIX-03 listed Pacific War leftovers in bfo that nothing in BF1943 Vanilla needs: the EP2 redirect, opforKitCount, the launcher's PACIFIC_KITS, the Pacific main-menu bundle, the pacific HUD config and its icons. The installed BF1943 levels' 4 KIT_*_NAM kits are replaced by era-tags (BF43-FIX-03); the content split is BF43-SETUP-01."
+scope = "Confirm each is unused by Vanilla and by the planned BF1943+ (BF43-SETUP-01), then delete code, data and docs mentions; keep anything BF1943+ will reuse, moved under its name. Proof: CI, a BF1943 boot to the deploy menu, grep shows no pacific-only paths left. Est 3 h."
+source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
 
 [[task]]
 id = "retire-e1"
