@@ -4585,8 +4585,8 @@
 "decided": false,
 "depends": [],
 "id": "cur-01",
-"lane": "next",
-"note": "User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Today opfor-host dx_overlay.rs draws a hand-made imitation of BFBC2's arrow (BFBC1 gold, BF1943 cream) for the ported eras only.",
+"lane": "done",
+"note": "User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Today opfor-host dx_overlay.rs draws a hand-made imitation of BFBC2's arrow (BFBC1 gold, BF1943 cream) for the ported eras only. Done 2026-12-05 (bfo 96b8248, round MENU-06 + CUR-01, _rounds/menu-06/results.json): BFBC2's own cursor (group 103) decoded from the game image at run time (cursor.rs), DPI scaled, no EA bytes; BFBC2 / Vietnam amber (own), BFBC1 black and white, BF1943 white with green interior; LoadCursorA serves the era variant; hidden at once on pad input. Live in BFBC2, Vietnam, BFBC1, BF1943. Onslaught follows BFBC2's when its mode exists.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9105,12 +9105,12 @@
 "category": "menus",
 "code": "MENU-06",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-05",
 "decided": true,
 "depends": [],
 "id": "menu-06",
-"lane": "next",
-"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus. INPUT-INV (2026-12-04): candidate entry points setMousePos 0xF82050 and device-1 events; hover from the live display tree. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
+"lane": "done",
+"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus. INPUT-INV (2026-12-04): candidate entry points setMousePos 0xF82050 and device-1 events; hover from the live display tree. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar. Done 2026-12-05 (bfo 96b8248, round MENU-06 + CUR-01, _rounds/menu-06/results.json): host reads the live APT display tree (apt_tree.rs / menu_mouse.rs, no movie bytes), finds the focus from the movie's own highlight and walks it to the hovered item; click = A, right click = B, wheel, slider click / drag, cyclers, arrows. Live mouse-only walks: BFBC1 every page (Start, tabs, SP, MP, Extras, Options / Sound, Stats, Unlocks grid, Awards, autosave dialog); BF1943 Start, main list, Options, Settings, Controls, Stats, Leaderboard, Squads, Private Match. In-game menus and Onslaught not reachable in this build: follow-up MENU-11.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9223,6 +9223,31 @@
 "baseline"
 ],
 "title": "BFBC2 / Vietnam PC menus by pad: real focus navigation (D-pad / stick moves a highlight item to item, A selects, B backs) replacing the stick-driven virtual mouse",
+"version": ""
+},
+{
+"category": "eras",
+"code": "MENU-11",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "menu-11",
+"lane": "next",
+"note": "MENU-06 (bfo 96b8248) rough edges: when a click opens a page the focus jumps to the row under the still pointer (PC convention: hover only follows real mouse motion); a BFBC1 slider drag can overshoot one step before settling; in-game menus, two-button dialogs and Onslaught's Xbox front end (ONS-MENU-01) were not reachable for the live walk.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 1,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"input",
+"v1-controls",
+"baseline"
+],
+"title": "Console-menu mouse follow-up: focus stays put after a click opens a page until the mouse moves, BFBC1 slider drag overshoot, live pass on in-game menus and Onslaught's front end",
 "version": ""
 },
 {
