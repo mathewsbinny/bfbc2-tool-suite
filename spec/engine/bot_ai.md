@@ -203,13 +203,14 @@ tie rules are not traced.
 Status: **observed** · Variants: PC
 
 A bot is a full server player. An AI spawner's spawn (0x72D160, for spawner data with +0x108 == 1, inferred
-`SSAiPlayer`) creates a server player (0x573750), sets its team (0x54F2A0 from the spawner +0xBC), sets the player's AI
+`SSAiPlayer`) creates a server player (0x573750), sets its squad (0x54F2A0 from the spawner +0xBC: the raw squad
+setter, writing the player's +0xAC; 24 = no squad), sets the player's AI
 flag (0x532190(1): the byte +0xD84; the player constructor 0x572140 clears it) and spawns the soldier (0x70BBC0, with
 the spawner's template and kit). The flag is read by the kill handler (0x86DC90, 12 tests: AI-NEED-5), by the per-frame
 soldier update that holds the aim-assist gate (0x579DC0), by the player-info serialiser 0x5486D0 and by the seat entry
 0x5725E0; more than 60 functions read it in all. What it changes for names and scores is BOT-SCO-1 to BOT-SCO-4.
 
-[exe: BFBC2Game.exe spawner spawn 0x72D160 (player 0x573750, team 0x54F2A0, AI flag 0x532190 -> mov [ecx+0xD84], soldier 0x70BBC0); player constructor 0x572140 (0x5723C4 clears +0xD84); readers 0x86DC90, 0x579DC0, 0x5486D0, 0x5725E0, 0x697CF0; AIS-rest's Ghidra scalar search for 0xD84: 109 byte reads in more than 60 functions]
+[exe: BFBC2Game.exe spawner spawn 0x72D160 (player 0x573750, squad 0x54F2A0 -> +0xAC, AI flag 0x532190 -> mov [ecx+0xD84], soldier 0x70BBC0); player constructor 0x572140 (0x5723C4 clears +0xD84); readers 0x86DC90, 0x579DC0, 0x5486D0, 0x5725E0, 0x697CF0; AIS-rest's Ghidra scalar search for 0xD84: 109 byte reads in more than 60 functions]
 
 ### BOT-CTL-2: The AI drives its soldier through an input handler, like a remote human
 

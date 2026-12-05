@@ -154,7 +154,7 @@
    "evidence": [
     {
      "kind": "exe",
-     "ref": "BFBC2Game.exe spawner spawn 0x72D160 (player 0x573750, team 0x54F2A0, AI flag 0x532190 -> mov [ecx+0xD84"
+     "ref": "BFBC2Game.exe spawner spawn 0x72D160 (player 0x573750, squad 0x54F2A0 -> +0xAC, AI flag 0x532190 -> mov [ecx+0xD84"
     }
    ],
    "file": "spec/engine/bot_ai.md",
