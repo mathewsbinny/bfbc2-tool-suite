@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15"]
 
 [[priority]]
 rank = 2
@@ -2508,10 +2508,10 @@ repos = ["bfo", "nemesis"]
 category = "navai"
 tags = ["bots", "baseline", "v1-bots"]
 raised = "2026-12-04"
-score = { d = 3, t = 4, h = 6.0 }
+score = { d = 3, t = 4, h = 24.0 }
 needs_slot = true
-est_h = 6.0
-body = "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar."
+est_h = 24.0
+body = "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-07-re/plan.md): ChangeVehicle (input 16) is a plain input bit decided on the server: 0x659710 -> player input update 0x578920 -> 0x578740 -> on foot 0x5727A0 (entry query 0x6C6930 every 0.2 s: +-5 m, within 90 deg of facing, EntryRadius at entry +0xA0, clear ray 0x69F7D0), seat check 0x68E7C0 / vt+0x104 0x6A75D0, seat 0x5725E0(player, vehicle, seat); in a seat exit 0x56D480(player, force), next seat 0x564870, switch 0x564960. Cause: our virtual bots are non-AI, connectionless players whose soldier vt+0x10C is true, so ServerPlayer::update 0x578960 skips 0x578920 and nothing reads the bit (the same gap blocks M-COM arm / defuse and pickups). Fix F1: after pushing a bot's input call 0x578920(player, dt), then vt+0x110 with the bot's entry index +0xC68 (host passes 0 today); F2: direct enter / switch / exit on the server thread as seat choice and fallback (reach EntryRadius + 1 m). Seat lists at vehicle +0x90 (occupant +0xE8); player vehicle / seat +0xC5C / +0xC58; host in_vehicle misses passenger seats. Driving needs no vehicle write (pre-physics 0x6B24E0 applies occupants' input); drop vt+0x110 on vehicles. Side bug: DICE-AI path in opfor_nemesis.rs passes wrong axis indices to input slot 3. Coordinator decisions: board by DICE's rules first with the direct call as fallback; honour DICE's per-seat AI-forbidden flag; split: this task = seat path + land vehicles + stationary guns, BOT-15 = air and sea control. Open for the user: let a human take a driver / pilot seat from a bot (engine never allows it for non-AI bots)?"
 scope = "RE the human enter path in BFBC2Game.exe (private decomp): which input or call seats a player, what range and facing checks apply; drive it for virtual bots from opfor-host. Proof live: bots enter, drive and leave land vehicles and helicopters on MP_005 and MP_004; then CW13-LIVE's vehicle speed and steering steps run. Live slot. Est 6 h."
 source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
 
@@ -2625,6 +2625,22 @@ est_h = 6.0
 body = "User decision B1 (2026-12-05): incorporate both. Faithful is the default (matches the original games); BFBC2-style shows BFBC2's order / request / spotting UI in those eras. BF1943+ may show them either way. Builds on BOT-11's command layer."
 scope = "Setup page and Hub setting (per era: BFBC1, BF1943 Vanilla) written to the era's config; the host shows or suppresses BFBC2's order HUD, commo rose and spot markers per the setting; nemesis behaviour is identical in both. Proof: unit tests on the setting; live screenshots of both modes per era. Live slot. Est 6 h."
 source = "user decisions 2026-12-05 (coordinator session): menu swap A2-A6, bots B1-B5"
+
+[[task]]
+id = "bot-15"
+code = "BOT-15"
+title = "Bots fly and sail: helicopter, plane and boat control in every era on top of BOT-07's seat path (BF1943 plane controls and LCVP cradle release with BF43-RE-01)"
+lane = "next"
+repos = ["nemesis", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots"]
+raised = "2026-12-05"
+score = { d = 4, t = 4, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01)."
+scope = "nemesis flight and boat controllers fed through the occupant input path (no vehicle writes); per era: BFBC2 / Vietnam helicopters and boats, BF1943 planes, carrier and LCVP, BFBC1 helicopters and boats, Onslaught as applicable. Proof: live matrix cells (each air and sea class entered, moved to an objective, fired, exited). Live slot. Est 12 h."
+source = "round BOT-07-RE (2026-12-05)"
 
 [[task]]
 id = "bot-gate1"

@@ -3581,12 +3581,12 @@
 "depends": [],
 "id": "bot-07",
 "lane": "next",
-"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-07-re/plan.md): ChangeVehicle (input 16) is a plain input bit decided on the server: 0x659710 -> player input update 0x578920 -> 0x578740 -> on foot 0x5727A0 (entry query 0x6C6930 every 0.2 s: +-5 m, within 90 deg of facing, EntryRadius at entry +0xA0, clear ray 0x69F7D0), seat check 0x68E7C0 / vt+0x104 0x6A75D0, seat 0x5725E0(player, vehicle, seat); in a seat exit 0x56D480(player, force), next seat 0x564870, switch 0x564960. Cause: our virtual bots are non-AI, connectionless players whose soldier vt+0x10C is true, so ServerPlayer::update 0x578960 skips 0x578920 and nothing reads the bit (the same gap blocks M-COM arm / defuse and pickups). Fix F1: after pushing a bot's input call 0x578920(player, dt), then vt+0x110 with the bot's entry index +0xC68 (host passes 0 today); F2: direct enter / switch / exit on the server thread as seat choice and fallback (reach EntryRadius + 1 m). Seat lists at vehicle +0x90 (occupant +0xE8); player vehicle / seat +0xC5C / +0xC58; host in_vehicle misses passenger seats. Driving needs no vehicle write (pre-physics 0x6B24E0 applies occupants' input); drop vt+0x110 on vehicles. Side bug: DICE-AI path in opfor_nemesis.rs passes wrong axis indices to input slot 3. Coordinator decisions: board by DICE's rules first with the direct call as fallback; honour DICE's per-seat AI-forbidden flag; split: this task = seat path + land vehicles + stationary guns, BOT-15 = air and sea control. Open for the user: let a human take a driver / pilot seat from a bot (engine never allows it for non-AI bots)?",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
 "d": 3,
-"h": 6.0,
+"h": 24.0,
 "t": 4
 },
 "tags": [
@@ -3771,6 +3771,30 @@
 "baseline"
 ],
 "title": "Squad command display choice for BFBC1 and BF1943 Vanilla: Faithful (bots coordinate internally) or BFBC2-style (orders, request wheel, spot markers shown), chosen in Setup and in the OPFOR Hub",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-15",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bot-15",
+"lane": "next",
+"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01).",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 4,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots"
+],
+"title": "Bots fly and sail: helicopter, plane and boat control in every era on top of BOT-07's seat path (BF1943 plane controls and LCVP cradle release with BF43-RE-01)",
 "version": ""
 },
 {
