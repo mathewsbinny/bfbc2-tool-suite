@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01"]
 
 [[priority]]
 rank = 3
@@ -1554,6 +1554,22 @@ est_h = 4.0
 body = "RX-BC1-7: Lotus_01 is still a donor on every API: its PC data has only non-instanced Standard parts (layout 931d0e3f), DICE's PC template entry has only instanced programs (key byte 4 = 1 or 2), and the planner wants 0 for a non-instanced layout, so no program is made. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Proof here on Dx10 / 11; the Dx9 program goes to GFX-02."
 scope = "Planner + translator: an adapter that builds a non-instanced program from the instanced template (instance transform from the per-object constants), general for any such mesh. Proof: Lotus_01 translated on Dx9 / 10 / 11, no donor; bc1view on SP_02. Est 4 h."
 source = "round RX-BC1-7 (2026-12-04), decision (b)"
+
+[[task]]
+id = "bc1-ui-01"
+code = "BC1-UI-01"
+title = "BFBC1 UI render audit and fixes: every menu page, loading screens, deploy / kit screen, in-game HUD (ammo, health, compass, prompts, kill feed, Gold Rush crate markers), scoreboard and the minimap render as the Xbox original"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "eras"
+tags = ["bfbc1", "render-audit", "baseline", "menus"]
+raised = "2026-12-05"
+score = { d = 3, t = 4, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "User 2026-12-05: BFBC1's menus, UI, HUD and minimap must all render properly. No task covered BFBC1's HUD and minimap rendering. Known suspects: the atlas-by-load-name rule found in BF43-FIX-08 (a movie loaded under another name loses its image atlas: grey boxes), raw loc keys and black menu background (BC1-MENU-03), the loading spinner (BC1-FIX-07), the 3D minimap implemented under the 2026-11-27 console-menu ruling."
+scope = "Static audit first (read-only): every BFBC1 UI movie the game loads (menus, HUD, loading, deploy, scoreboard, minimap), its load name vs atlas name, fonts and glyph coverage, loc keys resolving, texture references present; compare with the Xbox source data. Then fixes at the converter / bfo CLI, and a live walk with screenshots of every page and HUD element per mode (SP and Gold Rush), at 1080p and one other resolution. Proof: no grey / missing images, no raw keys, minimap matches the level. Live slot. Est 12 h (set by the audit)."
+source = "user 2026-12-05 (coordinator session)"
 
 [[task]]
 id = "bf1943-retire"
@@ -12986,7 +13002,7 @@ source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
 id = "vr4-bc1-7"
 code = "BC1-MENU-03"
 title = "BFBC1: menu polish (raw keys, Xbox-only items, PC settings pages, Extras > Movies, background)"
-lane = "later"
+lane = "next"
 repos = ["bfo"]
 category = "menus"
 tags = ["vr4"]
@@ -12995,7 +13011,7 @@ parent = "vr4"
 depends = ["menu-x360"]
 renamed_from = ["VR4-BC1-7"]
 score = { d = 4, t = 4, h = 6.0 }
-body = "Blocker 7 for BFBC1. Raw keys (NAME_PP2000, NAME_ATM-00, HINT_JOIN_GAME_DESCRIPTION, BUTTON_SEE_GAMERCARD, 'undefined'); Xbox-only items still listed (Review Achievements, Squad Invite, Redeem Code, Claim Veteran Status, the leaderboard spinner, Ranked match): rewired or removed as decided one by one in USER-01 (baseline 2026-12-04; the 2026-11-27 console-menu ruling is input only); no PC graphics or keyboard controls pages (CUI rulings); Extras > Movies plays a BFBC2 cinematic and Back returns to the title; black menu background."
+body = "Blocker 7 for BFBC1. Raw keys (NAME_PP2000, NAME_ATM-00, HINT_JOIN_GAME_DESCRIPTION, BUTTON_SEE_GAMERCARD, 'undefined'); Xbox-only items still listed (Review Achievements, Squad Invite, Redeem Code, Claim Veteran Status, the leaderboard spinner, Ranked match): rewired or removed as decided one by one in USER-01 (baseline 2026-12-04; the 2026-11-27 console-menu ruling is input only); no PC graphics or keyboard controls pages (CUI rulings); Extras > Movies plays a BFBC2 cinematic and Back returns to the title; black menu background. User 2026-12-05: BFBC1's menus, UI, HUD and minimap must all render properly. Moved into v1 (rank 2)."
 source = "round VR4 (2026-12-03 live RenderDoc run; _rounds/vr4/results.json)"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "Xbox 360-specific menu / UI buttons in the ported games are decided one by one in a dedicated session (MENU-X360), not before; the 2026-11-27 console-menu ruling is input, not a decision" },

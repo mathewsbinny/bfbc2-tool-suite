@@ -2115,6 +2115,32 @@
 "version": ""
 },
 {
+"category": "eras",
+"code": "BC1-UI-01",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bc1-ui-01",
+"lane": "next",
+"note": "User 2026-12-05: BFBC1's menus, UI, HUD and minimap must all render properly. No task covered BFBC1's HUD and minimap rendering. Known suspects: the atlas-by-load-name rule found in BF43-FIX-08 (a movie loaded under another name loses its image atlas: grey boxes), raw loc keys and black menu background (BC1-MENU-03), the loading spinner (BC1-FIX-07), the 3D minimap implemented under the 2026-11-27 console-menu ruling.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"bfbc1",
+"render-audit",
+"baseline",
+"menus"
+],
+"title": "BFBC1 UI render audit and fixes: every menu page, loading screens, deploy / kit screen, in-game HUD (ammo, health, compass, prompts, kill feed, Gold Rush crate markers), scoreboard and the minimap render as the Xbox original",
+"version": ""
+},
+{
 "category": "repos",
 "code": "BF1943-RETIRE",
 "contention": false,
@@ -18788,8 +18814,8 @@
 "menu-x360"
 ],
 "id": "vr4-bc1-7",
-"lane": "later",
-"note": "Blocker 7 for BFBC1. Raw keys (NAME_PP2000, NAME_ATM-00, HINT_JOIN_GAME_DESCRIPTION, BUTTON_SEE_GAMERCARD, 'undefined'); Xbox-only items still listed (Review Achievements, Squad Invite, Redeem Code, Claim Veteran Status, the leaderboard spinner, Ranked match): rewired or removed as decided one by one in USER-01 (baseline 2026-12-04; the 2026-11-27 console-menu ruling is input only); no PC graphics or keyboard controls pages (CUI rulings); Extras > Movies plays a BFBC2 cinematic and Back returns to the title; black menu background.",
+"lane": "next",
+"note": "Blocker 7 for BFBC1. Raw keys (NAME_PP2000, NAME_ATM-00, HINT_JOIN_GAME_DESCRIPTION, BUTTON_SEE_GAMERCARD, 'undefined'); Xbox-only items still listed (Review Achievements, Squad Invite, Redeem Code, Claim Veteran Status, the leaderboard spinner, Ranked match): rewired or removed as decided one by one in USER-01 (baseline 2026-12-04; the 2026-11-27 console-menu ruling is input only); no PC graphics or keyboard controls pages (CUI rulings); Extras > Movies plays a BFBC2 cinematic and Back returns to the title; black menu background. User 2026-12-05: BFBC1's menus, UI, HUD and minimap must all render properly. Moved into v1 (rank 2).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
