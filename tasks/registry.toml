@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05"]
 
 [[priority]]
 rank = 3
@@ -7054,11 +7054,13 @@ raised = "2026-11-19"
 renamed_from = ["ONS-FAITHFUL"]
 score = { d = 5, t = 5, h = 90.0 }
 est_h = 11.2
-body = "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught."
+body = "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught. Ruling 2026-12-04 (later the same day): two viable methods, chosen by evidence (ONS-PORT-04): (A) recipe: copy the matching level from the player's BFBC2 PC install and rearrange it with a fixed, shipped recipe (JSON: objects moved, added, removed, retuned) into the Onslaught level; (B) a genuine full port of DICE's Xbox level. Either way the end user needs no community files: everything is generated from the Xbox data plus their PC install."
+scope = "Build Onslaught for the end user only from the Xbox Onslaught file and the player's BFBC2 PC install, by the method ONS-PORT-04 picks per level (recipe, full port, or a recipe with Xbox-only parts ported). Ships no EA content: a recipe holds only names, transforms and values, never asset bytes. Proof: a fresh install (PORT-FRESH1's harness) with no Napisal files anywhere builds all four levels, each boots live and plays a round to the end; diff against the Xbox level shows nothing missing that the chosen method promised."
 source = "TR0; ROADMAP On hold; memory onslaught-without-napisal-goal; OPFOR git 3f6ecbc; STOCK_MP_AI_PLAN 11"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "the faithful Onslaught port from Xbox data is the only Onslaught path; Napisal's work is retired" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "remove Napisal's work from battlefield-opfor wherever it exists, and delete it from project-opfor-bfbc2" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "the end user must not need Napisal's files: Onslaught is generated from the Xbox data and the player's PC install; two methods are viable: a fixed recipe (maybe JSON) rearranging a copied PC level, or a genuine full port of the exact level" },
 ]
 
 [[task]]
@@ -7198,22 +7200,62 @@ decisions = [
 ]
 
 [[task]]
+id = "ons-port-04"
+code = "ONS-PORT-04"
+title = "Onslaught method study: recipe on a copied PC level vs a full port of the Xbox level, decided per level by evidence"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "onslaught"
+tags = ["baseline", "onslaught"]
+raised = "2026-12-04"
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = false
+est_h = 8.0
+body = "The user (2026-12-04): two viable ways to build Onslaught without Napisal's files. (A) Recipe: each Onslaught level reworks an MP level the player already has on PC; copy it from their BFBC2 install and apply a fixed recipe (maybe JSON) to recreate the Onslaught level (Napisal's levels were about 97% DICE copies made by hand, which suggests most of each level is reachable this way). (B) Full port: convert DICE's exact Xbox level through xenolith. Recipe gives PC-native assets and shaders with no translation; a full port gives exact fidelity, including anything console-only."
+scope = "Read-only study, no game run. Per level (the four Onslaught levels): 1) diff the Xbox level against its PC counterpart: object set, transforms, logic / spawn / objective entities, terrain, Havok, materials, textures, sounds, minimap, AI .hpd; classify every difference as expressible in a recipe (names, transforms, values) or needing Xbox bytes. 2) Derive the recipe automatically from that diff (generated, not hand-authored, so it stays faithful and re-derivable), estimate its size and what PC content it relies on. 3) Cost and risk of each method (shader / Havok / texture translation for B; drift and patch-version dependence for A). Recommend per level: recipe, full port, or recipe plus ported Xbox-only parts. Output: results.json + a short doc for the user to rule on. Est 8 h."
+source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "two viable Onslaught methods: a fixed recipe rearranging a copied PC level, or a genuine full port of the exact level" },
+]
+
+[[task]]
+id = "ons-port-05"
+code = "ONS-PORT-05"
+title = "Interim Onslaught: the Xbox data rides on all four of Napisal's levels (Napisal as stand-in base, Xbox data on top)"
+lane = "next"
+repos = ["bfo"]
+category = "onslaught"
+tags = ["baseline", "onslaught"]
+raised = "2026-12-04"
+score = { d = 2, t = 3, h = 5.0 }
+needs_slot = true
+est_h = 5.0
+body = "The user (2026-12-04): keep Napisal's levels in as stand-ins for now, with the Xbox data riding on all his Onslaught levels. Today modules/onslaught/dist serves his base bundles (FIX7b, code-only, VR3 hung live); how much Xbox-derived content already sits on top differs per level."
+scope = "Per level, list which files come from Napisal's base and which from the Xbox port; make every Xbox-derived file the top layer over his base on all four levels (router / module order, no edits to his files); keep it developer-only (Setup does not ship or require his files). Proof: a live boot and one round on each of the four levels with the Xbox layer active, the router log showing Xbox files served over his. Live slot. Est 5 h."
+source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "keep Napisal's levels as stand-ins for now and have the Xbox data ride on all of his Onslaught levels" },
+]
+
+[[task]]
 id = "ons-repo-01"
 code = "ONS-REPO-01"
-title = "Remove Napisal's Onslaught work from battlefield-opfor, xenolith and the data root, and delete it from project-opfor-bfbc2"
-lane = "next"
+title = "Retire Napisal's Onslaught levels once the generated path (ONS-PORT-01) replaces them; until then they stay as developer stand-ins under the Xbox data"
+lane = "later"
 repos = ["bfo", "xenolith"]
 category = "onslaught"
 tags = ["baseline", "retired"]
 raised = "2026-12-04"
+depends = ["ons-faithful"]
 score = { d = 2, t = 3, h = 6.0 }
 needs_slot = true
 est_h = 6.0
-body = "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes)."
-scope = "Inventory first (every file, code path, credit and doc), then remove: bfo code paths and installed files built from his levels, xenolith's Napisal-specific steps, the data-root sets and manifest, and his mod install / backups inside project-opfor-bfbc2 (explicitly approved; check for junctions, rmdir reparse points first). Onslaught may stop working in bfo until ONS-PORT-01 lands: record exactly what breaks. Est 6 h."
+body = "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes). Ruling 2026-12-04 (later the same day): keep Napisal's levels in for now as stand-ins, with the Xbox data riding on all of them (ONS-PORT-05); remove them only when ONS-PORT-01's generated levels replace them. The end user must never need his files."
+scope = "Starts after ONS-PORT-01 proves all four levels from a Napisal-free fresh install. Then: inventory (every file, code path, credit and doc), remove bfo code paths and installed files built from his levels, xenolith's Napisal-specific steps, the data-root sets and manifest, and his backups (check for junctions, rmdir reparse points first); record that nothing in bfo still opens them. Until then, no Setup or release step may require his files (guarded by ONS-PORT-01's fresh-install proof). Est 6 h."
 source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "remove Napisal's work from battlefield-opfor if it exists there; also delete it from project-opfor-bfbc2" },
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "keep Napisal's Onslaught levels in as stand-ins for now, with the Xbox data riding on all of them; remove only once the generated port replaces them" },
 ]
 
 [[task]]

@@ -10151,7 +10151,7 @@
 "depends": [],
 "id": "ons-faithful",
 "lane": "next",
-"note": "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught.",
+"note": "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught. Ruling 2026-12-04 (later the same day): two viable methods, chosen by evidence (ONS-PORT-04): (A) recipe: copy the matching level from the player's BFBC2 PC install and rearrange it with a fixed, shipped recipe (JSON: objects moved, added, removed, retuned) into the Onslaught level; (B) a genuine full port of DICE's Xbox level. Either way the end user needs no community files: everything is generated from the Xbox data plus their PC install.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -10355,14 +10355,64 @@
 },
 {
 "category": "onslaught",
-"code": "ONS-REPO-01",
+"code": "ONS-PORT-04",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
 "depends": [],
-"id": "ons-repo-01",
+"id": "ons-port-04",
 "lane": "next",
-"note": "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes).",
+"note": "The user (2026-12-04): two viable ways to build Onslaught without Napisal's files. (A) Recipe: each Onslaught level reworks an MP level the player already has on PC; copy it from their BFBC2 install and apply a fixed recipe (maybe JSON) to recreate the Onslaught level (Napisal's levels were about 97% DICE copies made by hand, which suggests most of each level is reachable this way). (B) Full port: convert DICE's exact Xbox level through xenolith. Recipe gives PC-native assets and shaders with no translation; a full port gives exact fidelity, including anything console-only.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"baseline",
+"onslaught"
+],
+"title": "Onslaught method study: recipe on a copied PC level vs a full port of the Xbox level, decided per level by evidence",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-PORT-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-port-05",
+"lane": "next",
+"note": "The user (2026-12-04): keep Napisal's levels in as stand-ins for now, with the Xbox data riding on all his Onslaught levels. Today modules/onslaught/dist serves his base bundles (FIX7b, code-only, VR3 hung live); how much Xbox-derived content already sits on top differs per level.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"onslaught"
+],
+"title": "Interim Onslaught: the Xbox data rides on all four of Napisal's levels (Napisal as stand-in base, Xbox data on top)",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-REPO-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [
+"ons-faithful"
+],
+"id": "ons-repo-01",
+"lane": "later",
+"note": "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes). Ruling 2026-12-04 (later the same day): keep Napisal's levels in for now as stand-ins, with the Xbox data riding on all of them (ONS-PORT-05); remove them only when ONS-PORT-01's generated levels replace them. The end user must never need his files.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -10374,7 +10424,7 @@
 "baseline",
 "retired"
 ],
-"title": "Remove Napisal's Onslaught work from battlefield-opfor, xenolith and the data root, and delete it from project-opfor-bfbc2",
+"title": "Retire Napisal's Onslaught levels once the generated path (ONS-PORT-01) replaces them; until then they stay as developer stand-ins under the Xbox data",
 "version": ""
 },
 {
