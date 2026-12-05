@@ -316,7 +316,7 @@
 "depends": [],
 "id": "ais-rest2",
 "lane": "later",
-"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (documented in bfo:docs/tasks/spec-task-notes.md). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped.",
+"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (documented in bfo:docs/tasks/spec-task-notes.md). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -326,7 +326,8 @@
 },
 "tags": [
 "docs",
-"tooling"
+"tooling",
+"v1-bots"
 ],
 "title": "What the bot AI spec left for Nemesis: the kill / score probe and the M-COM state (RE3)",
 "version": ""
@@ -388,7 +389,7 @@
 "depends": [],
 "id": "ais-rest2-re3",
 "lane": "later",
-"note": "Bot RE item 3: the M-COM's arming interaction (BOT-GS-9), its armed state and timer, and the event graph from OnInteraction to onDestroyed; static first, step 9 of the play test as the check. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 3: the M-COM's arming interaction (BOT-GS-9), its armed state and timer, and the event graph from OnInteraction to onDestroyed; static first, step 9 of the play test as the check. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\". User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -398,7 +399,8 @@
 },
 "tags": [
 "re",
-"bots"
+"bots",
+"v1-bots"
 ],
 "title": "The M-COM's armed and destroyed state",
 "version": ""
@@ -1854,6 +1856,31 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BC1-BOT-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-bot-01",
+"lane": "next",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer.",
+"onRoadmap": false,
+"repo": "bfo · nemesis · causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"bfbc1"
+],
+"title": "BFBC1 bots: Nemesis on causeway on every BFBC1 multiplayer map, with its 5 kits and its vehicles",
+"version": ""
+},
+{
 "category": "bfbc1",
 "code": "BC1-DICE",
 "contention": false,
@@ -3259,7 +3286,7 @@
 "depends": [],
 "id": "bot-07",
 "lane": "next",
-"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call.",
+"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -3269,7 +3296,8 @@
 },
 "tags": [
 "bots",
-"baseline"
+"baseline",
+"v1-bots"
 ],
 "title": "Bots cannot get into vehicles: find how a server-side player enters a seat (pulsing ChangeVehicle never seats a virtual bot)",
 "version": ""
@@ -3283,7 +3311,7 @@
 "depends": [],
 "id": "bot-08",
 "lane": "next",
-"note": "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point.",
+"note": "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -3293,7 +3321,8 @@
 },
 "tags": [
 "bots",
-"baseline"
+"baseline",
+"v1-bots"
 ],
 "title": "Rush bots never find the M-COMs live: discover the Rush objectives from the level, not only a sidefile",
 "version": ""
@@ -3307,7 +3336,7 @@
 "depends": [],
 "id": "bot-09",
 "lane": "next",
-"note": "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed.",
+"note": "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
@@ -3317,7 +3346,8 @@
 },
 "tags": [
 "bots",
-"destruction"
+"destruction",
+"v1-bots"
 ],
 "title": "INF-1: the game's part index is not causeway's bake ordinal for many objects; MP_004 reports nearly every object unknown",
 "version": ""
@@ -3331,7 +3361,7 @@
 "depends": [],
 "id": "bot-10",
 "lane": "next",
-"note": "BF43-FIX-03: the bot kit choice can still be index 3, invalid in BF1943 Vanilla's 3-kit set.",
+"note": "BF43-FIX-03: the bot kit choice can still be index 3, invalid in BF1943 Vanilla's 3-kit set. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -3341,9 +3371,86 @@
 },
 "tags": [
 "bots",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"v1-bots"
 ],
 "title": "Bots pick kit index 3 in eras with 3 kits: clamp the bot kit choice to the era's kit set",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-11",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bot-11",
+"lane": "next",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. No task covered commands yet.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"baseline"
+],
+"title": "Bots issue and follow commands dynamically: squad-leader attack / defend orders, commo-rose requests (medic, ammo, repair, pick-up), spotting, and orders from human players",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-12",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bot-12",
+"lane": "next",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"baseline"
+],
+"title": "Bots play every game mode: Conquest, Rush, Squad Rush, Squad Deathmatch (BFBC2 / Vietnam), BFBC1's modes, BF1943 Conquest and Air Superiority, Onslaught co-op",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-13",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bot-13",
+"lane": "next",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. The bar needs one measurable proof before release.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"gate",
+"release"
+],
+"title": "v1 bot acceptance gate: a live matrix per era x mode x vehicle class (objectives taken, every vehicle used, commands given and followed), run unattended",
 "version": ""
 },
 {
@@ -3494,7 +3601,7 @@
 ],
 "id": "botm-mm1",
 "lane": "later",
-"note": "The BOTM-GATE idea kept, measured on causeway's .cwnav and multimodal planner (CW9, folded into CW14's gate): per team carrier spawn x objective, found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %). No .hpd side-file worlds.",
+"note": "The BOTM-GATE idea kept, measured on causeway's .cwnav and multimodal planner (CW9, folded into CW14's gate): per team carrier spawn x objective, found by foot / craft, trip split walk1 / ride / walk2, alight zones per objective, deck board reach; gated as BOTM-GATE (no found loss, cost median +2 %). No .hpd side-file worlds. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -3503,7 +3610,8 @@
 "navigation",
 "gate",
 "pacific",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"v1-bots"
 ],
 "title": "botmeasure on causeway: multimodal routes (carrier to objective by craft) and their gate",
 "version": ""
@@ -5002,7 +5110,7 @@
 ],
 "id": "cw13",
 "lane": "later",
-"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model). BOT-MOVE1 (2026-12-04): on-foot paths proven live on MP_005 / MP_004 / MP_012GR; the vehicle speed and steering steps are blocked until bots can mount (BOT-07).",
+"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model). BOT-MOVE1 (2026-12-04): on-foot paths proven live on MP_005 / MP_004 / MP_012GR; the vehicle speed and steering steps are blocked until bots can mount (BOT-07). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
@@ -5013,7 +5121,8 @@
 "tags": [
 "causeway",
 "nav",
-"bots"
+"bots",
+"v1-bots"
 ],
 "title": "battlefield-opfor host on causeway: load .cwnav, feed part / vehicle / seat events, replace the HPD, traversal-v3 and flat-grid paths; live test",
 "version": ""
@@ -9148,7 +9257,7 @@
 ],
 "id": "nam-bots",
 "lane": "later",
-"note": "Bots on every Vietnam map: causeway bakes the Vietnam levels through bc2-causeway (CW4) and Nemesis plays them in the host (CW13), with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling). No NavKit builds or stock-MP Kynapse layers for them.",
+"note": "Bots on every Vietnam map: causeway bakes the Vietnam levels through bc2-causeway (CW4) and Nemesis plays them in the host (CW13), with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling). No NavKit builds or stock-MP Kynapse layers for them. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -9157,7 +9266,8 @@
 "t": 4
 },
 "tags": [
-"eras"
+"eras",
+"v1-bots"
 ],
 "title": "Nemesis bots on every Vietnam map (causeway bake), and the maps restored to playability",
 "version": ""
@@ -9808,7 +9918,7 @@
 ],
 "id": "nem-fire1",
 "lane": "later",
-"note": "The user (2026-12-03): each crew member targets on its own. Per seat and weapon: target selection by capability and threat (tank main gun vs armour, coax / MG vs infantry, AA vs aircraft, helicopter gunner vs ground, pilot rockets / bombs / guns), priority (threat to own vehicle, objective value, squad calls), weak-spot aim (armour rear / top), lead and ballistic drop from DICE's weapon and projectile data (read through the suite), ammo type choice, line of fire from CW11's visibility and causeway raycasts, friendly-fire avoidance, crew coordination (the driver positions the hull for the gunner, spotting shared in the crew); helicopter pop-up attacks (the user, 2026-12-03): hover masked behind cover (CW11 vantage / cover data, CW8 flight field), unmask briefly to fire, remask and reposition before the next pop-up. Skill tiers keep it human-like. Headless gates: hit rates per weapon class within set bands, no friendly fire, gunner and driver coordination.",
+"note": "The user (2026-12-03): each crew member targets on its own. Per seat and weapon: target selection by capability and threat (tank main gun vs armour, coax / MG vs infantry, AA vs aircraft, helicopter gunner vs ground, pilot rockets / bombs / guns), priority (threat to own vehicle, objective value, squad calls), weak-spot aim (armour rear / top), lead and ballistic drop from DICE's weapon and projectile data (read through the suite), ammo type choice, line of fire from CW11's visibility and causeway raycasts, friendly-fire avoidance, crew coordination (the driver positions the hull for the gunner, spotting shared in the crew); helicopter pop-up attacks (the user, 2026-12-03): hover masked behind cover (CW11 vantage / cover data, CW8 flight field), unmask briefly to fire, remask and reposition before the next pop-up. Skill tiers keep it human-like. Headless gates: hit rates per weapon class within set bands, no friendly fire, gunner and driver coordination. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "nemesis",
 "score": {
@@ -9820,7 +9930,8 @@
 "nemesis",
 "bots",
 "vehicles",
-"combat"
+"combat",
+"v1-bots"
 ],
 "title": "Nemesis targeting per seat and weapon: every vehicle seat and hand-held weapon picks, leads and engages its own targets",
 "version": ""
@@ -9837,7 +9948,7 @@
 ],
 "id": "nem-sup1",
 "lane": "later",
-"note": "The user (2026-12-03): bots decide when to call support and where to aim it. Target choice from nemesis's influence maps, CW11's visibility and exposure, the team's spotted enemies and objective state (clusters of enemies, defended objectives, armour, AA); timing (cooldowns, before an assault, to break a defence), friendly-fire checks. Covers: BF1943 air raids (who goes to the raid bunker, when, which target; on BF43-HOST-01's runtime, exact BF1943 mechanics), BFBC2 mortar strikes and UAV, tracer darts for AT, AT mines on vehicle routes (CW6 / CW9 road data), C4 on armour and breach points (CW5), repair tool, medkit / defibrillator, ammo box, motion sensors on approaches. Headless gates: strikes land on enemy clusters with no friendly casualties, mines on used routes, support gadgets used where teammates are.",
+"note": "The user (2026-12-03): bots decide when to call support and where to aim it. Target choice from nemesis's influence maps, CW11's visibility and exposure, the team's spotted enemies and objective state (clusters of enemies, defended objectives, armour, AA); timing (cooldowns, before an assault, to break a defence), friendly-fire checks. Covers: BF1943 air raids (who goes to the raid bunker, when, which target; on BF43-HOST-01's runtime, exact BF1943 mechanics), BFBC2 mortar strikes and UAV, tracer darts for AT, AT mines on vehicle routes (CW6 / CW9 road data), C4 on armour and breach points (CW5), repair tool, medkit / defibrillator, ammo box, motion sensors on approaches. Headless gates: strikes land on enemy clusters with no friendly casualties, mines on used routes, support gadgets used where teammates are. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "nemesis",
 "score": {
@@ -9849,7 +9960,8 @@
 "nemesis",
 "bots",
 "gadgets",
-"pacific"
+"pacific",
+"v1-bots"
 ],
 "title": "Nemesis support fire and gadgets: air raids (when and where), mortar strikes, UAV, tracer darts, mines, C4, repair, medkits, ammo, motion sensors",
 "version": ""
@@ -9865,7 +9977,7 @@
 ],
 "id": "nem-veh1",
 "lane": "later",
-"note": "The user (2026-12-03): bots decide vehicle use themselves, in any combination of domains. Vehicle utility (a vehicle spawning or idle near an objective or hotspot, the role it fills, travel time and danger saved via CW9's costs); crewing every vehicle and seat (driver / pilot exclusive, gunners, passengers, AA and stationary weapons), waiting for or recruiting crew before departure, multi-crew helicopters and tanks; armour support for a capture point with engineers escorting (follow a moving vehicle within repair range, repair when damaged, medics and ammo with it); damage policy for all vehicles (bail on critical damage, retreat to repair, abandon a disabled vehicle) and seamless continuation on foot through CW9's replanning; multimodal option choice (boat or helicopter flanks, landing craft to a beach, paradrops) from CW9's time + danger costs and the commander's intent; mounted assaults (the user, 2026-12-03): a vehicle carries a squad to an objective, the passengers dismount at a covered drop point for the ground assault while the driver and gunner stay mounted as fire support (overwatch of the dismounts' route, hull-down or covered firing positions from CW11, suppressing defenders, shifting fire as the infantry advance, re-embarking or extracting them afterwards, falling back if the vehicle is threatened); helicopter threat behaviour (the user, 2026-12-03): switch to CW8's threatened nap-of-the-earth mode near known threats, pick masked holding positions, and run the hide / pop-up / remask / move cycle with BOT-03's firing. Era-general: BF43-BOT-01 adds only the WW2 specifics (cradle release, WW2 pilot missions). Headless nemesis-sim scenario gates: mounted assault (passengers dismount and take the point while the crew gives fire support), tank + engineer escort to a point, helicopter crew bail-out continuing as infantry, boat flank chosen over the road, landing craft to the beach.",
+"note": "The user (2026-12-03): bots decide vehicle use themselves, in any combination of domains. Vehicle utility (a vehicle spawning or idle near an objective or hotspot, the role it fills, travel time and danger saved via CW9's costs); crewing every vehicle and seat (driver / pilot exclusive, gunners, passengers, AA and stationary weapons), waiting for or recruiting crew before departure, multi-crew helicopters and tanks; armour support for a capture point with engineers escorting (follow a moving vehicle within repair range, repair when damaged, medics and ammo with it); damage policy for all vehicles (bail on critical damage, retreat to repair, abandon a disabled vehicle) and seamless continuation on foot through CW9's replanning; multimodal option choice (boat or helicopter flanks, landing craft to a beach, paradrops) from CW9's time + danger costs and the commander's intent; mounted assaults (the user, 2026-12-03): a vehicle carries a squad to an objective, the passengers dismount at a covered drop point for the ground assault while the driver and gunner stay mounted as fire support (overwatch of the dismounts' route, hull-down or covered firing positions from CW11, suppressing defenders, shifting fire as the infantry advance, re-embarking or extracting them afterwards, falling back if the vehicle is threatened); helicopter threat behaviour (the user, 2026-12-03): switch to CW8's threatened nap-of-the-earth mode near known threats, pick masked holding positions, and run the hide / pop-up / remask / move cycle with BOT-03's firing. Era-general: BF43-BOT-01 adds only the WW2 specifics (cradle release, WW2 pilot missions). Headless nemesis-sim scenario gates: mounted assault (passengers dismount and take the point while the crew gives fire support), tank + engineer escort to a point, helicopter crew bail-out continuing as infantry, boat flank chosen over the road, landing craft to the beach. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "nemesis",
 "score": {
@@ -9877,7 +9989,8 @@
 "nemesis",
 "bots",
 "vehicles",
-"causeway"
+"causeway",
+"v1-bots"
 ],
 "title": "Nemesis combined arms: when to take, crew and leave every vehicle - tanks, APCs, boats, helicopters, planes, stationary weapons - with escorts and bail-out",
 "version": ""
@@ -10498,7 +10611,7 @@
 "depends": [],
 "id": "ons-bot-01",
 "lane": "later",
-"note": "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import).",
+"note": "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo · nemesis · causeway",
 "score": {
@@ -10507,7 +10620,8 @@
 "t": 3
 },
 "tags": [
-"baseline"
+"baseline",
+"v1-bots"
 ],
 "title": "Onslaught: inject friendly bots to fill the co-op squad, Nemesis on causeway, beside the stock enemies on DICE's .hpd",
 "version": ""
@@ -16831,7 +16945,7 @@
 "depends": [],
 "id": "stockmp-next",
 "lane": "bfo",
-"note": "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers retire with NavKit once causeway replaces it (NAV-02; the user's ruling of 2026-12-04).",
+"note": "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers retire with NavKit once causeway replaces it (NAV-02; the user's ruling of 2026-12-04). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -16839,7 +16953,9 @@
 "h": 16.0,
 "t": 4
 },
-"tags": [],
+"tags": [
+"v1-bots"
+],
 "title": "The battlefield-opfor Nemesis bot family: the next layers (squads, Conquest re-targeting, patrols, named bots on the scoreboard, random MP kits, runtime breach links)",
 "version": ""
 },
@@ -17728,12 +17844,13 @@
 ],
 "id": "veh-ai-heli",
 "lane": "later",
-"note": "Nemesis virtual players fly the helicopters (AH60, AH64, Mi28, Huey) through player input, on causeway's air layer (CW8 flight floor and helicopter A*, CW10 steering, CW13 host events). No seat-flag route: DICE's InvalidForAI / Forbidden driver-seat flags, HasFlyingAI and a per-level AerialHeightmap only matter for DICE's own AI and are not touched. Per-level data is causeway's baked air field. After the BFBC2 bots on causeway (CW13). Hours a placeholder.",
+"note": "Nemesis virtual players fly the helicopters (AH60, AH64, Mi28, Huey) through player input, on causeway's air layer (CW8 flight floor and helicopter A*, CW10 steering, CW13 host events). No seat-flag route: DICE's InvalidForAI / Forbidden driver-seat flags, HasFlyingAI and a per-level AerialHeightmap only matter for DICE's own AI and are not touched. Per-level data is causeway's baked air field. After the BFBC2 bots on causeway (CW13). Hours a placeholder. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": null,
 "tags": [
-"bots"
+"bots",
+"v1-bots"
 ],
 "title": "Helicopter bots for BFBC2 and Vietnam as Nemesis air controllers on causeway's air domain",
 "version": ""
@@ -18439,7 +18556,7 @@
 ],
 "id": "ww2-bots1",
 "lane": "later",
-"note": "Role allocator (pilot / AA gunner / boat crew / infantry) as Nemesis decision layers over virtual ServerPlayers, planning through causeway's multimodal planner and seat reservations (CW9) and driving legs with CW6 / CW8 / CW10; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release (BF43-RE-01); pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; headless nemesis-sim scenarios instead of a separate offline simulator.",
+"note": "Role allocator (pilot / AA gunner / boat crew / infantry) as Nemesis decision layers over virtual ServerPlayers, planning through causeway's multimodal planner and seat reservations (CW9) and driving legs with CW6 / CW8 / CW10; seats by 0x5725E0 on the server thread, leave 0x56D480; LCVP driver waits for passengers then posts the cradle release (BF43-RE-01); pilot utility scorer (dogfight / strafe / bomb / attack-defend / patrol) and damage policy (bail when destruction is imminent and height allows, else return to a friendly repair station); a bailed-out pilot continues as infantry with its squad; headless nemesis-sim scenarios instead of a separate offline simulator. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -18447,7 +18564,8 @@
 "pacific",
 "bots",
 "host",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"v1-bots"
 ],
 "title": "BF1943 bot behaviour as Nemesis controllers in the host: roles, seat claims, cradle release, pilot missions and damage policy",
 "version": ""
@@ -18808,14 +18926,15 @@
 ],
 "id": "ww2-learn1",
 "lane": "later",
-"note": "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on causeway nav nodes / tiles (not .hpd or side-file nodes), read by Nemesis as leg cost multipliers.",
+"note": "Phoenix-style statistics (facts and ideas only): landing-zone and AA danger, plane-loss cells, craft stuck spots, faded on load; stored on causeway nav nodes / tiles (not .hpd or side-file nodes), read by Nemesis as leg cost multipliers. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Per-map learning is refinement: medium term.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
 "tags": [
 "pacific",
 "bots",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"medium-term"
 ],
 "title": "Per-map learning for BF1943 bots (landing zones, AA danger, craft stuck spots) on causeway data",
 "version": ""
@@ -18850,7 +18969,7 @@
 ],
 "id": "ww2-live1",
 "lane": "later",
-"note": "Needs the user's approval. Wake: Nemesis bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage.",
+"note": "Needs the user's approval. Wake: Nemesis bots board, drop, land and capture; a pilot takes off, strafes and bails; AA manned. Pass lines: carrier-to-flag time within 1.5x offline, < 0.5 stuck events per bot-minute, a beach landing per team in 10 min, bail before death in >= 90 % of fatal damage. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -18858,7 +18977,8 @@
 "pacific",
 "bots",
 "live",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"v1-bots"
 ],
 "title": "BF1943 bots live block (Nemesis on causeway): carrier to beach by LCVP, pilots, AA",
 "version": ""
@@ -19299,7 +19419,7 @@
 "depends": [],
 "id": "ww2-re1",
 "lane": "later",
-"note": "Facts and addresses: the ported Zero / Corsair seat input mapping and bomb action; exit in the air and an AI soldier's parachute; a server-side cradle release for a bot driver (boatrelease.cpp triggers only from the local client's throttle); vehicle health +0x34 vs part health; BotBailOutDelay (+168) use; AA guns' AIData on the WW2 blueprints.",
+"note": "Facts and addresses: the ported Zero / Corsair seat input mapping and bomb action; exit in the air and an AI soldier's parachute; a server-side cradle release for a bot driver (boatrelease.cpp triggers only from the local client's throttle); vehicle health +0x34 vs part health; BotBailOutDelay (+168) use; AA guns' AIData on the WW2 blueprints. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
@@ -19307,7 +19427,8 @@
 "pacific",
 "bots",
 "re",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"v1-bots"
 ],
 "title": "Static RE for BF1943 vehicle bots: plane input, air exit, parachute, bot cradle release",
 "version": ""
