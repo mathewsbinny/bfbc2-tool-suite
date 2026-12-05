@@ -14878,7 +14878,7 @@
 "depends": [],
 "id": "rx-bf43-6",
 "lane": "next",
-"note": "AUD-BF43 cluster CL6 (items B-buildings-substituted, X-not-converted): Airtower, Hangar, Factory, Storeroom, BeachHouse_t01, GuardTower, Warehouse, Bunker_1, RepairPlatform and 56 smaller objects (JettyBig, Boat_House, FenceCattle, sandbags, oildrums, hedgehog, gas cylinders, acacia, edge models) are shipped as BFBC2 twins; coverage counts them 'native' (CV4), hiding the swap. Not converted at all: expack, shingunto knife, m18 projectile, cruiseplatform, mp_flagpole, bamboo_debris, brick_chunk. The air raid's meshes stay with BF43-HOST-01. Blocks play: no (BFBC2 buildings stand in for BF1943's).",
+"note": "AUD-BF43 cluster CL6 (items B-buildings-substituted, X-not-converted): Airtower, Hangar, Factory, Storeroom, BeachHouse_t01, GuardTower, Warehouse, Bunker_1, RepairPlatform and 56 smaller objects (JettyBig, Boat_House, FenceCattle, sandbags, oildrums, hedgehog, gas cylinders, acacia, edge models) are shipped as BFBC2 twins; coverage counts them 'native' (CV4), hiding the swap. Not converted at all: expack, shingunto knife, m18 projectile, cruiseplatform, mp_flagpole, bamboo_debris, brick_chunk. The air raid's meshes stay with BF43-HOST-01. Blocks play: no (BFBC2 buildings stand in for BF1943's). User 2026-12-04 (confirmed): Vanilla BF1943 uses BF1943's own buildings and objects in v1.0; BFBC2's buildings may still be used in custom maps (Sandtable), never as a stand-in in the four BF1943 levels.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
