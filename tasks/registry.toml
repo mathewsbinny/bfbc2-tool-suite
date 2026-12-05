@@ -7134,15 +7134,16 @@ source = "the user (2026-12-03), on multimodal bot scenarios"
 id = "net-01"
 code = "NET-01"
 title = "OPFOREngine never triggers the Windows Firewall prompt: find the socket that gets past the offline network guard and close the gap at the guard"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "eras"
 tags = ["baseline", "offline", "host"]
 raised = "2026-12-05"
+done = "2026-12-05"
 score = { d = 2, t = 3, h = 4.0 }
 needs_slot = true
 est_h = 4.0
-body = "User ruling 2026-12-05: the OPFOR Hub (OPFOR.exe, opfor-launcher) may access the internet; OPFOREngine.exe (the game, opfor-host) must not. Every new OPFOREngine.exe path shows the Windows Firewall 'allow public and private networks' prompt and steals focus (hung BC1-FIX-06's SP_08 session), although net_guard rewrites bind(INADDR_ANY / ::) to loopback and limits connect / sendto / DNS to loopback. The prompt fires on a non-loopback listen / bind, so something escapes: a bind to a specific interface address (only 0.0.0.0 / :: are rewritten), a socket made by another loaded module not routed by pe_loader, a call before the guard initialises, or an unguarded API (e.g. WSAIoctl / AcceptEx / WSASocket paths). No firewall rules: the fix is in the guard."
+body = "User ruling 2026-12-05: the OPFOR Hub (OPFOR.exe, opfor-launcher) may access the internet; OPFOREngine.exe (the game, opfor-host) must not. Every new OPFOREngine.exe path shows the Windows Firewall 'allow public and private networks' prompt and steals focus (hung BC1-FIX-06's SP_08 session), although net_guard rewrites bind(INADDR_ANY / ::) to loopback and limits connect / sendto / DNS to loopback. The prompt fires on a non-loopback listen / bind, so something escapes: a bind to a specific interface address (only 0.0.0.0 / :: are rewritten), a socket made by another loaded module not routed by pe_loader, a call before the guard initialises, or an unguarded API (e.g. WSAIoctl / AcceptEx / WSASocket paths). No firewall rules: the fix is in the guard. Done 2026-12-05 (bfo 1b96294): the escaping listener was renderdoc.dll (injected by renderdoccmd; bind 0.0.0.0:38920 + listen through its own imports), not the game. net_guard now hooks the guarded WS2_32 / WinHTTP / IPHLPAPI / NETAPI32 exports in place (WS2_32 from a TLS callback before the entry point), rewrites every non-loopback local bind to loopback, binds unbound sockets to loopback before connect / sendto, refuses listen on a non-loopback socket, guards WSASocketA/W and GetAddrInfoW, logs the caller module. Proof: fresh exe paths under RenderDoc, BFBC2 MP_001 / BFBC1 MP_Beachhead_Day1 / BF1943 WAKE_ISLAND_S, no prompt, only 127.0.0.1:38920. Remote RenderDoc from another PC no longer works (loopback only)."
 scope = "Live (LIVE.lock): a session from a fresh exe path with net logging kept (socket / bind / listen per module, with caller module); identify the escaping call; fix in net_guard (any non-loopback local bind -> loopback, route every loaded module's network imports, init before the first socket) with unit tests on the rules; keep the Hub (opfor-launcher) unguarded and allowed online. Proof: a brand-new exe path in a new folder starts BFBC2, BFBC1 and BF1943 sessions with no firewall prompt and only loopback binds in the log. Est 4 h."
 source = "user ruling 2026-12-05 (coordinator session); round BC1-FIX-06 session 006"
 
