@@ -1981,7 +1981,7 @@
 "depends": [],
 "id": "bc1-fix-07",
 "lane": "next",
-"note": "User 2026-12-05: BFBC1's loading spinner looked off in a test a few days earlier (exact symptom not recorded). Not covered by any task; BC1-MENU-03's 'leaderboard spinner' is a different item.",
+"note": "User 2026-12-05: BFBC1's loading spinner looked off in a test a few days earlier (exact symptom not recorded). Not covered by any task; BC1-MENU-03's 'leaderboard spinner' is a different item. Cause found 2026-12-05 (BC1-UI-01 audit D2): BFBC1's loading movies live only in never-mounted per-level ui bundles, so the MP load shows BFBC2's loadingscreen_mp and spinner. Fixed within BC1-UI-01.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -1995,6 +1995,31 @@
 "baseline"
 ],
 "title": "BFBC1 loading screen: the loading spinner looks off compared with the Xbox original",
+"version": ""
+},
+{
+"category": "eras",
+"code": "BC1-MAP-01",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bc1-map-01",
+"lane": "next",
+"note": "User 2026-12-05: BFBC1's minimap must render properly; the 2026-11-27 console-menu ruling chose BFBC1's own 3D minimap. MMAP0 (static) and MMAP1 (one level) are done; the BC1-UI-01 audit found the white minimap comes from stale era level descriptions (D1) and BFBC2's HUD movie replacing BFBC1's (D3).",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"bfbc1",
+"render-audit",
+"baseline"
+],
+"title": "BFBC1's faithful 3D minimap on every BFBC1 level (MMAP0 / MMAP1 proved one level): HUD minimap and full map panel, positions and shape as the Xbox draws them",
 "version": ""
 },
 {
@@ -2123,12 +2148,12 @@
 "depends": [],
 "id": "bc1-ui-01",
 "lane": "next",
-"note": "User 2026-12-05: BFBC1's menus, UI, HUD and minimap must all render properly. No task covered BFBC1's HUD and minimap rendering. Known suspects: the atlas-by-load-name rule found in BF43-FIX-08 (a movie loaded under another name loses its image atlas: grey boxes), raw loc keys and black menu background (BC1-MENU-03), the loading spinner (BC1-FIX-07), the 3D minimap implemented under the 2026-11-27 console-menu ruling.",
+"note": "User 2026-12-05: BFBC1's menus, UI, HUD and minimap must all render properly. No task covered BFBC1's HUD and minimap rendering. Known suspects: the atlas-by-load-name rule found in BF43-FIX-08 (a movie loaded under another name loses its image atlas: grey boxes), raw loc keys and black menu background (BC1-MENU-03), the loading spinner (BC1-FIX-07), the 3D minimap implemented under the 2026-11-27 console-menu ruling. Audit 2026-12-05 (_rounds/bc1-ui-01-re/plan.md): the BF43-FIX-08 atlas fault does NOT affect BFBC1 (every mounted BFBC1 movie ships its atlas, counts match the Xbox). Root cause of D1-D3: modules/bfbc1/async/startup-00, served by the router in place of cache/startup-00 in the BFBC1 era, holds old copies of all 15 level descriptions plus DICE's stock hud_root and igm_mp. D1 white minimap / map panel: era copies still name the Xbox 3D minimap scene as MinimapTexture (the earlier repoint fixed only the cache copy), 2 h. D2 loading screens and spinner: loading_mp.res / loading_sp.res live only in never-mounted per-level ui/*-00 bundles, so MP falls back to BFBC2's loadingscreen_mp (BFBC2 spinner, PORT VALDEZ, RUSH, COLD WAR, blank stills), SP shows only the Bink; fix: copy both movies into BFBC1's mainmenu-00 (atlases already there) and give the era descriptions BFBC1's names, 4 h. D3 wrong HUD: stock hud_root (6 atlas images vs 181) and igm_mp (102 vs 161) replace BFBC1's, so the minimap takes BFBC2's position and square shape, 2 h. D1-D3 = one bfo CLI fix (rebuild the era startup from the repaired cache copy plus BFBC1's changes, --check, unit test). D4-D6 text: BFBC2 wins 374 shared keys; 453 BFBC1 strings with wrong punctuation (the games map those bytes to different characters); kill feed / Collectables show raw ids (ABBR_USAS12, NAME_PP2000); some front-end keys in no table; 9 h. D7 black menu background: BFBC1's menu config has no fallback background movie, 3 h. Smaller: D8 top bars, D9 15 BFBC2 HUD movies still bundled, D10 unused ui/*-00 bundles, D11 popups movie missing in-game, D12 button glyphs (CUI tasks). Fonts match the Xbox. Total 27.5 h (rendering 15.5, text 9, background 3). Coordinator decisions: one per-era localization table shared with BF43-LOC-02; drop the 15 unused BFBC2 HUD movies from BFBC1 unless something references them; the minimap stays the faithful BFBC1 3D minimap (console-menu ruling; MMAP0 / MMAP1 done) via BC1-MAP-01, with D1 repointing the era copies to it. BC1-FIX-07 (spinner) is D2.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
 "d": 3,
-"h": 12.0,
+"h": 27.5,
 "t": 4
 },
 "tags": [
