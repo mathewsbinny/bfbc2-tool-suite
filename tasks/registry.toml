@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-06", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01"]
 
 [[priority]]
 rank = 3
@@ -142,7 +142,7 @@ title = "Medium term, after bfo is complete: classic-map remakes to polish the t
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2"]
+tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2", "bc1-shd-06", "rx-bc1-4", "rx-bc1-6", "rx-bf43-1", "bf43-shd-06", "gfx-02", "gfx-03"]
 
 [[priority]]
 rank = 7
@@ -1479,15 +1479,15 @@ source = "chat, 2026-12-01"
 id = "bc1-shd-06"
 code = "BC1-SHD-06"
 title = "BFBC1 Dx9: the last 58 MatMask donors (41-42 lanes): prove how BFBC2Game.exe fills pixel-shader constants, then recompute lanes in the pixel shader"
-lane = "next"
+lane = "later"
 repos = ["xenolith"]
 category = "shaders"
-tags = ["bfbc1", "render-audit", "dx9"]
+tags = ["bfbc1", "render-audit", "dx9", "medium-term"]
 raised = "2026-12-04"
 score = { d = 4, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0
-body = "RX-BC1-7 cut MatMask donors 200 -> 58; the rest exceed Dx9's interpolators at 41 (23) or 42 (35) lanes. Recomputing lanes in the pixel shader needs worldTrans1..3 / outdoorLightShadowTransform0 there, which no DICE PC pixel shader names (0 of ~4000), so whether the engine fills them for a pixel shader is unproven; DICE's PS binding lists reuse VS binding ids (id22 in both), so a PS binding for id33 is plausible."
+body = "RX-BC1-7 cut MatMask donors 200 -> 58; the rest exceed Dx9's interpolators at 41 (23) or 42 (35) lanes. Recomputing lanes in the pixel shader needs worldTrans1..3 / outdoorLightShadowTransform0 there, which no DICE PC pixel shader names (0 of ~4000), so whether the engine fills them for a pixel shader is unproven; DICE's PS binding lists reuse VS binding ids (id22 in both), so a PS binding for id33 is plausible. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02."
 scope = "1) RE in BFBC2Game.exe (private decomp) how shader constants are bound per stage: whether a PS binding id gets the same engine value as the VS one. 2) If proven: xenolith adds PS-side recompute of tangent / shadow lanes from those constants. 3) Else: another lane-reduction scheme or a recorded refusal per shader with evidence. Proof: shdb shows 0 MatMask donors on Dx9 across the 15 levels, bc1view comparison vs Dx11. Est 8 h."
 source = "round RX-BC1-7 (2026-12-04), _rounds/rx-bc1-7/results.json, decision (a)"
 
@@ -1503,7 +1503,7 @@ raised = "2026-12-04"
 score = { d = 3, t = 2, h = 4.0 }
 needs_slot = true
 est_h = 4.0
-body = "RX-BC1-7: Lotus_01 is still a donor on every API: its PC data has only non-instanced Standard parts (layout 931d0e3f), DICE's PC template entry has only instanced programs (key byte 4 = 1 or 2), and the planner wants 0 for a non-instanced layout, so no program is made."
+body = "RX-BC1-7: Lotus_01 is still a donor on every API: its PC data has only non-instanced Standard parts (layout 931d0e3f), DICE's PC template entry has only instanced programs (key byte 4 = 1 or 2), and the planner wants 0 for a non-instanced layout, so no program is made. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Proof here on Dx10 / 11; the Dx9 program goes to GFX-02."
 scope = "Planner + translator: an adapter that builds a non-instanced program from the instanced template (instance transform from the per-object constants), general for any such mesh. Proof: Lotus_01 translated on Dx9 / 10 / 11, no donor; bc1view on SP_02. Est 4 h."
 source = "round RX-BC1-7 (2026-12-04), decision (b)"
 
@@ -1548,7 +1548,7 @@ raised = "2026-12-04"
 score = { d = 3, t = 5, h = 6.0 }
 needs_slot = true
 est_h = 6.0
-body = "BF43-FIX-03: with BF1943's own deploy menu working, doSpawn returns 1 with kit and spawn point set and the request (message 0x23, vtable 0x141DE50) leaves the client, but no soldier spawns. Not the kit set (Wake's original Pacific War data fails too), not the spawn point (0-5 incl. the carrier), not Vietnam licences (Rifleman carries none), not weapon pairs (BFBC1 spawns with the same commands)."
+body = "BF43-FIX-03: with BF1943's own deploy menu working, doSpawn returns 1 with kit and spawn point set and the request (message 0x23, vtable 0x141DE50) leaves the client, but no soldier spawns. Not the kit set (Wake's original Pacific War data fails too), not the spawn point (0-5 incl. the carrier), not Vietnam licences (Rifleman carries none), not weapon pairs (BFBC1 spawns with the same commands). Static half 2026-12-04 (bfo branch bf43-fix-04 bc7ba9f, unmerged until the live run; _rounds/bf43-fix-04/results.json + spawn_probe.js): message 0x23 is the kit configuration, the spawn request is 0x19. One certain refusal found and fixed: bfo mapped the auto-spawn '-1' to spawner 0, which on Wake is a neutral airfield spawner the server sets to team 0, so the team check refuses; '-1' now maps to the first spawner whose data team matches the player's (neutral, then 0, as fallbacks). A second check must also refuse (FIX-03's sweep with the team-1 carrier was refused too). Ranked: (a) kit not applied when 0x23 runs, (b) the spawn function refuses (vehicle in the way at every point, or the soldier factory returns nothing for BF1943's soldier), (c) player entity missing or spawning disabled, (d) spawn id lookup or spawner-enabled bit. Live plan: install bc7ba9f, Wake conquest, Frida spawn_probe.js (read-only) if no soldier, BFBC1 level as the passing reference. The other three BF1943 levels' spawner layouts not yet checked."
 scope = "Trace the spawn request on the server side of the in-process host (private decomp of BFBC2Game.exe): where it is checked and refused (team / kit validity, spawn-point ownership, level game-mode data, unlocks) and what BF1943's ported level lacks; fix at the root in the port or the host. Proof live: spawn with each kit on all four BF1943 levels. Live slot (approved with the LIVE-CRASH1 tasks). Est 6 h."
 source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
 
@@ -1813,15 +1813,15 @@ source = "user ruling 2026-12-04 (coordinator session)"
 id = "bf43-shd-06"
 code = "BF43-SHD-06"
 title = "BF1943 Dx9 sky: xenolith's translated Dx9 sky program is a 1-instruction stub that draws solid green"
-lane = "next"
+lane = "later"
 repos = ["xenolith"]
 category = "shaders"
-tags = ["render-audit", "bf1943-vanilla"]
+tags = ["render-audit", "bf1943-vanilla", "medium-term"]
 raised = "2026-12-04"
 score = { d = 3, t = 3, h = 6.0 }
 needs_slot = true
 est_h = 6.0
-body = "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail."
+body = "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02."
 scope = "Fix home: xenolith Dx9 lowering for the sky Environment programs. Proof: bc2-render sky frames on Dx9 matching Dx10/11 within RX-REND1's tolerance on the four levels. Starts after BC1-SHD-04 merges. Est 6 h."
 source = "_rounds/rx-rend1/results.json (round RX-REND1, 2026-12-04)"
 
@@ -4956,6 +4956,52 @@ version = "0.9.0"
 benchmarks = ["G4"]
 body = "The start flow: Open project, Edit existing level (multiplayer maps), Create level (from a level or a height map)"
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-1"
+
+[[task]]
+id = "gfx-01"
+code = "GFX-01"
+title = "Ported eras run on Dx10 / Dx11 by default: launcher and Setup steer BFBC1, BF1943 and Onslaught off Dx9 with a notice"
+lane = "next"
+repos = ["bfo"]
+category = "eras"
+tags = ["render-audit", "baseline"]
+raised = "2026-12-04"
+score = { d = 1, t = 2, h = 2.0 }
+est_h = 2.0
+body = "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know."
+scope = "Launcher / Setup: default the ported eras to Dx11 (Dx10 where the GPU lacks 11); if the player forces Dx9, show a one-line notice that Dx9 is not faithful for that era yet. BFBC2 and Vietnam unchanged (DICE's own Dx9 path). Proof: unit tests on the era / API choice; a launcher screenshot of the notice. Est 2 h."
+source = "user ruling 2026-12-04 (coordinator session): Dx9 to medium term"
+
+[[task]]
+id = "gfx-02"
+code = "GFX-02"
+title = "Medium term: faithful Dx9 for the ported games (BFBC1, BF1943, Onslaught): the Dx9 shader tasks parked on 2026-12-04"
+lane = "later"
+repos = ["xenolith", "bfo", "suite"]
+category = "shaders"
+tags = ["medium-term", "dx9", "render-audit"]
+raised = "2026-12-04"
+score = { d = 4, t = 2, h = 70.0 }
+est_h = 70.0
+body = "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Umbrella for the parked Dx9 work: BC1-SHD-01 (Dx9 terrain, 20 h), BC1-SHD-03 (96 Dx9 meshes vs Dx11, 8 h), BC1-SHD-06 (58 MatMask donors past Dx9's interpolators, 8 h), BF43-SHD-01 (SM3 sampler allocation, 16 h), BF43-SHD-06 (Dx9 sky stub, 6 h), and the Dx9 parts split out of SHD-01 (vertex-shadow-map factor, invScreenSize, Wake's Dx9 emitter VS), BC1-SHD-07 (Dx9 program) and TOOL-02 (Dx9 World back end)."
+scope = "After bfo is complete: run the listed tasks; then GFX-01's notice is removed. Note: routing through Vulkan (GFX-03) does not lift Dx9's shader-model limits, since the game still issues Dx9 programs."
+source = "user ruling 2026-12-04 (coordinator session): Dx9 to medium term"
+
+[[task]]
+id = "gfx-03"
+code = "GFX-03"
+title = "Medium term study: Vulkan for bfo by intercepting the graphics API (DXVK as an opt-in D3D9/10/11 -> Vulkan layer), and what a deeper Vulkan path would take"
+lane = "later"
+repos = ["bfo"]
+category = "shaders"
+tags = ["medium-term", "study"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "User 2026-12-04: could bfo intercept the graphics API and support Vulkan? DXVK (zlib licence, MIT-compatible with its notice) translates D3D9 / 10 / 11 to Vulkan as drop-in DLLs beside the exe; Proton already runs BFBC2 this way. bfo runs from its own folder, so shipping it there never touches the player's BFBC2."
+scope = "Study only: (1) every era on Dx11 through DXVK: loads, our translated shaders draw the same (renderqa / RenderDoc compares), opfor-host's hooks (present, device, overlay, input) still work, fps and frame pacing vs native; (2) licence and packaging (opt-in Setup choice, DLL placement, notice in CREDITS); (3) what DXVK does NOT give (it does not lift Dx9 shader limits; no new renderer features); (4) cost of anything deeper (own Vulkan back end in the host) vs value. Output: a recommendation for the user. Live slot. Est 6 h."
+source = "user ruling 2026-12-04 (coordinator session): Dx9 to medium term"
 
 [[task]]
 id = "gm0"
@@ -9899,16 +9945,16 @@ decisions = [
 id = "rx-bc1-4"
 code = "BC1-SHD-01"
 title = "BFBC1 Dx9 terrain: binding renumbering, two-pass for the 20-sampler Harbour patches (host detour), no silent base programs"
-lane = "next"
+lane = "later"
 repos = ["xenolith", "bfo", "suite"]
 category = "shaders"
-tags = ["bfbc1", "render-audit", "dx9"]
+tags = ["bfbc1", "render-audit", "dx9", "medium-term"]
 raised = "2026-12-04"
 renamed_from = ["RX-BC1-4"]
 score = { d = 4, t = 4, h = 20.0 }
 needs_slot = true
 est_h = 20.0
-body = "AUD-BC1 cluster C-DX9-TERR, items T2-T4 (236 unique entries). Dx9 patches draw false colour / magenta / black on Harbour, Ignition, Monastery and SP_03 (208 entries); Harbour's 4 twenty-sampler patches drop a colour layer (Test_seabed4); 5 patches on SP_01 / SP_03 / SP_08 silently keep mp_012gr base programs. Blocks play: Dx9 only (Harbour, Ignition, Monastery, SP_03 terrain wrong)."
+body = "AUD-BC1 cluster C-DX9-TERR, items T2-T4 (236 unique entries). Dx9 patches draw false colour / magenta / black on Harbour, Ignition, Monastery and SP_03 (208 entries); Harbour's 4 twenty-sampler patches drop a colour layer (Test_seabed4); 5 patches on SP_01 / SP_03 / SP_08 silently keep mp_012gr base programs. Blocks play: Dx9 only (Harbour, Ignition, Monastery, SP_03 terrain wrong). User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02."
 scope = "Root causes: (a) after the SCR9 ladder drops samplers the remaining samplers are renumbered but the bindings section is not (inferred from colour swaps; confirm by a register dump); (b) the ladder's layer fallback cuts colour layers where the ruling requires two passes (D3D9 MaxTexturesPS = 16, DXVK d3d9_caps.h:40); (c) a failed Dx9 translation leaves the merged base program in place. Fix homes: xenolith frostbite-shaders dx9.rs (keep sampler index and binding table in step; split 17+ sampler patches into two passes; fail loudly instead of keeping base programs) + a battlefield-opfor host DLL detour that draws the second terrain pass, registered in the suite's patch-site table (spec/engine/patch_sites). Proof: renderqa patches --api dx9 vs dx11 per patch on 9 levels (SSIM), 0 colour roles dropped in terrain_drops.tsv, 0 DICE-compiler patch programs; the detour's row in the patch-site table and verify_detour_abi. Est 20 h."
 source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
 decisions = [
@@ -9940,16 +9986,16 @@ decisions = [
 id = "rx-bc1-6"
 code = "BC1-SHD-03"
 title = "BFBC1 Dx9 meshes: 96 meshes differ from Dx11 (47 with SSIM < 0.8)"
-lane = "next"
+lane = "later"
 repos = ["xenolith", "suite"]
 category = "shaders"
-tags = ["bfbc1", "render-audit", "dx9"]
+tags = ["bfbc1", "render-audit", "dx9", "medium-term"]
 raised = "2026-12-04"
 renamed_from = ["RX-BC1-6"]
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0
-body = "AUD-BC1 cluster C-DX9-MESH, item V2 (474 entries): renderqa apicompare Dx9 vs Dx11 fails 96 of 735 meshes (vegetation alpha, backdrops, screens / billboards); Dx10 vs Dx11 passes 735 / 735. Blocks play: Dx9 only."
+body = "AUD-BC1 cluster C-DX9-MESH, item V2 (474 entries): renderqa apicompare Dx9 vs Dx11 fails 96 of 735 meshes (vegetation alpha, backdrops, screens / billboards); Dx10 vs Dx11 passes 735 / 735. Blocks play: Dx9 only. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02."
 scope = "Root cause unconfirmed: alpha-test / clip and sRGB handling in the Dx9 path. First baseline the renderqa Dx9 harness with DICE's own meshes; then fix xenolith dx9.rs (or the harness if DICE's baseline fails the same way). DXVK's src/dxso is a read-only reference for SM3 semantics. Proof: apicompare --api dx9 735 / 735 pass against Dx11 (or the same delta as the DICE baseline). Est 8 h."
 source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
 decisions = [
@@ -10022,16 +10068,16 @@ decisions = [
 id = "rx-bf43-1"
 code = "BF43-SHD-01"
 title = "BF1943 Dx9: SM3 sampler allocation and silent Dx9 donor fallbacks (soldiers, trees, cliffs, trenches, godrays)"
-lane = "next"
+lane = "later"
 repos = ["xenolith"]
 category = "shaders"
-tags = ["pacific", "render-audit", "dx9", "bf1943-vanilla"]
+tags = ["pacific", "render-audit", "dx9", "bf1943-vanilla", "medium-term"]
 raised = "2026-12-04"
 renamed_from = ["RX-BF43-1"]
 score = { d = 4, t = 4, h = 16.0 }
 needs_slot = true
 est_h = 16.0
-body = "AUD-BF43 cluster CL1: Dx9 fails the Dx11 comparison on 3p / 1p soldiers (SSIM 0.03-0.88 against the DICE donor baseline p10 0.933), fill_tree, beech_01, cliff_01, poleground / stoneground, straight_18m trench and branchwithleaves; Dx9-only donors remain for nambu, Bark, Trench_wood, Concrete_t01 and godRays. Blocks play: no (Dx9 look: soldiers' textures wrong)."
+body = "AUD-BF43 cluster CL1: Dx9 fails the Dx11 comparison on 3p / 1p soldiers (SSIM 0.03-0.88 against the DICE donor baseline p10 0.933), fill_tree, beech_01, cliff_01, poleground / stoneground, straight_18m trench and branchwithleaves; Dx9-only donors remain for nambu, Bark, Trench_wood, Concrete_t01 and godRays. Blocks play: no (Dx9 look: soldiers' textures wrong). User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02."
 scope = "Root cause: the SM3 'layer fallback' sampler allocation picks the wrong textures, and failed Dx9 translations silently keep donor programs. Fix home: xenolith translator SM3 mode (sampler allocation the DICE way where D3D9's 16-sampler limit forces a cut; fail loudly instead of keeping donors). Proof: renderqa apicompare Dx9 vs Dx11 SSIM >= 0.933 on all 163 meshes; zero Dx9-only donors in the build log. Est 16 h."
 source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
 decisions = [
@@ -10312,7 +10358,7 @@ renamed_from = ["RX-TOOLS-2"]
 score = { d = 4, t = 4, h = 14.0 }
 needs_slot = true
 est_h = 14.0
-body = "bc2-render's World is Dx11 only; Dx9 is checked only per mesh (renderqa render / apicompare / patches on D3D9Ex), so the audits could not verify whole levels on Dx9 (BF1943 item Dx9-whole) or Dx10. Blocks play: no."
+body = "bc2-render's World is Dx11 only; Dx9 is checked only per mesh (renderqa render / apicompare / patches on D3D9Ex), so the audits could not verify whole levels on Dx9 (BF1943 item Dx9-whole) or Dx10. Blocks play: no. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Rescoped: whole-level World on Dx10 only; the Dx9 back end goes to GFX-02."
 scope = "Fix home: suite bc2-render (a D3D9 and a D3D10-level World back end). DXVK (zlib) is a read-only reference. Proof: rerun the audits' world scripts on dx9 / dx10 with cross-API compares per view. Est 14 h."
 source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
 decisions = [
@@ -11238,7 +11284,7 @@ raised = "2026-12-04"
 score = { d = 4, t = 4, h = 12.0 }
 needs_slot = true
 est_h = 12.0
-body = "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen."
+body = "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). This task keeps the Dx10 / 11 parts (stream-2 factor on ShaderFragment, PC linear depth); the Dx9 parts (vertex-shadow-map texel factor, invScreenSize, Wake's Dx9 emitter VS) go to GFX-02."
 scope = "Fix home: xenolith frostbite-shaders. Per API, feed the factor the way DICE's PC programs get it (Dx10/11 stream 2 on ShaderFragment; Dx9 the vertex-shadow-map texel); convert the depth read to PC linear depth; replace invScreenSize with what the PC sets; fix Wake's Dx9 VS. Proof: bc2-render particle A/B (translated vs DICE donor within 1 step at the real factor, PC depth) on MP_005, Wake, Harbour, Greenacres, all three APIs. Starts after BC1-SHD-04 merges (same crate). Est 12 h."
 source = "_rounds/rx-rend1/results.json (round RX-REND1, 2026-12-04)"
 decisions = [
