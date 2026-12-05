@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09"]
 
 [[priority]]
 rank = 2
@@ -2219,6 +2219,54 @@ decisions = [
 ]
 
 [[task]]
+id = "bot-07"
+code = "BOT-07"
+title = "Bots cannot get into vehicles: find how a server-side player enters a seat (pulsing ChangeVehicle never seats a virtual bot)"
+lane = "next"
+repos = ["bfo", "nemesis"]
+category = "navai"
+tags = ["bots", "baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call."
+scope = "RE the human enter path in BFBC2Game.exe (private decomp): which input or call seats a player, what range and facing checks apply; drive it for virtual bots from opfor-host. Proof live: bots enter, drive and leave land vehicles and helicopters on MP_005 and MP_004; then CW13-LIVE's vehicle speed and steering steps run. Live slot. Est 6 h."
+source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
+
+[[task]]
+id = "bot-08"
+code = "BOT-08"
+title = "Rush bots never find the M-COMs live: discover the Rush objectives from the level, not only a sidefile"
+lane = "next"
+repos = ["bfo", "nemesis"]
+category = "navai"
+tags = ["bots", "baseline"]
+raised = "2026-12-04"
+score = { d = 2, t = 3, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point."
+scope = "Find the M-COM (destructible objective) entities live through the host's entity scan, with stage order and armed / destroyed state; feed nemesis attack / defend goals per stage. Proof live: a Rush round on two maps where attackers arm and defenders defend each stage. Live slot. Est 4 h."
+source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
+
+[[task]]
+id = "bot-09"
+code = "BOT-09"
+title = "INF-1: the game's part index is not causeway's bake ordinal for many objects; MP_004 reports nearly every object unknown"
+lane = "next"
+repos = ["bfo", "causeway"]
+category = "navai"
+tags = ["bots", "destruction"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 5.0 }
+needs_slot = true
+est_h = 5.0
+body = "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed."
+scope = "Map the game's part list (+0x50) to the bake's parts at bake time or in the host, so destruction events cut the right navmesh pieces; decide whether the bake should keep the dynamic objects it now skips. Proof: unknown objects near 0 and part events matched on MP_005 and MP_004 in a live round with destruction. Est 5 h."
+source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
+
+[[task]]
 id = "bot-gate1"
 code = "SETUP-01"
 title = "The causeway navigation gate per level in Setup (BOT-MEAS1's gate idea), logged and shown"
@@ -2259,18 +2307,20 @@ source = "BOT0 report, round plan item 4 (2026-11-28)"
 
 [[task]]
 id = "bot-move1"
-code = "BOT-MOVE1"
+code = "BOT-01"
 title = "Bots move on battlefield-opfor: Nemesis emits movement and asks causeway for paths; EntryInputState reaches the soldier; MP_012GR score-award crash diagnosed"
-lane = "next"
+lane = "done"
 repos = ["bfo", "nemesis", "causeway"]
 category = "navai"
 tags = ["bots", "live"]
 raised = "2026-12-04"
+done = "2026-12-04"
 depends = ["cw13"]
+renamed_from = ["BOT-MOVE1"]
 score = { d = 5, t = 4, h = 16.0 }
 needs_slot = true
 est_h = 16.0
-body = "CW13-LIVE: bots spawn but do not move on either backend (legacy at most 7.5 m in 240 s on MP_005, causeway 0 m in 600 s). Nemesis outputs zero movement for most bots and never asks causeway for a path; the non-zero EntryInputState it does send does not move the soldier. MP_012GR Rush crashed 7 s after bots spawned at 0x86A82D in the score award (null scorer), not in one of our hooks. Also open: INF-1 (destruction message ids do not match the bake's object ids; 176 unknown vs 111 part events on MP_005), the bridge counted 0 of 151 destruction events, the installed opfor-cli.exe predates causeway-bake. Blocks play: yes (no working bots)."
+body = "CW13-LIVE: bots spawn but do not move on either backend (legacy at most 7.5 m in 240 s on MP_005, causeway 0 m in 600 s). Nemesis outputs zero movement for most bots and never asks causeway for a path; the non-zero EntryInputState it does send does not move the soldier. MP_012GR Rush crashed 7 s after bots spawned at 0x86A82D in the score award (null scorer), not in one of our hooks. Also open: INF-1 (destruction message ids do not match the bake's object ids; 176 unknown vs 111 part events on MP_005), the bridge counted 0 of 151 destruction events, the installed opfor-cli.exe predates causeway-bake. Blocks play: yes (no working bots). Done in part 2026-12-04 (nemesis 905bc39, causeway 6386f7c, bfo 181e9bc): bots walk on foot on all three test maps: MP_005 Conquest 10 / 12 walked 160-565 m, MP_004 11 / 12 walked 476-737 m, MP_012GR Rush 12 / 12 walked 445-668 m, 30 fps, no crash. Root causes: the input tick and analog bits were never stamped (now through the game's own setters, as the AI input slot does); aim yaw 180 degrees off and negative yaw clamped; empty team-0 vehicles treated as hostile; agent index vs player id; nav events dropped on ticks with no active agent. MP_012GR crash 0x86A82D fixed: virtual players are joined to scoring (bot_scoring_join, default on). Open, each its own task: vehicle mounting (BOT-07), Rush M-COMs (BOT-08), INF-1 part index (BOT-09); MP_001 not run (NAV-06). CW13-LIVE's vehicle speed / steering steps could not run (no bot seated)."
 scope = "Fix home: bfo opfor-host (input path into the soldier), nemesis (decision output + path requests), causeway bridge. Live: take _rounds/LIVE.lock; MP_012GR once on legacy and once without bots to see whether our virtual bots cause the crash. Then repeat CW13-LIVE's plan (MP_005 / MP_004 / MP_012GR: vehicle speeds, steering tuning, INF-1 threshold). Starts on bfo main after cw13-live's three fixes are merged. Est 16 h."
 source = "_rounds/cw13-live/results.json (round CW13-LIVE, 2026-12-04)"
 decisions = [
@@ -3401,7 +3451,7 @@ tags = ["causeway", "nav", "bots"]
 raised = "2026-12-03"
 depends = ["cw12", "cw-re1", "cw-re2"]
 score = { d = 4, t = 4, h = 34.0 }
-body = "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model)."
+body = "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model). BOT-MOVE1 (2026-12-04): on-foot paths proven live on MP_005 / MP_004 / MP_012GR; the vehicle speed and steering steps are blocked until bots can mount (BOT-07)."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
 decisions = [
     { date = "2026-12-03", by = "the user", source = "answer on CW6's estimated vehicle values (2026-12-03)", choice = "both: read DICE's vehicle physics statically (CW-RE2) and tune the steering in CW13's live run" },

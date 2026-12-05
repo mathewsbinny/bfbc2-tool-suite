@@ -3129,6 +3129,78 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-07",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bot-07",
+"lane": "next",
+"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bots",
+"baseline"
+],
+"title": "Bots cannot get into vehicles: find how a server-side player enters a seat (pulsing ChangeVehicle never seats a virtual bot)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bot-08",
+"lane": "next",
+"note": "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bots",
+"baseline"
+],
+"title": "Rush bots never find the M-COMs live: discover the Rush objectives from the level, not only a sidefile",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-09",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bot-09",
+"lane": "next",
+"note": "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed.",
+"onRoadmap": false,
+"repo": "bfo · causeway",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"bots",
+"destruction"
+],
+"title": "INF-1: the game's part index is not causeway's bake ordinal for many objects; MP_004 reports nearly every object unknown",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,
@@ -3177,7 +3249,7 @@
 },
 {
 "category": "navai",
-"code": "BOT-MOVE1",
+"code": "BOT-01",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
@@ -3185,8 +3257,8 @@
 "cw13"
 ],
 "id": "bot-move1",
-"lane": "next",
-"note": "CW13-LIVE: bots spawn but do not move on either backend (legacy at most 7.5 m in 240 s on MP_005, causeway 0 m in 600 s). Nemesis outputs zero movement for most bots and never asks causeway for a path; the non-zero EntryInputState it does send does not move the soldier. MP_012GR Rush crashed 7 s after bots spawned at 0x86A82D in the score award (null scorer), not in one of our hooks. Also open: INF-1 (destruction message ids do not match the bake's object ids; 176 unknown vs 111 part events on MP_005), the bridge counted 0 of 151 destruction events, the installed opfor-cli.exe predates causeway-bake. Blocks play: yes (no working bots).",
+"lane": "done",
+"note": "CW13-LIVE: bots spawn but do not move on either backend (legacy at most 7.5 m in 240 s on MP_005, causeway 0 m in 600 s). Nemesis outputs zero movement for most bots and never asks causeway for a path; the non-zero EntryInputState it does send does not move the soldier. MP_012GR Rush crashed 7 s after bots spawned at 0x86A82D in the score award (null scorer), not in one of our hooks. Also open: INF-1 (destruction message ids do not match the bake's object ids; 176 unknown vs 111 part events on MP_005), the bridge counted 0 of 151 destruction events, the installed opfor-cli.exe predates causeway-bake. Blocks play: yes (no working bots). Done in part 2026-12-04 (nemesis 905bc39, causeway 6386f7c, bfo 181e9bc): bots walk on foot on all three test maps: MP_005 Conquest 10 / 12 walked 160-565 m, MP_004 11 / 12 walked 476-737 m, MP_012GR Rush 12 / 12 walked 445-668 m, 30 fps, no crash. Root causes: the input tick and analog bits were never stamped (now through the game's own setters, as the AI input slot does); aim yaw 180 degrees off and negative yaw clamped; empty team-0 vehicles treated as hostile; agent index vs player id; nav events dropped on ticks with no active agent. MP_012GR crash 0x86A82D fixed: virtual players are joined to scoring (bot_scoring_join, default on). Open, each its own task: vehicle mounting (BOT-07), Rush M-COMs (BOT-08), INF-1 part index (BOT-09); MP_001 not run (NAV-06). CW13-LIVE's vehicle speed / steering steps could not run (no bot seated).",
 "onRoadmap": false,
 "repo": "bfo · nemesis · causeway",
 "score": {
@@ -4784,7 +4856,7 @@
 ],
 "id": "cw13",
 "lane": "later",
-"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model).",
+"note": "opfor-host links causeway-runtime + causeway-nemesis; events from the CW-RE1 sites and the existing world snapshot; a user-approved live run on 3 levels (MP_005 Conquest, MP_002 Rush, MP_004 Isla Inocentes for boats - CW7 found shipping MP_006 has no boat spawners, its jet-ski assets are deleted in the manifest). Added 2026-12-03 (the user): tune the vehicle steering in the live run - measure each main vehicle's turning radius, top speed, acceleration and braking and its response to throttle / steer input, starting from CW-RE2's DICE values, and write the measured values back into causeway's class tables and CW10's gains. CW-RE2 (2026-12-03) settled turning radius (DICE steering tables x wheelbase, as a function of speed) and slope grip statically; top speeds, acceleration, braking, pivot rates, boat speed / draft and helicopter / plane speed, climb and turn rates are measured here (the user chose measurement over an RE re-simulation of DICE's wheel / engine model). BOT-MOVE1 (2026-12-04): on-foot paths proven live on MP_005 / MP_004 / MP_012GR; the vehicle speed and steering steps are blocked until bots can mount (BOT-07).",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
