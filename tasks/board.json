@@ -4565,15 +4565,41 @@
 "cui2"
 ],
 "id": "cui3",
-"lane": "later",
-"note": "Remaining console controller-look UI polish after CUI1/CUI2/CUI-PS: Xbox/PS3 controller strings per era (controls page, reconnect dialog, prompts), controller-look HUD layers (absorbs CUI-HUD), BFBC1/BF1943 per-era extras (absorbs CUI-ERA), per-device controls page switching (absorbs CUI-CONTROLS), and battlefield-opfor Hub UI dropdown for host controller_prompts setting (absorbs CUI-ART). INPUT-INV (2026-12-04): no pad controls page in BFBC2 / Vietnam / Onslaught and no keyboard / mouse rebind page in the console eras (G13); needs HOST-02 first. Key names and key-caps: MENU-08.",
+"lane": "next",
+"note": "Remaining console controller-look UI polish after CUI1/CUI2/CUI-PS: Xbox/PS3 controller strings per era (controls page, reconnect dialog, prompts), controller-look HUD layers (absorbs CUI-HUD), BFBC1/BF1943 per-era extras (absorbs CUI-ERA), per-device controls page switching (absorbs CUI-CONTROLS), and battlefield-opfor Hub UI dropdown for host controller_prompts setting (absorbs CUI-ART). INPUT-INV (2026-12-04): no pad controls page in BFBC2 / Vietnam / Onslaught and no keyboard / mouse rebind page in the console eras (G13); needs HOST-02 first. Key names and key-caps: MENU-08. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
 "tags": [
-"input"
+"input",
+"v1-controls"
 ],
 "title": "Console controller-UI polish pass (strings, HUD layers, era extras, per-device controls page, Hub button-art setting)",
+"version": ""
+},
+{
+"category": "eras",
+"code": "CUR-01",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "cur-01",
+"lane": "next",
+"note": "User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Today opfor-host dx_overlay.rs draws a hand-made imitation of BFBC2's arrow (BFBC1 gold, BF1943 cream) for the ported eras only.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"input",
+"v1-controls",
+"baseline"
+],
+"title": "Per-era menu cursors from BFBC2's own cursor: BFBC2 / Vietnam / Onslaught unchanged, BF1943 white with a green interior, BFBC1 black and white",
 "version": ""
 },
 {
@@ -8205,7 +8231,7 @@
 "depends": [],
 "id": "host-04",
 "lane": "next",
-"note": "INPUT-INV G2 (process / functional, all eras): In opfor-host input_scheme.rs only init is ever called; presets, the radial dead zone, the trigger split, the per-era profiles (scheme = faithful | standard) and rumble have no caller outside tests, although the INP0-INP6 card says completed (2026-12-02). User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. HOST-02 (2026-12-05): stick and button presets now wired in pad.rs. Known per-era gaps: drivers and gunners share one land map (layouts favour drivers); BF1943 aim response curve assumed equal to BFBC2's.",
+"note": "INPUT-INV G2 (process / functional, all eras): In opfor-host input_scheme.rs only init is ever called; presets, the radial dead zone, the trigger split, the per-era profiles (scheme = faithful | standard) and rumble have no caller outside tests, although the INP0-INP6 card says completed (2026-12-02). User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. HOST-02 (2026-12-05): stick and button presets now wired in pad.rs. Known per-era gaps: drivers and gunners share one land map (layouts favour drivers); BF1943 aim response curve assumed equal to BFBC2's. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8214,7 +8240,8 @@
 "t": 3
 },
 "tags": [
-"input"
+"input",
+"v1-controls"
 ],
 "title": "INP0-INP6 was marked done but never wired: connect input_scheme's presets, dead zones, trigger split, era profiles and rumble to HOST-02's read, or delete them",
 "version": ""
@@ -8227,8 +8254,8 @@
 "decided": false,
 "depends": [],
 "id": "host-05",
-"lane": "later",
-"note": "INPUT-INV G12 (polish, all eras): The console aim-assist swap is off without a user aimer file, its heap scan is unsafe (HK0's defects), Sensitivity3-5 are ignored, the console tuning is dropped after a level change, one set serves every era.",
+"lane": "next",
+"note": "INPUT-INV G12 (polish, all eras): The console aim-assist swap is off without a user aimer file, its heap scan is unsafe (HK0's defects), Sensitivity3-5 are ignored, the console tuning is dropped after a level change, one set serves every era. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8237,7 +8264,8 @@
 "t": 3
 },
 "tags": [
-"input"
+"input",
+"v1-controls"
 ],
 "title": "Pad aimer swap: walk the pointers instead of scanning the heap, per-era aimer sets, keep console tuning across level changes, pass the joystick scale",
 "version": ""
@@ -8250,8 +8278,8 @@
 "decided": false,
 "depends": [],
 "id": "host-06",
-"lane": "later",
-"note": "INPUT-INV G10 (polish, fidelity): The console originals' layouts differ from BFBC2's (weapon cycle on RB / LB, Y melee, D-pad camera / snap / radio); BF1943 had 4 presets, BFBC1 2, Onslaught 16. INPUT-INV read them from the users' Xbox data (data/console_layouts.json) but the action names may be shifted by one slot.",
+"lane": "next",
+"note": "INPUT-INV G10 (polish, fidelity): The console originals' layouts differ from BFBC2's (weapon cycle on RB / LB, Y melee, D-pad camera / snap / radio); BF1943 had 4 presets, BFBC1 2, Onslaught 16. INPUT-INV read them from the users' Xbox data (data/console_layouts.json) but the action names may be shifted by one slot. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8262,7 +8290,8 @@
 "tags": [
 "input",
 "bfbc1",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"v1-controls"
 ],
 "title": "Faithful per-era pad layouts and presets (BFBC1 2, BF1943 4, Onslaught 16) behind the scheme switch",
 "version": ""
@@ -8300,7 +8329,7 @@
 "depends": [],
 "id": "host-08",
 "lane": "next",
-"note": "HOST-02 live: BFBC2's PC deploy screen is mouse-driven; with only a pad, the player cannot pick a kit or spawn point or deploy.",
+"note": "HOST-02 live: BFBC2's PC deploy screen is mouse-driven; with only a pad, the player cannot pick a kit or spawn point or deploy. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8310,7 +8339,8 @@
 },
 "tags": [
 "controllers",
-"v1"
+"v1",
+"v1-controls"
 ],
 "title": "BFBC2 / Vietnam's PC spawn and kit screen has no pad path: a pad player cannot deploy",
 "version": ""
@@ -9054,8 +9084,8 @@
 "decided": true,
 "depends": [],
 "id": "menu-05",
-"lane": "later",
-"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01).",
+"lane": "next",
+"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01). User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9065,7 +9095,8 @@
 },
 "tags": [
 "baseline",
-"user-idea"
+"user-idea",
+"v1-controls"
 ],
 "title": "Feasibility: offer both console and PC menus / UI, switched by the player's current input method (controller vs keyboard and mouse)",
 "version": ""
@@ -9079,7 +9110,7 @@
 "depends": [],
 "id": "menu-06",
 "lane": "next",
-"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus. INPUT-INV (2026-12-04): candidate entry points setMousePos 0xF82050 and device-1 events; hover from the live display tree.",
+"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus. INPUT-INV (2026-12-04): candidate entry points setMousePos 0xF82050 and device-1 events; hover from the live display tree. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9089,7 +9120,8 @@
 },
 "tags": [
 "baseline",
-"input"
+"input",
+"v1-controls"
 ],
 "title": "A real mouse pointer in the console-ported menus (BFBC1, BF1943, Onslaught's Xbox front end): hover focuses the item under the cursor, click activates it",
 "version": ""
@@ -9127,8 +9159,8 @@
 "decided": true,
 "depends": [],
 "id": "menu-08",
-"lane": "later",
-"note": "INPUT-INV G11 (polish, all eras): Keyboard / mouse in the console eras shows Xbox art (the ruling wants BFBC2 key-caps); the HUD key-name functions (0x59F6C0, 0x758800) are not ported; on-screen art does not refresh; nothing listens to opforDeviceChanged; the device switch rewrites code at run time.",
+"lane": "next",
+"note": "INPUT-INV G11 (polish, all eras): Keyboard / mouse in the console eras shows Xbox art (the ruling wants BFBC2 key-caps); the HUD key-name functions (0x59F6C0, 0x758800) are not ported; on-screen art does not refresh; nothing listens to opforDeviceChanged; the device switch rewrites code at run time. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9138,7 +9170,8 @@
 },
 "tags": [
 "input",
-"baseline"
+"baseline",
+"v1-controls"
 ],
 "title": "HUD key names and key-caps per device: port the two key-name hooks, KBM key-caps in the console eras, a listener for opforDeviceChanged, refresh art on switch",
 "version": ""
@@ -9165,6 +9198,31 @@
 "release"
 ],
 "title": "Every level reachable from each era's own menus and server browser, proven live with RenderDoc captures",
+"version": ""
+},
+{
+"category": "eras",
+"code": "MENU-10",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "menu-10",
+"lane": "next",
+"note": "User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. CTRL-MENUS (done) made the pad a virtual mouse on BFBC2's PC menus; CTRL-FOCUSRING (focus ring over live menu items) was dropped. A pointer on a pad does not feel console-grade.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"input",
+"v1-controls",
+"baseline"
+],
+"title": "BFBC2 / Vietnam PC menus by pad: real focus navigation (D-pad / stick moves a highlight item to item, A selects, B backs) replacing the stick-driven virtual mouse",
 "version": ""
 },
 {
