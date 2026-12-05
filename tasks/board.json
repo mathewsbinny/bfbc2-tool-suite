@@ -2405,6 +2405,31 @@
 "version": ""
 },
 {
+"category": "release",
+"code": "BF43-SETUP-02",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-setup-02",
+"lane": "next",
+"note": "PORT-FRESH1: the install's verify step looks for a verify_bf1943.toml that does not exist, so BF1943 installs are never checked against their expected hashes, unlike BFBC1.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 1,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "BF1943's verify gate never runs: verify_bf1943.toml is missing",
+"version": ""
+},
+{
 "category": "shaders",
 "code": "BF43-SHD-06",
 "contention": false,
@@ -2503,7 +2528,7 @@
 "depends": [],
 "id": "bf43-variants",
 "lane": "next",
-"note": "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content.",
+"note": "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content. PORT-FRESH1 (2026-12-04, bfo 1bad269): the BF1943 reimport is proven on a copy of live (210 of 215 files byte-identical; only the 4 level-00 files change and were deployed), but a FRESH BF1943 install fails at bf1943-level-shaders ('no Dx9 database' in the raw .ww2base): every file only the WW2 rebuild makes is listed in _rounds/port-fresh1/results.json under XM7-W1..W10 and must be ported to Rust here.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -3113,7 +3138,7 @@
 "depends": [],
 "id": "bfo-tidy1",
 "lane": "next",
-"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no. USER-01-PREP (2026-12-04) called opfor-host's ui_state.rs and menu_canvas.rs dead; that is wrong for ui_state.rs (hooks.rs sets its scene, dx_overlay.rs gates the XBM7 keyboard / mouse translation and the cursor on it): keep it. menu_canvas.rs (the host-drawn GDI+ BF1943 menu) is live code switched off by default (log: custom GDI+ MenuCanvas overlay enabled=false); decide with USER-01 / MENU-05 before removing it. LIVE-CRASH1 (2026-12-04): the suite's patch-site table still lists 0x5CA178 (BFBC1 frame-lock wait) and 0x982B00 (movie probe) as pending in patch_sites_check: add their entries.",
+"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no. USER-01-PREP (2026-12-04) called opfor-host's ui_state.rs and menu_canvas.rs dead; that is wrong for ui_state.rs (hooks.rs sets its scene, dx_overlay.rs gates the XBM7 keyboard / mouse translation and the cursor on it): keep it. menu_canvas.rs (the host-drawn GDI+ BF1943 menu) is live code switched off by default (log: custom GDI+ MenuCanvas overlay enabled=false); decide with USER-01 / MENU-05 before removing it. LIVE-CRASH1 (2026-12-04): the suite's patch-site table still lists 0x5CA178 (BFBC1 frame-lock wait) and 0x982B00 (movie probe) as pending in patch_sites_check: add their entries. PORT-FRESH1 finished 2026-12-04, so part (3) can run.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -10372,7 +10397,7 @@
 ],
 "id": "ons-hand1",
 "lane": "later",
-"note": "Turn the hand-made state of the faithful Onslaught port into data: work/xbox_dlc's extracts made from the STFS by a Setup / xenolith stage; ONS_MP_004's Dx9 hand edit and Nelson Bay's stage 2 re-checked against the faithful path (ONS-PORT-01): recorded as a rule if the faithful port still needs them, dropped if they only served Napisal's levels (retired by the baseline of 2026-12-04).",
+"note": "Turn the hand-made state of the faithful Onslaught port into data: work/xbox_dlc's extracts made from the STFS by a Setup / xenolith stage; ONS_MP_004's Dx9 hand edit and Nelson Bay's stage 2 re-checked against the faithful path (ONS-PORT-01): recorded as a rule if the faithful port still needs them, dropped if they only served Napisal's levels (retired by the baseline of 2026-12-04). PORT-FRESH1 (2026-12-04): Onslaught still comes from work/onslaught plus Napisal's files, and original/ holds hand-placed copies; record both as data or drop them here.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -15596,7 +15621,7 @@
 "depends": [],
 "id": "setup-03",
 "lane": "next",
-"note": "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The user ruled: navmeshes are a neutral data format for nemesis to read; package our causeway navmeshes with the bfo release rather than having Setup build them.",
+"note": "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The user ruled: navmeshes are a neutral data format for nemesis to read; package our causeway navmeshes with the bfo release rather than having Setup build them. PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes because the suite exe is not pinned; decision (coordinator): do not pin the suite in release.yml, since shipping pre-built navmeshes (this task) and REPO-06 remove the need.",
 "onRoadmap": false,
 "repo": "bfo · causeway",
 "score": {
