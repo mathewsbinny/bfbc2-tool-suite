@@ -1948,6 +1948,31 @@
 "version": ""
 },
 {
+"category": "eras",
+"code": "BC1-FIX-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-fix-06",
+"lane": "next",
+"note": "User 2026-12-04: the BFBC1 campaign is required for v1.0. MENU-09's live runs: every BFBC1 SP level reaches the in-game load marker, then faults reading null+0x24 inside a recursive type-check tree walk (0x58F9F0, from 0x5ABA10 / 0x5AC4C0) or in 0x5AC4C0 itself (stack via 0x5AD83C, 0x5AF60F); one first-chance fault before each. Those runs went through RenderDoc; LIVE-CRASH1 ran SP_06 / SP_07 without RenderDoc and did not crash, so RenderDoc (timing or hooks) is a suspect, not a proof.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 4,
+"h": 10.0,
+"t": 5
+},
+"tags": [
+"bfbc1",
+"campaign",
+"v1"
+],
+"title": "BFBC1 campaign: all 7 SP levels crash during load reading null+0x24 (eip 0x58FA09 on SP_01/02/03/07, 0x5AC4DD on SP_05/06/08)",
+"version": ""
+},
+{
 "category": "formats",
 "code": "BC1-PORT-03",
 "contention": false,

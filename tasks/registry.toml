@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06"]
 
 [[priority]]
 rank = 3
@@ -1445,6 +1445,22 @@ est_h = 4.0
 body = "Seen in BF43-FIX-03's comparison run: BFBC1 spawned on MP_Harbour_Day1, then crashed at eip 0x7A957B reading +0xC through a null pointer; likely the open BFBC1 null-object bug from the earlier live runs."
 scope = "Reproduce, find the object that is null and why the converted level lacks it, fix in the port or host at the root. Proof: 10 minutes of play after spawning on all 8 Gold Rush maps without a crash. Live slot. Est 4 h."
 source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
+
+[[task]]
+id = "bc1-fix-06"
+code = "BC1-FIX-06"
+title = "BFBC1 campaign: all 7 SP levels crash during load reading null+0x24 (eip 0x58FA09 on SP_01/02/03/07, 0x5AC4DD on SP_05/06/08)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "eras"
+tags = ["bfbc1", "campaign", "v1"]
+raised = "2026-12-04"
+score = { d = 4, t = 5, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "User 2026-12-04: the BFBC1 campaign is required for v1.0. MENU-09's live runs: every BFBC1 SP level reaches the in-game load marker, then faults reading null+0x24 inside a recursive type-check tree walk (0x58F9F0, from 0x5ABA10 / 0x5AC4C0) or in 0x5AC4C0 itself (stack via 0x5AD83C, 0x5AF60F); one first-chance fault before each. Those runs went through RenderDoc; LIVE-CRASH1 ran SP_06 / SP_07 without RenderDoc and did not crash, so RenderDoc (timing or hooks) is a suspect, not a proof."
+scope = "(1) Diagnose: decode the faulting walk in the private decomp, which object is null and where it should come from; reproduce with and without RenderDoc. (2) Research and plan: compare the converted campaign data with the Xbox originals and DICE's PC SP levels for what the walk needs; write the fix plan (root cause in the converter or the host, not a workaround). (3) Fix and prove: all 7 missions load and play past their opening, with and without RenderDoc, 3 loads each. Live slot. Est 10 h."
+source = "round MENU-09 (2026-12-04), _rounds/menu-09/sessions/008-014; user ruling 2026-12-04"
 
 [[task]]
 id = "bc1-port-03"
