@@ -1973,6 +1973,31 @@
 "version": ""
 },
 {
+"category": "eras",
+"code": "BC1-FIX-07",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bc1-fix-07",
+"lane": "next",
+"note": "User 2026-12-05: BFBC1's loading spinner looked off in a test a few days earlier (exact symptom not recorded). Not covered by any task; BC1-MENU-03's 'leaderboard spinner' is a different item.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 1,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"render-audit",
+"baseline"
+],
+"title": "BFBC1 loading screen: the loading spinner looks off compared with the Xbox original",
+"version": ""
+},
+{
 "category": "formats",
 "code": "BC1-PORT-03",
 "contention": false,
