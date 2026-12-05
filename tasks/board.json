@@ -16605,12 +16605,12 @@
 "depends": [],
 "id": "setup-06",
 "lane": "next",
-"note": "User 2026-12-04: the supported versions of the player-supplied files are the ones the project uses right now (BFBC2 PC build 795745 already ruled). One version per input keeps Setup's detection and testing small.",
+"note": "User 2026-12-04: the supported versions of the player-supplied files are the ones the project uses right now (BFBC2 PC build 795745 already ruled). One version per input keeps Setup's detection and testing small. Research 2026-12-05 (_rounds/setup-06-re/plan.md, results.json has full hashes): BFBC2 PC build 795745 BFBC2Game.exe SHA-256 c603f686... 19,322,816 B (= engine/frostbite.bin); Vietnam 122 Package/**/nam_* files, aggregate d79726a3, 607.5 MB; BFBC1 ISO 44edf84a... (title 454107F9, media 75F7BA6A, xex 0.0.0.8); BF1943 package 36f96e27... (5841097E, 588DC151, xex 0.0.1.6, retail header); BFBC2 LE ISO e6a5b5ae... (454108A8, 1016DA55, xex 0.0.0.4; 3.2 MB larger than a standard dump); TU #3 package ad040353... (xex 1.2.0.0). TU #3 game.xex = retail game.xex.orig with only header edits (any-media flag, min system version, re-signed), code identical; the package was rebuilt; bfo reads neither xex. Setup today pins nothing (preflight prints the exe hash, consoles get a format check; the Onslaught input folder extracts TU #1, #2 and #3 together). Coordinator decisions (applying the 'versions in use' ruling to the files bfo reads, so other players' equivalent dumps pass): pin by the content bfo reads, not container bytes: TU #3 accepted as the repack or a clean retail package whose read files all match (+1.5 h); the LE ISO gets the same per-file content check when MENU-12 makes it a Setup input (+2 h, with MENU-12); Vietnam's 122 files hashed once and cached in ledger/source-verify.json; Setup takes the Onslaught package file (TU #3 only), not a folder. Manifest: committed assets/sources/supported_versions.toml (names, sizes, hashes, IDs only) embedded in opfor-cli; size check first, then hash, cached pass; mismatch stops Setup before any change.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 1,
-"h": 3.0,
+"h": 5.5,
 "t": 3
 },
 "tags": [
