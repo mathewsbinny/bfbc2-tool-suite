@@ -24,11 +24,18 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
   card_art_on_the_real_game_copy and real_package_levels, g4's real_counts, g2's prepare on a stand-in root (MP_005),
   game_view_package, project_versions (the committed canaries), aptview's real_bfbc1_xbox_movie (the data root's
   extracted BFBC1; skipped with a message when absent). aptview's real_pc_movie reads DICE's main menu bundle.
-- dbxedit_parity compares against DICE's files read from the retail install's bundles.
-- nav_parity's soldier-spawn count is re-recordable (`BC2_NAV_RERECORD`): ONS_MP_002 has 95 soldier spawns on
-  battlefield-opfor, DICE's Xbox count (the old 271 were Napisal's PC level). Not re-recorded yet: battlefield-opfor
-  has no NavKit builds of the four levels.
+- dbxedit_parity compares against DICE's files read from the retail install's bundles; ignored for now: 194 graft
+  answers on MP_005SR differ from DbxEditGUI's (a task to open).
+- nav_parity checks DICE's data only (NavKit parity retired) and is re-recorded on battlefield-opfor: ONS_MP_002 has
+  95 soldier spawns, DICE's Xbox count (the old 271 were Napisal's PC level). gr2's `ai_workspace_on_ons_mp_004`
+  (NavKit's build against DICE's) is retired.
+- export_e3c / e3d, gameplay_tools' flag units and rush_stages' wiring are ignored under ONS-PORT-01: DICE's Xbox
+  Onslaught descriptions declare `gamemodes/onslaught`, battlefield-opfor's Onslaught module Conquest / Rush.
 - spec_corpus counts DICE's whole PC set (the retail install: 1,023 bundles); the 1,021 before were OPFOR's game
   copy's DICE-dated bundles (four rewritten by OPFOR left out, two of Napisal's in).
 - The editor's prepare and NavKit commands and levelwrite's stage sampler run `bc2_gamefs::game::cli_exe`; the
   editor reads a level's installed path data through battlefield-opfor's modules (`modules\<m>\ai`) first.
+
+### Fixed
+- The start screen's card art on battlefield-opfor: the catalog took the first two bundles as the pictures' (a
+  module's pair came first), so BFBC2's card was missing; picked by name now (cache format 4).

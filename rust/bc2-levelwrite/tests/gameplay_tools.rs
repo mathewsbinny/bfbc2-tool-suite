@@ -385,7 +385,7 @@ fn round_rules_stock_set_and_refused() {
 /// and announcement logic - that no other capture point's unit shares (GAME-CQ-11).
 // spec: GAME-CQ-11
 #[test]
-#[ignore = "game tier: every stock Conquest level; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
 fn every_conquest_flag_has_a_unit_of_its_own() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

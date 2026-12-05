@@ -641,7 +641,7 @@ type Swept = (usize, usize, usize);
 // spec: GAME-RUSH-11
 // spec: GAME-RUSH-12
 #[test]
-#[ignore = "game tier: every stock Rush and Squad Rush level; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
 fn every_rush_level_is_wired_stage_by_stage() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

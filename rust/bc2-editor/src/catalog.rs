@@ -27,7 +27,7 @@ use serde::{Deserialize, Serialize};
 use crate::levels::ContentSet;
 
 /// The cache's record format.
-pub const FORMAT: u32 = 3;
+pub const FORMAT: u32 = 4;
 /// The record in [`cache_dir`].
 pub const RECORD: &str = "art.json";
 
@@ -399,8 +399,14 @@ pub fn load(opfor: &Path, levels: &[String]) -> Catalog {
         return c;
     }
     let open_all = |ps: &[PathBuf]| -> Vec<Bundle> { ps.iter().filter_map(|p| open(p)).collect() };
-    let awards = open_all(paths.get(..2).unwrap_or_default());
-    let startup = open_all(paths.get(2..).unwrap_or_default());
+    // the pictures' bundles and the descriptions' (round BFO-DATA7: by name - battlefield-opfor's modules put their
+    // own pair of each ahead of the game copy's, so the first two are not the game copy's pictures)
+    let (award_paths, startup_paths): (Vec<PathBuf>, Vec<PathBuf>) = paths.iter().cloned().partition(|p| {
+        p.file_name()
+            .is_some_and(|n| n.to_string_lossy().to_ascii_lowercase().starts_with("ondemand_awards"))
+    });
+    let awards = open_all(&award_paths);
+    let startup = open_all(&startup_paths);
     let card_name = |n: &str| format!("awards/images/loadingscreens/{n}.res");
     let thumb_name = |lv: &str| format!("awards/images/levels/{lv}.res");
     let mut wanted: Vec<String> = CARD_ART.iter().map(|(_, n)| card_name(n)).collect();
