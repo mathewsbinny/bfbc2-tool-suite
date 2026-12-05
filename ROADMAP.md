@@ -155,7 +155,7 @@ One line per round, most recent first: the date it was merged, the version that 
 - **RX-BC1-3** (2026-12-04): BFBC1 emitters: translate BFBC1's own emitter VTex by default (12 Systems/Emitter entries ship mixed)
 - **RX-BC1-2** (2026-12-04): BFBC1 water and undergrowth-cache system entries missing on every level and API
 - **RX-BC1-1** (2026-12-04): BFBC1 terrain holes: translated patch VS reads TEXCOORD2 per-instance from stream 2 (9 levels, Dx10/11)
-- **REPO-01** (2026-12-04): Point the OPFOR-only game-tier tests at battlefield-opfor or a retail install so they run again
+- **REPO-01** (2026-12-04, unreleased): Point the OPFOR-only game-tier tests at battlefield-opfor or a retail install so they run again
 - **ONS-PORT-04** (2026-12-04): Onslaught method study: recipe on a copied PC level vs a full port of the Xbox level, decided per level by evidence
 - **INSP-ONS1** (2026-12-04, unreleased): Re-record the map inspector's ons_mp_004 reference on the current Onslaught port (7,100 recorded vs 6,575 now) and compare it again in inspector_parity
 - **CW7** (2026-12-04): causeway: boats - water layer from the WaterMesh with draft and waterline collision, beach / dock transitions
