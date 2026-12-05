@@ -1995,8 +1995,8 @@
 "decided": false,
 "depends": [],
 "id": "bc1-shd-06",
-"lane": "next",
-"note": "RX-BC1-7 cut MatMask donors 200 -> 58; the rest exceed Dx9's interpolators at 41 (23) or 42 (35) lanes. Recomputing lanes in the pixel shader needs worldTrans1..3 / outdoorLightShadowTransform0 there, which no DICE PC pixel shader names (0 of ~4000), so whether the engine fills them for a pixel shader is unproven; DICE's PS binding lists reuse VS binding ids (id22 in both), so a PS binding for id33 is plausible.",
+"lane": "later",
+"note": "RX-BC1-7 cut MatMask donors 200 -> 58; the rest exceed Dx9's interpolators at 41 (23) or 42 (35) lanes. Recomputing lanes in the pixel shader needs worldTrans1..3 / outdoorLightShadowTransform0 there, which no DICE PC pixel shader names (0 of ~4000), so whether the engine fills them for a pixel shader is unproven; DICE's PS binding lists reuse VS binding ids (id22 in both), so a PS binding for id33 is plausible. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -2007,7 +2007,8 @@
 "tags": [
 "bfbc1",
 "render-audit",
-"dx9"
+"dx9",
+"medium-term"
 ],
 "title": "BFBC1 Dx9: the last 58 MatMask donors (41-42 lanes): prove how BFBC2Game.exe fills pixel-shader constants, then recompute lanes in the pixel shader",
 "version": ""
@@ -2021,7 +2022,7 @@
 "depends": [],
 "id": "bc1-shd-07",
 "lane": "next",
-"note": "RX-BC1-7: Lotus_01 is still a donor on every API: its PC data has only non-instanced Standard parts (layout 931d0e3f), DICE's PC template entry has only instanced programs (key byte 4 = 1 or 2), and the planner wants 0 for a non-instanced layout, so no program is made.",
+"note": "RX-BC1-7: Lotus_01 is still a donor on every API: its PC data has only non-instanced Standard parts (layout 931d0e3f), DICE's PC template entry has only instanced programs (key byte 4 = 1 or 2), and the planner wants 0 for a non-instanced layout, so no program is made. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Proof here on Dx10 / 11; the Dx9 program goes to GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -2532,8 +2533,8 @@
 "decided": false,
 "depends": [],
 "id": "bf43-shd-06",
-"lane": "next",
-"note": "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail.",
+"lane": "later",
+"note": "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -2543,7 +2544,8 @@
 },
 "tags": [
 "render-audit",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"medium-term"
 ],
 "title": "BF1943 Dx9 sky: xenolith's translated Dx9 sky program is a 1-instruction stub that draws solid green",
 "version": ""
@@ -7131,6 +7133,79 @@
 ],
 "title": "The start flow",
 "version": "0.9.0"
+},
+{
+"category": "eras",
+"code": "GFX-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "gfx-01",
+"lane": "next",
+"note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 1,
+"h": 2.0,
+"t": 2
+},
+"tags": [
+"render-audit",
+"baseline"
+],
+"title": "Ported eras run on Dx10 / Dx11 by default: launcher and Setup steer BFBC1, BF1943 and Onslaught off Dx9 with a notice",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "GFX-02",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "gfx-02",
+"lane": "later",
+"note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Umbrella for the parked Dx9 work: BC1-SHD-01 (Dx9 terrain, 20 h), BC1-SHD-03 (96 Dx9 meshes vs Dx11, 8 h), BC1-SHD-06 (58 MatMask donors past Dx9's interpolators, 8 h), BF43-SHD-01 (SM3 sampler allocation, 16 h), BF43-SHD-06 (Dx9 sky stub, 6 h), and the Dx9 parts split out of SHD-01 (vertex-shadow-map factor, invScreenSize, Wake's Dx9 emitter VS), BC1-SHD-07 (Dx9 program) and TOOL-02 (Dx9 World back end).",
+"onRoadmap": true,
+"repo": "xenolith · bfo · suite",
+"score": {
+"d": 4,
+"h": 70.0,
+"t": 2
+},
+"tags": [
+"medium-term",
+"dx9",
+"render-audit"
+],
+"title": "Medium term: faithful Dx9 for the ported games (BFBC1, BF1943, Onslaught): the Dx9 shader tasks parked on 2026-12-04",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "GFX-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "gfx-03",
+"lane": "later",
+"note": "User 2026-12-04: could bfo intercept the graphics API and support Vulkan? DXVK (zlib licence, MIT-compatible with its notice) translates D3D9 / 10 / 11 to Vulkan as drop-in DLLs beside the exe; Proton already runs BFBC2 this way. bfo runs from its own folder, so shipping it there never touches the player's BFBC2.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 6.0,
+"t": 2
+},
+"tags": [
+"medium-term",
+"study"
+],
+"title": "Medium term study: Vulkan for bfo by intercepting the graphics API (DXVK as an opt-in D3D9/10/11 -> Vulkan layer), and what a deeper Vulkan path would take",
+"version": ""
 },
 {
 "category": "eras",
@@ -14332,8 +14407,8 @@
 "decided": true,
 "depends": [],
 "id": "rx-bc1-4",
-"lane": "next",
-"note": "AUD-BC1 cluster C-DX9-TERR, items T2-T4 (236 unique entries). Dx9 patches draw false colour / magenta / black on Harbour, Ignition, Monastery and SP_03 (208 entries); Harbour's 4 twenty-sampler patches drop a colour layer (Test_seabed4); 5 patches on SP_01 / SP_03 / SP_08 silently keep mp_012gr base programs. Blocks play: Dx9 only (Harbour, Ignition, Monastery, SP_03 terrain wrong).",
+"lane": "later",
+"note": "AUD-BC1 cluster C-DX9-TERR, items T2-T4 (236 unique entries). Dx9 patches draw false colour / magenta / black on Harbour, Ignition, Monastery and SP_03 (208 entries); Harbour's 4 twenty-sampler patches drop a colour layer (Test_seabed4); 5 patches on SP_01 / SP_03 / SP_08 silently keep mp_012gr base programs. Blocks play: Dx9 only (Harbour, Ignition, Monastery, SP_03 terrain wrong). User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith · bfo · suite",
 "score": {
@@ -14344,7 +14419,8 @@
 "tags": [
 "bfbc1",
 "render-audit",
-"dx9"
+"dx9",
+"medium-term"
 ],
 "title": "BFBC1 Dx9 terrain: binding renumbering, two-pass for the 20-sampler Harbour patches (host detour), no silent base programs",
 "version": ""
@@ -14381,8 +14457,8 @@
 "decided": true,
 "depends": [],
 "id": "rx-bc1-6",
-"lane": "next",
-"note": "AUD-BC1 cluster C-DX9-MESH, item V2 (474 entries): renderqa apicompare Dx9 vs Dx11 fails 96 of 735 meshes (vegetation alpha, backdrops, screens / billboards); Dx10 vs Dx11 passes 735 / 735. Blocks play: Dx9 only.",
+"lane": "later",
+"note": "AUD-BC1 cluster C-DX9-MESH, item V2 (474 entries): renderqa apicompare Dx9 vs Dx11 fails 96 of 735 meshes (vegetation alpha, backdrops, screens / billboards); Dx10 vs Dx11 passes 735 / 735. Blocks play: Dx9 only. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith · suite",
 "score": {
@@ -14393,7 +14469,8 @@
 "tags": [
 "bfbc1",
 "render-audit",
-"dx9"
+"dx9",
+"medium-term"
 ],
 "title": "BFBC1 Dx9 meshes: 96 meshes differ from Dx11 (47 with SSIM < 0.8)",
 "version": ""
@@ -14480,8 +14557,8 @@
 "decided": true,
 "depends": [],
 "id": "rx-bf43-1",
-"lane": "next",
-"note": "AUD-BF43 cluster CL1: Dx9 fails the Dx11 comparison on 3p / 1p soldiers (SSIM 0.03-0.88 against the DICE donor baseline p10 0.933), fill_tree, beech_01, cliff_01, poleground / stoneground, straight_18m trench and branchwithleaves; Dx9-only donors remain for nambu, Bark, Trench_wood, Concrete_t01 and godRays. Blocks play: no (Dx9 look: soldiers' textures wrong).",
+"lane": "later",
+"note": "AUD-BF43 cluster CL1: Dx9 fails the Dx11 comparison on 3p / 1p soldiers (SSIM 0.03-0.88 against the DICE donor baseline p10 0.933), fill_tree, beech_01, cliff_01, poleground / stoneground, straight_18m trench and branchwithleaves; Dx9-only donors remain for nambu, Bark, Trench_wood, Concrete_t01 and godRays. Blocks play: no (Dx9 look: soldiers' textures wrong). User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Moved to medium term with GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -14493,7 +14570,8 @@
 "pacific",
 "render-audit",
 "dx9",
-"bf1943-vanilla"
+"bf1943-vanilla",
+"medium-term"
 ],
 "title": "BF1943 Dx9: SM3 sampler allocation and silent Dx9 donor fallbacks (soldiers, trees, cliffs, trenches, godrays)",
 "version": ""
@@ -14837,7 +14915,7 @@
 ],
 "id": "rx-tools-2",
 "lane": "next",
-"note": "bc2-render's World is Dx11 only; Dx9 is checked only per mesh (renderqa render / apicompare / patches on D3D9Ex), so the audits could not verify whole levels on Dx9 (BF1943 item Dx9-whole) or Dx10. Blocks play: no.",
+"note": "bc2-render's World is Dx11 only; Dx9 is checked only per mesh (renderqa render / apicompare / patches on D3D9Ex), so the audits could not verify whole levels on Dx9 (BF1943 item Dx9-whole) or Dx10. Blocks play: no. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Rescoped: whole-level World on Dx10 only; the Dx9 back end goes to GFX-02.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -16156,7 +16234,7 @@
 "depends": [],
 "id": "shd-01",
 "lane": "next",
-"note": "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen.",
+"note": "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). This task keeps the Dx10 / 11 parts (stream-2 factor on ShaderFragment, PC linear depth); the Dx9 parts (vertex-shadow-map texel factor, invScreenSize, Wake's Dx9 emitter VS) go to GFX-02.",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
