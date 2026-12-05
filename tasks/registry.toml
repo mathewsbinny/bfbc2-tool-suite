@@ -2524,10 +2524,10 @@ repos = ["bfo", "nemesis"]
 category = "navai"
 tags = ["bots", "baseline", "v1-bots"]
 raised = "2026-12-04"
-score = { d = 2, t = 3, h = 4.0 }
+score = { d = 2, t = 3, h = 12.0 }
 needs_slot = true
-est_h = 4.0
-body = "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar."
+est_h = 12.0
+body = "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-0809-re/plan.md): the host never scans for M-COMs (side file only; Rush bases are capture points, so bots went to the other base); sync_rush_mcoms_left reads stages-left (+0x9C) as M-COMs left; bots are offered every stage's M-COMs. Runtime discovery: each M-COM has arm / defuse interaction entities (IEArmSDK / IEDefuseSDK, TypeInfo 0x1BF2668) ~1 m from its static model (TypeInfo 0x1BF31A0), listable by the host's entity iterator; the arm interaction's team = attackers; enabled = bit 0x8 of the u16 at +0x26; armed = defuse interaction enabled; destroyed from the model's +0x6C (R8b) or the destruction messages; current stage = the enabled defender base, M-COMs nearest it; use check 0x6A20E0 (team, 2 m, 120 deg, hold 2 s arm / 5 s defuse). Model-independent, so Squad Rush, Vietnam and BFBC1 Gold Rush too (BFBC1 data check R8d). Static items R8a-R8d ~1.5 h. Needs BOT-07's input-update fix (F1) for arming. Coordinator: estimate accepted."
 scope = "Find the M-COM (destructible objective) entities live through the host's entity scan, with stage order and armed / destroyed state; feed nemesis attack / defend goals per stage. Proof live: a Rush round on two maps where attackers arm and defenders defend each stage. Live slot. Est 4 h."
 source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
 
@@ -2540,10 +2540,10 @@ repos = ["bfo", "causeway"]
 category = "navai"
 tags = ["bots", "destruction", "v1-bots"]
 raised = "2026-12-04"
-score = { d = 3, t = 3, h = 5.0 }
+score = { d = 3, t = 3, h = 6.5 }
 needs_slot = true
-est_h = 5.0
-body = "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar."
+est_h = 6.5
+body = "BOT-MOVE1: type-0x10 part events index the entity's part list at +0x50, which differs from the bake ordinal for 137 of 251 objects on MP_005 (object 3354: bake parts 0..1, game reports 0..13); on MP_004, 330-340 of 340 object reports are unknown, possibly the bake's 301 dynamic_skipped objects. The group-member tag (REF_GROUP_MEMBER) is fixed. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-0809-re/plan.md): the game loads each level's patched (Package overlay, pkg) partition, whose Enumeration (the object id in every destruction message) the patch renumbered; NavKit levelobjects and bc2-causeway read_level read the base (dist) numbers first, so the bake keys objects by stale ids (MP_005: 469 / 2540 match, 464 of them 0; object 3354 is a 2-part guard hut in dist, a 21-part storeroom in pkg; MP_004 also gained 6 objects; MP_012GR identical, hence 0 unknown). Part ordinals are right. Proof by replaying BOT-MOVE1's logs with patched ids: MP_005 56/56, MP_004 39/39, MP_012GR 33/33. Fix in the suite's bake inputs: levelobjects.rs and bc2-causeway read the patched partition first and key objects by instance GUID; join key = patched Enumeration (group members: patched Enums entry with bit 30) + part ordinal; then re-prepare and re-bake every bfo level (one heavy slot, ~1.5 h, objects.json changes). Coordinator: accepted."
 scope = "Map the game's part list (+0x50) to the bake's parts at bake time or in the host, so destruction events cut the right navmesh pieces; decide whether the bake should keep the dynamic objects it now skips. Proof: unknown objects near 0 and part events matched on MP_005 and MP_004 in a live round with destruction. Est 5 h."
 source = "round BOT-MOVE1 (2026-12-04), _rounds/bot-move1/results.json; nemesis 905bc39, causeway 6386f7c, bfo 181e9bc"
 
