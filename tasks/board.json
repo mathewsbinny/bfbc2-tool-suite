@@ -9085,7 +9085,7 @@
 "depends": [],
 "id": "menu-05",
 "lane": "next",
-"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01). User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar.",
+"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01). User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar. Study 2026-12-05 (_rounds/menu-05/study.md): buildable per era via the engine's own menu teardown / reload (0x956650, 0x909710, 0x9294E0); 43-59 h after an 8-10 h Phase 0. User 2026-12-05 (A1): the BFBC2 / Vietnam console menu set comes from the user's BFBC2 Limited Edition Xbox 360 disc (battlefield-opfor original/bfbc2, gitignored), BFBC2's own console front end, instead of Onslaught's; Onslaught keeps its own front end (ONS-MENU-01) for Onslaught.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9248,6 +9248,32 @@
 "baseline"
 ],
 "title": "Console-menu mouse follow-up: focus stays put after a click opens a page until the mouse moves, BFBC1 slider drag overshoot, live pass on in-game menus and Onslaught's front end",
+"version": ""
+},
+{
+"category": "eras",
+"code": "MENU-12",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "menu-12",
+"lane": "next",
+"note": "User 2026-12-05 (A1): the BFBC2 / Vietnam console menu set comes from the user's BFBC2 Limited Edition Xbox 360 disc (battlefield-opfor original/bfbc2, gitignored), BFBC2's own console front end, instead of Onslaught's; Onslaught keeps its own front end (ONS-MENU-01) for Onslaught. The disc is the player's own file; Setup extracts and converts it at install time (no EA bytes in bfo), like BFBC1's disc through xenolith's xiso reader.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 20.0,
+"t": 3
+},
+"tags": [
+"input",
+"v1-controls",
+"baseline",
+"menus"
+],
+"title": "BFBC2 Xbox 360 front end: inventory and port of the Limited Edition disc's console menus as the BFBC2 / Vietnam console menu set",
 "version": ""
 },
 {
