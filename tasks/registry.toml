@@ -1439,10 +1439,10 @@ repos = ["bfo"]
 category = "eras"
 tags = ["bfbc1"]
 raised = "2026-12-04"
-score = { d = 3, t = 4, h = 4.0 }
+score = { d = 3, t = 4, h = 5.5 }
 needs_slot = true
-est_h = 4.0
-body = "Seen in BF43-FIX-03's comparison run: BFBC1 spawned on MP_Harbour_Day1, then crashed at eip 0x7A957B reading +0xC through a null pointer; likely the open BFBC1 null-object bug from the earlier live runs. Round BC1-FIX-06 (2026-12-05): the same crash (eip 0x7A957B, mov edx,[esi+0x178] then [edx+0xC]; the +0x178 parameter handle is null and not checked, while +0x170 is) also ends SP_01/02/03/05/07 1-25 s after the HUD once loading is fixed; it now blocks the BFBC1 campaign too."
+est_h = 5.5
+body = "Seen in BF43-FIX-03's comparison run: BFBC1 spawned on MP_Harbour_Day1, then crashed at eip 0x7A957B reading +0xC through a null pointer; likely the open BFBC1 null-object bug from the earlier live runs. Round BC1-FIX-06 (2026-12-05): the same crash (eip 0x7A957B, mov edx,[esi+0x178] then [edx+0xC]; the +0x178 parameter handle is null and not checked, while +0x170 is) also ends SP_01/02/03/05/07 1-25 s after the HUD once loading is fixed; it now blocks the BFBC1 campaign too. Research half (2026-12-05, _rounds/bc1-fix-05/plan.md): the crash is the soldier's per-frame anim update (0x7A8B50) reading anim-tree parameter handles looked up by name at weapon-type switch (0x79B920 / 0x79C120); +0x170 = Parachute (checked), +0x178 = Revived (unchecked). BFBC1's characters/animtree/soldieranimtree1p (same in all 15 level-00 bundles, shadows DICE's GUID) lacks AimBody, Parachute, Revived (bool) and DeathType (int, +0x190, unchecked: next crash at 0x7A961E). The 3P tree is already patched by xenolith 5cea8b6 (rule matches only *soldieranimtree3p). Fix in xenolith engines/frostbite/src/bfbc1/dbx.rs upgrade_soldier_animtree_params: per-tree injection table with a 1P entry (DataIndex 22/23/24 and 3 as DICE), own GUID prefix, match robust to BC1-FIX-06B's rename, text-kind array refs as DICE; no host guard."
 scope = "Reproduce, find the object that is null and why the converted level lacks it, fix in the port or host at the root. Proof: 10 minutes of play after spawning on all 8 Gold Rush maps without a crash. Live slot. Est 4 h."
 source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
 
@@ -2556,10 +2556,10 @@ repos = ["bfo", "nemesis"]
 category = "navai"
 tags = ["bots", "v1-bots", "baseline"]
 raised = "2026-12-04"
-score = { d = 3, t = 4, h = 12.0 }
+score = { d = 3, t = 4, h = 24.0 }
 needs_slot = true
-est_h = 12.0
-body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. No task covered commands yet."
+est_h = 24.0
+body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. No task covered commands yet. Research half (2026-12-05, _rounds/bot-11-12/design.md): all eras run BFBC2's squad / order / spot / radio code; squads +0xA8 team, +0xAC squad (24 none), +0xBC8 leader flags; join 0x54F430, make leader 0x548E60; orders per member (+0xB8C target, +0xB90 seq, +0xD78 attack/defend); server handler 0x659400; spotting 0x6B6A10; commo rose playback 0x800CF0 (client->server path open). Design: game squads as nemesis squad nodes, bot leaders turn the team plan into orders (20 s hysteresis), human orders override, per-team request board, skill-rated spotting. KEY GAP (hurts BOT-01 too): bfo creates only two nemesis commanders and no squads, so the team plan never runs live; host supports teams 1-2 only. Spec fix: bot_ai.md BOT-CTL-1 0x54F2A0 sets the squad, not the team. Estimate revised 12 h -> 24 h (RE 6, nemesis 8, host 6, live 4)."
 scope = "RE (private decomp) how each era carries squad orders, commo-rose requests and spotting (BFBC2 / Vietnam, BFBC1, BF1943; Onslaught's co-op squad), then in nemesis: bot squad leaders issue objective orders from the team plan, bots follow their leader's and human players' orders, answer and make requests (medic, ammo, repair, ride), spot enemies; orders change as the round changes. Proof live: a human orders a bot squad to attack / defend and it does; a bot leader's order moves its squad; requests are answered; per era. Live slot. Est 12 h."
 source = "user ruling 2026-12-04 (coordinator session): v1.0 = all five games; v1 bot bar"
 
@@ -2572,10 +2572,10 @@ repos = ["bfo", "nemesis"]
 category = "navai"
 tags = ["bots", "v1-bots", "baseline"]
 raised = "2026-12-04"
-score = { d = 3, t = 4, h = 10.0 }
+score = { d = 3, t = 4, h = 22.0 }
 needs_slot = true
-est_h = 10.0
-body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not."
+est_h = 22.0
+body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not. Research half (2026-12-05, _rounds/bot-11-12/design.md): per-mode team planners (Conquest, Rush stage incl. BFBC1 Gold Rush, Squad Rush, Squad Deathmatch needs 4 teams in the host, Air Superiority = one 448.87 m capture sphere over the sea, Onslaught co-op follow). Estimate revised 10 h -> 22 h (planners 8, host readers 7, live 7). About 34 h of BOT-11/12 can be built and tested offline before a live slot."
 scope = "Per mode: the objective model nemesis needs (squad-only spawning and team sizes in Squad Rush / Squad Deathmatch, BFBC1 Gold Rush crates, Air Superiority's plane-only airfields, Onslaught's co-op roles), read from the level live, and the team plan that wins it. Proof live: one full round per mode per era with bots only, objectives taken and the round ending normally. Live slot. Est 10 h."
 source = "user ruling 2026-12-04 (coordinator session): v1.0 = all five games; v1 bot bar"
 
