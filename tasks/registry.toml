@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-06", "bc1-shd-07", "setup-05"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-06", "bc1-shd-07", "setup-05", "host-07"]
 
 [[priority]]
 rank = 3
@@ -5264,6 +5264,24 @@ est_h = 20.0
 body = "INPUT-INV G10 (polish, fidelity): The console originals' layouts differ from BFBC2's (weapon cycle on RB / LB, Y melee, D-pad camera / snap / radio); BF1943 had 4 presets, BFBC1 2, Onslaught 16. INPUT-INV read them from the users' Xbox data (data/console_layouts.json) but the action names may be shifted by one slot."
 scope = "First trace one slot to settle the naming; then generate per-era pad rows from the player's own discs at install (never shipped) into the era's user files; preset choice in opfor.ini and the Hub. After HOST-02. Est 16-24 h."
 source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
+
+[[task]]
+id = "host-07"
+code = "HOST-07"
+title = "Wider pad support from DS4Windows and DsHidMini: DualShock 3 / 4, DualSense and other controllers, studied from the two reference clones"
+lane = "next"
+repos = ["bfo"]
+category = "input"
+tags = ["input", "baseline"]
+raised = "2026-12-04"
+score = { d = 3, t = 3, h = 6.0 }
+est_h = 6.0
+body = "Reference clones (2026-12-04, shallow, read-only) in C:/Programming/Projects: DS4Windows (ds4windowsapp, 43c4aed, GPL-3.0: facts only, no code copied into MIT bfo) and DsHidMini (nefarius, 166eba5, BSD-3-Clause: code may be borrowed with its notice in CREDITS). The baseline's minimal QoL includes DualShock / DualSense support; HOST-03 fixes Sony detection in bfo's HID bridge."
+scope = "Study, then design: 1) per controller (DS3 USB / BT, DS4 v1 / v2 USB / BT, DualSense, DualSense Edge, Switch Pro, generic HID / DirectInput pads), the HID report layout, the init / feature reports needed before input flows, Bluetooth CRC and output reports (rumble, light bar), and what DS4Windows does for each; 2) DS3 on Windows needs a driver (DsHidMini or similar): bfo installs no drivers, so decide how bfo reads a DS3 through whatever mode DsHidMini exposes (XInput, DS4 emulation, SDF / GPJ HID) and how Setup or the launcher tells the player; 3) map each controller onto HOST-02's pad path and per-era bindings, with button prompts per family (key-caps task); 4) list what can be proven without hardware (recorded HID reports, unit tests) vs needs a real pad later. Output: a design doc + per-controller tables; implementation folds into HOST-02 / HOST-03 or new tasks. Est 6 h."
+source = "the user, in conversation (2026-12-04): clone DS4Windows and DsHidMini to see if we could extend support for DualShock 3 / 4 and other controllers"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04): clone DS4Windows and DsHidMini to see if we could extend support for DualShock 3 / 4 and other controllers", choice = "clone DS4Windows and DsHidMini into Projects as references to extend pad support (DualShock 3 / 4 and others)" },
+]
 
 [[task]]
 id = "hub0-hub5"

@@ -7597,6 +7597,30 @@
 "version": ""
 },
 {
+"category": "input",
+"code": "HOST-07",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "host-07",
+"lane": "next",
+"note": "Reference clones (2026-12-04, shallow, read-only) in C:/Programming/Projects: DS4Windows (ds4windowsapp, 43c4aed, GPL-3.0: facts only, no code copied into MIT bfo) and DsHidMini (nefarius, 166eba5, BSD-3-Clause: code may be borrowed with its notice in CREDITS). The baseline's minimal QoL includes DualShock / DualSense support; HOST-03 fixes Sony detection in bfo's HID bridge.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"input",
+"baseline"
+],
+"title": "Wider pad support from DS4Windows and DsHidMini: DualShock 3 / 4, DualSense and other controllers, studied from the two reference clones",
+"version": ""
+},
+{
 "category": "menus",
 "code": "MENU-03",
 "contention": false,
