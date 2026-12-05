@@ -2136,12 +2136,12 @@
 "category": "pacific",
 "code": "BF43-FIX-04",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-05",
 "decided": false,
 "depends": [],
 "id": "bf43-fix-04",
-"lane": "next",
-"note": "BF43-FIX-03: with BF1943's own deploy menu working, doSpawn returns 1 with kit and spawn point set and the request (message 0x23, vtable 0x141DE50) leaves the client, but no soldier spawns. Not the kit set (Wake's original Pacific War data fails too), not the spawn point (0-5 incl. the carrier), not Vietnam licences (Rifleman carries none), not weapon pairs (BFBC1 spawns with the same commands). Static half 2026-12-04 (bfo branch bf43-fix-04 bc7ba9f, unmerged until the live run; _rounds/bf43-fix-04/results.json + spawn_probe.js): message 0x23 is the kit configuration, the spawn request is 0x19. One certain refusal found and fixed: bfo mapped the auto-spawn '-1' to spawner 0, which on Wake is a neutral airfield spawner the server sets to team 0, so the team check refuses; '-1' now maps to the first spawner whose data team matches the player's (neutral, then 0, as fallbacks). A second check must also refuse (FIX-03's sweep with the team-1 carrier was refused too). Ranked: (a) kit not applied when 0x23 runs, (b) the spawn function refuses (vehicle in the way at every point, or the soldier factory returns nothing for BF1943's soldier), (c) player entity missing or spawning disabled, (d) spawn id lookup or spawner-enabled bit. Live plan: install bc7ba9f, Wake conquest, Frida spawn_probe.js (read-only) if no soldier, BFBC1 level as the passing reference. The other three BF1943 levels' spawner layouts not yet checked.",
+"lane": "done",
+"note": "BF43-FIX-03: with BF1943's own deploy menu working, doSpawn returns 1 with kit and spawn point set and the request (message 0x23, vtable 0x141DE50) leaves the client, but no soldier spawns. Not the kit set (Wake's original Pacific War data fails too), not the spawn point (0-5 incl. the carrier), not Vietnam licences (Rifleman carries none), not weapon pairs (BFBC1 spawns with the same commands). Static half 2026-12-04 (bfo branch bf43-fix-04 bc7ba9f, unmerged until the live run; _rounds/bf43-fix-04/results.json + spawn_probe.js): message 0x23 is the kit configuration, the spawn request is 0x19. One certain refusal found and fixed: bfo mapped the auto-spawn '-1' to spawner 0, which on Wake is a neutral airfield spawner the server sets to team 0, so the team check refuses; '-1' now maps to the first spawner whose data team matches the player's (neutral, then 0, as fallbacks). A second check must also refuse (FIX-03's sweep with the team-1 carrier was refused too). Ranked: (a) kit not applied when 0x23 runs, (b) the spawn function refuses (vehicle in the way at every point, or the soldier factory returns nothing for BF1943's soldier), (c) player entity missing or spawning disabled, (d) spawn id lookup or spawner-enabled bit. Live plan: install bc7ba9f, Wake conquest, Frida spawn_probe.js (read-only) if no soldier, BFBC1 level as the passing reference. The other three BF1943 levels' spawner layouts not yet checked. Done 2026-12-05 (BF43-LIVE-03, bfo bf43-fix-04 28dcc1c, merging): no second refusing check. FIX-03's spawn point 5 was refused because the client spawn list (0x740B10) is not in LevelData order (live: [0,0,0,0,0,2,1] on Wake / Iwo Jima, [1,2] or [2,1] on Coral Sea), so point 5 was the Axis carrier for an Allied player; the team pick reads the list each time. Live: all 12 Vanilla sessions spawned (3 kits x 4 levels; spawn_probe shows every server check passing, first-person screenshot with the kit's weapon, clean exit). Added host `[dev] deploy_kit = N` / `deploy_delay_ms` (selectKit + doSpawn through the host's own FSCommand detour) for unattended deploys without window focus.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2202,6 +2202,53 @@
 "menus"
 ],
 "title": "BF1943 loading screens show the donor level's name (PORT VALDEZ); Coral Sea shows 'Missing GM tag: airsuperiority'",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-FIX-07",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-07",
+"lane": "next",
+"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bf1943-plus"
+],
+"title": "BF1943 Pacific kit set: the deploy screen stays BF1943's 3-card igm_mp_cq with blank cards (deploy1943 replaces only Menu/igm_mp)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-FIX-08",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-08",
+"lane": "next",
+"note": "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing).",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"menus"
+],
+"title": "BF1943 in-game HUD text draws as blank grey boxes",
 "version": ""
 },
 {
@@ -2711,7 +2758,7 @@
 "depends": [],
 "id": "bf43-setup-03",
 "lane": "next",
-"note": "User 2026-12-04: with Pacific War retired and BF1943 Vanilla's kit set written by era-tags (BF43-FIX-03), the Pacific War's 4 BFBC2-style kits (KIT_ASSAULT/ENGINEER/MEDIC/RECON_NAM, BFBC2-donor weapons) must still be assembled and installed by Setup. Today they exist assembled only in bfo's live install (from the old WW2 rebuild); era-tags --era bf1943 would overwrite them, so it is held until they are captured. They also need the 4-card deploy path (opforKitCount, PACIFIC_KITS, pacific_menuConfig, CV10b portraits), which REPO-10 had listed for deletion. Merged 2026-12-05 (bfo 5eb27cd), live proof pending: bf1943_pacific.kits captured from live (4 KIT_*_NAM kits a team, partition names only; format gained kit source + unlock lines); `opfor-cli kitset-capture`, `era-tags --kitset bf1943-vanilla|bf1943-pacific` (default: the installed set, else Vanilla); deploy screen follows the set (Vanilla: BF1943's igm_mp_cq, Pacific: BFBC2's 4-card igm_mp), recorded as kit_set in modules/bf1943/manifest.toml with opforKitCount and the launcher list following; Setup kit-set choice through install, repair, sync-cache and the ledger. Pacific -> Vanilla -> Pacific x2 on a copy of live is byte-identical. Live proof (3 / 4 cards on all four levels) runs in the combined BF1943 live session with BF43-FIX-04; main's install still reads as Pacific until era-tags runs there.",
+"note": "User 2026-12-04: with Pacific War retired and BF1943 Vanilla's kit set written by era-tags (BF43-FIX-03), the Pacific War's 4 BFBC2-style kits (KIT_ASSAULT/ENGINEER/MEDIC/RECON_NAM, BFBC2-donor weapons) must still be assembled and installed by Setup. Today they exist assembled only in bfo's live install (from the old WW2 rebuild); era-tags --era bf1943 would overwrite them, so it is held until they are captured. They also need the 4-card deploy path (opforKitCount, PACIFIC_KITS, pacific_menuConfig, CV10b portraits), which REPO-10 had listed for deletion. Merged 2026-12-05 (bfo 5eb27cd), live proof pending: bf1943_pacific.kits captured from live (4 KIT_*_NAM kits a team, partition names only; format gained kit source + unlock lines); `opfor-cli kitset-capture`, `era-tags --kitset bf1943-vanilla|bf1943-pacific` (default: the installed set, else Vanilla); deploy screen follows the set (Vanilla: BF1943's igm_mp_cq, Pacific: BFBC2's 4-card igm_mp), recorded as kit_set in modules/bf1943/manifest.toml with opforKitCount and the launcher list following; Setup kit-set choice through install, repair, sync-cache and the ledger. Pacific -> Vanilla -> Pacific x2 on a copy of live is byte-identical. Live proof (3 / 4 cards on all four levels) runs in the combined BF1943 live session with BF43-FIX-04; main's install still reads as Pacific until era-tags runs there. BF43-LIVE-03 (2026-12-05): Vanilla proven live (BF1943's 3-card screen on all 4 levels, spawns with each kit). Pacific: spawning works (host-chosen kits 0-3) but the deploy screen shows BF1943's 3-card screen with blank cards and sends selectKit('undefined'): BF43-FIX-07. The switch is byte-reversible live (Pacific back to main's exact hashes).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
