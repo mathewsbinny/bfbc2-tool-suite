@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02"]
 
 [[priority]]
 rank = 3
@@ -1610,10 +1610,10 @@ repos = ["bfo", "xenolith"]
 category = "pacific"
 tags = ["bf1943-vanilla", "menus"]
 raised = "2026-12-05"
-score = { d = 2, t = 3, h = 3.0 }
+score = { d = 2, t = 3, h = 8.0 }
 needs_slot = true
-est_h = 3.0
-body = "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'."
+est_h = 8.0
+body = "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): name: xenolith register-level copies the MP_012CQ donor, so Name stays MP_012_NAME (PORT VALDEZ) and Port Valdez's music comes along; BF1943's own names are already in the loc and LevelData. Fix: xenolith register-level --desc-from plus a bfo era-tags repair for installs. Mode: the loading movie hard-codes conquest / goldrush / squadrush / tdm and prints 'Missing GM tag:' otherwise; fix with the suite's Onslaught add_mode_case / add_mode_alias on BF1943's two loadingscreen_mp copies, ported into xenolith (coordinator decision: fix at the converter, ~2.5 h). Likely also BFBC1's 8 descriptions (same donor), to check live."
 scope = "Give each BF1943 level its own loading-screen title and description from BF1943's data, and register the airsuperiority game-mode tag's localized name (BF1943's own string) so the loading screen resolves it. Fix in the port data, not the host. Proof: RenderDoc capture of each of the 4 loading screens with the right name and mode. Est 3 h."
 source = "round MENU-09 (2026-12-05), _rounds/menu-09/results.json; bfo branch menu-09 bbf1ba9"
 
@@ -1629,7 +1629,7 @@ raised = "2026-12-05"
 score = { d = 2, t = 3, h = 3.0 }
 needs_slot = true
 est_h = 3.0
-body = "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent."
+body = "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): BF1943's HUD loads igm_mp_cq.swf itself, so deploy1943's igm_mp swap is never used; BFBC2's igm_mp cannot replace it (selectKit / doSpawn vs IGM_STATE_*). Option A (~3.5 h): the Pacific set gets the BFBC2 / Vietnam HUD pair, as the retired Pacific War had. Option C (~10 h): extend BF1943's own deploy screen to 4 kits. Awaiting the user's choice."
 scope = "Make the Pacific set's deploy path reach the movie the HUD actually loads (swap igm_mp_cq for the 4-card screen, or point hud_root_cq at igm_mp when the Pacific set is installed), keeping Vanilla untouched; byte-reversible with era-tags. Proof live: 4 Pacific cards on all 4 levels, each kit spawns; Vanilla still 3 cards. Live slot. Est 3 h."
 source = "round BF43-LIVE-03 (2026-12-05), _rounds/bf43-live-03/results.json; bfo branch bf43-fix-04 28dcc1c"
 
@@ -1642,10 +1642,10 @@ repos = ["bfo", "xenolith"]
 category = "pacific"
 tags = ["bf1943-vanilla", "menus"]
 raised = "2026-12-05"
-score = { d = 2, t = 4, h = 4.0 }
+score = { d = 2, t = 4, h = 3.5 }
 needs_slot = true
-est_h = 4.0
-body = "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing)."
+est_h = 3.5
+body = "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing). Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): the HUD text draws; the grey boxes are images (ticket bars, button, vehicle art). The engine finds a movie's image atlas by the name the movie was loaded under (0xF97590 / 0xFA2AE0); era-ui-input-parity copies hud_root_cq to Menu/hud_root without its atlas, mp_common has none and ww2_common's differs (6 images), so BF1943's own atlas (24,929 B meta) is never found. Fix in bfo era_parity.rs: copy the atlas with the movie, renamed inside the DBX."
 scope = "Find whether the font atlas / glyph textures, the font mapping (fonts1943) or the text shader is wrong for BF1943's HUD movies; fix at the root in the port. Proof: RenderDoc capture with readable HUD text on all 4 levels. Live slot. Est 4 h."
 source = "round BF43-LIVE-03 (2026-12-05), _rounds/bf43-live-03/results.json; bfo branch bf43-fix-04 28dcc1c"
 
@@ -1676,6 +1676,21 @@ est_h = 5.0
 body = "INPUT-INV G8 (functional, BF1943): eras/bf1943.rs reads H and G through GetAsyncKeyState. HOST-02 (2026-12-05): the BF1943 gear and horn still have no pad binding."
 scope = "Read them from the entry's concept state (pad: left-stick click for the horn as the original; gear on a free pad control) and from rebindable keys; act only while the game window has focus. Proof: live on Wake with keyboard and pad. Est 4-6 h."
 source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
+
+[[task]]
+id = "bf43-loc-02"
+code = "BF43-LOC-02"
+title = "BF1943 strings lose to BFBC2's: 211 loc keys exist in both with different text and BFBC2's wins (prompt 'ENTER' instead of 'TO ENTER', a BF1943 'YES' key reading 'NO')"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["bf1943-vanilla", "loc"]
+raised = "2026-12-05"
+score = { d = 2, t = 3, h = 4.0 }
+est_h = 4.0
+body = "Side finding of BF43-FIX-678-RE (2026-12-05, _rounds/bf43-fix-678/results.json): in the BF1943 era, 211 keys shared with BFBC2 resolve to BFBC2's text."
+scope = "List the 211 keys with both texts; make BF1943's own strings win in the BF1943 era (era-scoped loc layer or key remap at port time), without changing BFBC2's. Proof: loc read-back of all 211 in the BF1943 era and BFBC2 unchanged; live screenshot of the fixed prompts. Est 4 h."
+source = "round BF43-FIX-678-RE (2026-12-05)"
 
 [[task]]
 id = "bf43-los3"

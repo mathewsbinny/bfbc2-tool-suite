@@ -2189,12 +2189,12 @@
 "depends": [],
 "id": "bf43-fix-06",
 "lane": "next",
-"note": "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'.",
+"note": "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): name: xenolith register-level copies the MP_012CQ donor, so Name stays MP_012_NAME (PORT VALDEZ) and Port Valdez's music comes along; BF1943's own names are already in the loc and LevelData. Fix: xenolith register-level --desc-from plus a bfo era-tags repair for installs. Mode: the loading movie hard-codes conquest / goldrush / squadrush / tdm and prints 'Missing GM tag:' otherwise; fix with the suite's Onslaught add_mode_case / add_mode_alias on BF1943's two loadingscreen_mp copies, ported into xenolith (coordinator decision: fix at the converter, ~2.5 h). Likely also BFBC1's 8 descriptions (same donor), to check live.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
 "d": 2,
-"h": 3.0,
+"h": 8.0,
 "t": 3
 },
 "tags": [
@@ -2213,7 +2213,7 @@
 "depends": [],
 "id": "bf43-fix-07",
 "lane": "next",
-"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent.",
+"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): BF1943's HUD loads igm_mp_cq.swf itself, so deploy1943's igm_mp swap is never used; BFBC2's igm_mp cannot replace it (selectKit / doSpawn vs IGM_STATE_*). Option A (~3.5 h): the Pacific set gets the BFBC2 / Vietnam HUD pair, as the retired Pacific War had. Option C (~10 h): extend BF1943's own deploy screen to 4 kits. Awaiting the user's choice.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2236,12 +2236,12 @@
 "depends": [],
 "id": "bf43-fix-08",
 "lane": "next",
-"note": "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing).",
+"note": "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing). Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): the HUD text draws; the grey boxes are images (ticket bars, button, vehicle art). The engine finds a movie's image atlas by the name the movie was loaded under (0xF97590 / 0xFA2AE0); era-ui-input-parity copies hud_root_cq to Menu/hud_root without its atlas, mp_common has none and ww2_common's differs (6 images), so BF1943's own atlas (24,929 B meta) is never found. Fix in bfo era_parity.rs: copy the atlas with the movie, renamed inside the DBX.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
 "d": 2,
-"h": 4.0,
+"h": 3.5,
 "t": 4
 },
 "tags": [
@@ -2294,6 +2294,30 @@
 "bf1943-plus"
 ],
 "title": "BF1943 horn and landing gear: hard-coded H / G keys read even when the game is not focused, no pad binding, not rebindable",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-LOC-02",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-loc-02",
+"lane": "next",
+"note": "Side finding of BF43-FIX-678-RE (2026-12-05, _rounds/bf43-fix-678/results.json): in the BF1943 era, 211 keys shared with BFBC2 resolve to BFBC2's text.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"loc"
+],
+"title": "BF1943 strings lose to BFBC2's: 211 loc keys exist in both with different text and BFBC2's wins (prompt 'ENTER' instead of 'TO ENTER', a BF1943 'YES' key reading 'NO')",
 "version": ""
 },
 {
