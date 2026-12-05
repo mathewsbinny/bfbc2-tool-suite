@@ -253,7 +253,7 @@
 "depends": [],
 "id": "airraid",
 "lane": "bfo",
-"note": "OPFOR's branch ww2/air-raid (reference only; OPFOR is retired as a working repo) parked (34 ahead / 176 behind, last 2026-11-15) with a 19.7 GB game / work copy in _rounds/airraid; next a human run. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling).",
+"note": "OPFOR's branch ww2/air-raid (reference only, kept in _archive/opfor-bfbc2's bundle at 99db092; 34 ahead / 176 behind, last 2026-11-15, never run in a human game; the _rounds/airraid copy is gone). Audit 2026-12-04: its DLL half (airraid.cpp / airraid_rules.h, about 840 lines) is already ported to bfo's crates/opfor-host/src/eras/airraid.rs (class registration, the 0x90A920 minimap hook, bunker auto-fire) and extended there; its data half (Python: air_raid.py, minimap_icons.py, the bf1943_vehicles / material_grid / wake_level / wake_install changes, about 1,000 lines) exists nowhere in bfo or xenolith, so nothing today puts the raid into the levels. The branch's research/AIR_RAID_SPEC.md (570 lines) is the useful part: addresses and BF1943 behaviour. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -1875,6 +1875,76 @@
 "version": ""
 },
 {
+"category": "eras",
+"code": "BC1-FIX-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-fix-04",
+"lane": "next",
+"note": "LIVE-CRASH1: after the deploy-crash fix a player spawned on Harbour Day1 and Beachhead Day1, but on Monastery Day2, Ignition Day1 and the quick-match game the session stayed on kit selection (no crash). It may be the play driver's input rather than the game. Also: Ignition returned to the main menu by itself after about 5 minutes with no fault logged (probably the round ending; unverified).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bfbc1"
+],
+"title": "BFBC1: Monastery Day2, Ignition Day1 and the quick-match game stay on kit selection; the play driver's deploy keys do not work on two maps",
+"version": ""
+},
+{
+"category": "formats",
+"code": "BC1-PORT-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-port-03",
+"lane": "next",
+"note": "PORT-FRESH1 (2026-12-04): port-bfbc1-streaming died without output under RAM pressure; bfo now frees its own 1.4 GB first, but the root cause is in xenolith, which builds the whole streaming bundle in one buffer. This PC has 15 GB RAM; players may have less.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bfbc1"
+],
+"title": "xenolith builds BFBC1's 3.2 GB streaming bundle in one memory buffer: stream it to disk",
+"version": ""
+},
+{
+"category": "input",
+"code": "BC1-PORT-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bc1-port-04",
+"lane": "next",
+"note": "INPUT-INV G3 (blocker, inferred, BFBC1): In all 15 served BFBC1 levels those seats still point at console input data that has no PC concepts, so they probably have no bindings on any device; missile and shell remote seats get the Soldier mapping. era_parity has a duplicate pass and a contains('air') test; a dormant EiaToggleWeapon rename is not a valid Eia (G15).",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"input",
+"bfbc1"
+],
+"title": "BFBC1 seats bound to console input partitions with no PC concepts (Specialist / MEC soldiers, cars, tanks, boats, artillery, gunners, helicopters): repoint them to BFBC2's PC partitions",
+"version": ""
+},
+{
 "category": "formats",
 "code": "BC1-RICH-DBX",
 "contention": false,
@@ -1914,6 +1984,30 @@
 "version": ""
 },
 {
+"category": "pacific",
+"code": "BF43-FIX-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-03",
+"lane": "next",
+"note": "LIVE-CRASH1: with BF43-FIX-01 fixed, Wake loads on engine mode 2 to the kit / spawn screen, but deploying fails: the HUD sends selectKit('undefined'). Likely the kit list the BF1943 spawn screen reads is empty or keyed differently (BF1943's 3 kits vs BFBC2's 4; BF43-SETUP-01's Vanilla / + split decides the final kit set).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus"
+],
+"title": "BF1943: no spawn - kit selection sends selectKit('undefined') after the levels load",
+"version": ""
+},
+{
 "category": "bf1943-native",
 "code": "BF43-FLIGHT",
 "contention": false,
@@ -1931,6 +2025,31 @@
 "host"
 ],
 "title": "rsnav plane flight follower",
+"version": ""
+},
+{
+"category": "input",
+"code": "BF43-HOST-02",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-host-02",
+"lane": "next",
+"note": "INPUT-INV G8 (functional, BF1943): eras/bf1943.rs reads H and G through GetAsyncKeyState.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"input",
+"bf1943-vanilla",
+"bf1943-plus"
+],
+"title": "BF1943 horn and landing gear: hard-coded H / G keys read even when the game is not focused, no pad binding, not rebindable",
 "version": ""
 },
 {
@@ -2192,6 +2311,31 @@
 "version": ""
 },
 {
+"category": "input",
+"code": "BF43-PORT-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-port-08",
+"lane": "later",
+"note": "INPUT-INV G9 (functional, fidelity, BF1943): BF1943's original had separate Xbox maps for soldier, ground vehicle, plane, bombing raid and gunner seats; bfo serves BFBC2's Air concepts for planes and no bombing-raid map.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 13.0,
+"t": 3
+},
+"tags": [
+"input",
+"bf1943-vanilla",
+"bf1943-plus"
+],
+"title": "BF1943 plane controls and the bombing-raid input: planes use BFBC2's helicopter-shaped Air concepts; the raid's remote entry map is not served",
+"version": ""
+},
+{
 "category": "bf1943-native",
 "code": "BF43-REVIEW",
 "contention": false,
@@ -2209,6 +2353,30 @@
 "tooling"
 ],
 "title": "rsbot / navhost / rsnav review fixes",
+"version": ""
+},
+{
+"category": "shaders",
+"code": "BF43-SHD-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "bf43-shd-06",
+"lane": "next",
+"note": "RX-REND1: the sky passes on Dx10/11 for Wake, Iwo, Guadalcanal and Coral Sea (clouds with the skydome mesh), but on Dx9 the translated sky program is a 1-instruction stub drawing solid green. Also open from RX-REND1: panoramic clouds (RNDR-SKY-3) and BF1943's volumetric cloud texture showing no visible detail.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"render-audit",
+"bf1943-vanilla"
+],
+"title": "BF1943 Dx9 sky: xenolith's translated Dx9 sky program is a 1-instruction stub that draws solid green",
 "version": ""
 },
 {
@@ -2262,7 +2430,7 @@
 ],
 "id": "bf43-tutorial",
 "lane": "next",
-"note": "The 2026-11-15 ruling left the tutorial out of Pacific War. Under the baseline, Vanilla BF1943 is a 100% faithful reconstruction, and the user ruled on 2026-12-04 that it includes the tutorial.",
+"note": "The 2026-11-15 ruling left the tutorial out of Pacific War. Under the baseline, Vanilla BF1943 is a 100% faithful reconstruction, and the user ruled on 2026-12-04 that it includes the tutorial. USER-01-PREP (2026-12-04): BF1943's PLAY TUTORIAL menu entry is still routed as dropped in bfo's menu route tables; un-drop it as part of this task.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2896,7 +3064,7 @@
 "depends": [],
 "id": "bfo-tidy1",
 "lane": "next",
-"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no.",
+"note": "Coordinator review of battlefield-opfor (2026-12-04): CI's clippy -D warnings covers opfor-vfs, opfor-apt, opfor-cli, opfor-launcher and opfor-setup but not opfor-host, the largest crate (builds with 0 compiler warnings, never linted). docs/issues/contradictions.md K27 (open since 2026-11-28) lists suite spec edits to XSH-SCOPE-1 / XSH-DX-1 and the ROADMAP that were never made, and is stale against later rulings (shaders 100%, RX-BF43-2). work/navkit_bf1943 (about 7 GB) is a pure build cache nothing reads (approved for deletion 2026-12-04). Blocks play: no. USER-01-PREP (2026-12-04) called opfor-host's ui_state.rs and menu_canvas.rs dead; that is wrong for ui_state.rs (hooks.rs sets its scene, dx_overlay.rs gates the XBM7 keyboard / mouse translation and the cursor on it): keep it. menu_canvas.rs (the host-drawn GDI+ BF1943 menu) is live code switched off by default (log: custom GDI+ MenuCanvas overlay enabled=false); decide with USER-01 / MENU-05 before removing it. LIVE-CRASH1 (2026-12-04): the suite's patch-site table still lists 0x5CA178 (BFBC1 frame-lock wait) and 0x982B00 (movie probe) as pending in patch_sites_check: add their entries.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -3752,7 +3920,7 @@
 ],
 "id": "cui3",
 "lane": "later",
-"note": "Remaining console controller-look UI polish after CUI1/CUI2/CUI-PS: Xbox/PS3 controller strings per era (controls page, reconnect dialog, prompts), controller-look HUD layers (absorbs CUI-HUD), BFBC1/BF1943 per-era extras (absorbs CUI-ERA), per-device controls page switching (absorbs CUI-CONTROLS), and battlefield-opfor Hub UI dropdown for host controller_prompts setting (absorbs CUI-ART).",
+"note": "Remaining console controller-look UI polish after CUI1/CUI2/CUI-PS: Xbox/PS3 controller strings per era (controls page, reconnect dialog, prompts), controller-look HUD layers (absorbs CUI-HUD), BFBC1/BF1943 per-era extras (absorbs CUI-ERA), per-device controls page switching (absorbs CUI-CONTROLS), and battlefield-opfor Hub UI dropdown for host controller_prompts setting (absorbs CUI-ART). INPUT-INV (2026-12-04): no pad controls page in BFBC2 / Vietnam / Onslaught and no keyboard / mouse rebind page in the console eras (G13); needs HOST-02 first. Key names and key-caps: MENU-08.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": null,
@@ -6493,6 +6661,30 @@
 "version": "0.10.0"
 },
 {
+"category": "input",
+"code": "FIX-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "fix-01",
+"lane": "next",
+"note": "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"input",
+"bf1943-vanilla"
+],
+"title": "A ported DefaultHaloAimer with yaw = pitch = 5000 under DICE's own GUIDs in BF1943's ww2_common and every Onslaught level",
+"version": ""
+},
+{
 "category": "host",
 "code": "FIX5",
 "contention": false,
@@ -7237,6 +7429,125 @@
 "version": ""
 },
 {
+"category": "input",
+"code": "HOST-02",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "host-02",
+"lane": "next",
+"note": "INPUT-INV G1 (blocker, all eras): DICE's PC patch removed every pad binding from the Soldier, Vehicle, Air and Shared input partitions; bfo writes no per-user binding files; OPFOR's XInput pad read at 0x7CC4A0 (split triggers, radial dead zones, extra buttons) was never ported; the game itself reads one DirectInput pad with merged triggers. Keyboard and mouse work in BFBC2, Vietnam, Onslaught and BF1943; a pad can at most move console menus.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 28.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"input"
+],
+"title": "No controller can play any era: an XInput (and Sony-translated) pad read feeding the game, plus per-era pad bindings written at first run",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "host-03",
+"lane": "next",
+"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 7.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"input"
+],
+"title": "Sony pads are never detected: fix the HID bridge (RID_DEVICE_INFO size, unplug, Bluetooth and DS3 reports, hot-plug) and feed HOST-02's read",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "host-04",
+"lane": "next",
+"note": "INPUT-INV G2 (process / functional, all eras): In opfor-host input_scheme.rs only init is ever called; presets, the radial dead zone, the trigger split, the per-era profiles (scheme = faithful | standard) and rumble have no caller outside tests, although the INP0-INP6 card says completed (2026-12-02).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 13.0,
+"t": 3
+},
+"tags": [
+"input"
+],
+"title": "INP0-INP6 was marked done but never wired: connect input_scheme's presets, dead zones, trigger split, era profiles and rumble to HOST-02's read, or delete them",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "host-05",
+"lane": "later",
+"note": "INPUT-INV G12 (polish, all eras): The console aim-assist swap is off without a user aimer file, its heap scan is unsafe (HK0's defects), Sensitivity3-5 are ignored, the console tuning is dropped after a level change, one set serves every era.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"input"
+],
+"title": "Pad aimer swap: walk the pointers instead of scanning the heap, per-era aimer sets, keep console tuning across level changes, pass the joystick scale",
+"version": ""
+},
+{
+"category": "input",
+"code": "HOST-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "host-06",
+"lane": "later",
+"note": "INPUT-INV G10 (polish, fidelity): The console originals' layouts differ from BFBC2's (weapon cycle on RB / LB, Y melee, D-pad camera / snap / radio); BF1943 had 4 presets, BFBC1 2, Onslaught 16. INPUT-INV read them from the users' Xbox data (data/console_layouts.json) but the action names may be shifted by one slot.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 20.0,
+"t": 3
+},
+"tags": [
+"input",
+"bfbc1",
+"bf1943-vanilla"
+],
+"title": "Faithful per-era pad layouts and presets (BFBC1 2, BF1943 4, Onslaught 16) behind the scheme switch",
+"version": ""
+},
+{
 "category": "menus",
 "code": "MENU-03",
 "contention": false,
@@ -7336,7 +7647,7 @@
 "depends": [],
 "id": "inp0-inp6",
 "lane": "done",
-"note": "Completed in opfor-host (input_scheme.rs + controller.rs + padaimer.rs + prompts.rs + console_menu_hooks.rs): radial deadzone & independent L/R trigger splitting (INP1), Win32/Xenon/Ps3 prompt switching + extern.opforDevice (INP2/UI7), scheme=faithful|standard per-era profiles with KBM always zero aim assist (INP3-INP4), BFBC1 weapon cycle / BF1943 flight profile / no-prone decision (INP5), StickPreset (Default/Southpaw/Legacy/LegacySouthpaw) + ButtonPreset (Default/Tactical) remapping and XInputSetState rumble silenced on KBM (INP6); 142/142 opfor-host tests pass.",
+"note": "Completed in opfor-host (input_scheme.rs + controller.rs + padaimer.rs + prompts.rs + console_menu_hooks.rs): radial deadzone & independent L/R trigger splitting (INP1), Win32/Xenon/Ps3 prompt switching + extern.opforDevice (INP2/UI7), scheme=faithful|standard per-era profiles with KBM always zero aim assist (INP3-INP4), BFBC1 weapon cycle / BF1943 flight profile / no-prone decision (INP5), StickPreset (Default/Southpaw/Legacy/LegacySouthpaw) + ButtonPreset (Default/Tactical) remapping and XInputSetState rumble silenced on KBM (INP6); 142/142 opfor-host tests pass. Correction 2026-12-04 (INPUT-INV): only input_scheme's init has a caller; the presets, dead zones, trigger split, era profiles and rumble were never wired. Follow-up: HOST-04 (after HOST-02).",
 "onRoadmap": false,
 "repo": "bfo · OPFOR",
 "score": null,
@@ -7952,7 +8263,7 @@
 "depends": [],
 "id": "menu-05",
 "lane": "later",
-"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory.",
+"note": "The user (2026-12-04): it would be interesting to provide both console and PC menus / UI depending on the player's input method; that would make keyboard / mouse and controller integration easier. Inputs: the console menus already ported (BFBC1, BF1943, Onslaught), BFBC2 PC's own menus, the controller-UI work (CUI0-CUI3), USER-01's inventory. Facts from USER-01-PREP (_rounds/user-01-prep/inventory.md (+ inventory.json)): the router redirects Package/menu/main/mainmenu-00.fbrb to one era bundle per boot; HUD, loader and font bundles are era-isolated; BF1943 already holds two menus (the ported Xbox mainmenu-bf1943-x360.fbrb and a BFBC2-PC-style mainmenu-00.fbrb, chosen at boot by [bf1943] native_menu); APT class registration is first-wins (dice.Dialog and others differ per game), so two movie sets cannot share one root: a per-boot or per-root switch, not per-screen mixing; device switching already exists (UI7 extern.opforDevice kbm/xbox/ps3 + opforDeviceChanged, CUI1/CUI2, XBM7, the movies' Xenon/Ps3 frames). Onslaught's real Xbox front end (river-main: SP/MP/CO-OP/VIETNAM/SETTINGS/STORE/EXTRAS/QUIT) was extracted; bfo does not load it (ONS-MENU-01).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -7965,6 +8276,103 @@
 "user-idea"
 ],
 "title": "Feasibility: offer both console and PC menus / UI, switched by the player's current input method (controller vs keyboard and mouse)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MENU-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-06",
+"lane": "next",
+"note": "Today the console menus get keyboard and mouse only as Xbox pad presses (XBM7, opfor-host console_input.rs into UIManager::SendAptInput 0x00F82020): arrows move, Enter / left click = A, Esc / right click = B, wheel = up / down. There is no pointer: hovering does nothing and a click activates whatever item already has focus, so the mouse feels broken in both console eras. The older injected ActionScript hit-test (opfor-apt mouse_hittest, Mouse.addListener + hitTest on Frame 0) was dropped by XBM7 in favour of no movie bytes. Baseline minimal QoL covers keyboard / mouse use of the faithful menus. INPUT-INV (2026-12-04): candidate entry points setMousePos 0xF82050 and device-1 events; hover from the live display tree.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"input"
+],
+"title": "A real mouse pointer in the console-ported menus (BFBC1, BF1943, Onslaught's Xbox front end): hover focuses the item under the cursor, click activates it",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MENU-07",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "menu-07",
+"lane": "next",
+"note": "INPUT-INV G6 (functional, BFBC1 and BF1943): Checked against the engine's code table at 0x8FE38C: XBM7 (console_input.rs) sends LT / RT for Q / E while its comments say LB / RB; LB 0x134 / RB 0x135, Start outside BF1943's mirror, RS and the sticks have no key; every translated key is also passed to CallWindowProcW; the header comment's Start / Back codes disagree with the constants; VR4 saw BFBC1's menu input dead-lock after the RESUME failed-load dialog.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"input",
+"bfbc1",
+"bf1943-vanilla"
+],
+"title": "Console menus by keyboard: Q / E send LT / RT, no key reaches LB / RB / Start / RS, translated keys also reach the game, BFBC1's input dead-lock after the failed-load dialog",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MENU-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-08",
+"lane": "later",
+"note": "INPUT-INV G11 (polish, all eras): Keyboard / mouse in the console eras shows Xbox art (the ruling wants BFBC2 key-caps); the HUD key-name functions (0x59F6C0, 0x758800) are not ported; on-screen art does not refresh; nothing listens to opforDeviceChanged; the device switch rewrites code at run time.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 3
+},
+"tags": [
+"input",
+"baseline"
+],
+"title": "HUD key names and key-caps per device: port the two key-name hooks, KBM key-caps in the console eras, a listener for opforDeviceChanged, refresh art on switch",
+"version": ""
+},
+{
+"category": "menus",
+"code": "MENU-09",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-09",
+"lane": "next",
+"note": "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"baseline",
+"release"
+],
+"title": "Every level reachable from each era's own menus and server browser, proven live with RenderDoc captures",
 "version": ""
 },
 {
@@ -7997,7 +8405,7 @@
 "depends": [],
 "id": "menu-x360",
 "lane": "next",
-"note": "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision.",
+"note": "Baseline 2026-12-04: the main fidelity exception is menu and UI buttons in ported games (BFBC1, BF1943, Onslaught, BFBC2 Xbox content) that open Xbox 360-specific features. Some get rewired, others removed. The user decides each one in a dedicated, detailed session. Not decided until then; the 2026-11-27 console-menu ruling (remove Xbox Live buttons wholesale) is input, not a decision. Inventory ready 2026-12-04 (_rounds/user-01-prep/inventory.md (+ inventory.json)): per game the screen tree, movies, every item, Xbox-flagged items in 13 categories (gamer card, sign-in, achievements, leaderboards, friends/party, lobby, quick match, store, trial, storage device, voice, guide/veteran, redeem) with what bfo does today and a candidate option; BFBC1 111, BF1943 124, Onslaught Xbox front end 149 distinct flagged ids. Static only (no live walk past VR4's of 2026-12-03); button order and extern-gated conditions not recovered; whether LV3's hide filters (console.rs default_lv3_filters) reach the installed bundles is unproven (VR4 still saw some items). Noticed: BF1943's XBOX LIVE ARCADE entry sends quit; the trial timer still shows.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8581,6 +8989,52 @@
 "napisal"
 ],
 "title": "NavKit path data for the mismatched maps (optional)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "nav-05",
+"lane": "next",
+"note": "OPFOR-EXIT0 (2026-12-04) evaluated OPFOR's three in-game recorders for causeway. navgen (runs DICE's orphaned Kynapse generator) stops at a FLEXnet developer-licence check, a dead end under the no-bypass rule: dropped. navquery (path queries on the game's Kynapse runtime) only served NavKit-vs-DICE parity, which is retired: dropped. navsample (407 lines of C++: down-rays through every grid column, all surfaces, a standing-soldier capsule test, through the engine's own physics-query helper, no Kynapse) is useful: it records what the game actually loads, so causeway's offline voxels can be checked against the real collision world (destructibles, streamed parts, objects causeway reads differently). All three stay in _archive/opfor-bfbc2's bundle.",
+"onRoadmap": false,
+"repo": "bfo · causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Collision ground truth for causeway: rewrite OPFOR's in-game navsample recorder as a bfo host [dev] probe in Rust that samples the loaded level's Havok world",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "nav-06",
+"lane": "next",
+"note": "BFO-DATA7: the suite's levelcheck rates MP_001 with modules/bfbc2/ai as Broken (LVCHK-AI-4: no SectorOffsets in that view). It may be a view problem in levelcheck or a real gap in the stock-MP bots overlay the bots load (BOT-MOVE1 was told).",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "MP_001's AI path data in bfo's modules rated Broken by levelcheck (LVCHK-AI-4, no SectorOffsets): check what the game and the bots load",
 "version": ""
 },
 {
@@ -9648,6 +10102,29 @@
 "version": "0.10.0"
 },
 {
+"category": "navai",
+"code": "ONS-BOT-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-bot-01",
+"lane": "later",
+"note": "Ruling 2026-12-04 (NAV-02): Onslaught's stock enemy bots keep reading their own .hpd as designed; the friendly bots we inject to fill out the squad use causeway's navmeshes. Nothing injects friendlies yet (ONS-BOTS, done, covered the stock enemies on OPFOR's import).",
+"onRoadmap": false,
+"repo": "bfo · nemesis · causeway",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Onslaught: inject friendly bots to fill the co-op squad, Nemesis on causeway, beside the stock enemies on DICE's .hpd",
+"version": ""
+},
+{
 "category": "onslaught",
 "code": "ONS-BOTS",
 "contention": false,
@@ -9698,7 +10175,7 @@
 "depends": [],
 "id": "ons-faithful",
 "lane": "next",
-"note": "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught.",
+"note": "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught. Ruling 2026-12-04 (later the same day): two viable methods, chosen by evidence (ONS-PORT-04): (A) recipe: copy the matching level from the player's BFBC2 PC install and rearrange it with a fixed, shipped recipe (JSON: objects moved, added, removed, retuned) into the Onslaught level; (B) a genuine full port of DICE's Xbox level. Either way the end user needs no community files: everything is generated from the Xbox data plus their PC install. The user, same day: a recipe could make Onslaught available even without the DLC file (no assets shipped, only rearranging the player's own BFBC2 assets); with the DLC file, the Xbox-only parts are added. ONS-PORT-04 measures how far recipe-only reaches.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -9879,14 +10356,87 @@
 },
 {
 "category": "onslaught",
-"code": "ONS-REPO-01",
+"code": "ONS-PORT-03",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
 "depends": [],
-"id": "ons-repo-01",
+"id": "ons-port-03",
 "lane": "next",
-"note": "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes).",
+"note": "OPFOR-EXIT0 item B5. OPFOR's game copy kept Onslaught best times (onslaught_times.ini [best] Levels_ONS_MP_008 / _002) and profile flags ([redeemed] f2000, [unlocks] all_progression, [gamemode] pacific); archived in _archive/opfor-bfbc2/game-state-2026-12-04.tar.gz. The best times were copied to bfo's user/onslaught_times.ini (2026-12-04), which opfor-host's eras/onslaught_hud.rs already reads and writes for the PC-menu Onslaught page (ONS-M1). bfo reads [unlocks] all_progression from opfor.ini; [redeemed] f2000 is not read; [gamemode] pacific belongs to the retired Pacific War.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Onslaught personal bests and profile flags on the faithful Xbox port: keep them local and updated, wired to the port's own best-time UI",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-PORT-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-port-04",
+"lane": "next",
+"note": "The user (2026-12-04): two viable ways to build Onslaught without Napisal's files. (A) Recipe: each Onslaught level reworks an MP level the player already has on PC; copy it from their BFBC2 install and apply a fixed recipe (maybe JSON) to recreate the Onslaught level (Napisal's levels were about 97% DICE copies made by hand, which suggests most of each level is reachable this way). (B) Full port: convert DICE's exact Xbox level through xenolith. Recipe gives PC-native assets and shaders with no translation; a full port gives exact fidelity, including anything console-only. The user, same day: the recipe's big advantage is that it could recreate Onslaught without the original DLC file at all (hard to find), shipping no assets, only steps rearranging assets the player already owns.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"baseline",
+"onslaught"
+],
+"title": "Onslaught method study: recipe on a copied PC level vs a full port of the Xbox level, decided per level by evidence",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-PORT-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "ons-port-05",
+"lane": "next",
+"note": "The user (2026-12-04): keep Napisal's levels in as stand-ins for now, with the Xbox data riding on all his Onslaught levels. Today modules/onslaught/dist serves his base bundles (FIX7b, code-only, VR3 hung live); how much Xbox-derived content already sits on top differs per level.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"onslaught"
+],
+"title": "Interim Onslaught: the Xbox data rides on all four of Napisal's levels (Napisal as stand-in base, Xbox data on top)",
+"version": ""
+},
+{
+"category": "onslaught",
+"code": "ONS-REPO-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [
+"ons-faithful"
+],
+"id": "ons-repo-01",
+"lane": "later",
+"note": "Baseline 2026-12-04: Napisal's Onslaught work is retired; the faithful port from Xbox data (ONS-PORT-01) is the only path. Known traces: _data/sources/opfor/napisal_ons_2026-10-29, _data/work/opfor-bfbc2/backups/napisal_ons_2026-10-29, _data/manifests/napisal-ons-backup.json, xenolith ports/bfbc2-console (names Napisal), OPFOR's game copy (his mod install), and whatever bfo's Onslaught module or Setup took from his levels (OR13's Napisal-level fixes). Ruling 2026-12-04 (later the same day): keep Napisal's levels in for now as stand-ins, with the Xbox data riding on all of them (ONS-PORT-05); remove them only when ONS-PORT-01's generated levels replace them. The end user must never need his files.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -9898,7 +10448,7 @@
 "baseline",
 "retired"
 ],
-"title": "Remove Napisal's Onslaught work from battlefield-opfor, xenolith and the data root, and delete it from project-opfor-bfbc2",
+"title": "Retire Napisal's Onslaught levels once the generated path (ONS-PORT-01) replaces them; until then they stay as developer stand-ins under the Xbox data",
 "version": ""
 },
 {
@@ -13026,6 +13576,122 @@
 "version": ""
 },
 {
+"category": "repos",
+"code": "REPO-05",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-05",
+"lane": "next",
+"note": "OPFOR-EXIT0 item B4. The spec pins 390 citations to opfor@5d0feba and reads them with git cat-file from OPFOR's checkout; about 55 suite code paths still fall back to OPFOR's folder. Also retired since 2026-12-04: OPFOR's game copy (deleted; data_registry.json's opfor-game set, legacy {projects}/project-opfor-bfbc2/game), its work junction (removed), operation-rising-sun (junction and folder gone: data_registry.json's legacy {projects}/operation-rising-sun/work/extracted, the scope entry in registry.rs / data_registry.json:13, spec/formats/bf1943.md:29).",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 2,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"retired"
+],
+"title": "Stop the suite reading OPFOR's working folder: spec citations from a clone of the archived bundle, then repoint or remove the about 55 OPFOR fallbacks and the retired data-registry entries",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-06",
+"lane": "next",
+"note": "Baseline dependency audit (2026-12-04): bfo needs the editor suite at run time. Current uses: preflight.rs fails without bfbc2.exe; suite_cli.rs looks up bc2tools.exe / bfbc2.exe; opfor-cli causeway-bake and the stockmp_ai MP-navmesh build call the suite exe (SETUP-03 replaces the navmesh part with shipped navmeshes); apt-mouse-fix gates on the suite's aptcheck (OPFOR_APTCHECK). The suite is Sandtable plus tools, not a product dependency.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "battlefield-opfor runs and installs without the editor suite: no bc2tools.exe / bfbc2.exe at install or run time",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-07",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "repo-07",
+"lane": "next",
+"note": "Baseline dependency audit (2026-12-04) found disagreeing xenolith pins: bfo's root Cargo.toml uses tag v0.3.0, opfor-cli uses rev 09d2c9a (PORT-FRESH1 moves it to 248b668), the suite uses tag v0.3.0, and bfo runs utility/xenolith.exe built from whatever was deployed. xbm5.rs's developer-local xenolith fallback is removed by PORT-FRESH1.",
+"onRoadmap": true,
+"repo": "bfo · suite · xenolith",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "One xenolith version for battlefield-opfor: crates and the bundled xenolith.exe from the same pinned rev, a CI check, and the suite on a tagged release",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-08",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-08",
+"lane": "later",
+"note": "Baseline: causeway (navmesh) and nemesis (bots) are bfo dependencies meant to become game- and engine-agnostic, with the game-specific glue in bfo's host.",
+"onRoadmap": false,
+"repo": "causeway · nemesis · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Make causeway and nemesis game- and engine-agnostic: audit for Frostbite / BFBC2 specifics and move that glue into battlefield-opfor's host",
+"version": ""
+},
+{
+"category": "repos",
+"code": "REPO-09",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "repo-09",
+"lane": "next",
+"note": "Every other era is self-contained under modules/<era>, but BFBC2's own content lives in engine/ (10 GB: OPFOREngine.exe, frostbite.bin and DLLs together with every BFBC2 MP and campaign level, its menus, VO and streaming sounds in Package/ and Dist/win32/), while modules/bfbc2 holds only overlays (ai, menu) and modules/stockmp (0.8 GB) is a separate BFBC2 stock-MP bots overlay. engine/Package/levels also holds BFBC1 entries (bc1_harvest_day_*, bc1_oasis_*, mp1_common, mp2_common).",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"baseline"
+],
+"title": "The standard bfo layout: BFBC2's own content to modules/bfbc2 (stockmp folded in), BFBC1 entries out of engine/, layer stacking declared in the module manifests, conversion intermediates out of modules/",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "RETIRE-E1",
 "contention": false,
@@ -13520,7 +14186,7 @@
 },
 {
 "category": "shaders",
-"code": "RX-BF43-12",
+"code": "TOOL-01",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
@@ -13528,7 +14194,7 @@
 "rx-bf43-2"
 ],
 "id": "rx-bf43-12",
-"lane": "next",
+"lane": "done",
 "note": "RX-BF43-2 translates BF1943's own sky Environment programs. The PC engine resolves their 36 volumetric-cloud constants at 0x00BE33C0 and writes them every frame at 0x00BDDA10 (through 0x005BB850) from the level's DynamicCloudLayerData. bc2-render does not feed them, so its sky frame proves nothing either way. Blocks play: no.",
 "onRoadmap": true,
 "repo": "suite",
@@ -13825,7 +14491,7 @@
 },
 {
 "category": "shaders",
-"code": "RX-TOOLS-3",
+"code": "TOOL-03",
 "contention": false,
 "date": "2026-12-04",
 "decided": true,
@@ -13833,7 +14499,7 @@
 "rx-tools-1"
 ],
 "id": "rx-tools-3",
-"lane": "next",
+"lane": "done",
 "note": "No offline particle path exists, so neither audit could verify emitters (BFBC1's 12 Systems/Emitter entries, BF1943's 12 emitter programs, houseeffects fire / fog / smoke). Blocks play: no.",
 "onRoadmap": true,
 "repo": "suite",
@@ -13847,7 +14513,7 @@
 "tooling"
 ],
 "title": "bc2-render: emitter / particle renderer for offline emitter checks",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "shaders",
@@ -14727,6 +15393,52 @@
 },
 {
 "category": "release",
+"code": "SETUP-03",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "setup-03",
+"lane": "next",
+"note": "PORT-FRESH1 (2026-12-04): a fresh install gets no BFBC1 MP navmeshes unless the suite exe is present, and release.yml fetches it as an unpinned latest. The user ruled: navmeshes are a neutral data format for nemesis to read; package our causeway navmeshes with the bfo release rather than having Setup build them.",
+"onRoadmap": false,
+"repo": "bfo · causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Ship pre-built causeway navmeshes with the battlefield-opfor release: the release pipeline bakes them with the pinned causeway, Setup installs and hash-checks them; no editor suite at install or run time",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-04",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "setup-04",
+"lane": "next",
+"note": "Baseline: bfo's Setup.exe extracts, converts and organises the player's games into its own Battlefield: OPFOR folder wherever the player chooses, and never overrides or affects the player's BFBC2 install, settings or saves. Setup states the BFBC2 folder is read-only and opfor-host redirects user data per era (userdata.rs: Documents redirect, HKCU Battlefield OPFOR key, -OPFOR mutex names), but nothing proves it end to end.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "Prove the install model: Setup and every era at run time never write the player's BFBC2 install, its settings or saves, or its registry key",
+"version": ""
+},
+{
+"category": "release",
 "code": "SETUP-AUD0",
 "contention": false,
 "date": "2026-11-28",
@@ -15043,6 +15755,31 @@
 ],
 "title": "Static group members editable",
 "version": "0.12.0"
+},
+{
+"category": "shaders",
+"code": "SHD-01",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "shd-01",
+"lane": "next",
+"note": "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": {
+"d": 4,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"render-audit",
+"bf1943-vanilla",
+"bfbc1"
+],
+"title": "Translated emitter shaders: feed the real vertex-shadow factor per API, read PC linear depth, drop invScreenSize, fix Wake's Dx9 emitter VS (BFBC1 and BF1943)",
+"version": ""
 },
 {
 "category": "pacific",
@@ -16095,6 +16832,29 @@
 "version": ""
 },
 {
+"category": "editor",
+"code": "TOOL-11",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "tool-11",
+"lane": "next",
+"note": "BFO-DATA7: on battlefield-opfor the export reader opens only engine/ and misses modules/<era>, which fails ex1's diff panel. The tests now build a flat view (bc2_gamefs::game::flat_view, hard links in %TEMP%), which proves the data but is not a runtime fix.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"baseline"
+],
+"title": "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does",
+"version": ""
+},
+{
 "category": "release",
 "code": "TOOL-BUNDLEMGR",
 "contention": false,
@@ -16573,12 +17333,12 @@
 "category": "bfbc1",
 "code": "BC1-FIX-01",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [],
 "id": "vr4-bc1-1",
-"lane": "next",
-"note": "Blocker 1 for BFBC1. Every Gold Rush map loads to the in-game menu and kit selection; Deploy crashes in a reference-count release at 0x41B8B0 called from 0x776A8C, inside the HUD command dispatcher the host intercepts at 0x7764F0 (era_ui detour), or freezes in the frame-job wait 0xA351A0. No player can spawn in MP. Find which HUD command and object the release hits, fix at the root (converter data or the era_ui detour), prove a spawn live.",
+"lane": "done",
+"note": "Blocker 1 for BFBC1. Every Gold Rush map loads to the in-game menu and kit selection; Deploy crashes in a reference-count release at 0x41B8B0 called from 0x776A8C, inside the HUD command dispatcher the host intercepts at 0x7764F0 (era_ui detour), or freezes in the frame-job wait 0xA351A0. No player can spawn in MP. Find which HUD command and object the release hits, fix at the root (converter data or the era_ui detour), prove a spawn live. Done 2026-12-04 (LIVE-CRASH1, BC1FIX1's e67bb64): not a refcount release; 0x776A8C is an atoi in the HUD selectWeapon case (0x776A2F) reading a second part BFBC1's one-part command lacks; the short commands are acknowledged and not passed on. Live: spawned, fired and reloaded on Harbour Day1 and Beachhead Day1. Open: BC1-FIX-04.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -16596,12 +17356,12 @@
 "category": "bfbc1",
 "code": "BC1-FIX-02",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [],
 "id": "vr4-bc1-2",
-"lane": "next",
-"note": "Blocker 2 for BFBC1, 8 dumps with one signature: the game thread waits forever in 0xA351A0 for a frame job that never finishes (SP_06/07/08, several MP maps, the menu's quick match). Probably the terrain / ShaderStateCache guard cluster still active: 0xB85900 and 0xB85920 skip a lock and its unlock separately, plus 0x9C28A9. Fix the converter gap the guards hide (guard-retirement manifest, the 25 BFBC1-only guards' two gaps), retire the guards, prove no freeze over 5 minutes on every level.",
+"lane": "done",
+"note": "Blocker 2 for BFBC1, 8 dumps with one signature: the game thread waits forever in 0xA351A0 for a frame job that never finishes (SP_06/07/08, several MP maps, the menu's quick match). Probably the terrain / ShaderStateCache guard cluster still active: 0xB85900 and 0xB85920 skip a lock and its unlock separately, plus 0x9C28A9. Fix the converter gap the guards hide (guard-retirement manifest, the 25 BFBC1-only guards' two gaps), retire the guards, prove no freeze over 5 minutes on every level. Done 2026-12-04 (LIVE-CRASH1, BC1FIX1): a lock-order deadlock in DICE's frame, not the guards: the render dispatch holds the display lock at 0x5CA178 while waiting for the UI update that needs it at 0x94F9CB; render_sync.rs moves the wait before the lock. Live: 5.5 min on SP_06 / 07 / 08 and 5+ min on 4 Gold Rush maps without a hang. The guards 0xB85900 / 0xB85920 / 0x9C28A9 still hit (a converter gap with no link to the freeze): retiring them moves to BC1-FIX-03.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -16624,7 +17384,7 @@
 "depends": [],
 "id": "vr4-bc1-3",
 "lane": "next",
-"note": "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits. AUD-BC1 (2026-12-04): offline renders of the same installed bundles draw terrain and lit objects, so the in-game no-terrain / black symptom is mostly runtime (ShaderStateCache / ShaderParameterBlock guards, HK-R6), except the 23 black meshes (BC1-SHD-02) and the refused patches (RX-BC1-1).",
+"note": "Blocker 3 for BFBC1. RenderDoc: up to 440 draws per frame with an unbound pixel-shader texture; 1.2 M render_tex_slot_guard hits; SP_02 and SP_05 nearly all black; no NaN / inf in the targets checked. Trace the unbound slots to the shader databases / texture references the BFBC1 port writes, fix in the converter, prove with RenderDoc (no unbound slots) and the guard at 0 hits. AUD-BC1 (2026-12-04): offline renders of the same installed bundles draw terrain and lit objects, so the in-game no-terrain / black symptom is mostly runtime (ShaderStateCache / ShaderParameterBlock guards, HK-R6), except the 23 black meshes (BC1-SHD-02) and the refused patches (RX-BC1-1). From LIVE-CRASH1 (2026-12-04): the terrain / ShaderStateCache guards 0xB85900 / 0xB85920 / 0x9C28A9 still hit (624 / 624 / 55,718 on Ignition) after the freeze fix; they hide a converter gap (xenolith rendering work) and are retired here with the black meshes and flat sky.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -16642,14 +17402,14 @@
 "category": "menus",
 "code": "BC1-MENU-01",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [
 "xbm4b"
 ],
 "id": "vr4-bc1-4",
-"lane": "next",
-"note": "Blocker 4 for BFBC1. Multiplayer > Play Now > Unranked Quick Match loads the first campaign mission SP_01 (then hangs); Ranked / Join are not served; only the [dev] autostart reaches the MP maps. Route the BFBC1 MP start to a local host of the chosen Gold Rush map and mode (XBM34-0's start-route findings, XBM4B).",
+"lane": "done",
+"note": "Blocker 4 for BFBC1. Multiplayer > Play Now > Unranked Quick Match loads the first campaign mission SP_01 (then hangs); Ranked / Join are not served; only the [dev] autostart reaches the MP maps. Route the BFBC1 MP start to a local host of the chosen Gold Rush map and mode (XBM34-0's start-route findings, XBM4B). Done 2026-12-04 (LIVE-CRASH1 6bd6bd4): the ranked flag '0' of startQuickMatch matched as a level name ('0' is in Levels/SP_01_GreenAcres); Play Now now hosts a random Gold Rush map locally like the other eras. Live: Multiplayer > Play Now > Unranked loaded MP_Monastery_Day1.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -16742,14 +17502,14 @@
 "category": "bf1943-native",
 "code": "BF43-FIX-01",
 "contention": false,
-"date": "2026-12-03",
+"date": "2026-12-04",
 "decided": false,
 "depends": [
 "gm2"
 ],
 "id": "vr4-bf43-1",
-"lane": "next",
-"note": "Blocker 1 for BF1943 (Vanilla and BF1943+). Wake, Guadalcanal, Iwo Jima and Coral Sea all crash at 0x980480 (inside 0x9803F0, a null read) about 2 s into the load, from autostart, Play Now and Play Air Superiority, with or without RenderDoc, right after ParseGameMod returns engine mode 2 (GM2, b78b3da). Likely a per-mode table with no mode-2 entry. First test: the host's detour_parse_game_mod returns mode 1 for BF1943 levels; if Wake passes 0x980480, fill the mode-2 entries properly (GM2 / GM4's era table) rather than keeping mode 1.",
+"lane": "done",
+"note": "Blocker 1 for BF1943 (Vanilla and BF1943+). Wake, Guadalcanal, Iwo Jima and Coral Sea all crash at 0x980480 (inside 0x9803F0, a null read) about 2 s into the load, from autostart, Play Now and Play Air Superiority, with or without RenderDoc, right after ParseGameMod returns engine mode 2 (GM2, b78b3da). Likely a per-mode table with no mode-2 entry. First test: the host's detour_parse_game_mod returns mode 1 for BF1943 levels; if Wake passes 0x980480, fill the mode-2 entries properly (GM2 / GM4's era table) rather than keeping mode 1. Done 2026-12-04 (LIVE-CRASH1, PLAY1's a720381): not the mode-2 table (mode 1 crashes at the same 0x980480); the BF1943 level descriptions kept the MP_012CQ donor's LoadingMovie, which no BF1943 bundle holds, so the Bink player at 0x9803F0 read through a null stream; era-tags clears it. Live: Wake loads on engine mode 2 to the kit / spawn screen. Next blocker: BF43-FIX-03.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -17223,7 +17983,7 @@
 "bf43-variants"
 ],
 "id": "ww2-deferred",
-"lane": "hold",
+"lane": "later",
 "note": "BF1943+ items (moved from the retired Pacific War side project; OPFOR's install test bed dropped 2026-12-02): free BAR / Type 99 glTF models, Type 38 Arisaka, bazooka rendering (G23), destroyer fire support, US battle chatter, and the remaining kit unlock / call-out polish. None of it belongs in Vanilla. After BF43-SETUP-01' split.",
 "onRoadmap": false,
 "repo": "bfo",

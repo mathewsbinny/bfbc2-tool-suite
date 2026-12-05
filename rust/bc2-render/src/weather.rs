@@ -39,6 +39,13 @@ pub struct Weather {
     /// `Clouds` (empty when the state has none): its `PanoramicCloudLayer`'s ranges, tiling, threshold,
     /// transparency and rotation (round R5d).
     pub clouds: Fields,
+    /// `Clouds`' `VolumetricCloudPlane` (a `DynamicCloudVolumeLayerData`: `AmbientColorDense`, `Ka`, `LevelLow` ...;
+    /// round RX-REND1): its names repeat in `SimpleCloudPlane`, so they are read inside their own complex.
+    pub cloud_volume: Fields,
+    /// `Clouds`' `PanoramicCloudLayer` (a `DynamicPanoramicCloudLayerData`), read inside its own complex (RX-REND1).
+    pub cloud_panoramic: Fields,
+    /// The state partition's own values (`WeatherSystemState`: `Zmin`, `Zmax`, `ViewDistance` ...; RX-REND1).
+    pub values: Fields,
     /// The sky dome as the system's settings and setup name it (round R5d): `SkydomeEnable`, the panoramic cloud
     /// blend mode and the static cloud layer's panoramic texture and its alpha.
     pub dome: Dome,
@@ -56,6 +63,46 @@ pub struct Dome {
     pub panoramic: Option<String>,
     /// `PanoramicAlphaTexture`, when set.
     pub panoramic_alpha: Option<String>,
+    /// `VolumetricCloudsEnable` (`None`: the settings do not say; round RX-REND1).
+    pub volumetric: Option<bool>,
+    /// The static cloud layer's `VolumetricCloudPlane.Alphamap` (`g_volTexture`), when set (RX-REND1).
+    pub volume: Option<String>,
+}
+
+/// The body of the first `<complex name="NAME" ...>` of a partition's XML, to its matching `</complex>` (nested
+/// complexes counted), or `None` (round RX-REND1: a name `fields` would take from an earlier complex of another
+/// kind).
+#[must_use]
+pub fn complex_body<'a>(xml: &'a str, name: &str) -> Option<&'a str> {
+    let open = format!("<complex name=\"{name}\"");
+    let at = xml.find(&open)?;
+    let start = at + xml.get(at..)?.find('>')? + 1;
+    if xml.get(..start)?.ends_with("/>") {
+        return Some("");
+    }
+    let mut depth = 1usize;
+    let mut i = start;
+    while let Some(rest) = xml.get(i..) {
+        let next_open = rest.find("<complex");
+        let next_close = rest.find("</complex>")?;
+        match next_open {
+            Some(o) if o < next_close => {
+                let tag_end = rest.get(o..)?.find('>')? + o;
+                if !rest.get(..=tag_end)?.ends_with("/>") {
+                    depth += 1;
+                }
+                i += tag_end + 1;
+            }
+            _ => {
+                depth -= 1;
+                if depth == 0 {
+                    return xml.get(start..i + next_close);
+                }
+                i += next_close + "</complex>".len();
+            }
+        }
+    }
+    None
 }
 
 /// A field's text (`<field name="X">text<`), the first of that name.
@@ -74,7 +121,14 @@ fn dome(files: &Files, settings_xml: &str, system_xml: &str) -> Dome {
         .and_then(|s| xml_of(files, s))
         .and_then(|x| by_name(&x).get("Clouds").and_then(|c| xml_of(files, c)));
     let tex = |name: &str| clouds.as_deref().and_then(|x| by_name(x).get(name).cloned());
+    // `Alphamap` is named in both cloud planes: the volumetric plane's own complex
+    let volume = clouds
+        .as_deref()
+        .and_then(|x| complex_body(x, "VolumetricCloudPlane"))
+        .and_then(|b| by_name(b).get("Alphamap").cloned());
     Dome {
+        volumetric: text_field(settings_xml, "VolumetricCloudsEnable").map(|t| t == "true"),
+        volume,
         enabled: text_field(settings_xml, "SkydomeEnable").map(|t| t == "true"),
         blend_mode: text_field(settings_xml, "PanoramicCloudBlendMode")
             .unwrap_or_default()
@@ -324,8 +378,9 @@ pub fn of_level(files: &Files, level: &str) -> Result<Weather, RenderError> {
 /// # Errors
 /// A partition is not found (or not read yet), or the state's partitions are missing.
 pub fn read_system(files: &Files, system: &str, settings: &str, state: Option<usize>) -> Result<Weather, RenderError> {
-    let sx = xml_of(files, settings).ok_or_else(|| RenderError::Data(format!("{settings}: not found")))?;
-    let yx = xml_of(files, system).ok_or_else(|| RenderError::Data(format!("{system}: not found")))?;
+    let (sx, yx) = (xml_of(files, settings), xml_of(files, system));
+    let sx = sx.ok_or_else(|| RenderError::Data(format!("{settings}: not found")))?;
+    let yx = yx.ok_or_else(|| RenderError::Data(format!("{system}: not found")))?;
     let active = state.unwrap_or_else(|| {
         fields(&sx)
             .get("ActiveState")
@@ -356,13 +411,22 @@ pub fn read_system(files: &Files, system: &str, settings: &str, state: Option<us
             &xml_of(files, r).ok_or_else(|| RenderError::Data(format!("{r}: not found")))?,
         ))
     };
+    let clouds_xml = by_kind.get("Clouds").and_then(|r| xml_of(files, r)).unwrap_or_default();
+    let inside = |name: &str| complex_body(&clouds_xml, name).map_or_else(Fields::default, fields);
+    // every part read before any error returns, so that bundles read in place fetch them all in one round
+    // (`qa::settle`): an early return left the sky's partition unread after the rounds ran out (round RX-REND1)
+    let (sun, outdoor_light, post_process) = (part("Sun"), part("OutdoorLight"), part("PostProcess"));
+    let (fog, sky, clouds) = (part("Fog"), part("Sky"), part("Clouds"));
     Ok(Weather {
-        sun: part("Sun")?,
-        outdoor_light: part("OutdoorLight")?,
-        post_process: part("PostProcess")?,
-        fog: part("Fog").unwrap_or_default(),
-        sky: part("Sky").unwrap_or_default(),
-        clouds: part("Clouds").unwrap_or_default(),
+        cloud_volume: inside("VolumetricCloudPlane"),
+        cloud_panoramic: inside("PanoramicCloudLayer"),
+        values: fields(&stx),
+        sun: sun?,
+        outdoor_light: outdoor_light?,
+        post_process: post_process?,
+        fog: fog.unwrap_or_default(),
+        sky: sky.unwrap_or_default(),
+        clouds: clouds.unwrap_or_default(),
         dome: dome(files, &sx, &yx),
         state,
     })
@@ -533,7 +597,7 @@ pub fn neutral() -> Weather {
         fog: f(&[("Color", &[0.58, 0.66, 0.74])]),
         sky: Fields::new(),
         clouds: Fields::new(),
-        dome: Dome::default(),
+        ..Weather::default()
     }
 }
 

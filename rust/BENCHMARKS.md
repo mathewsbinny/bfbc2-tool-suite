@@ -7638,3 +7638,41 @@ After: this branch's `bc2tools --root <battlefield-opfor>`, whose work folder is
   (bfo: DICE's file under `engine\Output`), stockmp summary, terrain generate --donor mp_005 (identical), caches --list.
 - **navkit where** (new): `{"root", "game", "work"}` as the tools resolve them; battlefield-opfor reads its work folder
   from it.
+
+## RX-REND1: the sky fed as the engine feeds it, and emitters drawn with the level's programs (2026-12-04, branch `rx-rend1`)
+
+`examples/sky_view.rs` (640 x 360, three views: towards the sun, away, up; `EnvironmentMain` only, `--mesh` with the
+level's skydome mesh) and `examples/emitter_view.rs` (480 x 480, `emittertemplate_smokecloud_01`: 40 particles, the
+same snapshot on every side of an A/B). 8-bit figures are over the drawn pixels.
+
+### Sky (RNDR-SKY-1, -2, -4)
+
+| Level (programs) | Dx9 | Dx10 vs Dx11 | Dx9 vs Dx11 |
+|---|---|---|---|
+| MP_005 (DICE: 20003 / 13737 / 8627) | hazy blue sky, the sun's halo | identical | max 1 step, PSNR >= 106 dB |
+| Wake Island, Iwo Jima, Guadalcanal, Coral Sea (xenolith f0284ec) | solid green: a one-instruction `EnvironmentMain` stub | identical (with and without the skydome mesh) | MAE 72 - 130: the stub |
+
+Before the round's fixes: MP_005 drew black but for the halo (the Sky partition unread), BF1943's translated programs
+bound no texture and drew one haze colour (no `TEXCOORD1` - `3` on the dome).
+
+### Particles: the vertex-shadow factor (RNDR-EMIT-1)
+
+Factor 1 is a sunlit particle (DICE's Dx9 VS also takes 1 when `g_pixelShaderId.y` is 0); factor 0 is what a
+program without the input (DICE's and the translated Dx10 / 11 VTex programs, xenolith's reading) gives.
+
+| Level | HDR light kept at 0 | 8-bit luminance 0 / 1 | MAE / max (8-bit) | drawn pixels changed |
+|---|---|---|---|---|
+| MP_005 (DICE) | 24.3 % | 0.52 | 19.5 / 73 | 94 % |
+| Wake Island (DICE donor = translated) | 23.9 % | 0.52 | 29.0 / 110 | 96 % |
+| Harbour (BFBC1) | 20.8 % | 0.48 | 17.8 / 86 | 98 % |
+| Greenacres (BFBC1) | 16.6 % | 0.44 | 19.4 / 93 | 98 % |
+
+The change covers the whole plume; the dense lower column loses the sun's warm key light and turns ambient grey.
+
+- **Donor vs translated** (DICE's Dx9 VTex program against the translated Dx11 ShaderFragment one, each at its depth):
+  at most 1 step, 7 - 19 pixels, PSNR 94 - 98 dB, at both factors, on Wake Island, Harbour and Greenacres.
+- **Translated VTex (Dx10 / 11) vs factor 0**: identical on every level (it reads no factor).
+- **Depth**: the translated programs unproject a device depth; with the PC's linear `DepthBuffer` every one draws
+  nothing (HDR sum 0), with a device depth of 0 (far) they draw as above. DICE's draw nothing the other way round.
+- **Translated Dx9** (Wake Island, Harbour, Greenacres; both layouts): nothing drawn; the pixel shaders read
+  `invScreenSize` (c3), which the PC engine never names; Wake Island's vertex program places no pixel at all.
