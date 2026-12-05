@@ -2213,12 +2213,12 @@
 "depends": [],
 "id": "bf43-fix-07",
 "lane": "next",
-"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): BF1943's HUD loads igm_mp_cq.swf itself, so deploy1943's igm_mp swap is never used; BFBC2's igm_mp cannot replace it (selectKit / doSpawn vs IGM_STATE_*). Option A (~3.5 h): the Pacific set gets the BFBC2 / Vietnam HUD pair, as the retired Pacific War had. Option C (~10 h): extend BF1943's own deploy screen to 4 kits. Awaiting the user's choice.",
+"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): BF1943's HUD loads igm_mp_cq.swf itself, so deploy1943's igm_mp swap is never used; BFBC2's igm_mp cannot replace it (selectKit / doSpawn vs IGM_STATE_*). Option A (~3.5 h): the Pacific set gets the BFBC2 / Vietnam HUD pair, as the retired Pacific War had. Option C (~10 h): extend BF1943's own deploy screen to 4 kits. Awaiting the user's choice. User 2026-12-05: reuse BFBC2's deploy screen for the BF1943+ Pacific set (option A) but recoloured to BF1943's colour scheme (palette taken from BF1943's own HUD / menu movies), so it reads as BF1943.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 2,
-"h": 3.0,
+"h": 6.0,
 "t": 3
 },
 "tags": [
@@ -3581,7 +3581,7 @@
 "depends": [],
 "id": "bot-07",
 "lane": "next",
-"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-07-re/plan.md): ChangeVehicle (input 16) is a plain input bit decided on the server: 0x659710 -> player input update 0x578920 -> 0x578740 -> on foot 0x5727A0 (entry query 0x6C6930 every 0.2 s: +-5 m, within 90 deg of facing, EntryRadius at entry +0xA0, clear ray 0x69F7D0), seat check 0x68E7C0 / vt+0x104 0x6A75D0, seat 0x5725E0(player, vehicle, seat); in a seat exit 0x56D480(player, force), next seat 0x564870, switch 0x564960. Cause: our virtual bots are non-AI, connectionless players whose soldier vt+0x10C is true, so ServerPlayer::update 0x578960 skips 0x578920 and nothing reads the bit (the same gap blocks M-COM arm / defuse and pickups). Fix F1: after pushing a bot's input call 0x578920(player, dt), then vt+0x110 with the bot's entry index +0xC68 (host passes 0 today); F2: direct enter / switch / exit on the server thread as seat choice and fallback (reach EntryRadius + 1 m). Seat lists at vehicle +0x90 (occupant +0xE8); player vehicle / seat +0xC5C / +0xC58; host in_vehicle misses passenger seats. Driving needs no vehicle write (pre-physics 0x6B24E0 applies occupants' input); drop vt+0x110 on vehicles. Side bug: DICE-AI path in opfor_nemesis.rs passes wrong axis indices to input slot 3. Coordinator decisions: board by DICE's rules first with the direct call as fallback; honour DICE's per-seat AI-forbidden flag; split: this task = seat path + land vehicles + stationary guns, BOT-15 = air and sea control. Open for the user: let a human take a driver / pilot seat from a bot (engine never allows it for non-AI bots)?",
+"note": "BOT-MOVE1: pulsing EntryInputAction 16 (ChangeVehicle) at the seat, 2 of every 15 server frames, gives 0 mounts on every map; nemesis now times the mount out to foot-only plans (seat_refuse_ticks). The human enter path may use another action or a server-side entry call. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-07-re/plan.md): ChangeVehicle (input 16) is a plain input bit decided on the server: 0x659710 -> player input update 0x578920 -> 0x578740 -> on foot 0x5727A0 (entry query 0x6C6930 every 0.2 s: +-5 m, within 90 deg of facing, EntryRadius at entry +0xA0, clear ray 0x69F7D0), seat check 0x68E7C0 / vt+0x104 0x6A75D0, seat 0x5725E0(player, vehicle, seat); in a seat exit 0x56D480(player, force), next seat 0x564870, switch 0x564960. Cause: our virtual bots are non-AI, connectionless players whose soldier vt+0x10C is true, so ServerPlayer::update 0x578960 skips 0x578920 and nothing reads the bit (the same gap blocks M-COM arm / defuse and pickups). Fix F1: after pushing a bot's input call 0x578920(player, dt), then vt+0x110 with the bot's entry index +0xC68 (host passes 0 today); F2: direct enter / switch / exit on the server thread as seat choice and fallback (reach EntryRadius + 1 m). Seat lists at vehicle +0x90 (occupant +0xE8); player vehicle / seat +0xC5C / +0xC58; host in_vehicle misses passenger seats. Driving needs no vehicle write (pre-physics 0x6B24E0 applies occupants' input); drop vt+0x110 on vehicles. Side bug: DICE-AI path in opfor_nemesis.rs passes wrong axis indices to input slot 3. Coordinator decisions: board by DICE's rules first with the direct call as fallback; honour DICE's per-seat AI-forbidden flag; split: this task = seat path + land vehicles + stationary guns, BOT-15 = air and sea control. Open for the user: let a human take a driver / pilot seat from a bot (engine never allows it for non-AI bots)? User ruling 2026-12-05: a human may take ANY seat a bot occupies (driver, pilot, gunner, passenger); the bot moves to a free seat or exits; on by default with an opfor.ini switch.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -8378,7 +8378,7 @@
 "depends": [],
 "id": "host-07",
 "lane": "next",
-"note": "Reference clones (2026-12-04, shallow, read-only) in C:/Programming/Projects: DS4Windows (ds4windowsapp, 43c4aed, GPL-3.0: facts only, no code copied into MIT bfo) and DsHidMini (nefarius, 166eba5, BSD-3-Clause: code may be borrowed with its notice in CREDITS). The baseline's minimal QoL includes DualShock / DualSense support; HOST-03 fixes Sony detection in bfo's HID bridge. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. For v1 this task covers DS3 through DsHidMini (detect it, map it, say in Setup / the launcher that DS3 needs DsHidMini); wider controller support beyond the four is medium term. HOST-02 notes (2026-12-05, results.json): DS3 needs a driver; DsHidMini's modes change the report layout; Bluetooth sends only simple reports until a feature report is read. Research 2026-12-05 (_rounds/host-07-re/plan.md): DS4 and DualSense already read over USB and Bluetooth; PS / touchpad / Mute / Edge buttons unmapped; Bluetooth output needs CRC32 (seed 0xA2). DS3 via DsHidMini: XInput mode works (Xbox art); SDF / GPJ 39-byte reports misparsed (phantom buttons, a live bug); CGP / SXS rejected; DS4Windows-compatible mode (7331:0001, vendor usage page) never registered. Wrapper dedupe: XInputGetCapabilitiesEx VID/PID per slot, Steam 28DE:11FF traced via SteamVirtualGamepadInfo, ViGEm twins by device-tree position; rule: one device list, a physical Sony pad with a virtual twin only picks art, last pad pressed owns input and art. Also fixes the Xbox/PS3 art flicker with DS4Windows without HidHide and two Sony pads sharing one state. Gaps G1-G10 ~21 h for v1 (DS3 modes 2, DS4W mode 1, family through wrappers 4, flicker 0.5, active pad 3, PS / touchpad 0.5, Sony rumble + lightbar 5 with HOST-04, reconnect dialog 4, XInput rescan 0.5, DS3-needs-DsHidMini text 0.5); third-party / Switch Pro (G11, ~6 h) medium term. Coordinator decisions: with a wrapper running, use the wrapper's virtual pad for input (physical pad only for art); the reconnect dialog uses the era's own HUD / game event where one exists, else a host overlay.",
+"note": "Reference clones (2026-12-04, shallow, read-only) in C:/Programming/Projects: DS4Windows (ds4windowsapp, 43c4aed, GPL-3.0: facts only, no code copied into MIT bfo) and DsHidMini (nefarius, 166eba5, BSD-3-Clause: code may be borrowed with its notice in CREDITS). The baseline's minimal QoL includes DualShock / DualSense support; HOST-03 fixes Sony detection in bfo's HID bridge. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. For v1 this task covers DS3 through DsHidMini (detect it, map it, say in Setup / the launcher that DS3 needs DsHidMini); wider controller support beyond the four is medium term. HOST-02 notes (2026-12-05, results.json): DS3 needs a driver; DsHidMini's modes change the report layout; Bluetooth sends only simple reports until a feature report is read. Research 2026-12-05 (_rounds/host-07-re/plan.md): DS4 and DualSense already read over USB and Bluetooth; PS / touchpad / Mute / Edge buttons unmapped; Bluetooth output needs CRC32 (seed 0xA2). DS3 via DsHidMini: XInput mode works (Xbox art); SDF / GPJ 39-byte reports misparsed (phantom buttons, a live bug); CGP / SXS rejected; DS4Windows-compatible mode (7331:0001, vendor usage page) never registered. Wrapper dedupe: XInputGetCapabilitiesEx VID/PID per slot, Steam 28DE:11FF traced via SteamVirtualGamepadInfo, ViGEm twins by device-tree position; rule: one device list, a physical Sony pad with a virtual twin only picks art, last pad pressed owns input and art. Also fixes the Xbox/PS3 art flicker with DS4Windows without HidHide and two Sony pads sharing one state. Gaps G1-G10 ~21 h for v1 (DS3 modes 2, DS4W mode 1, family through wrappers 4, flicker 0.5, active pad 3, PS / touchpad 0.5, Sony rumble + lightbar 5 with HOST-04, reconnect dialog 4, XInput rescan 0.5, DS3-needs-DsHidMini text 0.5); third-party / Switch Pro (G11, ~6 h) medium term. Coordinator decisions: with a wrapper running, use the wrapper's virtual pad for input (physical pad only for art); the reconnect dialog uses the era's own HUD / game event where one exists, else a host overlay. User answers 2026-12-05: the user owns an Xbox controller only, so Sony pad live proof runs through a ViGEmBus DS4 feeder (user approved installing ViGEmBus 1.22.0, signed by Nefarius Software Solutions, on the dev PC; bfo itself never installs it) plus synthetic report tests; DualSense / DS3 stay unit-tested until hardware is available. Touchpad click = Back / Select (user: no preference; coordinator default). Lightbar shows the team colour. PS / Xbox home button: HOST-10.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8440,6 +8440,31 @@
 "live"
 ],
 "title": "Rerun HOST-02's 8 virtual-pad live plans (Vietnam, BFBC1, BF1943, Onslaught and the console menus) once the firewall prompt is answered",
+"version": ""
+},
+{
+"category": "eras",
+"code": "HOST-10",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "host-10",
+"lane": "next",
+"note": "User 2026-12-05: the PS button and the Xbox home button open a return-to-main-menu; already in the main menu, they quit to desktop. Coordinator: both behind a one-press confirm (A / Cross to confirm, B / Circle to cancel) so a stray press never drops a match or closes the game.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"input",
+"v1-controls",
+"baseline"
+],
+"title": "Pad home button (Xbox Guide / PS): in a match opens 'return to main menu', in the main menu offers quit to desktop, both with a confirm",
 "version": ""
 },
 {
