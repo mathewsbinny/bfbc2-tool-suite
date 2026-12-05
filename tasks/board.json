@@ -2165,7 +2165,7 @@
 "depends": [],
 "id": "bf43-fix-05",
 "lane": "next",
-"note": "User 2026-12-04: Vanilla must install BF1943's original gadgets and weapons; only BF1943+ may use stand-ins. bf1943_vanilla.kits (BF43-FIX-03) substitutes expack -> NAM_Gadget_TNT_WW2, wrench / wrench_jap -> NAM_Gadget_Wrench_WW2, k98 -> Type38_Scoped, and takes Thompson, Garand, grenades, rifle grenades, Type 100, Type 5, pistols and Shin-gunto from the old WW2 rebuild, whose weapons followed BFBC2 conventions (ww2 weapon balance ruling, now BF1943+ only), so Vanilla may also carry BFBC2 balance.",
+"note": "User 2026-12-04: Vanilla must install BF1943's original gadgets and weapons; only BF1943+ may use stand-ins. bf1943_vanilla.kits (BF43-FIX-03) substitutes expack -> NAM_Gadget_TNT_WW2, wrench / wrench_jap -> NAM_Gadget_Wrench_WW2, k98 -> Type38_Scoped, and takes Thompson, Garand, grenades, rifle grenades, Type 100, Type 5, pistols and Shin-gunto from the old WW2 rebuild, whose weapons followed BFBC2 conventions (ww2 weapon balance ruling, now BF1943+ only), so Vanilla may also carry BFBC2 balance. BF43-SETUP-01 (2026-12-05): BF1943's own expack (incl. expack_jap), k98, wrench and wrench_jap are all in xenolith's port of levels-common (the player's own XBLA file); the installed levels only carry the rebuild's BFBC2-aligned k98 / wrenches and no expack. Fix: a BF1943-to-BFBC2 schema alignment in xenolith keeping BF1943's values, plus their shaders.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2509,6 +2509,106 @@
 "version": ""
 },
 {
+"category": "pacific",
+"code": "BF43-PORT-09",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-port-09",
+"lane": "next",
+"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 7.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "BF1943 fresh install, producers P1: small shared pieces (menu and loading music, game tips, stings, terrain, UI)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-PORT-10",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-port-10",
+"lane": "next",
+"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "BF1943 fresh install, producers P2: voice-over (1,912 entries)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-PORT-11",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-port-11",
+"lane": "next",
+"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "BF1943 fresh install, producers P3: pictures (254, loading pictures), needs the meshview renderer",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-PORT-12",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-port-12",
+"lane": "next",
+"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. About 9,000 entries.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 50.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "BF1943 fresh install, producers P4: the level build (weapons, vehicles, objects, fx, sounds, soldiers, weather, shaders), several rounds; moves the suite's bc2-convert code into xenolith",
+"version": ""
+},
+{
 "category": "bf1943-native",
 "code": "BF43-REVIEW",
 "contention": false,
@@ -2575,6 +2675,56 @@
 "release"
 ],
 "title": "BF1943: keep the Pacific War kit set assemblable and installable by Setup (bf1943_pacific.kits beside Vanilla's)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-SETUP-04",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-setup-04",
+"lane": "next",
+"note": "BF43-SETUP-01: the installed BF1943 and its recipes are BF1943+ content (Vietnam sea mist and the Isla Inocentes shoreline on Wake, BFBC2-aligned weapons). Vanilla must be 100% faithful, so it needs its own recipe set.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 16.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"release",
+"fidelity"
+],
+"title": "BF1943 Vanilla's own recipe set and producers: Vanilla built from BF1943's own content (no Vietnam sea mist or Isla Inocentes shoreline, BF1943's own weapons and balance)",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-SETUP-05",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-setup-05",
+"lane": "next",
+"note": "BF43-SETUP-01 + BF43-SETUP-03: the recipe assembler and the kit-set choice exist; Setup must tie them to the install-time variant choice.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release"
+],
+"title": "Setup's BF1943 Vanilla / BF1943+ choice selects the recipe set and kit set; repair re-assembles",
 "version": ""
 },
 {
@@ -2677,7 +2827,7 @@
 "depends": [],
 "id": "bf43-variants",
 "lane": "next",
-"note": "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content. PORT-FRESH1 (2026-12-04, bfo 1bad269): the BF1943 reimport is proven on a copy of live (210 of 215 files byte-identical; only the 4 level-00 files change and were deployed), but a FRESH BF1943 install fails at bf1943-level-shaders ('no Dx9 database' in the raw .ww2base): every file only the WW2 rebuild makes is listed in _rounds/port-fresh1/results.json under XM7-W1..W10 and must be ported to Rust here. BF43-FIX-03 (2026-12-04): Vanilla's kits use substitutes for BF1943's own expack, wrench and k98 for now; BF1943+ needs its own kit file beside bf1943_vanilla.kits and a 4th card in the deploy movie. User 2026-12-04: the retired Pacific War's 4 kits stay assemblable and installable by Setup (BF43-SETUP-03); proposed as BF1943+'s starting kit set, pending the user. User 2026-12-04: Vanilla's stand-in weapons (expack -> NAM TNT, wrench -> NAM wrench, k98 -> Type38_Scoped) are a bug, not a Vanilla feature: Vanilla installs BF1943's original gadgets and weapons only; stand-ins / donor weapons belong to BF1943+ alone (BF43-FIX-05).",
+"note": "Baseline 2026-12-04: Pacific War is retired; BF1943 is a faithful replication with offline MP, in two variants chosen at install. Vanilla: 100% faithful, minimal QoL only. BF1943+: adds BFBC2 and Vietnam donor weapons and gadgets, extra kit variants, soldier model variants and bfo's extra guns. Today's bfo BF1943 module is a copy of OPFOR's Pacific War install (4-class kits, custom guns, BFBC2-convention balance) and its Python rebuild is the only builder of the custom content. PORT-FRESH1 (2026-12-04, bfo 1bad269): the BF1943 reimport is proven on a copy of live (210 of 215 files byte-identical; only the 4 level-00 files change and were deployed), but a FRESH BF1943 install fails at bf1943-level-shaders ('no Dx9 database' in the raw .ww2base): every file only the WW2 rebuild makes is listed in _rounds/port-fresh1/results.json under XM7-W1..W10 and must be ported to Rust here. BF43-FIX-03 (2026-12-04): Vanilla's kits use substitutes for BF1943's own expack, wrench and k98 for now; BF1943+ needs its own kit file beside bf1943_vanilla.kits and a 4th card in the deploy movie. User 2026-12-04: the retired Pacific War's 4 kits stay assemblable and installable by Setup (BF43-SETUP-03); proposed as BF1943+'s starting kit set, pending the user. User 2026-12-04: Vanilla's stand-in weapons (expack -> NAM TNT, wrench -> NAM wrench, k98 -> Type38_Scoped) are a bug, not a Vanilla feature: Vanilla installs BF1943's original gadgets and weapons only; stand-ins / donor weapons belong to BF1943+ alone (BF43-FIX-05). Done in part 2026-12-05 (bfo bf43-setup-01 7c7cd6f): the 24 bundles only the old WW2 rebuild made are now recipes (assets/bf1943/recipes: per entry source, SHA-1, type, size; no EA bytes) assembled by `opfor-cli bf1943-assemble`; with entries from live, a scratch fresh install is whole-file identical to live (all 24 bundles). 17,955 of 38,736 entries already come byte-identically from the player's own files; 10,429 (1.2 GB unique) still need producer ports (BF43-PORT-09..12); a fresh install now stops early with the per-producer list. FINDING: the rebuild (bfo's installed BF1943) is BF1943+ content, not Vanilla (Wake carries Vietnam sea mist and the Isla Inocentes shoreline; weapons aligned to BFBC2 donors), so Vanilla needs its own recipe set (BF43-SETUP-04); the Setup choice is BF43-SETUP-05. OPFOR's src/tools/ww2 is ~30,900 Python lines over ~45 steps and can no longer run (bc2-py deleted).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
