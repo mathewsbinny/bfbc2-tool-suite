@@ -8353,6 +8353,30 @@
 },
 {
 "category": "menus",
+"code": "MENU-09",
+"contention": false,
+"date": "2026-12-04",
+"decided": true,
+"depends": [],
+"id": "menu-09",
+"lane": "next",
+"note": "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"baseline",
+"release"
+],
+"title": "Every level reachable from each era's own menus and server browser, proven live with RenderDoc captures",
+"version": ""
+},
+{
+"category": "menus",
 "code": "MENU-DROPDOWN",
 "contention": false,
 "date": "2026-10-15",

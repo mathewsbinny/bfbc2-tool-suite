@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09"]
 
 [[priority]]
 rank = 3
@@ -5770,6 +5770,25 @@ scope = "Port the two key-name hooks (pad names while a pad is active), switch t
 source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the project baseline (the user, 2026-12-04): minimal QoL includes DualShock / DualSense support, key-caps and gamepad prompts", choice = "DualShock / DualSense support, key-caps and gamepad prompts are part of the minimal QoL in every faithful mode" },
+]
+
+[[task]]
+id = "menu-09"
+code = "MENU-09"
+title = "Every level reachable from each era's own menus and server browser, proven live with RenderDoc captures"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["baseline", "release"]
+raised = "2026-12-04"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too."
+scope = "1) Static pre-pass (no game): per era, list the installed levels x modes and compare with what each menu path offers (campaign / mission select, quick match / Play Now, the server browser's level and mode lists, host / create-game screens) and with the package.mft / bundleManifest registrations; gaps = missing from a menu, listed but not installed, listed but not registered. 2) Live, per era: open every menu path and the server browser, page through every level / mode entry, and launch each level once to the deploy / spawn screen; a RenderDoc capture (or screenshot where RenderDoc cannot attach) of each list page and each loaded level as evidence, the opfor-vfs log checked for missing files. 3) Fix gaps at the source (menu data, the host's list feed, registrations) or register a task per gap with its owner (e.g. BF43-FIX-03 spawn, BC1-FIX-04 kit selection). Output: a reachability matrix (era x level x mode x menu path: listed / loads / spawns) in results.json and docs. Uses the unattended-playtest driver (virtual pad / SendInput). Live slot. Est 10 h."
+source = "the user, in conversation (2026-12-04): a RenderDoc round ensuring all levels are accessible from each era's menu and server browser"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04): a RenderDoc round ensuring all levels are accessible from each era's menu and server browser", choice = "run a RenderDoc round proving every level is accessible from each era's menu and server browser" },
 ]
 
 [[task]]
