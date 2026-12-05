@@ -10315,6 +10315,31 @@
 "version": ""
 },
 {
+"category": "eras",
+"code": "NET-01",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "net-01",
+"lane": "next",
+"note": "User ruling 2026-12-05: the OPFOR Hub (OPFOR.exe, opfor-launcher) may access the internet; OPFOREngine.exe (the game, opfor-host) must not. Every new OPFOREngine.exe path shows the Windows Firewall 'allow public and private networks' prompt and steals focus (hung BC1-FIX-06's SP_08 session), although net_guard rewrites bind(INADDR_ANY / ::) to loopback and limits connect / sendto / DNS to loopback. The prompt fires on a non-loopback listen / bind, so something escapes: a bind to a specific interface address (only 0.0.0.0 / :: are rewritten), a socket made by another loaded module not routed by pe_loader, a call before the guard initialises, or an unguarded API (e.g. WSAIoctl / AcceptEx / WSASocket paths). No firewall rules: the fix is in the guard.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"baseline",
+"offline",
+"host"
+],
+"title": "OPFOREngine never triggers the Windows Firewall prompt: find the socket that gets past the offline network guard and close the gap at the guard",
+"version": ""
+},
+{
 "category": "host",
 "code": "NET-WIRESHARK",
 "contention": false,
