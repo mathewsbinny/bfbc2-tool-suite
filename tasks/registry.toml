@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-4", "rx-bc1-5", "rx-bc1-6", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-bc1-7", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-1", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "ww2-learn1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "cui3", "renderdoc", "bf43-tutorial", "ons-repo-01", "menu-05", "shd-01", "bf43-shd-06", "ons-port-03", "ons-bot-01", "menu-06", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "host-04", "bf43-host-02", "host-05", "menu-08", "bf43-port-08", "host-06", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-06", "bc1-shd-07", "setup-05"]
 
 [[priority]]
 rank = 3
@@ -118,7 +118,7 @@ title = "battlefield-opfor complete: Setup and fresh install, and the Rust / xen
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09"]
+tasks = ["xm4", "xm6", "xm7", "setup-p0", "setup-g2", "setup-g3", "setup-g1", "setup-suite-cli", "setup-ui1", "setup-v1", "xm5", "sc1-sm3", "xm1", "xm2", "xm1-fmt", "sc1", "xm3-bfo", "da0-apply", "dp1-rest", "xm3", "xm3b", "xm3c", "xm3d", "xm8", "xm9-xm11", "xm7-w1", "xm7-w2", "xm7-w3", "xm7-w4", "xm7-w5", "xm7-w6", "xm7-w7", "xm7-w8", "xm7-w9", "xm7-w10", "setup-sh1", "setup-ons1", "ons-sign1", "ons-sh1", "nk-prep-r", "nav-setup1", "bot-setup1", "ww2b3", "ww2b4", "ww2b5", "ww2b6", "setup-reh", "setup-dry1", "sc1b-3", "sc1b-4", "or13", "hk0-table", "dp1", "da0", "navregress-help", "px2", "px3", "px4", "px5", "px6", "px7", "bfo-data7", "bfo-tidy1", "repo-04", "setup-03", "repo-05", "setup-04", "repo-06", "repo-07", "bc1-port-03", "tool-11", "repo-09", "tool-12"]
 
 [[priority]]
 rank = 4
@@ -1460,6 +1460,38 @@ body = "Verified already implemented in xenolith/engines/frostbite/src/bfbc1/dbx
 source = "chat, 2026-12-01"
 
 [[task]]
+id = "bc1-shd-06"
+code = "BC1-SHD-06"
+title = "BFBC1 Dx9: the last 58 MatMask donors (41-42 lanes): prove how BFBC2Game.exe fills pixel-shader constants, then recompute lanes in the pixel shader"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["bfbc1", "render-audit", "dx9"]
+raised = "2026-12-04"
+score = { d = 4, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "RX-BC1-7 cut MatMask donors 200 -> 58; the rest exceed Dx9's interpolators at 41 (23) or 42 (35) lanes. Recomputing lanes in the pixel shader needs worldTrans1..3 / outdoorLightShadowTransform0 there, which no DICE PC pixel shader names (0 of ~4000), so whether the engine fills them for a pixel shader is unproven; DICE's PS binding lists reuse VS binding ids (id22 in both), so a PS binding for id33 is plausible."
+scope = "1) RE in BFBC2Game.exe (private decomp) how shader constants are bound per stage: whether a PS binding id gets the same engine value as the VS one. 2) If proven: xenolith adds PS-side recompute of tangent / shadow lanes from those constants. 3) Else: another lane-reduction scheme or a recorded refusal per shader with evidence. Proof: shdb shows 0 MatMask donors on Dx9 across the 15 levels, bc1view comparison vs Dx11. Est 8 h."
+source = "round RX-BC1-7 (2026-12-04), _rounds/rx-bc1-7/results.json, decision (a)"
+
+[[task]]
+id = "bc1-shd-07"
+code = "BC1-SHD-07"
+title = "BFBC1 Lotus_01 (SP_02): an instancing adapter so a non-instanced layout gets a program from DICE's instanced-only template"
+lane = "next"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["bfbc1", "render-audit"]
+raised = "2026-12-04"
+score = { d = 3, t = 2, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "RX-BC1-7: Lotus_01 is still a donor on every API: its PC data has only non-instanced Standard parts (layout 931d0e3f), DICE's PC template entry has only instanced programs (key byte 4 = 1 or 2), and the planner wants 0 for a non-instanced layout, so no program is made."
+scope = "Planner + translator: an adapter that builds a non-instanced program from the instanced template (instance transform from the per-object constants), general for any such mesh. Proof: Lotus_01 translated on Dx9 / 10 / 11, no donor; bc1view on SP_02. Est 4 h."
+source = "round RX-BC1-7 (2026-12-04), decision (b)"
+
+[[task]]
 id = "bf1943-retire"
 code = "BF1943-RETIRE"
 title = "The two BF1943 repositories bundled and archived; battlefield-decomp-work set up"
@@ -2035,15 +2067,17 @@ source = "_rounds/bfo-data1/results.json inventory"
 
 [[task]]
 id = "bfo-data7"
-code = "BFO-DATA7"
+code = "REPO-01"
 title = "Point the OPFOR-only game-tier tests at battlefield-opfor or a retail install so they run again"
-lane = "later"
+lane = "done"
 repos = ["suite"]
 category = "tooling"
 tags = ["repos"]
 raised = "2026-12-04"
+done = "2026-12-04"
 depends = ["bfo-data1"]
-body = "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json. Also (the user, 2026-12-04): the 8 env-gated opt-in tests become ordinary game-tier tests that discover their data (asset_preview_screenshots, g3 card_art / real_package_levels, g4 real_counts, g2 prepare on a stand-in root, game_view_package, project_versions canaries via small canary projects in tests/data, aptview real_bfbc1_xbox_movie skipping with a message when the console files are absent); and nav_parity::navigation_as_the_studio_showed_it is re-recorded on bfo after confirming ons_mp_002's 95 soldier spawns against DICE's Xbox data (the old 271 likely came from Napisal's PC level, as INSP-ONS1 found for ons_mp_004)."
+renamed_from = ["BFO-DATA7"]
+body = "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json. Also (the user, 2026-12-04): the 8 env-gated opt-in tests become ordinary game-tier tests that discover their data (asset_preview_screenshots, g3 card_art / real_package_levels, g4 real_counts, g2 prepare on a stand-in root, game_view_package, project_versions canaries via small canary projects in tests/data, aptview real_bfbc1_xbox_movie skipping with a message when the console files are absent); and nav_parity::navigation_as_the_studio_showed_it is re-recorded on bfo after confirming ons_mp_002's 95 soldier spawns against DICE's Xbox data (the old 271 likely came from Napisal's PC level, as INSP-ONS1 found for ons_mp_004). Done 2026-12-04 (suite bfo-data7): game-tier tests point at bfo; levelwrite 32 / 34 (2 ignored under ONS-PORT-01), editor 29 / 33 (ex1 + auto_layout_panel ignored under TOOL-11, dbxedit_parity under TOOL-12); nav_parity re-recorded on DICE's data only (NavKit half dropped); g3 card_art fixed (bundles picked by name, cache format 4). Found: bfo's Onslaught module labels the levels Conquest / Rush where DICE's Xbox descriptions say gamemodes/onslaught (ONS-PORT-01 / ONS-PORT-05)."
 source = "_rounds/test-prune1/results.json (round TEST-PRUNE1, 2026-12-04)"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's answer to the coordinator, 2026-12-04", choice = "env-gated opt-in tests become ordinary game-tier tests; nav_parity is re-recorded (not removed)" },
@@ -6253,6 +6287,25 @@ scope = "Find which: levelcheck's view of the ai folder versus what opfor-vfs se
 source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
 
 [[task]]
+id = "nav-07"
+code = "NAV-07"
+title = "Onslaught without the DLC: path data for DICE's stock enemies from causeway (in the form their AI reads)"
+lane = "later"
+repos = ["causeway", "bfo"]
+category = "navai"
+tags = ["onslaught", "baseline"]
+raised = "2026-12-04"
+score = { d = 4, t = 3, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "ONS-PORT-04: without the Xbox DLC the four Onslaught levels have no .hpd, so the stock enemies cannot navigate; the user chose to wait for causeway rather than bake with the retiring NavKit. NAV-02's rule stays: with the DLC, the stock enemies read DICE's own .hpd."
+scope = "After causeway is done: give the stock Onslaught enemies path data from causeway when no DLC .hpd exists (emit what their AI reads, or bridge it in the host); proof: a no-DLC round on each level with the enemies moving and attacking like the DLC version. Unblocks ONS-PORT-06. Est 12 h."
+source = "ONS-PORT-04 + the user's answer (2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "without the DLC, the enemies' path data waits for causeway (no NavKit bake)" },
+]
+
+[[task]]
 id = "nav-feat"
 code = "NAV-FEAT"
 title = "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways"
@@ -7064,23 +7117,24 @@ source = "OPFOR git 679024b, 8a66088; DEVELOPMENT_NOTES section 4"
 [[task]]
 id = "ons-faithful"
 code = "ONS-PORT-01"
-title = "A faithful Xbox Onslaught port without the community mod's work"
+title = "Onslaught for the end user from the player's own files: generated recipes on the PC MP levels, plus the Xbox-only parts ported when the DLC file is present"
 lane = "next"
 repos = ["xenolith", "bfo"]
 category = "onslaught"
 tags = ["shaders", "release", "formats", "onslaught"]
 raised = "2026-11-19"
 renamed_from = ["ONS-FAITHFUL"]
-score = { d = 5, t = 5, h = 90.0 }
-est_h = 11.2
-body = "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught. Ruling 2026-12-04 (later the same day): two viable methods, chosen by evidence (ONS-PORT-04): (A) recipe: copy the matching level from the player's BFBC2 PC install and rearrange it with a fixed, shipped recipe (JSON: objects moved, added, removed, retuned) into the Onslaught level; (B) a genuine full port of DICE's Xbox level. Either way the end user needs no community files: everything is generated from the Xbox data plus their PC install. The user, same day: a recipe could make Onslaught available even without the DLC file (no assets shipped, only rearranging the player's own BFBC2 assets); with the DLC file, the Xbox-only parts are added. ONS-PORT-04 measures how far recipe-only reaches."
-scope = "Build Onslaught for the end user only from the Xbox Onslaught file and the player's BFBC2 PC install, by the method ONS-PORT-04 picks per level (recipe, full port, or a recipe with Xbox-only parts ported). Ships no EA content: a recipe holds only names, transforms and values, never asset bytes. Proof: a fresh install (PORT-FRESH1's harness) with no Napisal files anywhere builds all four levels, each boots live and plays a round to the end; diff against the Xbox level shows nothing missing that the chosen method promised."
+score = { d = 4, t = 5, h = 30.0 }
+est_h = 30.0
+body = "Baseline 2026-12-04: the faithful port from DICE's Xbox data is the only Onslaught path; Napisal's work is retired (whether his install and backups can now go is a question to the user, TASKS-TIDY1). The night lamps of ONS_MP_002 are converted, not dropped. 2026-12-01/02 (xenolith dac7fee + bfo dbad782): ONS-SIGN1 road-sign decl and ONS-PORT-01 / OPFOR-CONTENT port rules landed, and Setup.exe now includes the Onslaught Co-op Xbox DLC folder picker, toggle, and UninstallScope::Onslaught. Ruling 2026-12-04 (later the same day): two viable methods, chosen by evidence (ONS-PORT-04): (A) recipe: copy the matching level from the player's BFBC2 PC install and rearrange it with a fixed, shipped recipe (JSON: objects moved, added, removed, retuned) into the Onslaught level; (B) a genuine full port of DICE's Xbox level. Either way the end user needs no community files: everything is generated from the Xbox data plus their PC install. The user, same day: a recipe could make Onslaught available even without the DLC file (no assets shipped, only rearranging the player's own BFBC2 assets); with the DLC file, the Xbox-only parts are added. ONS-PORT-04 measures how far recipe-only reaches. ONS-PORT-04 result + user answers (2026-12-04): method (A) is the base for all four levels; ONS_MP_002 also ports its Xbox-only parts (Mark V, night mood) when the DLC is present. Recipes ship in bfo; build 795745 only."
+scope = "1) A recipe generator in xenolith / bfo's port: diff DICE's Xbox level and common-data partitions against the PC build-795745 ones, reading full-precision floats from the binary DBX; emit per-level recipes (names, GUIDs, transforms, values; no asset bytes) covering the level partition AND the 68 Onslaught common-data partitions (game mode, teams, soldiers, vehicle variants, minimap overlay); recipes committed to bfo, re-derivable by a command. 2) Setup applies them to the player's PC levels after a build-795745 hash check (else: patch the game first). 3) With the DLC file: also port the Xbox-only parts (.hpd, 4 stingers, ONS_MP_002 Mark V + night ambience + envmap, ONS_MP_005 lightcone prop, ONS_MP_008 tunnel_01_short) through xenolith; also the HUD timer graft and loading images (not yet measured). 4) Without the DLC: Setup says Onslaught needs the Xbox DLC file until NAV-07 gives the enemies path data; ONS-PORT-06 then ships the labelled no-DLC edition. Proof: a fresh install with no Napisal files and the DLC file builds all four levels, each boots live and plays a round to the end; the applied recipe reproduces DICE's partitions exactly. Est 30 h."
 source = "TR0; ROADMAP On hold; memory onslaught-without-napisal-goal; OPFOR git 3f6ecbc; STOCK_MP_AI_PLAN 11"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')", choice = "the faithful Onslaught port from Xbox data is the only Onslaught path; Napisal's work is retired" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "remove Napisal's work from battlefield-opfor wherever it exists, and delete it from project-opfor-bfbc2" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "the end user must not need Napisal's files: Onslaught is generated from the Xbox data and the player's PC install; two methods are viable: a fixed recipe (maybe JSON) rearranging a copied PC level, or a genuine full port of the exact level" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Onslaught recipes without the DLC file", choice = "a recipe could recreate Onslaught without the original DLC files (hard to find); it ships no assets, only a series of steps rearranging assets the player already has" },
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "recipe as the base for all four levels; Xbox-only parts ported when the DLC file is present; recipes shipped; build 795745 only" },
 ]
 
 [[task]]
@@ -7223,20 +7277,25 @@ decisions = [
 id = "ons-port-04"
 code = "ONS-PORT-04"
 title = "Onslaught method study: recipe on a copied PC level vs a full port of the Xbox level, decided per level by evidence"
-lane = "next"
+lane = "done"
 repos = ["bfo", "xenolith"]
 category = "onslaught"
 tags = ["baseline", "onslaught"]
 raised = "2026-12-04"
+done = "2026-12-04"
 score = { d = 3, t = 4, h = 8.0 }
 needs_slot = false
 est_h = 8.0
-body = "The user (2026-12-04): two viable ways to build Onslaught without Napisal's files. (A) Recipe: each Onslaught level reworks an MP level the player already has on PC; copy it from their BFBC2 install and apply a fixed recipe (maybe JSON) to recreate the Onslaught level (Napisal's levels were about 97% DICE copies made by hand, which suggests most of each level is reachable this way). (B) Full port: convert DICE's exact Xbox level through xenolith. Recipe gives PC-native assets and shaders with no translation; a full port gives exact fidelity, including anything console-only. The user, same day: the recipe's big advantage is that it could recreate Onslaught without the original DLC file at all (hard to find), shipping no assets, only steps rearranging assets the player already owns."
+body = "The user (2026-12-04): two viable ways to build Onslaught without Napisal's files. (A) Recipe: each Onslaught level reworks an MP level the player already has on PC; copy it from their BFBC2 install and apply a fixed recipe (maybe JSON) to recreate the Onslaught level (Napisal's levels were about 97% DICE copies made by hand, which suggests most of each level is reachable this way). (B) Full port: convert DICE's exact Xbox level through xenolith. Recipe gives PC-native assets and shaders with no translation; a full port gives exact fidelity, including anything console-only. The user, same day: the recipe's big advantage is that it could recreate Onslaught without the original DLC file at all (hard to find), shipping no assets, only steps rearranging assets the player already owns. Done 2026-12-04 (_rounds/ons-port-04): each Onslaught level is its PC MP level rearranged (ONS_MP_00N -> MP_00N); recipe-only reach by instance 99.2 / 99.9 / 97.5 / 99.7 % (002 / 004 / 005 / 008); terrain, AI orders, logic, objectives and physics all reachable; 68 Xbox-only partitions are pure data (game mode, teams, Onslaught soldiers and vehicle variants, minimap overlay) cloned from PC twins. Needs the Xbox file: AI path data (.hpd, all four; the blocker without the DLC), 4 music stingers, ONS_MP_002's Mark V, night ambience and envmap, ONS_MP_005's lightcone prop, ONS_MP_008's tunnel_01_short. Prototype recipes for all four reproduce DICE's Xbox level partition exactly (0 missing / extra / mismatched), 258-339 KB gzipped, names / GUIDs / transforms / values only. Full port: 40-90 h, always needs the DLC, 92-98 % of its entries already exist on PC."
 scope = "Read-only study, no game run. Per level (the four Onslaught levels): 1) diff the Xbox level against its PC counterpart: object set, transforms, logic / spawn / objective entities, terrain, Havok, materials, textures, sounds, minimap, AI .hpd; classify every difference as expressible in a recipe (names, transforms, values) or needing Xbox bytes. 2) Derive the recipe automatically from that diff (generated, not hand-authored, so it stays faithful and re-derivable), estimate its size and what PC content it relies on. 3) Cost and risk of each method (shader / Havok / texture translation for B; drift and patch-version dependence for A). Recommend per level: recipe, full port, or recipe plus ported Xbox-only parts. Output: results.json + a short doc for the user to rule on. Est 8 h. Also measure, per level, how complete a recipe-only build is with no Xbox file present: which Xbox-only parts (meshes, terrain, textures, sounds, .hpd, minimap, front end) have no PC counterpart, and what each would fall back to (a close PC asset, left out, or needs the Xbox file). Recommend whether Setup offers Onslaught without the DLC file, and how it labels any gaps."
 source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "two viable Onslaught methods: a fixed recipe rearranging a copied PC level, or a genuine full port of the exact level" },
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Onslaught recipes without the DLC file", choice = "a recipe could recreate Onslaught without the original DLC files (hard to find); it ships no assets, only a series of steps rearranging assets the player already has" },
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "ship the recipes in bfo (DICE-authored values, no asset bytes)" },
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "without the DLC, the enemies' path data waits for causeway (no NavKit bake); until then Setup says Onslaught needs the Xbox DLC file" },
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "without the DLC, ONS_MP_002's Mark V becomes BFBC2's PBL at the same spawns, labelled as a stand-in" },
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "the recipes accept only BFBC2's final PC build 795745; Setup checks the hash and asks the player to patch" },
 ]
 
 [[task]]
@@ -7251,11 +7310,31 @@ raised = "2026-12-04"
 score = { d = 2, t = 3, h = 5.0 }
 needs_slot = true
 est_h = 5.0
-body = "The user (2026-12-04): keep Napisal's levels in as stand-ins for now, with the Xbox data riding on all his Onslaught levels. Today modules/onslaught/dist serves his base bundles (FIX7b, code-only, VR3 hung live); how much Xbox-derived content already sits on top differs per level."
+body = "The user (2026-12-04): keep Napisal's levels in as stand-ins for now, with the Xbox data riding on all his Onslaught levels. Today modules/onslaught/dist serves his base bundles (FIX7b, code-only, VR3 hung live); how much Xbox-derived content already sits on top differs per level. Found 2026-12-04 (BFO-DATA7, MENU-09): bfo's module labels the Onslaught levels Conquest / Rush; DICE's Xbox descriptions say gamemodes/onslaught: use DICE's. ONS_MP_005GR is the community mod's own level: not in any menu, stand-in only."
 scope = "Per level, list which files come from Napisal's base and which from the Xbox port; make every Xbox-derived file the top layer over his base on all four levels (router / module order, no edits to his files); keep it developer-only (Setup does not ship or require his files). Proof: a live boot and one round on each of the four levels with the Xbox layer active, the router log showing Xbox files served over his. Live slot. Est 5 h."
 source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on Napisal's levels as stand-ins and the two Onslaught port methods", choice = "keep Napisal's levels as stand-ins for now and have the Xbox data ride on all of his Onslaught levels" },
+]
+
+[[task]]
+id = "ons-port-06"
+code = "ONS-PORT-06"
+title = "Onslaught 'PC assets edition' without the Xbox DLC: recipes only, labelled gaps, PBL for the Mark V"
+lane = "later"
+repos = ["bfo"]
+category = "onslaught"
+tags = ["onslaught", "baseline"]
+raised = "2026-12-04"
+depends = ["ons-faithful", "nav-07"]
+score = { d = 3, t = 3, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "The user (2026-12-04): recipes could recreate Onslaught without the hard-to-find DLC file, shipping no assets. ONS-PORT-04 measured 97.5-99.9 % reach by instance; the gaps: path data (NAV-07), 4 music stingers, ONS_MP_002's Mark V, night ambience and envmap, ONS_MP_005's lightcone prop, ONS_MP_008's tunnel_01_short."
+scope = "Setup offers Onslaught without the DLC once NAV-07 lands, labelled as the PC assets edition with its gaps listed. Fallbacks per gap: Mark V -> BFBC2's PBL at the same spawns, labelled a stand-in (user ruling); stingers, ambience, envmap, props: the closest PC asset or left out, decided per item with the evidence and listed. Proof: a fresh install without the DLC builds and plays all four levels to the end. Est 8 h."
+source = "ONS-PORT-04 + the user's answers (2026-12-04)"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "without the DLC, ONS_MP_002's Mark V becomes BFBC2's PBL at the same spawns, labelled as a stand-in" },
 ]
 
 [[task]]
@@ -9699,17 +9778,19 @@ decisions = [
 
 [[task]]
 id = "rx-bc1-7"
-code = "RX-BC1-7"
+code = "BC1-SHD-04"
 title = "BFBC1 Dx9 donors: MatMask (41), UgMask (16), Lotus_01, Smallstones, Debug entries"
-lane = "next"
+lane = "done"
 repos = ["xenolith"]
 category = "shaders"
 tags = ["bfbc1", "render-audit", "dx9"]
 raised = "2026-12-04"
+done = "2026-12-04"
+renamed_from = ["RX-BC1-7"]
 score = { d = 3, t = 3, h = 7.0 }
 needs_slot = true
 est_h = 7.0
-body = "AUD-BC1 cluster C-DX9-DONOR, items M1, U1, D1 (61 entries): the Dx9 path keeps DICE / base programs for 41 MatMask overlays (200 level instances), 16 UgMask entries (SP_05, SP_06, Ignition), Lotus_01 (no main-pass program, all APIs), Smallstones_01_brighter and Shaders/Debug/*. SCR7a/b's MatMask Dx9 fix is not in the installed bundles. Blocks play: no."
+body = "AUD-BC1 cluster C-DX9-DONOR, items M1, U1, D1 (61 entries): the Dx9 path keeps DICE / base programs for 41 MatMask overlays (200 level instances), 16 UgMask entries (SP_05, SP_06, Ignition), Lotus_01 (no main-pass program, all APIs), Smallstones_01_brighter and Shaders/Debug/*. SCR7a/b's MatMask Dx9 fix is not in the installed bundles. Blocks play: no. Done in part 2026-12-04 (xenolith rx-bc1-7 faff994): UgMask 16 -> 0; MatMask donors 200 -> 58 instances by packing (Dx9 analysis fixed: PS liveness depth underflow, VS backward-jump regex, whole-vector exports, scalar / negated copies); Debug entries sha1-identical to DICE's PC copy on Dx9 / 10 / 11; Dx10 / 11 unchanged. Left: 58 MatMask at 41-42 lanes -> BC1-SHD-06; Lotus_01 (no non-instanced PC program) -> BC1-SHD-07; 5 X4014 patch donors unchanged (out of scope)."
 scope = "Fix home: xenolith frostbite-shaders dx9.rs / plan.rs (MatMask and UgMask fragments on Dx9; a main-pass program for Lotus_01). Debug entries stay only if sha1-identical to DICE's PC copy, on a named allow-list. Proof: shdb.py shows 0 DICE-compiler programs outside that allow-list. Est 7 h."
 source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"
 decisions = [
@@ -10725,6 +10806,26 @@ decisions = [
 ]
 
 [[task]]
+id = "setup-05"
+code = "SETUP-05"
+title = "Setup's Onslaught flow: detect what the player has, check the PC build, apply the recipes, port the DLC parts, label the edition"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+tags = ["onslaught", "baseline", "release"]
+raised = "2026-12-04"
+depends = ["ons-faithful"]
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "The user (2026-12-04): every Onslaught decision is accounted for in Setup. Decisions it must carry: recipes ship in bfo and apply to the player's PC MP levels (ONS-PORT-01); recipes accept only BFBC2's final PC build 795745; with the Xbox DLC file the Xbox-only parts (.hpd, stingers, Mark V, night ambience / envmap, lightcone prop, tunnel_01_short, HUD timer graft, loading images) are ported too; without it, Onslaught is offered only once NAV-07 gives the enemies path data, as the labelled PC assets edition with the Mark V as a PBL stand-in (ONS-PORT-06); no community (Napisal) files ever required; best times / profile kept in user/ (ONS-PORT-03)."
+scope = "In Setup.exe (and the matching opfor-cli install step): 1) detect the player's BFBC2 PC build by hash; not 795745 -> explain and point to the official patch, offer Onslaught only after it. 2) Detect the Xbox Onslaught DLC file (existing folder picker); with it -> recipes + ported Xbox-only parts = full edition; without it -> PC assets edition if NAV-07 has landed (label + gap list on the page), else a plain 'needs the Xbox 360 Onslaught DLC file' message. 3) Apply recipes, verify each applied partition against the recipe's own hash, write the Onslaught module + registrations (package.mft / bundleManifest, MENU-09's checks). 4) Repair / uninstall cover the Onslaught module (UninstallScope::Onslaught) and keep user/onslaught_times.ini. 5) Re-running Setup after adding the DLC upgrades the PC edition in place. Proof: fresh installs in the three states (no DLC before NAV-07, no DLC after, with DLC) and an unpatched-build refusal, each checked live. Est 8 h."
+source = "the user, in conversation (2026-12-04): the Onslaught decisions should all be accounted for in the setup"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04): the Onslaught decisions should all be accounted for in the setup", choice = "all Onslaught decisions (recipes, build 795745 check, DLC / no-DLC editions, PBL stand-in, path data) are accounted for in Setup" },
+]
+
+[[task]]
 id = "setup-aud0"
 code = "SETUP-AUD0"
 title = "The full Setup pipeline audited and the rounds to build it planned"
@@ -11700,8 +11801,23 @@ raised = "2026-12-04"
 score = { d = 3, t = 3, h = 5.0 }
 needs_slot = true
 est_h = 5.0
-body = "BFO-DATA7: on battlefield-opfor the export reader opens only engine/ and misses modules/<era>, which fails ex1's diff panel. The tests now build a flat view (bc2_gamefs::game::flat_view, hard links in %TEMP%), which proves the data but is not a runtime fix."
+body = "BFO-DATA7: on battlefield-opfor the export reader opens only engine/ and misses modules/<era>, which fails ex1's diff panel. The tests now build a flat view (bc2_gamefs::game::flat_view, hard links in %TEMP%), which proves the data but is not a runtime fix. BFO-DATA7 (2026-12-04): ex1 (empty WW2 layer) and auto_layout_panel's proposal test (project built on engine's MP_003, editor prepares the routed stock-MP MP_003: XVAL-EDIT-1) are ignored under this task; un-ignore them as its proof."
 scope = "Give bc2-gamefs a layered read-only view of bfo (engine plus the active era's module, the same precedence as opfor-vfs's router) and use it in the editor's export reader and levelwrite; drop the %TEMP% hard-link view from the tests once the runtime reads the layers. Proof: ex1's diff panel and the export tests on bfo without flat_view. Est 5 h."
+source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
+
+[[task]]
+id = "tool-12"
+code = "TOOL-12"
+title = "dbxedit_parity: 194 graft answers on MP_005SR differ from DbxEditGUI's recorded ones"
+lane = "next"
+repos = ["suite"]
+category = "tooling"
+tags = ["editor"]
+raised = "2026-12-04"
+score = { d = 2, t = 2, h = 3.0 }
+est_h = 3.0
+body = "BFO-DATA7: inputs identical to the record, but 194 graft answers differ; likely since 7221e524 (EditDbx arena merge, 2026-11-22: graft's model rewritten) the day after the answers were recorded (04da7174). Ignored under this task."
+scope = "Bisect 04da7174..main on the test; decide per difference whether the new model or the recording is right (DICE's data decides); fix the code or re-record with the evidence. Proof: dbxedit_parity passes un-ignored. Est 3 h."
 source = "round BFO-DATA7 (2026-12-04), _rounds/bfo-data7/results.json"
 
 [[task]]
