@@ -7911,7 +7911,7 @@
 "depends": [],
 "id": "host-02",
 "lane": "next",
-"note": "INPUT-INV G1 (blocker, all eras): DICE's PC patch removed every pad binding from the Soldier, Vehicle, Air and Shared input partitions; bfo writes no per-user binding files; OPFOR's XInput pad read at 0x7CC4A0 (split triggers, radial dead zones, extra buttons) was never ported; the game itself reads one DirectInput pad with merged triggers. Keyboard and mouse work in BFBC2, Vietnam, Onslaught and BF1943; a pad can at most move console menus.",
+"note": "INPUT-INV G1 (blocker, all eras): DICE's PC patch removed every pad binding from the Soldier, Vehicle, Air and Shared input partitions; bfo writes no per-user binding files; OPFOR's XInput pad read at 0x7CC4A0 (split triggers, radial dead zones, extra buttons) was never ported; the game itself reads one DirectInput pad with merged triggers. Keyboard and mouse work in BFBC2, Vietnam, Onslaught and BF1943; a pad can at most move console menus. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -7935,7 +7935,7 @@
 "depends": [],
 "id": "host-03",
 "lane": "next",
-"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start.",
+"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -7959,7 +7959,7 @@
 "depends": [],
 "id": "host-04",
 "lane": "next",
-"note": "INPUT-INV G2 (process / functional, all eras): In opfor-host input_scheme.rs only init is ever called; presets, the radial dead zone, the trigger split, the per-era profiles (scheme = faithful | standard) and rumble have no caller outside tests, although the INP0-INP6 card says completed (2026-12-02).",
+"note": "INPUT-INV G2 (process / functional, all eras): In opfor-host input_scheme.rs only init is ever called; presets, the radial dead zone, the trigger split, the per-era profiles (scheme = faithful | standard) and rumble have no caller outside tests, although the INP0-INP6 card says completed (2026-12-02). User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -8030,7 +8030,7 @@
 "depends": [],
 "id": "host-07",
 "lane": "next",
-"note": "Reference clones (2026-12-04, shallow, read-only) in C:/Programming/Projects: DS4Windows (ds4windowsapp, 43c4aed, GPL-3.0: facts only, no code copied into MIT bfo) and DsHidMini (nefarius, 166eba5, BSD-3-Clause: code may be borrowed with its notice in CREDITS). The baseline's minimal QoL includes DualShock / DualSense support; HOST-03 fixes Sony detection in bfo's HID bridge.",
+"note": "Reference clones (2026-12-04, shallow, read-only) in C:/Programming/Projects: DS4Windows (ds4windowsapp, 43c4aed, GPL-3.0: facts only, no code copied into MIT bfo) and DsHidMini (nefarius, 166eba5, BSD-3-Clause: code may be borrowed with its notice in CREDITS). The baseline's minimal QoL includes DualShock / DualSense support; HOST-03 fixes Sony detection in bfo's HID bridge. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. For v1 this task covers DS3 through DsHidMini (detect it, map it, say in Setup / the launcher that DS3 needs DsHidMini); wider controller support beyond the four is medium term.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -13928,7 +13928,7 @@
 "depends": [],
 "id": "rcx0-rcxn",
 "lane": "later",
-"note": "Readable, modifiable, private; an end-user replay tool; no EA-derived code distributed.",
+"note": "Readable, modifiable, private; an end-user replay tool; no EA-derived code distributed. User 2026-12-04: confirmed long term.",
 "onRoadmap": true,
 "repo": "private · suite",
 "score": {
@@ -16043,6 +16043,30 @@
 "release"
 ],
 "title": "Setup's Onslaught flow: detect what the player has, check the PC build, apply the recipes, port the DLC parts, label the edition",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-06",
+"contention": false,
+"date": "2026-12-04",
+"decided": false,
+"depends": [],
+"id": "setup-06",
+"lane": "next",
+"note": "User 2026-12-04: the supported versions of the player-supplied files are the ones the project uses right now (BFBC2 PC build 795745 already ruled). One version per input keeps Setup's detection and testing small.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 1,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"release",
+"baseline"
+],
+"title": "Setup accepts exactly the console and DLC file versions bfo uses today: record their hashes and refuse others with a clear message",
 "version": ""
 },
 {
