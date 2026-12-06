@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01"]
 
 [[priority]]
 rank = 3
@@ -1484,17 +1484,34 @@ source = "user 2026-12-05 (coordinator session)"
 id = "bc1-fix-08"
 code = "BC1-FIX-08"
 title = "BFBC1: remaining crashes after BC1-LIVE-04 (SP staticCullMerge, audio 0x130F120, SP_03 0xF2F6D4, Ignition D2 null mesh LOD) + bfo xenolith pin to ab603f3"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "eras"
 tags = ["bfbc1", "campaign", "v1"]
 raised = "2026-12-05"
+done = "2026-12-05"
 score = { d = 4, t = 5, h = 14.0 }
 needs_slot = true
 est_h = 14.0
-body = "BC1-LIVE-04 (2026-12-05, _rounds/bc1-live-04/results.json): after the anim-tree fix, SP_02 / SP_05 / SP_06 crash in staticCullMerge (memcpy into a null per-view output buffer, view+600); Harbour D2 and Beachhead D2 crash at 0x130F120 (audio; r1 also 0x1322467 / 0x1332157); SP_03 at 0xF2F6D4 after 39 s (object list entry with a null +0xC ref, likely an unresolved level ref); Ignition D2 at 0x975DF4 (null mesh LOD ~5 s after spawn); Beachhead D2 0x67BA27 (net relevance on null entity data, r1 only). Unchecked anim-tree leftovers: array tails, WeaponHandsIk bytes. Notes: battlefield-decomp-work/bfbc2-decomp/notes/bc1-live-04-animtree-heap-corruption.md. Coordinator decisions: CrossFadeEnabled kept only where DICE's own BFBC2 data shows the same blend-out pattern (compare first, conversion-depth rule); MP variant tag naming and the 3 MP broken refs (mp_002sr richpresence) get a rule in this round; Monastery D1's 1005 vo_en shadowing refs are checked."
+body = "BC1-LIVE-04 (2026-12-05, _rounds/bc1-live-04/results.json): after the anim-tree fix, SP_02 / SP_05 / SP_06 crash in staticCullMerge (memcpy into a null per-view output buffer, view+600); Harbour D2 and Beachhead D2 crash at 0x130F120 (audio; r1 also 0x1322467 / 0x1332157); SP_03 at 0xF2F6D4 after 39 s (object list entry with a null +0xC ref, likely an unresolved level ref); Ignition D2 at 0x975DF4 (null mesh LOD ~5 s after spawn); Beachhead D2 0x67BA27 (net relevance on null entity data, r1 only). Unchecked anim-tree leftovers: array tails, WeaponHandsIk bytes. Notes: battlefield-decomp-work/bfbc2-decomp/notes/bc1-live-04-animtree-heap-corruption.md. Coordinator decisions: CrossFadeEnabled kept only where DICE's own BFBC2 data shows the same blend-out pattern (compare first, conversion-depth rule); MP variant tag naming and the 3 MP broken refs (mp_002sr richpresence) get a rule in this round; Monastery D1's 1005 vo_en shadowing refs are checked. BC1-FIX-08 round 2026-12-06 (_rounds/bc1-fix-08/results.json; merged xenolith e37b8bf, bfo 28b357b, bfo pins xenolith e37b8bf): MP 7 of 8 levels 10 min clean, SP 3 of 7 5+ min clean. staticCullMerge (SP_02/05/06): engine cause, not data: BFBC1's HUD loads its 3D minimap scene in a match, the scene loader (0xFA8390) writes a UI preset (static entities 0, dynamic 200, shadows off) into the settings the main view shares, zeroing the main view's static cull buffer; fixed in bfo 86e1b16 (view setup 0xBAA400 restores the static count in a match, unit test); not seen since. 0x130F120 audio (Harbour D2, Beachhead D2): host cause: getTextWidth passed a static key the engine writes its hash into (read-only data); fixed bfo e4611e4, both levels 646 s clean. Beachhead D2 0x67BA27 did not recur. Anim-tree leftovers fixed in xenolith e37b8bf (array elements per node type, Turn layout, WeaponHandsIk bytes, WeightFactor Invert). Decisions: CrossFadeEnabled off everywhere (DICE sets it on 0 of 2,511 TripleState nodes); MP variant tags mp_<map>_day<n> -> mp<map>d<n>; MP richpresence refs 3 -> 0, Monastery D1 vo_en refs 1005 -> 0. Remaining items moved to BC1-FIX-09; screenshots deleted (desktop grabs), game-only capture -> LIVE-CAP-01."
 scope = "Bump bfo's xenolith pin to ab603f3 (verify build). Then staticCullMerge first, audio, SP_03, Ignition D2, Beachhead D2: root cause in the converted data, fix in xenolith, re-port, unit test. Proof: 10 min after spawn on all 8 MP Day1/Day2 levels and 5+ min on all 7 SP levels without a crash. Live slot. Est 14 h."
 source = "round BC1-LIVE-04 (2026-12-05)"
+
+[[task]]
+id = "bc1-fix-09"
+code = "BC1-FIX-09"
+title = "BFBC1 remaining crashes after BC1-FIX-08: SP second level change (0xA301A9, always loads SP_06), SP_03 null POMesh layer (0xF2F6D4), Ignition D2 kit-1 null weapon mesh (0x975DF4); shadows off in BFBC1 matches"
+lane = "next"
+repos = ["xenolith", "bfo"]
+category = "eras"
+tags = ["bfbc1", "campaign", "v1"]
+raised = "2026-12-06"
+score = { d = 4, t = 5, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "BC1-FIX-08 (2026-12-06, _rounds/bc1-fix-08/results.json): (1) SP_02 / 05 / 06 end within 1-3 min of virtual-pad play; the next level loaded is always SP_06 though SP_02's data names SP_03; the crash comes at the second level change at 0xA301A9 (world-renderer re-init), the same moment the old staticCullMerge crashes hit. (2) SP_03 0xF2F6D4 at ~39 s every run: the Kynapse entry for the Infantry layer has a null POMesh layer object (looked up at 0xF16DA0), made at runtime; no POMesh in DICE's or BFBC1's data or .hpd. (3) Ignition D2 0x975DF4: null mesh in the kit-1 weapon slot mesh list (0x828280) at spawn; D1 with kit 0 clean; the D2 kit-0 control was inconclusive. (4) Shadows are off in BFBC1 matches while the minimap scene is loaded (the minimap view needs the rest of the UI preset); pre-existing, ties into BC1-HOST-01 / BC1-MAP-01."
+scope = "Root cause each in the converted data vs the Xbox source or in the host; fix at the converter / host; unit tests. (1) why the SP level change picks SP_06 and why the renderer re-init faults; (2) what builds the POMesh layer and why BFBC1's Infantry layer lacks it; (3) the kit-1 weapon mesh on Ignition; (4) give the minimap view its own settings so the main view keeps shadows. Proof: 10 min on all 8 MP levels, every SP level played through to its next level, game-window captures (LIVE-CAP-01). Live slot. Est 12 h."
+source = "round BC1-FIX-08 (2026-12-06)"
 
 [[task]]
 id = "bc1-map-01"
@@ -6197,6 +6214,22 @@ score = { d = 2, t = 2, h = 1.5 }
 est_h = 0.2
 body = "persistence.rs grants, the promo bits, the Vietnam opt-in gate on 0x75FCC9, the 0x75FE35 redeem popup (B3, B4, MV0 rank 2); not until the user asks."
 source = "TR0; memory console-menu-offline-ruling; KB TASKS On hold"
+
+[[task]]
+id = "live-cap-01"
+code = "LIVE-CAP-01"
+title = "Game-window-only screenshots for unattended live rounds: the host saves its own back buffer on request (no desktop grabs, no white PrintWindow frames)"
+lane = "next"
+repos = ["bfo"]
+category = "eras"
+tags = ["live", "tooling"]
+raised = "2026-12-06"
+score = { d = 2, t = 3, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "2026-12-05: BOT-LIVE1's PrintWindow captures came out all white, and BC1-FIX-08's screen grabs captured the user's desktop (VS Code) while the game was not in front; those were deleted and drive.py now skips shots. Live rounds need reliable captures of the game's own frame for visual proof (BFBC1 rendering, BF1943 HUD / deploy, minimap)."
+scope = "A [dev] host command (pipe or hotkey file) that copies the swapchain back buffer before Present to a PNG in the round's folder (Dx9 / 10 / 11); drive.py calls it; refuse to save if the frame is uniform white / black; unit test of the PNG writer. Proof: a capture on BFBC2, BFBC1 and BF1943 with the game window behind another window. Est 3 h."
+source = "coordinator 2026-12-06 (BOT-LIVE1, BC1-FIX-08)"
 
 [[task]]
 id = "live-ct1"

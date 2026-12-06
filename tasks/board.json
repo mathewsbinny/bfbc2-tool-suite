@@ -2005,8 +2005,8 @@
 "decided": false,
 "depends": [],
 "id": "bc1-fix-08",
-"lane": "next",
-"note": "BC1-LIVE-04 (2026-12-05, _rounds/bc1-live-04/results.json): after the anim-tree fix, SP_02 / SP_05 / SP_06 crash in staticCullMerge (memcpy into a null per-view output buffer, view+600); Harbour D2 and Beachhead D2 crash at 0x130F120 (audio; r1 also 0x1322467 / 0x1332157); SP_03 at 0xF2F6D4 after 39 s (object list entry with a null +0xC ref, likely an unresolved level ref); Ignition D2 at 0x975DF4 (null mesh LOD ~5 s after spawn); Beachhead D2 0x67BA27 (net relevance on null entity data, r1 only). Unchecked anim-tree leftovers: array tails, WeaponHandsIk bytes. Notes: battlefield-decomp-work/bfbc2-decomp/notes/bc1-live-04-animtree-heap-corruption.md. Coordinator decisions: CrossFadeEnabled kept only where DICE's own BFBC2 data shows the same blend-out pattern (compare first, conversion-depth rule); MP variant tag naming and the 3 MP broken refs (mp_002sr richpresence) get a rule in this round; Monastery D1's 1005 vo_en shadowing refs are checked.",
+"lane": "done",
+"note": "BC1-LIVE-04 (2026-12-05, _rounds/bc1-live-04/results.json): after the anim-tree fix, SP_02 / SP_05 / SP_06 crash in staticCullMerge (memcpy into a null per-view output buffer, view+600); Harbour D2 and Beachhead D2 crash at 0x130F120 (audio; r1 also 0x1322467 / 0x1332157); SP_03 at 0xF2F6D4 after 39 s (object list entry with a null +0xC ref, likely an unresolved level ref); Ignition D2 at 0x975DF4 (null mesh LOD ~5 s after spawn); Beachhead D2 0x67BA27 (net relevance on null entity data, r1 only). Unchecked anim-tree leftovers: array tails, WeaponHandsIk bytes. Notes: battlefield-decomp-work/bfbc2-decomp/notes/bc1-live-04-animtree-heap-corruption.md. Coordinator decisions: CrossFadeEnabled kept only where DICE's own BFBC2 data shows the same blend-out pattern (compare first, conversion-depth rule); MP variant tag naming and the 3 MP broken refs (mp_002sr richpresence) get a rule in this round; Monastery D1's 1005 vo_en shadowing refs are checked. BC1-FIX-08 round 2026-12-06 (_rounds/bc1-fix-08/results.json; merged xenolith e37b8bf, bfo 28b357b, bfo pins xenolith e37b8bf): MP 7 of 8 levels 10 min clean, SP 3 of 7 5+ min clean. staticCullMerge (SP_02/05/06): engine cause, not data: BFBC1's HUD loads its 3D minimap scene in a match, the scene loader (0xFA8390) writes a UI preset (static entities 0, dynamic 200, shadows off) into the settings the main view shares, zeroing the main view's static cull buffer; fixed in bfo 86e1b16 (view setup 0xBAA400 restores the static count in a match, unit test); not seen since. 0x130F120 audio (Harbour D2, Beachhead D2): host cause: getTextWidth passed a static key the engine writes its hash into (read-only data); fixed bfo e4611e4, both levels 646 s clean. Beachhead D2 0x67BA27 did not recur. Anim-tree leftovers fixed in xenolith e37b8bf (array elements per node type, Turn layout, WeaponHandsIk bytes, WeightFactor Invert). Decisions: CrossFadeEnabled off everywhere (DICE sets it on 0 of 2,511 TripleState nodes); MP variant tags mp_<map>_day<n> -> mp<map>d<n>; MP richpresence refs 3 -> 0, Monastery D1 vo_en refs 1005 -> 0. Remaining items moved to BC1-FIX-09; screenshots deleted (desktop grabs), game-only capture -> LIVE-CAP-01.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -2020,6 +2020,31 @@
 "v1"
 ],
 "title": "BFBC1: remaining crashes after BC1-LIVE-04 (SP staticCullMerge, audio 0x130F120, SP_03 0xF2F6D4, Ignition D2 null mesh LOD) + bfo xenolith pin to ab603f3",
+"version": ""
+},
+{
+"category": "eras",
+"code": "BC1-FIX-09",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bc1-fix-09",
+"lane": "next",
+"note": "BC1-FIX-08 (2026-12-06, _rounds/bc1-fix-08/results.json): (1) SP_02 / 05 / 06 end within 1-3 min of virtual-pad play; the next level loaded is always SP_06 though SP_02's data names SP_03; the crash comes at the second level change at 0xA301A9 (world-renderer re-init), the same moment the old staticCullMerge crashes hit. (2) SP_03 0xF2F6D4 at ~39 s every run: the Kynapse entry for the Infantry layer has a null POMesh layer object (looked up at 0xF16DA0), made at runtime; no POMesh in DICE's or BFBC1's data or .hpd. (3) Ignition D2 0x975DF4: null mesh in the kit-1 weapon slot mesh list (0x828280) at spawn; D1 with kit 0 clean; the D2 kit-0 control was inconclusive. (4) Shadows are off in BFBC1 matches while the minimap scene is loaded (the minimap view needs the rest of the UI preset); pre-existing, ties into BC1-HOST-01 / BC1-MAP-01.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 4,
+"h": 12.0,
+"t": 5
+},
+"tags": [
+"bfbc1",
+"campaign",
+"v1"
+],
+"title": "BFBC1 remaining crashes after BC1-FIX-08: SP second level change (0xA301A9, always loads SP_06), SP_03 null POMesh layer (0xF2F6D4), Ignition D2 kit-1 null weapon mesh (0x975DF4); shadows off in BFBC1 matches",
 "version": ""
 },
 {
@@ -9021,6 +9046,30 @@
 "persistence"
 ],
 "title": "Licensing fixes, deferred to the very end",
+"version": ""
+},
+{
+"category": "eras",
+"code": "LIVE-CAP-01",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "live-cap-01",
+"lane": "next",
+"note": "2026-12-05: BOT-LIVE1's PrintWindow captures came out all white, and BC1-FIX-08's screen grabs captured the user's desktop (VS Code) while the game was not in front; those were deleted and drive.py now skips shots. Live rounds need reliable captures of the game's own frame for visual proof (BFBC1 rendering, BF1943 HUD / deploy, minimap).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"live",
+"tooling"
+],
+"title": "Game-window-only screenshots for unattended live rounds: the host saves its own back buffer on request (no desktop grabs, no white PrintWindow frames)",
 "version": ""
 },
 {
