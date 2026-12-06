@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["bot-12", "bot-16", "bot-15", "host-02", "bot-43", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
+tasks = ["bot-12", "bot-16", "bot-15", "host-02", "host-13", "bot-43", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
 
 [[priority]]
 rank = 2
@@ -1780,7 +1780,7 @@ raised = "2026-12-04"
 score = { d = 3, t = 4, h = 8.0 }
 needs_slot = true
 est_h = 8.0
-body = "User 2026-12-04: Vanilla must install BF1943's original gadgets and weapons; only BF1943+ may use stand-ins. bf1943_vanilla.kits (BF43-FIX-03) substitutes expack -> NAM_Gadget_TNT_WW2, wrench / wrench_jap -> NAM_Gadget_Wrench_WW2, k98 -> Type38_Scoped, and takes Thompson, Garand, grenades, rifle grenades, Type 100, Type 5, pistols and Shin-gunto from the old WW2 rebuild, whose weapons followed BFBC2 conventions (ww2 weapon balance ruling, now BF1943+ only), so Vanilla may also carry BFBC2 balance. BF43-SETUP-01 (2026-12-05): BF1943's own expack (incl. expack_jap), k98, wrench and wrench_jap are all in xenolith's port of levels-common (the player's own XBLA file); the installed levels only carry the rebuild's BFBC2-aligned k98 / wrenches and no expack. Fix: a BF1943-to-BFBC2 schema alignment in xenolith keeping BF1943's values, plus their shaders. BOT-42 (2026-12-06): BF1943's own weapon data gives primaries and pistols endless reserves (NumberOfMagazines -1) and refills gadgets by itself; the installed module carries BFBC2-style magazines and walk-over kit bags (2.5 m, 45 s) instead, so riflemen and the Japanese kits (no sidearm) run dry. Vanilla must ship BF1943's own ammo rule; bfo's bot scavenge (scavenge.rs) is only a stop-gap for that."
+body = "User 2026-12-04: Vanilla must install BF1943's original gadgets and weapons; only BF1943+ may use stand-ins. bf1943_vanilla.kits (BF43-FIX-03) substitutes expack -> NAM_Gadget_TNT_WW2, wrench / wrench_jap -> NAM_Gadget_Wrench_WW2, k98 -> Type38_Scoped, and takes Thompson, Garand, grenades, rifle grenades, Type 100, Type 5, pistols and Shin-gunto from the old WW2 rebuild, whose weapons followed BFBC2 conventions (ww2 weapon balance ruling, now BF1943+ only), so Vanilla may also carry BFBC2 balance. BF43-SETUP-01 (2026-12-05): BF1943's own expack (incl. expack_jap), k98, wrench and wrench_jap are all in xenolith's port of levels-common (the player's own XBLA file); the installed levels only carry the rebuild's BFBC2-aligned k98 / wrenches and no expack. Fix: a BF1943-to-BFBC2 schema alignment in xenolith keeping BF1943's values, plus their shaders. BOT-42 (2026-12-06): BF1943's own weapon data gives primaries and pistols endless reserves (NumberOfMagazines -1) and refills gadgets by itself; the installed module carries BFBC2-style magazines and walk-over kit bags (2.5 m, 45 s) instead, so riflemen and the Japanese kits (no sidearm) run dry. Vanilla must ship BF1943's own ammo rule; bfo's bot scavenge (scavenge.rs) is only a stop-gap for that. Round BF43-FIX-05 (2026-12-06, bfo branch bf43-fix-05 9668da8, held for live): weaponvalues1943.rs (era-tags) writes BF1943's own firing / projectile / explosion / sway / recoil / aiming / zoom values into all 20 Vanilla kit weapons (797 differing fields per level -> 0 copyable left; primaries / pistols N x -1; rifle grenades and Type 97 refill), restores BF1943+ parts from .ww2base (byte-identical round trip), Vanilla uses BF1943's wrench / wrench_jap / k98; opfor-cli bf1943-weapon-audit. Stand-in left: expack (BF43-SETUP-04). User ruling (2026-12-06): BF1943 Vanilla is faithful on pad only: hold-to-zoom (ZoomType) and BF1943's console aim assist (UseAutoAiming) with a controller; keyboard and mouse keep PC press-to-zoom and no aim assist."
 scope = "(1) Translate / port BF1943's own expack, wrench, wrench_jap and k98 (model, shaders per the shader ruling, sounds, fx, blueprint with BF1943's values) into the BF1943 Vanilla content (with BF43-SETUP-01's port of the WW2 rebuild). (2) Audit every weapon in bf1943_vanilla.kits against BF1943's own blueprints (damage, RoF, ammo, spread, sway, zoom, drop, gadget behaviour); where the rebuild's blueprint differs, Vanilla gets BF1943's values and the BFBC2-convention version moves to BF1943+. (3) Rewrite bf1943_vanilla.kits with no stand-ins; a test fails if any Vanilla kit names a NAM_/BFBC2 donor partition. Proof: per-field diff report vs BF1943's Xbox data showing zero differences for every Vanilla weapon; live, each kit's weapons and gadgets work on all four levels (after BF43-FIX-04). Est 8 h."
 source = "user ruling 2026-12-04 (coordinator session)"
 
@@ -6540,7 +6540,7 @@ raised = "2026-12-04"
 score = { d = 3, t = 3, h = 10.0 }
 needs_slot = true
 est_h = 10.0
-body = "INPUT-INV G12 (polish, all eras): The console aim-assist swap is off without a user aimer file, its heap scan is unsafe (HK0's defects), Sensitivity3-5 are ignored, the console tuning is dropped after a level change, one set serves every era. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar."
+body = "INPUT-INV G12 (polish, all eras): The console aim-assist swap is off without a user aimer file, its heap scan is unsafe (HK0's defects), Sensitivity3-5 are ignored, the console tuning is dropped after a level change, one set serves every era. User 2026-12-05: controller and keyboard / mouse integration must feel flawless, the best possible: dynamic UI switching in game, PC <-> console menu swap where clean (MENU-05 approved), real mouse hover / click in every menu, per-era cursors from BFBC2's own cursor. Controller extras stay in v1. Part of the v1 controls bar. User ruling (2026-12-06): BF1943 Vanilla is faithful on pad only: hold-to-zoom (ZoomType) and BF1943's console aim assist (UseAutoAiming) with a controller; keyboard and mouse keep PC press-to-zoom and no aim assist. Wire the pad-only switch here."
 scope = "Soldier -> weapon -> aiming simulation -> HaloAimerData with a vtable check (0x145EF10), per-era aimer sets, the joystick scale passed through. After HOST-02. Est 8-12 h."
 source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
 
@@ -6658,6 +6658,22 @@ est_h = 12.0
 body = "User 2026-12-06: approved after choosing the DLL for the bots (HOST-11). The 32-bit host's image must stay below the game's 0x00400000 base; every feature added there eats the same few KB (LIVE-05's capture added ~10 KB). Pattern proven by HOST-11's bot DLL. Start only after the bot DLL has passed a live round."
 scope = "Split opfor-host into a minimal loader (process setup, game image load, the patch sites that must run before the game's entry point, the DLL loader) and feature DLLs on the same narrow, version-checked boundary HOST-11 defines; feature DLLs load above the game; missing / mismatched DLLs fail with a clear error; headroom check from HOST-11 raised to a large threshold; Setup and packaging ship the DLLs; no behaviour change (tests and replays identical); live smoke in all eras. Est 12 h."
 source = "user 2026-12-06 (coordinator session)"
+
+[[task]]
+id = "host-13"
+code = "HOST-13"
+title = "BFBC1: a pad gets the soldier into a Humvee but cannot drive it (LT, RT and the left stick do nothing); BFBC2 and BF1943 vehicles drive by pad"
+lane = "next"
+repos = ["bfo"]
+category = "host"
+tags = ["host", "bfbc1", "input", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "HOST-02 live (2026-12-06, Harbour): on foot fire / move / look work by pad, B enters a Humvee, but no pad input drives it. BFBC1's console vehicle input partitions differ (see BC1-PORT-04)."
+scope = "Trace which input actions BFBC1's land-vehicle seats read and which pad rows HOST-02's inputmap writes for BFBC1; fix the rows or the partition binding; live: drive a Humvee and a tank on Harbour by virtual pad. Est 3 h."
+source = "HOST-02 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "hub0-hub5"
