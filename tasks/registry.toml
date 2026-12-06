@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11"]
 
 [[priority]]
 rank = 3
@@ -1765,6 +1765,22 @@ scope = "Map the bomb firing to BF1943's own bomb action as the Xbox data does (
 source = "round BOT-RE2 (2026-12-05)"
 
 [[task]]
+id = "bf43-fix-10"
+code = "BF43-FIX-10"
+title = "BF1943+ crashes loading every level, and entering a Corsair on Wake crashes, at 0x01305620 (a small function called from a recursive tree walk 0x0130E4D0 -> 0x012F9AA0; Coral Sea at 0x012F9CF2 in the same chain)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "bf1943-native"
+tags = ["bf1943-native", "crash", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "LIVE-05 found it; it blocks BF1943+ entirely and BF43-LIVE-04's bomb test. Switching back to Vanilla restores all 38 hashed BF1943 files byte for byte, so the BF1943+ file set is the trigger. The round's unverified guess is an animation or skeleton tree. Host logs in _rounds/live-05/host-logs.zip."
+scope = "Root cause in the private decomp (which tree, which BF1943+ file feeds it, why the Corsair seat reaches it too), fix at the converter or host, prove: all 4 BF1943+ levels load, a Corsair can be entered on Wake; then BF43-LIVE-04's remaining checks. Est 6 h."
+source = "LIVE-05 (coordinator session, 2026-12-06)"
+
+[[task]]
 id = "bf43-flight"
 code = "BF43-FLIGHT"
 title = "rsnav plane flight follower"
@@ -1801,10 +1817,10 @@ repos = ["bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "bf1943-plus", "live"]
 raised = "2026-12-05"
-score = { d = 2, t = 3, h = 4.0 }
+score = { d = 2, t = 3, h = 2.0 }
 needs_slot = true
-est_h = 4.0
-body = "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags."
+est_h = 2.0
+body = "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags. LIVE-05 (2026-12-06): Vanilla passes (Coral Sea loading screen says Air Superiority, the other three Conquest, no 'Missing'; HUD text renders; 3 kit cards and each kit spawned on all 4 levels). BF1943+ crashes loading all 4 levels and the Wake bomb test crashed entering a Corsair, both at 0x01305620 (BF43-FIX-10); the BF1943+ deploy recolour and the bombs remain to prove after FIX-10."
 scope = "Live, game-window captures only (no desktop grabs): Coral Sea loading screen shows Air Superiority, the other three Conquest, no 'Missing'; Vanilla HUD text readable on all 4 levels; BF1943+ shows 4 recoloured cards on all 4 levels and every kit spawns, Vanilla still 3 cards; a human drops a bomb on Wake with RB and with X (bot bombing waits for BOT-15). Est 4 h."
 source = "round BF43-FIX-6789 (2026-12-05)"
 
@@ -2200,6 +2216,22 @@ source = "the user, in conversation (2026-12-04) answering the project baseline'
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering the project baseline's BF1943 questions", choice = "include the tutorial in Vanilla BF1943 (reverses the 2026-11-15 exclusion)" },
 ]
+
+[[task]]
+id = "bf43-ui-01"
+code = "BF43-UI-01"
+title = "BF1943 loading screens say 'RUSSIAN ARMY' with white icons, and the deploy screen's left-hand button text is cut off"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "menus"
+tags = ["menus", "ui", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "LIVE-05 (2026-12-06), BF1943 Vanilla. Captures under _rounds/live-05/captures/v_*."
+scope = "Find where the faction name and icons come from (BFBC2's loading-screen team strings vs BF1943's US / Japan), map them per BF1943 level; fix the deploy button's text box width or font scale; live proof by capture. Est 4 h."
+source = "LIVE-05 (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bf43-variants"
@@ -6290,6 +6322,22 @@ scope = "Read the Guide button (XInputGetStateEx, ordinal 100; note Windows Game
 source = "user answers 2026-12-05 (coordinator session)"
 
 [[task]]
+id = "host-11"
+code = "HOST-11"
+title = "The 32-bit host image ends about 16 KB short of 0x00400000 (the game's base): shrink or relocate it so it cannot collide"
+lane = "next"
+repos = ["bfo"]
+category = "host"
+tags = ["host", "build"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "LIVE-05 (2026-12-06) dropped miniz_oxide to fit and added a guard so the host refuses to start if its image reaches 0x00400000. The next feature will hit the guard."
+scope = "Measure what fills the image (cargo-bloat on i686), choose: lower base address, opt-level / LTO / panic settings, moving code to a DLL, or trimming dependencies; keep the guard; CI check that reports the remaining headroom. Est 3 h."
+source = "LIVE-05 (coordinator session, 2026-12-06)"
+
+[[task]]
 id = "hub0-hub5"
 code = "MENU-03"
 title = "The in-engine 4-blade hub"
@@ -6491,15 +6539,16 @@ source = "TR0; memory console-menu-offline-ruling; KB TASKS On hold"
 id = "live-cap-01"
 code = "LIVE-CAP-01"
 title = "Game-window-only screenshots for unattended live rounds: the host saves its own back buffer on request (no desktop grabs, no white PrintWindow frames)"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "eras"
 tags = ["live", "tooling"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 2, t = 3, h = 3.0 }
 needs_slot = true
 est_h = 3.0
-body = "2026-12-05: BOT-LIVE1's PrintWindow captures came out all white, and BC1-FIX-08's screen grabs captured the user's desktop (VS Code) while the game was not in front; those were deleted and drive.py now skips shots. Live rounds need reliable captures of the game's own frame for visual proof (BFBC1 rendering, BF1943 HUD / deploy, minimap)."
+body = "2026-12-05: BOT-LIVE1's PrintWindow captures came out all white, and BC1-FIX-08's screen grabs captured the user's desktop (VS Code) while the game was not in front; those were deleted and drive.py now skips shots. Live rounds need reliable captures of the game's own frame for visual proof (BFBC1 rendering, BF1943 HUD / deploy, minimap). Done in LIVE-05 (bfo dee5df8, 2026-12-06): capture.rs serves a trigger file on the next Present on Dx9/10/11, refuses uniform white / black frames, PNG writer tests; drive.py no longer grabs the desktop; all three games captured while covered."
 scope = "A [dev] host command (pipe or hotkey file) that copies the swapchain back buffer before Present to a PNG in the round's folder (Dx9 / 10 / 11); drive.py calls it; refuse to save if the frame is uniform white / black; unit test of the PNG writer. Proof: a capture on BFBC2, BFBC1 and BF1943 with the game window behind another window. Est 3 h."
 source = "coordinator 2026-12-06 (BOT-LIVE1, BC1-FIX-08)"
 
@@ -11980,6 +12029,22 @@ est_h = 5.5
 body = "User 2026-12-04: the supported versions of the player-supplied files are the ones the project uses right now (BFBC2 PC build 795745 already ruled). One version per input keeps Setup's detection and testing small. Research 2026-12-05 (_rounds/setup-06-re/plan.md, results.json has full hashes): BFBC2 PC build 795745 BFBC2Game.exe SHA-256 c603f686... 19,322,816 B (= engine/frostbite.bin); Vietnam 122 Package/**/nam_* files, aggregate d79726a3, 607.5 MB; BFBC1 ISO 44edf84a... (title 454107F9, media 75F7BA6A, xex 0.0.0.8); BF1943 package 36f96e27... (5841097E, 588DC151, xex 0.0.1.6, retail header); BFBC2 LE ISO e6a5b5ae... (454108A8, 1016DA55, xex 0.0.0.4; 3.2 MB larger than a standard dump); TU #3 package ad040353... (xex 1.2.0.0). TU #3 game.xex = retail game.xex.orig with only header edits (any-media flag, min system version, re-signed), code identical; the package was rebuilt; bfo reads neither xex. Setup today pins nothing (preflight prints the exe hash, consoles get a format check; the Onslaught input folder extracts TU #1, #2 and #3 together). Coordinator decisions (applying the 'versions in use' ruling to the files bfo reads, so other players' equivalent dumps pass): pin by the content bfo reads, not container bytes: TU #3 accepted as the repack or a clean retail package whose read files all match (+1.5 h); the LE ISO gets the same per-file content check when MENU-12 makes it a Setup input (+2 h, with MENU-12); Vietnam's 122 files hashed once and cached in ledger/source-verify.json; Setup takes the Onslaught package file (TU #3 only), not a folder. Manifest: committed assets/sources/supported_versions.toml (names, sizes, hashes, IDs only) embedded in opfor-cli; size check first, then hash, cached pass; mismatch stops Setup before any change."
 scope = "Record, from the files bfo's pipelines read today, the exact version of each optional input: the BF1943 XBLA file, the console Onslaught XBLA file, the BFBC1 ISO, the Vietnam DLC (with BFBC2 795745): size + SHA-256 (+ the title / media id where the container has one) into a data manifest in bfo (no EA bytes). Setup checks each input against it before any conversion: match -> continue; mismatch -> name the expected version and stop, no partial install. Proof: unit tests; Setup on the real files passes; a changed byte fails with the message. Est 3 h."
 source = "user ruling 2026-12-04 (coordinator session)"
+
+[[task]]
+id = "setup-07"
+code = "SETUP-07"
+title = "Setup runs every install step a working game needs, in order: opfor-cli input-maps (without it no pad bindings are written and the soldier never moves), and bfbc1-era-ui after era-tags --era bf1943 (otherwise it goes stale)"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+tags = ["setup", "install"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 2.0 }
+needs_slot = true
+est_h = 2.0
+body = "LIVE-05 (2026-12-06): earlier 'soldier never moves' runs were caused by cache/input/base missing because opfor-cli input-maps had never run on the install; bfbc1-era-ui must run after era-tags --era bf1943."
+scope = "Add both to Setup's install / repair sequence with an ordering test; Hub repair re-runs them; a fresh-install check that cache/input/base exists and the era UI files are current. Est 2 h."
+source = "LIVE-05 (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "setup-aud0"

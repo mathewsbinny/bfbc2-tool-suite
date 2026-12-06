@@ -2428,6 +2428,31 @@
 },
 {
 "category": "bf1943-native",
+"code": "BF43-FIX-10",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-10",
+"lane": "next",
+"note": "LIVE-05 found it; it blocks BF1943+ entirely and BF43-LIVE-04's bomb test. Switching back to Vanilla restores all 38 hashed BF1943 files byte for byte, so the BF1943+ file set is the trigger. The round's unverified guess is an animation or skeleton tree. Host logs in _rounds/live-05/host-logs.zip.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bf1943-native",
+"crash",
+"live"
+],
+"title": "BF1943+ crashes loading every level, and entering a Corsair on Wake crashes, at 0x01305620 (a small function called from a recursive tree walk 0x0130E4D0 -> 0x012F9AA0; Coral Sea at 0x012F9CF2 in the same chain)",
+"version": ""
+},
+{
+"category": "bf1943-native",
 "code": "BF43-FLIGHT",
 "contention": false,
 "date": "2026-10-29",
@@ -2480,12 +2505,12 @@
 "depends": [],
 "id": "bf43-live-04",
 "lane": "next",
-"note": "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags.",
+"note": "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags. LIVE-05 (2026-12-06): Vanilla passes (Coral Sea loading screen says Air Superiority, the other three Conquest, no 'Missing'; HUD text renders; 3 kit cards and each kit spawned on all 4 levels). BF1943+ crashes loading all 4 levels and the Wake bomb test crashed entering a Corsair, both at 0x01305620 (BF43-FIX-10); the BF1943+ deploy recolour and the bombs remain to prove after FIX-10.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
 "d": 2,
-"h": 4.0,
+"h": 2.0,
 "t": 3
 },
 "tags": [
@@ -3136,6 +3161,31 @@
 "baseline"
 ],
 "title": "Vanilla BF1943: port the Wake Island tutorial (wake_island_tutorial: level, plank, target balloon, invisible wall, practice targets, VO, tips)",
+"version": ""
+},
+{
+"category": "menus",
+"code": "BF43-UI-01",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-ui-01",
+"lane": "next",
+"note": "LIVE-05 (2026-12-06), BF1943 Vanilla. Captures under _rounds/live-05/captures/v_*.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"menus",
+"ui",
+"live"
+],
+"title": "BF1943 loading screens say 'RUSSIAN ARMY' with white icons, and the deploy screen's left-hand button text is cut off",
 "version": ""
 },
 {
@@ -9193,6 +9243,30 @@
 "version": ""
 },
 {
+"category": "host",
+"code": "HOST-11",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "host-11",
+"lane": "next",
+"note": "LIVE-05 (2026-12-06) dropped miniz_oxide to fit and added a guard so the host refuses to start if its image reaches 0x00400000. The next feature will hit the guard.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 4
+},
+"tags": [
+"host",
+"build"
+],
+"title": "The 32-bit host image ends about 16 KB short of 0x00400000 (the game's base): shrink or relocate it so it cannot collide",
+"version": ""
+},
+{
 "category": "menus",
 "code": "MENU-03",
 "contention": false,
@@ -9481,8 +9555,8 @@
 "decided": false,
 "depends": [],
 "id": "live-cap-01",
-"lane": "next",
-"note": "2026-12-05: BOT-LIVE1's PrintWindow captures came out all white, and BC1-FIX-08's screen grabs captured the user's desktop (VS Code) while the game was not in front; those were deleted and drive.py now skips shots. Live rounds need reliable captures of the game's own frame for visual proof (BFBC1 rendering, BF1943 HUD / deploy, minimap).",
+"lane": "done",
+"note": "2026-12-05: BOT-LIVE1's PrintWindow captures came out all white, and BC1-FIX-08's screen grabs captured the user's desktop (VS Code) while the game was not in front; those were deleted and drive.py now skips shots. Live rounds need reliable captures of the game's own frame for visual proof (BFBC1 rendering, BF1943 HUD / deploy, minimap). Done in LIVE-05 (bfo dee5df8, 2026-12-06): capture.rs serves a trigger file on the next Present on Dx9/10/11, refuses uniform white / black frames, PNG writer tests; drive.py no longer grabs the desktop; all three games captured while covered.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -17367,6 +17441,30 @@
 "baseline"
 ],
 "title": "Setup accepts exactly the console and DLC file versions bfo uses today: record their hashes and refuse others with a clear message",
+"version": ""
+},
+{
+"category": "release",
+"code": "SETUP-07",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "setup-07",
+"lane": "next",
+"note": "LIVE-05 (2026-12-06): earlier 'soldier never moves' runs were caused by cache/input/base missing because opfor-cli input-maps had never run on the install; bfbc1-era-ui must run after era-tags --era bf1943.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 4
+},
+"tags": [
+"setup",
+"install"
+],
+"title": "Setup runs every install step a working game needs, in order: opfor-cli input-maps (without it no pad bindings are written and the soldier never moves), and bfbc1-era-ui after era-tags --era bf1943 (otherwise it goes stale)",
 "version": ""
 },
 {
