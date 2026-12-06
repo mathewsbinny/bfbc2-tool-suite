@@ -4272,12 +4272,12 @@
 "category": "navai",
 "code": "BOT-16",
 "contention": false,
-"date": "2026-12-05",
+"date": "2026-12-06",
 "decided": false,
 "depends": [],
 "id": "bot-16",
-"lane": "next",
-"note": "BOT-LIVE1 (2026-12-05, _rounds/bot-live1/results.json): (1) manned guns keep the same yaw all session: aim input does not reach the gun or the wrong yaw is read; right-stick pitch not done. (2) the game refuses bots entering passenger seats 2 and 3 of a moving bot-driven friendly vehicle; reason not decoded. (3) bots rarely choose vehicles. (4) human seat takeover ([dev] human_takeover_test ready) and orders from a human via the squad menu (L2) need a real player: unattended BFBC2 deploy fails (doSpawn and pad A both refused; the BFBC2 deploy_kit extension does not deploy yet), and spawning the human server-side crashed Havok at 0x8BAD78 in 3 of 4 runs, so that aid was removed. (5) PrintWindow screenshots come out all white; use another capture path. Coordinator decisions: dev aids human_ride_request / human_takeover_test stay, off by default; the BFBC2 deploy_kit extension stays dev-only and off until it deploys. Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode.",
+"lane": "done",
+"note": "BOT-LIVE1 (2026-12-05, _rounds/bot-live1/results.json): (1) manned guns keep the same yaw all session: aim input does not reach the gun or the wrong yaw is read; right-stick pitch not done. (2) the game refuses bots entering passenger seats 2 and 3 of a moving bot-driven friendly vehicle; reason not decoded. (3) bots rarely choose vehicles. (4) human seat takeover ([dev] human_takeover_test ready) and orders from a human via the squad menu (L2) need a real player: unattended BFBC2 deploy fails (doSpawn and pad A both refused; the BFBC2 deploy_kit extension does not deploy yet), and spawning the human server-side crashed Havok at 0x8BAD78 in 3 of 4 runs, so that aid was removed. (5) PrintWindow screenshots come out all white; use another capture path. Coordinator decisions: dev aids human_ride_request / human_takeover_test stay, off by default; the BFBC2 deploy_kit extension stays dev-only and off until it deploys. Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode. Done 2026-12-06 (bfo 0d96bd0, with BOT-43). Turrets: DICE's rotor control 0xE78A50 reads EiaRoll for traverse and EiaPitch for elevation (the host drove EiaYaw and measured the hull); each seat now aims its own subtree's rotors on the gun's real transform and learns each rotor's sign from its motion (MP_005 tank: gunner the roof gun, driver the main gun); traverse sign errors 26 -> 0 per run; a stuck elevation tries the other sign (unit-tested only). Passengers in seat 1 rode moving vehicles 68-216 m; seats 2 / 3 were never chosen by the planner, so the named refusal reasons (vt+0x104's tests, MaxPlayersInVehicle +0x20C) never fired. Humans-first hold in place (35 m, 6 s), not exercised. Left for BOT-45: 0 kills from vehicle seats (seated bots see an enemy in 0-2% of samples vs 13-15% on foot), low vehicle choice (2-9 boardings per 10-30 min, none on Harbour), seats 2 / 3. Human seat takeover needs a session with the user.",
 "onRoadmap": false,
 "repo": "nemesis · bfo",
 "score": {
@@ -4953,8 +4953,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-43",
-"lane": "next",
-"note": "BOT-42-LIVE (2026-12-06): the selection set via 0x6590F0 is applied at spawn (0x706AF0) and then overwritten: 0x5614B0 -> 0x5611C0 -> 0x6C0FD0 -> 0x6BD480 puts every non-selectable weapon variant (Kobra, Scoped, Slug) in its slot when the soldier has no unlock owner (+0x220); bots have none, so the last slot-0 variant (USAS-12 Slug) wins, in BFBC2 and BFBC1 alike. A test that swapped the weapon after spawn (0x6BCF80) worked for 21/21 bots, then the game crashed at 207 s (eip 0x7EF0F0, null ecx, from 0x785DAD, right after a bot entered a vehicle); reverted, evidence in _rounds/bot-42-live. The defend/attack flip goes through nemesis's immediate defend-own-flag path, which BOT-42's commitment leaves alone.",
+"lane": "done",
+"note": "BOT-42-LIVE (2026-12-06): the selection set via 0x6590F0 is applied at spawn (0x706AF0) and then overwritten: 0x5614B0 -> 0x5611C0 -> 0x6C0FD0 -> 0x6BD480 puts every non-selectable weapon variant (Kobra, Scoped, Slug) in its slot when the soldier has no unlock owner (+0x220); bots have none, so the last slot-0 variant (USAS-12 Slug) wins, in BFBC2 and BFBC1 alike. A test that swapped the weapon after spawn (0x6BCF80) worked for 21/21 bots, then the game crashed at 207 s (eip 0x7EF0F0, null ecx, from 0x785DAD, right after a bot entered a vehicle); reverted, evidence in _rounds/bot-42-live. The defend/attack flip goes through nemesis's immediate defend-own-flag path, which BOT-42's commitment leaves alone. Done 2026-12-06 (bfo 0d96bd0, nemesis 2e41d03, causeway ae18333). Real cause: set-player 0x6C0FD0 stores the player at soldier+0x220 and calls 0x6BD480, which places every weapon variant the player owns (test 0x6C97D0); bfo's all_progression gives every player all unlocks (93/93 bits), bots included, so the last variant (USAS-12 Slug) won. The host now skips 0x6BD480 for bot players only; humans unchanged, no post-spawn swap. Live: kit default primary on every bot spawn (MP_005 104/104 + 49/49 + 46/46, Harbour 91/91, Wake 12/12). The 0x7EF0F0 crash never recurred without the swap test (50 min MP_005, 41 vehicle seatings). Defend/attack flip: every defence now holds 45 s (unit-tested; last two runs did not specifically show it). Note: a human with all_progression likely gets variants the same way (licensing untouched).",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -4993,6 +4993,31 @@
 "live"
 ],
 "title": "Dynamic cover system live: bots use causeway's generated cover (CW11 tactical layer) in matches - move to cover under fire, crouch behind half cover, peek and fire, reload and heal in cover, no stacking; cover a destructible part guarded is dropped when it breaks; a run-time fallback from navmesh edges and ray tests where the bake has none",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-45",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-45",
+"lane": "next",
+"note": "BOT-16 live (2026-12-06): turrets now turn on the game's rotor actions, but seated sight fails (a slow seated view sweep in nemesis did not help); the cause is in seated eye position / facing fed to perception, the line-of-sight ray start inside the vehicle hull, or contacts dropped for seated agents. Vehicle choice: the causeway planner was not tuned.",
+"onRoadmap": false,
+"repo": "bfo · nemesis · causeway",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"live"
+],
+"title": "Bots in vehicles never see or hit anything (0 kills from vehicle seats; seated bots see an enemy in 0-2% of samples vs 13-15% on foot), rarely board vehicles (2-9 per 10-30 min on MP_005, none on Harbour) and never take seats 2 / 3",
 "version": ""
 },
 {
