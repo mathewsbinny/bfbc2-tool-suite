@@ -17451,8 +17451,8 @@
 "decided": false,
 "depends": [],
 "id": "setup-07",
-"lane": "next",
-"note": "LIVE-05 (2026-12-06): earlier 'soldier never moves' runs were caused by cache/input/base missing because opfor-cli input-maps had never run on the install; bfbc1-era-ui must run after era-tags --era bf1943.",
+"lane": "done",
+"note": "LIVE-05 (2026-12-06): earlier 'soldier never moves' runs were caused by cache/input/base missing because opfor-cli input-maps had never run on the install; bfbc1-era-ui must run after era-tags --era bf1943. Done 2026-12-06 (bfo 4789253): input-maps was already an install step since HOST-02 (309c7f0), so the live install predated it; era-tags --era bf1943 is now its own step before bfbc1-era-parity; post-install check fails clearly if cache/input/base is missing; sequence tests.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
