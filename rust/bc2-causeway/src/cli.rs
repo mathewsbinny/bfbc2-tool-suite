@@ -255,6 +255,8 @@ fn run_json(r: &Run) -> Value {
         "bake": r.bake.as_ref().map(|(n, l)| json!({"bytes": n, "report": l})),
         "water_dm_m2": r.counts.water,
         "pieces_volume_pos_neg": [r.counts.winding.0, r.counts.winding.1],
+        "ground_cover": {"types": r.counts.ground_types, "cells": r.counts.ground_cells,
+            "tall_cells": r.counts.ground_tall_cells},
         "notes": r.notes,
         "level_stats": r.level_stats,
     })

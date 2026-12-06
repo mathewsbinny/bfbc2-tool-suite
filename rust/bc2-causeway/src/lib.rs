@@ -10,6 +10,7 @@
 #![deny(unsafe_code)]
 
 pub mod cli;
+pub mod ground;
 pub mod level;
 pub mod measure;
 pub mod scene;

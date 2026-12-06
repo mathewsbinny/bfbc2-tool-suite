@@ -29,6 +29,7 @@
 use std::collections::BTreeMap;
 
 use causeway_format::common::{AgentClass, DestObject, DestPart, DestState, Domain, NONE_U16, NONE_U32};
+use causeway_format::conc::{COVER_NONE, CoverLayer, CoverRegion, cover_cell};
 use causeway_format::hash::{Hash128, hex};
 use causeway_format::nav::{LINK_BIDIR, LinkKind};
 use causeway_format::scene::{
@@ -131,6 +132,12 @@ pub struct Counts {
     pub classes: usize,
     /// Pieces whose signed volume in Frostbite's frame is positive / negative (see [`FLIP_WINDING`]).
     pub winding: (usize, usize),
+    /// Ground cover (round BOT-18a; not in [`Counts::line`], so scenes without it keep their bytes): `GCOV` layers.
+    pub ground_types: usize,
+    /// `GCOV` raster cells with ground cover.
+    pub ground_cells: usize,
+    /// Of them with a type at least 0.3 m tall.
+    pub ground_tall_cells: usize,
 }
 
 impl Counts {
@@ -669,6 +676,59 @@ pub fn build_scene(lv: &Level, opts: &Options) -> (Scene, Counts) {
         }
     }
 
+    // ground cover (round BOT-18a): the terrain's undergrowth as the game draws it, `GCOV`; written only when there
+    // is any, so a level without undergrowth keeps its scene bytes
+    let mut ground_meta: Option<String> = None;
+    if let Some(g) = &lv.ground {
+        let mesh = |m: &str| g.meshes.get(&m.to_ascii_lowercase()).copied();
+        let (types, rasters, rep) = crate::ground::ground_cover(&g.visual, g.atlas.as_deref(), &mesh, bx);
+        if !rasters.is_empty() {
+            let gc = &mut b.s.ground_cover;
+            gc.layers = types
+                .iter()
+                .map(|t| CoverLayer {
+                    height: t.height,
+                    density: t.coverage,
+                    view_distance: t.view_distance,
+                    reserved: 0,
+                })
+                .collect();
+            for r in &rasters {
+                gc.regions.push(CoverRegion {
+                    origin: [r.origin[0] as f32, r.origin[1] as f32],
+                    cell: crate::ground::CELL_M as f32,
+                    width: r.width as u32,
+                    height: r.height as u32,
+                    cell_first: gc.cells.len() as u32,
+                    reserved: [0; 2],
+                });
+                gc.cells.extend(r.cells.iter().map(|&(k, w)| {
+                    if k == crate::ground::NONE {
+                        cover_cell(COVER_NONE, 0)
+                    } else {
+                        cover_cell(k, w)
+                    }
+                }));
+            }
+            b.c.ground_types = types.len();
+            b.c.ground_cells = rep.cells;
+            b.c.ground_tall_cells = rep.tall_cells;
+            ground_meta = Some(format!(
+                "BFBC2 undergrowth (VisualTerrain types, UgMaskShaders layer weights, MinMask/MaxMask keep share; \
+                 1 m cells): types={} cells={} tall_cells={} blocks={} unresolved_shaders={} no_atlas={} \
+                 missing_meshes=[{}] rule_layer_types=[{}]",
+                rep.types,
+                rep.cells,
+                rep.tall_cells,
+                rep.blocks,
+                rep.unresolved_shaders,
+                rep.no_atlas,
+                rep.missing_meshes.join(" "),
+                rep.rule_layer_types.join(" ")
+            ));
+        }
+    }
+
     // water: connected surfaces of the mesh, in the box
     if let Some(wm) = &lv.water {
         let nv = wm.vertices.len();
@@ -928,6 +988,9 @@ pub fn build_scene(lv: &Level, opts: &Options) -> (Scene, Counts) {
         ("class_source".into(), "infantry and heavy_vehicle size: DICE PathfindingSettings (KYG-PAR-2); others estimates".into()),
         ("counts".into(), b.c.line()),
     ];
+    if let Some(g) = ground_meta {
+        b.s.meta.push(("ground_cover".into(), g));
+    }
     for (k, n) in lv.notes.iter().enumerate() {
         b.s.meta.push((format!("note{k}"), n.replace('\n', " ")));
     }

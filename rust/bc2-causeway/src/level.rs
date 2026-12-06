@@ -224,6 +224,8 @@ pub struct Level {
     pub terrain: Option<bc2_formats::terrain::Heightfield>,
     /// Water.
     pub water: Option<bc2_formats::water::WaterMesh>,
+    /// The terrain's ground cover sources (round BOT-18a): its visual terrain, mask-tile atlas and undergrowth meshes.
+    pub ground: Option<GroundSource>,
     /// Ladders.
     pub ladders: Vec<Ladder>,
     /// Vehicle spawners.
@@ -242,6 +244,17 @@ pub struct Level {
     pub notes: Vec<String>,
     /// Object references taken from the partition (false: by ordinal, the partition and `objects.json` disagree).
     pub refs_from_partition: bool,
+}
+
+/// What the ground cover is read from (round BOT-18a, [`crate::ground`]).
+#[derive(Debug, Clone)]
+pub struct GroundSource {
+    /// The terrain's `VisualTerrain` (`<T>.Visual.res`).
+    pub visual: bc2_formats::visual_terrain::VisualTerrain,
+    /// The mask-tile atlas resource (`<T>.MaskTileAtlas.res`), when found.
+    pub atlas: Option<Vec<u8>>,
+    /// Undergrowth meshes' LOD0 bounds, by mesh name lower case (the ones found and read).
+    pub meshes: BTreeMap<String, [f32; 6]>,
 }
 
 /// Where a prepared level lives.
@@ -876,6 +889,7 @@ pub fn read_level(src: &Source) -> Result<Level> {
     lv.terrain = terrain;
     lv.water = water;
     lv.notes.extend(tnote);
+    lv.ground = ground_source(dir, &src.level, &bases);
 
     // ladders
     if let Ok(l) = json_list(&dir.join("ladders.json")) {
@@ -1082,6 +1096,56 @@ fn terrain_and_water(
         .and_then(|p| bc2_formats::water::parse_mesh(&std::fs::read(&p).ok()?).ok())
         .filter(|w| !w.triangles.is_empty());
     (hf, water, notes)
+}
+
+/// `rel` (a `/`-separated resource path) under `base`, each component matched in any case.
+fn find_ci(base: &Path, rel: &str) -> Option<PathBuf> {
+    let mut cur = base.to_path_buf();
+    for comp in rel.split('/').filter(|c| !c.is_empty()) {
+        let exact = cur.join(comp);
+        if exact.exists() {
+            cur = exact;
+            continue;
+        }
+        let mut hits: Vec<PathBuf> = std::fs::read_dir(&cur)
+            .ok()?
+            .filter_map(std::result::Result::ok)
+            .filter(|e| e.file_name().to_string_lossy().eq_ignore_ascii_case(comp))
+            .map(|e| e.path())
+            .collect();
+        hits.sort();
+        cur = hits.into_iter().next()?;
+    }
+    Some(cur)
+}
+
+/// The terrain's visual terrain, its mask-tile atlas and its undergrowth meshes' bounds (the meshes from the level's
+/// `pkg`, `dist`, then the shared bundles). `None` without a readable visual terrain; read only.
+fn ground_source(dir: &Path, lv: &str, bases: &[PathBuf]) -> Option<GroundSource> {
+    let tdir = dir.join("terrain");
+    let name = terrain_name(dir, lv);
+    let visual = find_file(&tdir, &format!("{name}.visual.res"))
+        .and_then(|p| std::fs::read(p).ok())
+        .and_then(|d| bc2_formats::visual_terrain::VisualTerrain::decode(&d).ok())?;
+    let atlas = find_file(&tdir, &format!("{name}.masktileatlas.res")).and_then(|p| std::fs::read(p).ok());
+    let wanted: BTreeSet<String> = visual
+        .shaders
+        .iter()
+        .flat_map(|s| s.groups.iter().flatten())
+        .map(|m| m.mesh.clone())
+        .collect();
+    let mut meshes = BTreeMap::new();
+    for m in wanted {
+        let found = bases
+            .iter()
+            .find_map(|b| find_ci(b, &format!("{m}.res")))
+            .and_then(|p| std::fs::read(p).ok())
+            .and_then(|d| crate::ground::mesh_bounds(&d));
+        if let Some(b) = found {
+            meshes.insert(m.to_ascii_lowercase(), b);
+        }
+    }
+    Some(GroundSource { visual, atlas, meshes })
 }
 
 #[cfg(test)]

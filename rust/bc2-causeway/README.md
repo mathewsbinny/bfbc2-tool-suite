@@ -61,6 +61,15 @@ graph keyed as BFBC2's run-time events key it (object `Enumeration`, `PartCompon
 their seats' entry and exit points; helipads, docks, airstrips; soldier spawns, vehicle spawns, objectives; agent
 classes. Frostbite's Y-up frame is turned Z-up (`(x, y, z)` -> `(x, z, y)`) and DICE's outward triangle winding kept.
 
+Ground cover (`GCOV`, round BOT-18a; `src/ground.rs`): the terrain's undergrowth as the game draws it, per 1 m cell the
+tallest-hiding undergrowth type and its weight. The `<level>.visual.res` patch shaders name each layer's undergrowth
+group (`UgMesh`: density, mask window, scales, view distance); the mask atlas (`<level>.masktileatlas.res`) holds the
+painted masks; the layer weights follow the shader's `UgMaskShaders` blend (top layer down, `rest * mask`, an overlay at
+the bottom), the keep share VEG-UG-7's mask window. A type's height is its mesh's LOD0 bound times the mean Y scale,
+its coverage `1 - exp(-density^2 * footprint)`. Rule layers above the bottom (slope / altitude masks computed in the
+shader) and the destruction layer (empty on a fresh level) give no cover; the scene's `ground_cover` META line lists
+them. Scenes without undergrowth carry no `GCOV` and keep their bytes.
+
 ## Building, and why this crate is outside the workspace
 
 causeway is public (github.com/mathewsbinny/causeway). This crate depends on it by git revision (`rev` in
