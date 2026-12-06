@@ -1889,7 +1889,7 @@
 "depends": [],
 "id": "bc1-bot-01",
 "lane": "done",
-"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): BFBC1 runs BFBC2's entities, squads, seats, objectives, 0x29 orders and destruction events. Bakes: causeway prepare unpacks only BFBC2's sp_common / mp_common, so BFBC1's own common bundles never reach the bake (needs era common sets without overwriting BFBC2's); BFBC1 levels are single bundles, so BOT-09 must fall back when there is no overlay. 8 maps ~1 h in one heavy slot. Gaps: fifth kit unreachable (clamp caps at 4, caches hold 0-3; sent to BOT-LIVE1), no BFBC1 kit-role table, no health regen (bots use the auto-injector), vehicle classing by name substrings misses BFBC1 names, BC1-PORT-04's console seat inputs may leave bot driving dead; Gold Rush crates match BOT-08's scanner (check all 8 maps). Mode: Gold Rush only (Rush-stage planner over crates + reinforcement bonus). Coordinator decisions: acceptance on all 8 maps at full length (user B4). Estimate 8 -> 18 h. HOST-11-LIVE (2026-12-06): on Harbour_Day1 0 of 12 bots spawned; 194 'spawn retry ... team=1 count=1' lines. No earlier live run shows BFBC1 bots spawning. Done 2026-12-06 (bfo ed98505). Root cause (BOTSPAWN-ERAS, 2026-12-06): since HK1b the host accepts pointers 0x10000..0xFFFE0000 (large-address-aware), but 56 checks in the bot DLL still rejected anything above 0x7FFF0000; BFBC2 levels keep server objects below 2 GB, BF1943 and BFBC1 levels above. One range rule now (crates/opfor-bots/src/ptr.rs); kit index kept inside the team's kit list (TeamData+0x2C via TeamEntityData+0x88; 0x6DC280 has no bounds check); a 'spawn skipped ... <reason>' log line replaces 'spawn retry'. Live: Harbour_Day1 (run as Squad Rush) 12/12 on both teams, no SpawnRefused; 4 of 5 kits used (BC1-BOT-02).",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): BFBC1 runs BFBC2's entities, squads, seats, objectives, 0x29 orders and destruction events. Bakes: causeway prepare unpacks only BFBC2's sp_common / mp_common, so BFBC1's own common bundles never reach the bake (needs era common sets without overwriting BFBC2's); BFBC1 levels are single bundles, so BOT-09 must fall back when there is no overlay. 8 maps ~1 h in one heavy slot. Gaps: fifth kit unreachable (clamp caps at 4, caches hold 0-3; sent to BOT-LIVE1), no BFBC1 kit-role table, no health regen (bots use the auto-injector), vehicle classing by name substrings misses BFBC1 names, BC1-PORT-04's console seat inputs may leave bot driving dead; Gold Rush crates match BOT-08's scanner (check all 8 maps). Mode: Gold Rush only (Rush-stage planner over crates + reinforcement bonus). Coordinator decisions: acceptance on all 8 maps at full length (user B4). Estimate 8 -> 18 h. HOST-11-LIVE (2026-12-06): on Harbour_Day1 0 of 12 bots spawned; 194 'spawn retry ... team=1 count=1' lines. No earlier live run shows BFBC1 bots spawning. Done 2026-12-06 (bfo ed98505). Root cause (BOTSPAWN-ERAS, 2026-12-06): since HK1b the host accepts pointers 0x10000..0xFFFE0000 (large-address-aware), but 56 checks in the bot DLL still rejected anything above 0x7FFF0000; BFBC2 levels keep server objects below 2 GB, BF1943 and BFBC1 levels above. One range rule now (crates/opfor-bots/src/ptr.rs); kit index kept inside the team's kit list (TeamData+0x2C via TeamEntityData+0x88; 0x6DC280 has no bounds check); a 'spawn skipped ... <reason>' log line replaces 'spawn retry'. Live: Harbour_Day1 (run as Squad Rush) 12/12 on both teams, no SpawnRefused; 4 of 5 kits used (BC1-BOT-02). Note (2026-12-06): the causeway part of this title (bakes for every BFBC1 MP map) moves to NAV-CONSOLE-01; bots run on the HPD graph (BOT-39) until then.",
 "onRoadmap": false,
 "repo": "bfo · nemesis · causeway",
 "score": {
@@ -1913,8 +1913,8 @@
 "decided": false,
 "depends": [],
 "id": "bc1-bot-02",
-"lane": "next",
-"note": "BOTSPAWN-LIVE (2026-12-06): on Harbour_Day1 bots spawned with 4 of BFBC1's 5 kits per team.",
+"lane": "done",
+"note": "BOTSPAWN-LIVE (2026-12-06): on Harbour_Day1 bots spawned with 4 of BFBC1's 5 kits per team. Done 2026-12-06 (bfo 20032cd, with BOT-39): BFBC1 roles map to all 5 kits (Assault, Demolition, Recon, Specialist, Support); BFBC2 / BF1943 choices unchanged (tests). Live: each Harbour team used 5 of 5 kits.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -4849,8 +4849,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-39",
-"lane": "next",
-"note": "BOTSPAWN-LIVE (2026-12-06): after the 2 GB pointer fix bots spawn 12/12 in every BF1943 level and BFBC1 Harbour, but nothing in the logs shows combat or captures; [dev] bot_combat_log only hooks BFBC2's kill path.",
+"lane": "done",
+"note": "BOTSPAWN-LIVE (2026-12-06): after the 2 GB pointer fix bots spawn 12/12 in every BF1943 level and BFBC1 Harbour, but nothing in the logs shows combat or captures; [dev] bot_combat_log only hooks BFBC2's kill path. Done 2026-12-06 (bfo 20032cd, nemesis 7dffb1d, causeway cc6ad37). Cause: levels without a causeway bake (all BF1943 and BFBC1) gave Nemesis the HPD graph only as a 2 m square navmesh, and path search failed whenever a bot or goal stood off a square (BFBC2 with nav_backend=legacy froze the same way). Fix: crates/opfor-bots/src/hpd_world.rs gives Nemesis the infantry graph as its NavWorld (snapping, A*, walk-swim-walk to Wake's carriers, sight vs terrain). Commander tie-break between equal neutral flags now nearest-first per team (was zone id, so both teams ran for flags 1/2). The combat-log hook at 0x0086DC90 already covers every era. Live: Harbour_Day1 Squad Rush 8 min, 15 kills (7 / 8 per team); Wake Vanilla both teams capture (3 flag changes in 10 min) but 1 kill in 32 min (BOT-40); MP_005 regression 7 kills both sides, 5 flag changes. Left: BOT-40, BOT-41, NAV-CONSOLE-01.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -4866,6 +4866,57 @@
 "v1-bots"
 ],
 "title": "BF1943 and BFBC1 bots spawn but are not seen fighting: no deaths, respawns or flag changes in 4-6 minutes on Wake and Harbour; the per-death combat log is BFBC2-only",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-40",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-40",
+"lane": "next",
+"note": "BOT-39 live (2026-12-06). BOT-38 saw the same at 10-15 m on MP_005; BOT-20 owns human-like aim and must not become an aimbot.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 4
+},
+"tags": [
+"bots",
+"bf1943",
+"bfbc1",
+"live",
+"v1-bots"
+],
+"title": "Bots fire without killing: on Wake fights at 40-80 m never kill (1 kill in 32 min, every kill in all eras at 43 m or less, median 14 m), and after about 3 min on Harbour bots shoot at 13-15 m in the open without kills (likely empty magazines; the host cannot read ammo)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-41",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-41",
+"lane": "next",
+"note": "BOT-39 live (2026-12-06): one team-2 squad on Wake; seen before BOT-39's commander change too.",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots"
+],
+"title": "A squad's orders alternate between two flags about every second, so it dithers instead of moving",
 "version": ""
 },
 {
@@ -11277,6 +11328,32 @@
 "baseline"
 ],
 "title": "Onslaught without the DLC: path data for DICE's stock enemies from causeway (in the form their AI reads)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-CONSOLE-01",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "nav-console-01",
+"lane": "next",
+"note": "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only).",
+"onRoadmap": false,
+"repo": "causeway · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bots",
+"bf1943",
+"bfbc1",
+"causeway"
+],
+"title": "causeway bakes (.cwnav) for every BF1943 and BFBC1 MP level, so console-era bots get walls in sight lines, cover and vehicle domains like BFBC2",
 "version": ""
 },
 {

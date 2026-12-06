@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41"]
 
 [[priority]]
 rank = 2
@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13", "bf43-bot-03", "bc1-fix-10", "bc1-menu-05", "bc1-bot-02", "setup-09"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13", "bf43-bot-03", "bc1-fix-10", "bc1-menu-05", "bc1-bot-02", "setup-09", "nav-console-01"]
 
 [[priority]]
 rank = 3
@@ -1411,7 +1411,7 @@ done = "2026-12-06"
 score = { d = 3, t = 3, h = 18.0 }
 needs_slot = true
 est_h = 18.0
-body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): BFBC1 runs BFBC2's entities, squads, seats, objectives, 0x29 orders and destruction events. Bakes: causeway prepare unpacks only BFBC2's sp_common / mp_common, so BFBC1's own common bundles never reach the bake (needs era common sets without overwriting BFBC2's); BFBC1 levels are single bundles, so BOT-09 must fall back when there is no overlay. 8 maps ~1 h in one heavy slot. Gaps: fifth kit unreachable (clamp caps at 4, caches hold 0-3; sent to BOT-LIVE1), no BFBC1 kit-role table, no health regen (bots use the auto-injector), vehicle classing by name substrings misses BFBC1 names, BC1-PORT-04's console seat inputs may leave bot driving dead; Gold Rush crates match BOT-08's scanner (check all 8 maps). Mode: Gold Rush only (Rush-stage planner over crates + reinforcement bonus). Coordinator decisions: acceptance on all 8 maps at full length (user B4). Estimate 8 -> 18 h. HOST-11-LIVE (2026-12-06): on Harbour_Day1 0 of 12 bots spawned; 194 'spawn retry ... team=1 count=1' lines. No earlier live run shows BFBC1 bots spawning. Done 2026-12-06 (bfo ed98505). Root cause (BOTSPAWN-ERAS, 2026-12-06): since HK1b the host accepts pointers 0x10000..0xFFFE0000 (large-address-aware), but 56 checks in the bot DLL still rejected anything above 0x7FFF0000; BFBC2 levels keep server objects below 2 GB, BF1943 and BFBC1 levels above. One range rule now (crates/opfor-bots/src/ptr.rs); kit index kept inside the team's kit list (TeamData+0x2C via TeamEntityData+0x88; 0x6DC280 has no bounds check); a 'spawn skipped ... <reason>' log line replaces 'spawn retry'. Live: Harbour_Day1 (run as Squad Rush) 12/12 on both teams, no SpawnRefused; 4 of 5 kits used (BC1-BOT-02)."
+body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. v1.0 is all five games, and no task yet put bots into BFBC1's multiplayer. ERA-BOTS-RE 2026-12-05 (_rounds/era-bots-re/plan.md): BFBC1 runs BFBC2's entities, squads, seats, objectives, 0x29 orders and destruction events. Bakes: causeway prepare unpacks only BFBC2's sp_common / mp_common, so BFBC1's own common bundles never reach the bake (needs era common sets without overwriting BFBC2's); BFBC1 levels are single bundles, so BOT-09 must fall back when there is no overlay. 8 maps ~1 h in one heavy slot. Gaps: fifth kit unreachable (clamp caps at 4, caches hold 0-3; sent to BOT-LIVE1), no BFBC1 kit-role table, no health regen (bots use the auto-injector), vehicle classing by name substrings misses BFBC1 names, BC1-PORT-04's console seat inputs may leave bot driving dead; Gold Rush crates match BOT-08's scanner (check all 8 maps). Mode: Gold Rush only (Rush-stage planner over crates + reinforcement bonus). Coordinator decisions: acceptance on all 8 maps at full length (user B4). Estimate 8 -> 18 h. HOST-11-LIVE (2026-12-06): on Harbour_Day1 0 of 12 bots spawned; 194 'spawn retry ... team=1 count=1' lines. No earlier live run shows BFBC1 bots spawning. Done 2026-12-06 (bfo ed98505). Root cause (BOTSPAWN-ERAS, 2026-12-06): since HK1b the host accepts pointers 0x10000..0xFFFE0000 (large-address-aware), but 56 checks in the bot DLL still rejected anything above 0x7FFF0000; BFBC2 levels keep server objects below 2 GB, BF1943 and BFBC1 levels above. One range rule now (crates/opfor-bots/src/ptr.rs); kit index kept inside the team's kit list (TeamData+0x2C via TeamEntityData+0x88; 0x6DC280 has no bounds check); a 'spawn skipped ... <reason>' log line replaces 'spawn retry'. Live: Harbour_Day1 (run as Squad Rush) 12/12 on both teams, no SpawnRefused; 4 of 5 kits used (BC1-BOT-02). Note (2026-12-06): the causeway part of this title (bakes for every BFBC1 MP map) moves to NAV-CONSOLE-01; bots run on the HPD graph (BOT-39) until then."
 scope = "causeway bakes for the BFBC1 MP maps, host glue for BFBC1's player and vehicle entities, BFBC1's 5 kits in the bot kit choice (BOT-10's kit-set rule). Proof live: bots spawn, move, take objectives and use vehicles on every BFBC1 MP map. Live slot. Est 8 h."
 source = "user ruling 2026-12-04 (coordinator session): v1.0 = all five games; v1 bot bar"
 
@@ -1419,15 +1419,16 @@ source = "user ruling 2026-12-04 (coordinator session): v1.0 = all five games; v
 id = "bc1-bot-02"
 code = "BC1-BOT-02"
 title = "BFBC1 bots never use the 5th kit: bot_roster::preferred_kit_index maps roles only to kits 0-3"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "navai"
 tags = ["bots", "bfbc1"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 1.0 }
 needs_slot = true
 est_h = 1.0
-body = "BOTSPAWN-LIVE (2026-12-06): on Harbour_Day1 bots spawned with 4 of BFBC1's 5 kits per team."
+body = "BOTSPAWN-LIVE (2026-12-06): on Harbour_Day1 bots spawned with 4 of BFBC1's 5 kits per team. Done 2026-12-06 (bfo 20032cd, with BOT-39): BFBC1 roles map to all 5 kits (Assault, Demolition, Recon, Specialist, Support); BFBC2 / BF1943 choices unchanged (tests). Live: each Harbour team used 5 of 5 kits."
 scope = "Map roles to every kit the team's kit list has (per era), keep BFBC2 / BF1943 choices unchanged; test; live check rides with BOT-39. Est 1 h."
 source = "BOTSPAWN-LIVE hand-back (coordinator session, 2026-12-06)"
 
@@ -3332,17 +3333,50 @@ source = "HOST-11-LIVE hand-back (coordinator session, 2026-12-06)"
 id = "bot-39"
 code = "BOT-39"
 title = "BF1943 and BFBC1 bots spawn but are not seen fighting: no deaths, respawns or flag changes in 4-6 minutes on Wake and Harbour; the per-death combat log is BFBC2-only"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
+category = "navai"
+tags = ["bots", "bf1943", "bfbc1", "live", "v1-bots"]
+raised = "2026-12-06"
+done = "2026-12-06"
+score = { d = 3, t = 4, h = 5.0 }
+needs_slot = true
+est_h = 5.0
+body = "BOTSPAWN-LIVE (2026-12-06): after the 2 GB pointer fix bots spawn 12/12 in every BF1943 level and BFBC1 Harbour, but nothing in the logs shows combat or captures; [dev] bot_combat_log only hooks BFBC2's kill path. Done 2026-12-06 (bfo 20032cd, nemesis 7dffb1d, causeway cc6ad37). Cause: levels without a causeway bake (all BF1943 and BFBC1) gave Nemesis the HPD graph only as a 2 m square navmesh, and path search failed whenever a bot or goal stood off a square (BFBC2 with nav_backend=legacy froze the same way). Fix: crates/opfor-bots/src/hpd_world.rs gives Nemesis the infantry graph as its NavWorld (snapping, A*, walk-swim-walk to Wake's carriers, sight vs terrain). Commander tie-break between equal neutral flags now nearest-first per team (was zone id, so both teams ran for flags 1/2). The combat-log hook at 0x0086DC90 already covers every era. Live: Harbour_Day1 Squad Rush 8 min, 15 kills (7 / 8 per team); Wake Vanilla both teams capture (3 flag changes in 10 min) but 1 kill in 32 min (BOT-40); MP_005 regression 7 kills both sides, 5 flag changes. Left: BOT-40, BOT-41, NAV-CONSOLE-01."
+scope = "Extend the combat log to the console eras' kill path; find whether bots move, see, fire and capture there (navmesh per level, perception, weapon / fire input in the console kits, capture point reads); fix; live: kills on both sides and flags changing on Wake and Harbour. Est 5 h."
+source = "BOTSPAWN-LIVE hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bot-40"
+code = "BOT-40"
+title = "Bots fire without killing: on Wake fights at 40-80 m never kill (1 kill in 32 min, every kill in all eras at 43 m or less, median 14 m), and after about 3 min on Harbour bots shoot at 13-15 m in the open without kills (likely empty magazines; the host cannot read ammo)"
+lane = "next"
+repos = ["bfo", "nemesis"]
 category = "navai"
 tags = ["bots", "bf1943", "bfbc1", "live", "v1-bots"]
 raised = "2026-12-06"
 score = { d = 3, t = 4, h = 5.0 }
 needs_slot = true
 est_h = 5.0
-body = "BOTSPAWN-LIVE (2026-12-06): after the 2 GB pointer fix bots spawn 12/12 in every BF1943 level and BFBC1 Harbour, but nothing in the logs shows combat or captures; [dev] bot_combat_log only hooks BFBC2's kill path."
-scope = "Extend the combat log to the console eras' kill path; find whether bots move, see, fire and capture there (navmesh per level, perception, weapon / fire input in the console kits, capture point reads); fix; live: kills on both sides and flags changing on Wake and Harbour. Est 5 h."
-source = "BOTSPAWN-LIVE hand-back (coordinator session, 2026-12-06)"
+body = "BOT-39 live (2026-12-06). BOT-38 saw the same at 10-15 m on MP_005; BOT-20 owns human-like aim and must not become an aimbot."
+scope = "Read ammo / magazine state per bot (private decomp) and reload or switch weapon; check range gates and weapon choice per era (BF1943 rifles at 40-80 m), spread and burst control within human-like caps; live: kills on both sides on Wake and steady kills past 3 min on Harbour. Est 5 h."
+source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bot-41"
+code = "BOT-41"
+title = "A squad's orders alternate between two flags about every second, so it dithers instead of moving"
+lane = "next"
+repos = ["nemesis", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 2.0 }
+needs_slot = true
+est_h = 2.0
+body = "BOT-39 live (2026-12-06): one team-2 squad on Wake; seen before BOT-39's commander change too."
+scope = "Find the flip (commander scoring near-equal objectives, hysteresis skipped for urgent orders, or the host's per-10-step re-pick); add hysteresis / commitment; scenario test; live check rides with BOT-40. Est 2 h."
+source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bot-gate1"
@@ -7710,6 +7744,22 @@ source = "ONS-PORT-04 + the user's answer (2026-12-04)"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "without the DLC, the enemies' path data waits for causeway (no NavKit bake)" },
 ]
+
+[[task]]
+id = "nav-console-01"
+code = "NAV-CONSOLE-01"
+title = "causeway bakes (.cwnav) for every BF1943 and BFBC1 MP level, so console-era bots get walls in sight lines, cover and vehicle domains like BFBC2"
+lane = "next"
+repos = ["causeway", "bfo"]
+category = "navai"
+tags = ["bots", "bf1943", "bfbc1", "causeway"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only)."
+scope = "Bake causeway for the 4 BF1943 levels and each BFBC1 MP level from installed data (no EA data committed; bakes made at install), wire bfo to prefer them over hpd_world; live: Wake and Harbour bots path and see as on MP_005. Est 6 h."
+source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "nav-feat"
