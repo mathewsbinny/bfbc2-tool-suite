@@ -4448,6 +4448,31 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-34",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-34",
+"lane": "next",
+"note": "User 2026-12-06: bot behaviour should differ by game mode. BOT-12 covers each mode's objective model and team plan (what to capture or destroy); this covers how bots behave inside it. Examples: Rush attackers value their limited tickets and push in coordinated waves, defenders fortify, mine approaches, defuse armed M-COMs and fall back to the next base; Conquest bots spread over flags, back-cap and react to ticket bleed; Squad Deathmatch and Squad Rush are small-team survival play (careful, tight squads, the SDM vehicle as a prize); BFBC1 Gold Rush leans on destruction; Air Superiority is dogfighting and AA; Onslaught friendlies stay with the human, revive them and conserve the shared lives; mode state matters (last M-COM, low tickets: desperation; big lead: hold). Hardcore (BFBC2) has no 3D spot markers or minimap cues, so BOT-21 / BOT-27 / BOT-28 must not use them there. Standing rule (user 2026-12-06): never perfect, never omniscient.",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Mode-aware bot behaviour: each game mode (and its state) changes how individual bots and squads play, not only the team's objective plan; Hardcore's information rules respected",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,
