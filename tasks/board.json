@@ -4473,6 +4473,31 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-35",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-35",
+"lane": "next",
+"note": "User 2026-12-06: register the commander upgrade as v1. Today StrategicCommanderPolicy (strategic.rs) ranks zones by value, ownership weight, threat and learned pressure, then deals subordinates round-robin over the ranking (Hold own, Assault others) with fixed priority 0.9 / risk 0.45 / WeaponsFree; it has no ticket, time or mode awareness, and no reserve when the host creates no platoons (bfo creates none). Documented as known limits in nemesis BEHAVIOUR_SPEC.md 8.2. Foundation for BOT-32 (pacing director) and BOT-34 (mode profiles). Standing rule (user 2026-12-06): never perfect, never omniscient; the commander's picture comes only from its team's reports plus what the game shows every player.",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Commander upgrade: nemesis's team commander allocates squads by estimated force ratio, keeps and commits a reserve, knows tickets / time / mode state, and varies order priority and risk with the situation",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,
