@@ -4927,8 +4927,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-42",
-"lane": "next",
-"note": "BOT-40 hand-back (2026-12-06): the magazine read works in BFBC2; in BFBC1 every primary reads 6 x 6, and BF1943's ammo model (DICE's BF1943 has its own ammo / resupply rules) leaves dry bots unable to fire. Separately the commander re-assigns some MP_005 squads between two flags every 20 s.",
+"lane": "done",
+"note": "BOT-40 hand-back (2026-12-06): the magazine read works in BFBC2; in BFBC1 every primary reads 6 x 6, and BF1943's ammo model (DICE's BF1943 has its own ammo / resupply rules) leaves dry bots unable to fire. Separately the commander re-assigns some MP_005 squads between two flags every 20 s. Done 2026-12-06 (bfo 84e4a5c, nemesis d9a3849, causeway aaef5de). Findings: the 6x6 primaries are the Saiga-12 / USAS-12 ammo, not a misread: bots never had a weapon selection. The host now sets each bot's selection (ServerPlayer+0xD88 via 0x6590F0) to its kit's default primary (kit Weapons: count +0x1B8, capacity +0x1BC, elements at *(+0x1C0)); live 45/45 set, no crash, but the game then overwrites it (BOT-43). BF1943 dry bots: BF1943's own data has endless reserves (BF43-FIX-05); stop-gap scavenge.rs sends a dry bot to a kit bag from a death it was within 40 m of (Wake: 23 scavenges, 12 refilled within 30 s, dry samples 47 -> 30). Nemesis: squads en route keep their objective unless the new one scores 25% higher, theirs is gone, they arrived or 120 s passed. Live: MP_005 29 kills (13/16), Harbour 81 (39/42), Wake 22 (13/9).",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -4943,6 +4943,31 @@
 "v1-bots"
 ],
 "title": "Bot ammo per era and order churn: BFBC1 primaries all read 6 rounds x 6 magazines (check the read), BF1943 kits read limited ammo with no sidearm so dry bots stay dry until death, and some MP_005 squads swap between two flags at the 20 s hysteresis cadence",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-43",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-43",
+"lane": "next",
+"note": "BOT-42-LIVE (2026-12-06): the selection set via 0x6590F0 is applied at spawn (0x706AF0) and then overwritten: 0x5614B0 -> 0x5611C0 -> 0x6C0FD0 -> 0x6BD480 puts every non-selectable weapon variant (Kobra, Scoped, Slug) in its slot when the soldier has no unlock owner (+0x220); bots have none, so the last slot-0 variant (USAS-12 Slug) wins, in BFBC2 and BFBC1 alike. A test that swapped the weapon after spawn (0x6BCF80) worked for 21/21 bots, then the game crashed at 207 s (eip 0x7EF0F0, null ecx, from 0x785DAD, right after a bot entered a vehicle); reverted, evidence in _rounds/bot-42-live. The defend/attack flip goes through nemesis's immediate defend-own-flag path, which BOT-42's commitment leaves alone.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bots",
+"live",
+"v1-bots"
+],
+"title": "Bots spawn with a shotgun (USAS-12 Slug) instead of their kit's weapon: the game's spawn variant pass overwrites the bot's selection because bot soldiers have no unlock owner; plus one MP_005 squad flipping between defending flag 1 and attacking flag 5 every 21-38 s",
 "version": ""
 },
 {
