@@ -2315,7 +2315,7 @@
 "depends": [],
 "id": "bf43-fix-06",
 "lane": "next",
-"note": "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): name: xenolith register-level copies the MP_012CQ donor, so Name stays MP_012_NAME (PORT VALDEZ) and Port Valdez's music comes along; BF1943's own names are already in the loc and LevelData. Fix: xenolith register-level --desc-from plus a bfo era-tags repair for installs. Mode: the loading movie hard-codes conquest / goldrush / squadrush / tdm and prints 'Missing GM tag:' otherwise; fix with the suite's Onslaught add_mode_case / add_mode_alias on BF1943's two loadingscreen_mp copies, ported into xenolith (coordinator decision: fix at the converter, ~2.5 h). Likely also BFBC1's 8 descriptions (same donor), to check live.",
+"note": "MENU-09 live captures: every BF1943 level's loading screen names the BFBC2 donor level (PORT VALDEZ), and Coral Sea's shows the string 'Missing GM tag: airsuperiority'. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): name: xenolith register-level copies the MP_012CQ donor, so Name stays MP_012_NAME (PORT VALDEZ) and Port Valdez's music comes along; BF1943's own names are already in the loc and LevelData. Fix: xenolith register-level --desc-from plus a bfo era-tags repair for installs. Mode: the loading movie hard-codes conquest / goldrush / squadrush / tdm and prints 'Missing GM tag:' otherwise; fix with the suite's Onslaught add_mode_case / add_mode_alias on BF1943's two loadingscreen_mp copies, ported into xenolith (coordinator decision: fix at the converter, ~2.5 h). Likely also BFBC1's 8 descriptions (same donor), to check live. BF43-FIX-6789 2026-12-05 (_rounds/bf43-fix-6789/results.json + reports/; merged xenolith 5094a82, bfo 8695996; static proof done, live proof in BF43-LIVE-04): each level takes its own title from its Xbox description (CORALSEA2, GUADALCANAL2, IWOJIMA2, WAKEISLAND2); a new xenolith command adds the airsuperiority case to the loading movie; bfo's port runs both and era-tags repairs older installs; movie check 4 failing -> 4 passing, idempotent. Not ported: BF1943's loading music, tips, per-level stills.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2339,7 +2339,7 @@
 "depends": [],
 "id": "bf43-fix-07",
 "lane": "next",
-"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): BF1943's HUD loads igm_mp_cq.swf itself, so deploy1943's igm_mp swap is never used; BFBC2's igm_mp cannot replace it (selectKit / doSpawn vs IGM_STATE_*). Option A (~3.5 h): the Pacific set gets the BFBC2 / Vietnam HUD pair, as the retired Pacific War had. Option C (~10 h): extend BF1943's own deploy screen to 4 kits. Awaiting the user's choice. User 2026-12-05: reuse BFBC2's deploy screen for the BF1943+ Pacific set (option A) but recoloured to BF1943's colour scheme (palette taken from BF1943's own HUD / menu movies), so it reads as BF1943.",
+"note": "BF43-LIVE-03 (movie_probe): BF1943's HUD (hud_root_cq) loads the deploy movie igm_mp_cq by name, but deploy1943 (BF43-SETUP-03) swaps only Menu/igm_mp, so with --kitset bf1943-pacific the player sees 3 blank cards and selectKit('undefined') is sent. Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): BF1943's HUD loads igm_mp_cq.swf itself, so deploy1943's igm_mp swap is never used; BFBC2's igm_mp cannot replace it (selectKit / doSpawn vs IGM_STATE_*). Option A (~3.5 h): the Pacific set gets the BFBC2 / Vietnam HUD pair, as the retired Pacific War had. Option C (~10 h): extend BF1943's own deploy screen to 4 kits. Awaiting the user's choice. User 2026-12-05: reuse BFBC2's deploy screen for the BF1943+ Pacific set (option A) but recoloured to BF1943's colour scheme (palette taken from BF1943's own HUD / menu movies), so it reads as BF1943. BF43-FIX-6789 2026-12-05 (_rounds/bf43-fix-6789/results.json + reports/; merged xenolith 5094a82, bfo 8695996; static proof done, live proof in BF43-LIVE-04): user ruling 2026-12-05: BF1943+ uses BFBC2's deploy screen recoloured to BF1943's palette, Vanilla stays faithful. BF1943's HUD root loads its 3-card screen by name, so the kit set now swaps HUD root + deploy movie together; BF1943+ gets BFBC2's stock pair with the deploy atlas recoloured from BF1943's atlas; era-tags switches both ways byte for byte (--check 11/11 both states). Open: text and vector colours inside the stock movie are still BFBC2's.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2362,7 +2362,7 @@
 "depends": [],
 "id": "bf43-fix-08",
 "lane": "next",
-"note": "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing). Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): the HUD text draws; the grey boxes are images (ticket bars, button, vehicle art). The engine finds a movie's image atlas by the name the movie was loaded under (0xF97590 / 0xFA2AE0); era-ui-input-parity copies hud_root_cq to Menu/hud_root without its atlas, mp_common has none and ww2_common's differs (6 images), so BF1943's own atlas (24,929 B meta) is never found. Fix in bfo era_parity.rs: copy the atlas with the movie, renamed inside the DBX.",
+"note": "BF43-LIVE-03 screenshots: after spawning, BF1943's in-game HUD text renders as blank grey boxes (pre-existing). Research 2026-12-05 (_rounds/bf43-fix-678/plan.md): the HUD text draws; the grey boxes are images (ticket bars, button, vehicle art). The engine finds a movie's image atlas by the name the movie was loaded under (0xF97590 / 0xFA2AE0); era-ui-input-parity copies hud_root_cq to Menu/hud_root without its atlas, mp_common has none and ww2_common's differs (6 images), so BF1943's own atlas (24,929 B meta) is never found. Fix in bfo era_parity.rs: copy the atlas with the movie, renamed inside the DBX. BF43-FIX-6789 2026-12-05 (_rounds/bf43-fix-6789/results.json + reports/; merged xenolith 5094a82, bfo 8695996; static proof done, live proof in BF43-LIVE-04): cause: the engine finds an image atlas by the movie's load name; the aliased hud_root / igm_mp kept their atlas under the _cq name. Each alias now carries its source's atlas (identical bytes in both ingame bundles).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2386,7 +2386,7 @@
 "depends": [],
 "id": "bf43-fix-09",
 "lane": "next",
-"note": "BOT-RE2 (2026-12-05, _rounds/bot-re2/results.json): the converted Zero and Corsair bomb weapon firings carry EiaUndefined, so no input releases bombs.",
+"note": "BOT-RE2 (2026-12-05, _rounds/bot-re2/results.json): the converted Zero and Corsair bomb weapon firings carry EiaUndefined, so no input releases bombs. BF43-FIX-6789 2026-12-05 (_rounds/bf43-fix-6789/results.json + reports/; merged xenolith 5094a82, bfo 8695996; static proof done, live proof in BF43-LIVE-04): the Xbox bomb firings are countermeasure weapons with no input action; the port now sets EiaFireCountermeasure (DICE's flare action) on every level bf1943-level-shaders rebuilds; key X from DICE's shared row, RB added to bfo's BF1943 pad layout; Wake copy: only zero_bombs_firing / corsair_bombs_firing change, 39 others untouched. Bots also need nemesis to press action 11 (BOT-15).",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -2444,6 +2444,31 @@
 "bf1943-plus"
 ],
 "title": "BF1943 horn and landing gear: hard-coded H / G keys read even when the game is not focused, no pad binding, not rebindable",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-LIVE-04",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bf43-live-04",
+"lane": "next",
+"note": "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"live"
+],
+"title": "BF1943 live proof of FIX-06 / 07 / 08 / 09: loading screens, readable HUD, BF1943+ recoloured deploy, bombs on Wake",
 "version": ""
 },
 {
@@ -3932,7 +3957,7 @@
 "depends": [],
 "id": "bot-15",
 "lane": "next",
-"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01). BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): BF43-RE-01 closed: Zero / Corsair pilots use BFBC2's air input (throttle 0, yaw 4, pitch 5, roll 6, fire 8, gear 36); air exit allowed; parachute = EIA 28 while falling (0x6A57F0); the LCVP release is already server-side, bots need a host trigger from their throttle and the one-slot request becomes a queue; nemesis applies bail-out itself.",
+"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01). BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): BF43-RE-01 closed: Zero / Corsair pilots use BFBC2's air input (throttle 0, yaw 4, pitch 5, roll 6, fire 8, gear 36); air exit allowed; parachute = EIA 28 while falling (0x6A57F0); the LCVP release is already server-side, bots need a host trigger from their throttle and the one-slot request becomes a queue; nemesis applies bail-out itself. BF43-FIX-6789 2026-12-05: Zero / Corsair bombs now use EiaFireCountermeasure; bots must press action 11 to bomb.",
 "onRoadmap": false,
 "repo": "nemesis · bfo",
 "score": {
