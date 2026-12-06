@@ -12232,15 +12232,16 @@ source = "LIVE-05 (coordinator session, 2026-12-06)"
 id = "setup-08"
 code = "SETUP-08"
 title = "Install order: gm3-data must run after era-ui-input-parity, which otherwise drops the GM3 entries"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "release"
 tags = ["setup", "install"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 1.0 }
 needs_slot = true
 est_h = 1.0
-body = "BF43-FIX-10 (2026-12-06) found era-ui-input-parity rewrites the files gm3-data adds entries to, so running gm3-data first loses them."
+body = "BF43-FIX-10 (2026-12-06) found era-ui-input-parity rewrites the files gm3-data adds entries to, so running gm3-data first loses them. Done 2026-12-06 (bfo 519f3ae): gm3-data was run inside sync-cache (order held by accident); now its own Core step after era-tags-bf1943 and both era-parity steps, before sync-cache; sequence test extended."
 scope = "Make gm3-data depend on era-ui-input-parity in opfor-cli's INSTALL_GRAPH, extend SETUP-07's sequence test. Est 1 h."
 source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 

@@ -17745,8 +17745,8 @@
 "decided": false,
 "depends": [],
 "id": "setup-08",
-"lane": "next",
-"note": "BF43-FIX-10 (2026-12-06) found era-ui-input-parity rewrites the files gm3-data adds entries to, so running gm3-data first loses them.",
+"lane": "done",
+"note": "BF43-FIX-10 (2026-12-06) found era-ui-input-parity rewrites the files gm3-data adds entries to, so running gm3-data first loses them. Done 2026-12-06 (bfo 519f3ae): gm3-data was run inside sync-cache (order held by accident); now its own Core step after era-tags-bf1943 and both era-parity steps, before sync-cache; sequence test extended.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
