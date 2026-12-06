@@ -4377,7 +4377,7 @@
 "depends": [],
 "id": "bot-20",
 "lane": "next",
-"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot).",
+"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot). BOT-40 (2026-12-06) baseline hit rate per range (Harbour): 0-10 m 14%, 10-25 m 11%, 25-50 m 3.4%, 50-80 m 0.9%, 80+ m 0%; Wake and MP_005 in _rounds/bot-40/results.json.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4876,8 +4876,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-40",
-"lane": "next",
-"note": "BOT-39 live (2026-12-06). BOT-38 saw the same at 10-15 m on MP_005; BOT-20 owns human-like aim and must not become an aimbot.",
+"lane": "done",
+"note": "BOT-39 live (2026-12-06). BOT-38 saw the same at 10-15 m on MP_005; BOT-20 owns human-like aim and must not become an aimbot. Done 2026-12-06 (bfo 7d92bee, nemesis 4770bc4, causeway c7fa6b4). Main cause: the client-side input hook held the bot state lock while the server updated bots, so 30-50% of bot updates in fights got no input (bots stood still firing a stale trigger at a stale aim); the hook now steps in only when no server update ran for 1 s (0 missed updates after). Also fixed: aim eye-to-body by posture (was foot-to-foot), sights raised past 12 m, lead from bullet speeds 320-480 m/s (was 2-4x slow), magazine read from the soldier (reload, top up, hold when dry, limited ammo not fired past 75 m), dry primary switches to the sidearm via slot select 0x68E1C0 (old input went to gadget slots). Live: Wake Vanilla 10 min 16 kills (8/8, every minute from minute 4); Harbour 10 min 79 kills (40/39; before 5); MP_005 8 min 22 kills (8/14), 7 flag changes (before 5 kills). Hit-rate baseline for BOT-20 (Harbour): 0-10 m 14%, 10-25 m 11%, 25-50 m 3.4%, 50-80 m 0.9%, 80+ m 0%.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -4903,8 +4903,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-41",
-"lane": "next",
-"note": "BOT-39 live (2026-12-06): one team-2 squad on Wake; seen before BOT-39's commander change too.",
+"lane": "done",
+"note": "BOT-39 live (2026-12-06): one team-2 squad on Wake; seen before BOT-39's commander change too. Done 2026-12-06 (bfo 7d92bee, nemesis 4770bc4): the host re-sent every flag owner each step, clearing all squad orders on every plan; now only real owner changes are sent and unchanged reports keep the order hysteresis. Scenario test: 58 order changes in 60 s before, passes after. Left: the commander still moves some MP_005 squads between two flags at the 20 s hysteresis cadence (BOT-42).",
 "onRoadmap": false,
 "repo": "nemesis · bfo",
 "score": {
@@ -4917,6 +4917,32 @@
 "v1-bots"
 ],
 "title": "A squad's orders alternate between two flags about every second, so it dithers instead of moving",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-42",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-42",
+"lane": "next",
+"note": "BOT-40 hand-back (2026-12-06): the magazine read works in BFBC2; in BFBC1 every primary reads 6 x 6, and BF1943's ammo model (DICE's BF1943 has its own ammo / resupply rules) leaves dry bots unable to fire. Separately the commander re-assigns some MP_005 squads between two flags every 20 s.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 4
+},
+"tags": [
+"bots",
+"bfbc1",
+"bf1943",
+"v1-bots"
+],
+"title": "Bot ammo per era and order churn: BFBC1 primaries all read 6 rounds x 6 magazines (check the read), BF1943 kits read limited ammo with no sidearm so dry bots stay dry until death, and some MP_005 squads swap between two flags at the 20 s hysteresis cadence",
 "version": ""
 },
 {

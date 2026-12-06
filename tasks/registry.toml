@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
 
 [[priority]]
 rank = 2
@@ -3033,7 +3033,7 @@ raised = "2026-12-06"
 score = { d = 3, t = 4, h = 14.0 }
 needs_slot = true
 est_h = 14.0
-body = "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot)."
+body = "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot). BOT-40 (2026-12-06) baseline hit rate per range (Harbour): 0-10 m 14%, 10-25 m 11%, 25-50 m 3.4%, 50-80 m 0.9%, 80+ m 0%; Wake and MP_005 in _rounds/bot-40/results.json."
 scope = "Aim controller in nemesis driven by personality / difficulty: reaction time distribution, second-order flick + settle, tracking error that grows with target angular speed, per-weapon recoil model from the weapon data with imperfect compensation, burst length by range, lead error, hit-zone choice, max turn rate, flinch on damage. Tests: hit-rate curves vs distance / target speed within human ranges per difficulty; no frame-perfect snaps. Live check vs a human. Est 14 h."
 source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
 
@@ -3350,15 +3350,16 @@ source = "BOTSPAWN-LIVE hand-back (coordinator session, 2026-12-06)"
 id = "bot-40"
 code = "BOT-40"
 title = "Bots fire without killing: on Wake fights at 40-80 m never kill (1 kill in 32 min, every kill in all eras at 43 m or less, median 14 m), and after about 3 min on Harbour bots shoot at 13-15 m in the open without kills (likely empty magazines; the host cannot read ammo)"
-lane = "next"
+lane = "done"
 repos = ["bfo", "nemesis"]
 category = "navai"
 tags = ["bots", "bf1943", "bfbc1", "live", "v1-bots"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 5.0 }
 needs_slot = true
 est_h = 5.0
-body = "BOT-39 live (2026-12-06). BOT-38 saw the same at 10-15 m on MP_005; BOT-20 owns human-like aim and must not become an aimbot."
+body = "BOT-39 live (2026-12-06). BOT-38 saw the same at 10-15 m on MP_005; BOT-20 owns human-like aim and must not become an aimbot. Done 2026-12-06 (bfo 7d92bee, nemesis 4770bc4, causeway c7fa6b4). Main cause: the client-side input hook held the bot state lock while the server updated bots, so 30-50% of bot updates in fights got no input (bots stood still firing a stale trigger at a stale aim); the hook now steps in only when no server update ran for 1 s (0 missed updates after). Also fixed: aim eye-to-body by posture (was foot-to-foot), sights raised past 12 m, lead from bullet speeds 320-480 m/s (was 2-4x slow), magazine read from the soldier (reload, top up, hold when dry, limited ammo not fired past 75 m), dry primary switches to the sidearm via slot select 0x68E1C0 (old input went to gadget slots). Live: Wake Vanilla 10 min 16 kills (8/8, every minute from minute 4); Harbour 10 min 79 kills (40/39; before 5); MP_005 8 min 22 kills (8/14), 7 flag changes (before 5 kills). Hit-rate baseline for BOT-20 (Harbour): 0-10 m 14%, 10-25 m 11%, 25-50 m 3.4%, 50-80 m 0.9%, 80+ m 0%."
 scope = "Read ammo / magazine state per bot (private decomp) and reload or switch weapon; check range gates and weapon choice per era (BF1943 rifles at 40-80 m), spread and burst control within human-like caps; live: kills on both sides on Wake and steady kills past 3 min on Harbour. Est 5 h."
 source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
 
@@ -3366,17 +3367,34 @@ source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
 id = "bot-41"
 code = "BOT-41"
 title = "A squad's orders alternate between two flags about every second, so it dithers instead of moving"
-lane = "next"
+lane = "done"
 repos = ["nemesis", "bfo"]
 category = "navai"
 tags = ["bots", "v1-bots"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 2.0 }
 needs_slot = true
 est_h = 2.0
-body = "BOT-39 live (2026-12-06): one team-2 squad on Wake; seen before BOT-39's commander change too."
+body = "BOT-39 live (2026-12-06): one team-2 squad on Wake; seen before BOT-39's commander change too. Done 2026-12-06 (bfo 7d92bee, nemesis 4770bc4): the host re-sent every flag owner each step, clearing all squad orders on every plan; now only real owner changes are sent and unchanged reports keep the order hysteresis. Scenario test: 58 order changes in 60 s before, passes after. Left: the commander still moves some MP_005 squads between two flags at the 20 s hysteresis cadence (BOT-42)."
 scope = "Find the flip (commander scoring near-equal objectives, hysteresis skipped for urgent orders, or the host's per-10-step re-pick); add hysteresis / commitment; scenario test; live check rides with BOT-40. Est 2 h."
 source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bot-42"
+code = "BOT-42"
+title = "Bot ammo per era and order churn: BFBC1 primaries all read 6 rounds x 6 magazines (check the read), BF1943 kits read limited ammo with no sidearm so dry bots stay dry until death, and some MP_005 squads swap between two flags at the 20 s hysteresis cadence"
+lane = "next"
+repos = ["bfo", "nemesis"]
+category = "navai"
+tags = ["bots", "bfbc1", "bf1943", "v1-bots"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "BOT-40 hand-back (2026-12-06): the magazine read works in BFBC2; in BFBC1 every primary reads 6 x 6, and BF1943's ammo model (DICE's BF1943 has its own ammo / resupply rules) leaves dry bots unable to fire. Separately the commander re-assigns some MP_005 squads between two flags every 20 s."
+scope = "Verify the magazine / reserve offsets per era against the private decomp and DICE's weapon data; follow each era's resupply rule (ammo boxes, resupply on respawn, BF1943's own behaviour); commitment for squads already en route (no swap unless the new objective is clearly better); tests; live check rides with the next bot live round. Est 3 h."
+source = "BOT-40 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bot-gate1"
