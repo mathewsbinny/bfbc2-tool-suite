@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18"]
 
 [[priority]]
 rank = 2
@@ -2786,9 +2786,25 @@ raised = "2026-12-05"
 score = { d = 3, t = 4, h = 18.0 }
 needs_slot = true
 est_h = 18.0
-body = "User 2026-12-05: bots must not laser through grass. Today nemesis perception.rs marks a contact visible at confidence 1.0 the instant LOS + FOV + range pass (60 m); grass and most bushes have no collision, so a prone player in tall grass is in the open to a bot. Design (user approved): (1) causeway bake writes a ~1 m concealment grid per level (grass height + density from the terrain ground-cover layers, collision-less foliage volumes); (2) detection accumulates per observer-target pair, rate from distance, view-edge angle, target stance vs grass height at the target, grass along the last metres of the sight line; movement, sprinting, firing, a team spot marker and having just shot the bot cut concealment; lost contacts keep a last-known position for suppressive fire; (3) aim error and settle time scale with concealment. Fairness: concealment applies only within the grass draw distance the human's graphics setting uses (GFX-04 included), so hiding works the same both ways. Research first: how DICE's AI / materials treated foliage (see-through material flags, Kynapse SP vision); match DICE where it had rules."
+body = "User 2026-12-05: bots must not laser through grass. Today nemesis perception.rs marks a contact visible at confidence 1.0 the instant LOS + FOV + range pass (60 m); grass and most bushes have no collision, so a prone player in tall grass is in the open to a bot. Design (user approved): (1) causeway bake writes a ~1 m concealment grid per level (grass height + density from the terrain ground-cover layers, collision-less foliage volumes); (2) detection accumulates per observer-target pair, rate from distance, view-edge angle, target stance vs grass height at the target, grass along the last metres of the sight line; movement, sprinting, firing, a team spot marker and having just shot the bot cut concealment; lost contacts keep a last-known position for suppressive fire; (3) aim error and settle time scale with concealment. Fairness: concealment applies only within the grass draw distance the human's graphics setting uses (GFX-04 included), so hiding works the same both ways. Research first: how DICE's AI / materials treated foliage (see-through material flags, Kynapse SP vision); match DICE where it had rules. BOT-17 round 2026-12-05 (_rounds/bot-17/results.json; merged nemesis 556d8eb, causeway d825101, bfo 80251aa). Built: per observer-target detection meter (distance, view-centre angle, stance vs grass height, grass on the last 8 m; opaque bushes block), cover cut by moving / sprinting / firing / team spot / having shot the bot, last-known position with up to 3 s suppressive fire, aim spread + settle grow with cover; protocol 0.3 (sprinting, firing, spotted flags). causeway bake writes a 1 m concealment grid (GCOV scene chunk, CONC nav chunk, chained into the digest; no ground cover = byte-identical). Host: grass setting from [dev] bot_grass, else the player's settings.ini Undergrowth (read-only), else Medium/High; Enhanced scale 2.0 until GFX-04. DICE findings (battlefield-decomp-work/bfbc2-decomp/notes/bot-17-foliage-visibility.md): DICE's AI sight ray passes only SeeThrough material (0x20000000), so bushes block; terrain grass has no physics and never hid anyone from DICE's bots; matched DICE's grass draw distance / fade (Low 0.5, Medium = High 1.0, max 2.0), 0.1 s reaction, 15 deg central cone, 1 s contact loss. 9 new sim scenarios. Remaining work in BOT-18 (real ground-cover data, host stance / firing / spotted, live check)."
 scope = "Research 3 h; concealment grid in causeway (+ bake digest) 6 h; nemesis detection meter + aim error 6 h, deterministic, unit + sim scenarios (prone in grass unseen at mid range, seen when firing / sprinting / spotted, seen beyond grass distance); live check vs a prone human or virtual pad 3 h. Est 18 h. Sits with BOT-03 (nem-fire1)."
 source = "user 2026-12-05 (coordinator session)"
+
+[[task]]
+id = "bot-18"
+code = "BOT-18"
+title = "Grass concealment live: ground-cover data from each level's Visual.res into the causeway bake, host reads stance / firing / spotted, live check"
+lane = "next"
+repos = ["suite", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "combat"]
+raised = "2026-12-05"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "BOT-17 (2026-12-05) built the concealment model, but real levels carry no ground-cover data yet: the suite's bc2-causeway adapter must write it from each level's Visual.res (terrain ground-cover layers: height, density); until then the host logs 'no CONC layer' and bots still see through grass. The host also does not yet read the target's stance, firing or spotted state (needs RE); movement / sprint cues come from velocity already."
+scope = "(1) bc2-causeway adapter: ground-cover layers from Visual.res -> GCOV, re-bake the BFBC2 levels (then BFBC1 / BF1943 with their era common sets), 4 h. (2) host RE: soldier stance, firing and spotted state -> nemesis flags, 3 h. (3) live check per _rounds/bot-17/results.json live_check_plan (Medium: prone in tall grass at 25-35 m unseen 10 s; firing / sprinting / spotted reveals; seen beyond 48 m or on Low; Enhanced hides to ~96 m; suppressive fire on lost contact), game-window captures only, 3 h. Est 10 h."
+source = "round BOT-17 (2026-12-05)"
 
 [[task]]
 id = "bot-gate1"
