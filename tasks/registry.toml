@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36"]
 
 [[priority]]
 rank = 2
@@ -3115,17 +3115,34 @@ source = "user 2026-12-06 (coordinator session)"
 id = "bot-35"
 code = "BOT-35"
 title = "Commander upgrade: nemesis's team commander allocates squads by estimated force ratio, keeps and commits a reserve, knows tickets / time / mode state, and varies order priority and risk with the situation"
-lane = "next"
+lane = "done"
 repos = ["nemesis", "bfo"]
 category = "navai"
 tags = ["bots", "v1-bots", "believability"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 8.0 }
 needs_slot = true
 est_h = 8.0
-body = "User 2026-12-06: register the commander upgrade as v1. Today StrategicCommanderPolicy (strategic.rs) ranks zones by value, ownership weight, threat and learned pressure, then deals subordinates round-robin over the ranking (Hold own, Assault others) with fixed priority 0.9 / risk 0.45 / WeaponsFree; it has no ticket, time or mode awareness, and no reserve when the host creates no platoons (bfo creates none). Documented as known limits in nemesis BEHAVIOUR_SPEC.md 8.2. Foundation for BOT-32 (pacing director) and BOT-34 (mode profiles). Standing rule (user 2026-12-06): never perfect, never omniscient; the commander's picture comes only from its team's reports plus what the game shows every player."
+body = "User 2026-12-06: register the commander upgrade as v1. Today StrategicCommanderPolicy (strategic.rs) ranks zones by value, ownership weight, threat and learned pressure, then deals subordinates round-robin over the ranking (Hold own, Assault others) with fixed priority 0.9 / risk 0.45 / WeaponsFree; it has no ticket, time or mode awareness, and no reserve when the host creates no platoons (bfo creates none). Documented as known limits in nemesis BEHAVIOUR_SPEC.md 8.2. Foundation for BOT-32 (pacing director) and BOT-34 (mode profiles). Standing rule (user 2026-12-06): never perfect, never omniscient; the commander's picture comes only from its team's reports plus what the game shows every player. Done 2026-12-06 (nemesis a553f17): commander::plan_forces (enemy per objective only from reported contacts; need-based allocation, nearest free squad), a quarter-of-squads reserve without platoons, regroup below 40 %, ModeState postures Normal / Cautious / HoldLead / AllIn, per-order priority / risk / ROE; Rust API set_mode_state and C ABI nemesis_world_set_*; phase16 sim tests incl. hidden enemies ignored. Allocation is no longer round-robin even without mode state. The host feed is BOT-36."
 scope = "Force-ratio allocation: estimate enemy strength per objective from reported contacts (and BOT-27 maps once built), assign squads to meet it instead of round-robin; commander-level reserve (hold back, commit on heavy-contact reports, regroup) without needing platoons; mode-state inputs from the host (tickets, time left, armed M-COMs, flag counts) through the integration API; priority, acceptable risk and ROE computed per order from situation and mode state. Sim scenarios: uneven enemy pressure draws more squads; reserve committed when a flag is threatened; low tickets change the plan; honesty audit shows no hidden information. Update BEHAVIOUR_SPEC.md 8. Est 8 h."
 source = "user 2026-12-06 (coordinator session)"
+
+[[task]]
+id = "bot-36"
+code = "BOT-36"
+title = "Host feeds the commander the match state: bump battlefield-opfor's nemesis pin to a553f17+ and report tickets, time left, flags held and M-COM / crate charges per era through set_mode_state"
+lane = "next"
+repos = ["bfo"]
+category = "navai"
+tags = ["bots", "v1-bots"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "BOT-35 (nemesis a553f17) gave the commander force allocation, a reserve and mode postures, but they only use match state if the host reports it. bfo pins nemesis at 2af9c0f. Only information every player sees on screen may be fed (BEHAVIOUR_SPEC rule 1). Standing rule (user 2026-12-06): never perfect, never omniscient."
+scope = "Bump the nemesis rev in crates/opfor-host/Cargo.toml (and the lock); read each era's mode state from the game (BFBC2 Conquest / Rush / SQDM / SQRUSH tickets and clock, M-COM armed / destroyed; BFBC1 Gold Rush crates; BF1943 Conquest / Air Superiority) via the private decomp; call TacticalAgentManager::set_mode_state each replan; mode name from the era layer. Tests: a fake game state produces the expected ModeState; live: the log shows postures changing in a Rush round as M-COMs fall. Est 6 h."
+source = "BOT-35 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bot-gate1"

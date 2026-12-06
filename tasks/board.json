@@ -4530,8 +4530,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-35",
-"lane": "next",
-"note": "User 2026-12-06: register the commander upgrade as v1. Today StrategicCommanderPolicy (strategic.rs) ranks zones by value, ownership weight, threat and learned pressure, then deals subordinates round-robin over the ranking (Hold own, Assault others) with fixed priority 0.9 / risk 0.45 / WeaponsFree; it has no ticket, time or mode awareness, and no reserve when the host creates no platoons (bfo creates none). Documented as known limits in nemesis BEHAVIOUR_SPEC.md 8.2. Foundation for BOT-32 (pacing director) and BOT-34 (mode profiles). Standing rule (user 2026-12-06): never perfect, never omniscient; the commander's picture comes only from its team's reports plus what the game shows every player.",
+"lane": "done",
+"note": "User 2026-12-06: register the commander upgrade as v1. Today StrategicCommanderPolicy (strategic.rs) ranks zones by value, ownership weight, threat and learned pressure, then deals subordinates round-robin over the ranking (Hold own, Assault others) with fixed priority 0.9 / risk 0.45 / WeaponsFree; it has no ticket, time or mode awareness, and no reserve when the host creates no platoons (bfo creates none). Documented as known limits in nemesis BEHAVIOUR_SPEC.md 8.2. Foundation for BOT-32 (pacing director) and BOT-34 (mode profiles). Standing rule (user 2026-12-06): never perfect, never omniscient; the commander's picture comes only from its team's reports plus what the game shows every player. Done 2026-12-06 (nemesis a553f17): commander::plan_forces (enemy per objective only from reported contacts; need-based allocation, nearest free squad), a quarter-of-squads reserve without platoons, regroup below 40 %, ModeState postures Normal / Cautious / HoldLead / AllIn, per-order priority / risk / ROE; Rust API set_mode_state and C ABI nemesis_world_set_*; phase16 sim tests incl. hidden enemies ignored. Allocation is no longer round-robin even without mode state. The host feed is BOT-36.",
 "onRoadmap": false,
 "repo": "nemesis · bfo",
 "score": {
@@ -4545,6 +4545,30 @@
 "believability"
 ],
 "title": "Commander upgrade: nemesis's team commander allocates squads by estimated force ratio, keeps and commits a reserve, knows tickets / time / mode state, and varies order priority and risk with the situation",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-36",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-36",
+"lane": "next",
+"note": "BOT-35 (nemesis a553f17) gave the commander force allocation, a reserve and mode postures, but they only use match state if the host reports it. bfo pins nemesis at 2af9c0f. Only information every player sees on screen may be fed (BEHAVIOUR_SPEC rule 1). Standing rule (user 2026-12-06): never perfect, never omniscient.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots"
+],
+"title": "Host feeds the commander the match state: bump battlefield-opfor's nemesis pin to a553f17+ and report tickets, time left, flags held and M-COM / crate charges per era through set_mode_state",
 "version": ""
 },
 {
