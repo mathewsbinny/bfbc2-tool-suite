@@ -4971,6 +4971,31 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-44",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-44",
+"lane": "next",
+"note": "User (2026-12-06): a cover system generated from the navmesh, not hand-authored. Much exists: causeway's CW11 bake generates cover points (full / half), exposure per point, pairs blocked by one destructible part, role vantage points, lanes and chokes; causeway-nemesis passes CoverQuery to nemesis; nemesis has find_cover_position, a cover reservation table and take-cover / reload-in-cover utilities. Never proven live: BOT-22 assumes bots do not use cover. Console eras (BF1943, BFBC1) have no causeway bake yet (NAV-CONSOLE-01), so no cover there until it lands.",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"live"
+],
+"title": "Dynamic cover system live: bots use causeway's generated cover (CW11 tactical layer) in matches - move to cover under fire, crouch behind half cover, peek and fire, reload and heal in cover, no stacking; cover a destructible part guarded is dropped when it breaks; a run-time fallback from navmesh edges and ray tests where the bake has none",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,

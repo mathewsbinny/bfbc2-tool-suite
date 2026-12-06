@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["bot-12", "bot-16", "bot-15", "host-02", "host-13", "bot-43", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
+tasks = ["bot-12", "bot-16", "bot-15", "host-02", "host-13", "bot-43", "bot-44", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
 
 [[priority]]
 rank = 2
@@ -3414,6 +3414,22 @@ est_h = 4.0
 body = "BOT-42-LIVE (2026-12-06): the selection set via 0x6590F0 is applied at spawn (0x706AF0) and then overwritten: 0x5614B0 -> 0x5611C0 -> 0x6C0FD0 -> 0x6BD480 puts every non-selectable weapon variant (Kobra, Scoped, Slug) in its slot when the soldier has no unlock owner (+0x220); bots have none, so the last slot-0 variant (USAS-12 Slug) wins, in BFBC2 and BFBC1 alike. A test that swapped the weapon after spawn (0x6BCF80) worked for 21/21 bots, then the game crashed at 207 s (eip 0x7EF0F0, null ecx, from 0x785DAD, right after a bot entered a vehicle); reverted, evidence in _rounds/bot-42-live. The defend/attack flip goes through nemesis's immediate defend-own-flag path, which BOT-42's commitment leaves alone."
 scope = "Fix at spawn, not after: give bot soldiers an unlock owner that owns nothing (as an unranked human) or skip the variant pass for bots at the 0x6C0FD0 call; prove kit default primaries on MP_005 and Harbour, no crash over a full round including vehicle entries; check whether 0x7EF0F0 also occurs without the swap test; add commitment / hysteresis to the immediate defend path. Est 4 h."
 source = "BOT-42-LIVE hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bot-44"
+code = "BOT-44"
+title = "Dynamic cover system live: bots use causeway's generated cover (CW11 tactical layer) in matches - move to cover under fire, crouch behind half cover, peek and fire, reload and heal in cover, no stacking; cover a destructible part guarded is dropped when it breaks; a run-time fallback from navmesh edges and ray tests where the bake has none"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "User (2026-12-06): a cover system generated from the navmesh, not hand-authored. Much exists: causeway's CW11 bake generates cover points (full / half), exposure per point, pairs blocked by one destructible part, role vantage points, lanes and chokes; causeway-nemesis passes CoverQuery to nemesis; nemesis has find_cover_position, a cover reservation table and take-cover / reload-in-cover utilities. Never proven live: BOT-22 assumes bots do not use cover. Console eras (BF1943, BFBC1) have no causeway bake yet (NAV-CONSOLE-01), so no cover there until it lands."
+scope = "Live-trace the cover path on MP_005 / MP_012GR (nemesis TakeCover intent -> causeway CoverQuery -> host motor: move, stance crouch / prone by cover height, peek-and-fire facing, reload / heal in cover); fix the breaks; weight cover against objective pressure and personality hooks (BOT-19 later); invalidate cover whose destructible part is destroyed (host destruction events -> causeway dynamic tiles); a run-time fallback that samples cover around the bot from navmesh border edges plus ray tests when no baked point is near; extend to console eras when NAV-CONSOLE-01 lands. Proof: per-session counts of cover moves, time in cover under fire, deaths in the open vs in cover, compared with BOT-40/42 sessions. Est 10 h."
+source = "User request (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bot-gate1"
