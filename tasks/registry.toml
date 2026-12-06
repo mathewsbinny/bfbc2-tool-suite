@@ -12319,15 +12319,16 @@ source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 id = "setup-09"
 code = "SETUP-09"
 title = "Installed opfor-cli is stale (Dec 3) and silently ignores --kitset, so Setup's BF1943+ switch cannot stamp the Pacific kit set; unknown options must also fail loudly"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "release"
 tags = ["setup", "bf1943", "install"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 1.5 }
 needs_slot = true
 est_h = 1.5
-body = "BOTSPAWN-LIVE (2026-12-06): BF1943+ needed a newer opfor-cli build to apply the kit set; the installed one accepted --kitset and did nothing."
+body = "BOTSPAWN-LIVE (2026-12-06): BF1943+ needed a newer opfor-cli build to apply the kit set; the installed one accepted --kitset and did nothing. Done 2026-12-06 (bfo 908493c): opfor-cli checks every command's arguments against opfor_vfs::cli_spec (70 commands); an unknown option, a missing value or an extra positional is an error listing what the command accepts (tests keep the table in step with dispatch and the options the source reads). New 'opfor-cli version' prints the option table's fingerprint; Setup runs it before every CLI call and refuses a CLI without it (every build before this one) or with a different fingerprint, naming the exe and how to replace it. cli_spec::REVISION must be bumped by hand when behaviour changes without an option change. Setup's BF1943+ Repair list (17 args incl. --bf1943-kitset bf1943-pacific) and 96 other lists are accepted by the CLI; a fake-tree test proves the kit-set steps re-run and leave both teams with 4 Pacific kits. Local install: utility/opfor-cli.exe and Setup.exe must be replaced with this build (the new Setup refuses the old CLI). Follow-up idea: a 'switch kit set only' action lighter than Repair."
 scope = "Make the install refresh its own opfor-cli (or check its version against the repo's and refuse a stale one), make unknown CLI options an error, and prove the BF1943+ switch from Setup on a fresh install. Est 1.5 h."
 source = "BOTSPAWN-LIVE hand-back (coordinator session, 2026-12-06)"
 
