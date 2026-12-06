@@ -2484,8 +2484,8 @@
 "decided": false,
 "depends": [],
 "id": "bf43-fix-11",
-"lane": "next",
-"note": "BF43-FIX-10 live (2026-12-06): on BF1943+ the levels load to the recoloured deploy screen, but the kit weapon slots are empty and the soldier never spawns, by pad, keys or dev auto-deploy. Vanilla spawns fine.",
+"lane": "done",
+"note": "BF43-FIX-10 live (2026-12-06): on BF1943+ the levels load to the recoloured deploy screen, but the kit weapon slots are empty and the soldier never spawns, by pad, keys or dev auto-deploy. Vanilla spawns fine. Done 2026-12-06 (bfo a9641c2): BFBC2's deploy screen builds kit rows at 0x778750 and looks each weapon up by its own name (0x93C4D0, shared_config WeaponData map built by 0x9381F0); the WW2 weapons had no entries under their names, so all 49 drew empty. opfor-cli weapons1943.rs (from era_tags) gives each kit weapon its own entry copied by PersistentWeapon id. Spawn: the BFBC2 PC screen spawns only from ENTER BATTLE (doSpawn 0x764020; pad / keys are HOST-08); dev auto-deploy assumed per-frame resends (true only of Vanilla's igm_mp_cq) and was gated on the match scene. Live: spawned on all 4 BF1943+ levels with kits 0-3. Left: BF43-UI-02, BF43-FIX-13.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2523,6 +2523,30 @@
 "live"
 ],
 "title": "BF1943 Corsair: the propeller renders as a black square with yellow blades, and the plane ignores throttle on the carrier deck in the dev harness (so the bomb drop cannot be reached)",
+"version": ""
+},
+{
+"category": "bf1943-native",
+"code": "BF43-FIX-13",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-13",
+"lane": "next",
+"note": "BF43-FIX-11 (2026-12-06) blocked Guadalcanal and Iwo Jima's auto-deploy; the fix stopped auto-deploy depending on the scene, but the flip itself remains and other scene-gated host features may misbehave.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 4
+},
+"tags": [
+"bf1943",
+"host"
+],
+"title": "BF1943 levels: a main-menu readyToLogin during level load flips the host's scene back to InMenu",
 "version": ""
 },
 {
@@ -3260,6 +3284,31 @@
 "live"
 ],
 "title": "BF1943 loading screens say 'RUSSIAN ARMY' with white icons, and the deploy screen's left-hand button text is cut off",
+"version": ""
+},
+{
+"category": "menus",
+"code": "BF43-UI-02",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-ui-02",
+"lane": "next",
+"note": "BF43-FIX-11 (2026-12-06): names now show, but the weapon textures live in async/ondemand_awards-00.fbrb and only their DBX entries are in the startup; Vietnam's TNT donor is white too, so donor choice alone does not fix it.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bf1943",
+"ui",
+"live"
+],
+"title": "BF1943+ deploy and HUD: kit weapon pictures draw as white boxes, and an unidentified green list panel shows at the right of the spawned HUD",
 "version": ""
 },
 {

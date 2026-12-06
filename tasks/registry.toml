@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13"]
 
 [[priority]]
 rank = 3
@@ -1801,15 +1801,16 @@ source = "LIVE-05 (coordinator session, 2026-12-06)"
 id = "bf43-fix-11"
 code = "BF43-FIX-11"
 title = "BF1943+ cannot spawn: the deploy screen's kit weapon slots render empty, no pad or key input spawns, and the dev auto-deploy never fires (its resends setting)"
-lane = "next"
+lane = "done"
 repos = ["bfo"]
 category = "bf1943-native"
 tags = ["bf1943", "live"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 4.0 }
 needs_slot = true
 est_h = 4.0
-body = "BF43-FIX-10 live (2026-12-06): on BF1943+ the levels load to the recoloured deploy screen, but the kit weapon slots are empty and the soldier never spawns, by pad, keys or dev auto-deploy. Vanilla spawns fine."
+body = "BF43-FIX-10 live (2026-12-06): on BF1943+ the levels load to the recoloured deploy screen, but the kit weapon slots are empty and the soldier never spawns, by pad, keys or dev auto-deploy. Vanilla spawns fine. Done 2026-12-06 (bfo a9641c2): BFBC2's deploy screen builds kit rows at 0x778750 and looks each weapon up by its own name (0x93C4D0, shared_config WeaponData map built by 0x9381F0); the WW2 weapons had no entries under their names, so all 49 drew empty. opfor-cli weapons1943.rs (from era_tags) gives each kit weapon its own entry copied by PersistentWeapon id. Spawn: the BFBC2 PC screen spawns only from ENTER BATTLE (doSpawn 0x764020; pad / keys are HOST-08); dev auto-deploy assumed per-frame resends (true only of Vanilla's igm_mp_cq) and was gated on the match scene. Live: spawned on all 4 BF1943+ levels with kits 0-3. Left: BF43-UI-02, BF43-FIX-13."
 scope = "Compare the + deploy screen's kit data and input path with Vanilla's (era-tags, kit tables, deploy movie bindings); fix; live proof: spawn on all 4 BF1943+ levels, kit weapons shown. Est 4 h."
 source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 
@@ -1828,6 +1829,22 @@ est_h = 4.0
 body = "BF43-FIX-10 live (2026-12-06), Wake, Vanilla. The throttle may be the dev harness's input mapping for planes rather than the game; check both."
 scope = "Propeller: find its material / shader (alpha-tested or blur disc) and fix the translation; throttle: check the plane input bindings in the pad / key maps vs BF1943's, and the dev harness; then finish BF43-LIVE-04's bomb drop. Est 4 h."
 source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-fix-13"
+code = "BF43-FIX-13"
+title = "BF1943 levels: a main-menu readyToLogin during level load flips the host's scene back to InMenu"
+lane = "next"
+repos = ["bfo"]
+category = "bf1943-native"
+tags = ["bf1943", "host"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 2.0 }
+needs_slot = true
+est_h = 2.0
+body = "BF43-FIX-11 (2026-12-06) blocked Guadalcanal and Iwo Jima's auto-deploy; the fix stopped auto-deploy depending on the scene, but the flip itself remains and other scene-gated host features may misbehave."
+scope = "Trace which movie sends readyToLogin during load, ignore it once a level load has started (or fix its source), test; live: scene stays InGame through load on all 4 levels. Est 2 h."
+source = "BF43-FIX-11 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bf43-flight"
@@ -2281,6 +2298,22 @@ est_h = 4.0
 body = "LIVE-05 (2026-12-06), BF1943 Vanilla. Captures under _rounds/live-05/captures/v_*."
 scope = "Find where the faction name and icons come from (BFBC2's loading-screen team strings vs BF1943's US / Japan), map them per BF1943 level; fix the deploy button's text box width or font scale; live proof by capture. Est 4 h."
 source = "LIVE-05 (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-ui-02"
+code = "BF43-UI-02"
+title = "BF1943+ deploy and HUD: kit weapon pictures draw as white boxes, and an unidentified green list panel shows at the right of the spawned HUD"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["bf1943", "ui", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "BF43-FIX-11 (2026-12-06): names now show, but the weapon textures live in async/ondemand_awards-00.fbrb and only their DBX entries are in the startup; Vietnam's TNT donor is white too, so donor choice alone does not fix it."
+scope = "Find how BFBC2 streams the kit weapon images (the on-demand awards bundle) and make BF1943's weapons resolve to loaded textures (load the bundle, or add the images to the startup); identify the green panel (HUD movie / widget) and fix or hide it per BF1943+'s design; live proof by capture. Est 4 h."
+source = "BF43-FIX-11 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bf43-variants"
