@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26"]
 
 [[priority]]
 rank = 2
@@ -2822,6 +2822,134 @@ est_h = 10.0
 body = "BOT-17 (2026-12-05) built the concealment model, but real levels carry no ground-cover data yet: the suite's bc2-causeway adapter must write it from each level's Visual.res (terrain ground-cover layers: height, density); until then the host logs 'no CONC layer' and bots still see through grass. The host also does not yet read the target's stance, firing or spotted state (needs RE); movement / sprint cues come from velocity already. BOT-18a 2026-12-06 (_rounds/bot-18a/results.json; merged suite 1f55da08, bfo b8b94ca): parts 1 and 2 built, static only. (1) bc2-causeway src/ground.rs reads each level's undergrowth from <level>.visual.res, the mask atlas and LOD0 mesh sizes, weighted as the game's UgMaskShaders do, into GCOV at 1 m; suite pins causeway d825101. MP_005 dry grass 0.702 m (DICE 0.65-0.75), 10,074 cells; MP_007 snow grass 0.791 m on only 27 cells (masks nearly empty). Re-bake of 35 levels: only GCOV / CONC / META change, 34 gain GCOV (MP_005 62,676 CONC cells, MP_004 1,412,707), SP_007 unresolved layer names = no cover; deterministic. BF1943 undergrowth meshes are BFBC2 stand-ins (bake must look them up); BFBC1 console undergrowth unverified; each era's common set must be mounted. (2) host: stance soldier+0x120 -> +0x60 (0 stand, 1 crouch, 2 prone); firing = EiaFire of ServerPlayer+0xC38 -> +0x1A0 -> +0x28, held 2 s (DICE FireKeepTime); spotted = controlled entity +0x44 in {1,2} (set 0x006B2710, cleared 0x006B27D0); mapped to nemesis CROUCHED / PRONE / FIRING / SPOTTED, 3 unit tests. Remaining: part (3) live check (plan in _rounds/bot-18a/results.json), which also proves the three reads."
 scope = "(1) bc2-causeway adapter: ground-cover layers from Visual.res -> GCOV, re-bake the BFBC2 levels (then BFBC1 / BF1943 with their era common sets), 4 h. (2) host RE: soldier stance, firing and spotted state -> nemesis flags, 3 h. (3) live check per _rounds/bot-17/results.json live_check_plan (Medium: prone in tall grass at 25-35 m unseen 10 s; firing / sprinting / spotted reveals; seen beyond 48 m or on Low; Enhanced hides to ~96 m; suppressive fire on lost contact), game-window captures only, 3 h. Est 10 h."
 source = "round BOT-17 (2026-12-05)"
+
+[[task]]
+id = "bot-19"
+code = "BOT-19"
+title = "Bot personalities: per-bot traits (aggression, patience, accuracy, reaction, risk tolerance, preferred kit / weapon, squad cohesion) so bots play as rushers, campers, flankers, medics who revive, snipers who hold"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "User 2026-12-06: bots must feel human; today every bot runs one profile. Traits are seeded per bot (deterministic for replays) and drawn from distributions per difficulty; personalities shape every other layer (aim, movement, objective play, kit choice). Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Trait model + archetypes in nemesis, seeded per bot name; traits feed decision weights, kit choice (with Randomised MP kits), squad cohesion, retreat thresholds; Hub / Setup exposes a mix preset. Sim scenarios: different archetypes produce measurably different behaviour on the same map; replays identical. Est 10 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-20"
+code = "BOT-20"
+title = "Human-like bot aim: reaction delay, flick with overshoot and settle, tracking lag, imperfect recoil control, burst discipline at range, lead with error, body-first aim with skill-based headshots, turn-rate limits, flinch when hit"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 14.0 }
+needs_slot = true
+est_h = 14.0
+body = "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Aim controller in nemesis driven by personality / difficulty: reaction time distribution, second-order flick + settle, tracking error that grows with target angular speed, per-weapon recoil model from the weapon data with imperfect compensation, burst length by range, lead error, hit-zone choice, max turn rate, flinch on damage. Tests: hit-rate curves vs distance / target speed within human ranges per difficulty; no frame-perfect snaps. Live check vs a human. Est 14 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-21"
+code = "BOT-21"
+title = "Bots hear and investigate: footsteps, gunfire and explosions give a direction with uncertainty, bots investigate, clear corners and forget; they use the same cues a human gets (e.g. the minimap marker from unsuppressed fire)"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "User 2026-12-06. nemesis perception already has a hearing range (45 m) but sounds give exact positions; this makes sound a fuzzy cue. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Sound events from the host (weapon fire with suppressor flag, footsteps by stance / speed, explosions, vehicles) with loudness and occlusion approximations; perception stores a bearing + range estimate with error; investigate behaviour (approach, check corners via causeway cover / visibility data, give up and forget); minimap-marker parity with BFBC2's unsuppressed-fire rule. Sim tests: suppressed vs unsuppressed, investigation ends after decay. Est 10 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-22"
+code = "BOT-22"
+title = "Bots move like players: strafing in fights, prone / crouch under suppression, sprint cover to cover, reload and heal in cover, back off when hurt, varied routes and flanking instead of one shortest path"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 14.0 }
+needs_slot = true
+est_h = 14.0
+body = "User 2026-12-06. Uses causeway's tactical layer (CW11: cover points, exposure, vantage points, lanes) and BOT-17 concealment. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Combat movement in nemesis: strafe / jiggle patterns by personality, suppression meter driving stance, cover-to-cover bounding with sprint, reload / heal triggers that seek cover first, retreat thresholds, route variety (cost noise per bot, flank lanes, avoiding learned danger from BOT-25). Sim + live: no robotic straight-line approaches; varied paths across repeated rounds. Est 14 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-23"
+code = "BOT-23"
+title = "Bots use BFBC2's destruction like players: collapse an M-COM building in Rush, blow walls off sniper positions, shoot through thin cover by material, leave buildings about to collapse, open new routes with explosives"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 14.0 }
+needs_slot = true
+est_h = 14.0
+body = "User 2026-12-06. The old breach-links task (BOTS-BREACH) was dropped; this replaces it on causeway's destruction-aware data. BFBC2's material penetration rules are known (bc2-material-slots RE). Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Destruction knowledge per level from causeway (destructible walls / buildings, their health and what they expose); tactics: target building supports holding an M-COM, breach to flank, remove cover hiding a known enemy, penetrable-material fire; danger: evacuate a building near collapse. Host hooks for destruction events and building health. Tests on MP levels with Rush M-COMs. Live: an M-COM destroyed by collapse. Est 14 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-24"
+code = "BOT-24"
+title = "Bot voice callouts in each era's own soldier VO: reloading, grenade, enemy spotted, need medic / ammo, objective calls, order acknowledgements"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "User 2026-12-06. Uses the games' own VO (BFBC2 soldier VO; BF1943's ported VO; BFBC1 VO streams being extracted). Faithful-display rules from BOT-14 apply where an era lacked a callout. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Find how the game triggers soldier VO for a player (private decomp), call it from the host for bots on nemesis events; per-era VO tables; rate limiting so callouts stay natural; 3D positioned like a human squadmate's. Live: callouts heard from bot squadmates in BFBC2, BFBC1, BF1943. Est 8 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-25"
+code = "BOT-25"
+title = "Bots learn on every map in every era: per-map danger and success statistics (where bots die, deadly sniper spots, routes that work), adapting during a session and kept across sessions"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "User 2026-12-06: extends BF43-BOT-02 (ww2-learn1, BF1943 only, Phoenix-style statistics, facts and ideas only) to all eras and maps. Adapts to the human's habits (counter-snipe or flank a repeated sniping spot) without omniscience: it learns from what bots experienced, not from hidden positions. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Stats stored on causeway nav nodes / tiles per level: deaths, kills, objective success per lane, decayed over time; feeds route cost (BOT-22), vantage choice and threat expectations; per-session adaptation with a cap; storage in bfo's user data, resettable from the Hub. Tests: repeated deaths in a lane shift route choice; reset works. Est 12 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-26"
+code = "BOT-26"
+title = "Honest bot difficulty: presets (and an optional adaptive mode) that only move reaction time, aim skill and tactical skill along a spectrum; never perfect, never omniscient; an audit that bots read no hidden information"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 10.0 }
+needs_slot = true
+est_h = 10.0
+body = "User 2026-12-06: difficulty must be honest. Replaces the dropped ORS-BOT8 (bot phase 8). Presets set the trait distributions of BOT-19 and BOT-20; adaptive mode shifts them within a band from the human's performance, never beyond the human-like caps. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
+scope = "Difficulty presets in Setup / Hub per era; adaptive mode (off by default) with logged adjustments; a perception audit: every input nemesis receives is checked to be observable to a human in that seat (no positions through walls, no unheard / unseen enemies, no map-wide knowledge beyond spotting / minimap rules), enforced by a test harness that fails on hidden-information use. Est 10 h."
+source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
 
 [[task]]
 id = "bot-gate1"

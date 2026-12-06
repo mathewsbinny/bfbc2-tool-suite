@@ -4073,6 +4073,206 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-19",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-19",
+"lane": "next",
+"note": "User 2026-12-06: bots must feel human; today every bot runs one profile. Traits are seeded per bot (deterministic for replays) and drawn from distributions per difficulty; personalities shape every other layer (aim, movement, objective play, kit choice). Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Bot personalities: per-bot traits (aggression, patience, accuracy, reaction, risk tolerance, preferred kit / weapon, squad cohesion) so bots play as rushers, campers, flankers, medics who revive, snipers who hold",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-20",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-20",
+"lane": "next",
+"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 14.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Human-like bot aim: reaction delay, flick with overshoot and settle, tracking lag, imperfect recoil control, burst discipline at range, lead with error, body-first aim with skill-based headshots, turn-rate limits, flinch when hit",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-21",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-21",
+"lane": "next",
+"note": "User 2026-12-06. nemesis perception already has a hearing range (45 m) but sounds give exact positions; this makes sound a fuzzy cue. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Bots hear and investigate: footsteps, gunfire and explosions give a direction with uncertainty, bots investigate, clear corners and forget; they use the same cues a human gets (e.g. the minimap marker from unsuppressed fire)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-22",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-22",
+"lane": "next",
+"note": "User 2026-12-06. Uses causeway's tactical layer (CW11: cover points, exposure, vantage points, lanes) and BOT-17 concealment. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 14.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Bots move like players: strafing in fights, prone / crouch under suppression, sprint cover to cover, reload and heal in cover, back off when hurt, varied routes and flanking instead of one shortest path",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-23",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-23",
+"lane": "next",
+"note": "User 2026-12-06. The old breach-links task (BOTS-BREACH) was dropped; this replaces it on causeway's destruction-aware data. BFBC2's material penetration rules are known (bc2-material-slots RE). Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 14.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Bots use BFBC2's destruction like players: collapse an M-COM building in Rush, blow walls off sniper positions, shoot through thin cover by material, leave buildings about to collapse, open new routes with explosives",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-24",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-24",
+"lane": "next",
+"note": "User 2026-12-06. Uses the games' own VO (BFBC2 soldier VO; BF1943's ported VO; BFBC1 VO streams being extracted). Faithful-display rules from BOT-14 apply where an era lacked a callout. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Bot voice callouts in each era's own soldier VO: reloading, grenade, enemy spotted, need medic / ammo, objective calls, order acknowledgements",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-25",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-25",
+"lane": "next",
+"note": "User 2026-12-06: extends BF43-BOT-02 (ww2-learn1, BF1943 only, Phoenix-style statistics, facts and ideas only) to all eras and maps. Adapts to the human's habits (counter-snipe or flank a repeated sniping spot) without omniscience: it learns from what bots experienced, not from hidden positions. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Bots learn on every map in every era: per-map danger and success statistics (where bots die, deadly sniper spots, routes that work), adapting during a session and kept across sessions",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-26",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-26",
+"lane": "next",
+"note": "User 2026-12-06: difficulty must be honest. Replaces the dropped ORS-BOT8 (bot phase 8). Presets set the trait distributions of BOT-19 and BOT-20; adaptive mode shifts them within a band from the human's performance, never beyond the human-like caps. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 10.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Honest bot difficulty: presets (and an optional adaptive mode) that only move reaction time, aim skill and tactical skill along a spectrum; never perfect, never omniscient; an audit that bots read no hidden information",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,
