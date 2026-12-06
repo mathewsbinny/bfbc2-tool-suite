@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13", "bf43-bot-03"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13", "bf43-bot-03", "bc1-fix-10", "bc1-menu-05"]
 
 [[priority]]
 rank = 3
@@ -546,15 +546,16 @@ source = "FIX6 results.json (V1, decisions_needed)"
 id = "apt-report-01"
 code = "APT-REPORT-01"
 title = "Re-port every console APT movie with xenolith 20036d4's static-text fix: BFBC1's movies and mainmenu-bf1943-x360, bump bfo's xenolith pin, then remove bfo's fix_apt_stext_endian (it patches them wrongly)"
-lane = "next"
+lane = "done"
 repos = ["bfo", "xenolith"]
 category = "menus"
 tags = ["bfbc1", "bf1943", "apt"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 3.0 }
 needs_slot = true
 est_h = 3.0
-body = "BF43-FIX-10 found xenolith swapped APT static-text records with the wrong layout; every console movie converted before 20036d4 carries undrawable text. BFBC1's movies have the same defect, and bfo's fix_apt_stext_endian patch is wrong for them."
+body = "BF43-FIX-10 found xenolith swapped APT static-text records with the wrong layout; every console movie converted before 20036d4 carries undrawable text. BFBC1's movies have the same defect, and bfo's fix_apt_stext_endian patch is wrong for them. Done 2026-12-06 (bfo b2c3b81): xenolith pin 20036d4; every console movie's static text checked at install (console-movies step, opfor-cli stext-check); fix_apt_stext_endian removed; bfbc1-ui-parity re-ports HUD bundles every time. Repair (install --only bfbc1,bf1943 --repair, 9069 s) took stext-check from 909 to 0 undrawable; a stale HUD bundle is caught by console-movies, which tells the user to run --repair. Live smoke (APT-SMOKE): BFBC1 menus, loading movies, MP HUD + pause, BF1943 Vanilla menus, autosave dialog, Air Superiority load and Coral Sea deploy / HUD / pause all draw; no fault at 0x012F9CF2 / 0x01305620 in 7 sessions. One first-launch hang (not responding > 45 s opening the re-ported mainmenu-00, no crash record; the retry was fine): check one cold start after deploy. BFBC1 SP HUD not seen (black screen, BC1-FIX-10)."
 scope = "Bump the xenolith revision bfo builds utility/xenolith.exe from; re-port BFBC1 movies and mainmenu-bf1943-x360; run opfor-apt's stext checker over every installed console movie (0 undrawable records); delete fix_apt_stext_endian and its callers; live smoke of a BFBC1 menu and HUD. Est 3 h."
 source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 
@@ -1530,6 +1531,22 @@ scope = "Root cause each in the converted data vs the Xbox source or in the host
 source = "round BC1-FIX-08 (2026-12-06)"
 
 [[task]]
+id = "bc1-fix-10"
+code = "BC1-FIX-10"
+title = "BFBC1 campaign: after the level intro the screen stays black (SP_01 and SP_02), and START is ignored during the intro, so the SP HUD and pause menu are never seen"
+lane = "next"
+repos = ["bfo"]
+category = "bfbc1"
+tags = ["bfbc1", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "APT-SMOKE (2026-12-06) on SP_01: the loading movie and subtitles draw and the HUD and pause movies load with no fault, but the game ignores START during the intro and then stays black; LIVE-05 saw the same black screen on SP_02, so it predates APT-REPORT-01."
+scope = "Find why the post-intro view stays black (camera / player spawn hand-off, a render pass, or the intro never ending) and why START is ignored during it; fix; live: SP_01 and SP_02 reach play with HUD and pause menu drawn. Est 4 h."
+source = "APT-SMOKE hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
 id = "bc1-map-01"
 code = "BC1-MAP-01"
 title = "BFBC1's faithful 3D minimap on every BFBC1 level (MMAP0 / MMAP1 proved one level): HUD minimap and full map panel, positions and shape as the Xbox draws them"
@@ -1560,6 +1577,22 @@ est_h = 19.0
 body = "BC1-MENU-RE (2026-12-05, _rounds/bc1-menu-re/results.json; addresses in battlefield-decomp-work/bfbc1-decomp/notes/menu_background_re.md). Background: Bink per mission via LastPlayedLevel -> menuConfig.LevelMovies -> Movies/UIMAspNN, with SPnn_Menu_Wave music. Collectables: real-time 3D, each Gunrack slot -> Scenes/UI/Gunrack/<w>_ui (mesh, Granny turn anim, light) in a 1280x720 background UI view from Scenes/UIBackground with the mission movie behind; bfo's gunrack table lacks the camera offsets. bfbc1-movies copies a fixed 9-file list and skips attraction, logos / Dolby, introfr, pregameover, MP tutorials, Gold extras (1.35 GB); the USA disc has no DE/IT/JP/ES intro / tutorial files. Risks: BFBC2's page-transition movies cutting the loop, Xbox loop flag false (unconfirmed), briefing player conflict, BFBC2 menu music on top, no LastPlayedLevel in bfo's profile. Movies and music stay user-supplied, never committed. User decisions 2026-12-05: (1) Setup and bfbc1-movies accept a loose extracted disc folder (e.g. a ReXGlue-style assets folder with Output/xenon/movies) as well as the ISO. (2) Install ALL skipped disc movies, Gold extras included: attraction, ea_logo_hd, dolbydigital, introfr, pregameover, mptutenglish / mptutfrench, gold/* (behind-the-scenes bts800kbps + 8 MP map tutorials, 1.35 GB, played from Extras > tutorial movies via ExtraMovies.TutorialMovies). (3) Background playback: research compatibility with BFBC2's own movie playback FIRST (looping one movie, page-transition cuts, music, briefing player); a host-driven player only if BFBC2's cannot hold it faithfully (user prefers our own player in that case)."
 scope = "MB1 extract the skipped movies in the CLI; MB2 carry movies into bfbc1-era-ui with a level-to-movie table; MB3 RE BFBC2's own background handler (0x77D625); MB4 host picks the movie by LastPlayedLevel (profile field added) and plays the mission menu music, BFBC2's on top silenced; MB5 attract mode + first-boot intro; MB6 gunrack camera offsets for the Collectables previews; MB7 live check against the reference screenshots. Est 19 h."
 source = "round BC1-MENU-RE (2026-12-05); user 2026-12-05"
+
+[[task]]
+id = "bc1-menu-05"
+code = "BC1-MENU-05"
+title = "BFBC1 MP pause menu: its sub-pages do not open with A"
+lane = "next"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "menus", "input"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 1.5 }
+needs_slot = true
+est_h = 1.5
+body = "APT-SMOKE (2026-12-06) on Harbour: the pause menu draws, but pressing A on its items opens nothing."
+scope = "Trace the pause movie's item activation (pad mapping or the movie's button bindings) against the Xbox behaviour; fix; live: each pause sub-page opens and closes. Est 1.5 h."
+source = "APT-SMOKE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bc1-port-03"

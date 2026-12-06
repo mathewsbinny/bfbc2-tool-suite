@@ -623,8 +623,8 @@
 "decided": false,
 "depends": [],
 "id": "apt-report-01",
-"lane": "next",
-"note": "BF43-FIX-10 found xenolith swapped APT static-text records with the wrong layout; every console movie converted before 20036d4 carries undrawable text. BFBC1's movies have the same defect, and bfo's fix_apt_stext_endian patch is wrong for them.",
+"lane": "done",
+"note": "BF43-FIX-10 found xenolith swapped APT static-text records with the wrong layout; every console movie converted before 20036d4 carries undrawable text. BFBC1's movies have the same defect, and bfo's fix_apt_stext_endian patch is wrong for them. Done 2026-12-06 (bfo b2c3b81): xenolith pin 20036d4; every console movie's static text checked at install (console-movies step, opfor-cli stext-check); fix_apt_stext_endian removed; bfbc1-ui-parity re-ports HUD bundles every time. Repair (install --only bfbc1,bf1943 --repair, 9069 s) took stext-check from 909 to 0 undrawable; a stale HUD bundle is caught by console-movies, which tells the user to run --repair. Live smoke (APT-SMOKE): BFBC1 menus, loading movies, MP HUD + pause, BF1943 Vanilla menus, autosave dialog, Air Superiority load and Coral Sea deploy / HUD / pause all draw; no fault at 0x012F9CF2 / 0x01305620 in 7 sessions. One first-launch hang (not responding > 45 s opening the re-ported mainmenu-00, no crash record; the retry was fine): check one cold start after deploy. BFBC1 SP HUD not seen (black screen, BC1-FIX-10).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2073,6 +2073,30 @@
 "version": ""
 },
 {
+"category": "bfbc1",
+"code": "BC1-FIX-10",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bc1-fix-10",
+"lane": "next",
+"note": "APT-SMOKE (2026-12-06) on SP_01: the loading movie and subtitles draw and the HUD and pause movies load with no fault, but the game ignores START during the intro and then stays black; LIVE-05 saw the same black screen on SP_02, so it predates APT-REPORT-01.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bfbc1",
+"live"
+],
+"title": "BFBC1 campaign: after the level intro the screen stays black (SP_01 and SP_02), and START is ignored during the intro, so the SP HUD and pause menu are never seen",
+"version": ""
+},
+{
 "category": "eras",
 "code": "BC1-MAP-01",
 "contention": false,
@@ -2120,6 +2144,31 @@
 "v1"
 ],
 "title": "BFBC1 front end as on the Xbox: mission background movie + menu music by LastPlayedLevel, attract mode after 20 s idle, first-boot intro, Collectables 3D weapon previews",
+"version": ""
+},
+{
+"category": "menus",
+"code": "BC1-MENU-05",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bc1-menu-05",
+"lane": "next",
+"note": "APT-SMOKE (2026-12-06) on Harbour: the pause menu draws, but pressing A on its items opens nothing.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 1.5,
+"t": 4
+},
+"tags": [
+"bfbc1",
+"menus",
+"input"
+],
+"title": "BFBC1 MP pause menu: its sub-pages do not open with A",
 "version": ""
 },
 {
