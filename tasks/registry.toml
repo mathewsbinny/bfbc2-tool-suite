@@ -1836,15 +1836,16 @@ source = "round BF43-LIVE-03 (2026-12-05), _rounds/bf43-live-03/results.json; bf
 id = "bf43-fix-09"
 code = "BF43-FIX-09"
 title = "BF1943 Zero and Corsair cannot drop bombs: the converted bomb firings have no input action (EiaUndefined) for humans or bots"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "vehicles"]
 raised = "2026-12-05"
+done = "2026-12-06"
 score = { d = 1, t = 4, h = 1.5 }
 needs_slot = true
 est_h = 1.5
-body = "BOT-RE2 (2026-12-05, _rounds/bot-re2/results.json): the converted Zero and Corsair bomb weapon firings carry EiaUndefined, so no input releases bombs. BF43-FIX-6789 2026-12-05 (_rounds/bf43-fix-6789/results.json + reports/; merged xenolith 5094a82, bfo 8695996; static proof done, live proof in BF43-LIVE-04): the Xbox bomb firings are countermeasure weapons with no input action; the port now sets EiaFireCountermeasure (DICE's flare action) on every level bf1943-level-shaders rebuilds; key X from DICE's shared row, RB added to bfo's BF1943 pad layout; Wake copy: only zero_bombs_firing / corsair_bombs_firing change, 39 others untouched. Bots also need nemesis to press action 11 (BOT-15)."
+body = "BOT-RE2 (2026-12-05, _rounds/bot-re2/results.json): the converted Zero and Corsair bomb weapon firings carry EiaUndefined, so no input releases bombs. BF43-FIX-6789 2026-12-05 (_rounds/bf43-fix-6789/results.json + reports/; merged xenolith 5094a82, bfo 8695996; static proof done, live proof in BF43-LIVE-04): the Xbox bomb firings are countermeasure weapons with no input action; the port now sets EiaFireCountermeasure (DICE's flare action) on every level bf1943-level-shaders rebuilds; key X from DICE's shared row, RB added to bfo's BF1943 pad layout; Wake copy: only zero_bombs_firing / corsair_bombs_firing change, 39 others untouched. Bots also need nemesis to press action 11 (BOT-15). Done 2026-12-06 (xenolith d884e6d, bfo 6dfd548 pin). BF1943's Xbox data has no input action on any firing: a countermeasure-weapon firing fires on the countermeasure button (Zero / Corsair bombs, Sherman coax). The bombs were already fixed by BF43-FIX-6789 (xenolith 5094a82); the remaining mismatch was the Sherman coax firing with the cannon (main trigger) on Wake, Guadalcanal, Iwo Jima. xenolith ports/bf1943 fire_inputs.rs now gives such firings their mounting seats' action: air EiaFireCountermeasure, land EiaAltFire (RB in bfo's BF1943 land layout); unmounted or mixed firings are left and logged. Proof: every firing on all 4 levels has its mapped action (25 per land level, 21 Coral Sea), 0 undefined. The install needs utility/xenolith.exe rebuilt, the 4 BF1943 levels re-ported and era-tags re-run. Found: the Chi-Ha coax MG is missing from the converted levels, air-raid firings absent, Sherman coax hint shows the wrong button."
 scope = "Map the bomb firing to BF1943's own bomb action as the Xbox data does (compare the source data; fix in xenolith's BF1943 vehicle port), re-port the planes, check the PC key / pad binding exists. Proof: static read-back of the action id; live: a human and a bot drop a bomb on Wake. Est 1.5 h."
 source = "round BOT-RE2 (2026-12-05)"
 
@@ -1894,7 +1895,7 @@ raised = "2026-12-06"
 score = { d = 3, t = 4, h = 4.0 }
 needs_slot = true
 est_h = 4.0
-body = "BF43-FIX-10 live (2026-12-06), Wake, Vanilla. The throttle may be the dev harness's input mapping for planes rather than the game; check both."
+body = "BF43-FIX-10 live (2026-12-06), Wake, Vanilla. The throttle may be the dev harness's input mapping for planes rather than the game; check both. BF43-FIX-09 (2026-12-06): the throttle cause is not the input mapping: the FIX-10 harness pressed BFBC2-style controls (left stick up + RT, which is fire in BF1943, and pad X) instead of LT, BF1943's plane throttle."
 scope = "Propeller: find its material / shader (alpha-tested or blur disc) and fix the translation; throttle: check the plane input bindings in the pad / key maps vs BF1943's, and the dev harness; then finish BF43-LIVE-04's bomb drop. Est 4 h."
 source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 
@@ -1954,7 +1955,7 @@ raised = "2026-12-05"
 score = { d = 2, t = 3, h = 2.0 }
 needs_slot = true
 est_h = 2.0
-body = "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags. LIVE-05 (2026-12-06): Vanilla passes (Coral Sea loading screen says Air Superiority, the other three Conquest, no 'Missing'; HUD text renders; 3 kit cards and each kit spawned on all 4 levels). BF1943+ crashes loading all 4 levels and the Wake bomb test crashed entering a Corsair, both at 0x01305620 (BF43-FIX-10); the BF1943+ deploy recolour and the bombs remain to prove after FIX-10. BF43-FIX-10 live (2026-12-06): BF1943+ loads all 4 levels and shows the recoloured deploy screen; a Vanilla Corsair can be entered. Left: the bomb drop (the plane did not respond to throttle in the dev harness; RB / X released nothing visible) and spawning in BF1943+ (BF43-FIX-11)."
+body = "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags. LIVE-05 (2026-12-06): Vanilla passes (Coral Sea loading screen says Air Superiority, the other three Conquest, no 'Missing'; HUD text renders; 3 kit cards and each kit spawned on all 4 levels). BF1943+ crashes loading all 4 levels and the Wake bomb test crashed entering a Corsair, both at 0x01305620 (BF43-FIX-10); the BF1943+ deploy recolour and the bombs remain to prove after FIX-10. BF43-FIX-10 live (2026-12-06): BF1943+ loads all 4 levels and shows the recoloured deploy screen; a Vanilla Corsair can be entered. Left: the bomb drop (the plane did not respond to throttle in the dev harness; RB / X released nothing visible) and spawning in BF1943+ (BF43-FIX-11). BF43-FIX-09 (2026-12-06) checks: static read-back 'xenolith bf1943 fire-inputs' (bombs EiaFireCountermeasure on 4 levels, coax EiaAltFire on 3); take off with LT (BF1943's plane throttle), RB (vpad 0x0200) drops a bomb from Zero and Corsair, keyboard X drops a bomb (if not, record which ww2_common air input map copy wins); Sherman RT fires only the cannon, RB only the coax."
 scope = "Live, game-window captures only (no desktop grabs): Coral Sea loading screen shows Air Superiority, the other three Conquest, no 'Missing'; Vanilla HUD text readable on all 4 levels; BF1943+ shows 4 recoloured cards on all 4 levels and every kit spawns, Vanilla still 3 cards; a human drops a bomb on Wake with RB and with X (bot bombing waits for BOT-15). Est 4 h."
 source = "round BF43-FIX-6789 (2026-12-05)"
 
