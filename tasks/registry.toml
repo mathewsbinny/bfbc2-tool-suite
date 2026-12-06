@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11"]
+tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "ww2-deferred", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-02", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-setup-03", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-07", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12"]
 
 [[priority]]
 rank = 3
@@ -541,6 +541,22 @@ version = "0.39.0"
 score = { d = 1, t = 1, h = 0.5 }
 body = "xenolith branch apt-fn2: word 2 of 0x8E swapped as two u16s, a synthetic-movie test and an env-gated real-data test against bfo's repaired output. Suite branch apt-fn2: no APT swapper copy exists (aptgraft already writes 2H); patch site 0x00F9CAA0 registered; rule APT-CODE-8. bfo's opfor_apt::fn2 stays as the idempotent install repair."
 source = "FIX6 results.json (V1, decisions_needed)"
+
+[[task]]
+id = "apt-report-01"
+code = "APT-REPORT-01"
+title = "Re-port every console APT movie with xenolith 20036d4's static-text fix: BFBC1's movies and mainmenu-bf1943-x360, bump bfo's xenolith pin, then remove bfo's fix_apt_stext_endian (it patches them wrongly)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "menus"
+tags = ["bfbc1", "bf1943", "apt"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "BF43-FIX-10 found xenolith swapped APT static-text records with the wrong layout; every console movie converted before 20036d4 carries undrawable text. BFBC1's movies have the same defect, and bfo's fix_apt_stext_endian patch is wrong for them."
+scope = "Bump the xenolith revision bfo builds utility/xenolith.exe from; re-port BFBC1 movies and mainmenu-bf1943-x360; run opfor-apt's stext checker over every installed console movie (0 undrawable records); delete fix_apt_stext_endian and its callers; live smoke of a BFBC1 menu and HUD. Est 3 h."
+source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "arch-audit"
@@ -1768,17 +1784,50 @@ source = "round BOT-RE2 (2026-12-05)"
 id = "bf43-fix-10"
 code = "BF43-FIX-10"
 title = "BF1943+ crashes loading every level, and entering a Corsair on Wake crashes, at 0x01305620 (a small function called from a recursive tree walk 0x0130E4D0 -> 0x012F9AA0; Coral Sea at 0x012F9CF2 in the same chain)"
-lane = "next"
+lane = "done"
 repos = ["bfo", "xenolith"]
 category = "bf1943-native"
 tags = ["bf1943-native", "crash", "live"]
 raised = "2026-12-06"
+done = "2026-12-06"
 score = { d = 3, t = 4, h = 6.0 }
 needs_slot = true
 est_h = 6.0
-body = "LIVE-05 found it; it blocks BF1943+ entirely and BF43-LIVE-04's bomb test. Switching back to Vanilla restores all 38 hashed BF1943 files byte for byte, so the BF1943+ file set is the trigger. The round's unverified guess is an animation or skeleton tree. Host logs in _rounds/live-05/host-logs.zip."
+body = "LIVE-05 found it; it blocks BF1943+ entirely and BF43-LIVE-04's bomb test. Switching back to Vanilla restores all 38 hashed BF1943 files byte for byte, so the BF1943+ file set is the trigger. The round's unverified guess is an animation or skeleton tree. Host logs in _rounds/live-05/host-logs.zip. Done 2026-12-06 (xenolith 20036d4, bfo a9c7687): root cause was xenolith's APT byte-order converter for static text (type 10): it swapped each record as 28 bytes and each glyph as two u32s, but the engine's record is 0x38 bytes (x / y / height +0x24 / +0x28 / +0x2C, glyph count +0x30, glyph pointer +0x34) and a glyph is an i16 index + i16 advance, so those words stayed big-endian in every console movie. The text draw at 0x012F9AA0 has no bounds checks: wild glyph pointer faults at 0x012F9CF2, an index past the font at 0x01305620. BF1943+ crashed on load because BFBC2's hud_root draws BF1943's crosshair / pop-up text on the first frame; Vanilla only on vehicle entry. Fixed: all 322 BF1943 HUD records drawable, 41/41 hud_crosshair records equal DICE's PC ones; bfo refuses HUD movies with undrawable text. The user's coexistence hypothesis was tested and ruled out (Vanilla crashed with only its own set; restore 38/38 byte-identical). Live: BF1943+ loads all 4 levels; Vanilla enters a Corsair."
 scope = "Root cause in the private decomp (which tree, which BF1943+ file feeds it, why the Corsair seat reaches it too), fix at the converter or host, prove: all 4 BF1943+ levels load, a Corsair can be entered on Wake; then BF43-LIVE-04's remaining checks. Est 6 h."
 source = "LIVE-05 (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-fix-11"
+code = "BF43-FIX-11"
+title = "BF1943+ cannot spawn: the deploy screen's kit weapon slots render empty, no pad or key input spawns, and the dev auto-deploy never fires (its resends setting)"
+lane = "next"
+repos = ["bfo"]
+category = "bf1943-native"
+tags = ["bf1943", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "BF43-FIX-10 live (2026-12-06): on BF1943+ the levels load to the recoloured deploy screen, but the kit weapon slots are empty and the soldier never spawns, by pad, keys or dev auto-deploy. Vanilla spawns fine."
+scope = "Compare the + deploy screen's kit data and input path with Vanilla's (era-tags, kit tables, deploy movie bindings); fix; live proof: spawn on all 4 BF1943+ levels, kit weapons shown. Est 4 h."
+source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-fix-12"
+code = "BF43-FIX-12"
+title = "BF1943 Corsair: the propeller renders as a black square with yellow blades, and the plane ignores throttle on the carrier deck in the dev harness (so the bomb drop cannot be reached)"
+lane = "next"
+repos = ["bfo", "xenolith"]
+category = "bf1943-native"
+tags = ["bf1943", "shaders", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "BF43-FIX-10 live (2026-12-06), Wake, Vanilla. The throttle may be the dev harness's input mapping for planes rather than the game; check both."
+scope = "Propeller: find its material / shader (alpha-tested or blur disc) and fix the translation; throttle: check the plane input bindings in the pad / key maps vs BF1943's, and the dev harness; then finish BF43-LIVE-04's bomb drop. Est 4 h."
+source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bf43-flight"
@@ -1820,7 +1869,7 @@ raised = "2026-12-05"
 score = { d = 2, t = 3, h = 2.0 }
 needs_slot = true
 est_h = 2.0
-body = "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags. LIVE-05 (2026-12-06): Vanilla passes (Coral Sea loading screen says Air Superiority, the other three Conquest, no 'Missing'; HUD text renders; 3 kit cards and each kit spawned on all 4 levels). BF1943+ crashes loading all 4 levels and the Wake bomb test crashed entering a Corsair, both at 0x01305620 (BF43-FIX-10); the BF1943+ deploy recolour and the bombs remain to prove after FIX-10."
+body = "BF43-FIX-6789 (2026-12-05) fixed four BF1943 defects with static proof only. First rebuild the install's utility/xenolith.exe from xenolith 5094a82 (bfo's port calls its new commands), re-port the BF1943 levels, run era-tags. LIVE-05 (2026-12-06): Vanilla passes (Coral Sea loading screen says Air Superiority, the other three Conquest, no 'Missing'; HUD text renders; 3 kit cards and each kit spawned on all 4 levels). BF1943+ crashes loading all 4 levels and the Wake bomb test crashed entering a Corsair, both at 0x01305620 (BF43-FIX-10); the BF1943+ deploy recolour and the bombs remain to prove after FIX-10. BF43-FIX-10 live (2026-12-06): BF1943+ loads all 4 levels and shows the recoloured deploy screen; a Vanilla Corsair can be entered. Left: the bomb drop (the plane did not respond to throttle in the dev harness; RB / X released nothing visible) and spawning in BF1943+ (BF43-FIX-11)."
 scope = "Live, game-window captures only (no desktop grabs): Coral Sea loading screen shows Air Superiority, the other three Conquest, no 'Missing'; Vanilla HUD text readable on all 4 levels; BF1943+ shows 4 recoloured cards on all 4 levels and every kit spawns, Vanilla still 3 cards; a human drops a bomb on Wake with RB and with X (bot bombing waits for BOT-15). Est 4 h."
 source = "round BF43-FIX-6789 (2026-12-05)"
 
@@ -12079,6 +12128,22 @@ est_h = 2.0
 body = "LIVE-05 (2026-12-06): earlier 'soldier never moves' runs were caused by cache/input/base missing because opfor-cli input-maps had never run on the install; bfbc1-era-ui must run after era-tags --era bf1943. Done 2026-12-06 (bfo 4789253): input-maps was already an install step since HOST-02 (309c7f0), so the live install predated it; era-tags --era bf1943 is now its own step before bfbc1-era-parity; post-install check fails clearly if cache/input/base is missing; sequence tests."
 scope = "Add both to Setup's install / repair sequence with an ordering test; Hub repair re-runs them; a fresh-install check that cache/input/base exists and the era UI files are current. Est 2 h."
 source = "LIVE-05 (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "setup-08"
+code = "SETUP-08"
+title = "Install order: gm3-data must run after era-ui-input-parity, which otherwise drops the GM3 entries"
+lane = "next"
+repos = ["bfo"]
+category = "release"
+tags = ["setup", "install"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 1.0 }
+needs_slot = true
+est_h = 1.0
+body = "BF43-FIX-10 (2026-12-06) found era-ui-input-parity rewrites the files gm3-data adds entries to, so running gm3-data first loses them."
+scope = "Make gm3-data depend on era-ui-input-parity in opfor-cli's INSTALL_GRAPH, extend SETUP-07's sequence test. Est 1 h."
+source = "BF43-FIX-10 hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "setup-aud0"
