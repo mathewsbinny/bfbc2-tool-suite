@@ -4273,6 +4273,181 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-27",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-27",
+"lane": "next",
+"note": "Technique: Damian Isla's occupancy maps (Bungie, Halo); Counter-Strike bots' likely-position checks are similar. Makes BOT-21's investigating honest and smart. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Probability maps for unseen enemies (Isla occupancy maps): a lost contact spreads over the walkable area from its last-known point and bots search it sensibly instead of knowing where the target is",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-28",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-28",
+"lane": "next",
+"note": "F.E.A.R.'s lesson: callouts that really carry information make AI read as smart. Joins BOT-24 (voice callouts) and BOT-26 (honesty audit). Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Team knowledge travels by voice: a bot's contacts reach squadmates only through a callout, with a short delay, in earshot or by radio; no hive mind",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-29",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-29",
+"lane": "next",
+"note": "Technique from Doom (2016), Uncharted and Halo. Real players do not focus-fire perfectly; prevents 'the whole team melts me instantly'. Must never read as an obvious handicap. nemesis motor.rs already has some first-shot handling; extend it. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Attack tokens and first-shot fairness: only a few bots fully commit to shooting one target at once (others reposition, suppress or flank); first shots at an unaware target tend to miss and reveal the shooter's direction",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-30",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-30",
+"lane": "next",
+"note": "nemesis squad.rs already does fix-and-flank and role allocation; this adds proper overwatch, timing and suppression on BOT-22's movement and BOT-29's tokens. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Fire-and-manoeuvre with overwatch, timing and suppression: one element suppresses while another moves, bounding overwatch, coordinated timing, suppression that pins targets",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-31",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-31",
+"lane": "later",
+"note": "Forza Drivatar's idea, done as parameter learning for the existing systems (BOT-19 traits, BOT-20 aim, BOT-26 difficulty), not neural networks: small, local, explainable, deterministic. Optional 'squadmates who play like you'. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 4
+},
+"tags": [
+"bots",
+"believability",
+"medium-term"
+],
+"title": "Learn from the human's own play (Drivatar idea): record routes, engagement ranges, aggression and kit use to seed bot personalities or tune difficulty",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-32",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-32",
+"lane": "later",
+"note": "User 2026-12-06: the team commander, simulated in nemesis itself (strategic.rs Theatre Commander), acts as the match pacing director (Left 4 Dead AI Director idea). It only knows what its team knows (BOT-28 reports, BOT-27 maps); it never spawns enemies behind the human, never cheats information, and only paces its own team. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"believability",
+"medium-term"
+],
+"title": "The team commander as an honest match-pacing director: nemesis's simulated commander (not a bot or player) shapes its own team's tempo: regroup and push in waves, Rush defenders surge when an M-COM is armed, quiet lulls",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-33",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bot-33",
+"lane": "later",
+"note": "Extends BOT-17's detection meter. Matters most in BF1943's jungles and BFBC2's snow and night-ish maps. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"believability",
+"medium-term"
+],
+"title": "Camouflage and lighting in spotting: visibility depends on uniform-background contrast, shadow / light level and motion, with weaker peripheral vision (ARMA 3, The Last of Us)",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,

@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30"]
 
 [[priority]]
 rank = 2
@@ -142,7 +142,7 @@ title = "Medium term, after bfo is complete: classic-map remakes to polish the t
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2", "bc1-shd-06", "rx-bc1-4", "rx-bc1-6", "rx-bf43-1", "bf43-shd-06", "gfx-02", "gfx-03", "ww2-learn1"]
+tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2", "bc1-shd-06", "rx-bc1-4", "rx-bc1-6", "rx-bf43-1", "bf43-shd-06", "gfx-02", "gfx-03", "ww2-learn1", "bot-31", "bot-32", "bot-33"]
 
 [[priority]]
 rank = 7
@@ -2950,6 +2950,118 @@ est_h = 10.0
 body = "User 2026-12-06: difficulty must be honest. Replaces the dropped ORS-BOT8 (bot phase 8). Presets set the trait distributions of BOT-19 and BOT-20; adaptive mode shifts them within a band from the human's performance, never beyond the human-like caps. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover)."
 scope = "Difficulty presets in Setup / Hub per era; adaptive mode (off by default) with logged adjustments; a perception audit: every input nemesis receives is checked to be observable to a human in that seat (no positions through walls, no unheard / unseen enemies, no map-wide knowledge beyond spotting / minimap rules), enforced by a test harness that fails on hidden-information use. Est 10 h."
 source = "user 2026-12-06 (coordinator session): bot dynamism and believability"
+
+[[task]]
+id = "bot-27"
+code = "BOT-27"
+title = "Probability maps for unseen enemies (Isla occupancy maps): a lost contact spreads over the walkable area from its last-known point and bots search it sensibly instead of knowing where the target is"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Technique: Damian Isla's occupancy maps (Bungie, Halo); Counter-Strike bots' likely-position checks are similar. Makes BOT-21's investigating honest and smart. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Per-team (and per-squad) occupancy grid on causeway nav tiles: on contact loss seed the last-known point, diffuse along walkable connectivity each tick (speed by the target's likely movement), clear cells a bot can see (BOT-17 visibility rules), renormalise; search planner picks high-probability visible-to-check spots, corner checks via CW11 data; sounds (BOT-21) and callouts (BOT-28) re-seed it. Sim tests: search finds a hidden target faster than random without ever using its true position (BOT-26 audit). Est 8 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
+
+[[task]]
+id = "bot-28"
+code = "BOT-28"
+title = "Team knowledge travels by voice: a bot's contacts reach squadmates only through a callout, with a short delay, in earshot or by radio; no hive mind"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "F.E.A.R.'s lesson: callouts that really carry information make AI read as smart. Joins BOT-24 (voice callouts) and BOT-26 (honesty audit). Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Knowledge sharing in nemesis via message events (contact, grenade, objective state, request) with per-channel delay and range (voice earshot; squad radio; commander reports up the chain with longer delay), knowledge decay; the callout plays BOT-24's VO; BOT-27 maps receive reports as seeds. Tests: a squadmate out of earshot does not learn a contact; delays respected; audit passes. Est 6 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
+
+[[task]]
+id = "bot-29"
+code = "BOT-29"
+title = "Attack tokens and first-shot fairness: only a few bots fully commit to shooting one target at once (others reposition, suppress or flank); first shots at an unaware target tend to miss and reveal the shooter's direction"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "Technique from Doom (2016), Uncharted and Halo. Real players do not focus-fire perfectly; prevents 'the whole team melts me instantly'. Must never read as an obvious handicap. nemesis motor.rs already has some first-shot handling; extend it. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Token pool per target (size by difficulty and target threat), tokens granted by distance / role / personality and released on reposition or loss of sight; non-holders choose suppress / flank / reposition through the squad planner; first-shot miss model for unaware targets tied to BOT-20 aim. Applies to bots vs bots too, so matches stay symmetric. Sim + live: time-to-death distributions for the human stay within a human-vs-human band. Est 6 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
+
+[[task]]
+id = "bot-30"
+code = "BOT-30"
+title = "Fire-and-manoeuvre with overwatch, timing and suppression: one element suppresses while another moves, bounding overwatch, coordinated timing, suppression that pins targets"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "believability"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "nemesis squad.rs already does fix-and-flank and role allocation; this adds proper overwatch, timing and suppression on BOT-22's movement and BOT-29's tokens. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Squad planner roles: base of fire (suppressive fire on known / probable positions from BOT-27), manoeuvre element (bounds between cover using CW11 lanes), overwatch (covers a bounding mate); timing by squad state machine with call-outs (BOT-28); suppression effect on targets (bots pinned under fire per BFBC2's suppression rules). Sim scenarios: assault on a held position uses suppress + flank; live: a bot squad takes a defended objective this way. Est 8 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
+
+[[task]]
+id = "bot-31"
+code = "BOT-31"
+title = "Learn from the human's own play (Drivatar idea): record routes, engagement ranges, aggression and kit use to seed bot personalities or tune difficulty"
+lane = "later"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "believability", "medium-term"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 12.0 }
+needs_slot = true
+est_h = 12.0
+body = "Forza Drivatar's idea, done as parameter learning for the existing systems (BOT-19 traits, BOT-20 aim, BOT-26 difficulty), not neural networks: small, local, explainable, deterministic. Optional 'squadmates who play like you'. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Local telemetry of the human's play (opt-in, stored in bfo user data, resettable); fit trait / skill distributions; presets 'like me' and adaptive difficulty input; never reproduces hidden-information use. Est 12 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
+
+[[task]]
+id = "bot-32"
+code = "BOT-32"
+title = "The team commander as an honest match-pacing director: nemesis's simulated commander (not a bot or player) shapes its own team's tempo: regroup and push in waves, Rush defenders surge when an M-COM is armed, quiet lulls"
+lane = "later"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "believability", "medium-term"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "User 2026-12-06: the team commander, simulated in nemesis itself (strategic.rs Theatre Commander), acts as the match pacing director (Left 4 Dead AI Director idea). It only knows what its team knows (BOT-28 reports, BOT-27 maps); it never spawns enemies behind the human, never cheats information, and only paces its own team. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Intensity model per team from its own losses, objective state and time; commander issues regroup / push / hold / surge orders through the existing command graph with timing; per-mode profiles (Conquest, Rush, SDM, Onslaught friendlies); difficulty sets how sharp the pacing is. Tests: intensity curves show ebb and flow; audit shows no hidden information. Est 8 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
+
+[[task]]
+id = "bot-33"
+code = "BOT-33"
+title = "Camouflage and lighting in spotting: visibility depends on uniform-background contrast, shadow / light level and motion, with weaker peripheral vision (ARMA 3, The Last of Us)"
+lane = "later"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "believability", "medium-term"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "Extends BOT-17's detection meter. Matters most in BF1943's jungles and BFBC2's snow and night-ish maps. Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls)."
+scope = "Per-kit / per-faction camouflage coefficients against background classes from the level (terrain layers, snow, foliage, urban), light level from the level's lighting / shadow data at the target, motion factor, peripheral falloff curve; all from data a human would see. Tests: same target harder to see in matching terrain and shadow; audit passes. Est 8 h."
+source = "user 2026-12-06 (coordinator session): advanced bot techniques from other games"
 
 [[task]]
 id = "bot-gate1"
