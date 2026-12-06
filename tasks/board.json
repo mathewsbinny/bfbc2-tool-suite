@@ -4304,7 +4304,7 @@
 "depends": [],
 "id": "bot-20",
 "lane": "next",
-"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot).",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4751,8 +4751,8 @@
 "decided": false,
 "depends": [],
 "id": "bot-38",
-"lane": "next",
-"note": "HOST-11-LIVE (2026-12-06): bots spawned, took orders (922), planned routes (2210), seated in vehicles and captured B, but almost never engaged; on MP_012GR Rush, 23 of 27 deaths were attackers dying by their own hand (grenades / explosives at their feet, falls, or a host kill path). Logs in _rounds/host-11-live/host-logs.",
+"lane": "done",
+"note": "HOST-11-LIVE (2026-12-06): bots spawned, took orders (922), planned routes (2210), seated in vehicles and captured B, but almost never engaged; on MP_012GR Rush, 23 of 27 deaths were attackers dying by their own hand (grenades / explosives at their feet, falls, or a host kill path). Logs in _rounds/host-11-live/host-logs. Done 2026-12-06 (bfo d2bc7b0, nemesis d8aa541, causeway 072c60d). Causes: commanders sent squads to base flags no foot path reaches; the fallback objective 145 m up stayed as first order; passengers sat in vehicles nobody drove; every bot looked along +X (yaw 0 fed), saw 60 m and through terrain; Rush attackers spawn ~105 m up and never opened the parachute. Fixes: unreachable flags dropped, fallback only after 3 empty discoveries, stuck vehicles emptied (5 m in 15 s), causeway line-of-sight vs terrain and buildings, 120 m sight on each bot's real facing, parachute on fall, out-of-area bots walk home, gadgets used once then put away, [dev] bot_combat_log per-death causes; no aim help. Live: MP_005 21 min, 14 deaths all by enemies, tickets 250/250 -> 73/232 (before: 0 deaths in 7 min); MP_012GR Rush 12 min, 77 deaths, 0 self-kills, 19 parachutes (before: 20 falls + 2 combat-area of 49). Left: bots firing at 10-15 m often miss (BOT-20); the combat-area death cause now reads the area's countdown list instead of a detour on 0x007127A0, not re-run live.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -7038,8 +7038,8 @@
 "decided": false,
 "depends": [],
 "id": "dev-idle-01",
-"lane": "next",
-"note": "HOST-11-LIVE (2026-12-06); BOT-LIVE1's BFBC2 runs also returned to the menu once each. Blocks B4 (full-length acceptance runs) and long bot tests.",
+"lane": "done",
+"note": "HOST-11-LIVE (2026-12-06); BOT-LIVE1's BFBC2 runs also returned to the menu once each. Blocks B4 (full-length acceptance runs) and long bot tests. Done 2026-12-06 (bfo d2bc7b0): the player idle update at 0x00554DE0 reads Game.NoInteractivityTimeoutTime (lookup 0x004F4C40, registry 0x0155CFDC) on every call; the host zeroed it only from the console eras' event drain, which never runs in BFBC2. Now zeroed from the every-era UI detour at 0x0092A160 and rechecked every 30 frames, only with [dev] idle_kick_off = true. Live: a 21-minute unattended MP_005 match stayed in.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
