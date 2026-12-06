@@ -9389,6 +9389,30 @@
 "version": ""
 },
 {
+"category": "host",
+"code": "HOST-12",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "host-12",
+"lane": "next",
+"note": "User 2026-12-06: approved after choosing the DLL for the bots (HOST-11). The 32-bit host's image must stay below the game's 0x00400000 base; every feature added there eats the same few KB (LIVE-05's capture added ~10 KB). Pattern proven by HOST-11's bot DLL. Start only after the bot DLL has passed a live round.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 3
+},
+"tags": [
+"host",
+"build"
+],
+"title": "Host becomes a small loader: move opfor-host's remaining features (era fixes, menus, HUD, input, capture, patch sites) into DLLs loaded above the game, so only loading and patching the game stays below 0x00400000",
+"version": ""
+},
+{
 "category": "menus",
 "code": "MENU-03",
 "contention": false,
