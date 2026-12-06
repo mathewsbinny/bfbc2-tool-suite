@@ -3948,6 +3948,31 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-17",
+"contention": false,
+"date": "2026-12-05",
+"decided": false,
+"depends": [],
+"id": "bot-17",
+"lane": "next",
+"note": "User 2026-12-05: bots must not laser through grass. Today nemesis perception.rs marks a contact visible at confidence 1.0 the instant LOS + FOV + range pass (60 m); grass and most bushes have no collision, so a prone player in tall grass is in the open to a bot. Design (user approved): (1) causeway bake writes a ~1 m concealment grid per level (grass height + density from the terrain ground-cover layers, collision-less foliage volumes); (2) detection accumulates per observer-target pair, rate from distance, view-edge angle, target stance vs grass height at the target, grass along the last metres of the sight line; movement, sprinting, firing, a team spot marker and having just shot the bot cut concealment; lost contacts keep a last-known position for suppressive fire; (3) aim error and settle time scale with concealment. Fairness: concealment applies only within the grass draw distance the human's graphics setting uses (GFX-04 included), so hiding works the same both ways. Research first: how DICE's AI / materials treated foliage (see-through material flags, Kynapse SP vision); match DICE where it had rules.",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 18.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"combat"
+],
+"title": "Bots cannot see through grass and foliage: concealment grid in the causeway bake, gradual detection instead of instant LOS, aim error on partly hidden targets",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,

@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16"]
+tasks = ["rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bot-12", "bc1-bot-01", "bot-13", "bot-14", "bot-15", "bot-16", "bot-17"]
 
 [[priority]]
 rank = 2
@@ -2741,6 +2741,22 @@ est_h = 12.0
 body = "BOT-LIVE1 (2026-12-05, _rounds/bot-live1/results.json): (1) manned guns keep the same yaw all session: aim input does not reach the gun or the wrong yaw is read; right-stick pitch not done. (2) the game refuses bots entering passenger seats 2 and 3 of a moving bot-driven friendly vehicle; reason not decoded. (3) bots rarely choose vehicles. (4) human seat takeover ([dev] human_takeover_test ready) and orders from a human via the squad menu (L2) need a real player: unattended BFBC2 deploy fails (doSpawn and pad A both refused; the BFBC2 deploy_kit extension does not deploy yet), and spawning the human server-side crashed Havok at 0x8BAD78 in 3 of 4 runs, so that aid was removed. (5) PrintWindow screenshots come out all white; use another capture path. Coordinator decisions: dev aids human_ride_request / human_takeover_test stay, off by default; the BFBC2 deploy_kit extension stays dev-only and off until it deploys."
 scope = "Decode the turret aim path and the passenger refusal (private decomp), fix in nemesis / host; tune vehicle choice; fix unattended BFBC2 deploy or schedule a session with the user for takeover + L2. Proof: live turret traversal + hits, passengers ride a moving vehicle, a human takes a bot's seat. Live slot. Est 12 h."
 source = "round BOT-LIVE1 (2026-12-05)"
+
+[[task]]
+id = "bot-17"
+code = "BOT-17"
+title = "Bots cannot see through grass and foliage: concealment grid in the causeway bake, gradual detection instead of instant LOS, aim error on partly hidden targets"
+lane = "next"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "combat"]
+raised = "2026-12-05"
+score = { d = 3, t = 4, h = 18.0 }
+needs_slot = true
+est_h = 18.0
+body = "User 2026-12-05: bots must not laser through grass. Today nemesis perception.rs marks a contact visible at confidence 1.0 the instant LOS + FOV + range pass (60 m); grass and most bushes have no collision, so a prone player in tall grass is in the open to a bot. Design (user approved): (1) causeway bake writes a ~1 m concealment grid per level (grass height + density from the terrain ground-cover layers, collision-less foliage volumes); (2) detection accumulates per observer-target pair, rate from distance, view-edge angle, target stance vs grass height at the target, grass along the last metres of the sight line; movement, sprinting, firing, a team spot marker and having just shot the bot cut concealment; lost contacts keep a last-known position for suppressive fire; (3) aim error and settle time scale with concealment. Fairness: concealment applies only within the grass draw distance the human's graphics setting uses (GFX-04 included), so hiding works the same both ways. Research first: how DICE's AI / materials treated foliage (see-through material flags, Kynapse SP vision); match DICE where it had rules."
+scope = "Research 3 h; concealment grid in causeway (+ bake digest) 6 h; nemesis detection meter + aim error 6 h, deterministic, unit + sim scenarios (prone in grass unseen at mid range, seen when firing / sprinting / spotted, seen beyond grass distance); live check vs a prone human or virtual pad 3 h. Est 18 h. Sits with BOT-03 (nem-fire1)."
+source = "user 2026-12-05 (coordinator session)"
 
 [[task]]
 id = "bot-gate1"
