@@ -2080,7 +2080,7 @@
 "depends": [],
 "id": "bc1-fix-09",
 "lane": "next",
-"note": "BC1-FIX-08 (2026-12-06, _rounds/bc1-fix-08/results.json): (1) SP_02 / 05 / 06 end within 1-3 min of virtual-pad play; the next level loaded is always SP_06 though SP_02's data names SP_03; the crash comes at the second level change at 0xA301A9 (world-renderer re-init), the same moment the old staticCullMerge crashes hit. (2) SP_03 0xF2F6D4 at ~39 s every run: the Kynapse entry for the Infantry layer has a null POMesh layer object (looked up at 0xF16DA0), made at runtime; no POMesh in DICE's or BFBC1's data or .hpd. (3) Ignition D2 0x975DF4: null mesh in the kit-1 weapon slot mesh list (0x828280) at spawn; D1 with kit 0 clean; the D2 kit-0 control was inconclusive. (4) Shadows are off in BFBC1 matches while the minimap scene is loaded (the minimap view needs the rest of the UI preset); pre-existing, ties into BC1-HOST-01 / BC1-MAP-01.",
+"note": "BC1-FIX-08 (2026-12-06, _rounds/bc1-fix-08/results.json): (1) SP_02 / 05 / 06 end within 1-3 min of virtual-pad play; the next level loaded is always SP_06 though SP_02's data names SP_03; the crash comes at the second level change at 0xA301A9 (world-renderer re-init), the same moment the old staticCullMerge crashes hit. (2) SP_03 0xF2F6D4 at ~39 s every run: the Kynapse entry for the Infantry layer has a null POMesh layer object (looked up at 0xF16DA0), made at runtime; no POMesh in DICE's or BFBC1's data or .hpd. (3) Ignition D2 0x975DF4: null mesh in the kit-1 weapon slot mesh list (0x828280) at spawn; D1 with kit 0 clean; the D2 kit-0 control was inconclusive. (4) Shadows are off in BFBC1 matches while the minimap scene is loaded (the minimap view needs the rest of the UI preset); pre-existing, ties into BC1-HOST-01 / BC1-MAP-01. Live trains 2026-12-07: train 1 (BC1-FIX-09 v1) and train 3 (v2, LIVE-TRAIN-3, _rounds/live-queue/done/BC1-FIX-09-T3.json) both fail: P4 (hk4 renderer redirect, 8c9d0ad) crashes every BFBC1 MP level at load (v1 at 0x00BAE9CF 18-32 s after load; v2 at 0x00BAD7B8 / 0x00B85AB1 / 0x00BC7096 right after the first 'hk4: renderer ... renders with the scene's own settings' line; reproduces with bc1-fix-09's own exe, no other branch involved). P2 (SP_03 crash 0xF2F6D4 gone, 600 s played, PathObjectCount 30) and P3 (kit 1 on Ignition D1 spawns with mec_shg_toz194, no 0x975DF4 crash) pass on the fix-small-only exe. Proposal: give the minimap scene renderer its own settings pointer for its whole life (set once at init, never swapped per build). Not merged; P1 probe not collected.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -2105,7 +2105,7 @@
 "depends": [],
 "id": "bc1-fix-10",
 "lane": "next",
-"note": "APT-SMOKE (2026-12-06) on SP_01: the loading movie and subtitles draw and the HUD and pause movies load with no fault, but the game ignores START during the intro and then stays black; LIVE-05 saw the same black screen on SP_02, so it predates APT-REPORT-01.",
+"note": "APT-SMOKE (2026-12-06) on SP_01: the loading movie and subtitles draw and the HUD and pause movies load with no fault, but the game ignores START during the intro and then stays black; LIVE-05 saw the same black screen on SP_02, so it predates APT-REPORT-01. Progress 2026-12-07: root cause and converter fix, not a host stopgap. BC1-FIX-10b (xenolith a1a12e3, bfo b2796f0, on bc1-fix-09; unmerged; _rounds/bc1-fix-10b/results.json): BFBC1 cutscene tracks never finish on PC because the PC track constructor defaults UseNormalizedTime to false (0x13B98D0) and the cutscene sets a track's time source only when that is true (0x61B450); the server update (0x6C7D30) leaves state 4 only through elapsed time. Fix in xenolith engines/frostbite/src/bfbc1/dbx.rs upgrade_cutscenes (idempotent): CutsceneEntityData / CameraData / tracks mapped to DICE's PC field set, UseNormalizedTime = !IsLooping. Offline proof: all 7 ISO levels port with 85 CutsceneEntityData, 48 camera, 259 soldier, 20 vehicle, 38 object tracks, 35 types compared against DICE, 0 fields not in DICE PC, 0 unresolved animation refs. BC1-ANIM (xenolith 0b3354c, bfo b5b8b61; unmerged; _rounds/bc1-anim/results.json): type-19 TimeControllerNode animation links were broken in the 85 cutscene async bundles (364 of 2,331 AnimTreeInfo entries on the main install; DICE PC trees 389, 0 broken; the crash link is the per-node state at 0xF69030 / fader 0xF495B0); xenolith check-anim-trees (anim_tree_link_errors) plus bfbc1-cutscenes stamp cutscenes.tsv so the next install re-stages them; read-back 365 trees, 0 broken. Live: bc1-fix-10b and bc1-anim packages are queued for the train (the dry run before the fix: intro opened, black 168.8 s to the end). Open decisions in the round: FadeInAfterExit, vehicle-seat fields, LoadOnLevelStart, SyncTimingWithSound dropped (no PC field). Merge needs one combined xenolith pin (BC1-FIX-09 pins 84f5aa1, 10b edits bundle_port.rs).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2227,7 +2227,7 @@
 "depends": [],
 "id": "bc1-port-04",
 "lane": "next",
-"note": "INPUT-INV G3 (blocker, inferred, BFBC1): In all 15 served BFBC1 levels those seats still point at console input data that has no PC concepts, so they probably have no bindings on any device; missile and shell remote seats get the Soldier mapping. era_parity has a duplicate pass and a contains('air') test; a dormant EiaToggleWeapon rename is not a valid Eia (G15).",
+"note": "INPUT-INV G3 (blocker, inferred, BFBC1): In all 15 served BFBC1 levels those seats still point at console input data that has no PC concepts, so they probably have no bindings on any device; missile and shell remote seats get the Soldier mapping. era_parity has a duplicate pass and a contains('air') test; a dormant EiaToggleWeapon rename is not a valid Eia (G15). Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; xenolith ca997a5, bfo 88f43de; unmerged): DICE's BFBC2 PC seats bind input/bfbc2soldierinputconcepts / vehicleinputconcepts; of 632 served BFBC1 seats (15 levels) 228 gunner / 153 car / 101 soldier / 51 tank were console partitions. Converter: xenolith bfbc1/dbx.rs now renames InputActionMaps for all ENTRY_COMPONENT_TYPES and repoints to the concept partitions; bfo era_parity::upgrade_input_xml runs on xenolith's table. Remote seats map to the Air concepts + UAV mapping (DICE's only remote-controlled seat). Offline proof over every entry-component partition. Left: pad rows for these seats come from HOST-02's per-user map; bfo docs/engine/input.md not updated; live proof by the train (HOST-13).",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -2313,6 +2313,33 @@
 "version": ""
 },
 {
+"category": "shaders",
+"code": "BC1-SHD-08",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"rx-bc1-5"
+],
+"id": "bc1-shd-08",
+"lane": "next",
+"note": "BC1-SHD-02 root cause (round VIS-BC1, 2026-12-07, _rounds/vis-bc1/results.json): the CAV's lod0 MeshData has 9 parts; part 8, lod0|JerryCan_Kits_ZOnly, is a whole-vehicle depth proxy on layout 0f37b3e5, and set slot 8 (faithful to the Xbox CompositeMeshSet) assigns it Cav_Mesh_Kits, an unlit one-texture shader; renderqa draws every part with a keyed main-pass program, ZOnly parts last with depth LESS_EQUAL, so the Kits shading overwrites the body. The engine has a separate ZOnly render mode (DrawZOnly / ShaderRenderMode_ZOnly / ZOnlyShader in BFBC2Game.exe). Installed CAV is black on Dx9 / 10 / 11 offline (API independent); DICE's own PC CAV re-authored the set to 6 parts. So it is an offline harness artefact, not a translator bug (user decision V1: the fix moves to the suite's renderqa). Not proven live whether the PC engine draws the proxy in the colour pass (plan field cav_or_vehicle_body_not_black); if it does the fix is a converter rule and a decision for the user.",
+"onRoadmap": true,
+"repo": "suite",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"renderqa",
+"render-audit"
+],
+"title": "renderqa must not draw _ZOnly mesh parts in the colour pass (the BFBC1 CAV renders black offline because lod0|JerryCan_Kits_ZOnly is overdrawn with an unlit shader)",
+"version": ""
+},
+{
 "category": "eras",
 "code": "BC1-UI-01",
 "contention": false,
@@ -2336,6 +2363,33 @@
 "menus"
 ],
 "title": "BFBC1 UI render audit and fixes: every menu page, loading screens, deploy / kit screen, in-game HUD (ammo, health, compass, prompts, kill feed, Gold Rush crate markers), scoreboard and the minimap render as the Xbox original",
+"version": ""
+},
+{
+"category": "host",
+"code": "BC1-UI-02",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"bf43-fix-16"
+],
+"id": "bc1-ui-02",
+"lane": "next",
+"note": "BF43-FIX-16 follow-up (2026-12-07, fix-small round note): BFBC2's PC HUD reads Tab itself, but BFBC1 and BF1943 converted HUD movies are console movies that open the scoreboard on start2 (key 300 = pad Back). The host maps Tab -> Back in a BF1943 match only; BFBC1's HUD movie was not checked. Also affected by the AptPadEvent polarity fix (press = 0, release = 1).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 3
+},
+"tags": [
+"bfbc1",
+"ui",
+"live"
+],
+"title": "BFBC1: does Tab (and pad Back) open the scoreboard on its console HUD movies? Not checked when BF43-FIX-16 fixed BF1943",
 "version": ""
 },
 {
@@ -2415,7 +2469,7 @@
 "depends": [],
 "id": "bf43-era-02",
 "lane": "later",
-"note": "User ruling (2026-12-07): BF1943+ becomes its own separate era instead of a kit-set switch inside BF1943. For v1, the bf1943 era is Vanilla only; later, bf1943plus is an overlay era on Vanilla (shares unchanged bundles by hash through the ledger, stores only what it changes) with its own module, recipes, kits and career. Medium term (with the rest of BF1943+). Replaces BF43-SETUP-05's install-time Vanilla / + choice.",
+"note": "User ruling (2026-12-07): BF1943+ becomes its own separate era instead of a kit-set switch inside BF1943. For v1, the bf1943 era is Vanilla only; later, bf1943plus is an overlay era on Vanilla (shares unchanged bundles by hash through the ledger, stores only what it changes) with its own module, recipes, kits and career. Medium term (with the rest of BF1943+). Replaces BF43-SETUP-05's install-time Vanilla / + choice. Progress 2026-12-07: live train 2 (BF43-ERA, _rounds/live-queue/done/BF43-ERA.json): fail. BF1943+ crashes 2/2 at 0x00908FC4 when kit index 3 switches to slot 4, and every BF1943+ kit spawns with the M1 Garand; Vanilla restore, the overlay build, the router, the separate career and Vanilla-after-plus pass. Round BF43-TR2 (bf43-era fd3346e, _rounds/bf43-tr2/results.json, unmerged): crash path ClientMortarStrikeFiringEffects -> 0x91FD30 -> 0x911F20 -> 0x908BD0; Garand cause 1: the deploy screen's per-slot weapon choice (HUD+0x27200); live re-test next train.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2649,12 +2703,12 @@
 "category": "bf1943-native",
 "code": "BF43-FIX-12",
 "contention": false,
-"date": "2026-12-06",
+"date": "2026-12-07",
 "decided": false,
 "depends": [],
 "id": "bf43-fix-12",
-"lane": "next",
-"note": "BF43-FIX-10 live (2026-12-06), Wake, Vanilla. The throttle may be the dev harness's input mapping for planes rather than the game; check both. BF43-FIX-09 (2026-12-06): the throttle cause is not the input mapping: the FIX-10 harness pressed BFBC2-style controls (left stick up + RT, which is fire in BF1943, and pad X) instead of LT, BF1943's plane throttle.",
+"lane": "done",
+"note": "BF43-FIX-10 live (2026-12-06), Wake, Vanilla. The throttle may be the dev harness's input mapping for planes rather than the game; check both. BF43-FIX-09 (2026-12-06): the throttle cause is not the input mapping: the FIX-10 harness pressed BFBC2-style controls (left stick up + RT, which is fire in BF1943, and pad X) instead of LT, BF1943's plane throttle. Done 2026-12-07: round VIS-BF43 (merged xenolith 28e4bd0; live train 3 VIS-BF43 V1 pass on Wake Dx11): the Corsair's propeller disc uses DICE's AH60 TailRotor_Blurred material binding Textures/Vehicles/AH60/Ah60Blackhawk_TailRotor; the level stack's first-seen copy is DICE's (128x128 DXT1 opaque), so BF1943's own (256x256 DXT5, alpha disc) never reached the level and the prop drew as a black square. Fix: bundles.rs shadowed_textures() takes BF1943's copy when DICE holds the stack copy and BF1943's is larger or reshaped (only this one texture qualifies); close_textures() replaces the level's same-named ITexture. Live: no black square, disc translucent, centre black pixel share 0.0054. The plane's throttle is LT (FIX-09), not a game bug. The Wake build prints 'textures: 1 of BF1943's own shadowed ...' as the check; bombs: RB released over the sea, impact not captured.",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -2729,7 +2783,7 @@
 "depends": [],
 "id": "bf43-fix-15",
 "lane": "next",
-"note": "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player.",
+"note": "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player. Progress 2026-12-07: bf43-wake a860af3 / d0404df / 2128e9c (round BF43-TR2, _rounds/bf43-tr2/results.json; unmerged). Root cause: bots were created with local-player slot 0x1000+i, so bot 1 (pid 2, team 2) held slot 1 and the client took it as its local player; the screen showed team 2 and the server spawn path (0x6422C0 -> 0x555990 -> 0x72D910) refused a spawner whose team differs from the player's (+0xA8). This is also the cause of RUSH-DEPLOY (every bot session of trains 2 and 3 failed the early deploy tries; b4 without bots deployed at once). Live train 2 (BF43-WAKE-T2): fail (T1 3 of 4 cells; T2 spawn place, T3 LCVP re-entry 5/5 when facing the boat, T4 0x00A50052 0 crashes in 5/5 runs pass; T5 partial: Type 97 / grenades / wrench fire, k98 not proven); one fix left, bots are dealt before the human joins (31 -> 16 / 15), so [dev] human_team is ignored and with 31 bots team 1 is full (BF43-TR2 addressed this; live re-test next train). Train 3 (FIX-SMALL): Rush attacker plans r1 / r2 / control still did not deploy because the fix is not in that build; fix-small-2 logs 'client local player team' per deploy try.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2755,7 +2809,7 @@
 "depends": [],
 "id": "bf43-fix-16",
 "lane": "next",
-"note": "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works.",
+"note": "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works. Progress 2026-12-07: fix-small 0a1a204 + a6413b6 (unmerged). First fix: Tab -> Back (0x12C) in a BF1943 match (console_input.rs translate_hud_key; BF1943's hud_root_cq opens the scoreboard on start2_hold, key 300 = pad Back; BFBC2's hud_root reads Tab itself). Live train 3 (FIX-SMALL): fail: the board opened on release and stayed open; Escape closed it. Second fix (fix-small-2): AptPadEvent polarity was inverted host-wide (engine: state 0 = press, 1 = release, 0x7370A0 / 0x737290 send 0; APT_STATE_PRESS 0 / RELEASE 1 now), which also changes BFBC1 / BF1943 menus from acting on key-up to key-down. Open: whether pad Back is UI input 9 (the engine sends 300 for it), so pad Back might send two presses; the live plan checks open / close once. BFBC1 also uses console HUD movies; its Tab is BC1-UI-02.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -2769,6 +2823,34 @@
 "live"
 ],
 "title": "BF1943: Tab shows no scoreboard",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-FIX-17",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"shd-01"
+],
+"id": "bf43-fix-17",
+"lane": "next",
+"note": "Live train 3 (VIS-BF43 V2 / V4, 2026-12-07, _rounds/live-queue/done/VIS-BF43.json): BF1943 Dx9 on Wake and Guadalcanal crashes at eip 0x009AFB8D, 31-33 s after ingame, in 0x9AF940 (emitter processor setup), return 0x009B60E1 in 0x9B5FB0. Isolation: it also crashes with the pre-VIS-BF43 level bundle (x3), the fix-small-only exe (x4) and the main install's exe (x5), so it is pre-existing on the Dx9 path, not caused by VIS-BF43. Round DX9-EMIT is running (compares the Dx9 emitter data of the warm ww2_common). GFX-01 defaults ported eras to Dx11 / 10, so players are not on Dx9 by default; GFX-02 is the faithful Dx9 goal.",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"bf1943",
+"dx9",
+"crash",
+"live"
+],
+"title": "BF1943 on Dx9: the game crashes at 0x009AFB8D about 30 s into a level (FX-PROC-4 emitter processor setup, 0x9AF940)",
 "version": ""
 },
 {
@@ -3232,7 +3314,7 @@
 "depends": [],
 "id": "bf43-port-12",
 "lane": "next",
-"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. About 9,000 entries. Progress 2026-12-07: slices 1-4 (dbxport, dbxcatalogue, mesh viewer, effectport, soundport, meshport, havokport, catalogue cache) on xenolith bf43-port12 052a1087..047285a; drivers weapons / fx+sounds / vehicles / objects / rgl anims on bf43-p4d 41b1cd5, all byte-identical to the Python rebuild; level build + install port running (round BF43-P4E); attachments / soldiers / kit bags queued.",
+"note": "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. About 9,000 entries. Progress 2026-12-07: slices 1-4 (dbxport, dbxcatalogue, mesh viewer, effectport, soundport, meshport, havokport, catalogue cache) on xenolith bf43-port12 052a1087..047285a; drivers weapons / fx+sounds / vehicles / objects / rgl anims on bf43-p4d 41b1cd5, all byte-identical to the Python rebuild; level build + install port running (round BF43-P4E); attachments / soldiers / kit bags queued. Progress 2026-12-07: BF43-P4D to P4H are merged as xenolith 639d97b (rounds _rounds/bf43-p4e / p4f / p4g / p4h results.json; all byte-identical to the Python rebuild's outputs). P4E: level producers (emitter atlas 620/620 identical on Wake, 593 / 606 / 505 on the others; material grid 332 / 341 / 341 / 304; ports 20 / 27 / 30 / 27; fx 11 / 13 / 10; objects 44 / 111 / 28), levelbuild closure / levelfiles / index. P4F: attachments (71 / 71), scopes meshes (24 / 24), port_many parallel (material grid 12-19 min -> 10.6 min). P4G: iron sights / sight_correction, scopes root complete 52 / 52, weapons 40 / 40 (the Garand, Type 5, hand grenades); fresh end-to-end with no existing ww2 folder: 5 min, 162 made, 0 refused; found inv3 / covariance needed NumPy-exact orders (28 / 304 matched with a plain inverse). P4H: type38 25 / 25 (decimate moved into engines/frostbite, PNG / baseline JPEG decode matching Pillow, 0 differing bytes), melee 41 / 41 (19 bayonet animations), e2e 4 m 57 s, 227 made, 0 refused. Still not ported: grime.py (BF43-PORT-14), soldiers.py + kitbags.py + kits.py (BF43-PORT-15, round BF43-P4I running), weather / level / terrain / ui producers, the Vanilla recipe set as bf1943's only set, deleting the suite's bc2-convert emitteratlas and bc2-install levelbuild once callers move; p4-levels still reads 24 roots until then. P4E notes: the material grid is slow, bfo fill_made not yet wired to p4-weapons. Open for the user: whether grime is its own round, and whether anims::mm / mv / quat_matrix follow NumPy's BLAS orders (no output changes today). Stays open.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -3257,7 +3339,7 @@
 "depends": [],
 "id": "bf43-port-13",
 "lane": "next",
-"note": "BF43-PORT-09: (1) 35 wave .res recipe lines hold hashes from older conversions made with the SIMD decoder path; today's Rust decoder matches ffmpeg's C path (the 2026-11-22 oracle sound ruling), so the recipe lines are re-derived from today's converter, not chased. (2) 12 ui entries are bfo era-parity output (mp_common ingame-00), so the recipe sources them from there or era-parity runs before assembly. (3) hud_root.dbx (3a72...) matches no known output. (4) bfo's port-bf1943 must call bf1943-made before assemble, and bfo's xenolith pin moves to 34c1efa or later.",
+"note": "BF43-PORT-09: (1) 35 wave .res recipe lines hold hashes from older conversions made with the SIMD decoder path; today's Rust decoder matches ffmpeg's C path (the 2026-11-22 oracle sound ruling), so the recipe lines are re-derived from today's converter, not chased. (2) 12 ui entries are bfo era-parity output (mp_common ingame-00), so the recipe sources them from there or era-parity runs before assembly. (3) hud_root.dbx (3a72...) matches no known output. (4) bfo's port-bf1943 must call bf1943-made before assemble, and bfo's xenolith pin moves to 34c1efa or later. Note 2026-12-07: verify-module needs assets/ww2/oracles/verify.toml, which was never committed (WW2B3 e9b5017 added manifest.toml + oracle parts only; _rounds/fix-small-2 VERIFY-GZ finding); the file is written per install by 'opfor-cli capture-baseline <era>' (SETUP-V1) and install step 21's gate reads config/verify_bf1943.toml only if present; the gzip fix itself is in hash_bundle / entry_types, used by bundle-hashes and stext_guard (303 and 105 entries hashed, exit 0). Live train 3's verify_gz plan was blocked for that reason; the plan is now self-contained (opfor-cli bundle-hashes on both ondemand_awards-00.fbrb copies).",
 "onRoadmap": true,
 "repo": "bfo · xenolith",
 "score": {
@@ -3271,6 +3353,60 @@
 "release"
 ],
 "title": "BF1943 recipes: re-derive the 35 wave entries from today's decoder, source 12 ui entries from era-parity, find hud_root.dbx's producer, and wire bf1943-made into bfo's port-bf1943",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-PORT-14",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bf43-port-14",
+"lane": "next",
+"note": "BF43-P4H finding (2026-12-07, _rounds/bf43-p4h/results.json): the rebuild root's Type38_D.res is grime.py --apply's weathered copy (plus other items across the roots), so a fresh install does not reproduce the recipe's bytes without it; grime.py is 637 lines of Python and is not ported. WW2-GRIME (done) is the Python pass. Part of the BF43-SETUP-01 / python-exit track (BF43-PORT-12).",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release",
+"python-exit"
+],
+"title": "BF1943 fresh install: port grime.py (--apply weathering of Type38_D and other items across the roots) to xenolith",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-PORT-15",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"bf43-port-12"
+],
+"id": "bf43-port-15",
+"lane": "next",
+"note": "BF43-P4G / P4H (_rounds/bf43-p4g, bf43-p4h results.json, 2026-12-07): soldiers.py (691 lines), kitbags.py (481) and kits.py (582) are the remaining unported producers of the p4-weapons / p4-levels roots (mesh port, kit bags, kits); p4-levels still reads 24 roots, some of which these produce, so the fresh install cannot run without an existing ww2 build folder until they are done. Round BF43-P4I is running (2026-12-07). The rest after this: weather, level (wake_level), terrain and ui producers, and the Vanilla recipe set as bf1943's only set (BF43-PORT-12).",
+"onRoadmap": true,
+"repo": "xenolith · bfo",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 3
+},
+"tags": [
+"bf1943-vanilla",
+"bf1943-plus",
+"release",
+"python-exit"
+],
+"title": "BF1943 fresh install: port soldiers.py, kitbags.py and kits.py (about 1,750 lines of Python) to xenolith",
 "version": ""
 },
 {
@@ -4201,7 +4337,7 @@
 "depends": [],
 "id": "bot-08",
 "lane": "next",
-"note": "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-0809-re/plan.md): the host never scans for M-COMs (side file only; Rush bases are capture points, so bots went to the other base); sync_rush_mcoms_left reads stages-left (+0x9C) as M-COMs left; bots are offered every stage's M-COMs. Runtime discovery: each M-COM has arm / defuse interaction entities (IEArmSDK / IEDefuseSDK, TypeInfo 0x1BF2668) ~1 m from its static model (TypeInfo 0x1BF31A0), listable by the host's entity iterator; the arm interaction's team = attackers; enabled = bit 0x8 of the u16 at +0x26; armed = defuse interaction enabled; destroyed from the model's +0x6C (R8b) or the destruction messages; current stage = the enabled defender base, M-COMs nearest it; use check 0x6A20E0 (team, 2 m, 120 deg, hold 2 s arm / 5 s defuse). Model-independent, so Squad Rush, Vietnam and BFBC1 Gold Rush too (BFBC1 data check R8d). Static items R8a-R8d ~1.5 h. Needs BOT-07's input-update fix (F1) for arming. Coordinator: estimate accepted. BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): interact is EiaInteract 27 (not 10 as bot_ai.md says); hold timer player +0xD7C vs data +0xA4; +0x6C bit 0x2 = destroyed (set in 0x71EC60); IsHumanAllowed (+0xB8) is never read, so bots are not blocked; converted BFBC1 Harbour has the same arm / defuse pairs (10 crates, 8 capture points).",
+"note": "BOT-MOVE1: on MP_012GR Rush the M-COMs come only from an objectives sidefile and are not found live, so bots head for the other side's base capture point. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Research 2026-12-05 (_rounds/bot-0809-re/plan.md): the host never scans for M-COMs (side file only; Rush bases are capture points, so bots went to the other base); sync_rush_mcoms_left reads stages-left (+0x9C) as M-COMs left; bots are offered every stage's M-COMs. Runtime discovery: each M-COM has arm / defuse interaction entities (IEArmSDK / IEDefuseSDK, TypeInfo 0x1BF2668) ~1 m from its static model (TypeInfo 0x1BF31A0), listable by the host's entity iterator; the arm interaction's team = attackers; enabled = bit 0x8 of the u16 at +0x26; armed = defuse interaction enabled; destroyed from the model's +0x6C (R8b) or the destruction messages; current stage = the enabled defender base, M-COMs nearest it; use check 0x6A20E0 (team, 2 m, 120 deg, hold 2 s arm / 5 s defuse). Model-independent, so Squad Rush, Vietnam and BFBC1 Gold Rush too (BFBC1 data check R8d). Static items R8a-R8d ~1.5 h. Needs BOT-07's input-update fix (F1) for arming. Coordinator: estimate accepted. BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): interact is EiaInteract 27 (not 10 as bot_ai.md says); hold timer player +0xD7C vs data +0xA4; +0x6C bit 0x2 = destroyed (set in 0x71EC60); IsHumanAllowed (+0xB8) is never read, so bots are not blocked; converted BFBC1 Harbour has the same arm / defuse pairs (10 crates, 8 capture points). Progress 2026-12-07: root cause of the live '0 of 0' M-COM read fixed offline in round BOT-MODES-2 (see BOT-12: the arm / defuse interaction entities, vtable 0x01423AA8, are not in the type iterator's buckets; ring walk of the entity owner +0xB4 instead; unit-tested). Live train 2 (BOT-MODES) still showed uses_started 0 / armed 0 of 0 on MP_004, MP_012GR and MP_005SR because the fix was not in that build; live proof is the next train.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -4301,7 +4437,7 @@
 "depends": [],
 "id": "bot-12",
 "lane": "next",
-"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not. Research half (2026-12-05, _rounds/bot-11-12/design.md): per-mode team planners (Conquest, Rush stage incl. BFBC1 Gold Rush, Squad Rush, Squad Deathmatch needs 4 teams in the host, Air Superiority = one 448.87 m capture sphere over the sea, Onslaught co-op follow). Estimate revised 10 h -> 22 h (planners 8, host readers 7, live 7). About 34 h of BOT-11/12 can be built and tested offline before a live slot. User decisions 2026-12-05: B1 in BFBC1 and BF1943 Vanilla offer BOTH: bots coordinate internally (faithful, default) or show BFBC2's orders, request wheel and spot markers; a choice in Setup and in the OPFOR Hub (BOT-14); BF1943+ may show them. B2 a bot squad leader hands the lead to a human who joins (opfor.ini switch to turn off); B3 only a squad's own leader orders it (BFBC2 rule); B4 acceptance at full DICE round lengths plus one shortened smoke pass; B5 Air Superiority: spare bots man the carrier AA. BOT-LIVE1 2026-12-05 (_rounds/bot-live1/results.json; merged nemesis 02b41d6, causeway 45a9171, bfo bot-live1 on BOT-SQ1): live smoke: Conquest (L1), Squad Deathmatch with 4 teams (L3), Rush (L5) ran without a crash. BOT-37 (2026-12-06) live check rides here: bots go to their squad's planned objective, flag owners change in the plan after captures, Rush M-COMs listed and Armed read when armed (bfo mcom_watch.rs). Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode.",
+"note": "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. Conquest walking (BOT-01) and Rush M-COMs (BOT-08) are covered; the rest of the modes are not. Research half (2026-12-05, _rounds/bot-11-12/design.md): per-mode team planners (Conquest, Rush stage incl. BFBC1 Gold Rush, Squad Rush, Squad Deathmatch needs 4 teams in the host, Air Superiority = one 448.87 m capture sphere over the sea, Onslaught co-op follow). Estimate revised 10 h -> 22 h (planners 8, host readers 7, live 7). About 34 h of BOT-11/12 can be built and tested offline before a live slot. User decisions 2026-12-05: B1 in BFBC1 and BF1943 Vanilla offer BOTH: bots coordinate internally (faithful, default) or show BFBC2's orders, request wheel and spot markers; a choice in Setup and in the OPFOR Hub (BOT-14); BF1943+ may show them. B2 a bot squad leader hands the lead to a human who joins (opfor.ini switch to turn off); B3 only a squad's own leader orders it (BFBC2 rule); B4 acceptance at full DICE round lengths plus one shortened smoke pass; B5 Air Superiority: spare bots man the carrier AA. BOT-LIVE1 2026-12-05 (_rounds/bot-live1/results.json; merged nemesis 02b41d6, causeway 45a9171, bfo bot-live1 on BOT-SQ1): live smoke: Conquest (L1), Squad Deathmatch with 4 teams (L3), Rush (L5) ran without a crash. BOT-37 (2026-12-06) live check rides here: bots go to their squad's planned objective, flag owners change in the plan after captures, Rush M-COMs listed and Armed read when armed (bfo mcom_watch.rs). Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode. Progress 2026-12-07 (round BOT-MODES-2, _rounds/bot-modes-2/results.json; nemesis dde8291, causeway f489950, bfo 2502a1d, unpushed) after live train 2's BOT-MODES verdict (fail: 2 of 7 plans pass, m7 Wake Conquest fully, m2 MP_004 partly; _rounds/live-queue/done/BOT-MODES.json). Fixed offline: Rush / Squad Rush M-COM reader (interaction entities, vtable 0x01423AA8, are not in the entity type iterator's buckets, so the ring walk of the entity owner +0xB4 is used; train 2 read 'armed 0 of 0' on MP_004, MP_012GR, MP_005SR); an unplaced human now takes a place when teams are dealt (Squad Rush human_team 0 dealt 8 for a 4 v 4 mode); SDM bases from initially owned points / team spawn centres (no search_points / hunt lines before); a 13-node placeholder Vietnam .hpd is ignored (<200 nodes) and the flat grid used, the real fix being NAV-VIETNAM-01 (Vietnam bots never left spawn: 0 flags, 0 kills); a seat outside the plan is left after 15 s standing unless armed / driven (m2 parked crewed helicopter, domain Foot); posture measure reads the JSON line; overwatch host-domain fallback (root cause not proven offline). Left over: m1's 0x00AF82B0 crash (HOST-15), most vehicles' guns lines read owned [] (helicopter / transport gun reader unverified), Host Hardcore reader, profile numbers untuned; live proof is the next train.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
 "score": {
@@ -4377,7 +4513,7 @@
 "depends": [],
 "id": "bot-15",
 "lane": "next",
-"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01). BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): BF43-RE-01 closed: Zero / Corsair pilots use BFBC2's air input (throttle 0, yaw 4, pitch 5, roll 6, fire 8, gear 36); air exit allowed; parachute = EIA 28 while falling (0x6A57F0); the LCVP release is already server-side, bots need a host trigger from their throttle and the one-slot request becomes a queue; nemesis applies bail-out itself. BF43-FIX-6789 2026-12-05: Zero / Corsair bombs now use EiaFireCountermeasure; bots must press action 11 to bomb. Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode.",
+"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01). BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): BF43-RE-01 closed: Zero / Corsair pilots use BFBC2's air input (throttle 0, yaw 4, pitch 5, roll 6, fire 8, gear 36); air exit allowed; parachute = EIA 28 while falling (0x6A57F0); the LCVP release is already server-side, bots need a host trigger from their throttle and the one-slot request becomes a queue; nemesis applies bail-out itself. BF43-FIX-6789 2026-12-05: Zero / Corsair bombs now use EiaFireCountermeasure; bots must press action 11 to bomb. Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode. Progress 2026-12-07 (round bot-15, _rounds/bot-15/results.json; nemesis d9bd00d, causeway b8c2e59, bfo 5046b7b on BOT-MODES-2's heads; unpushed): code done offline, checks pass, live package queued (live-queue/bot-15.json). Works offline: nemesis flight.rs pilots (heli take-off / transit / strafe / orbit / land, plane ground roll / take-off / transit / strafe, boat), the leg executor flies seated heli / plane / boat drivers through vehicle axes, CausewayNav::air_floor mirrored in bfo SharedNav, bfo craft_step, LCVP release HostServices::request_lcvp_release (ABI 2) with a host queue of 8. Left: live proof by the train (MP_005 heli, MP_004 boat, Wake plane + LCVP); Valparaiso (MP_002), Wake and BFBC1 have no causeway bake (NAV-CONSOLE-01); plane landing is BOT-50; bail-out needs the host's vehicle health, BOT-51; collective sign not learnt, tunings [E]. Not done, so the task stays open.",
 "onRoadmap": false,
 "repo": "nemesis · bfo",
 "score": {
@@ -4426,7 +4562,7 @@
 "depends": [],
 "id": "bot-17",
 "lane": "next",
-"note": "User 2026-12-05: bots must not laser through grass. Today nemesis perception.rs marks a contact visible at confidence 1.0 the instant LOS + FOV + range pass (60 m); grass and most bushes have no collision, so a prone player in tall grass is in the open to a bot. Design (user approved): (1) causeway bake writes a ~1 m concealment grid per level (grass height + density from the terrain ground-cover layers, collision-less foliage volumes); (2) detection accumulates per observer-target pair, rate from distance, view-edge angle, target stance vs grass height at the target, grass along the last metres of the sight line; movement, sprinting, firing, a team spot marker and having just shot the bot cut concealment; lost contacts keep a last-known position for suppressive fire; (3) aim error and settle time scale with concealment. Fairness: concealment applies only within the grass draw distance the human's graphics setting uses (GFX-04 included), so hiding works the same both ways. Research first: how DICE's AI / materials treated foliage (see-through material flags, Kynapse SP vision); match DICE where it had rules. BOT-17 round 2026-12-05 (_rounds/bot-17/results.json; merged nemesis 556d8eb, causeway d825101, bfo 80251aa). Built: per observer-target detection meter (distance, view-centre angle, stance vs grass height, grass on the last 8 m; opaque bushes block), cover cut by moving / sprinting / firing / team spot / having shot the bot, last-known position with up to 3 s suppressive fire, aim spread + settle grow with cover; protocol 0.3 (sprinting, firing, spotted flags). causeway bake writes a 1 m concealment grid (GCOV scene chunk, CONC nav chunk, chained into the digest; no ground cover = byte-identical). Host: grass setting from [dev] bot_grass, else the player's settings.ini Undergrowth (read-only), else Medium/High; Enhanced scale 2.0 until GFX-04. DICE findings (battlefield-decomp-work/bfbc2-decomp/notes/bot-17-foliage-visibility.md): DICE's AI sight ray passes only SeeThrough material (0x20000000), so bushes block; terrain grass has no physics and never hid anyone from DICE's bots; matched DICE's grass draw distance / fade (Low 0.5, Medium = High 1.0, max 2.0), 0.1 s reaction, 15 deg central cone, 1 s contact loss. 9 new sim scenarios. Remaining work in BOT-18 (real ground-cover data, host stance / firing / spotted, live check).",
+"note": "User 2026-12-05: bots must not laser through grass. Today nemesis perception.rs marks a contact visible at confidence 1.0 the instant LOS + FOV + range pass (60 m); grass and most bushes have no collision, so a prone player in tall grass is in the open to a bot. Design (user approved): (1) causeway bake writes a ~1 m concealment grid per level (grass height + density from the terrain ground-cover layers, collision-less foliage volumes); (2) detection accumulates per observer-target pair, rate from distance, view-edge angle, target stance vs grass height at the target, grass along the last metres of the sight line; movement, sprinting, firing, a team spot marker and having just shot the bot cut concealment; lost contacts keep a last-known position for suppressive fire; (3) aim error and settle time scale with concealment. Fairness: concealment applies only within the grass draw distance the human's graphics setting uses (GFX-04 included), so hiding works the same both ways. Research first: how DICE's AI / materials treated foliage (see-through material flags, Kynapse SP vision); match DICE where it had rules. BOT-17 round 2026-12-05 (_rounds/bot-17/results.json; merged nemesis 556d8eb, causeway d825101, bfo 80251aa). Built: per observer-target detection meter (distance, view-centre angle, stance vs grass height, grass on the last 8 m; opaque bushes block), cover cut by moving / sprinting / firing / team spot / having shot the bot, last-known position with up to 3 s suppressive fire, aim spread + settle grow with cover; protocol 0.3 (sprinting, firing, spotted flags). causeway bake writes a 1 m concealment grid (GCOV scene chunk, CONC nav chunk, chained into the digest; no ground cover = byte-identical). Host: grass setting from [dev] bot_grass, else the player's settings.ini Undergrowth (read-only), else Medium/High; Enhanced scale 2.0 until GFX-04. DICE findings (battlefield-decomp-work/bfbc2-decomp/notes/bot-17-foliage-visibility.md): DICE's AI sight ray passes only SeeThrough material (0x20000000), so bushes block; terrain grass has no physics and never hid anyone from DICE's bots; matched DICE's grass draw distance / fade (Low 0.5, Medium = High 1.0, max 2.0), 0.1 s reaction, 15 deg central cone, 1 s contact loss. 9 new sim scenarios. Remaining work in BOT-18 (real ground-cover data, host stance / firing / spotted, live check). Acceptance from nemesis ROADMAP Phase 11.3 / 11.4 (user spec, folded in 2026-12-07): the detection meter is a per-contact awareness 0.0 -> 1.0 whose buildup rate scales with distance, angular proximity to view centre, target movement / sprinting / firing, and a crouched / prone penalty; it decays continuously when the target leaves LOS or FOV; a contact is eligible for weapon engagement only at awareness >= 1.0 with live LOS; memory-only contacts never fire (last-seen positions may drive looking, searching, flanking, area ordnance / grenades only). The focused ~100 deg / peripheral ~150 deg FOV bands and vertical limits are the new BOT-48, which shares this meter.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4476,7 +4612,7 @@
 "depends": [],
 "id": "bot-19",
 "lane": "next",
-"note": "User 2026-12-06: bots must feel human; today every bot runs one profile. Traits are seeded per bot (deterministic for replays) and drawn from distributions per difficulty; personalities shape every other layer (aim, movement, objective play, kit choice). Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"note": "User 2026-12-06: bots must feel human; today every bot runs one profile. Traits are seeded per bot (deterministic for replays) and drawn from distributions per difficulty; personalities shape every other layer (aim, movement, objective play, kit choice). Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). Acceptance from nemesis ROADMAP Phase 11.5 (user spec, folded in 2026-12-07): replace the discrete SkillTier with a continuous AgentPerformanceProfile (base_skill, combat_readiness, a deterministic bell-curve per-match match_form, bounded in-match momentum), all seeded per bot. Hard human-fairness ceilings that hold even at peak skill plus peak match form plus peak momentum: effective_skill <= 0.92, reaction delay floor >= 180 ms, a minimum angular sway floor. Unit + headless tests at max skill and max form assert each ceiling.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4501,7 +4637,7 @@
 "depends": [],
 "id": "bot-20",
 "lane": "next",
-"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot). BOT-40 (2026-12-06) baseline hit rate per range (Harbour): 0-10 m 14%, 10-25 m 11%, 25-50 m 3.4%, 50-80 m 0.9%, 80+ m 0%; Wake and MP_005 in _rounds/bot-40/results.json.",
+"note": "User 2026-12-06: no aimbots. Bots should lose fair fights, not just be slow. Builds on BOT-17's concealment spread and BOT-03 (nem-fire1) targeting. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). BOT-38 live (2026-12-06): on MP_005 bots that see and fire at each other at 10-15 m often fail to kill; measure hit rate per range with [dev] bot_combat_log as this task's baseline (must stay human-like, never aimbot). BOT-40 (2026-12-06) baseline hit rate per range (Harbour): 0-10 m 14%, 10-25 m 11%, 25-50 m 3.4%, 50-80 m 0.9%, 80+ m 0%; Wake and MP_005 in _rounds/bot-40/results.json. Acceptance from nemesis ROADMAP Phase 11.5 (user spec, folded in 2026-12-07): the aimer gets aim_swing (turn-swing error proportional to the angular turn needed on acquisition), aim_settle (exponential settling down to a hard non-zero aim_floor), a hard turn_rate cap, and moving-target track_lag, so bots cannot snap 180 degrees or laser-track strafing players. Floors that must hold at max skill and max match form: reaction >= 180 ms, aim_floor > 0, minimum sway. Unit + headless tests: swing error grows with the turn, lag grows with target angular speed, no frame-perfect snaps, floors intact at peak.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4526,7 +4662,7 @@
 "depends": [],
 "id": "bot-21",
 "lane": "next",
-"note": "User 2026-12-06. nemesis perception already has a hearing range (45 m) but sounds give exact positions; this makes sound a fuzzy cue. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"note": "User 2026-12-06. nemesis perception already has a hearing range (45 m) but sounds give exact positions; this makes sound a fuzzy cue. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). Acceptance from nemesis ROADMAP Phase 11.4 (user spec, folded in 2026-12-07): sound-only awareness is capped at HEAR_AWARENESS_CAP <= 0.75 with distance-proportional positional noise; a bot may turn and investigate on a sound but never shoots from sound alone (engagement needs live LOS + awareness >= 1.0). Memory-only contacts (last-seen positions) may drive looking, searching, flanking or area ordnance, never direct fire. Headless anti-wallhack regression test: no shots at sound-only or memory-only contacts; suppressed vs unsuppressed and investigation decay as in the scope.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4651,7 +4787,7 @@
 "depends": [],
 "id": "bot-26",
 "lane": "next",
-"note": "User 2026-12-06: difficulty must be honest. Replaces the dropped ORS-BOT8 (bot phase 8). Presets set the trait distributions of BOT-19 and BOT-20; adaptive mode shifts them within a band from the human's performance, never beyond the human-like caps. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover).",
+"note": "User 2026-12-06: difficulty must be honest. Replaces the dropped ORS-BOT8 (bot phase 8). Presets set the trait distributions of BOT-19 and BOT-20; adaptive mode shifts them within a band from the human's performance, never beyond the human-like caps. Standing rule (user 2026-12-06): bot skill (reaction time, aim, tactics) sits on a variable spectrum per bot and per difficulty, but is never perfect: never aimbot accuracy, never omniscient (no knowledge of enemy or player positions a human in that seat could not have, no seeing through walls or opaque cover). Acceptance from nemesis ROADMAP Phase 11.4 / 11.5 (user spec, folded in 2026-12-07): the honesty audit's harness fails if a bot ever fires at an occluded, sound-only (awareness cap <= 0.75, HEAR_AWARENESS_CAP), callout-only (<= 0.60, CALLOUT_AWARENESS_CAP) or memory-only contact; and in every preset and in adaptive mode the ceilings hold: effective_skill <= 0.92, reaction delay >= 180 ms, a minimum sway floor, even at peak skill and peak match form (BOT-19 profile). Phase 11 exit bar: all of it passes on x86_64 and i686 with zero clippy warnings.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -4701,7 +4837,7 @@
 "depends": [],
 "id": "bot-28",
 "lane": "next",
-"note": "F.E.A.R.'s lesson: callouts that really carry information make AI read as smart. Joins BOT-24 (voice callouts) and BOT-26 (honesty audit). Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls).",
+"note": "F.E.A.R.'s lesson: callouts that really carry information make AI read as smart. Joins BOT-24 (voice callouts) and BOT-26 (honesty audit). Standing rule (user 2026-12-06): bot skill varies but is never perfect: no aimbot accuracy, no omniscience (nothing a human in that seat could not know, no seeing through walls). Acceptance from nemesis ROADMAP Phase 11.4 (user spec, folded in 2026-12-07): teammate / squad callout awareness is capped at CALLOUT_AWARENESS_CAP <= 0.60: a callout lets a bot orient and flank, never blind-fire on a radio report alone (engagement still needs its own live LOS + awareness >= 1.0). Memory-only contacts never fire. Test: callout-only contacts produce turning / flanking but zero shots; audit (BOT-26) passes.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -5103,7 +5239,7 @@
 "depends": [],
 "id": "bot-44",
 "lane": "next",
-"note": "User (2026-12-06): a cover system generated from the navmesh, not hand-authored. Much exists: causeway's CW11 bake generates cover points (full / half), exposure per point, pairs blocked by one destructible part, role vantage points, lanes and chokes; causeway-nemesis passes CoverQuery to nemesis; nemesis has find_cover_position, a cover reservation table and take-cover / reload-in-cover utilities. Never proven live: BOT-22 assumes bots do not use cover. Console eras (BF1943, BFBC1) have no causeway bake yet (NAV-CONSOLE-01), so no cover there until it lands.",
+"note": "User (2026-12-06): a cover system generated from the navmesh, not hand-authored. Much exists: causeway's CW11 bake generates cover points (full / half), exposure per point, pairs blocked by one destructible part, role vantage points, lanes and chokes; causeway-nemesis passes CoverQuery to nemesis; nemesis has find_cover_position, a cover reservation table and take-cover / reload-in-cover utilities. Never proven live: BOT-22 assumes bots do not use cover. Console eras (BF1943, BFBC1) have no causeway bake yet (NAV-CONSOLE-01), so no cover there until it lands. Phase 11 note (2026-12-07): nemesis ROADMAP Phase 11.1 (area costs, runtime block_area / unblock_area) and 11.2 (breach-based staged stuck recovery) are registered as BOT-46 / BOT-47; this round uses them where they apply (invalidating cover with block / unblock, stuck-in-cover recovery) and does not duplicate them.",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
 "score": {
@@ -5128,7 +5264,7 @@
 "depends": [],
 "id": "bot-45",
 "lane": "next",
-"note": "BOT-16 live (2026-12-06): turrets now turn on the game's rotor actions, but seated sight fails (a slow seated view sweep in nemesis did not help); the cause is in seated eye position / facing fed to perception, the line-of-sight ray start inside the vehicle hull, or contacts dropped for seated agents. Vehicle choice: the causeway planner was not tuned. Pass 1 merged 2026-12-06 (nemesis fed8044, causeway fda5bf7, bfo cb23929): root cause of blind crews was the sight ray starting inside the vehicle's own hull (all 82 in-view pairs blocked at 0 m); seated eye from the gun pivot, ray leaves own hull / ends at target hull, guns aim from the gun, fighting crews not stalled, vehicle class value in the planner. Live MP_005: seated sight 9.3% (10 min) / 1.0% (30 min, one tank parked 27 min among buildings), boardings 5-8; still 0 kills from vehicle seats. Left for pass 2: first vehicle kills (main-gun fire on reload unproven), gunner seats marked so seats 2 / 3 fill, passengers waiting for a driver (they leave after ~16 s), coax / roof MG switch (needs RE), team need in vehicle choice, parked-tank repositioning. Harbour needs a causeway bake (NAV-CONSOLE-01); B85900 guard fired 15,549 times there.",
+"note": "BOT-16 live (2026-12-06): turrets now turn on the game's rotor actions, but seated sight fails (a slow seated view sweep in nemesis did not help); the cause is in seated eye position / facing fed to perception, the line-of-sight ray start inside the vehicle hull, or contacts dropped for seated agents. Vehicle choice: the causeway planner was not tuned. Pass 1 merged 2026-12-06 (nemesis fed8044, causeway fda5bf7, bfo cb23929): root cause of blind crews was the sight ray starting inside the vehicle's own hull (all 82 in-view pairs blocked at 0 m); seated eye from the gun pivot, ray leaves own hull / ends at target hull, guns aim from the gun, fighting crews not stalled, vehicle class value in the planner. Live MP_005: seated sight 9.3% (10 min) / 1.0% (30 min, one tank parked 27 min among buildings), boardings 5-8; still 0 kills from vehicle seats. Left for pass 2: first vehicle kills (main-gun fire on reload unproven), gunner seats marked so seats 2 / 3 fill, passengers waiting for a driver (they leave after ~16 s), coax / roof MG switch (needs RE), team need in vehicle choice, parked-tank repositioning. Harbour needs a causeway bake (NAV-CONSOLE-01); B85900 guard fired 15,549 times there. Progress 2026-12-07: BOT-45b live train 1 (2026-12-06/07, _rounds/live-queue/done/BOT-45b.json): fail but no crash in 40 min, 5 kills from seats and 616 + 388 seat-gun shot lines (seated fire works), Overwatch never moved a parked armed crew (208 s > 180) and MP_004 had no enter-ok boarding. BOT-MODES train 2 (m2 MP_004): 19 boardings, 118 seat-gun shots, but a crewed helicopter parked 416 s with domain Foot; BOT-MODES-2 now leaves an off-plan seat after 15 s and re-reads guns at each boarding; live proof next train.",
 "onRoadmap": false,
 "repo": "bfo · nemesis · causeway",
 "score": {
@@ -5142,6 +5278,164 @@
 "live"
 ],
 "title": "Bots in vehicles never see or hit anything (0 kills from vehicle seats; seated bots see an enemy in 0-2% of samples vs 13-15% on foot), rarely board vehicles (2-9 per 10-30 min on MP_005, none on Harbour) and never take seats 2 / 3",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-46",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bot-46",
+"lane": "next",
+"note": "nemesis ROADMAP Phase 11.1 (user spec, registered 2026-12-07): add semantic area flags and cost multipliers to NavMesh polygons (FENCE / breachable barrier 4x, STEEP_SLOPE 3x to avoid hillside sliding, WATER 10x); annotate NavPath waypoints with breach_required: bool when the corridor crosses a FENCE polygon; add timed runtime blocking block_area(pos, radius, duration_ticks) / unblock_area(pos, radius) so unbreakable barriers and live stuck spots penalise polygons without a mesh rebuild. The 11.1 item 'offline 0.2 m voxel / Recast-compatible polygon mesh ingestion' is covered by causeway (its voxel-tile bake and adapters), so no nemesis task for it; causeway only has to emit the area flags. BOT-44 (cover, running 2026-12-07) uses these where they apply (cover invalidation, detours).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"nav"
+],
+"title": "Navmesh area costs and runtime blocking: FENCE (breachable barrier) 4x, STEEP_SLOPE 3x, WATER 10x traversal cost; breach_required on path waypoints; block_area / unblock_area at run time without a rebuild",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-47",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"bot-46"
+],
+"id": "bot-47",
+"lane": "next",
+"note": "nemesis ROADMAP Phase 11.2 (user spec, registered 2026-12-07): add ActionFlags::MELEE (or a breach flag) to nemesis-proto so agents can swing across any host adapter; trigger it automatically on a breach_required (FENCE) waypoint; a staged stuck-recovery ladder in TacticalAgentManager: (1) melee / breach forward if blocked by a low or destructible barrier, (2) jump / lateral strafe escape consulting TacticalMemory stuck-escapes, (3) NavMesh::block_area and replan around the obstacle if breaching fails. Headless nemesis-sim test: an agent breaches a destructible fence, or blocks and detours when the fence does not break. Needs BOT-46's area flags and blocking. BOT-44 (running 2026-12-07) uses the ladder where it applies. Host side: bfo maps the flag to the era's melee input.",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"nav"
+],
+"title": "Breach-based staged stuck recovery: ActionFlags::MELEE, melee across breach_required waypoints, then jump / lateral escape, then block_area and replan",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-48",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"bot-17"
+],
+"id": "bot-48",
+"lane": "next",
+"note": "nemesis ROADMAP Phase 11.3 (user spec, registered 2026-12-07); the continuous awareness (0.0 -> 1.0 buildup by distance, view-centre angle, movement / sprint / firing, crouch penalty, decay, engagement only at >= 1.0) is already BOT-17's detection meter, so this task adds only the FOV geometry and shares that meter: SensorConfig gets a horizontal focused FOV (~100 deg), a wider peripheral band (~150 deg), vertical up / down limits and zero vision behind the agent; in the peripheral band only moving or firing targets are detected (a stationary crouched target there is ignored). Reconcile with BOT-17's DICE-matched 15 deg central cone (decide which feeds the buildup rate).",
+"onRoadmap": false,
+"repo": "nemesis",
+"score": {
+"d": 3,
+"h": 5.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"believability"
+],
+"title": "Focused vs peripheral field of view: SensorConfig focused ~100 deg and peripheral ~150 deg bands, vertical limits, no vision behind; the peripheral band sees only moving or firing targets",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-49",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bot-49",
+"lane": "next",
+"note": "nemesis ROADMAP Phase 11.6 (user spec, registered 2026-12-07): document and validate the Virtual Player integration contract in nemesis INTEGRATION.md (persistent match-lifetime player slots, native respawn / kit / vehicle / objective ownership, cross-match persistent roster and TacticalMemory lifecycle); verify clean AgentCommand coverage for native multiplayer actions (infantry movement, 6-DOF vehicle / aircraft / boat axes, seat mount / dismount, melee breach, parachute, kit gadgets, objective interact) with zero reliance on engine-native campaign AI. bfo's virtual bots (non-AI, connectionless players) are the reference implementation; the document should match what bfo does.",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"docs"
+],
+"title": "Virtual Player host contract (is_ai = false) documented and validated in nemesis INTEGRATION.md: match-lifetime slots, native respawn / kit / vehicle / objective ownership, roster + TacticalMemory lifecycle, AgentCommand coverage",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-50",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"bot-15"
+],
+"id": "bot-50",
+"lane": "next",
+"note": "BOT-15 (round bot-15, 2026-12-07, _rounds/bot-15/results.json; code done offline, live package queued): the plane pilot does take-off, transit and strafe but landing is not implemented, so planes loiter and the pilot never gets out; BF1943's carrier recovery is part of this. Also not learnt: the collective sign; all tunings are [E] (estimated).",
+"onRoadmap": false,
+"repo": "nemesis · bfo",
+"score": {
+"d": 3,
+"h": 6.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"live"
+],
+"title": "Plane landing for bots: nemesis planes loiter and never land (BOT-15 left-over)",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-51",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [
+"bot-15"
+],
+"id": "bot-51",
+"lane": "next",
+"note": "BOT-15 (round bot-15, 2026-12-07): nemesis applies bail-out itself, but the host does not read vehicle health, so the input is always full and the bail-out never fires in a live match (unit-tested only).",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"host"
+],
+"title": "Host reads vehicle health so bots bail out: nemesis bail-out never fires live because bfo does not read vehicle health",
 "version": ""
 },
 {
@@ -8787,7 +9081,7 @@
 "depends": [],
 "id": "fix-01",
 "lane": "next",
-"note": "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate.",
+"note": "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate. Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; unmerged): root cause: no step kept a module bundle from carrying a partition BFBC2 PC's mp_common owns, so the ported ww2_common carried the 5000 / 5000 DefaultHaloAimer (partition 1F8A5AB4, 7 instances) under DICE's GUIDs. Fix: xenolith bundle_port PC_OWNED_PARTITIONS / is_pc_owned_partition (port_archive leaves them out); bfo console_aimer::drop_pc_owned_partitions; the ww2_common recipe stays the byte-identity record. Offline proof on copies of the installed ww2_common (306 MB) and ons_mp_002 level-00. Decision for the user: Vietnam's own levels keep DICE's 5000 copy (stock nam_common, untouched). Live proof by the train.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
 "score": {
@@ -8994,7 +9288,7 @@
 "depends": [],
 "id": "gfx-01",
 "lane": "next",
-"note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know.",
+"note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know. Progress 2026-12-07 (round HOST03-GFX01, bfo b123e88 on host03-gfx01; unmerged): ported eras default to DxVersion 11 / 10 with the player's Dx9 choice kept: opfor_vfs::gfx reads / writes [Graphics] DxVersion (the game's parse: auto, 9, 10, 11), gfx_api::apply sets it when userdata prepares an era folder (before the game reads it), the Hub resolves the same user-data root; explicit 11 / 10 written instead of keeping 'auto'. 12 new tests (2 gfx_api, 4 opfor-vfs gfx). 3 gfx01 live plans ready; not done until a train passes them and it is merged. Note BF1943 Dx9 crashes at 0x9AFB8D (BF43-FIX-17).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9488,7 +9782,7 @@
 "depends": [],
 "id": "hk-r1-r7",
 "lane": "bfo",
-"note": "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 decomp root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain/WorldRenderer ShaderStateCache cluster (8 guards: Mutex::lock/unlock 0xB85900/0xB85920, ShaderStateCache::get 0xBB48D0/0xBB5830, VisualTerrain::drawTiles 0xA13FCE, TerrainStreamingTree::renderNode 0xA073E7, WorldRenderer::buildRenderPasses 0xBB15D2/0xBB19ED), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Remaining 25 require full Frostbite 1.0 -> 1.5 terrain ShaderStateCache + ShaderParameterBlock synthesis in xenolith. Absorbs TASKS 'Triage the 272 BFBC1 guards'.",
+"note": "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 decomp root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain/WorldRenderer ShaderStateCache cluster (8 guards: Mutex::lock/unlock 0xB85900/0xB85920, ShaderStateCache::get 0xBB48D0/0xBB5830, VisualTerrain::drawTiles 0xA13FCE, TerrainStreamingTree::renderNode 0xA073E7, WorldRenderer::buildRenderPasses 0xBB15D2/0xBB19ED), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Remaining 25 require full Frostbite 1.0 -> 1.5 terrain ShaderStateCache + ShaderParameterBlock synthesis in xenolith. Absorbs TASKS 'Triage the 272 BFBC1 guards'. Note 2026-12-07: round WRS-RE (read-only, _rounds/wrs-re/results.json) corrected the WorldRenderSettings field table: DynamicCubemapFilterMode is read on PC at 0x00BDCAA0 (confirmed, not 'effect unproven'), XenonFastHdrColorScale is Xbox-only (compiled out on PC), ShadowmapMinScreenArea is never read on any build. Details under BC1-HOST-01.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -9677,7 +9971,7 @@
 "depends": [],
 "id": "host-03",
 "lane": "next",
-"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. Code done 2026-12-05 (bfo host-02 9794c27): RID_DEVICE_INFO declared 40 bytes, Windows needs 32, so no Sony pad was ever identified; fixed, plus Bluetooth reports (DS4 0x11, DualSense 0x31, simple 0x01), DS3 raw reports, unplug via WM_INPUT_DEVICE_CHANGE, stale state expiry 1 s. Real DS4 / DualSense proof needs hardware (user session). Merged 2026-12-05 (bfo 56cc7f1).",
+"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. Code done 2026-12-05 (bfo host-02 9794c27): RID_DEVICE_INFO declared 40 bytes, Windows needs 32, so no Sony pad was ever identified; fixed, plus Bluetooth reports (DS4 0x11, DualSense 0x31, simple 0x01), DS3 raw reports, unplug via WM_INPUT_DEVICE_CHANGE, stale state expiry 1 s. Real DS4 / DualSense proof needs hardware (user session). Merged 2026-12-05 (bfo 56cc7f1). Progress 2026-12-07 (round HOST03-GFX01, bfo dc0f24d on host03-gfx01, _rounds/host03-gfx01/results.json; unmerged): follow-ups G1 / G2 / G4 / G5 / G6 / G9 done: DualShock 3 parsed by report shape (Sony 49-byte 0x01 and DsHidMini mode), raw input also registered for vendor page 0xFF01 usage 1, PlayStation prompts no longer forced on every report, per-pad Sony state keyed by raw-input handle with owner arbitration, touchpad click = Back on DS4 / DualSense (user choice 2026-12-05), GIDC_ARRIVAL -> rescan_xinput. 9 new host03 tests (588 passed workspace). Not done here: G3 (wrapper family detection) and real-hardware proof; the live package has 1 Xbox regression plan ready, a ViGEm DS4 plan needing a DS4 feeder, and physical-pad plans for the user.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9921,7 +10215,7 @@
 "depends": [],
 "id": "host-13",
 "lane": "next",
-"note": "HOST-02 live (2026-12-06, Harbour): on foot fire / move / look work by pad, B enters a Humvee, but no pad input drives it. BFBC1's console vehicle input partitions differ (see BC1-PORT-04).",
+"note": "HOST-02 live (2026-12-06, Harbour): on foot fire / move / look work by pad, B enters a Humvee, but no pad input drives it. BFBC1's console vehicle input partitions differ (see BC1-PORT-04). Progress 2026-12-07: fix-small 0a1a204 (_rounds/fix-small/results.json, unmerged): root cause: xenolith renamed BFBC1's PlayerEntryComponentData.InputActionMaps to InputConceptDefinition but kept the console reference (Harbour's Humvee driver names objects/vehicles/common/input/carvehicleinput, gunner gunnervehicleinput, tanks tankvehicleinput, Specialist defaultsoldierinput: console InputActionsData with Xbox action names, no ConceptIdentifier); the game applies a user input map only to the partition object it was saved for (seat setup 0x7E5CE0 -> 0x5AEA90 -> 0x59F5E0), so BFBC1 seats got neither HOST-02's pad rows nor the PC key rows; bfo's era_parity repoint matched only the old field name, so it was dead. Fix in era_parity.rs (bc1_console_concepts); DICE's BFBC2 seats name input/bfbc2vehicleinputconcepts / bfbc2soldierinputconcepts. The converter half moved to xenolith by BC1-PORT-04 (fix01-port04, below). Live train 3: blocked (the train exe crashed BFBC1 MP at load, BC1-FIX-09 P4; and the human stayed in the in-game menu because of the bot slot bug). fix-small-2 made the plan reachable (bots 0, nemesis_ai true, [dev] enter_battle_kit 0 + human_trace). Needs the era-ui-input-parity step re-run on the BFBC1 levels.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9947,7 +10241,7 @@
 "depends": [],
 "id": "host-14",
 "lane": "next",
-"note": "FIX05-HOST02-LIVE (2026-12-06, MP_005): also on a build without HOST-02, so an older input bug.",
+"note": "FIX05-HOST02-LIVE (2026-12-06, MP_005): also on a build without HOST-02, so an older input bug. Progress 2026-12-07: fix-small 0a1a204 + a6413b6 (unmerged). Root cause inferred, not the host: the host never touches the mouse; the game's mouse is a DirectInput device (0x7D6A70, read each frame at 0x7BAE20, DISCL_NONEXCLUSIVE | FOREGROUND at 0x7E5B50) and the latch is the edge the soldier's weapon sees across the seat change (server input states +0x1A0 / +0x1A4, swapped at 0x6234B0). Fix: opfor-host fire_gate.rs (FireGate holds EiaFire / EiaAltFire off for >= 15 frames after a controlled-entity change and until the button reads released; [input] fire_gate, default on; 4 tests). Live train 3 (FIX-SMALL, _rounds/live-queue/done/FIX-SMALL.json): partial pass, exits b, c, d 0 rounds fired after the exit; exit a (E while the mouse button held) never left the tank: fix-small-2 found the cause is focus loss in the harness (the shot overlay took the foreground, DirectInput drops background input), so exit a is retested with a foreground check. Not done until a train passes all four exits and it is merged.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9962,6 +10256,32 @@
 "live"
 ],
 "title": "BFBC2: after leaving a tank the soldier keeps firing until the next mouse click",
+"version": ""
+},
+{
+"category": "host",
+"code": "HOST-15",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "host-15",
+"lane": "next",
+"note": "Live train 2 (BOT-MODES, 2026-12-07): MP_005 and MP_005SR with bots crash 2 of 2 at eip 0x00AF82B0 (read [ecx+0x44], ecx 0; 355 s and 1772 s; return chain 0x006C47A2 / 0x006C6608 ServerSoldierEntity, 0x00610B7D, 0x00627CD2, 0x006767A7, 0x00570D62, 0x00574F98). BOT-MODES-2 (_rounds/bot-modes-2/results.json, bfo 2502a1d): the guard lf.vo.sp_af82b0_guard is restored for every era: the soldier teardown 0x006C46A0 calls 0x00AF82B0 with [soldier+0x120] unchecked at 0x006C479D during level unload (DICE null-checks +0x120 later in the same function). The suite's record (spec/engine/patch_sites/levelfix_vo.toml) still says gate era bfbc1, HK0 verdict retire; bfo lists 0x00AF82B0 in PENDING_SUITE; coordinator decision: record becomes era all, keep. Root cause not found: why the bots' soldiers reach level unload without character physics (+0x120).",
+"onRoadmap": true,
+"repo": "suite · bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"host",
+"guard",
+"bots",
+"crash"
+],
+"title": "The 0x00AF82B0 soldier-teardown guard is needed in every era, root cause unknown: the suite's patch-site record lf.vo.sp_af82b0_guard wrongly says era bfbc1, verdict retire",
 "version": ""
 },
 {
@@ -10754,7 +11074,7 @@
 "depends": [],
 "id": "menu-07",
 "lane": "next",
-"note": "INPUT-INV G6 (functional, BFBC1 and BF1943): Checked against the engine's code table at 0x8FE38C: XBM7 (console_input.rs) sends LT / RT for Q / E while its comments say LB / RB; LB 0x134 / RB 0x135, Start outside BF1943's mirror, RS and the sticks have no key; every translated key is also passed to CallWindowProcW; the header comment's Start / Back codes disagree with the constants; VR4 saw BFBC1's menu input dead-lock after the RESUME failed-load dialog.",
+"note": "INPUT-INV G6 (functional, BFBC1 and BF1943): Checked against the engine's code table at 0x8FE38C: XBM7 (console_input.rs) sends LT / RT for Q / E while its comments say LB / RB; LB 0x134 / RB 0x135, Start outside BF1943's mirror, RS and the sticks have no key; every translated key is also passed to CallWindowProcW; the header comment's Start / Back codes disagree with the constants; VR4 saw BFBC1's menu input dead-lock after the RESUME failed-load dialog. Progress 2026-12-07 (round MENU-09-07, bfo 658ad48 on menu-09-07, _rounds/menu-09-07/results.json; unmerged): engine key table 0x8FE2D0 read (Start 0x12D, Back 0x12C, LT 0x132, RT ...); XInput LB / RB were sending LT / RT codes (fixed; triggers > 30 fold into the bits); translated WM_KEYDOWN / UP now stop at the host in BFBC1 / BF1943 front-end menus; BFBC1 deadlock root cause: main_nav confirmedResume = fscommand continueSP + _root.eatAllNonPopupEvent (a save the engine lists but cannot load would still dead-lock; DICE's own menu does too). 3 new host tests. Live proof of the 12 queued plans is the train's. Decisions for the user: key choices for LT / RT (PgUp / PgDn, Z / C), Start (F1), RS (V / middle click); which pair switches the console tabs (LB / RB vs LT / RT) is measured live. Interacts with the AptPadEvent polarity fix (BF43-FIX-16).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -10804,7 +11124,7 @@
 "depends": [],
 "id": "menu-09",
 "lane": "next",
-"note": "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too. Done in part 2026-12-05 (bfo menu-09 bbf1ba9): every installed level is listed in its era's menus and registered (BFBC2 54/54, Vietnam 20/20, BFBC1 15/15, BF1943 4/4, Onslaught 4 of 5 with ONS_MP_005GR kept out); live, 98 sessions with a RenderDoc capture each: all 41 BFBC2 MP, 20 Vietnam and 4 Onslaught levels reach SELECT SPAWN POINT in the right mode, 8 BFBC1 MP reach the in-game menu, BF1943's 4 reach CHOOSE KIT, all 13 BFBC2 SP load (6 black at 90 s with 490-1215 draws, likely intro movie / fade); all 7 BFBC1 SP crash in the load, also without RenderDoc (BC1-FIX-06). Fixed: BFBC1 console map / server lists from maps.ini (8 maps, not 4); BFBC1 row index starts the chosen row; BFBC1 server browser no longer lists campaign missions; sync-cache adds module base-layer bundles to bundleManifest. Not tested: spawning and walking the menu pages (a Windows Firewall prompt held focus all run). Merged 2026-12-05 (bfo fc3e878). Open within MENU-09: spawning and menu-page walks per era once the firewall prompt is answered.",
+"note": "The user (2026-12-04): a RenderDoc round to ensure every level is accessible from each era's menu and server browser. Eras: BFBC2 (MP levels x modes, campaign), Vietnam, BFBC1 (Gold Rush MP + campaign), BF1943 (Vanilla, + when split), Onslaught (interim on Napisal's stand-ins until ONS-PORT-01). Missing package.mft / bundleManifest entries crash on the checksum check, so a level listed but not registered is a failure too. Done in part 2026-12-05 (bfo menu-09 bbf1ba9): every installed level is listed in its era's menus and registered (BFBC2 54/54, Vietnam 20/20, BFBC1 15/15, BF1943 4/4, Onslaught 4 of 5 with ONS_MP_005GR kept out); live, 98 sessions with a RenderDoc capture each: all 41 BFBC2 MP, 20 Vietnam and 4 Onslaught levels reach SELECT SPAWN POINT in the right mode, 8 BFBC1 MP reach the in-game menu, BF1943's 4 reach CHOOSE KIT, all 13 BFBC2 SP load (6 black at 90 s with 490-1215 draws, likely intro movie / fade); all 7 BFBC1 SP crash in the load, also without RenderDoc (BC1-FIX-06). Fixed: BFBC1 console map / server lists from maps.ini (8 maps, not 4); BFBC1 row index starts the chosen row; BFBC1 server browser no longer lists campaign missions; sync-cache adds module base-layer bundles to bundleManifest. Not tested: spawning and walking the menu pages (a Windows Firewall prompt held focus all run). Merged 2026-12-05 (bfo fc3e878). Open within MENU-09: spawning and menu-page walks per era once the firewall prompt is answered. Progress 2026-12-07 (round MENU-09-07, bfo 658ad48; unmerged): no code; the static counts 54 / 20 / 15 / 4 / 4 are listed + registered and load proofs come from archived rounds; 6 menu-walk live plans queued (bfbc2, vietnam, onslaught, bfbc1 by keyboard, bf1943 by keyboard, ...). Spawn proof exists in the logs for Wake Island only. Live proof is the train's.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -11329,7 +11649,7 @@
 ],
 "id": "nam-bots",
 "lane": "later",
-"note": "Bots on every Vietnam map: causeway bakes the Vietnam levels through bc2-causeway (CW4) and Nemesis plays them in the host (CW13), with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling). No NavKit builds or stock-MP Kynapse layers for them. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "Bots on every Vietnam map: causeway bakes the Vietnam levels through bc2-causeway (CW4) and Nemesis plays them in the host (CW13), with what keeps them from playing offline fixed; the Vietnam mode is on by default since 2026-11-22 (`vietnam=0` turns it off; the Vietnam owned ruling). No NavKit builds or stock-MP Kynapse layers for them. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Note 2026-12-07: the v1 part (bakes for every Vietnam level so bots leave spawn) is registered as NAV-VIETNAM-01; BOT-MODES train 2 m6 showed 0 flags / 0 kills on Vietnam Conquest with the placeholder .hpd.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -11870,6 +12190,32 @@
 "score": null,
 "tags": [],
 "title": "Setup's NavKit stage: per installed MP level per enabled era, input-hash cache, background, resumable, ledger",
+"version": ""
+},
+{
+"category": "navai",
+"code": "NAV-VIETNAM-01",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "nav-vietnam-01",
+"lane": "next",
+"note": "Live train 2 (BOT-MODES m6, 2026-12-07): Vietnam Conquest, 31 bots dealt, 0 flags captured, 0 kills: no .cwnav, so the legacy .hpd graph (infantry 13 nodes, 12 edges) is used and the bots never leave their spawn. BOT-MODES-2 (_rounds/bot-modes-2/results.json) makes nemesis ignore a placeholder .hpd (<200 nodes) and fall back to a flat grid, a stopgap; the real fix is a causeway bake. NAM-BOT-01 (lane later) describes the same goal; this registers it as v1 work (the user's v1 bar: bots play every game mode in every era), same shape as NAV-CONSOLE-01 for BF1943 / BFBC1.",
+"onRoadmap": true,
+"repo": "causeway · bfo · suite",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 3
+},
+"tags": [
+"bots",
+"v1-bots",
+"vietnam",
+"causeway"
+],
+"title": "causeway bakes (.cwnav) for every Vietnam level, so Vietnam bots leave spawn (the stock placeholder .hpd has 13 nodes)",
 "version": ""
 },
 {
@@ -16571,7 +16917,7 @@
 ],
 "id": "rx-bc1-11",
 "lane": "next",
-"note": "RX-BC1-A (wrs.json D4): the 92 translated BFBC1 WorldRenderSettings fields are inert on PC. BFBC2 PC never reads a level partition's WorldRenderSettings; the main view runs on code-made settings plus the user's graphics options. 7 levels and sp_02 differ (fog off, MfmBox, red-tinted clear colour), so BFBC1's look is lost. Blocks play: no. BC1-RENDER-RE 2026-12-05 (_rounds/bc1-render-re/plan.md, static only): hook: the main view reads the code-made WorldRender settings (created 0x566050, WorldRenderer+0x94) every frame; at BFBC1 level load look it up by name (0x4F4C40) and write ClearColor, Fog, MinScreenArea, shadow extrusion / min-screen-area, ForegroundBlur and the cubemap filter from a per-level table port-bfbc1 writes; restore for other levels; leave MSAA, shadow sizes / slices and capacities alone. Coordinator decision: that field set. Est 8 h.",
+"note": "RX-BC1-A (wrs.json D4): the 92 translated BFBC1 WorldRenderSettings fields are inert on PC. BFBC2 PC never reads a level partition's WorldRenderSettings; the main view runs on code-made settings plus the user's graphics options. 7 levels and sp_02 differ (fog off, MfmBox, red-tinted clear colour), so BFBC1's look is lost. Blocks play: no. BC1-RENDER-RE 2026-12-05 (_rounds/bc1-render-re/plan.md, static only): hook: the main view reads the code-made WorldRender settings (created 0x566050, WorldRenderer+0x94) every frame; at BFBC1 level load look it up by name (0x4F4C40) and write ClearColor, Fog, MinScreenArea, shadow extrusion / min-screen-area, ForegroundBlur and the cubemap filter from a per-level table port-bfbc1 writes; restore for other levels; leave MSAA, shadow sizes / slices and capacities alone. Coordinator decision: that field set. Est 8 h. Progress 2026-12-07 (round VIS-BC1, bfo vis-bc1-host 9d5d4eb + a4c0781; unmerged): built and unit-tested; live in the vis-bc1 package. WRS-RE correction (read-only RE, _rounds/wrs-re/results.json): ShadowmapMinScreenArea is never read on any build (dropped from the field set); DynamicCubemapFilterMode is read on PC (0x00BDCAA0, same code on both consoles; HOST-01's earlier 'effect unproven' was a false negative, now confirmed); XenonFastHdrColorScale is Xbox-only (compiled out on PC, correctly left unwritten). Offsets: PC / BFBC2 360 / BFBC1 360: DynamicCubemapFilterMode 0x64 / 0x60 / 0x64, XenonFastHdrColorScale 0x74 / 0x70 / 0x7C, ShadowmapMinScreenArea 0xA4 on all three. Optional 15 min bookkeeping: update bfo host01 field docs.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -16671,7 +17017,7 @@
 "depends": [],
 "id": "rx-bc1-5",
 "lane": "next",
-"note": "AUD-BC1 cluster C-BLACK, item V1 (57 entries, 23 meshes): renderqa apicompare draws the CAV 82% black on Dx9/10/11 where DICE's PC CAV is bright (mean luminance 134). The offline half of BC1-FIX-03. Blocks play: visible (vehicles and heads black). BC1-RENDER-1 2026-12-05 (_rounds/bc1-render-1/results.json; merged xenolith 4085f90, bfo 84a4790): not started (black CAV / heads).",
+"note": "AUD-BC1 cluster C-BLACK, item V1 (57 entries, 23 meshes): renderqa apicompare draws the CAV 82% black on Dx9/10/11 where DICE's PC CAV is bright (mean luminance 134). The offline half of BC1-FIX-03. Blocks play: visible (vehicles and heads black). BC1-RENDER-1 2026-12-05 (_rounds/bc1-render-1/results.json; merged xenolith 4085f90, bfo 84a4790): not started (black CAV / heads). Progress 2026-12-07: root cause found for the CAV in round VIS-BC1 (xenolith a25eb52 shaderdb-entry mesh-parts listing, unmerged): an offline renderqa harness artefact (the _ZOnly depth-proxy part is drawn last with the unlit Kits shader), not a translator bug; the fix is the suite's renderqa, registered as BC1-SHD-08. Whether the live game shows black vehicle bodies is queued in the vis-bc1 package (11 plans); heads and cockpits not re-checked. BC1-SHD-05 closed offline in the same round (SP_01 FenceCattle has its own 208 programs; Dx10 / 11 coverage 1472 / 1472, only 8 Dx9 entries on donor).",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
@@ -18563,12 +18909,12 @@
 "category": "shaders",
 "code": "SHD-01",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-07",
 "decided": true,
 "depends": [],
 "id": "shd-01",
-"lane": "next",
-"note": "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). This task keeps the Dx10 / 11 parts (stream-2 factor on ShaderFragment, PC linear depth); the Dx9 parts (vertex-shadow-map texel factor, invScreenSize, Wake's Dx9 emitter VS) go to GFX-02.",
+"lane": "done",
+"note": "RX-REND1 (bc2-render particle A/B): factor 0 removes the warm key light from the plume (display brightness x0.44-0.52), so the user's condition for 0 fails. On PC, Dx10/11 draw the ShaderFragment layout and DICE's PC VS reads stream 2 (TEXCOORD9.x) as the factor; the VTex layout is drawn only on Dx9, where the SHORT2N value is a coordinate into the vertex-shadow map and the factor is the texel it points to (hardware check at 0x009D6170). Also: every translated emitter PS expects a console-style depth buffer (the PC binds linear depth, so particles draw nothing), translated Dx9 emitter PS read invScreenSize (never set by BFBC2Game.exe), and Wake's translated Dx9 emitter VS puts no pixel on screen. User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). This task keeps the Dx10 / 11 parts (stream-2 factor on ShaderFragment, PC linear depth); the Dx9 parts (vertex-shadow-map texel factor, invScreenSize, Wake's Dx9 emitter VS) go to GFX-02. Done 2026-12-07: Dx10 / Dx11 parts (round VIS-BF43, _rounds/vis-bf43/results.json; merged xenolith 28e4bd0; live train 3 VIS-BF43: pass on Dx11, Wake / Guadalcanal / Iwo Jima, 0 crashes). Root cause: BF1943's (and BFBC1's) console emitter programs unproject depth with g_kz / g_kw, which BFBC2's PC emitter renderer never writes (0x00BBA3A0), and the PC DepthBuffer holds linear view depth, so every translated particle faded to nothing. Fix in the translator (VS g_kz / g_kw from the engine-written view-projection rows; PS g_kz = g_kw = 1 with the DepthBuffer texel read as -1/z). Proof: bc2-render emitter_view smokecloud on Wake atlases: HDR sum 0.000 -> 5376.478 against DICE's donor 5376.480, max 1 step, 0 px > 1 step on dx10 and dx11. invScreenSize is not a game bug (the PC engine binds engine id 26). Open: impact smoke / dust was not seen in the live captures (timing, unverified); the Dx9 parts stay in GFX-02, and BF1943 Dx9 currently crashes at 0x9AFB8D (BF43-FIX-17).",
 "onRoadmap": true,
 "repo": "xenolith",
 "score": {
