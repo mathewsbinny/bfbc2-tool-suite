@@ -1000,6 +1000,11 @@ fn prepare_with(
             }
             d.textures.push((r.point, tn));
         }
+        // a `_ZOnly` part is the engine's depth-only stand-in (its ZOnly render mode, strings DrawZOnly /
+        // ShaderRenderMode_ZOnly in BFBC2Game.exe): it writes depth, never colour, so the colour pass leaves it out
+        if is_zonly_part(&pn) {
+            continue;
+        }
         out.draws.push(d);
     }
     if lo.iter().zip(&hi).all(|(a, b)| a <= b) {
@@ -1063,5 +1068,22 @@ mod tests {
         t[8] = 77;
         assert_eq!(texture_problem(&t).as_deref(), Some("format 77"));
         assert!(texture_problem(&[0; 10]).is_some());
+    }
+}
+
+/// True for a depth-only part (`..._ZOnly`), which the colour pass must not draw.
+fn is_zonly_part(name: &str) -> bool {
+    name.to_lowercase().ends_with("_zonly")
+}
+
+#[cfg(test)]
+mod zonly_tests {
+    use super::is_zonly_part;
+
+    #[test]
+    fn zonly_parts_are_recognised() {
+        assert!(is_zonly_part("lod0|JerryCan_Kits_ZOnly"));
+        assert!(is_zonly_part("Mount_Main_Zonly"));
+        assert!(!is_zonly_part("lod0|Cav_Main"));
     }
 }
