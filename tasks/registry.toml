@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["bot-12", "bot-16", "bot-45", "bot-15", "host-02", "host-13", "bf43-fix-14", "bf43-fix-15", "bot-43", "bot-44", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
+tasks = ["bot-12", "bot-16", "bot-45", "bot-15", "host-02", "host-13", "bf43-fix-14", "bf43-fix-15", "bf43-era-01", "bot-43", "bot-44", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
 
 [[priority]]
 rank = 2
@@ -142,7 +142,7 @@ title = "Medium term, after bfo is complete: classic-map remakes to polish the t
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2", "bc1-shd-06", "rx-bc1-4", "rx-bc1-6", "rx-bf43-1", "bf43-shd-06", "gfx-02", "gfx-03", "ww2-learn1", "bot-31", "bot-32", "bot-33", "bf43-fix-07", "bf43-setup-03", "bf43-setup-05", "ww2-deferred"]
+tasks = ["e6", "vw2-rest", "vw2e", "vw3", "a3", "tg5", "in1-rest", "mm1-rest", "aut0-aut7", "ww2-map", "rd1", "cm0", "mg0", "ae1", "asset-viewer", "aurora", "qt1", "spl1", "e5-rest2", "tg-rest", "mm-pkg1", "aiw", "aud-cv2", "bc1-shd-06", "rx-bc1-4", "rx-bc1-6", "rx-bf43-1", "bf43-shd-06", "gfx-02", "gfx-03", "ww2-learn1", "bot-31", "bot-32", "bot-33", "bf43-fix-07", "bf43-setup-03", "ww2-deferred", "bf43-era-02"]
 
 [[priority]]
 rank = 7
@@ -1735,6 +1735,36 @@ scope = "Trace the host's bot spawn path for BF1943 (era gate, team / kit tables
 source = "HOST-11-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
+id = "bf43-era-01"
+code = "BF43-ERA-01"
+title = "bf1943 is Vanilla only for v1: freeze the Vanilla / BF1943+ kit-set switch and hide it from Setup, the Hub, era-tags and the launcher; the fresh install builds only Vanilla's recipe set"
+lane = "next"
+repos = ["bfo"]
+category = "pacific"
+tags = ["bf1943-vanilla", "release"]
+raised = "2026-12-07"
+score = { d = 3, t = 4, h = 4.0 }
+est_h = 4.0
+body = "User ruling (2026-12-07): BF1943+ becomes its own separate era instead of a kit-set switch inside BF1943. For v1, the bf1943 era is Vanilla only; later, bf1943plus is an overlay era on Vanilla (shares unchanged bundles by hash through the ledger, stores only what it changes) with its own module, recipes, kits and career. Today one bf1943 module is switched between kit sets by era-tags rewriting the install (kitsets.rs, install.rs, era_tags.rs, opfor-setup, weaponvalues1943 / deploy1943 / kits1943, menu_1943, bot_squads); every BF1943 change is tested in both variants."
+scope = "Make bf1943 resolve to Vanilla everywhere (kit set, recipes, weapon values, deploy, menus, bots); remove the variant choice from Setup and the Hub; era-tags writes Vanilla only; keep the BF1943+ code compiled and parked behind a non-shipping flag for BF43-ERA-02 (no deletion); the BF43-P4D Vanilla recipe set becomes bf1943's only recipe set; docs/eras/bf1943-pacific-war.md updated. Proof: unit tests; a fresh scratch install has no + content and no switch; live via the train: Wake Vanilla plays. Est 4 h."
+source = "User ruling (coordinator session, 2026-12-07)"
+
+[[task]]
+id = "bf43-era-02"
+code = "BF43-ERA-02"
+title = "BF1943+ as its own era (bf1943plus): an overlay on Vanilla with its own module, recipes, kits, career, launcher / Hub entry and server-browser listing; shares unchanged bundles with Vanilla by hash"
+lane = "later"
+repos = ["bfo", "xenolith"]
+category = "pacific"
+tags = ["bf1943-plus"]
+raised = "2026-12-07"
+score = { d = 3, t = 3, h = 12.0 }
+est_h = 12.0
+body = "User ruling (2026-12-07): BF1943+ becomes its own separate era instead of a kit-set switch inside BF1943. For v1, the bf1943 era is Vanilla only; later, bf1943plus is an overlay era on Vanilla (shares unchanged bundles by hash through the ledger, stores only what it changes) with its own module, recipes, kits and career. Medium term (with the rest of BF1943+). Replaces BF43-SETUP-05's install-time Vanilla / + choice."
+scope = "New era id bf1943plus layered on bf1943: its recipes list only the + differences (Vietnam donor weapons, Pacific kits, sea mist, + pictures), the ledger shares every unchanged bundle by hash; separate career / awards (Pacific awards decisions); own launcher, Hub and server-browser entries; move the parked BF1943+ code from BF43-ERA-01 into it. Proof: both eras installed side by side, disk overhead measured, each plays Wake live. Est 10-15 h."
+source = "User ruling (coordinator session, 2026-12-07)"
+
+[[task]]
 id = "bf43-fix-03"
 code = "BF43-FIX-03"
 title = "BF1943: no spawn - kit selection sends selectKit('undefined') after the levels load"
@@ -2330,13 +2360,15 @@ source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; 
 id = "bf43-setup-05"
 code = "BF43-SETUP-05"
 title = "Setup's BF1943 Vanilla / BF1943+ choice selects the recipe set and kit set; repair re-assembles"
-lane = "later"
+lane = "dropped"
 repos = ["bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "bf1943-plus", "release"]
 raised = "2026-12-05"
+merged_into = ["bf43-era-02"]
 score = { d = 3, t = 4, h = 4.0 }
 est_h = 4.0
+reason = "Superseded by BF43-ERA-02 (user, 2026-12-07): BF1943+ becomes its own era instead of an install-time variant choice"
 body = "BF43-SETUP-01 + BF43-SETUP-03: the recipe assembler and the kit-set choice exist; Setup must tie them to the install-time variant choice. User ruling (2026-12-06): BF1943+ is a medium-term objective, after bfo v1; v1 ships BF1943 Vanilla. Existing BF1943+ code stays and keeps working, but no longer gates v1."
 scope = "Setup: Vanilla -> Vanilla recipes + Vanilla kits; BF1943+ -> + recipes + Pacific (or + ) kits; repair runs bf1943-assemble --force; the ledger records the variant. Proof: unit tests; both variants installed into scratch roots. Est 4 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"

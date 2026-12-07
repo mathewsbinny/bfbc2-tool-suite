@@ -2384,6 +2384,53 @@
 },
 {
 "category": "pacific",
+"code": "BF43-ERA-01",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bf43-era-01",
+"lane": "next",
+"note": "User ruling (2026-12-07): BF1943+ becomes its own separate era instead of a kit-set switch inside BF1943. For v1, the bf1943 era is Vanilla only; later, bf1943plus is an overlay era on Vanilla (shares unchanged bundles by hash through the ledger, stores only what it changes) with its own module, recipes, kits and career. Today one bf1943 module is switched between kit sets by era-tags rewriting the install (kitsets.rs, install.rs, era_tags.rs, opfor-setup, weaponvalues1943 / deploy1943 / kits1943, menu_1943, bot_squads); every BF1943 change is tested in both variants.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bf1943-vanilla",
+"release"
+],
+"title": "bf1943 is Vanilla only for v1: freeze the Vanilla / BF1943+ kit-set switch and hide it from Setup, the Hub, era-tags and the launcher; the fresh install builds only Vanilla's recipe set",
+"version": ""
+},
+{
+"category": "pacific",
+"code": "BF43-ERA-02",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bf43-era-02",
+"lane": "later",
+"note": "User ruling (2026-12-07): BF1943+ becomes its own separate era instead of a kit-set switch inside BF1943. For v1, the bf1943 era is Vanilla only; later, bf1943plus is an overlay era on Vanilla (shares unchanged bundles by hash through the ledger, stores only what it changes) with its own module, recipes, kits and career. Medium term (with the rest of BF1943+). Replaces BF43-SETUP-05's install-time Vanilla / + choice.",
+"onRoadmap": true,
+"repo": "bfo · xenolith",
+"score": {
+"d": 3,
+"h": 12.0,
+"t": 3
+},
+"tags": [
+"bf1943-plus"
+],
+"title": "BF1943+ as its own era (bf1943plus): an overlay on Vanilla with its own module, recipes, kits, career, launcher / Hub entry and server-browser listing; shares unchanged bundles with Vanilla by hash",
+"version": ""
+},
+{
+"category": "pacific",
 "code": "BF43-FIX-03",
 "contention": false,
 "date": "2026-12-04",
@@ -3328,7 +3375,7 @@
 "decided": false,
 "depends": [],
 "id": "bf43-setup-05",
-"lane": "later",
+"lane": "dropped",
 "note": "BF43-SETUP-01 + BF43-SETUP-03: the recipe assembler and the kit-set choice exist; Setup must tie them to the install-time variant choice. User ruling (2026-12-06): BF1943+ is a medium-term objective, after bfo v1; v1 ships BF1943 Vanilla. Existing BF1943+ code stays and keeps working, but no longer gates v1.",
 "onRoadmap": false,
 "repo": "bfo",
