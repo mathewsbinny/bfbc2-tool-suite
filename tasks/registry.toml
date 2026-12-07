@@ -102,7 +102,7 @@ title = "battlefield-opfor complete, first: BFBC2 bots in offline MP and the BFB
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["bot-12", "bot-16", "bot-45", "bot-15", "host-02", "host-13", "bot-43", "bot-44", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
+tasks = ["bot-12", "bot-16", "bot-45", "bot-15", "host-02", "host-13", "bf43-fix-14", "bf43-fix-15", "bot-43", "bot-44", "rx-bc1-1", "rx-bc1-2", "bot0", "bot-meas1", "dq0", "phx0", "dq5", "dq7", "bfo-fix4", "hk1a-c", "levelfix-counts", "vr-fix4", "era-tags", "mv0-9", "mv0-11", "ais-rest2", "stockmp-next", "a2-rest", "nam-bots", "inp0-inp6", "live-runs", "px1", "nav-mp1", "nav-feat", "nav-parity-retake", "sc1b-1", "sc1b-2", "bot-move1", "cw13", "cw15", "cw16", "nav-hpd-2", "nem-fire1", "nem-sup1", "nem-veh1", "veh-ai-heli", "bot-gate1", "ais-rest2-re3", "cw17", "nav-05", "nav-06", "bot-07", "bot-08", "bot-09", "bot-10", "bot-11", "bc1-bot-01", "bot-13", "bot-14", "bot-17", "bot-18", "bot-19", "bot-20", "bot-21", "bot-22", "bot-23", "bot-24", "bot-25", "bot-26", "bot-27", "bot-28", "bot-29", "bot-30", "bot-34", "bot-35", "bot-36", "bot-37", "bot-38", "dev-idle-01", "bot-39", "bot-40", "bot-41", "bot-42"]
 
 [[priority]]
 rank = 2
@@ -110,7 +110,7 @@ title = "battlefield-opfor complete: every game working - BFBC1, BF1943 Vanilla 
 ruled = "2026-12-04"
 by = "the user"
 source = "the user's project baseline of 2026-12-04 (chat; Claude Doc 'Battlefield: OPFOR - project baseline')"
-tasks = ["fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13", "bf43-bot-03", "bc1-fix-10", "bc1-menu-05", "bc1-bot-02", "setup-09", "nav-console-01"]
+tasks = ["bf43-fix-16", "host-14", "fix6", "cv1", "cv2", "cv3", "cv6", "xbm5", "xbm6", "d4", "vr3", "rq-dx9", "nrm-bc3", "menu-x360", "bf43-variants", "ons-faithful", "ons-m2", "ons-hand1", "rx-bc1-5", "rx-bc1-7", "rx-bc1-8", "rx-bc1-10", "rx-bc1-11", "vr4-bc1-1", "vr4-bc1-2", "vr4-bc1-3", "vr4-bc1-4", "vr4-bc1-5", "vr4-bc1-6", "vr4-recheck", "airraid", "vr4-bf43-1", "vr4-bf43-2", "vr4-bf43-3", "rx-bf43-3", "rx-bf43-6", "rx-bf43-8", "rx-bf43-9", "rx-bf43-10", "rx-bf43-11", "rx-bf43-12", "live-sky1", "rx-xenia-1", "scr4b", "scr7a", "scr7b", "scr9-donors", "cv11c", "cv12a", "cv12c", "ww2-bots1", "ww2-re1", "ww2-live1", "botm-mm1", "rx-tools-2", "rx-tools-3", "rx-tools-6", "rx-live-1", "renderdoc", "bf43-tutorial", "ons-repo-01", "shd-01", "ons-port-03", "ons-bot-01", "host-03", "bc1-port-04", "fix-01", "menu-07", "bf43-host-02", "bf43-port-08", "bf43-fix-03", "bc1-fix-04", "ons-port-04", "ons-port-05", "menu-09", "bc1-shd-07", "setup-05", "host-07", "bf43-fix-04", "bc1-fix-05", "bf43-fix-05", "gfx-01", "bc1-fix-06", "bf43-fix-06", "host-09", "bf43-fix-08", "net-01", "cui3", "menu-05", "menu-06", "menu-08", "host-06", "host-05", "host-04", "host-08", "cur-01", "menu-10", "menu-11", "menu-12", "menu-13", "bf43-loc-02", "host-10", "bf43-fix-09", "bc1-fix-07", "vr4-bc1-7", "bc1-ui-01", "bc1-map-01", "bc1-fix-08", "gfx-04", "bc1-menu-04", "bf43-live-04", "bc1-fix-09", "live-cap-01", "bf43-fix-10", "setup-07", "bf43-ui-01", "host-11", "apt-report-01", "setup-08", "bf43-fix-11", "bf43-fix-12", "host-12", "bf43-ui-02", "bf43-fix-13", "bf43-bot-03", "bc1-fix-10", "bc1-menu-05", "bc1-bot-02", "setup-09", "nav-console-01"]
 
 [[priority]]
 rank = 3
@@ -1914,6 +1914,54 @@ est_h = 2.0
 body = "BF43-FIX-11 (2026-12-06) blocked Guadalcanal and Iwo Jima's auto-deploy; the fix stopped auto-deploy depending on the scene, but the flip itself remains and other scene-gated host features may misbehave."
 scope = "Trace which movie sends readyToLogin during load, ignore it once a level load has started (or fix its source), test; live: scene stays InGame through load on all 4 levels. Est 2 h."
 source = "BF43-FIX-11 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-fix-14"
+code = "BF43-FIX-14"
+title = "BF1943 Wake: the game crashes when the player presses E to leave a landing craft after driving it on the carrier (0x00FF0FBD, null read in Havok animation sampling)"
+lane = "next"
+repos = ["bfo"]
+category = "host"
+tags = ["bf1943", "crash", "vehicles", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "FIX05-HOST02-LIVE (2026-12-06): 4 of 4 tries, also on a build without HOST-02 and with BF1943+'s original weapon values; not inside any bfo hook. Crash logs and minidumps in _rounds/fix05-host02-live/logs/crash_lcvp/."
+scope = "Read the minidumps: which animation / skeleton the exit sampling reads, and why it is null for the converted LCVP (missing exit animation, bad seat entry in the converted vehicle, or the cradle state); fix at the converter or the vehicle data, not with a hook; live: leave the LCVP on the carrier and on the beach 5 times each. Est 4 h."
+source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-fix-15"
+code = "BF43-FIX-15"
+title = "BF1943 Wake with bots: the player is always put on the Japanese side and the deploy screen will not spawn them"
+lane = "next"
+repos = ["bfo"]
+category = "host"
+tags = ["bf1943", "spawn", "bots", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player."
+scope = "Trace team assignment for the human when bots are on (host team balance vs BF1943's team ids) and why the Japanese deploy refuses the spawn (spawn points, kit set, team asset); fix; live: join each side on Wake with 16 and 32 bots and spawn 5 times. Est 3 h."
+source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "bf43-fix-16"
+code = "BF43-FIX-16"
+title = "BF1943: Tab shows no scoreboard"
+lane = "next"
+repos = ["bfo"]
+category = "host"
+tags = ["bf1943", "ui", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 2.0 }
+needs_slot = true
+est_h = 2.0
+body = "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works."
+scope = "Find why BF1943's scoreboard movie does not open on ConceptScoreboard (input row, UI movie name or missing page in the converted UI); fix; live on Wake with keyboard and pad. Est 2 h."
+source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "bf43-flight"
@@ -6708,6 +6756,22 @@ est_h = 3.0
 body = "HOST-02 live (2026-12-06, Harbour): on foot fire / move / look work by pad, B enters a Humvee, but no pad input drives it. BFBC1's console vehicle input partitions differ (see BC1-PORT-04)."
 scope = "Trace which input actions BFBC1's land-vehicle seats read and which pad rows HOST-02's inputmap writes for BFBC1; fix the rows or the partition binding; live: drive a Humvee and a tank on Harbour by virtual pad. Est 3 h."
 source = "HOST-02 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
+id = "host-14"
+code = "HOST-14"
+title = "BFBC2: after leaving a tank the soldier keeps firing until the next mouse click"
+lane = "next"
+repos = ["bfo"]
+category = "host"
+tags = ["host", "input", "bfbc2", "live"]
+raised = "2026-12-06"
+score = { d = 3, t = 4, h = 2.0 }
+needs_slot = true
+est_h = 2.0
+body = "FIX05-HOST02-LIVE (2026-12-06, MP_005): also on a build without HOST-02, so an older input bug."
+scope = "Find where the fire input stays latched across the vehicle exit (host input path vs the game's own seat change); fix; live: leave a tank while firing and while not firing, keyboard and pad. Est 2 h."
+source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
 id = "hub0-hub5"

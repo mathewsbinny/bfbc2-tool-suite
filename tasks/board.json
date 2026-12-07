@@ -2648,6 +2648,83 @@
 "version": ""
 },
 {
+"category": "host",
+"code": "BF43-FIX-14",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-14",
+"lane": "next",
+"note": "FIX05-HOST02-LIVE (2026-12-06): 4 of 4 tries, also on a build without HOST-02 and with BF1943+'s original weapon values; not inside any bfo hook. Crash logs and minidumps in _rounds/fix05-host02-live/logs/crash_lcvp/.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 4.0,
+"t": 4
+},
+"tags": [
+"bf1943",
+"crash",
+"vehicles",
+"live"
+],
+"title": "BF1943 Wake: the game crashes when the player presses E to leave a landing craft after driving it on the carrier (0x00FF0FBD, null read in Havok animation sampling)",
+"version": ""
+},
+{
+"category": "host",
+"code": "BF43-FIX-15",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-15",
+"lane": "next",
+"note": "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 3.0,
+"t": 4
+},
+"tags": [
+"bf1943",
+"spawn",
+"bots",
+"live"
+],
+"title": "BF1943 Wake with bots: the player is always put on the Japanese side and the deploy screen will not spawn them",
+"version": ""
+},
+{
+"category": "host",
+"code": "BF43-FIX-16",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "bf43-fix-16",
+"lane": "next",
+"note": "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 4
+},
+"tags": [
+"bf1943",
+"ui",
+"live"
+],
+"title": "BF1943: Tab shows no scoreboard",
+"version": ""
+},
+{
 "category": "bf1943-native",
 "code": "BF43-FLIGHT",
 "contention": false,
@@ -9812,6 +9889,32 @@
 "live"
 ],
 "title": "BFBC1: a pad gets the soldier into a Humvee but cannot drive it (LT, RT and the left stick do nothing); BFBC2 and BF1943 vehicles drive by pad",
+"version": ""
+},
+{
+"category": "host",
+"code": "HOST-14",
+"contention": false,
+"date": "2026-12-06",
+"decided": false,
+"depends": [],
+"id": "host-14",
+"lane": "next",
+"note": "FIX05-HOST02-LIVE (2026-12-06, MP_005): also on a build without HOST-02, so an older input bug.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 3,
+"h": 2.0,
+"t": 4
+},
+"tags": [
+"host",
+"input",
+"bfbc2",
+"live"
+],
+"title": "BFBC2: after leaving a tank the soldier keeps firing until the next mouse click",
 "version": ""
 },
 {
