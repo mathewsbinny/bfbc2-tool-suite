@@ -1958,7 +1958,7 @@ raised = "2026-12-06"
 score = { d = 3, t = 4, h = 4.0 }
 needs_slot = true
 est_h = 4.0
-body = "FIX05-HOST02-LIVE (2026-12-06): 4 of 4 tries, also on a build without HOST-02 and with BF1943+'s original weapon values; not inside any bfo hook. Crash logs and minidumps in _rounds/fix05-host02-live/logs/crash_lcvp/."
+body = "FIX05-HOST02-LIVE (2026-12-06): 4 of 4 tries, also on a build without HOST-02 and with BF1943+'s original weapon values; not inside any bfo hook. Crash logs and minidumps in _rounds/fix05-host02-live/logs/crash_lcvp/. Progress 2026-12-07: root cause a sound sampler reading an empty wave link (BF1943's freefall wave replaced the PC one under a new id); converter fix merged in xenolith e2297fd; live train 1: 0x00FF0FBD 0 hits in 9 sessions. Left: bfo pin + utility xenolith.exe to e2297fd and re-port of installed BF1943 levels (install update); LCVP re-entry prompt checked in train 2."
 scope = "Read the minidumps: which animation / skeleton the exit sampling reads, and why it is null for the converted LCVP (missing exit animation, bad seat entry in the converted vehicle, or the cradle state); fix at the converter or the vehicle data, not with a hook; live: leave the LCVP on the carrier and on the beach 5 times each. Est 4 h."
 source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
 
@@ -2227,14 +2227,15 @@ source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 1
 id = "bf43-port-09"
 code = "BF43-PORT-09"
 title = "BF1943 fresh install, producers P1: small shared pieces (menu and loading music, game tips, stings, terrain, UI)"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "bf1943-plus", "release"]
 raised = "2026-12-05"
+done = "2026-12-07"
 score = { d = 3, t = 4, h = 7.0 }
 est_h = 7.0
-body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. Done in part 2026-12-05 (xenolith 34c1efa): `xenolith bf1943-made` (reads only stock BFBC2 PC + xenolith's BF1943 XBLA port; --no-vietnam-donor gates the one Vietnam-donor P1 entry, the pause-menu music) proves 64 of 140 P1 entries byte-exact (gametips 10/10, menu-music 2/3, loading-music 4/8, stings 33/69, terrain 4/17, ui 11/33). 35 wave .res cannot be byte-exact (recipe hashes come from older SIMD-decoder conversions, 10-25 bytes off) and 12 ui entries come from bfo's era-parity, not the rebuild: BF43-PORT-13. Not ported (P4): terrain dbx / Visual.res, Concrete_01_RGB, 6 radio SoundTemplates, 4 minimap .res, icons_nam0, 4 weapon icons."
+body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. Done in part 2026-12-05 (xenolith 34c1efa): `xenolith bf1943-made` (reads only stock BFBC2 PC + xenolith's BF1943 XBLA port; --no-vietnam-donor gates the one Vietnam-donor P1 entry, the pause-menu music) proves 64 of 140 P1 entries byte-exact (gametips 10/10, menu-music 2/3, loading-music 4/8, stings 33/69, terrain 4/17, ui 11/33). 35 wave .res cannot be byte-exact (recipe hashes come from older SIMD-decoder conversions, 10-25 bytes off) and 12 ui entries come from bfo's era-parity, not the rebuild: BF43-PORT-13. Not ported (P4): terrain dbx / Visual.res, Concrete_01_RGB, 6 radio SoundTemplates, 4 minimap .res, icons_nam0, 4 weapon icons. Done 2026-12-07: P1 wired into bfo's install (bfo 0d35348); 683 made wave lines re-derived. Live train 1: fresh private Vanilla install assembled 24/24 bundles identical to the recipes, Wake 300 s clean."
 scope = "Port the P1 producers from OPFOR's archived src/tools/ww2 (read-only reference) to xenolith; bf1943-assemble proves every P1 entry's SHA-1 from the player's files. Est 6-8 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
 
@@ -2242,14 +2243,15 @@ source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; 
 id = "bf43-port-10"
 code = "BF43-PORT-10"
 title = "BF1943 fresh install, producers P2: voice-over (1,912 entries)"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "bf1943-plus", "release"]
 raised = "2026-12-05"
+done = "2026-12-07"
 score = { d = 3, t = 4, h = 6.0 }
 est_h = 6.0
-body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files."
+body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. Done 2026-12-07: P2 voice-over producer merged (xenolith e2297fd); 1,912 entries from the player's files, banks 8/8 byte-exact. Live train 1 pass (fresh install)."
 scope = "Port the VO producer to xenolith; prove by SHA-1 through bf1943-assemble. Est 6 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
 
@@ -2257,14 +2259,15 @@ source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; 
 id = "bf43-port-11"
 code = "BF43-PORT-11"
 title = "BF1943 fresh install, producers P3: pictures (254, loading pictures), needs the meshview renderer"
-lane = "next"
+lane = "done"
 repos = ["xenolith", "bfo"]
 category = "pacific"
 tags = ["bf1943-vanilla", "bf1943-plus", "release"]
 raised = "2026-12-05"
+done = "2026-12-07"
 score = { d = 3, t = 4, h = 8.0 }
 est_h = 8.0
-body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files."
+body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. Done 2026-12-07: P3 loading / level-selector pictures 8/8 byte-exact + the DXT encoder moved into xenolith (xenolith e2297fd). The 254 weapon pictures / kit cards are BF1943+-only (user ruling: out of Vanilla)."
 scope = "Port the picture producers (incl. the renderer they need) to xenolith; prove by SHA-1, or record per picture why a byte-exact render is impossible and what the visual tolerance is. Est 8 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
 
@@ -2279,7 +2282,7 @@ tags = ["bf1943-vanilla", "bf1943-plus", "release"]
 raised = "2026-12-05"
 score = { d = 3, t = 4, h = 50.0 }
 est_h = 50.0
-body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. About 9,000 entries."
+body = "BF43-SETUP-01: a fresh BF1943 install needs every entry the old WW2 rebuild produced; each producer is ported to Rust in xenolith (conversion) and proven by `opfor-cli bf1943-assemble` reproducing the recipe's SHA-1s from the player's own files. About 9,000 entries. Progress 2026-12-07: slices 1-4 (dbxport, dbxcatalogue, mesh viewer, effectport, soundport, meshport, havokport, catalogue cache) on xenolith bf43-port12 052a1087..047285a; drivers weapons / fx+sounds / vehicles / objects / rgl anims on bf43-p4d 41b1cd5, all byte-identical to the Python rebuild; level build + install port running (round BF43-P4E); attachments / soldiers / kit bags queued."
 scope = "Split into rounds by producer family; first move the suite's bc2-convert pieces the producers need into xenolith (suite keeps depending on xenolith, never back). Each family proven by SHA-1 through bf1943-assemble. Est 40-60 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
 
@@ -2352,7 +2355,7 @@ tags = ["bf1943-vanilla", "release", "fidelity"]
 raised = "2026-12-05"
 score = { d = 3, t = 4, h = 16.0 }
 est_h = 16.0
-body = "BF43-SETUP-01: the installed BF1943 and its recipes are BF1943+ content (Vietnam sea mist and the Isla Inocentes shoreline on Wake, BFBC2-aligned weapons). Vanilla must be 100% faithful, so it needs its own recipe set."
+body = "BF43-SETUP-01: the installed BF1943 and its recipes are BF1943+ content (Vietnam sea mist and the Isla Inocentes shoreline on Wake, BFBC2-aligned weapons). Vanilla must be 100% faithful, so it needs its own recipe set. Progress 2026-12-07: P1-P3 merged (bfo 0d35348, xenolith e2297fd); fresh private install proven in live train 1 up to step 21 (verify_module gzip padding bug, now in FIX-SMALL). Vanilla recipe set waits on P4 (BF43-P4E)."
 scope = "List every Vanilla-vs-+ difference per level (audit against BF1943's Xbox data), build Vanilla's recipe set from xenolith's port of the player's XBLA file (with BF43-PORT-01 own buildings and BF43-FIX-05 own weapons), and keep the + recipes as they are. Proof: a fresh Vanilla install whose levels diff against BF1943's Xbox data shows only the documented PC conversion differences. Est 16 h."
 source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
 
