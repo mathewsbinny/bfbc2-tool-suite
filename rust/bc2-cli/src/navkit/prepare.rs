@@ -195,11 +195,14 @@ pub fn prepare(
         )?;
         common.push(dest);
     }
-    // an add-on's shared bundles unpacked beside them (bc2_navbuild::inputs::common_dirs; round NAV-MP1)
-    let common =
-        bc2_navbuild::inputs::common_dirs(&pr.work, &["sp_common", "mp_common"]).map_err(super::build::fail)?;
     let l = pr.level_work(lv)?;
     let ldir = pr.level_dir(lv)?;
+    // round NAV-BAKE: a module level's era commons (BF1943's ww2_common and mp_common overlay, BFBC1's mp_common,
+    // Vietnam's nam_common) unpacked era-qualified, named in the level's era_commons.json, searched first
+    era_commons(py, pr, lv, &ldir, &l, log)?;
+    // an add-on's shared bundles unpacked beside them (bc2_navbuild::inputs::common_dirs; round NAV-MP1)
+    let common = bc2_navbuild::inputs::level_common_dirs(&pr.work, lv, &["sp_common", "mp_common"])
+        .map_err(super::build::fail)?;
     pr.unpack(py, &join2(&ldir, "level-00.fbrb")?, &join2(&l, "dist")?, log)?;
     let mut pkg = join(
         &pr.game,
@@ -358,4 +361,76 @@ pub fn heightfield_of(py: &mut Py, root: &str, lv: &str, log: &mut dyn Log) -> P
         Err(bc2_navbuild::ntpath::Fail::Sink) => Err(kept.unwrap_or(Fail::Python)),
         Err(e) => Err(super::build::fail(e)),
     }
+}
+
+/// Round NAV-BAKE: a battlefield-opfor module level's own shared bundles (its era's `*_common` folders), unpacked
+/// into `work\navkit\common\<era>\<name>` and named, in the game's order, in the level's
+/// [`bc2_navbuild::inputs::ERA_COMMONS`] file, so its objects, collision and destruction parts resolve as the game
+/// resolves them (BF1943: `ww2_common`, then the era's `mp_common` overlay; BFBC1: its `mp_common` overlay; Vietnam:
+/// `nam_common`) before BFBC2's own `sp_common` / `mp_common`. The order is the level stack of the registry
+/// (`cache\package.mft`): a `package:levels/<c>` entry, and the era's Package overlay of a `game:levels/<c>` entry
+/// (the runtime router serves `package:levels/<c>` from the active era's module). Without a stack, the era's
+/// `*_common` folders by name (a level's other kind, `sp_` / `mp_`, left out). A BFBC2 level writes nothing and an
+/// old file is removed.
+fn era_commons(py: &mut Py, pr: &Project, lv: &str, ldir: &str, l: &str, log: &mut dyn Log) -> PyResult<()> {
+    let file = join2(l, bc2_navbuild::inputs::ERA_COMMONS)?;
+    let comps: Vec<String> = std::path::Path::new(ldir)
+        .components()
+        .map(|c| c.as_os_str().to_string_lossy().to_lowercase())
+        .collect();
+    let era = comps
+        .iter()
+        .position(|c| c == "modules")
+        .and_then(|i| comps.get(i + 1).cloned())
+        .filter(|_| comps.iter().rev().nth(1).is_some_and(|c| c == "levels"));
+    let era_levels = era
+        .as_ref()
+        .map(|e| std::path::Path::new(&pr.root).join("modules").join(e).join("levels"));
+    let mut names: Vec<String> = Vec::new();
+    if let Some(dir) = &era_levels {
+        let has = |c: &str| dir.join(c).join("level-00.fbrb").is_file();
+        let stack = bc2_scene::levelprep::Registry::read_for_opfor(std::path::Path::new(&pr.root))
+            .and_then(|r| r.stack(lv, "level").map(<[String]>::to_vec));
+        if let Some(refs) = stack {
+            for r in refs {
+                let rest = r.split_once(':').map_or(r.as_str(), |(_, x)| x).to_lowercase();
+                let mut parts = rest.split('/');
+                let (Some("levels"), Some(c)) = (parts.next(), parts.next()) else {
+                    continue;
+                };
+                if c != lv && c.ends_with("_common") && has(c) && !names.iter().any(|n| n == c) {
+                    names.push(c.to_owned());
+                }
+            }
+        } else {
+            let skip = if lv.starts_with("sp_") {
+                "mp_common"
+            } else {
+                "sp_common"
+            };
+            let mut all: Vec<String> = pyos::listdir(&dir.to_string_lossy())
+                .unwrap_or_default()
+                .into_iter()
+                .map(|n| n.to_lowercase())
+                .filter(|n| n.ends_with("_common") && n != skip && has(n))
+                .collect();
+            all.sort();
+            names = all;
+        }
+    }
+    let (Some(era), Some(dir), false) = (era, era_levels, names.is_empty()) else {
+        if pyos::isfile(&file) {
+            std::fs::remove_file(&file).map_err(|e| crate::pyproc::os_error(&file, &e))?;
+        }
+        return Ok(());
+    };
+    let mut listed = Vec::new();
+    for c in &names {
+        let bundle = dir.join(c).join("level-00.fbrb").to_string_lossy().into_owned();
+        pr.unpack(py, &bundle, &join(&pr.work, &["navkit", "common", &era, c])?, log)?;
+        listed.push(Value::Str(format!("{era}/{c}")));
+    }
+    log.log(py, &format!("  era commons ({era}): {}", names.join(", ")))?;
+    pyos::makedirs(l)?;
+    pyos::atomic_write_text(&file, &pyjson::dumps(&Value::List(listed), Some(1)))
 }

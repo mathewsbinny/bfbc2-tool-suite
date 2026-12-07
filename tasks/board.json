@@ -6911,7 +6911,7 @@
 ],
 "id": "cw16",
 "lane": "later",
-"note": "CW14 measured 20 of 73 levels (those prepared in NavKit's format): 2,379 of 2,396 routes, NavKit 2,372; 1 level better, 20 equal, mp_012gr 176/178. Left: (1) measure the other 53 editor-format levels (BFO-DATA1/4 now give bc2-causeway the data root's prepared levels; how to measure is the user's call); (2) mp_012gr: one spawn on an upper floor of a destructible building forms an island with no walkable way down, cause not found; (3) the user's call on a .cwnav size ratchet of +10 % over CW14's sizes (35-77 MB); (4) diagonal polygon edges with no grid point get no detail-height samples (needs a format change). Also: bc2-causeway could depend on causeway by git rev and join the suite's CI. Since 2026-12-04 NavKit / DICE parity is retired: the NavKit route counts are a reference, not a target; the gate's pass lines follow NAV-04's industry-standard quality bar.",
+"note": "CW14 measured 20 of 73 levels (those prepared in NavKit's format): 2,379 of 2,396 routes, NavKit 2,372; 1 level better, 20 equal, mp_012gr 176/178. Left: (1) measure the other 53 editor-format levels (BFO-DATA1/4 now give bc2-causeway the data root's prepared levels; how to measure is the user's call); (2) mp_012gr: one spawn on an upper floor of a destructible building forms an island with no walkable way down, cause not found; (3) the user's call on a .cwnav size ratchet of +10 % over CW14's sizes (35-77 MB); (4) diagonal polygon edges with no grid point get no detail-height samples (needs a format change). Also: bc2-causeway could depend on causeway by git rev and join the suite's CI. Since 2026-12-04 NavKit / DICE parity is retired: the NavKit route counts are a reference, not a target; the gate's pass lines follow NAV-04's industry-standard quality bar. Round NAV-BAKE (2026-12-07, _rounds/nav-bake/results.json) baked and measured all 73 MP levels of the bfo install (BFBC2, Vietnam, BFBC1, BF1943): 71 pass the gate; mp_harbour_day1 (84/104 vs the .hpd's 92: five attacker spawns on their own island) and mp_beachhead_day1 (125/140 vs 138: crate MCOM_A048A090 on its own island, like mp_012gr's) do not. mp_012gr re-baked with CONC and passes.",
 "onRoadmap": true,
 "repo": "suite · causeway",
 "score": {
@@ -11616,7 +11616,7 @@
 "depends": [],
 "id": "nav-console-01",
 "lane": "next",
-"note": "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only).",
+"note": "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only). Round NAV-BAKE (2026-12-07): every BF1943, BFBC1, BFBC2 and Vietnam MP level baked (73), all load in the host loader; the install step causeway-navmeshes (opfor causeway-bakes) bakes them at Setup; live check queued (_rounds/live-queue/nav-bake.json).",
 "onRoadmap": false,
 "repo": "causeway · bfo",
 "score": {
