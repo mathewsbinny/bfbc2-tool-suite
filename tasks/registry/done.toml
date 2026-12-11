@@ -8201,6 +8201,21 @@ body = "Per-texture sampler routing, terrain strips and patches with the engine'
 source = "CHANGELOG 0.6.0"
 
 [[task]]
+id = "suite-cw-pin"
+code = "SUITE-CW-PIN"
+title = "bc2-causeway pins causeway fda5bf7, the revision battlefield-opfor uses (was d825101)"
+lane = "done"
+repos = ["suite"]
+category = "navai"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-11"
+version = "unreleased"
+links = ["BOT-18", "BOT-45"]
+body = "The user's ruling of 2026-12-11: the suite's causeway pin moves from d825101 to battlefield-opfor's fda5bf7 (d825101 is its ancestor), so the suite and bfo resolve one causeway. rust/bc2-causeway/Cargo.toml and Cargo.lock only; nemesis does not enter the adapter's lock (it uses causeway-format, causeway-build and causeway-runtime, not causeway-nemesis). Between the two revisions causeway changed only the multimodal planner (MmOptions::class_time_permille, BOT-45), its test and its nemesis pins; causeway-format and causeway-build's sources are unchanged and the adapter does not use the multimodal planner, so its .cwscene and bake output are unchanged."
+source = "the user's ruling, 2026-12-11; _rounds/suite-cw-pin/results.json"
+
+[[task]]
 id = "suite-m1-m4"
 code = "SUITE-M1-M4"
 title = "The suite: the tools merged into one repository; core M1-M4"

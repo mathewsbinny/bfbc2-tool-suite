@@ -198,6 +198,11 @@ Round REGISTRY-SPLIT: the task registry in one file per lane.
 ### Changed
 - The task registry is now `tasks/registry/`: `meta.toml` (the categories and priority groups) and one `<lane>.toml` per lane. `bc2tools tasks` reads them all and writes each task into its lane's file; `--check` also fails when a registry file reaches 1 MB. The generated `ROADMAP.md`, `tasks/board.json` and battlefield-opfor's `TASKS.md` are unchanged.
 
+Round SUITE-CW-PIN: the causeway adapter pins the causeway revision battlefield-opfor uses.
+
+### Changed
+- `bc2-causeway` pins causeway fda5bf7 (was d825101), battlefield-opfor's revision; the adapter's scene and bake output are unchanged.
+
 ## [0.39.0] - 2026-12-04
 
 ### Added
