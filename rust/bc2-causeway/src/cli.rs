@@ -19,7 +19,7 @@
 //! ```
 //!
 //! `--root` (round BFO-DATA4; `--opfor`, its old name, still taken) names the root the level was prepared from (`bfbc2 prepare_level`: battlefield-opfor's levels in the
-//! data root's prepared levels, a legacy folder's `work\levels\<lv>`); default `BFO_ROOT`, `OPFOR_ROOT`, else
+//! data root's prepared levels, a legacy folder's `work\levels\<lv>`); default `BFO_ROOT`, else
 //! `battlefield-opfor` beside one of the current folder's parents (round BFO-DATA1). Nothing is written there.
 
 use std::path::{Path, PathBuf};
@@ -98,8 +98,8 @@ impl Args {
 }
 
 /// The root the levels were prepared from (round BFO-DATA1): `--root` (or its old name `--opfor`) (battlefield-opfor, a game install or a
-/// legacy folder), else `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside the current folder or one of its
-/// parents ([`bc2_gamefs::game::find_opfor`]). The legacy `project-opfor-bfbc2` is never discovered.
+/// legacy folder), else `BFO_ROOT`, else `battlefield-opfor` beside the current folder or one of its parents
+/// ([`bc2_gamefs::game::find_opfor`]). The retired `project-opfor-bfbc2` is never discovered.
 fn opfor(a: &Args) -> Result<PathBuf, String> {
     if let Some(p) = a.get("root").or_else(|| a.get("opfor")) {
         return Ok(PathBuf::from(p));

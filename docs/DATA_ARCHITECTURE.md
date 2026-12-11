@@ -272,7 +272,9 @@ the outputs).
 6. Delete the orphaned build folders and stale round scratch [SC1, taken here as the clean-up round; KB0 first keeps
    their REPORT.md files].
 7. Remove the dangerous links (`_rounds\or13\s$lv`'s 91 junctions) [OR13, whose script made them].
-8. Move OPFOR's `work\` to `work\opfor-bfbc2`, leaving a junction [OR13, OR15].
+8. Move OPFOR's `work\` to `work\opfor-bfbc2`, leaving a junction [OR13, OR15]. (OPFOR retired 2026-12-11: the
+   junction is gone, `opfor-work` is no longer a set, and its `ww2` outputs are the set `bf1943-python-reference`;
+   round REPO-05.)
 9. Move bfo's `work\` and `extracted/bfbc1` [bfo-fix3].
 10. Make `installs\bfbc2-base` from the copy most like retail, which is bfo's 2012 engine: hard links, no extra bytes
     [bfo-fix3, OR15].

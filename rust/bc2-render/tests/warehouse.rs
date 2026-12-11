@@ -25,7 +25,7 @@ use bc2_render::material::{Db, TextureFiles, prepare};
 use bc2_render::{tonemap, weather};
 
 fn opfor() -> Option<PathBuf> {
-    // round BFO-DATA1: the suite's finder (never the legacy project-opfor-bfbc2 unless OPFOR / OPFOR_ROOT names it)
+    // round BFO-DATA1: the suite's finder (never the retired project-opfor-bfbc2 unless OPFOR names it)
     let root = crate::common::opfor();
     bc2_gamefs::game::work_dir(&root)
         .join("levels")

@@ -6,8 +6,8 @@
 //!   cargo run --release -p bc2-formats --example kynapse_place -- [--only <fit>] [--level <name>] [<levels folder>]
 //!
 //! Fits: `angles` (the direction of node pairs exactly one propagation step apart: on the NbSectors directions or
-//! not; KYG-NODE-7). The folder defaults to Project OPFOR BFBC2's `game\Output\win32\ai\levels` (`OPFOR_ROOT`, else `project-opfor-bfbc2`
-//! beside the suite).
+//! not; KYG-NODE-7). The folder defaults to `Output\win32\ai\levels` of DICE's game copy (the retail install, else
+//! battlefield-opfor's `engine`).
 #![allow(
     clippy::many_single_char_names,
     clippy::similar_names,
@@ -72,11 +72,14 @@ fn levels_dir(given: Option<&str>) -> PathBuf {
     if let Some(a) = given {
         return PathBuf::from(a);
     }
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    root.join("game").join("Output").join("win32").join("ai").join("levels")
+    // round REPO-05: DICE's game copy (the retail install, else battlefield-opfor's engine); the retired OPFOR copy is
+    // gone
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .unwrap_or_default()
+        .join("Output")
+        .join("win32")
+        .join("ai")
+        .join("levels")
 }
 
 /// Ordinary nodes (no border bit).

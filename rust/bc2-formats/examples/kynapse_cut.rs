@@ -35,11 +35,14 @@ fn levels_dir() -> PathBuf {
     if let Some(a) = std::env::args().nth(1) {
         return PathBuf::from(a);
     }
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    root.join("game").join("Output").join("win32").join("ai").join("levels")
+    // round REPO-05: DICE's game copy (the retail install, else battlefield-opfor's engine); the retired OPFOR copy is
+    // gone
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR")))
+        .unwrap_or_default()
+        .join("Output")
+        .join("win32")
+        .join("ai")
+        .join("levels")
 }
 
 /// Cell edges along a segment: its Manhattan length in pitches (at least 1).

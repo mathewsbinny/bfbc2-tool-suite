@@ -93,9 +93,10 @@ Evidence: [test: rust/bc2-formats/src/fbrb/header.rs::read_header_refuses] [code
   followed through the file's history).
 
   Paths are relative to the suite's root. `opfor@<commit>:` before a path is a file of Project OPFOR BFBC2 as it
-  was at that commit (`opfor@5d0feba23202:src/dll/probes.cpp`), read from its repository with `git cat-file`
-  (`BFBC2_OPFOR_ROOT`, else `project-opfor-bfbc2` beside the suite); without that repository `bc2tools spec --check`
-  counts these citations and skips them, as it does `private:`. Project OPFOR BFBC2 is retiring, so its working tree
+  was at that commit (`opfor@5d0feba23202:src/dll/probes.cpp`), read with `git cat-file` from its archived bare
+  mirror (`<data root>\archive\projects\opfor-legacy\mirror.git`, `BFBC2_OPFOR_MIRROR` naming another; round
+  REPO-05); without it `bc2tools spec --check` counts these citations and prints a `warn` line saying how many it did
+  not check (a GitHub Actions warning in CI). Project OPFOR BFBC2 was retired on 2026-12-11, so its working tree
   (the old `opfor:` form) is no longer cited: round BFO-DATA3 (2026-12-04) re-cited the hooks and menu patches
   battlefield-opfor carries over unchanged (the same address, bytes and behaviour in its Rust host, the same patch
   file) at `bfo:`, and pinned every other citation to OPFOR's commit 5d0feba23202, whose files the line numbers

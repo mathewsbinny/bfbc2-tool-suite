@@ -9,8 +9,8 @@
 //! bfbc2 levelcheck <level> --bfo <battlefield-opfor folder> --era <bfbc1|bfbc2|vietnam|bf1943> ...
 //! ```
 //!
-//! `--game`: the game folder (or Project OPFOR's checkout, whose `game\` it reads; default: Project OPFOR's beside
-//! the suite or `OPFOR_ROOT`). `--stage`: a map export's plan folder (`stage\`, `shared\`) or stage folder laid over
+//! `--game`: the game folder (or a root whose game copy it reads; default: battlefield-opfor's beside the suite or
+//! `BFO_ROOT`). `--stage`: a map export's plan folder (`stage\`, `shared\`) or stage folder laid over
 //! the copy as its install would leave it (the level's name is the stage's when none is given). `--server`: the
 //! server's game copy, checked to register the level as the client does. `--compare`: another level of the copy set
 //! beside it (DICE's stock level, another build): the wiring that differs. `--deep`: every mesh the level reaches

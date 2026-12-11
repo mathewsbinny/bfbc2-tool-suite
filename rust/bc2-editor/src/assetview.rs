@@ -102,7 +102,7 @@ pub fn read(root: Option<&Path>, what: &str) -> Read {
     if p.is_absolute() || what.contains(":\\") {
         return Err(format!("{what}: no such file"));
     }
-    let root = root.ok_or("no game copy (Project OPFOR BFBC2 not found): only files can be opened")?;
+    let root = root.ok_or("no game copy (battlefield-opfor not found): only files can be opened")?;
     let ix = crate::preview::index(root)?;
     load::from_index(&ix, what)
 }
@@ -112,7 +112,7 @@ pub fn read(root: Option<&Path>, what: &str) -> Read {
 /// # Errors
 /// No game copy, or none of its assets has that file name.
 pub fn read_stock_twin(root: Option<&Path>, file: &Path) -> Read {
-    let root = root.ok_or("no game copy (Project OPFOR BFBC2 not found)")?;
+    let root = root.ok_or("no game copy (battlefield-opfor not found)")?;
     let ix = crate::preview::index(root)?;
     let leaf = file
         .file_name()

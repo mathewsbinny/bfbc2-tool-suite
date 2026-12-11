@@ -29,7 +29,7 @@
 //!
 //! Nothing is written to the game copy; every file is read from a level's prepared folders - the root's work folder
 //! ([`bc2_gamefs::game::work_dir`]: the data root's prepared levels for battlefield-opfor and a game install, round
-//! BFO-DATA1; `<root>\work` of a legacy root named by `OPFOR_ROOT`) - or from its bundles in place.
+//! BFO-DATA1; `<root>\work` of a legacy root given as `--root`) - or from its bundles in place.
 
 #![allow(clippy::cast_precision_loss, reason = "pixel, texel and grid sizes, far below 2^23")]
 #![allow(

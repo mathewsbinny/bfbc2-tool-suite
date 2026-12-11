@@ -70,13 +70,12 @@ fn default_db(suite: &Path) -> PathBuf {
     suite.parent().map_or_else(|| rel.clone(), |p| p.join(&rel))
 }
 
-fn default_opfor(suite: &Path) -> PathBuf {
-    if let Ok(v) = env::var("OPFOR_ROOT")
-        && !v.is_empty()
-    {
-        return PathBuf::from(v);
-    }
-    sibling(suite, "project-opfor-bfbc2")
+/// The game executable to import when `--exe` is not given (round REPO-05: the retired `project-opfor-bfbc2` /
+/// `OPFOR_ROOT` fallback is gone): DICE's retail install first (the image as shipped), then battlefield-opfor's
+/// `engine\` ([`bc2_gamefs::game::find_game_exe`]).
+fn default_exe(suite: &Path) -> Result<PathBuf, String> {
+    bc2_gamefs::game::find_game_exe(suite, true)
+        .ok_or_else(|| format!("no {PROGRAM} found (the retail install, battlefield-opfor's engine): pass --exe"))
 }
 
 fn in_git(p: &Path) -> Option<PathBuf> {
@@ -174,7 +173,7 @@ fn next_val<'a>(args: &'a [String], i: &mut usize, flag: &str) -> Result<&'a str
 
 fn run_plan_cmd(suite: &Path, args: &[String]) -> Result<i32, String> {
     let mut db_arg: Option<PathBuf> = None;
-    let mut opfor = default_opfor(suite);
+    let mut opfor: Option<PathBuf> = None;
     let mut bfopfor = sibling(suite, "battlefield-opfor");
     let mut old_symbols: Option<PathBuf> = None;
     let mut exe: Option<PathBuf> = None;
@@ -182,7 +181,7 @@ fn run_plan_cmd(suite: &Path, args: &[String]) -> Result<i32, String> {
     while i < args.len() {
         match args.get(i).map(String::as_str) {
             Some("--db") => db_arg = Some(PathBuf::from(next_val(args, &mut i, "--db")?)),
-            Some("--opfor") => opfor = PathBuf::from(next_val(args, &mut i, "--opfor")?),
+            Some("--opfor") => opfor = Some(PathBuf::from(next_val(args, &mut i, "--opfor")?)),
             Some("--bfopfor") => bfopfor = PathBuf::from(next_val(args, &mut i, "--bfopfor")?),
             Some("--old-symbols") => {
                 old_symbols = Some(PathBuf::from(next_val(args, &mut i, "--old-symbols")?));
@@ -202,7 +201,7 @@ fn run_plan_cmd(suite: &Path, args: &[String]) -> Result<i32, String> {
         .or_else(|| old_default.is_file().then_some(old_default.as_path()));
     let msg1 = extract_names::run_extract_names(&extract_names::ExtractOpts {
         suite,
-        opfor: &opfor,
+        opfor: opfor.as_deref(),
         bfopfor: &bfopfor,
         private_db: &db,
         old_symbols: old_ref,
@@ -268,11 +267,7 @@ fn run_orchestrator(suite: &Path, args: &[String]) -> Result<i32, String> {
         let rc = match s {
             "import" => {
                 let exe = if exe_arg.is_empty() {
-                    default_opfor(suite)
-                        .join("game")
-                        .join(PROGRAM)
-                        .to_string_lossy()
-                        .into_owned()
+                    default_exe(suite)?.to_string_lossy().into_owned()
                 } else {
                     exe_arg.clone()
                 };
@@ -549,7 +544,7 @@ pub(crate) fn main(args: &[String]) -> ExitCode {
         Some("extract-names") => {
             let rest = args.get(1..).unwrap_or(&[]);
             let mut out: Option<PathBuf> = None;
-            let mut opfor = default_opfor(&suite);
+            let mut opfor: Option<PathBuf> = None;
             let mut bfopfor = sibling(&suite, "battlefield-opfor");
             let mut private_db = default_db(&suite);
             let mut old_symbols: Option<PathBuf> = None;
@@ -566,7 +561,7 @@ pub(crate) fn main(args: &[String]) -> ExitCode {
                         }
                     },
                     Some("--opfor") => match next_val(rest, &mut i, "--opfor") {
-                        Ok(v) => opfor = PathBuf::from(v),
+                        Ok(v) => opfor = Some(PathBuf::from(v)),
                         Err(e) => {
                             err = Some(e);
                             break;
@@ -613,7 +608,7 @@ pub(crate) fn main(args: &[String]) -> ExitCode {
                 (None, None) => Err("missing --out".to_owned()),
                 (None, Some(o)) => extract_names::run_extract_names(&extract_names::ExtractOpts {
                     suite: &suite,
-                    opfor: &opfor,
+                    opfor: opfor.as_deref(),
                     bfopfor: &bfopfor,
                     private_db: &private_db,
                     old_symbols: old_symbols.as_deref(),

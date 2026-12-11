@@ -85,7 +85,7 @@ fn tree(tag: &str) -> Tree {
 const REG: &str = r#"{"format":"bfbc2-data-registry/1","sets":[
     {"name":"nav","kind":"sources","path":"opfor/navsample","legacy":["{projects}/opfor/work/navsample"],"compat":"junction"},
     {"name":"w","kind":"work","path":"opfor","legacy":["{projects}/opfor/work"],"compat":"junction","scratch":["console_deps"],"wait_for":["OR15"]},
-    {"name":"opfor-game","kind":"installs","legacy":["{projects}/opfor/game"],"move":false}]}"#;
+    {"name":"bfo-engine","kind":"installs","legacy":["{projects}/opfor/game"],"move":false}]}"#;
 
 fn reg(t: &Tree) -> Registry {
     Registry::from_text(REG, "t", &t.root, &t.projects).unwrap_or_else(|e| unreachable!("{e}"))

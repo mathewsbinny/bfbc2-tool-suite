@@ -19,7 +19,7 @@ use std::collections::HashMap;
 
 use bc2_convert::{havok, hkclasses, texcheck, texture};
 
-use super::common::{bytes_repr, dirname, isdir, isfile, join, join_all};
+use super::common::{bytes_repr, isdir, isfile, join, join_all};
 use crate::argfmt::Long;
 use crate::pyfmt::{str_repr, thousands};
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error, read_file, suite_root, write_file};
@@ -266,25 +266,19 @@ fn parse(py: &mut Py, argv: &[String]) -> PyResult<Option<(usize, Args)>> {
     Ok(Some((k, parsed)))
 }
 
-/// `default_exe()`: `OPFOR_ROOT`'s `game\BFBC2Game.exe`, else that of the `project-opfor-bfbc2` folder beside the suite.
+/// `default_exe()`: the game executable whose Havok classes the converter reads
+/// ([`bc2_gamefs::game::find_game_exe`]: battlefield-opfor's `engine\` - `BFO_ROOT`, else beside or above the suite -
+/// then the retail install). Round REPO-05: the retired `project-opfor-bfbc2` / `OPFOR_ROOT` fallback is gone.
 fn default_exe() -> PyResult<String> {
-    let mut cands = Vec::new();
-    if let Some(v) = std::env::var("OPFOR_ROOT").ok().filter(|v| !v.is_empty()) {
-        cands.push(v);
-    }
-    let suite = suite_root().to_string_lossy().into_owned();
-    cands.push(join(&dirname(&suite).ok_or(Fail::Python)?, "project-opfor-bfbc2").ok_or(Fail::Python)?);
-    for c in cands {
-        let exe = join_all(&c, ["game", "BFBC2Game.exe"]).ok_or(Fail::Python)?;
-        if isfile(&exe) {
-            return Ok(exe);
-        }
-    }
-    Err(PyErr::new(
-        "FileNotFoundError",
-        "no game copy (Project OPFOR BFBC2) found for BFBC2Game.exe: pass --exe",
-    )
-    .into())
+    bc2_gamefs::game::find_game_exe(&suite_root(), false)
+        .map(|p| p.to_string_lossy().into_owned())
+        .ok_or_else(|| {
+            PyErr::new(
+                "FileNotFoundError",
+                "no game copy (battlefield-opfor's engine, the retail install) found for BFBC2Game.exe: pass --exe",
+            )
+            .into()
+        })
 }
 
 /// `havok.classes(exe)` as the converter's `HavokClasses` (the classes dict: by name, first place, last value).

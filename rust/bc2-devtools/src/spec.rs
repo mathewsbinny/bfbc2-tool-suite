@@ -23,9 +23,11 @@
 //! private decompilation repository (`BFBC2_DECOMP_DB`, else `battlefield-decomp-work/bfbc2-decomp` beside or above
 //! the suite), each checked only when that checkout is there (`private:` citations are counted and skipped without
 //! it); `xenolith:` names the xenolith checkout (`BFBC2_XENOLITH_ROOT`, else beside the suite), checked the same way.
-//! `opfor@<commit>:path` names a file of Project OPFOR BFBC2 as it was at that commit (read with `git cat-file`
-//! from its repository, `BFBC2_OPFOR_ROOT`, else beside the suite; counted and skipped without it): that project is
-//! retiring, so the unpinned `opfor:` (its working tree) is refused (round BFO-DATA3). A status needs its evidence:
+//! `opfor@<commit>:path` names a file of Project OPFOR BFBC2 as it was at that commit, read with `git cat-file` from
+//! its archived repository ([`OPFOR_MIRROR_ENV`], else the data root's [`OPFOR_MIRROR`]: the bare mirror round
+//! OPFOR-RETIRE1 made when the project was retired; round REPO-05). Without it they are counted, not checked, and
+//! `--check` says so in a `warn` line (a GitHub Actions warning in CI); the unpinned `opfor:` (the working tree) is
+//! refused (round BFO-DATA3). A status needs its evidence:
 //! verified a test, implemented a code citation, observed a data or exe item, inferred an inferred item.
 //!
 //! A citation of something the suite no longer has (a deleted Python test or module, a retired document) is marked
@@ -143,11 +145,70 @@ pub struct Test {
     pub cites: Vec<String>,
 }
 
+/// The environment variable naming the archived Project OPFOR BFBC2 repository (a bare mirror or a clone).
+pub const OPFOR_MIRROR_ENV: &str = "BFBC2_OPFOR_MIRROR";
+/// The archived Project OPFOR BFBC2 repository inside the data root: the bare mirror of round OPFOR-RETIRE1.
+pub const OPFOR_MIRROR: [&str; 4] = ["archive", "projects", "opfor-legacy", "mirror.git"];
+
+/// The data root as the suite's tools find it (`bc2_gamefs::dataroot`'s order, without the dependency): `env_data`
+/// (`BFBC2_DATA`), else the settings file's `data_root` (`settings`: `BFBC2_SETTINGS`, else
+/// `%APPDATA%\bfbc2-tool-suite\settings.json`), else the `_data` of the first folder above the suite that holds one
+/// (a round's worktree under `_rounds\` finds the projects folder's), else `_data` beside the suite.
+#[must_use]
+pub fn data_root(suite: &Path, env_data: Option<&Path>, settings: Option<&Path>) -> PathBuf {
+    if let Some(d) = env_data.filter(|d| !d.as_os_str().is_empty()) {
+        return d.to_path_buf();
+    }
+    let setting = settings
+        .and_then(|f| std::fs::read(f).ok())
+        .and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok())
+        .filter(|v| v.get("format").and_then(serde_json::Value::as_str) == Some("bfbc2-settings/1"))
+        .and_then(|v| {
+            v.get("data_root")
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_owned)
+        })
+        .filter(|d| !d.is_empty());
+    if let Some(d) = setting {
+        return PathBuf::from(d);
+    }
+    let parent = suite.parent().unwrap_or(suite);
+    parent
+        .ancestors()
+        .map(|d| d.join("_data"))
+        .find(|d| d.is_dir())
+        .unwrap_or_else(|| parent.join("_data"))
+}
+
+/// The archived Project OPFOR BFBC2 repository: `env_mirror` (`BFBC2_OPFOR_MIRROR`), else [`OPFOR_MIRROR`] in the
+/// [`data_root`].
+#[must_use]
+pub fn opfor_mirror(
+    suite: &Path,
+    env_mirror: Option<&Path>,
+    env_data: Option<&Path>,
+    settings: Option<&Path>,
+) -> PathBuf {
+    if let Some(m) = env_mirror.filter(|m| !m.as_os_str().is_empty()) {
+        return m.to_path_buf();
+    }
+    OPFOR_MIRROR
+        .iter()
+        .fold(data_root(suite, env_data, settings), |p, s| p.join(s))
+}
+
+/// Whether `dir` is a git repository `git -C dir cat-file` reads: a checkout (`.git`) or a bare repository (`HEAD`
+/// and `objects`).
+#[must_use]
+pub fn is_git_repo(dir: &Path) -> bool {
+    dir.join(".git").exists() || (dir.join("HEAD").is_file() && dir.join("objects").is_dir())
+}
+
 /// Why a citation is not checked here.
 enum Skip {
     /// the private decompilation repository is not here
     Private,
-    /// Project OPFOR BFBC2's repository is not here
+    /// the archived Project OPFOR BFBC2 repository is not here
     Opfor,
 }
 
@@ -165,7 +226,7 @@ enum Cited {
 pub struct Spec {
     /// the suite
     pub suite: PathBuf,
-    /// Project OPFOR BFBC2's repository, read at pinned commits (`BFBC2_OPFOR_ROOT`, else beside the suite)
+    /// the archived Project OPFOR BFBC2 repository, read at pinned commits ([`opfor_mirror`])
     pub opfor: PathBuf,
     /// battlefield-opfor
     pub bfo: PathBuf,
@@ -175,8 +236,10 @@ pub struct Spec {
     pub private: PathBuf,
     /// `private:` citations not checked (the repository is not here)
     pub skipped_private: RefCell<Vec<String>>,
-    /// `opfor@<commit>:` citations not checked (Project OPFOR BFBC2's repository is not here)
+    /// `opfor@<commit>:` citations not checked (the archived repository is not here)
     pub skipped_opfor: RefCell<Vec<String>>,
+    /// `opfor@<commit>:` citations read from the archived repository
+    pub checked_opfor: RefCell<usize>,
     lines: RefCell<HashMap<PathBuf, Rc<Vec<String>>>>,
     pinned: RefCell<HashMap<String, Option<Rc<Vec<String>>>>>,
     external: RefCell<HashMap<String, Option<HashSet<String>>>>,
@@ -198,15 +261,49 @@ impl Spec {
         });
         Spec {
             suite: suite.to_path_buf(),
-            opfor: env("BFBC2_OPFOR_ROOT").unwrap_or_else(|| parent.join("project-opfor-bfbc2")),
+            opfor: opfor_mirror(
+                suite,
+                env(OPFOR_MIRROR_ENV).as_deref(),
+                env("BFBC2_DATA").as_deref(),
+                env("BFBC2_SETTINGS")
+                    .or_else(|| env("APPDATA").map(|a| a.join("bfbc2-tool-suite").join("settings.json")))
+                    .as_deref(),
+            ),
             bfo: env("BFBC2_BFO_ROOT").unwrap_or_else(|| parent.join("battlefield-opfor")),
             xenolith: env("BFBC2_XENOLITH_ROOT").unwrap_or_else(|| parent.join("xenolith")),
             private,
             skipped_private: RefCell::new(Vec::new()),
             skipped_opfor: RefCell::new(Vec::new()),
+            checked_opfor: RefCell::new(0),
             lines: RefCell::new(HashMap::new()),
             pinned: RefCell::new(HashMap::new()),
             external: RefCell::new(HashMap::new()),
+        }
+    }
+
+    /// Round REPO-05: how the `opfor@<commit>:` citations went, appended to `out` - how many were read from the
+    /// archived repository, or, when it is missing, a `warn` line saying how many were NOT checked and where it was
+    /// looked for (with `ci`, also a GitHub Actions `::warning`), so a run without it is never silently green.
+    pub fn opfor_report(&self, out: &mut String, ci: bool) {
+        let skipped = self.skipped_opfor.borrow().len();
+        let checked = *self.checked_opfor.borrow();
+        if skipped > 0 {
+            let msg = format!(
+                "{skipped} opfor@<commit>: citation(s) NOT CHECKED: the archived Project OPFOR BFBC2 repository is \
+                 not at {} (set {OPFOR_MIRROR_ENV} to the opfor-legacy mirror, or BFBC2_DATA to the data root \
+                 holding it)",
+                self.opfor.display()
+            );
+            let _ = writeln!(out, "warn {msg}");
+            if ci {
+                let _ = writeln!(out, "::warning title=spec: opfor citations not checked::{msg}");
+            }
+        } else if checked > 0 {
+            let _ = writeln!(
+                out,
+                "ok   {checked} opfor@<commit>: citation(s) read from {}",
+                self.opfor.display()
+            );
         }
     }
 
@@ -341,9 +438,10 @@ impl Spec {
                     "{path}: a pinned citation reads opfor@<commit, 7-40 lower-case hex>:path"
                 ));
             };
-            if !self.opfor.join(".git").exists() {
+            if !is_git_repo(&self.opfor) {
                 return Ok(Cited::Skipped(Some(Skip::Opfor)));
             }
+            *self.checked_opfor.borrow_mut() += 1;
             return Ok(self
                 .pinned_lines(commit, p)
                 .map_or(Cited::Missing, |l| Cited::Lines(l, p.ends_with(".rs"))));
@@ -1011,15 +1109,8 @@ pub fn run(argv: &[String], suite: &Path) -> Outcome {
                 spec.private.display()
             );
         }
-        let skipped = spec.skipped_opfor.borrow().len();
-        if skipped > 0 {
-            let _ = writeln!(
-                o.stdout,
-                "note {skipped} opfor@<commit>: citation(s) not checked: Project OPFOR BFBC2's repository is not \
-                 here ({}; BFBC2_OPFOR_ROOT)",
-                spec.opfor.display()
-            );
-        }
+        let ci = std::env::var_os("GITHUB_ACTIONS").is_some_and(|v| v == "true");
+        spec.opfor_report(&mut o.stdout, ci);
         let counts: Vec<String> = STATUSES
             .iter()
             .map(|s| format!("{} {s}", rules.iter().filter(|r| r.status == *s).count()))
@@ -1336,6 +1427,97 @@ Status: **verified**
         assert!(has(&away_problems, "names Project OPFOR BFBC2's working tree"));
         assert_eq!(away.skipped_opfor.borrow().len(), 6);
         assert_eq!(spec.skipped_opfor.borrow().len(), 0);
+        assert_eq!(*spec.checked_opfor.borrow(), 6);
+    }
+
+    /// Round REPO-05: the archived repository is a bare mirror in the data root
+    /// (`<data>\archive\projects\opfor-legacy\mirror.git`), found from a round's worktree too, and read as the
+    /// checkout was: every pinned citation checked, none skipped.
+    #[test]
+    fn opfor_citations_are_read_from_the_bare_mirror_in_the_data_root() {
+        let t = suite("mirror");
+        let top =
+            t.0.parent()
+                .unwrap()
+                .join(format!("bc2-devtools-projects-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&top);
+        let data = top.join("_data");
+        let mirror = OPFOR_MIRROR.iter().fold(data.clone(), |p, s| p.join(s));
+        std::fs::create_dir_all(&mirror).unwrap();
+        git(&mirror, &["init", "-q", "--bare"], None);
+        let rs = git(&mirror, &["hash-object", "-w", "--stdin"], Some("fn one() {}\n"));
+        let tree = git(&mirror, &["mktree"], Some(&format!("100644 blob {rs}\tlib.rs\n")));
+        let pin = &tree[..12];
+        // the main checkout and a round's worktree (`_rounds\<round>\bfbc2-tool-suite`) find the same mirror
+        let main = top.join("bfbc2-tool-suite");
+        let round = top.join("_rounds").join("r").join("bfbc2-tool-suite");
+        for s in [&main, &round] {
+            std::fs::create_dir_all(s).unwrap();
+            assert_eq!(opfor_mirror(s, None, None, None), mirror, "{}", s.display());
+        }
+        assert!(is_git_repo(&mirror));
+        assert!(!is_git_repo(&top));
+        // the variables win: the mirror's, then the data root's, then the settings file's data_root
+        let other = top.join("other");
+        assert_eq!(opfor_mirror(&main, Some(&other), Some(&data), None), other);
+        let env_data = top.join("elsewhere");
+        assert_eq!(
+            opfor_mirror(&main, None, Some(&env_data), None),
+            OPFOR_MIRROR.iter().fold(env_data, |p, s| p.join(s))
+        );
+        let settings = top.join("settings.json");
+        std::fs::write(&settings, r#"{"format": "bfbc2-settings/1", "data_root": "X:\\d"}"#).unwrap();
+        assert_eq!(
+            opfor_mirror(&main, None, None, Some(&settings)),
+            OPFOR_MIRROR.iter().fold(PathBuf::from("X:\\d"), |p, s| p.join(s))
+        );
+        let md = format!("# A\n\n### AA-BB-1: pinned\n\nStatus: **implemented**\n\n[code: opfor@{pin}:lib.rs:1]\n");
+        std::fs::write(t.0.join("spec").join("a.md"), md).unwrap();
+        let files = [t.0.join("spec").join("a.md")];
+        let spec = Spec {
+            opfor: opfor_mirror(&round, None, None, None),
+            ..Spec::new(&t.0)
+        };
+        let mut problems = Vec::new();
+        let _ = spec.collect_files(&mut problems, &files);
+        let _ = std::fs::remove_dir_all(&top);
+        assert!(problems.is_empty(), "{problems:?}");
+        assert_eq!(*spec.checked_opfor.borrow(), 1);
+        assert_eq!(spec.skipped_opfor.borrow().len(), 0);
+    }
+
+    /// Round REPO-05: without the archived repository `--check` passes but says, in a `warn` line, how many pinned
+    /// citations it did not check and where it looked.
+    #[test]
+    fn a_missing_mirror_is_a_plain_warning() {
+        let t = suite("nomirror");
+        let md = MD.replace(
+            "[code: rust/x/src/lib.rs:1-3]",
+            "[code: rust/x/src/lib.rs:1-3] [doc: opfor@abcdef1:a.py:1]",
+        );
+        std::fs::write(t.0.join("spec").join("a.md"), md).unwrap();
+        let spec = Spec {
+            opfor: t.0.join("no-mirror-here"),
+            ..Spec::new(&t.0)
+        };
+        let mut problems = Vec::new();
+        let _ = spec.collect_all(&mut problems);
+        assert!(problems.is_empty(), "{problems:?}");
+        assert_eq!(spec.skipped_opfor.borrow().len(), 1);
+        assert_eq!(*spec.checked_opfor.borrow(), 0);
+        let mut out = String::new();
+        spec.opfor_report(&mut out, false);
+        assert!(
+            out.starts_with("warn 1 opfor@<commit>: citation(s) NOT CHECKED"),
+            "{out}"
+        );
+        assert!(
+            out.contains("no-mirror-here") && out.contains(OPFOR_MIRROR_ENV),
+            "{out}"
+        );
+        let mut ci = String::new();
+        spec.opfor_report(&mut ci, true);
+        assert!(ci.lines().nth(1).is_some_and(|l| l.starts_with("::warning ")), "{ci}");
     }
 
     #[test]

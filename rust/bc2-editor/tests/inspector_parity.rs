@@ -128,7 +128,7 @@ fn property_trees_and_links(lv: &str, s: &Scene) {
 
 /// Round BFO-DATA1: whether battlefield-opfor's stockmp module (its bots layer: `SoldierSpawnEntityData` and
 /// `AreaOrderEntityData` added to every multiplayer level) overlays the level's bundle - then the level is not DICE's
-/// as the inspector recorded it (`OPFOR_ROOT=<game install>` compares it).
+/// as the inspector recorded it (the editor's `--root <game install>` compares it).
 fn bots_layer(root: &std::path::Path, lv: &str) -> bool {
     bc2_gamefs::game::resolve_bundle_ref(root, &format!("package:levels/{lv}/level-00.fbrb"))
         .is_some_and(|p| p.starts_with(root.join("modules").join("stockmp")))

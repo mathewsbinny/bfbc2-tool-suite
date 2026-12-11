@@ -3,7 +3,7 @@
 //!
 //!   cargo run --release -p bc2-formats --example ai_probe [-- <game folder>]
 //!
-//! The folder defaults to Project OPFOR BFBC2's `game` (`OPFOR_ROOT`, else `project-opfor-bfbc2` beside the suite).
+//! The folder defaults to DICE's game copy (the retail install, else battlefield-opfor's `engine`).
 //! It reads:
 //! - the shared AI partitions: every `ai/*` and `objects/soldiers/templates/*` DBX of `sp_common` and `mp_common`
 //!   (`Dist\win32\levels\<common>\*.fbrb`);
@@ -38,11 +38,9 @@ fn game_dir() -> PathBuf {
     if let Some(a) = std::env::args().nth(1) {
         return PathBuf::from(a);
     }
-    let suite = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
-    let root = std::env::var_os("OPFOR_ROOT")
-        .filter(|v| !v.is_empty())
-        .map_or_else(|| suite.join("..").join("project-opfor-bfbc2"), PathBuf::from);
-    root.join("game")
+    // round REPO-05: DICE's game copy (the retail install, else battlefield-opfor's engine); the retired OPFOR copy is
+    // gone
+    bc2_gamefs::game::test_dice_copy(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap_or_default()
 }
 
 /// One value of one field: a number, or a token (an enumerator, `true` / `false`); anything else is not kept.

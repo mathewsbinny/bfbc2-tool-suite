@@ -45,8 +45,8 @@ pub fn shaderview() -> Option<PathBuf> {
 }
 
 /// The root the examples and tests read (round BFO-DATA1): `OPFOR` when set (any root: battlefield-opfor, a game
-/// install, a legacy folder), else [`bc2_gamefs::game::find_opfor`] - `BFO_ROOT`, `OPFOR_ROOT`, then
-/// `battlefield-opfor` beside the suite. The legacy `project-opfor-bfbc2` is never discovered; when nothing is found
+/// install, a legacy folder), else [`bc2_gamefs::game::find_opfor`] - `BFO_ROOT`, then
+/// `battlefield-opfor` beside the suite. The retired `project-opfor-bfbc2` is never discovered; when nothing is found
 /// the default `battlefield-opfor` beside the suite is answered (its levels simply are not prepared).
 #[must_use]
 pub fn opfor() -> PathBuf {

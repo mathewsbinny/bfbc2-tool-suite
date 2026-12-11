@@ -567,9 +567,10 @@ pub fn run(reg: &Registry, from: RootFrom, opts: &Options) -> Report {
             }
         }
     }
+    // the reference copy others duplicate: battlefield-opfor's engine (round REPO-05: was the retired OPFOR's game\)
     let reference = reg
         .sets
-        .get("opfor-game")
+        .get("bfo-engine")
         .map(|s| reg.locate(s).path)
         .filter(|p| p.is_dir());
     let retail = reg

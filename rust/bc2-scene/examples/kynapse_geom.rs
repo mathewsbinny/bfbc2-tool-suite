@@ -2,15 +2,15 @@
 //! (`spec/transforms/kynapse_generation.md`): DICE's path data (read-only) beside each level's Havok collision, height
 //! field and entities as the suite's scene reader loads them. Counts and histograms only, no content printed.
 //!
-//!   cargo run --release -p bc2-scene --example kynapse_geom -- [<level>...] [--only <fit>] [--rows] [--opfor <folder>]
+//!   cargo run --release -p bc2-scene --example kynapse_geom -- [<level>...] [--only <fit>] [--rows] [--root <folder>]
 //!
 //! Fits: `clearance` (KYG-NODE-1: each node's distance from the collision in the soldier's height band, against control
 //! points beside it), `detailed` (KYG-DET-1: each infantry sector's level data against DICE's choice of pitch, the best
 //! thresholds; `--rows` prints every sector's numbers), `rect` (KYG-RECT-1: the ground's box against the boxes of the
 //! level's entity categories and outlines, and the spawns' box raw).
 //!
-//! The OPFOR folder defaults to `OPFOR_ROOT`, else `project-opfor-bfbc2` beside the suite. A level must be prepared
-//! (`work\levels\<lv>\dist` and its terrain unpack); nothing is written.
+//! `--root` (old name `--opfor`) defaults to `BFO_ROOT`, else battlefield-opfor beside the suite. A level must be
+//! prepared (`bfbc2 prepare_level`: its work folder's `levels\<lv>\dist` and its terrain unpack); nothing is written.
 #![allow(
     clippy::print_stdout,
     clippy::unwrap_used,
@@ -72,18 +72,15 @@ fn pt_seg(p: P2, a: P2, b: P2) -> (f64, f64) {
     (len(sub(p, [a[0] + ab[0] * t, a[1] + ab[1] * t])), t)
 }
 
-fn opfor_root(given: Option<&str>) -> PathBuf {
-    if let Some(g) = given {
-        return PathBuf::from(g);
-    }
-    if let Some(v) = std::env::var_os("OPFOR_ROOT").filter(|v| !v.is_empty()) {
-        return PathBuf::from(v);
-    }
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("..")
-        .join("..")
-        .join("project-opfor-bfbc2")
+/// The root the levels were prepared from (round REPO-05; the retired `project-opfor-bfbc2` / `OPFOR_ROOT` default is
+/// gone): `--root` (or its old name `--opfor`), else `BFO_ROOT`, else battlefield-opfor beside or above the suite
+/// ([`bc2_gamefs::game::find_opfor`]); exits with the folders tried when there is none.
+fn find_root(given: Option<&str>) -> PathBuf {
+    let start = Path::new(env!("CARGO_MANIFEST_DIR"));
+    bc2_gamefs::game::find_opfor(given, true, bc2_gamefs::game::Beside::Above(&[start])).unwrap_or_else(|e| {
+        println!("{e}");
+        std::process::exit(2)
+    })
 }
 
 fn files_in(dir: &Path, f: impl Fn(&str) -> bool) -> Vec<PathBuf> {
@@ -110,12 +107,13 @@ fn find(dir: &Path, name: &str) -> Option<PathBuf> {
 
 /// The level's scene with collision and terrain, as the editor's `levels::load_options` finds it.
 fn load_scene(root: &Path, lv: &str) -> Option<scene::Scene> {
-    let base = root.join("work").join("levels").join(lv);
+    let work = bc2_gamefs::game::work_dir(root);
+    let base = work.join("levels").join(lv);
     if !base.join("dist").is_dir() {
         return None;
     }
     let mut bases = vec![base.join("pkg"), base.join("dist")];
-    bases.extend(files_in(&root.join("work").join("navkit").join("common"), |_| true));
+    bases.extend(files_in(&work.join("navkit").join("common"), |_| true));
     let partition = bases[..2]
         .iter()
         .flat_map(|b| files_in(&b.join("levels"), |n| n == format!("{lv}.dbx")))
@@ -305,11 +303,15 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let opfor = args
         .iter()
-        .position(|a| a == "--opfor")
+        .position(|a| a == "--root" || a == "--opfor")
         .and_then(|i| args.get(i + 1))
         .cloned();
-    let root = opfor_root(opfor.as_deref());
-    let ai = root.join("game").join("Output").join("win32").join("ai").join("levels");
+    let root = find_root(opfor.as_deref());
+    let ai = bc2_gamefs::game::game_dir(&root)
+        .join("Output")
+        .join("win32")
+        .join("ai")
+        .join("levels");
     let only = args
         .iter()
         .position(|a| a == "--only")

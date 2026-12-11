@@ -10,6 +10,6 @@ Documents too). It shows:
   - the call stack: each return address with its function's name (from symbols_795745.txt and --symbols files)
     and the call instruction that made it; values that are not code addresses are marked
   - hints for known crash sites (e.g. a broken level: run DbxEdit check)
-  - with --log (or OPFOR's game\logs\opfor.log found next to the exe), the log lines just before the crash
+  - with --log (or the game's logs\opfor.log found next to the exe), the log lines just before the crash
 
 The game's own crash reporter writes the file; this tool only reads it and the exe. Nothing is sent anywhere.

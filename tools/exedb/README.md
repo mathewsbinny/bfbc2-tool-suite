@@ -94,7 +94,7 @@ decompiler out.
 
 | File | Does |
 |---|---|
-| `bc2tools exedb extract-names` | every exe address the spec (`spec/**/*.md`, with its rule id), the crash reader's symbols, OPFOR's research notes and hook tables, and an older Ghidra project name; names, conflicts |
+| `bc2tools exedb extract-names` | every exe address the spec (`spec/**/*.md`, with its rule id), the crash reader's symbols, OPFOR's research notes, battlefield-opfor's hook tables (and the retired OPFOR's with `--opfor <extracted copy>`), and an older Ghidra project name; names, conflicts |
 | `bc2tools exedb gen-types` | `spec/typeinfo.json` as a Ghidra type plan (structures, enums, arrays) |
 | `ghidra_scripts/ApplyTypes.java` | classes from RTTI and the reflection, functions into classes, the types |
 | `ghidra_scripts/ApplyNames.java` | the names and `[DC0]` comments; where each address landed |

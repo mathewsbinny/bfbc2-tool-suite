@@ -32,8 +32,8 @@ You need:
    (for example `C:\Mods\battlefield-opfor` next to `C:\Mods\bfbc2-tool-suite`). If yours is elsewhere, set the
    environment variable `BFO_ROOT` to it, or add `--root <folder>` to every command (`--opfor`, its old name, still
    works). NavKit reads battlefield-opfor as it is laid out: the game's levels in `engine\` and every module's levels
-   (Vietnam, BFBC1, BF1943, Onslaught) by name. The old `project-opfor-bfbc2` folder is never searched for: it is used
-   only when you name it with `--root` or `OPFOR_ROOT`.
+   (Vietnam, BFBC1, BF1943, Onslaught) by name. The old `project-opfor-bfbc2` folder is retired (2026-12-11) and never
+   searched for.
 4. **Python 3.12 or newer** from [python.org](https://www.python.org/). When you install it, tick
    "Add python.exe to PATH". The window and the in-game sampling run in Python.
 5. **The suite's libraries.** Open a command prompt in the suite folder and run:
@@ -170,7 +170,7 @@ The work files are in the **prepared-levels folder** of the suite's data root: `
 for battlefield-opfor (`...\bfbc2` when you read a plain Bad Company 2 install). The data root is `_data` beside the
 suite, or the folder in the `BFBC2_DATA` environment variable. NavKit never writes the work files into
 battlefield-opfor or into the game install. Below, `work\` means that prepared-levels folder; `bfbc2 navkit where`
-prints it. (If you name a legacy `project-opfor-bfbc2` folder with `--root`, `work\` is that folder's own `work\`, as
+prints it. (If you name a legacy root with a `game\` folder with `--root`, `work\` is that folder's own `work\`, as
 before.)
 
 | File | What it is |

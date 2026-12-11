@@ -782,9 +782,37 @@ fn collect_files(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
     }
 }
 
+/// The hook tables of an extracted copy of the retired Project OPFOR BFBC2: `src\dll\bc2.h`, then its other `.h` /
+/// `.cpp` files (cited as `opfor:<path>`).
+fn scan_opfor_hooks(entries: &mut BTreeMap<u32, Vec<Cand>>, opfor: &Path, ranges: &[(u32, u32)], r: &Regexes) -> usize {
+    let mut n = 0usize;
+    let dll = opfor.join("src").join("dll");
+    let bc2h = dll.join("bc2.h");
+    if bc2h.is_file() {
+        n += scan_hooks(entries, &bc2h, "opfor:src/dll/bc2.h", ranges, r);
+    }
+    if dll.is_dir() {
+        let mut dll_files = Vec::new();
+        collect_files(&dll, "h", &mut dll_files);
+        collect_files(&dll, "cpp", &mut dll_files);
+        for p in dll_files {
+            if p == bc2h {
+                continue;
+            }
+            let rel = format!(
+                "opfor:{}",
+                p.strip_prefix(opfor).unwrap_or(&p).to_string_lossy().replace('\\', "/")
+            );
+            n += scan_hooks(entries, &p, &rel, ranges, r);
+        }
+    }
+    n
+}
+
 pub(super) struct ExtractOpts<'a> {
     pub suite: &'a Path,
-    pub opfor: &'a Path,
+    /// an extracted copy of the retired Project OPFOR BFBC2 (`--opfor`; its `src\dll` hook tables), else none
+    pub opfor: Option<&'a Path>,
     pub bfopfor: &'a Path,
     pub private_db: &'a Path,
     pub old_symbols: Option<&'a Path>,
@@ -795,9 +823,8 @@ pub(super) struct ExtractOpts<'a> {
 #[allow(clippy::too_many_lines, reason = "extract-names pipeline scans all corpus sources")]
 pub(super) fn run_extract_names(opts: &ExtractOpts<'_>) -> Result<String, String> {
     let r = rx()?;
-    let default_exe = opts.opfor.join("game").join("BFBC2Game.exe");
-    let exe_path = opts.exe.unwrap_or(&default_exe);
-    let ranges = image_ranges(Some(exe_path));
+    let default_exe = bc2_gamefs::game::find_game_exe(opts.suite, true);
+    let ranges = image_ranges(opts.exe.or(default_exe.as_deref()));
 
     let mut entries: BTreeMap<u32, Vec<Cand>> = BTreeMap::new();
     let mut counts: BTreeMap<&'static str, usize> = BTreeMap::new();
@@ -852,30 +879,11 @@ pub(super) fn run_extract_names(opts: &ExtractOpts<'_>) -> Result<String, String
     };
     counts.insert("research", res_n);
 
-    // 4. hooks: OPFOR bc2.h + WW2 DLL headers/sources + battlefield-opfor crates (*.rs mentioning bc2_795745)
+    // 4. hooks: OPFOR bc2.h + WW2 DLL headers/sources (only with --opfor: an extracted copy of the retired project)
+    //    + battlefield-opfor crates (*.rs mentioning bc2_795745)
     let mut hooks_n = 0usize;
-    let bc2h = opts.opfor.join("src").join("dll").join("bc2.h");
-    if bc2h.is_file() {
-        hooks_n += scan_hooks(&mut entries, &bc2h, "opfor:src/dll/bc2.h", &ranges, r);
-    }
-    let opfor_dll_dir = opts.opfor.join("src").join("dll");
-    if opfor_dll_dir.is_dir() {
-        let mut dll_files = Vec::new();
-        collect_files(&opfor_dll_dir, "h", &mut dll_files);
-        collect_files(&opfor_dll_dir, "cpp", &mut dll_files);
-        for p in dll_files {
-            if p == bc2h {
-                continue;
-            }
-            let rel = format!(
-                "opfor:{}",
-                p.strip_prefix(opts.opfor)
-                    .unwrap_or(&p)
-                    .to_string_lossy()
-                    .replace('\\', "/")
-            );
-            hooks_n += scan_hooks(&mut entries, &p, &rel, &ranges, r);
-        }
+    if let Some(opfor) = opts.opfor {
+        hooks_n += scan_opfor_hooks(&mut entries, opfor, &ranges, r);
     }
     let bfo_crates = opts.bfopfor.join("crates");
     if bfo_crates.is_dir() {

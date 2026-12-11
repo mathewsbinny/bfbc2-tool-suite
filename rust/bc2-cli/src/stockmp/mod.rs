@@ -54,8 +54,8 @@ fn opt<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
     args.get(i + 1).map(String::as_str)
 }
 
-/// `paths.find_opfor(None, start=SUITE)`: `OPFOR_ROOT`, then `project-opfor-bfbc2` in the suite folder and each
-/// folder above it; the first with a `game` folder, absolute.
+/// `paths.find_opfor(None, start=SUITE)`: `BFO_ROOT`, then `battlefield-opfor` in the suite folder and each folder
+/// above it ([`bc2_gamefs::game::find_opfor`]), absolute.
 fn find_opfor() -> PyResult<String> {
     let suite = suite_root();
     bc2_gamefs::game::find_opfor(None, true, bc2_gamefs::game::Beside::Above(&[suite.as_path()]))

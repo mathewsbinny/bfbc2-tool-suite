@@ -75,7 +75,7 @@ pub fn run(py: &mut Py, args: &[String]) -> PyResult<i32> {
             given = Some(&w[1]);
         }
     }
-    // round BFO-DATA4: --root, else the root the tools find (BFO_ROOT, OPFOR_ROOT, battlefield-opfor beside the
+    // round BFO-DATA4: --root, else the root the tools find (BFO_ROOT, battlefield-opfor beside the
     // suite; GameCopyNotFound uncaught)
     let root = match find_opfor_text(given.filter(|g| !g.is_empty()), true)? {
         Ok(r) => r,

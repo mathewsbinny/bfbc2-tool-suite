@@ -11,8 +11,8 @@ use bc2_gamefs::meshindex;
 
 use crate::pyproc::{Fail, Py, PyErr, PyResult};
 
-/// `shaderdb.find_opfor(given)`: given, `OPFOR_ROOT`, then `project-opfor-bfbc2` beside the suite (only there); the
-/// first with a `game` folder, absolute ([`bc2_gamefs::game::find_opfor`]). Err: `shaderdb.ShaderDbError`.
+/// `shaderdb.find_opfor(given)`: given, `BFO_ROOT`, then `battlefield-opfor` beside the suite (only there),
+/// absolute ([`bc2_gamefs::game::find_opfor`]). Err: `shaderdb.ShaderDbError`.
 pub fn find_opfor(given: Option<&str>) -> PyResult<String> {
     let suite = bc2_pyrt::py::suite_root();
     bc2_gamefs::game::find_opfor(given, true, bc2_gamefs::game::Beside::Only(&suite))
@@ -20,8 +20,8 @@ pub fn find_opfor(given: Option<&str>) -> PyResult<String> {
         .map_err(|_| {
             Fail::Err(PyErr::new(
                 "shaderdb.ShaderDbError",
-                "Project OPFOR BFBC2 not found (no game copy): put the suite next to the project-opfor-bfbc2 folder, \
-                 set OPFOR_ROOT, or give --opfor",
+                "battlefield-opfor not found (no game copy): put the suite next to the battlefield-opfor folder, \
+                 set BFO_ROOT, or give --opfor",
             ))
         })
 }

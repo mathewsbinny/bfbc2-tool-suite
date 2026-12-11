@@ -18,7 +18,7 @@ use crate::error::EditorError;
 use crate::factions::{self, Profile};
 use crate::package;
 
-pub use bc2_gamefs::game::{BFO_DIR, BFO_ENV, OPFOR_DIR, OPFOR_ENV, walk_up};
+pub use bc2_gamefs::game::{BFO_DIR, BFO_ENV, walk_up};
 
 /// The suite's root folder as this crate was built in it (`rust\bc2-editor\..\..`).
 #[must_use]
@@ -38,10 +38,9 @@ fn starts() -> Vec<PathBuf> {
     s
 }
 
-/// The folders tried for the root the editor reads, in order: `given`, `BFO_ROOT`, `OPFOR_ROOT`, then
-/// `battlefield-opfor` in the suite and every folder above it, then in the editor's own folder and those above it
-/// ([`bc2_gamefs::game::opfor_candidates`]; round BFO-DATA1: the legacy `project-opfor-bfbc2` only when given or
-/// named by `OPFOR_ROOT`).
+/// The folders tried for the root the editor reads, in order: `given`, `BFO_ROOT`, then `battlefield-opfor` in
+/// the suite and every folder above it, then in the editor's own folder and those above it
+/// ([`bc2_gamefs::game::opfor_candidates`]; round BFO-DATA1: the retired `project-opfor-bfbc2` is never one).
 #[must_use]
 pub fn opfor_candidates(given: Option<&Path>) -> Vec<PathBuf> {
     let given = given.map(|g| g.to_string_lossy().into_owned());
@@ -50,8 +49,8 @@ pub fn opfor_candidates(given: Option<&Path>) -> Vec<PathBuf> {
     bc2_gamefs::game::opfor_candidates(given.as_deref(), true, bc2_gamefs::game::Beside::Above(&starts))
 }
 
-/// The root the editor reads: battlefield-opfor, a game install, or (given / `OPFOR_ROOT`) a legacy folder with a
-/// `game` folder ([`bc2_gamefs::game::find_opfor`]).
+/// The root the editor reads: battlefield-opfor, a game install, or (given) a legacy folder with a `game`
+/// folder ([`bc2_gamefs::game::find_opfor`]).
 ///
 /// # Errors
 ///
@@ -407,12 +406,12 @@ mod tests {
         assert_eq!(c.last().unwrap(), Path::new(r"C:\battlefield-opfor"));
         let given = opfor_candidates(Some(Path::new(r"X:\given")));
         assert_eq!(given.first().unwrap(), Path::new(r"X:\given"));
-        // round BFO-DATA1: the legacy folder is never a discovered candidate (only OPFOR_ROOT names it)
+        // round BFO-DATA1: the retired legacy folder is never a discovered candidate (round REPO-05: no variable
+        // names it either)
         assert!(
-            std::env::var_os(OPFOR_ENV).is_some()
-                || given
-                    .iter()
-                    .all(|p| !p.to_string_lossy().to_lowercase().contains(OPFOR_DIR)),
+            given
+                .iter()
+                .all(|p| !p.to_string_lossy().to_lowercase().contains("project-opfor-bfbc2")),
             "{given:?}"
         );
     }

@@ -139,28 +139,12 @@ pub fn isfile(p: &str) -> bool {
     !p.is_empty() && Path::new(p).is_file()
 }
 
-/// `crashreader.find_exe()`: `paths.find_game_exe(start=<the harness folder>)`: `OPFOR_ROOT`'s
-/// `game\BFBC2Game.exe`, else that of a `project-opfor-bfbc2` folder in the harness folder or any folder above it.
+/// `crashreader.find_exe()`: the game executable that crashed, from the harness folder
+/// ([`bc2_gamefs::game::find_game_exe`]: battlefield-opfor's `engine\` - `BFO_ROOT`, else beside or above the harness
+/// folder - then the retail install). Round REPO-05: the retired `project-opfor-bfbc2` / `OPFOR_ROOT` fallback is gone.
 pub fn find_exe() -> Option<String> {
-    let mut cands: Vec<String> = Vec::new();
-    if let Ok(v) = std::env::var("OPFOR_ROOT")
-        && !v.is_empty()
-    {
-        cands.push(v);
-    }
-    let mut d = abspath(&dirname(&here()));
-    loop {
-        cands.push(join(&d, "project-opfor-bfbc2"));
-        let up = dirname(&d);
-        if up == d {
-            break;
-        }
-        d = up;
-    }
-    cands
-        .into_iter()
-        .map(|c| join(&join(&c, "game"), "BFBC2Game.exe"))
-        .find(|p| isfile(p))
+    let start = abspath(&dirname(&here()));
+    bc2_gamefs::game::find_game_exe(Path::new(&start), false).map(|p| p.to_string_lossy().into_owned())
 }
 
 static SYMBOL_LINE: LazyLock<Option<Regex>> =

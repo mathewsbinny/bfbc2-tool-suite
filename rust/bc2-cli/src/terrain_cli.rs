@@ -23,8 +23,8 @@
 //! other terrain resources, and the level bundle's `level/<T>_AmbientOcclusion.res` and `level/Dx9_Single.res`,
 //! `Dx10_...`, `Dx11_...` (the donor level's databases with its terrain's entries cloned under `<T>`); the water then
 //! lies at the donor's water level unless `--water-level` says otherwise (the donor's rule layers shade by height).
-//! The game data is `--root`'s (battlefield-opfor, a game install or a legacy folder), else `BFO_ROOT`'s or
-//! `OPFOR_ROOT`'s, else battlefield-opfor's above the tool; it is only read.
+//! The game data is `--root`'s (battlefield-opfor, a game install or a legacy folder), else `BFO_ROOT`'s,
+//! else battlefield-opfor's above the tool; it is only read.
 //!
 //! Nothing is written into a game folder. Exit codes: 0 written; 1 refused or failed; 2 usage.
 

@@ -2,7 +2,10 @@
 //! infantry path data (read-only) beside NavKit's sample runs and the level's height field. Counts only, no content
 //! printed.
 //!
-//!   cargo run --release -p bc2-navbuild --example kynapse_df -- [<level>...] [--opfor <folder>] [--cand <folder>]
+//!   cargo run --release -p bc2-navbuild --example kynapse_df -- [<level>...] [--root <folder>] [--cand <folder>]
+//!
+//! `--root` (old name `--opfor`): the root the levels were prepared from, else `BFO_ROOT` or battlefield-opfor beside
+//! the suite; the sample runs come from its work folder or the data root's `opfor-navsample` set.
 //!
 //! Default: every in-area side of DICE's areas (two straight-neighbour cells of one area, DICE's cells from the area
 //! boundaries, heights from `work\navsample\<lv>_full.bin` or `_navkit.bin` at pitch 0.8, `_navkit_p02.bin` at 0.2)
@@ -53,18 +56,15 @@ impl C {
     }
 }
 
-fn opfor_root(given: Option<&str>) -> PathBuf {
-    if let Some(g) = given {
-        return PathBuf::from(g);
-    }
-    if let Ok(v) = std::env::var("OPFOR_ROOT") {
-        return PathBuf::from(v);
-    }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("..")
-        .join("..")
-        .join("project-opfor-bfbc2")
+/// The root the levels were prepared from (round REPO-05; the retired `project-opfor-bfbc2` / `OPFOR_ROOT` default is
+/// gone): `--root` (or its old name `--opfor`), else `BFO_ROOT`, else battlefield-opfor beside or above the suite
+/// ([`bc2_gamefs::game::find_opfor`]); exits with the folders tried when there is none.
+fn find_root(given: Option<&str>) -> PathBuf {
+    let start = Path::new(env!("CARGO_MANIFEST_DIR"));
+    bc2_gamefs::game::find_opfor(given, true, bc2_gamefs::game::Beside::Above(&[start])).unwrap_or_else(|e| {
+        println!("{e}");
+        std::process::exit(2)
+    })
 }
 
 /// A sample run: per column its surfaces (y, normal, flags).
@@ -424,7 +424,10 @@ fn heightfield(root: &Path, lv: &str) -> Option<bc2_formats::terrain::Heightfiel
         }
     }
     let mut found = None;
-    walk(&root.join("work/levels").join(lv).join("terrain"), &mut found);
+    walk(
+        &bc2_gamefs::game::work_dir(root).join("levels").join(lv).join("terrain"),
+        &mut found,
+    );
     bc2_formats::terrain::parse(&fs::read(found?).ok()?).ok()
 }
 
@@ -437,7 +440,7 @@ fn main() {
     let mut k = 0;
     while k < args.len() {
         match args[k].as_str() {
-            "--opfor" => {
+            "--root" | "--opfor" => {
                 opfor = args.get(k + 1).cloned();
                 k += 1;
             }
@@ -453,7 +456,8 @@ fn main() {
         }
         k += 1;
     }
-    let root = opfor_root(opfor.as_deref());
+    let root = find_root(opfor.as_deref());
+    let game = bc2_gamefs::game::game_dir(&root);
     if levels.is_empty() {
         levels = [
             "sp_01",
@@ -478,8 +482,8 @@ fn main() {
     }
     let mut c = C::default();
     for lv in &levels {
-        let hpd_path = root
-            .join("game/Output/win32/ai/levels")
+        let hpd_path = game
+            .join("Output/win32/ai/levels")
             .join(lv)
             .join("infantry/pathdata.hpd");
         let Ok(data) = fs::read(&hpd_path) else {
@@ -487,7 +491,8 @@ fn main() {
             continue;
         };
         let f = hpd::parse(&data).expect("hpd");
-        let ns = root.join("work/navsample");
+        // the root's own samples, else the data root's opfor-navsample set
+        let ns = bc2_gamefs::game::samples_dir(&root, lv);
         let pick = |names: &[&str]| names.iter().map(|n| ns.join(n)).find(|p| p.is_file());
         let n08 = pick(&[&format!("{lv}_full.bin"), &format!("{lv}_navkit.bin")]).and_then(|p| Run::load(&p));
         let n02 = pick(&[&format!("{lv}_navkit_p02.bin")]).and_then(|p| Run::load(&p));

@@ -56,7 +56,7 @@ impl Tabs<'_> {
     /// Shows a subject in the preview (and the preview's panel).
     pub(super) fn preview_show(&mut self, subject: Subject, add: bool) {
         let Some(root) = self.view.root.clone() else {
-            self.view.preview.status = "No game copy (Project OPFOR BFBC2 not found)".into();
+            self.view.preview.status = "No game copy (battlefield-opfor not found)".into();
             return;
         };
         if add {

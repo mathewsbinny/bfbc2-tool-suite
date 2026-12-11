@@ -114,8 +114,8 @@ pub fn explain(e: &PyErr) -> (String, String) {
         || (low.contains("project opfor") && low.contains("not found"))
     {
         return (
-            "The tools could not find Project OPFOR BFBC2's game copy.".to_owned(),
-            "Put the suite folder next to the \"project-opfor-bfbc2\" folder, or set OPFOR_ROOT to it.".to_owned(),
+            "The tools could not find battlefield-opfor's game copy.".to_owned(),
+            "Put the suite folder next to the \"battlefield-opfor\" folder, or set BFO_ROOT to it.".to_owned(),
         );
     }
     if low.contains("not prepared") || low.contains("unknown level") {

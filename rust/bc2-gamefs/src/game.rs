@@ -67,16 +67,13 @@ pub fn find_game(path: &Path) -> Option<PathBuf> {
 
 /// `XM9`: battlefield-opfor's folder name beside the suite (replaces legacy `project-opfor-bfbc2`).
 pub const BFO_DIR: &str = "battlefield-opfor";
-/// `XM9`: The environment variable naming battlefield-opfor's folder (preferred over deprecated `OPFOR_ROOT`).
+/// `XM9`: The environment variable naming battlefield-opfor's folder (round REPO-05: the only one; the retired
+/// `OPFOR_ROOT` is gone).
 pub const BFO_ENV: &str = "BFO_ROOT";
-/// Deprecated legacy Project OPFOR BFBC2 folder name beside the suite (`XM9`–`XM11`).
-pub const OPFOR_DIR: &str = "project-opfor-bfbc2";
-/// Deprecated legacy environment variable naming Project OPFOR BFBC2's folder (`XM9`).
-pub const OPFOR_ENV: &str = "OPFOR_ROOT";
 
-/// Where battlefield-opfor is looked for after the folder given, `BFO_ROOT` and `OPFOR_ROOT` (round PR1b-2-rest: the
-/// one finder of the many copies the tools' ports had; round BFO-DATA1: battlefield-opfor only - the legacy
-/// `project-opfor-bfbc2` folder is never discovered, only named by `--opfor` or `OPFOR_ROOT`).
+/// Where battlefield-opfor is looked for after the folder given and `BFO_ROOT` (round PR1b-2-rest: the one finder of
+/// the many copies the tools' ports had; round BFO-DATA1: battlefield-opfor only; round REPO-05: Project OPFOR BFBC2
+/// is retired and archived, and no variable names it).
 #[derive(Debug, Clone, Copy)]
 pub enum Beside<'a> {
     /// `battlefield-opfor` beside this folder only (`shaderdb.find_opfor`: beside the suite).
@@ -93,18 +90,13 @@ pub fn walk_up(start: &Path, name: &str) -> Vec<PathBuf> {
     start.ancestors().map(|d| d.join(name)).collect()
 }
 
-/// The folders tried, in order: `given` (when not empty), `BFO_ROOT` and `OPFOR_ROOT` (when `env` and set), then
-/// `battlefield-opfor` as [`Beside`] says. Round BFO-DATA1: no `project-opfor-bfbc2` is ever a candidate unless it
-/// is given or named by `OPFOR_ROOT`.
+/// The folders tried, in order: `given` (when not empty), `BFO_ROOT` (when `env` and set), then `battlefield-opfor`
+/// as [`Beside`] says.
 #[must_use]
 pub fn opfor_candidates(given: Option<&str>, env: bool, beside: Beside<'_>) -> Vec<PathBuf> {
     let mut out: Vec<PathBuf> = given.filter(|g| !g.is_empty()).map(PathBuf::from).into_iter().collect();
-    if env {
-        for name in [BFO_ENV, OPFOR_ENV] {
-            if let Some(v) = std::env::var_os(name).filter(|v| !v.is_empty()) {
-                out.push(PathBuf::from(v));
-            }
-        }
+    if env && let Some(v) = std::env::var_os(BFO_ENV).filter(|v| !v.is_empty()) {
+        out.push(PathBuf::from(v));
     }
     match beside {
         Beside::Only(dir) => {
@@ -146,12 +138,11 @@ pub fn is_root(dir: &Path) -> bool {
     is_bfo_layout(dir) || dir.join("game").is_dir() || Game::of_copy(dir).is_some()
 }
 
-/// `XM9` / BFO-DATA1: Resolve the root the tools read: `given`, `BFO_ROOT`, a set `OPFOR_ROOT` (the explicit legacy
-/// override), then `battlefield-opfor` beside / above `beside`. The legacy `project-opfor-bfbc2` folder is never
-/// discovered (round BFO-DATA1: before it, a missing `battlefield-opfor` fell back to it).
+/// `XM9` / BFO-DATA1: Resolve the root the tools read: `given`, `BFO_ROOT`, then `battlefield-opfor` beside / above
+/// `beside` (round REPO-05: the retired `OPFOR_ROOT` override is gone).
 ///
-/// An explicit choice always wins over discovery: `given`, then `BFO_ROOT`, then a set `OPFOR_ROOT` that holds a
-/// game copy (`game\`) or the Option B layout, and only then the folders found beside / above `beside`.
+/// An explicit choice always wins over discovery: `given`, then `BFO_ROOT`, and only then the folders found beside /
+/// above `beside`.
 ///
 /// # Errors
 /// Returns [`OpforNotFound`] if no valid root is found.
@@ -165,12 +156,6 @@ pub fn find_opfor(given: Option<&str>, env: bool, beside: Beside<'_>) -> Result<
     if env && let Some(v) = std::env::var_os(BFO_ENV).filter(|v| !v.is_empty()) {
         let p = PathBuf::from(v);
         if is_bfo_layout(&p) {
-            return Ok(std::path::absolute(&p).unwrap_or(p));
-        }
-    }
-    if env && let Some(v) = std::env::var_os(OPFOR_ENV).filter(|v| !v.is_empty()) {
-        let p = PathBuf::from(v);
-        if p.join("game").is_dir() || is_bfo_layout(&p) {
             return Ok(std::path::absolute(&p).unwrap_or(p));
         }
     }
@@ -248,8 +233,8 @@ pub fn prepared_source_name(root: &Path) -> String {
 /// `navkit\<lv>` and NavKit's other outputs, `editor\levels\<lv>`). The editor's picture caches and the map export's
 /// stages stay in `<root>\work`. Where it is:
 ///
-/// - a legacy layout (`game\` beside `work\`: Project OPFOR through `OPFOR_ROOT` / `--opfor`, and the NavKit roots
-///   battlefield-opfor builds): `<root>\work`, as before;
+/// - a legacy layout (`game\` beside `work\`, given as `--root`: the NavKit roots battlefield-opfor builds):
+///   `<root>\work`, as before;
 /// - the registered battlefield-opfor install, and any game install (the retail game is never written):
 ///   `<data root>\work\prepared-levels\<source>` ([`PREPARED_SET`], [`prepared_source_name`]);
 /// - any other battlefield-opfor layout (a test's tree): `<root>\work`.
@@ -422,7 +407,7 @@ pub fn level_bundle_dir(root: &Path, lv: &str) -> Option<PathBuf> {
 // ------------------------------------------------------------------------------------------- the game tier's data
 
 /// Round BFO-DATA7: the root a game-tier test reads, as the tools find it ([`find_opfor`] with no folder given):
-/// `BFO_ROOT`, a set `OPFOR_ROOT` (the explicit legacy override), then `battlefield-opfor` in `start` (a test's
+/// `BFO_ROOT`, then `battlefield-opfor` in `start` (a test's
 /// `CARGO_MANIFEST_DIR`) or any folder above it - so a round's worktree under `_rounds\` finds the projects folder's
 /// battlefield-opfor. None: no root (the test skips with a note).
 #[must_use]
@@ -660,6 +645,32 @@ pub fn retail_install() -> Option<PathBuf> {
     Game::of_copy(&p).is_some().then_some(p)
 }
 
+/// The executables a BFBC2 game folder runs: DICE's `BFBC2Game.exe`, then battlefield-opfor's `OPFOREngine.exe`
+/// (its `engine\`).
+pub const ENGINE_EXES: [&str; 2] = ["BFBC2Game.exe", "OPFOREngine.exe"];
+
+/// Round REPO-05: the game executable a tool reads addresses or classes from when none is given (it replaces the
+/// retired Project OPFOR BFBC2's `game\BFBC2Game.exe`): one of [`ENGINE_EXES`] in [`game_dir`] of the root
+/// [`find_opfor`] finds from `start` (`BFO_ROOT`, then battlefield-opfor in `start` or above it), or in the retail
+/// install ([`retail_install`]); `retail_first` tries DICE's unmodified install first (an image to import as
+/// shipped). None: neither holds one.
+#[must_use]
+pub fn find_game_exe(start: &Path, retail_first: bool) -> Option<PathBuf> {
+    let bfo = || {
+        find_opfor(None, true, Beside::Above(&[start]))
+            .ok()
+            .map(|r| game_dir(&r))
+    };
+    let dirs: Vec<PathBuf> = if retail_first {
+        retail_install().into_iter().chain(bfo()).collect()
+    } else {
+        bfo().into_iter().chain(retail_install()).collect()
+    };
+    dirs.iter()
+        .flat_map(|d| ENGINE_EXES.iter().map(move |n| d.join(n)))
+        .find(|p| p.is_file())
+}
+
 /// Resolves a `package.mft` bundle reference (`game:<rest>` or `package:<rest>`) against
 /// `opfor`, checking `modules\<era>\<rest>` first on Option B battlefield-opfor before
 /// falling back to `<game_dir>\Package\<rest>`.
@@ -769,14 +780,15 @@ mod tests {
     }
 
     /// Round BFO-DATA1: a legacy `project-opfor-bfbc2` beside the suite (with its `game\` and `work\`) is never
-    /// discovered - not beside, not above, and not when no battlefield-opfor is there either. Only `--opfor` /
-    /// `OPFOR_ROOT` name it.
+    /// discovered - not beside, not above, and not when no battlefield-opfor is there either. Only `--root` names a
+    /// legacy `game\` layout (round REPO-05: the `OPFOR_ROOT` override is gone).
     #[test]
     fn the_legacy_opfor_folder_is_never_discovered() {
         let root = std::env::temp_dir().join(format!("bc2-gamefs-noopfor-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let suite = root.join("bfbc2-tool-suite");
-        let legacy = root.join(OPFOR_DIR);
+        let legacy_dir = "project-opfor-bfbc2";
+        let legacy = root.join(legacy_dir);
         std::fs::create_dir_all(legacy.join("game")).unwrap();
         std::fs::create_dir_all(legacy.join("work").join("levels")).unwrap();
         std::fs::create_dir_all(suite.join("rust")).unwrap();
@@ -788,7 +800,7 @@ mod tests {
             assert!(
                 looked
                     .iter()
-                    .all(|p| !p.to_string_lossy().to_lowercase().contains(OPFOR_DIR)),
+                    .all(|p| !p.to_string_lossy().to_lowercase().contains(legacy_dir)),
                 "{looked:?}"
             );
         }
@@ -797,7 +809,7 @@ mod tests {
         std::fs::create_dir_all(bfo.join("engine")).unwrap();
         std::fs::create_dir_all(bfo.join("modules")).unwrap();
         assert_eq!(find_opfor(None, false, Beside::Only(&suite)).unwrap(), bfo);
-        // named explicitly, the legacy folder is still accepted (the legacy override)
+        // given explicitly (--root), a legacy game\ layout is still read
         let named = find_opfor(Some(&legacy.to_string_lossy()), false, Beside::Only(&suite)).unwrap();
         assert_eq!(named, legacy);
         assert_eq!(work_dir(&legacy), legacy.join("work"));

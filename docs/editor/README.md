@@ -47,7 +47,7 @@ suite README's "Where Rust builds") and copies them to the suite's `bin\`. Then:
 | `--project <file>` | opens a map project on its base level |
 | `--dbx <file.dbx>` | opens the DBX inspector on a binary `.dbx` file (round GR4, DbxEditGUI's successor; the hub's More tools > **DBX inspector**) |
 | `--mode bfbc1\|bfbc2\|vietnam\|ww2` | the start screen opens on that set's multiplayer maps |
-| `--root <folder>` | battlefield-opfor's folder, or a Bad Company 2 install (else `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite; `--opfor` and `--bfo`, the old names, mean the same). The old `project-opfor-bfbc2` folder is read only when named here or by `OPFOR_ROOT`. |
+| `--root <folder>` | battlefield-opfor's folder, or a Bad Company 2 install (else `BFO_ROOT`, or a `battlefield-opfor` folder beside or above the suite; `--opfor` and `--bfo`, the old names, mean the same). The old `project-opfor-bfbc2` folder is retired (2026-12-11). |
 | `--theme dark\|light` | the theme for this run |
 | `--version` | prints the version |
 | `--source-hash` | prints the Rust sources' fingerprint it was built from |

@@ -6,7 +6,7 @@
 //!
 //! **The projects folder** ([`projects_root`]): the first folder at or above the start (the binary's folder, then the
 //! working folder) that holds `_data`; else the first that holds a checkout (a `.git`) of one of the projects (`bfbc2-tool-suite`,
-//! `project-opfor-bfbc2`, `battlefield-opfor`, `xenolith`) and is neither `_rounds` nor a round's folder inside it -
+//! `battlefield-opfor`, `xenolith`) and is neither `_rounds` nor a round's folder inside it -
 //! so a round's worktree (`_rounds\<round>\bfbc2-tool-suite`) resolves to the same projects folder as the main
 //! checkout.
 //!
@@ -32,13 +32,8 @@ pub const SETTINGS_ENV: &str = "BFBC2_SETTINGS";
 pub const DATA_DIR: &str = "_data";
 /// The round worktrees' folder inside the projects folder.
 pub const ROUNDS_DIR: &str = "_rounds";
-/// The project folders that mark the projects folder.
-pub const PROJECTS: [&str; 4] = [
-    "bfbc2-tool-suite",
-    "project-opfor-bfbc2",
-    "battlefield-opfor",
-    "xenolith",
-];
+/// The project folders that mark the projects folder (round REPO-05: the retired `project-opfor-bfbc2` is gone).
+pub const PROJECTS: [&str; 3] = ["bfbc2-tool-suite", "battlefield-opfor", "xenolith"];
 /// The built-in registry (`rust/bc2-gamefs/data/data_registry.json`).
 pub const BUILTIN: &str = include_str!("../../data/data_registry.json");
 

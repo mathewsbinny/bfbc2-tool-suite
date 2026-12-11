@@ -117,8 +117,9 @@ jobs:
         run: '& $env:BC2TOOLS_EXE tasks --check'
 
       - name: The specification's rule index and citations (bc2tools spec --check)
-        # round TOOLS-RS1, a gate since SPEC-CITES1; private:, bfo:, opfor: and xenolith: citations are skipped here
-        # (those checkouts are not on CI)
+        # round TOOLS-RS1, a gate since SPEC-CITES1; private:, bfo: and xenolith: citations are skipped here (those
+        # checkouts are not on CI); the opfor@ citations need the archived OPFOR mirror, which is not on CI either:
+        # spec --check prints a ::warning annotation with their count (round REPO-05)
         run: '& $env:BC2TOOLS_EXE spec --check'
 
   mit-only:

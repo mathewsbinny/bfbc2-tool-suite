@@ -12,7 +12,7 @@ bc2tools causeway measure <plan.json> [--root <folder>] [--bakes <folder>] [--ou
                            [--baseline <results.json>] [--tactical-out <file>] [--tactical-baseline <file>] [--about <text>]
 ```
 
-`--root` (old name `--opfor`) is the root the level was prepared from (default `BFO_ROOT`, `OPFOR_ROOT`, else `battlefield-opfor` beside
+`--root` (old name `--opfor`) is the root the level was prepared from (default `BFO_ROOT`, else `battlefield-opfor` beside
 the current folder); the level must be prepared (`bfbc2 prepare_level <lv>`: battlefield-opfor's levels go to
 `<data root>\work\prepared-levels\bfo\levels\<lv>`, a legacy root's to its `work\levels\<lv>`; round BFO-DATA1). Nothing
 is written to it. `--extent core` (the default) is round CW0's

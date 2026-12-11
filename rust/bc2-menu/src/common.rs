@@ -130,13 +130,13 @@ pub const MOVIE_SETS: [(&str, &str); 7] = [
     ("nam_hud", "levels/nam_common/ingame-00.fbrb"),
 ];
 
-/// `find_opfor(given)`: given, `OPFOR_ROOT`, then `project-opfor-bfbc2` beside the suite or a folder above it; the
-/// first with a `game` folder, absolute.
+/// `find_opfor(given)`: given, `BFO_ROOT`, then `battlefield-opfor` beside the suite or a folder above it
+/// ([`bc2_gamefs::game::find_opfor`]), absolute.
 pub fn find_opfor(given: Option<&str>) -> MenuResult<String> {
     let suite = bc2_pyrt::py::suite_root();
     bc2_gamefs::game::find_opfor(given, true, bc2_gamefs::game::Beside::Above(&[suite.as_path()]))
         .map(|p| p.to_string_lossy().into_owned())
-        .map_err(|_| menu_err("Project OPFOR BFBC2 not found - pass --opfor <folder> or set OPFOR_ROOT"))
+        .map_err(|_| menu_err("battlefield-opfor not found - pass --opfor <folder> or set BFO_ROOT"))
 }
 
 /// `out_dir(root)`: `<OPFOR>\work\tools_out`, made.

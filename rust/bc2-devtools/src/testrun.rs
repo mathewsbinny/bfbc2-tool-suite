@@ -362,9 +362,10 @@ fn run_one(e: &Entry, suite: &Path, game: Option<&Path>) -> Ran {
         Action::Cargo(args) => {
             let mut c = Command::new("cargo");
             c.args(args).current_dir(suite.join("rust"));
-            if let Some(g) = game {
-                let bfo = g.join("engine").is_dir() && g.join("modules").is_dir();
-                c.env(if bfo { "BFO_ROOT" } else { "OPFOR_ROOT" }, g);
+            // round REPO-05: battlefield-opfor only (the retired OPFOR_ROOT is gone; another root, a game install, is
+            // found by the tests themselves)
+            if let Some(g) = game.filter(|g| g.join("engine").is_dir() && g.join("modules").is_dir()) {
+                c.env("BFO_ROOT", g);
             }
             match c.output() {
                 Ok(o) => (

@@ -522,7 +522,7 @@ Options: --box minX,minZ,maxX,maxZ and --y bottom,top (prepare / sample: overrid
          --pitch 0.8 / 0.2 (sample: that pass only; 0.2 = a detailed-zone run over the level's detailed sectors;
          writes <level>_navkit_p02.bin / _hi_p02.bin, the level's settings and its 0.8 m samples untouched),
          --root <folder> (battlefield-opfor, a game install, or a legacy folder with game\\ and work\\; default:
-                BFO_ROOT, OPFOR_ROOT, else battlefield-opfor beside or above the suite),
+                BFO_ROOT, else battlefield-opfor beside or above the suite),
          --no-detail (build / apply / all: no D lines or F cells - the build setting detail_features off).
 
 NavKit works on the root's game data (battlefield-opfor's engine\\ and modules\\, a game install, or a legacy game\\)

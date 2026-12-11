@@ -24,11 +24,11 @@ tools", RT1 "Part 2: the inventory", RT2: all four now in `rust/BENCHMARKS_ARCHI
 
 1. **Proven equal:** the replacement gives the same answers on recorded data (the tool's own answers recorded before
    it goes, kept as the tests' reference), and the proof is in the round's `rust/BENCHMARKS.md` section.
-2. **Nothing points at it:** grep the suite, Project OPFOR BFBC2, the hub, the tests and the docs for its file names,
+2. **Nothing points at it:** grep the suite, battlefield-opfor, the hub, the tests and the docs for its file names,
    folder and command; each mention is repointed, or kept only as dated history (a past CHANGELOG version, a dated
    audit or BENCHMARKS section) with no live link.
 3. **The hub:** its launcher entries removed or redirected to the replacement.
-4. **OPFOR:** updated (and its tests run) if it called the tool; committed there in the same round.
+4. **battlefield-opfor:** updated (and its tests run) if it called the tool (Project OPFOR BFBC2 is retired).
 5. **Delete:** the folder or files (check for reparse points first and remove them with `cmd /c rmdir`), and any
    leftover `__pycache__` in the main checkout.
 6. **Record:** a row below (the last commit with it: the parent of the commit that deletes it; check it with
@@ -40,6 +40,7 @@ Newest first.
 
 | Tool | Retired | Replaced by, and where its features went | Last commit with it | Round |
 |---|---|---|---|---|
+| **Project OPFOR BFBC2** (the sibling repository `project-opfor-bfbc2` the suite read: `OPFOR_ROOT`, its `game` copy and `work` folder, the spec's `opfor@` citations from its checkout) | 2026-12-11 | battlefield-opfor (host, Setup, the game copy in `engine`), the suite's OR rounds and xenolith (its pipelines). Its history is archived, never pushed: a bundle and a bare mirror in `<data root>/archive/projects/opfor-legacy` (round OPFOR-RETIRE1); `bc2tools spec` reads the pinned `opfor@5d0feba` citations from that mirror; the tools default to battlefield-opfor or the retail install; the BF1943 Python's outputs are the data set `bf1943-python-reference` | OPFOR's own main, `5d0feba` (all 6 refs in the mirror) | OPFOR-RETIRE1, REPO-05 |
 | `bfbc2-auto-navkit\tools\hpdview.py` and `bfbc2.exe hpdview` (matplotlib drawing of one sector of a `pathdata.hpd`) | 2026-11-28 | Nothing called it: the map editor's navmesh view (`bfbc2-editor.exe <level> --navmesh`) draws the same outlines, portals and graph; NavKit's research notes cite it as dated history only | `7bc21794` | PX1 (PR1c) |
 | `bfbc2-bf1943-import\dbxparity.py` (command line, `compare`, `predict`) | 2026-11-22 | `bfbc2.exe dbxparity` (`rust\bc2-cli\src\bf1943\dbxparity.rs`: the comparison, `--predict` on the Rust `dbxport` with the catalogue built in process; every report and JSON byte for byte on the user's files, `bfbc2-bf1943-import\tests\test_parity_reports.py`; its 36 recorded O3 lines all answered in Rust). The library is `dbxparitylib.py` (`instances`, the fair pools: Project OPFOR's WW2 QA, `test_dbxport_fair.py`, `rust\bench_bf1943.py`) | `0434c22` | PR1b-1d |
 | `bfbc2-bf1943-import\portparity.py` | 2026-11-22 | `bfbc2.exe portparity` (`rust\bc2-cli\src\bf1943\portparity.rs` on `bc2_convert::meshport::Porter`: the 148 shared models, every report line and JSON row byte for byte; the 147 ports identical to `meshport.Porter`'s) | `0434c22` | PR1b-1d |

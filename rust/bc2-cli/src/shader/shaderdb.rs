@@ -58,7 +58,7 @@ section 8) are recognised by their first bytes and read by info, list, textures 
 of one kind only (an Xbox file is never merged with a PC one).
 
 Options: --dx 9|10|11 (default: from the file name, Dx9_* / Dx10_* / Dx11_*; for bundles 9, or the base's kind for
-donors), --opfor <Project OPFOR BFBC2 folder> (default: OPFOR_ROOT, or project-opfor-bfbc2 next to the suite).
+donors), --opfor <root> (battlefield-opfor or a game install; default: BFO_ROOT, or battlefield-opfor next to the suite).
 
 The tool writes only the file you name and never writes into the game folder. A merged database is a new file:
 put it into a copy of the level bundle yourself (FbrbTool unpack / pack).""""#;
@@ -294,8 +294,8 @@ fn not_found(text: &str, path: &str) -> Fail {
 
 // ------------------------------------------------------------------------------------------- loading
 
-/// `shaderdb.find_opfor(given)`: given, `OPFOR_ROOT`, then the `project-opfor-bfbc2` folder beside the suite; the
-/// first with a `game` folder, made absolute.
+/// `shaderdb.find_opfor(given)`: given, `BFO_ROOT`, then the `battlefield-opfor` folder beside the suite
+/// ([`bc2_gamefs::game::find_opfor`]), made absolute.
 pub fn find_opfor(given: Option<&str>) -> PyResult<String> {
     let suite = suite_root();
     bc2_gamefs::game::find_opfor(given, true, bc2_gamefs::game::Beside::Only(&suite))
@@ -304,8 +304,8 @@ pub fn find_opfor(given: Option<&str>) -> PyResult<String> {
 }
 
 /// `find_opfor`'s refusal.
-const NO_OPFOR: &str = "Project OPFOR BFBC2 not found (no game copy): put the suite next to the project-opfor-bfbc2 \
-                        folder, set OPFOR_ROOT, or give --opfor";
+const NO_OPFOR: &str = "battlefield-opfor not found (no game copy): put the suite next to the battlefield-opfor \
+                        folder, set BFO_ROOT, or give --opfor";
 
 /// `level_bundles(root)`: {level folder (lower case): its `level-00.fbrb`}, Package over Dist, sorted by name.
 pub fn level_bundles(root: &str) -> PyResult<BTreeMap<String, String>> {
