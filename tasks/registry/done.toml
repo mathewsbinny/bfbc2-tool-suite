@@ -1306,7 +1306,6 @@ repos = ["bfo"]
 category = "host"
 tags = ["eras", "release"]
 done = "2026-11-27"
-kb = ["docs/research/rounds/mv0-summary.md"]
 body = "Network guard by resolved address (ordinals included), per-era user data, CREDITS / LICENSE, the start-queue hook and [dev] trigger, guards, CA0 leftovers, small items."
 source = "bfo merge 4036e32; TR0 group bfo-fix1-3"
 
@@ -1681,7 +1680,6 @@ repos = ["bfo"]
 category = "shaders"
 tags = ["re", "repos"]
 done = "2026-11-27"
-kb = ["docs/research/rounds/ca0-summary.md"]
 body = "Ranked the shader gaps; led to SC1."
 source = "KB research 2026-11-27-ca0; TR0 group RESEARCH-27"
 
@@ -2861,7 +2859,7 @@ tags = ["pacific", "editor", "formats"]
 raised = "2026-11-15"
 done = "2026-12-01"
 depends = ["sc1"]
-kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
+kb = ["docs/dev/reference/bf1943-as-shipped.md"]
 score = { d = 5, t = 5, h = 90.0 }
 body = "Planned 24-35 days; SC1's SM3 emission mode may change the estimate. BF1943 port gap G22 (from BFBC-G). Kept; re-estimated after SC1 (its SM3 emission mode)"
 source = "TR0; ROADMAP On hold; memory dx9-shader-port-queued; bfo docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md"
@@ -4350,7 +4348,6 @@ repos = ["bfo"]
 category = "menus"
 tags = ["re"]
 done = "2026-11-27"
-kb = ["docs/research/rounds/mc0-summary.md"]
 body = "Static research; MC0's option 3 is UI3's back end; live runs L-MC1 to L-MC3 open."
 source = "KB research 2026-11-27-mc0; TR0 group RESEARCH-27"
 
@@ -4467,7 +4464,6 @@ lane = "done"
 repos = ["bfo"]
 category = "repos"
 done = "2026-11-27"
-kb = ["docs/research/rounds/mv0-summary.md"]
 body = "15 ranked moves; ranks 2, 3 and the ruling breaches wait for the user."
 source = "KB research 2026-11-27-mv0; TR0 group RESEARCH-27"
 
@@ -5590,7 +5586,7 @@ done = "2026-11-28"
 owner = "or13 (suite, OPFOR)"
 aliases = ["ONS4-S7"]
 version = "0.38.0"
-kb = ["docs/eras/onslaught.md"]
+kb = ["docs/dev/explanation/eras/onslaught.md"]
 score = { d = 2, t = 1, h = 0.5 }
 body = "Branch or13 5 ahead and 0 behind suite main, worktree clean; Done row and version 0.38.0 written; ONS_MP_004's stage 7 merge fixed (the base's unowned programs left out). ONS4-S7 row merged into this card."
 scope = """
@@ -6100,7 +6096,7 @@ category = "persistence"
 tags = ["pacific"]
 raised = "2026-11-15"
 done = "2026-12-02"
-kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
+kb = ["docs/dev/reference/bf1943-as-shipped.md"]
 body = "Completed in opfor-host/src/console_lists.rs (builds on EP4 user/bf1943/stats.txt): evaluate_bf1943_career computes 50 ranks, all 12 BF1943 Xbox 360 achievements as local trophies, and Bronze/Silver/Gold/Platinum weapon service stars, synced live into awardGrid / awardGridQuery / rankData."
 source = "TR0; memory pacific-awards-decisions; MV0 rulings check; OPFOR git 4a0b259; PACIFIC_GAP_ANALYSIS G15"
 
@@ -7174,7 +7170,6 @@ raised = "2026-11-27"
 started = "2026-11-27"
 done = "2026-11-29"
 owner = "bfo-shaders (bfo), sc1 (xenolith)"
-kb = ["docs/research/rounds/ca0-summary.md"]
 score = { d = 4, t = 4, h = 16.0 }
 body = "xenolith branch sc1: 2 commits (hlsl.rs synced with bc2-shader, an SM3 / Dx9 emission mode) plus an uncommitted frostbite-shaders crate; bfo-shaders worktree 3 files. Targets: Gunrack shaders, mp_beachhead_day1's PC path, BF1943 hand-held weapons and Dx9 soldiers, Wake water, minimap, rifle grenades, provenance of installed translations (Q8). SC1a done (Gunrack 161 / 161, BFBC1 per-level counts on main); SC1b-1 and SC1b-2 running, SC1b-3 and SC1b-4 queued; CT1 hands on the SCR rounds."
 scope = "The WW2 hand-held weapons and soldiers (K26, with WW2-TRANSLATE merged in): translated fully with BF1943's own shaders on Dx9, Dx10 and Dx11, for completeness, as switchable output; the working donor weapons with their own shaders stay the in-game default (they aim down sights in first person). What SC1 does not finish becomes SC1-rest."
@@ -8762,7 +8757,6 @@ tags = ["pacific", "bots"]
 raised = "2026-11-28"
 done = "2026-12-01"
 parent = "ww2-nav"
-kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 2.0
 body = "Standing ruling: the stock-MP AI layer gets a WW2 mode (WW2_US / WW2_JP kits) that refuses modern kits on WW2 levels."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
@@ -8781,7 +8775,6 @@ tags = ["pacific", "bots", "navigation"]
 raised = "2026-11-28"
 done = "2026-12-01"
 parent = "ww2-nav"
-kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 4.0
 body = "Port of airnav1943: 16 m floor (terrain + object tops + 25 m), cruise 60 m above climbing <= 7 deg, 64 m nodes, collision-checked take-off lanes (carrier decks, airfields), climb-out / approach links, parachute drops over bases, flags and non-carrier islands, repair-pad landing targets; side file."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
@@ -8838,7 +8831,6 @@ started = "2026-11-28"
 done = "2026-11-28"
 parent = "ww2-nav"
 version = "0.39.0"
-kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 3.0
 body = "Design + feasibility (_rounds/ww2-bot0/design.json): the runtime loads one database per PathfindingTypes entry, DICE ships infantry + vehicle worlds only, NTNone boats and no fixed-wing AI, so boats and planes get side-file worlds and direct analog input while ground vehicles use DICE's driver on a NavKit vehicle world; based on the user's BF1943 vehicle worlds and rsnav followers (ported to Rust); 14 rounds, about 47.5 agent-h, registered on hold under WW2-NAV / VEH-AI."
 source = "the user, 2026-11-28 (WW2 bots request)"
@@ -8904,7 +8896,6 @@ tags = ["pacific", "bots", "navkit"]
 raised = "2026-11-28"
 done = "2026-12-01"
 parent = "veh-ai"
-kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 needs_slot = true
 est_h = 3.0
 body = "NavKit navvehicle (Rust NK5) builds a VehicleData .hpd for Wake / Iwo / Guadalcanal with classes from the BF1943 blueprints (vehicleclasses1943: jeep r 1.5, tank r 1.8, slope, ford), plus Precomputed/Vehicle/SectorOffsets, so DICE's NTGround Car/Tank driver follows it (BOT-VEH-5); parity against groundnav1943's graphs."
@@ -9056,7 +9047,6 @@ raised = "2026-11-28"
 done = "2026-12-01"
 parent = "ww2-nav"
 depends = ["nav-mp1", "nav-joingap"]
-kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 needs_slot = true
 est_h = 3.0
 body = "Wake / Iwo Jima / Guadalcanal / Coral Sea soldier .hpd rebuilt after NAV-JOINGAP (NAV-MP1: Wake 62.5 %, Iwo 59.4 %, all failures carrier islands; Coral Sea 0 %); deck and AA-platform islands listed; Infantry (and Vehicle after WW2-GND1) PathfindingTypes + Precomputed SectorOffsets in the WW2 install; BOTM-AIR applied. Package-only levels and ww2_common collision as inputs."
@@ -9259,7 +9249,6 @@ raised = "2026-11-28"
 done = "2026-12-01"
 parent = "ww2-nav"
 depends = ["nav-feat"]
-kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
 est_h = 5.0
 body = "Port of the user's seanav1943 (2 m sea grid, depth = water - terrain, draft 0.9, bow ramp 5.5 m, landing zones every 25 m onto the main soldier island) merged with the suite's navwater_mesh (PBL/PWC profiles, shore links, spawns) into bc2-navbuild; BFBC2 changes: water from bc2_formats::water, soldier graph = decoded .hpd, LCVP launch = cradle drop (boatrelease) not a deck lane, output in the side file (bfbc2-traversal v3 worlds/transfers or opfor-domains 2). Checks: structure, alights on islands >= 25 nodes, every carrier reaches every flag by craft (BF1943: Wake 10/10, Iwo 20/20)."
 source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
@@ -9483,7 +9472,6 @@ repos = ["bfo"]
 category = "menus"
 tags = ["re"]
 done = "2026-11-27"
-kb = ["docs/research/rounds/xb3d0-summary.md"]
 body = "Static research; led to GRK, MMAP, LS and LV."
 source = "KB research 2026-11-27-xb3d0; TR0 group RESEARCH-27"
 
@@ -9498,7 +9486,7 @@ tags = ["menus", "host", "formats"]
 raised = "2026-11-30"
 done = "2026-11-30"
 depends = ["xbm5", "xbm6", "loc1"]
-kb = ["docs/engine/menus-apt.md"]
+kb = ["docs/dev/explanation/engine/menus-and-apt.md"]
 body = "Fixed all three console font rendering bugs (per-era Package/async/startup-00.fbrb font map routing, BorderSize=3 on console UIFontData *_meta.dbx partitions, and AptTextRenderer::buildText 0x00FA3410 BF1943 font:<name> style-string override), visually verified via RenderDoc on both BFBC1 and BF1943, and wired XBM5/LOC1/XBM9/font fixes into fresh-install pipelines (bfbc1-ui-parity, bfbc1-mainmenu, port-bf1943)."
 source = "battlefield-opfor commits cad81a8, b143807 (2026-11-30)"
 
@@ -9541,7 +9529,6 @@ repos = ["bfo"]
 category = "menus"
 tags = ["bfbc1", "pacific", "input"]
 done = "2026-11-27"
-kb = ["docs/research/rounds/xbm0-summary.md"]
 body = "Static research; led to XBM1-XBM7, INP0-INP6, HUB0-HUB5."
 source = "KB research 2026-11-27-xbm0; TR0 group RESEARCH-27"
 
