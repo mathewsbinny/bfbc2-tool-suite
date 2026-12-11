@@ -454,19 +454,19 @@
     },
     {
      "kind": "code",
-     "ref": "bfo:crates/opfor-host/src/ai_runtime.rs:20-25"
+     "ref": "bfo:crates/opfor-bots/src/ai_runtime.rs:20-25"
     },
     {
      "kind": "code",
-     "ref": "bfo:crates/opfor-host/src/ai_runtime.rs:207-222"
+     "ref": "bfo:crates/opfor-bots/src/ai_runtime.rs:229-282"
     },
     {
      "kind": "code",
-     "ref": "bfo:crates/opfor-host/src/ai_runtime.rs:27-33"
+     "ref": "bfo:crates/opfor-bots/src/ai_runtime.rs:27-33"
     },
     {
      "kind": "code",
-     "ref": "bfo:crates/opfor-host/src/ai_runtime.rs:262-297"
+     "ref": "bfo:crates/opfor-bots/src/ai_runtime.rs:284-320"
     },
     {
      "kind": "code",
