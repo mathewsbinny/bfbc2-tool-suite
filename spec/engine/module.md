@@ -298,8 +298,8 @@ offsets at 0xF20B48 / 0xF20BB0), the pathfinder counters, `[dev] navgen` (the Ky
 `[debug] capture_probe` (hardware breakpoints, no fixed address). None of these is on in a play install.
 
 [code: opfor@5d0feba23202:src/dll/probes.cpp:71-218]
-[code: bfo:crates/opfor-host/src/ai_runtime.rs:20-25] [code: bfo:crates/opfor-host/src/ai_runtime.rs:207-222]
-[code: bfo:crates/opfor-host/src/ai_runtime.rs:27-33] [code: bfo:crates/opfor-host/src/ai_runtime.rs:262-297]
+[code: bfo:crates/opfor-bots/src/ai_runtime.rs:20-25] [code: bfo:crates/opfor-bots/src/ai_runtime.rs:229-282]
+[code: bfo:crates/opfor-bots/src/ai_runtime.rs:27-33] [code: bfo:crates/opfor-bots/src/ai_runtime.rs:284-320]
 [code: opfor@5d0feba23202:src/dll/navgen.cpp:396-421]
 [code: opfor@5d0feba23202:src/dll/navsample.cpp:349-398]
 [code: bfo:crates/opfor-host/src/probes.rs:14-22] [code: bfo:crates/opfor-host/src/probes.rs:188-261]

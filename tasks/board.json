@@ -112,7 +112,7 @@
 "name": "Dropped or merged"
 }
 ],
-"registry": "tasks/registry.toml",
+"registry": "tasks/registry/",
 "tasks": [
 {
 "category": "editor",
@@ -3715,6 +3715,27 @@
 "version": ""
 },
 {
+"category": "pacific",
+"code": "BF43-WAKE",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bf43-wake",
+"lane": "next",
+"note": "Live train 4 (2026-12-07, live-queue/done/BF43-WAKE-T4.json; rounds BF43-TR2 / BF43-FIX-15): T1 passes 3 of 3 (bots per team 15 / 16 on either side, spawn team right, no too-late lines) and the human_shot metric is proven (it counts magazine drops and reloads; K98 slot 0 holds 5), but T5's slot-0 count was not met because the harness's key 1 put slot 1 (the sidearm) in hand; the re-run without the key was refused 3 times for free RAM. Ready to merge for T1 and the metric. Left: re-run T5 with no key in the next train; resolve the opfor-bots conflict with bot-modes / bot-15 (ai_runtime.rs, bot_squads.rs, opfor_nemesis.rs bot deal; train 4's scratch resolution 61003b8: forced teams use team_for_bot_beside_human, auto teams count the [dev] human_team request as the human's team).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"bf1943",
+"bots",
+"live"
+],
+"title": "Fix round for live train 4's BF1943 Wake leftovers: the T5 K98 counter re-run without the harness key, and bf43-wake's opfor-bots conflict with bot-modes and bot-15",
+"version": ""
+},
+{
 "category": "bfbc1",
 "code": "BFBC-A1",
 "contention": false,
@@ -3981,7 +4002,7 @@
 "repos"
 ],
 "title": "Move the data that only OPFOR has into the data root (navsample, Onslaught builds, Napisal backup, the WW2 oracle)",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "docs",
@@ -4087,7 +4108,7 @@
 "repos"
 ],
 "title": "Point the OPFOR-only game-tier tests at battlefield-opfor or a retail install so they run again",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "bfbc1",
@@ -4513,7 +4534,7 @@
 "depends": [],
 "id": "bot-15",
 "lane": "next",
-"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01). BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): BF43-RE-01 closed: Zero / Corsair pilots use BFBC2's air input (throttle 0, yaw 4, pitch 5, roll 6, fire 8, gear 36); air exit allowed; parachute = EIA 28 while falling (0x6A57F0); the LCVP release is already server-side, bots need a host trigger from their throttle and the one-slot request becomes a queue; nemesis applies bail-out itself. BF43-FIX-6789 2026-12-05: Zero / Corsair bombs now use EiaFireCountermeasure; bots must press action 11 to bomb. Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode. Progress 2026-12-07 (round bot-15, _rounds/bot-15/results.json; nemesis d9bd00d, causeway b8c2e59, bfo 5046b7b on BOT-MODES-2's heads; unpushed): code done offline, checks pass, live package queued (live-queue/bot-15.json). Works offline: nemesis flight.rs pilots (heli take-off / transit / strafe / orbit / land, plane ground roll / take-off / transit / strafe, boat), the leg executor flies seated heli / plane / boat drivers through vehicle axes, CausewayNav::air_floor mirrored in bfo SharedNav, bfo craft_step, LCVP release HostServices::request_lcvp_release (ABI 2) with a host queue of 8. Left: live proof by the train (MP_005 heli, MP_004 boat, Wake plane + LCVP); Valparaiso (MP_002), Wake and BFBC1 have no causeway bake (NAV-CONSOLE-01); plane landing is BOT-50; bail-out needs the host's vehicle health, BOT-51; collective sign not learnt, tunings [E]. Not done, so the task stays open.",
+"note": "Split from BOT-07 (2026-12-05, _rounds/bot-07-re/plan.md): the seat path and driving are shared by every era; air and sea control need their own nemesis controllers (helicopter hover / strafe, plane take-off / dogfight / landing, boat landings) and BF1943's plane controls and LCVP cradle release (BF43-RE-01). BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): BF43-RE-01 closed: Zero / Corsair pilots use BFBC2's air input (throttle 0, yaw 4, pitch 5, roll 6, fire 8, gear 36); air exit allowed; parachute = EIA 28 while falling (0x6A57F0); the LCVP release is already server-side, bots need a host trigger from their throttle and the one-slot request becomes a queue; nemesis applies bail-out itself. BF43-FIX-6789 2026-12-05: Zero / Corsair bombs now use EiaFireCountermeasure; bots must press action 11 to bomb. Prioritised (user, 2026-12-06): with BOT-12, BOT-16, BOT-15 and HOST-02 first in rank 1, ahead of the believability set (BOT-17..30), to reach roughly playable in every game and mode. Progress 2026-12-07 (round bot-15, _rounds/bot-15/results.json; nemesis d9bd00d, causeway b8c2e59, bfo 5046b7b on BOT-MODES-2's heads; unpushed): code done offline, checks pass, live package queued (live-queue/bot-15.json). Works offline: nemesis flight.rs pilots (heli take-off / transit / strafe / orbit / land, plane ground roll / take-off / transit / strafe, boat), the leg executor flies seated heli / plane / boat drivers through vehicle axes, CausewayNav::air_floor mirrored in bfo SharedNav, bfo craft_step, LCVP release HostServices::request_lcvp_release (ABI 2) with a host queue of 8. Left: live proof by the train (MP_005 heli, MP_004 boat, Wake plane + LCVP); Valparaiso (MP_002), Wake and BFBC1 have no causeway bake (NAV-CONSOLE-01); plane landing is BOT-50; bail-out needs the host's vehicle health, BOT-51; collective sign not learnt, tunings [E]. Not done, so the task stays open. Live train 4 (2026-12-07, live-queue/done/BOT-15.json): fail, no bot ever piloted a craft: 0 bot_air lines in 50 min of 31-bot play (MP_005 30 min: 0 heli take-offs; MP_004 20 min: 0 boat beachings); every driver seating was a ground vehicle; the Wake plans were blocked (no causeway bake of wake_island_s installed; NAV-BAKE now bakes Wake with air and boat classes); the bot-15-only isolation session was refused for free RAM. Next: a BOT-15 fix round (2026-12-11 queue): log the domain the host reads for every seated bot, check MP_005's helicopters and MP_004's boats are in the bots' vehicle plans (causeway vehicle classes) and that a bot is ever sent to their driver seat; merge note: bot-15's protocol.rs conflicts with BOT-PROTO-04 (take bot-proto-04's side), and bot-44 supersedes bot-15's nemesis head.",
 "onRoadmap": false,
 "repo": "nemesis · bfo",
 "score": {
@@ -5439,6 +5460,23 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "BOT-CONTRACT1",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "bot-contract1",
+"lane": "done",
+"note": "Round BOT-CONTRACT1 (2026-12-11, _rounds/bot-contract1/results.json), pushed with the user's OK: nemesis 71a029e, causeway 8aac433, bfo d6bc7a9. nemesis-nav's conformance module (24 rule ids NW-PATH / NEAR / PLAN / EV / CAP / COVER / PERCH / LANE / SEAT / AVOID / RAY ..., self-tested on a waypoint-graph world, a grid world and a rule-breaking world), run by causeway-nemesis against causeway's NavWorld; a nemesis state-hash ratchet (compared on the Windows i686 job); bfo contract tests pinning one nemesis and one causeway in the lock. Three rules were loosened to match causeway: NW-PLAN-3 (a repeat plan replaces the first), NW-EV-5 (blockers left out), NW-PLAN-5 (the same calls replayed in order). Found: the pin skew (suite d825101, bfo fda5bf7; fixed by SUITE-CW-PIN), ActionFlags bits 16-18 used without a protocol bump (BOT-PROTO-04), the installed bakes (mp_004, mp_005, mp_012gr) without CONC (CONC-ALL). Left: NW-AIR-1 for air_floor when BOT-15 merges.",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": null,
+"tags": [],
+"title": "Bot contract tests: a NavWorld conformance suite in nemesis run by causeway, a nemesis state-hash ratchet, the bake format checked between the suite's baker pin and bfo's runtime pin",
+"version": ""
+},
+{
 "category": "release",
 "code": "SETUP-01",
 "contention": false,
@@ -5487,6 +5525,27 @@
 },
 {
 "category": "navai",
+"code": "BOT-MODES",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "bot-modes",
+"lane": "next",
+"note": "Live train 4 (2026-12-07, live-queue/done/BOT-MODES-T4.json; round BOT-MODES-2 through bot-15, which holds every bot-modes commit): fail. m5 and m7 pass; the deal fix and the posture / guns / overwatch lines work. Failures: (1) every BFBC2 level unload with the 0x00AF82B0 guard hit now crashes at 0x006C4802 in the same soldier teardown (0x006C46A0, ecx 0; 3 of 4 sessions; the guard only moves the crash; HOST-15); (2) the M-COM ring reader finds 0 interactions (m2, m3, m4; BOT-12); (3) Vietnam bots do not move on the flat grid (m6; NAV-VIETNAM-01 is the real fix); (4) m1's tank driver parked 737.6 s (BOT-16). Merge note: bot-modes / bot-15 and bf43-wake conflict in opfor-bots (ai_runtime.rs parse_dev_config, bot_squads.rs, opfor_nemesis.rs deal); train 4's resolution (scratch commit 61003b8, not for merging) kept both sides, and this round owns the real merge together with BF43-WAKE and BOT-15. Evidence: _rounds/live-train-4.",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": null,
+"tags": [
+"bots",
+"v1-bots",
+"live"
+],
+"title": "Fix round for live train 4's BOT-MODES failures: the exit crash at 0x006C4802, the M-COM reader finding 0 interactions, Vietnam bots not moving, the parked tank",
+"version": ""
+},
+{
+"category": "navai",
 "code": "BOT-01",
 "contention": false,
 "date": "2026-12-04",
@@ -5509,6 +5568,27 @@
 "live"
 ],
 "title": "Bots move on battlefield-opfor: Nemesis emits movement and asks causeway for paths; EntryInputState reaches the soldier; MP_012GR score-award crash diagnosed",
+"version": ""
+},
+{
+"category": "navai",
+"code": "BOT-PROTO-04",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [
+"live-train-5"
+],
+"id": "bot-proto-04",
+"lane": "next",
+"note": "Round BOT-PROTO-04 (2026-12-11, _rounds/bot-proto-04/results.json), branch bot-proto-04 in each repo, push order nemesis, causeway, bfo. nemesis a6ae413 (protocol.rs: the three flags with the bot branches' exact lines, CURRENT_PROTOCOL_VERSION 0.4, wire_contract pins 0.4 and bits 16-18; a CHANGELOG with the protocol history 0.1-0.4) and causeway d12d001 (pins that nemesis) are pushed with the user's OK. bfo 0c3d187 moves opfor-bots to nemesis a6ae413 and causeway d12d001 (one nemesis in the lock), contract_tests PROTOCOL 0.4; it rides LIVE-TRAIN-5 (live-queue/bot-proto-04.md). When it merges, the suite's causeway pin moves to d12d001 too. Merge notes: bot-15's protocol.rs conflicts (take bot-proto-04's side); the other bot branches auto-merge; their pin lines take the newer nemesis holding both. Found: nemesis-ffi refuses any ABI but its exact version (stricter than the minor rule; bfo uses the Rust crates).",
+"onRoadmap": false,
+"repo": "nemesis · causeway · bfo",
+"score": null,
+"tags": [
+"bots"
+],
+"title": "Bot protocol 0.4: ActionFlags FIRE_COUNTERMEASURE (16), GEAR_UP (17) and MELEE (18) in nemesis-proto; causeway and bfo pins moved",
 "version": ""
 },
 {
@@ -5738,19 +5818,55 @@
 },
 {
 "category": "tooling",
+"code": "CI-32BIT1",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [
+"live-train-5"
+],
+"id": "ci-32bit1",
+"lane": "hold",
+"note": "The CI test audit's CI-32BIT1 item (_rounds/ci-32bit1/results.json). nemesis: the i686 job, merged (bed48a5). bfo branch ci-32bit1 (6acbb8e: rustfmt.toml max_width 120 and cargo fmt over the workspace, 151 files; 9a2355a: a test-i686 CI job with an x86-only presence check, the fmt step gating, 12 env-gated tests turned into #[ignore = \"game: ...\"] read through opfor_vfs::game_tier, tools/game_tier.ps1) is held. After it merges, every open bfo branch runs cargo fmt after merging main. Workspace lints and the host / bots clippy gate are not in it: CLIPPY-HOST1.",
+"onRoadmap": false,
+"repo": "bfo · nemesis",
+"score": null,
+"tags": [],
+"title": "32-bit CI: i686 tests for opfor-host and opfor-bots and a nemesis i686 job; bfo rustfmt at width 120 and a gating fmt step; game-data tests behind BFO_ROOT",
+"version": ""
+},
+{
+"category": "tooling",
 "code": "CI-FAST1",
 "contention": false,
 "date": "2026-12-11",
 "decided": false,
 "depends": [],
 "id": "ci-fast1",
-"lane": "next",
+"lane": "done",
 "note": "The CI test audit's CI-FAST1 items. Suite: checks.yml takes bfbc2.exe and bc2tools.exe from the test build (no 430 s release build only for --version, tasks --check and spec --check), links the tests with rust-lld, reads the tool groups from cargo metadata, and runs every cargo command but fmt with --locked; native.yml no longer re-runs fmt, clippy and the tests but runs after a successful checks run on main (workflow_run) and builds only. causeway: [profile.test] opt-level 2, the parallel-bake step on its three threaded test targets, one i686 run, rust-toolchain.toml at 1.100.0, --locked in ci.ps1. xenolith: the xma job and the fmt job folded into the others. Numbers in _rounds/ci-fast1/results.json.",
 "onRoadmap": true,
 "repo": "suite · causeway · xenolith",
 "score": null,
 "tags": [],
 "title": "Faster CI with the same checks: suite, causeway, xenolith",
+"version": "0.40.0"
+},
+{
+"category": "tooling",
+"code": "CI-TEST-AUDIT",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [],
+"id": "ci-test-audit",
+"lane": "done",
+"note": "Read-only audit of the five repositories' CI workflows and tests (_rounds/ci-test-audit/results.json: top_findings, follow_up_rounds, user_rulings_needed). Follow-up rounds in order: CI-FAST1, CI-32BIT1, TEST-PRUNE2 (with TEST-PRUNE3's items once ruled), TEST-DATA1, TEST-GAPS1, BOT-CONTRACT1; the NavKit test removals wait for CW15, the Onslaught / BF1943+ ones for ONS-REPO-01 / BF43-ERA-01. The user approved all nine recommendations the same day.",
+"onRoadmap": true,
+"repo": "all",
+"score": null,
+"tags": [],
+"title": "Audit every repository's CI and tests: dead, duplicated, skipped and missing tests, CI time; follow-up rounds and rulings",
 "version": ""
 },
 {
@@ -5908,6 +6024,25 @@
 "version": ""
 },
 {
+"category": "tooling",
+"code": "CLIPPY-HOST1",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"ci-32bit1"
+],
+"id": "clippy-host1",
+"lane": "next",
+"note": "From CI-32BIT1 (_rounds/ci-32bit1/results.json): opfor-host alone has 139 clippy errors on Rust 1.100.0 (53 collapsible_if, 48 manual C-string literals, 12 upper_case_acronyms on Win32 type names, 5 deref_addrof and others), all in hook code touched by about 25 open branches; the bots lint step fails on 11 old lints; about 159 i686 warnings. Add [workspace.lints], fix them, then make the clippy step gating. Housekeeping item 7 (HK-1211). After CI-32BIT1's formatting commit has merged.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [],
+"title": "bfo lint cleanup: workspace lints, opfor-host's 139 clippy errors and opfor-bots' i686 lints fixed, about 159 i686 warnings, then the clippy step gating",
+"version": ""
+},
+{
 "category": "editor",
 "code": "EDIT-05",
 "contention": false,
@@ -5930,6 +6065,26 @@
 "medium-term"
 ],
 "title": "Classic BF1942 / BF Vietnam maps remade with BFBC2 and BF1943 assets",
+"version": ""
+},
+{
+"category": "navai",
+"code": "CONC-ALL",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "conc-all",
+"lane": "run",
+"note": "The user, 2026-12-11: 22 of the 73 NAV-BAKE .cwnav files have no CONC (concealment) layer, and the 3 install bakes (mp_004, mp_005, mp_012gr) predate it (BOT-CONTRACT1), so bots get no grass concealment there. Round CONC-ALL: find the cause, write CONC in every bake (an empty layer where a level has no undergrowth), treat a bake without CONC as stale and rebake it on install or repair, then LIVE-TRAIN-5.",
+"onRoadmap": true,
+"repo": "causeway · suite · bfo",
+"score": null,
+"tags": [
+"bots",
+"causeway"
+],
+"title": "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair",
 "version": ""
 },
 {
@@ -7181,7 +7336,7 @@
 "gates"
 ],
 "title": "causeway validation gates: botmeasure on causeway for all 73 levels, routes vs NavKit and DICE, multimodal scenarios, perf and determinism ratchet",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "navai",
@@ -7862,6 +8017,118 @@
 "formats"
 ],
 "title": "Documentation brought up to date with what is built (the 11-20 DOC round)",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD-BFO",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"docs-std0"
+],
+"id": "docs-std-bfo",
+"lane": "next",
+"note": "The first rewrite round after the user approves DOCS-STD0's plan: bfo's docs folded, rewritten, renamed and moved per the mapping table, with the style guide and template; links valid (docs_check). Queued.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [],
+"title": "battlefield-opfor's docs rewritten to the DOCS-STD0 standard (the product first)",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD-CAUSEWAY",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"docs-std-bfo"
+],
+"id": "docs-std-causeway",
+"lane": "next",
+"note": "A rewrite round after DOCS-STD-BFO: causeway's docs (its numbered docs/ plan and design pages) per DOCS-STD0's mapping table, links valid. Queued.",
+"onRoadmap": false,
+"repo": "causeway",
+"score": null,
+"tags": [],
+"title": "causeway's docs rewritten to the DOCS-STD0 standard",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD-NEMESIS",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"docs-std-bfo"
+],
+"id": "docs-std-nemesis",
+"lane": "next",
+"note": "A rewrite round after DOCS-STD-BFO: nemesis' docs (README, INTEGRATION.md, ROADMAP, CHANGELOG) per DOCS-STD0's mapping table, links valid. Queued.",
+"onRoadmap": false,
+"repo": "nemesis",
+"score": null,
+"tags": [],
+"title": "nemesis' docs rewritten to the DOCS-STD0 standard",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD-SUITE",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"docs-std-bfo"
+],
+"id": "docs-std-suite",
+"lane": "next",
+"note": "A rewrite round after DOCS-STD-BFO: the suite's docs (READMEs, docs/, tools' docs; the spec keeps its own rule format) per DOCS-STD0's mapping table, links valid. Queued.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "bfbc2-tool-suite's docs rewritten to the DOCS-STD0 standard",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD-XENOLITH",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"docs-std-bfo"
+],
+"id": "docs-std-xenolith",
+"lane": "next",
+"note": "A rewrite round after DOCS-STD-BFO: xenolith's docs per DOCS-STD0's mapping table, links valid. Queued.",
+"onRoadmap": true,
+"repo": "xenolith",
+"score": null,
+"tags": [],
+"title": "xenolith's docs rewritten to the DOCS-STD0 standard",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD0",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [],
+"id": "docs-std0",
+"lane": "next",
+"note": "The user, 2026-12-11 (housekeeping item 14): professional docs across all five repositories (bfo, the suite, xenolith, nemesis, causeway), written as by a software engineer and detailed enough for a junior developer to follow. One standard everywhere (proposal: Diataxis, meaning tutorials, how-to guides, reference and explanation, plus ADR-style decision records), with consistent naming, labelling, front matter and folder layout; no cluttered or mismatched folders. Folding, rewriting, renaming, moving and creating documents are allowed; links must stay valid (docs_check). Relevance rule: docs hold only current, relevant material; stale and superseded history (the Python-to-Rust migration, early stages, retired plans) is deleted outright, git keeps it; end-user docs carry nothing about internal history. This read-only round inventories every doc, chooses the standard, writes the style guide, a doc template and the mapping table (old path to new path or action). The user approves the plan before the rewrite rounds (DOCS-STD-BFO first). Replaces the shelved wiki restructure (WIKI); dated reports become sources or are archived.",
+"onRoadmap": true,
+"repo": "all",
+"score": null,
+"tags": [],
+"title": "One documentation standard for every repository: inventory every doc, choose the standard, a style guide, a doc template and an old-to-new mapping table (read-only plan)",
 "version": ""
 },
 {
@@ -9301,11 +9568,13 @@
 "code": "GFX-01",
 "contention": false,
 "date": "2026-12-04",
-"decided": false,
-"depends": [],
+"decided": true,
+"depends": [
+"live-train-5"
+],
 "id": "gfx-01",
 "lane": "next",
-"note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know. Progress 2026-12-07 (round HOST03-GFX01, bfo b123e88 on host03-gfx01; unmerged): ported eras default to DxVersion 11 / 10 with the player's Dx9 choice kept: opfor_vfs::gfx reads / writes [Graphics] DxVersion (the game's parse: auto, 9, 10, 11), gfx_api::apply sets it when userdata prepares an era folder (before the game reads it), the Hub resolves the same user-data root; explicit 11 / 10 written instead of keeping 'auto'. 12 new tests (2 gfx_api, 4 opfor-vfs gfx). 3 gfx01 live plans ready; not done until a train passes them and it is merged. Note BF1943 Dx9 crashes at 0x9AFB8D (BF43-FIX-17).",
+"note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know. User ruling 2026-12-07: 'Auto with DX11 preferred', and GFX-01 is split from HOST-03 and merged on its own. The renderer's start-up (0x5EF3B0) tries Dx11, then Dx10, then Dx9 when DxVersion is auto; an unknown DxVersion behaves like auto (spec SET-PARSE-1 / SET-INI-2, corrected 2026-12-11, suite f29af0ac). So the default is to keep auto, never to write an explicit 11 or 10. History: round HOST03-GFX01 (2026-12-07, bfo b123e88, superseded) wrote an explicit 11 / 10. Round GFX-01b (2026-12-11, bfo branch gfx-01: 21386ce, the GFX-01 part of b123e88 without HOST-03, plus 76ee719): when an era folder is prepared, gfx_api::apply leaves DxVersion auto as it is; a missing or invalid value, or a Dx9 copied in on the era's first use, becomes auto; a player's later 9 / 10 / 11 is kept. The host logs 'gfx: <mode> DxVersion <setting>' with the expected renderer, plus a NOTICE line on a Dx9 run of a ported era; the launcher shows the Dx9 notice. BFBC2 and Vietnam are unchanged. Live package live-queue/gfx-01.json rides LIVE-TRAIN-5; done when the train passes it and it is merged. BF1943 on Dx9 crashes at 0x9AFB8D (BF43-FIX-17).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -9317,7 +9586,7 @@
 "render-audit",
 "baseline"
 ],
-"title": "Ported eras run on Dx10 / Dx11 by default: launcher and Setup steer BFBC1, BF1943 and Onslaught off Dx9 with a notice",
+"title": "Ported eras start on Dx11 by default: DxVersion stays auto (Dx11 preferred, then Dx10, then Dx9), and a player who forces Dx9 in BFBC1, BF1943 or Onslaught gets a notice",
 "version": ""
 },
 {
@@ -9791,6 +10060,40 @@
 "version": "0.11.0"
 },
 {
+"category": "repos",
+"code": "HK-1211",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [],
+"id": "hk-1211",
+"lane": "run",
+"note": "The user's housekeeping queue of 2026-12-11, run after the current rounds (_rounds/HANDOFF_2026-12-07.md). State on 2026-12-11: item 1 (registry sync, GFX-01's text, REPO-04, bfo TASKS.md) and item 9 (spec --check MOD-DEV-1) done by HK-REG; items 3, 5 and 12 running as HK-GIT; item 6 done (SUITE-CW-PIN); item 7 is CLIPPY-HOST1; item 14 is DOCS-STD0 and its rewrite rounds; items 2, 4, 8, 10 and 13 still to run, and TEST-DATA1 queued. Item 11 is a standing rule: never touch _data/win2win-*.",
+"onRoadmap": true,
+"repo": "all",
+"score": null,
+"tags": [],
+"title": "Housekeeping queue of 2026-12-11: registry sync, Task Board, local mains, memory, branch sweep, causeway pin, bfo lints, JSON order, spec check, build-cache budget, old worktrees, OPFOR retirement, docs standard",
+"version": ""
+},
+{
+"category": "repos",
+"code": "HK-GIT",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "hk-git",
+"lane": "run",
+"note": "Fast-forward the local main checkouts (bfo was 195 behind; causeway, xenolith) and refresh bfo's untracked utility/bc2tools.exe; delete merged branches in all 5 repositories, keeping every branch a live-queue package uses; check play1, bc1fix1 and gold1 against main and keep only what is still relevant.",
+"onRoadmap": true,
+"repo": "all",
+"score": null,
+"tags": [],
+"title": "Housekeeping items 3, 5 and 12: local main checkouts fast-forwarded, merged branches swept in all 5 repositories, play1 / bc1fix1 / gold1 checked against main",
+"version": ""
+},
+{
 "category": "host",
 "code": "HOST-01",
 "contention": false,
@@ -9814,6 +10117,23 @@
 ],
 "title": "Guard retirement, each after its converter fix",
 "version": ""
+},
+{
+"category": "tooling",
+"code": "HK-REG",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "hk-reg",
+"lane": "done",
+"note": "Round HK-REG (2026-12-11, _rounds/hk-reg/results.json). Registered the rounds of 2026-12-07 to 2026-12-11 and their follow-ups (CI-TEST-AUDIT, CI-32BIT1, TEST-GAPS1, BOT-CONTRACT1, BOT-PROTO-04, NET-02, UNINSTALL-RESTORE, UNINSTALL-ERAS, CONC-ALL, TEST-DATA1, CLIPPY-HOST1, DOCS-STD0 and its rewrite rounds, HK-1211, BOT-MODES, BF43-WAKE, LIVE-TRAIN-5); CI-FAST1, TEST-PRUNE2 and REPO-04 merged into the done lane; GFX-01 corrected to the user's 'Auto with DX11 preferred'; the 2026-12-11 rulings recorded. spec/engine/module.md MOD-DEV-1 cites bfo:crates/opfor-bots/src/ai_runtime.rs (moved there by bfo's HOST-11), so spec --check passes against bfo origin/main. bc2tools tasks names tasks/registry/ in ROADMAP's marker and line, TASKS.md's header and board.json's registry field (the older ROADMAP markers are still found).",
+"onRoadmap": true,
+"repo": "suite · bfo",
+"score": null,
+"tags": [],
+"title": "Housekeeping items 1 and 9: the task registry in line with the handoff of 2026-12-07 to 2026-12-11, the MOD-DEV-1 citations re-pointed to opfor-bots, the generated trackers name tasks/registry/",
+"version": "0.40.0"
 },
 {
 "category": "host",
@@ -9988,7 +10308,7 @@
 "depends": [],
 "id": "host-03",
 "lane": "next",
-"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. Code done 2026-12-05 (bfo host-02 9794c27): RID_DEVICE_INFO declared 40 bytes, Windows needs 32, so no Sony pad was ever identified; fixed, plus Bluetooth reports (DS4 0x11, DualSense 0x31, simple 0x01), DS3 raw reports, unplug via WM_INPUT_DEVICE_CHANGE, stale state expiry 1 s. Real DS4 / DualSense proof needs hardware (user session). Merged 2026-12-05 (bfo 56cc7f1). Progress 2026-12-07 (round HOST03-GFX01, bfo dc0f24d on host03-gfx01, _rounds/host03-gfx01/results.json; unmerged): follow-ups G1 / G2 / G4 / G5 / G6 / G9 done: DualShock 3 parsed by report shape (Sony 49-byte 0x01 and DsHidMini mode), raw input also registered for vendor page 0xFF01 usage 1, PlayStation prompts no longer forced on every report, per-pad Sony state keyed by raw-input handle with owner arbitration, touchpad click = Back on DS4 / DualSense (user choice 2026-12-05), GIDC_ARRIVAL -> rescan_xinput. 9 new host03 tests (588 passed workspace). Not done here: G3 (wrapper family detection) and real-hardware proof; the live package has 1 Xbox regression plan ready, a ViGEm DS4 plan needing a DS4 feeder, and physical-pad plans for the user.",
+"note": "INPUT-INV G4 (functional, all eras): controller.rs declares RidDeviceInfo as 40 bytes where Windows' RID_DEVICE_INFO is 32 on x86, so GetRawInputDeviceInfoW fails and Sony detection never triggers (the log shows sony_vid_054c_hid=false on about 100 starts; input.md's open item confirmed). The translated state also never reaches the game (the XInputGetState override is dead), Bluetooth (DS4 0x11, DualSense 0x31) and DS3 reports are not parsed, state is not cleared on unplug, presence is scanned only at start. User 2026-12-04, v1 controller minimum: Xbox (XInput), DualShock 4 and DualSense must work in every era; DualShock 3 is supported when the player has DsHidMini installed (bfo installs no drivers). Other controllers are medium term. Code done 2026-12-05 (bfo host-02 9794c27): RID_DEVICE_INFO declared 40 bytes, Windows needs 32, so no Sony pad was ever identified; fixed, plus Bluetooth reports (DS4 0x11, DualSense 0x31, simple 0x01), DS3 raw reports, unplug via WM_INPUT_DEVICE_CHANGE, stale state expiry 1 s. Real DS4 / DualSense proof needs hardware (user session). Merged 2026-12-05 (bfo 56cc7f1). Progress 2026-12-07 (round HOST03-GFX01, bfo dc0f24d on host03-gfx01, _rounds/host03-gfx01/results.json; unmerged): follow-ups G1 / G2 / G4 / G5 / G6 / G9 done: DualShock 3 parsed by report shape (Sony 49-byte 0x01 and DsHidMini mode), raw input also registered for vendor page 0xFF01 usage 1, PlayStation prompts no longer forced on every report, per-pad Sony state keyed by raw-input handle with owner arbitration, touchpad click = Back on DS4 / DualSense (user choice 2026-12-05), GIDC_ARRIVAL -> rescan_xinput. 9 new host03 tests (588 passed workspace). Not done here: G3 (wrapper family detection) and real-hardware proof; the live package has 1 Xbox regression plan ready, a ViGEm DS4 plan needing a DS4 feeder, and physical-pad plans for the user. 2026-12-11 (round GFX-01b, the user's ruling of 2026-12-07): GFX-01 is split off; local bfo branch host-03 (dc0f24d, HOST-03 alone on 6f506fb) stays held until the user connects a controller for a live run (ask which: DS4, DualSense or Xbox); host03-gfx01 is superseded by host-03 and gfx-01.",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -10434,7 +10754,7 @@
 "onslaught"
 ],
 "title": "Re-record the map inspector's ons_mp_004 reference on the current Onslaught port (7,100 recorded vs 6,575 now) and compare it again in inspector_parity",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "repos",
@@ -10680,6 +11000,25 @@
 "bf1943-vanilla"
 ],
 "title": "Live check of BF1943's translated sky (and emitters) on battlefield-opfor",
+"version": ""
+},
+{
+"category": "tooling",
+"code": "LIVE-TRAIN-5",
+"contention": false,
+"date": "2026-12-07",
+"decided": false,
+"depends": [],
+"id": "live-train-5",
+"lane": "next",
+"note": "The next LIVE-TRAIN round (agent_rules.md, 'Live train'). Packages in _rounds/live-queue on 2026-12-11: the BC1 stack (bc1-fix-09 v3, vis-bc1, bc1-anim, bc1-fix-10b), fix-small-2 (a6413b6), menu-09-07 (658ad48), fix01-port04 (xenolith ca997a5, bfo 88f43de), dx9-emit (xenolith 8eb63c5), bot-44, bot-11-14, bot-17-18 (nemesis 006c831, causeway 017d62b, bfo 20798cb), bot-20-22 (nemesis 5f8d9be, causeway 5997bd9, bfo 2428a90), bot-names (bfo 27b322a), nav-bake (suite 34f29517, bfo ed5fea3), gfx-01 (bfo 76ee719), test-gaps1 (bfo 9c4f029), net-02 (bfo 75500ae), uninstall-restore (bfo 43ef06a) and bot-proto-04 (bfo 0c3d187); UNINSTALL-ERAS and CONC-ALL join when ready. HOST-03 stays held until the user connects a controller (ask which: DS4, DualSense or Xbox). Before it starts: ask the user to close heavy apps (in train 4 free RAM sat at 1-2.7 GB and sessions were refused). After it has merged its packages, merge bfo ci-32bit1 at once (the user's OK, 2026-12-11).",
+"onRoadmap": true,
+"repo": "all",
+"score": null,
+"tags": [
+"live"
+],
+"title": "Live train 5: every queued package tested in shared sessions on one merged build, verdicts per package, the passing ones merged",
 "version": ""
 },
 {
@@ -11950,10 +12289,12 @@
 "contention": false,
 "date": "2026-12-06",
 "decided": false,
-"depends": [],
+"depends": [
+"live-train-5"
+],
 "id": "nav-console-01",
 "lane": "next",
-"note": "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only).",
+"note": "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only). Round NAV-BAKE (2026-12-07, _rounds/nav-bake/results.json; suite nav-bake 34f29517, bfo nav-bake ed5fea3; unmerged): causeway bakes for every MP level, made at Setup from the user's data (install step causeway-navmeshes; the host loads modules/<era>/ai/levels/<lv>/<lv>.cwnav, else the .hpd): 73 levels, 71 pass (BFBC2 41 / 41, Vietnam 20 / 20, BF1943 4 / 4 with Wake's foot, ground, boat, heli and plane classes, BFBC1 6 / 8). Live package live-queue/nav-bake.json rides LIVE-TRAIN-5. Follow-ups: mp_harbour_day1 (five attacker spawns on their own island, 84 / 104 routes against the .hpd's 92) and mp_beachhead_day1 (an M-COM crate on its own island, 125 / 140 against 138) need a fix; bake peak memory reaches 4.1 GB; CONC-ALL owns the bakes without a concealment layer; SETUP-03 (pre-built navmeshes, no suite at install) would replace the install step.",
 "onRoadmap": false,
 "repo": "causeway · bfo",
 "score": {
@@ -12479,6 +12820,30 @@
 "host"
 ],
 "title": "OPFOREngine never triggers the Windows Firewall prompt: find the socket that gets past the offline network guard and close the gap at the guard",
+"version": ""
+},
+{
+"category": "host",
+"code": "NET-02",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [
+"live-train-5",
+"test-gaps1"
+],
+"id": "net-02",
+"lane": "next",
+"note": "Round NET-02 (2026-12-11, _rounds/net-02/results.json): bfo branch net-02 75500ae, based on test-gaps1 9c4f029 (merge test-gaps1 first). net_guard hooks the 26 functions in place (WSAConnectByName / ByList, WSAJoinLeaf, GetAddrInfoEx, getnameinfo, the dnsapi and wininet entries and the rest: local names only, loopback only), and an LdrRegisterDllNotification watch hooks a guarded module when it loads later (exports read from the mapped image, no loader call under the loader lock; unload frees the slots). The coverage table has no gap left: 53 guarded entries, with a test that every network function is guarded. Checks: 64-bit 602 tests, i686 host tests pass, release headroom 1,894,095 bytes. Live package live-queue/net-02.json rides LIVE-TRAIN-5; watch the loader-notification callback live.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"baseline",
+"offline",
+"host"
+],
+"title": "The network guard hooks all 26 network functions TEST-GAPS1 found unguarded, plus any guarded module loaded later",
 "version": ""
 },
 {
@@ -16517,7 +16882,7 @@
 "score": null,
 "tags": [],
 "title": "Split the task registry into one file per lane (tasks/registry/<lane>.toml), each under 1 MB",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "release",
@@ -16587,12 +16952,12 @@
 "category": "repos",
 "code": "REPO-04",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-11",
 "decided": true,
 "depends": [],
 "id": "repo-04",
-"lane": "next",
-"note": "The only live dependency: bc2-cli's bf1943src.rs:85 requires bf1943-tool-suite/bf1943-fbrb-tool/fbrb1943.py with a SHA-1 check; the suite already has a Rust FbRB reader (bc2-formats / xenolith frostbite-core). Its work/levels (4.5 GB) and bf1943-xenia-kit (557 MB) need a check that bfo's port regenerates everything. All code is on GitHub.",
+"lane": "done",
+"note": "The only live dependency: bc2-cli's bf1943src.rs:85 requires bf1943-tool-suite/bf1943-fbrb-tool/fbrb1943.py with a SHA-1 check; the suite already has a Rust FbRB reader (bc2-formats / xenolith frostbite-core). Its work/levels (4.5 GB) and bf1943-xenia-kit (557 MB) need a check that bfo's port regenerates everything. All code is on GitHub. Done in two rounds. BF43-SUITE-RETIRE (2026-12-10, suite 81f14e6b; bfo docs 915a345): the reader's reference moved into the suite, SHA-pinned; the local bf1943-tool-suite folder and the xenia output were deleted after a git bundle went to _data/archive/projects/bf1943-legacy/, and the user archived the GitHub repo. BF43-READER-RS (2026-12-11, suite 660f262c + dfb14d81; _rounds/bf43-reader-rs/results.json): BF1943 bundle reading is Rust alone (bfbc2 fbrb1943 list / info / extract / replace; the source index written as JSON by Rust), parity with the Python index proven on the user's copy (game tier), the PX4 fresh-machine bug fixed (bf1943import no longer stops with 'retired in round PX4' when the index must be written), and the reference copy deleted (user, 2026-12-11).",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -16605,7 +16970,7 @@
 "retired"
 ],
 "title": "Retire bf1943-tool-suite: switch the suite's bf1943import to the Rust FbRB reader, prove nothing else needs it, then delete the local folder",
-"version": ""
+"version": "0.40.0"
 },
 {
 "category": "repos",
@@ -17519,7 +17884,7 @@
 "tooling"
 ],
 "title": "Render QA on bfo's install: bc2-render loads bfo modules, SP terrains, placements; renderqa / shaderdb / coverage fixes",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "shaders",
@@ -17572,7 +17937,7 @@
 "tooling"
 ],
 "title": "bc2-render: emitter / particle renderer for offline emitter checks",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "shaders",
@@ -19545,7 +19910,7 @@
 "depends": [],
 "id": "stockmp-next",
 "lane": "bfo",
-"note": "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers retire with NavKit once causeway replaces it (NAV-02; the user's ruling of 2026-12-04). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers retire with NavKit once causeway replaces it (NAV-02; the user's ruling of 2026-12-04). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. BOTS-SCOREBOARD progress (round BOT-NAMES, 2026-12-07, _rounds/bot-names/results.json; bfo bot-names 27b322a, unmerged): bots showed blank names on the Tab scoreboard because the rows print the player's OnlineIdentity (player+0x18), which only the human join sets; opfor-host now sets each bot's identity (id 0, roster name) through the game's setter 0x531F00 after create_player, logs a read-back and repairs it every ~60 s. Live package live-queue/bot-names.json rides LIVE-TRAIN-5. Left: the console HUD scoreboards (BF1943 / BFBC1 top5Scores / localScores) may need their own round; bots still score 0 (BOT-SCO).",
 "onRoadmap": false,
 "repo": "bfo",
 "score": {
@@ -19703,17 +20068,17 @@
 "code": "SUITE-CW-PIN",
 "contention": false,
 "date": "2026-12-11",
-"decided": false,
+"decided": true,
 "depends": [],
 "id": "suite-cw-pin",
 "lane": "done",
-"note": "The user's ruling of 2026-12-11: the suite's causeway pin moves from d825101 to battlefield-opfor's fda5bf7 (d825101 is its ancestor), so the suite and bfo resolve one causeway. rust/bc2-causeway/Cargo.toml and Cargo.lock only; nemesis does not enter the adapter's lock (it uses causeway-format, causeway-build and causeway-runtime, not causeway-nemesis). Between the two revisions causeway changed only the multimodal planner (MmOptions::class_time_permille, BOT-45), its test and its nemesis pins; causeway-format and causeway-build's sources are unchanged and the adapter does not use the multimodal planner, so its .cwscene and bake output are unchanged.",
+"note": "The user's ruling of 2026-12-11: the suite's causeway pin moves from d825101 to battlefield-opfor's fda5bf7 (d825101 is its ancestor), so the suite and bfo resolve one causeway. rust/bc2-causeway/Cargo.toml and Cargo.lock only; nemesis does not enter the adapter's lock (it uses causeway-format, causeway-build and causeway-runtime, not causeway-nemesis). Between the two revisions causeway changed only the multimodal planner (MmOptions::class_time_permille, BOT-45), its test and its nemesis pins; causeway-format and causeway-build's sources are unchanged and the adapter does not use the multimodal planner, so its .cwscene and bake output are unchanged. This is housekeeping item 6 (HK-1211). The pin is aligned: suite and bfo origin/main both pin causeway fda5bf7. When BOT-PROTO-04's bfo part merges (bfo moves to causeway d12d001), the suite's pin follows to d12d001.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
 "tags": [],
 "title": "bc2-causeway pins causeway fda5bf7, the revision battlefield-opfor uses (was d825101)",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "tooling",
@@ -19815,6 +20180,42 @@
 },
 {
 "category": "tooling",
+"code": "TEST-DATA1",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "test-data1",
+"lane": "next",
+"note": "The CI test audit's TEST-DATA1 item with the user's ruling of 2026-12-11 (a bfo game-data tier through BFO_ROOT): the env-gated tests that pass unrun when their data is missing become #[ignore = \"game: ...\"] and read their data from BFO_ROOT (the 9 bfo tests CI-32BIT1 left, with BFO_ROOT defaults), with a minimum count so an empty folder fails; bfo's tools/game_tier.ps1 hooked into bc2tools test game; xenolith's bundle_roundtrip moves to the suite's game tier. Queued.",
+"onRoadmap": true,
+"repo": "suite · bfo · xenolith",
+"score": null,
+"tags": [],
+"title": "Game-data tests resolve their data from BFO_ROOT with a minimum count instead of skipping silently; bfo's game tier in bc2tools test game",
+"version": ""
+},
+{
+"category": "tooling",
+"code": "TEST-GAPS1",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"live-train-5"
+],
+"id": "test-gaps1",
+"lane": "next",
+"note": "Round TEST-GAPS1 (2026-12-11, _rounds/test-gaps1/results.json). nemesis merged (f6cff0c); suite 7adf4b0c merged (the vw2 weather correlation checks gated as blocked: ONS-PORT-01). bfo branch test-gaps1 (9c4f029, unmerged): opfor-cli install e2e on a synthetic BFBC2 tree (preflight, stage-engine, manifests, cache, hub, sync; repair and uninstall) plus a game-tier run on the stock game; opfor_vfs::LaunchIni shared by the launcher and the host with a round-trip test; net_guard_coverage.rs listing every network function; pad.rs patch sites; the build-hub cache fix. It changes how the launcher and host read launch.ini, so it rides LIVE-TRAIN-5 (a small launch + install plan); NET-02 and UNINSTALL-RESTORE are based on it and merge after it. Found: 26 network functions the guard did not hook (NET-02), uninstall leaving 1116 files on the real game (UNINSTALL-RESTORE). Left: the install_detour trampoline relative-branch check; causeway's committed conformance test (done by BOT-CONTRACT1).",
+"onRoadmap": true,
+"repo": "bfo · nemesis · suite",
+"score": null,
+"tags": [],
+"title": "Fill the test gaps the CI test audit found: a synthetic Setup end-to-end, one shared launch.ini type, the network-guard coverage table, pad patch sites, the bot contract checks",
+"version": ""
+},
+{
+"category": "tooling",
 "code": "TEST-PRUNE1",
 "contention": false,
 "date": "2026-12-04",
@@ -19838,14 +20239,14 @@
 "decided": false,
 "depends": [],
 "id": "test-prune2",
-"lane": "next",
+"lane": "done",
 "note": "The CI test audit's TEST-PRUNE2 and TEST-PRUNE3 items with the user's rulings of 2026-12-11: tests/goldens deleted (nothing read it) with the runner's goldens entries and its retired-Python list; bc2-install's never-compiled features levelbuild / rebuild / onslaught deleted, Project OPFOR's WW2 install in place (bfbc2 install plan / apply / revert / marks) and the mod manager (bfbc2 mods) retired with their tests; bc2-convert, bc2-formats::shaderdb and bc2-gamefs::meshindex re-export xenolith's copies (xenolith pinned at its main, 0d027cd) and their duplicate tests are gone; Python-format tests without DICE evidence deleted (PY1); whole-export game tests cut to one per era; the runner skips tests ignored as blocked: <TASK> or tool: in every tier; the ONS-PORT-01 sweeps run again without the Onslaught levels (one blocked test waits for ONS-PORT-01); the quick-tier tests that read the game copy are game tier. xenolith's duplicate corpus tests, bfo's dead gate1 / fixture tests and nemesis' tautologies removed. Numbers in _rounds/test-prune2/results.json.",
 "onRoadmap": true,
 "repo": "suite · xenolith · bfo · nemesis",
 "score": null,
 "tags": [],
 "title": "Prune the dead and duplicated tests the CI test audit found; the game tier green again",
-"version": ""
+"version": "0.40.0"
 },
 {
 "category": "tooling",
@@ -20094,7 +20495,7 @@
 "editor"
 ],
 "title": "dbxedit_parity: 194 graft answers on MP_005SR differ from DbxEditGUI's recorded ones",
-"version": "unreleased"
+"version": "0.40.0"
 },
 {
 "category": "tooling",
@@ -20422,6 +20823,51 @@
 "eras"
 ],
 "title": "Console / PC menu variants by input device (extern.opforDevice and its event)",
+"version": ""
+},
+{
+"category": "release",
+"code": "UNINSTALL-ERAS",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"uninstall-restore"
+],
+"id": "uninstall-eras",
+"lane": "run",
+"note": "Follow-up of UNINSTALL-RESTORE (the user, 2026-12-11), built on its branch: the BFBC1, BF1943 and Onslaught port steps, mp-navmeshes, mp-bots and gm3-data are captured in the ledger like the core steps, so uninstall --era <one era> removes exactly what that era added and --era all no longer relies on the sweep. Runtime change through LIVE-TRAIN-5 with UNINSTALL-RESTORE.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"setup",
+"baseline"
+],
+"title": "The era port steps write through the install ledger, so a single-era uninstall also restores the folder",
+"version": ""
+},
+{
+"category": "release",
+"code": "UNINSTALL-RESTORE",
+"contention": false,
+"date": "2026-12-11",
+"decided": true,
+"depends": [
+"live-train-5",
+"test-gaps1"
+],
+"id": "uninstall-restore",
+"lane": "next",
+"note": "Round UNINSTALL-RESTORE (2026-12-11, _rounds/uninstall-restore/results.json): bfo branch uninstall-restore 43ef06a, based on test-gaps1 9c4f029. The first install run records the pre-install state (ledger/pre-install.tsv plus the bytes of files it will replace) before any step; the core steps (stage-engine, bootstrap-cache, build-hub, sync-cache) are ledger-owned; uninstall --era all puts every recorded file back and removes the rest. --keep-settings keeps config/opfor.ini, display.ini, maps.ini, launch.ini, opfor_console_aimer.ini and user/** except user/logs. Documents/Battlefield OPFOR is never touched. Proof: the synthetic install ends byte-identical; on the game tier 1133 files installed, 0 left after uninstall (TEST-GAPS1 found 1116 left). Live package live-queue/uninstall-restore.md rides LIVE-TRAIN-5. Left: the era port steps are not ledger-owned yet (UNINSTALL-ERAS); a file a core step deletes is not recorded as a removal (the full uninstall is unaffected).",
+"onRoadmap": false,
+"repo": "bfo",
+"score": null,
+"tags": [
+"setup",
+"baseline"
+],
+"title": "uninstall --era all returns the folder to its exact pre-install state; --keep-settings keeps the settings and saves; Setup's 'Keep settings & saves' box ticked by default",
 "version": ""
 },
 {

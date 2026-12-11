@@ -39,6 +39,8 @@ landed on `main`.
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-11
+
 Round CW14: causeway's validation gates on BFBC2 levels (causeway's `docs/05-plan.md`, 5.9).
 
 ### Added
@@ -51,23 +53,6 @@ Round CW14: causeway's validation gates on BFBC2 levels (causeway's `docs/05-pla
   in NavKit's format plus Valparaiso Rush and Atacama Conquest; 2,379 of 2,396 routes; against NavKit's work builds 1
   better, 20 equal, 1 worse (mp_012gr, 2 routes).
 
-### Fixed
-
-- `bc2-causeway` scene (adapter `scene-3`): objects with `DisablePathfinding = PdtWhenAlive` (doors, gates) no
-  longer block their intact pieces, as DICE's flag and NavKit's level objects say; they had closed the houses holding
-  M-COMs (Valparaiso 19 -> 127 of 222 routes before causeway's own fixes).
-
-The map editor's ONS_MP_004 reference follows the console Onslaught port again (round INSP-ONS1).
-
-### Changed
-
-- `bc2-editor`'s `inspector_parity` compares ONS_MP_004 again. Its old recording (7,100 entities) was Napisal's PC
-  Onslaught level: the Linux server's MP_004 gameplay plus his hand-placed layer. The game copy now holds the console
-  Onslaught port (OR13, 6,575 entities: DICE's Xbox ONS_MP_004 gameplay on the Linux server level). The reference
-  (`tests/data/inspector_ons_mp_004.json.gz`, `inspector_props_ons_mp_004.json.gz`) is re-recorded from the editor's
-  load of the port. The skip for onslaught-module levels is removed.
-
-### Added
 
 - `inspector_parity::record_reference_from_the_editor` (ignored; `BC2_RECORD_INSPECTOR=<level>`): writes a level's
   outliner and property-tree references from the editor's own load, in the retired Map Inspector's format.
@@ -75,7 +60,6 @@ The map editor's ONS_MP_004 reference follows the console Onslaught port again (
 The render-QA tools work on battlefield-opfor's install (round RX-TOOLS-1): its `engine\` and `modules\` levels are
 drawn from their bundles in place, with nothing unpacked by hand.
 
-### Added
 
 - `bc2_render::level`: a level of any root ready to draw - its placed things read as the editor reads them (the
   editor's prepared copy made when missing, `levelprep::find_registered`, Dist levels included) and its world loaded
@@ -89,33 +73,6 @@ drawn from their bundles in place, with nothing unpacked by hand.
   Direct3D 9 device refuses them (stream frequency not set).
 - The `entry_probe` example lists the mesh parts' layout names holding its substring.
 
-### Changed
-
-- renderqa without `--stage` on a level with no prepared folders reads its bundles in place, as the root's registry
-  stacks them (`cache\package.mft` and `modules\`); the shared `navkit\common` folders alone no longer count as
-  prepared. `patches` takes the level's own terrain (its TerrainEntityData) when `--terrain` is not given.
-- renderqa reads a weather folder by its weather entity when it has no `settings/system` (BF1943's `weather/<level>`).
-
-### Fixed
-
-- A draw whose input layout the Direct3D 11 device refuses is recorded (`Rendered::refused`, renderqa's
-  `refused:` notes) and the frame goes on; one refused layout used to abort the whole render.
-
-The data only Project OPFOR had (the navsample recordings, the Onslaught builds, Napisal's backup) is read from the
-data root (round BFO-DATA2).
-
-### Changed
-
-- The NavKit tools (navkit, navbuild, navair, navnaval, navvehicle, navwater_mesh, parity rows) read the in-game
-  samples from `<root>\work\navsample`, else from the registered `opfor-navsample` set's home, so a battlefield-opfor
-  root (which has no `work\navsample`) finds them; `bc2_gamefs::game::samples_dir`.
-- The Onslaught console stages read the builds from `<root>\work\onslaught`, else from the registered
-  `opfor-onslaught-builds` set's home (`bc2_install::onslaught::builds`).
-
-The renderer draws the sky as the PC weather renderer feeds it, and emitters as particles with a level's own
-emitter programs (round RX-REND1: RX-BF43-12, RX-TOOLS-3).
-
-### Added
 
 - `bc2_render::sky::values` writes all of `EnvironmentMain`'s constants the way the engine's main pass does
   (0x00BDDA10), by field: the sky, sun and cloud layer, the volumetric plane, the panoramic layer's UV ranges in
@@ -135,16 +92,6 @@ emitter programs (round RX-REND1: RX-BF43-12, RX-TOOLS-3).
 - `sky::load_view` names a translated program's textures by its reflection names when the block's engine-name map
   (which names DICE's points) has none.
 
-### Fixed
-
-- `weather::read_system` reads every part of the state before it fails on one, so bundles read in place fetch them
-  in one round: the sky's partition was left unread when the rounds ran out and the sky drew black but for the
-  sun's halo.
-
-The game tier's tests read battlefield-opfor (or a retail install, or the data root) instead of Project OPFOR's
-folders, so they run again in a round's worktree and once OPFOR is gone (round BFO-DATA7).
-
-### Added
 - `bc2_gamefs::game::test_root` / `test_game_copy` (the root and game copy a game-tier test reads, found as the tools
   find battlefield-opfor: `BFO_ROOT`, or above the suite), `test_dice_copy` (DICE's data for the corpus tests: the
   retail install, else the game copy), `test_game_view` / `flat_view` (battlefield-opfor's game with its modules as
@@ -155,7 +102,32 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
 - `tests/data/canary_projects` in bc2-levelwrite: the canary projects of `aurora_export` and `e3d_matrix`, made on
   battlefield-opfor's game (operations, GUIDs and numbers only; no game content), for `project_versions`.
 
+- `bfbc2 fbrb1943 list|info|extract|replace`: the BF1943 tool suite's bundle tool in Rust (`bc2_formats::bf1943::Bundle`: the reader's checks and refusal texts, an entry's bytes, a bundle written back with entries replaced). The same listing, summary, extracted files and `fbrb.manifest.json`; never written into a BF1943 game copy, through a link or junction out of the output folder, or over the input.
+
 ### Changed
+
+- `bc2-editor`'s `inspector_parity` compares ONS_MP_004 again. Its old recording (7,100 entities) was Napisal's PC
+  Onslaught level: the Linux server's MP_004 gameplay plus his hand-placed layer. The game copy now holds the console
+  Onslaught port (OR13, 6,575 entities: DICE's Xbox ONS_MP_004 gameplay on the Linux server level). The reference
+  (`tests/data/inspector_ons_mp_004.json.gz`, `inspector_props_ons_mp_004.json.gz`) is re-recorded from the editor's
+  load of the port. The skip for onslaught-module levels is removed.
+
+
+- renderqa without `--stage` on a level with no prepared folders reads its bundles in place, as the root's registry
+  stacks them (`cache\package.mft` and `modules\`); the shared `navkit\common` folders alone no longer count as
+  prepared. `patches` takes the level's own terrain (its TerrainEntityData) when `--terrain` is not given.
+- renderqa reads a weather folder by its weather entity when it has no `settings/system` (BF1943's `weather/<level>`).
+
+
+- The NavKit tools (navkit, navbuild, navair, navnaval, navvehicle, navwater_mesh, parity rows) read the in-game
+  samples from `<root>\work\navsample`, else from the registered `opfor-navsample` set's home, so a battlefield-opfor
+  root (which has no `work\navsample`) finds them; `bc2_gamefs::game::samples_dir`.
+- The Onslaught console stages read the builds from `<root>\work\onslaught`, else from the registered
+  `opfor-onslaught-builds` set's home (`bc2_install::onslaught::builds`).
+
+The renderer draws the sky as the PC weather renderer feeds it, and emitters as particles with a level's own
+emitter programs (round RX-REND1: RX-BF43-12, RX-TOOLS-3).
+
 - About 35 game-tier tests (bc2-formats' corpus tests, bc2-levelwrite's export / gameplay / terrain tests, culltool,
   real_levels, bc2-scene's kynapse_rect, bc2-terragen's ring / visual, bc2-cli's leveldiff, bc2-navbuild's
   real_levels_mcom_stages) find their data through those helpers, never OPFOR's `game\` / `work\`. The DBX corpus test
@@ -179,11 +151,55 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
 - The editor's prepare and NavKit commands and levelwrite's stage sampler run `bc2_gamefs::game::cli_exe`; the
   editor reads a level's installed path data through battlefield-opfor's modules (`modules\<m>\ai`) first.
 
+- The task registry is now `tasks/registry/`: `meta.toml` (the categories and priority groups) and one `<lane>.toml` per lane. `bc2tools tasks` reads them all and writes each task into its lane's file; `--check` also fails when a registry file reaches 1 MB. The generated `ROADMAP.md`, `tasks/board.json` and battlefield-opfor's `TASKS.md` are unchanged.
+
+Round SUITE-CW-PIN: the causeway adapter pins the causeway revision battlefield-opfor uses.
+
+- `bc2-causeway` pins causeway fda5bf7 (was d825101), battlefield-opfor's revision; the adapter's scene and bake output are unchanged.
+
+Round CI-FAST1: the same CI checks in less time.
+
+- `checks.yml` no longer makes a release build of `bfbc2.exe` only to run `--version`, `bc2tools tasks --check` and `bc2tools spec --check`: it uses the dev-profile binaries `cargo test` builds anyway. The tests link with rust-lld. The per-group clippy loop reads bc2-cli's tool groups from cargo metadata. Every cargo command but fmt runs with `--locked`.
+- `native.yml` runs after a successful checks run on a push to `main` (or by hand, for a commit whose checks passed) and only builds and publishes `bfbc2.exe`; it no longer repeats fmt, clippy and the tests.
+
+Rounds BF43-SUITE-RETIRE and BF43-READER-RS (REPO-04): the suite no longer needs bf1943-tool-suite beside it, and its BF1943 bundle reader is Rust alone.
+
+- The suite no longer needs bf1943-tool-suite beside it: `BF1943_SUITE_FBRB` is no longer read, and `fbrb1943.py` is neither read nor kept in the suite (`READER_SHA1` still names the version the Rust ports).
+- The BF1943 source index (`bf1943source` cache) is written by the Rust as `<key>.json` (version 2, stamped with the reader's Rust version id `READER_ID`); the Python's `.pkl` files are no longer read and age out of the cache.
+- `BF1943_SOURCE_WHOLE=1` reads each entry by decompressing the whole payload in Rust (it handed off to the retired Python).
+
+- `bc2tools test game` skips tests ignored as `blocked: <TASK>: ...` (a task's proof, waiting for that task) or `tool: ...` (a recorder or a measurement run by hand): the TOOL-11 and ONS-PORT-01 proofs, the 10,000-stroke benchmark and the inspector recorder.
+- The stock Rush wiring sweep, the Conquest flag-unit sweep and the per-era announcer and mode checks run again in the game tier, leaving the Onslaught levels to one ONS-PORT-01 proof; the Rush sweep no longer expects Napisal's `ons_mp_005gr`.
+- The quick-tier tests that read the game copy are game tier: CI reports them as ignored instead of passing them unrun.
+- bc2-convert, bc2-formats' shader-database reader and bc2-gamefs' mesh index re-export xenolith's copies (xenolith pinned at a commit of its main); their tests are xenolith's. The shader-database merge, the level and terrain shader tools and the texture converter stay the suite's for now (XM-DEDUPE2).
+- The whole-export game tests keep one export per era; DICE's model groups round-trip on one level per era.
+
 ### Fixed
+
+- `bc2-causeway` scene (adapter `scene-3`): objects with `DisablePathfinding = PdtWhenAlive` (doors, gates) no
+  longer block their intact pieces, as DICE's flag and NavKit's level objects say; they had closed the houses holding
+  M-COMs (Valparaiso 19 -> 127 of 222 routes before causeway's own fixes).
+
+The map editor's ONS_MP_004 reference follows the console Onslaught port again (round INSP-ONS1).
+
+
+- A draw whose input layout the Direct3D 11 device refuses is recorded (`Rendered::refused`, renderqa's
+  `refused:` notes) and the frame goes on; one refused layout used to abort the whole render.
+
+The data only Project OPFOR had (the navsample recordings, the Onslaught builds, Napisal's backup) is read from the
+data root (round BFO-DATA2).
+
+
+- `weather::read_system` reads every part of the state before it fails on one, so bundles read in place fetch them
+  in one round: the sky's partition was left unread when the rounds ran out and the sky drew black but for the
+  sun's halo.
+
+The game tier's tests read battlefield-opfor (or a retail install, or the data root) instead of Project OPFOR's
+folders, so they run again in a round's worktree and once OPFOR is gone (round BFO-DATA7).
+
 - The start screen's card art on battlefield-opfor: the catalog took the first two bundles as the pictures' (a
   module's pair came first), so BFBC2's card was missing; picked by name now (cache format 4).
 
-### Fixed
 - dbxedit_parity runs again in the game tier (round TOOL-12). Its 194 differences came from the test's inputs, not from
   graft. The test read DICE's files from the retail install's `Dist\win32` bundles only, so every graft used the
   shipped `levels\MP_005.dbx` (4,681 instances) as its source. DbxEditGUI was recorded on the patched copy in
@@ -195,13 +211,16 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
 
 Round REGISTRY-SPLIT: the task registry in one file per lane.
 
-### Changed
-- The task registry is now `tasks/registry/`: `meta.toml` (the categories and priority groups) and one `<lane>.toml` per lane. `bc2tools tasks` reads them all and writes each task into its lane's file; `--check` also fails when a registry file reaches 1 MB. The generated `ROADMAP.md`, `tasks/board.json` and battlefield-opfor's `TASKS.md` are unchanged.
+- On a fresh machine (no source index yet), or after a bundle changed, `bf1943import`, `texqa`, `xdiff` and the BF1943 parity tools stopped with the "retired in round PX4" error where the index had to be written; the open now writes it.
 
-Round SUITE-CW-PIN: the causeway adapter pins the causeway revision battlefield-opfor uses.
+Round TEST-PRUNE2: dead and duplicated tests pruned (the CI test audit, the user's rulings of 2026-12-11); the game tier runs green.
 
-### Changed
-- `bc2-causeway` pins causeway fda5bf7 (was d825101), battlefield-opfor's revision; the adapter's scene and bake output are unchanged.
+### Removed
+
+- `tests/goldens` (26 MB of the retired Python tests' answers that nothing read) and the runner's goldens entries and retired-Python list.
+- Project OPFOR's WW2 install into the game copy (`bfbc2 install plan / apply / revert / marks`) and the mod manager (`bfbc2 mods`); `bfbc2 install mapedit` stays.
+- bc2-install's never-compiled features `levelbuild`, `rebuild` and `onslaught`.
+- Tests that pinned Python, NumPy or argparse behaviour without DICE evidence (PY1), outside the NavKit crates.
 
 ## [0.39.0] - 2026-12-04
 
