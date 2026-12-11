@@ -1,9 +1,14 @@
 # The prebuilt Rust CLI binary (bfbc2.exe).
 #
-# For each push to main that changes the Rust sources (and on demand), on Windows: build bfbc2.exe
-# with the pinned toolchain (rust/rust-toolchain.toml); run cargo fmt, clippy, and tests; publish
-# bfbc2.exe and its SHA-256 as the assets of a release tagged native-<the fingerprint's first 12 hex digits>.
-# Only the newest release is kept: publishing one removes every older native-* release and its tag.
+# Once the checks workflow (checks.yml) passed on a push to main (and on demand, for a commit whose checks passed),
+# on Windows: build bfbc2.exe in release with the pinned toolchain (rust/rust-toolchain.toml); publish bfbc2.exe and
+# its SHA-256 as the assets of a release tagged native-<the fingerprint's first 12 hex digits>, unless that
+# fingerprint (the Rust sources and VERSION) is published already. Only the newest release is kept: publishing one
+# removes every older native-* release and its tag.
+#
+# Round CI-FAST1: this workflow used to re-run cargo fmt, clippy and the workspace's tests, which checks.yml had just
+# run on the same commit (about 16 minutes of each main push). It now runs after checks.yml and only when that run
+# succeeded (every job: the checks, the MIT-only build, bc2-causeway), so nothing unchecked is published.
 #
 # Licensing (round XM2): bfbc2.exe is built with the default xma feature, so it links rust/bc2-xma,
 # the LGPL-2.1-or-later XMA2 decoder, beside the suite's MIT code; the release notes state it and
@@ -11,16 +16,15 @@
 name: native
 
 on:
-  push:
+  workflow_run:
+    workflows: [checks]
+    types: [completed]
     branches: [main]
-    paths:
-      - 'rust/**'
-      - 'VERSION'                          # part of the sources' fingerprint (bfbc2.exe --version reads it)
-      - '.github/workflows/native.yml'
   workflow_dispatch:
 
 permissions:
   contents: write                          # the release and its assets (GITHUB_TOKEN)
+  actions: read                            # a manual run reads the checks workflow's runs
 
 concurrency:
   group: native-${{ github.ref }}
@@ -28,6 +32,10 @@ concurrency:
 
 jobs:
   release-bin:
+    # a push to main whose checks passed (the fingerprint below skips commits that change no Rust source), or by hand
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: windows-latest
     timeout-minutes: 90
     defaults:
@@ -37,10 +45,19 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CARGO_TERM_COLOR: never
       CARGO_INCREMENTAL: '0'
+      SRC_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}   # the commit the checks ran on
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
         with:
+          ref: ${{ env.SRC_SHA }}
           persist-credentials: false
+
+      - name: The checks passed on this commit (a manual run)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          $n = gh run list --repo $env:GITHUB_REPOSITORY --workflow checks.yml --commit $env:SRC_SHA --status success --json databaseId --jq 'length'
+          if ($LASTEXITCODE -or [int]$n -lt 1) { Write-Error "no successful checks run for $($env:SRC_SHA): push it and wait for the checks"; exit 1 }
+          Write-Output "ok   checks passed on $($env:SRC_SHA)"
 
       - name: Fingerprint and release tag
         id: fp
@@ -85,22 +102,11 @@ jobs:
           shared-key: native
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Rust checks (fmt, clippy, tests)
-        if: steps.fp.outputs.published != 'true'
-        working-directory: rust
-        run: |
-          cargo fmt --all --check
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cargo clippy --all-targets -- -D warnings
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cargo test --workspace
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-
       - name: Build bfbc2.exe (release)
         if: steps.fp.outputs.published != 'true'
         working-directory: rust
         run: |
-          cargo build --release -p bc2-cli
+          cargo build --locked --release -p bc2-cli
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./target/release/bfbc2.exe --version
 
@@ -115,7 +121,7 @@ jobs:
           $exe_sha = (Get-FileHash -Algorithm SHA256 dist/bfbc2.exe).Hash.ToLower()
           [IO.File]::WriteAllText("$PWD/dist/bfbc2.exe.sha256", "$exe_sha  bfbc2.exe`n")
           $assets = @('dist/bfbc2.exe', 'dist/bfbc2.exe.sha256')
-          $short = $env:GITHUB_SHA.Substring(0, 7)
+          $short = $env:SRC_SHA.Substring(0, 7)
           $notes = @"
           Prebuilt command-line binary (``bfbc2.exe``) for the BFBC2 Tool Suite.
 
@@ -136,7 +142,7 @@ jobs:
           "@
           gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
           if ($LASTEXITCODE) {
-            gh release create $env:TAG --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
+            gh release create $env:TAG --repo $env:GITHUB_REPOSITORY --target $env:SRC_SHA `
               --title "bfbc2.exe ($short)" --notes $notes --latest @assets
           } else {
             gh release upload $env:TAG --repo $env:GITHUB_REPOSITORY --clobber @assets

@@ -3955,6 +3955,19 @@ body = "Ranked the shader gaps; led to SC1."
 source = "KB research 2026-11-27-ca0; TR0 group RESEARCH-27"
 
 [[task]]
+id = "ci-fast1"
+code = "CI-FAST1"
+title = "Faster CI with the same checks: suite, causeway, xenolith"
+lane = "next"
+repos = ["suite", "causeway", "xenolith"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+links = ["TEST-PRUNE2", "CI-32BIT1"]
+body = "The CI test audit's CI-FAST1 items. Suite: checks.yml takes bfbc2.exe and bc2tools.exe from the test build (no 430 s release build only for --version, tasks --check and spec --check), links the tests with rust-lld, reads the tool groups from cargo metadata, and runs every cargo command but fmt with --locked; native.yml no longer re-runs fmt, clippy and the tests but runs after a successful checks run on main (workflow_run) and builds only. causeway: [profile.test] opt-level 2, the parallel-bake step on its three threaded test targets, one i686 run, rust-toolchain.toml at 1.100.0, --locked in ci.ps1. xenolith: the xma job and the fmt job folded into the others. Numbers in _rounds/ci-fast1/results.json."
+source = "_rounds/ci-test-audit/results.json; _rounds/ci-fast1/results.json (round CI-FAST1, 2026-12-11)"
+
+[[task]]
 id = "ci1"
 code = "CI1"
 title = "GitHub's checks run green but for the audio group"
