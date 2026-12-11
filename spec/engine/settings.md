@@ -73,7 +73,7 @@ Status: **observed** · Variants: PC
 
 The reader 0x7DBD60 runs once from the start-up function 0x5703E0 (called from the entry code at 0x401E2F /
 0x401E7A), before a renderer exists: it is what picks the window, the Direct3D version (`DxVersion`, `auto` or a
-version) and the quality levels. The writer 0x7DD1F0 writes the `Sound` `Quality` and the per-item `Graphics` levels;
+version; `auto` and any unknown value both try Dx11, then Dx10, then Dx9: SET-PARSE-1) and the quality levels. The writer 0x7DD1F0 writes the `Sound` `Quality` and the per-item `Graphics` levels;
 its callers are the start-up (0x570442, writing what the reader resolved), the graphics options (0x9124ED, 0x960FF9)
 and `setRecomendedSettings` (0x960946). The item levels are the words `low`, `medium`, `high`, `custom`;
 `MainQuality` is the preset, and a change to any single item writes `MainQuality=custom` (0x7D7330, 0x7D73E7).
@@ -206,9 +206,12 @@ reaches its reader unclamped.
 `settings.ini`'s reader 0x7DBD60 uses the same two callers with 0 as the fallback. `DxVersion` is `auto` (the device
 is detected) or else parsed as an int: 9 -> `SelectedRenderer_Dx9` (1), 10 -> `SelectedRenderer_Dx10` (2), 11 ->
 `SelectedRenderer_Dx11` (4), anything else, a word included, -> `SelectedRenderer_None` (0), written to
-`Render.Renderer` (`GameRenderSettings` +0x6C). What the renderer does with `None` at device creation was not traced.
+`Render.Renderer` (`GameRenderSettings` +0x6C). `auto` also leaves `None` (0). At device creation the renderer start-up
+0x5EF3B0 treats `None` like 11: it tries the Dx11 renderer (0x5EED40), then Dx10 (0x5EEF60), then Dx9 (0x5EF190). So an
+unknown `DxVersion` does not leave the game without a renderer: it behaves exactly as `auto` (round GFX-01b,
+2026-12-11).
 
-[exe: BFBC2Game.exe float parse 0x4E5680 (`strtod` IAT 0x14054F0; fails when the end pointer did not move), int parse 0x4E6C90 -> scanner 0x428A40 (`isspace`, sign, digits, 64-bit overflow check) and the 32-bit range check at 0x4E6D07 - 0x4E6D2A; both strip `"..."` at 0x4E569F / 0x4E6CB0; 0x512320 / 0x512360 (default on failure); INI reader type switch 0x831FEA with defaults pushed at 0x832227 (0) and 0x832241 (fldz); skip on 0 characters at 0x831FE4; setters 0x82FAB0, 0x82F860; DxVersion: "auto" 0x142FBE8 at 0x7DCC87, 0x512360 at 0x7DCCF2, map 0x7DCCFA - 0x7DCD1A, "Render.Renderer" 0x142FBD8 set through 0x7DA7E0; enumeration SelectedRenderer_None 0 ... _Ps3 6 (0x01C15370 - 0x01C15400), GameRenderSettings.Renderer +0x6C]
+[exe: BFBC2Game.exe float parse 0x4E5680 (`strtod` IAT 0x14054F0; fails when the end pointer did not move), int parse 0x4E6C90 -> scanner 0x428A40 (`isspace`, sign, digits, 64-bit overflow check) and the 32-bit range check at 0x4E6D07 - 0x4E6D2A; both strip `"..."` at 0x4E569F / 0x4E6CB0; 0x512320 / 0x512360 (default on failure); INI reader type switch 0x831FEA with defaults pushed at 0x832227 (0) and 0x832241 (fldz); skip on 0 characters at 0x831FE4; setters 0x82FAB0, 0x82F860; DxVersion: "auto" 0x142FBE8 at 0x7DCC87, 0x512360 at 0x7DCCF2, map 0x7DCCFA - 0x7DCD1A, "Render.Renderer" 0x142FBD8 set through 0x7DA7E0; renderer start-up 0x5EF3B0 (None and 11 -> Dx11 0x5EED40, then Dx10 0x5EEF60, then Dx9 0x5EF190); enumeration SelectedRenderer_None 0 ... _Ps3 6 (0x01C15370 - 0x01C15400), GameRenderSettings.Renderer +0x6C]
 
 ## 2. The engine settings objects and the command line
 
