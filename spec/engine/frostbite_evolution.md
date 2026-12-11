@@ -140,7 +140,7 @@ Kynogon **HPD v2** (`0x9C`-byte header, 36-byte nodes, **12-byte compacted edges
 ships no path data (no bot AI).
 
 [code: xenolith:engines/frostbite/src/bfbc1/hpd.rs:20-34]
-[doc: bfo:docs/engine/ai-navkit.md:77-80]
+[doc: bfo:docs/dev/explanation/engine/dice-ai.md:91]
 
 ### FB-FMT-6: Audio framing evolution (`SNR`/`SNS` v0 -> `SPS` v1)
 
@@ -247,5 +247,5 @@ Status note (2026-12-03, SPEC-CITES1): lowered from observed; the proof it cited
 - **BFBC1 `AnimTree` and `VisualTerrain` subtle diffs:** exact `VisualTerrain` patch-shader differences between
   BFBC1's 1.0 terrain and BFBC2's 1.5 terrain beyond heightfields (`TERR-HF-13`) remain tracked in `xenolith`.
 - **BFBC2 runtime acceptance of upgraded BFBC1 HPD v2:** `upgrade_kynogon_hpd` produces valid HPD v2 bytes, but
-  live in-game verification of upgraded BFBC1 campaign path data is held with `INGAME` (contradiction K4 in
-  `bfo:docs/engine/ai-navkit.md`).
+  live in-game verification of upgraded BFBC1 campaign path data is held with `INGAME` (static only in
+  `bfo:docs/dev/explanation/engine/dice-ai.md`).

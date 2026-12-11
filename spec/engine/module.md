@@ -132,8 +132,8 @@ Status: **implemented** · Variants: PC
 
 [code: opfor@5d0feba23202:src/dll/patches.cpp:91-108]
 [code: bfo:crates/opfor-host/src/hooks.rs:52-58] [code: bfo:crates/opfor-host/src/hooks.rs:686-697]
-[doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:29]
-[doc: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:239]
+[doc: retired: bfo:docs/research/opfor/WW2_THIRD_MODE.md:29]
+[doc: retired: bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:239]
 
 ### MOD-MODE-1: The Pacific War as a third game mod
 
@@ -162,7 +162,7 @@ All gated by `[gamemode] pacific_war=1`, and all after the first row only if tha
 [code: bfo:crates/opfor-host/src/eras/pacific.rs:39-43]
 [code: opfor@5d0feba23202:src/dll/gamemode.cpp:462-512]
 [code: opfor@5d0feba23202:src/dll/gamemode.cpp:636-711]
-[doc: bfo:docs/research/opfor/WW2_THIRD_MODE.md:24-75]
+[doc: retired: bfo:docs/research/opfor/WW2_THIRD_MODE.md:24-75]
 
 ### MOD-BRWS-1: The offline server browser and the mode names
 
@@ -233,7 +233,7 @@ Status: **implemented** · Variants: PC
 [code: opfor@5d0feba23202:src/dll/prompts.cpp:47-63]
 [code: opfor@5d0feba23202:src/dll/prompts.cpp:169-194]
 [code: opfor@5d0feba23202:src/dll/inputframe.cpp:19-59]
-[doc: bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-104]
+[doc: retired: bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-104]
 
 ### MOD-WW2-1: The WW2 gameplay patches
 
