@@ -472,8 +472,11 @@ fn generated_files() {
         "{road}"
     );
     assert!(road.ends_with(&format!("\n{END}\n")));
-    let spliced = splice(&format!("# R\n\n{BEGIN_OLD}\nold\n{END}\ntail\n"), &road).unwrap();
-    assert_eq!(spliced, format!("# R\n\n{road}tail\n"));
+    for old in BEGIN_OLD {
+        let spliced = splice(&format!("# R\n\n{old}\nold\n{END}\ntail\n"), &road).unwrap();
+        assert_eq!(spliced, format!("# R\n\n{road}tail\n"));
+    }
+    assert!(BEGIN.contains("tasks/registry/:"));
     assert!(splice("no markers", &road).is_err());
     let md = tasks_md(&reg, "0.4.0", &paths.suite);
     assert!(
@@ -518,7 +521,7 @@ fn cli_writes_and_checks() {
         REGISTRY.replace("{wt_old}", "x").replace("{wt_new}", "y"),
     )
     .unwrap();
-    std::fs::write(paths.roadmap(), format!("# Roadmap\n\n{BEGIN_OLD}\n{END}\n")).unwrap();
+    std::fs::write(paths.roadmap(), format!("# Roadmap\n\n{}\n{END}\n", BEGIN_OLD[1])).unwrap();
     let bfo = tmp.0.join("bfo");
     std::fs::create_dir_all(bfo.join("docs").join("tasks")).unwrap();
     let args = |a: &[&str]| -> Vec<String> {

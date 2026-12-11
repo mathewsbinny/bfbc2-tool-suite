@@ -1161,7 +1161,7 @@ raised = "2026-12-04"
 started = "2026-12-04"
 done = "2026-12-04"
 depends = ["bfo-data1"]
-version = "unreleased"
+version = "0.40.0"
 body = "BFO-DATA1's inventory: the only data that exists solely in project-opfor-bfbc2 is work\\navsample (12.7 GB of DLL play recordings: the 165-file spec corpus, f3_golden_navsample), work\\onslaught (17.5 GB of Onslaught builds the console stages start from), work\\backups\\napisal_ons_2026-10-29, and work\\ww2's rebuild oracle and step records (XDEP / WW2 spec evidence). Registered sets opfor-navsample, opfor-onslaught-builds, napisal-ons-backup, ww2 already name their homes: run bfbc2 data plan / apply for them (needs the user's go: OPFOR is read-only; the plan copies, then the user removes)."
 source = "_rounds/bfo-data1/results.json inventory"
 
@@ -1240,7 +1240,7 @@ started = "2026-12-04"
 done = "2026-12-04"
 depends = ["bfo-data1"]
 renamed_from = ["BFO-DATA7"]
-version = "unreleased"
+version = "0.40.0"
 body = "TEST-PRUNE1 found tests that only skip today because they look for OPFOR's game\\ or work\\ folders. They are repairs, not removals: the ~35 OPFOR-only game-tier tests resolve their levels from battlefield-opfor or a retail install; aptview's real_pc_movie reads bfo's menu bundle; dbxedit_parity compares against DICE's files from a game install; the 6 editor tests that read root\\game; and in a worktree, bfbc2.exe resolves from the build output. Each repaired test must run (not skip) on this machine. List in _rounds/test-prune1/results.json. Also (the user, 2026-12-04): the 8 env-gated opt-in tests become ordinary game-tier tests that discover their data (asset_preview_screenshots, g3 card_art / real_package_levels, g4 real_counts, g2 prepare on a stand-in root, game_view_package, project_versions canaries via small canary projects in tests/data, aptview real_bfbc1_xbox_movie skipping with a message when the console files are absent); and nav_parity::navigation_as_the_studio_showed_it is re-recorded on bfo after confirming ons_mp_002's 95 soldier spawns against DICE's Xbox data (the old 271 likely came from Napisal's PC level, as INSP-ONS1 found for ons_mp_004). Done 2026-12-04 (suite bfo-data7): game-tier tests point at bfo; levelwrite 32 / 34 (2 ignored under ONS-PORT-01), editor 29 / 33 (ex1 + auto_layout_panel ignored under TOOL-11, dbxedit_parity under TOOL-12); nav_parity re-recorded on DICE's data only (NavKit half dropped); g3 card_art fixed (bundles picked by name, cache format 4). Found: bfo's Onslaught module labels the levels Conquest / Rush where DICE's Xbox descriptions say gamemodes/onslaught (ONS-PORT-01 / ONS-PORT-05)."
 source = "_rounds/test-prune1/results.json (round TEST-PRUNE1, 2026-12-04)"
 decisions = [
@@ -1565,6 +1565,20 @@ scope = "Fix at spawn, not after: give bot soldiers an unlock owner that owns no
 source = "BOT-42-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
+id = "bot-contract1"
+code = "BOT-CONTRACT1"
+title = "Bot contract tests: a NavWorld conformance suite in nemesis run by causeway, a nemesis state-hash ratchet, the bake format checked between the suite's baker pin and bfo's runtime pin"
+lane = "done"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-11"
+links = ["CI-TEST-AUDIT", "TEST-GAPS1", "SUITE-CW-PIN", "BOT-PROTO-04"]
+body = "Round BOT-CONTRACT1 (2026-12-11, _rounds/bot-contract1/results.json), pushed with the user's OK: nemesis 71a029e, causeway 8aac433, bfo d6bc7a9. nemesis-nav's conformance module (24 rule ids NW-PATH / NEAR / PLAN / EV / CAP / COVER / PERCH / LANE / SEAT / AVOID / RAY ..., self-tested on a waypoint-graph world, a grid world and a rule-breaking world), run by causeway-nemesis against causeway's NavWorld; a nemesis state-hash ratchet (compared on the Windows i686 job); bfo contract tests pinning one nemesis and one causeway in the lock. Three rules were loosened to match causeway: NW-PLAN-3 (a repeat plan replaces the first), NW-EV-5 (blockers left out), NW-PLAN-5 (the same calls replayed in order). Found: the pin skew (suite d825101, bfo fda5bf7; fixed by SUITE-CW-PIN), ActionFlags bits 16-18 used without a protocol bump (BOT-PROTO-04), the installed bakes (mp_004, mp_005, mp_012gr) without CONC (CONC-ALL). Left: NW-AIR-1 for air_floor when BOT-15 merges."
+source = "_rounds/ci-test-audit/results.json; _rounds/bot-contract1/results.json (round BOT-CONTRACT1, 2026-12-11)"
+
+[[task]]
 id = "bot-meas1"
 code = "BOT-MEAS1"
 title = "The bot navigation measurement gate in Rust (bfbc2 botmeasure)"
@@ -1684,6 +1698,38 @@ done = "2026-11-27"
 kb = ["docs/research/rounds/ca0-summary.md"]
 body = "Ranked the shader gaps; led to SC1."
 source = "KB research 2026-11-27-ca0; TR0 group RESEARCH-27"
+
+[[task]]
+id = "ci-fast1"
+code = "CI-FAST1"
+title = "Faster CI with the same checks: suite, causeway, xenolith"
+lane = "done"
+repos = ["suite", "causeway", "xenolith"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-11"
+version = "0.40.0"
+links = ["TEST-PRUNE2", "CI-32BIT1"]
+body = "The CI test audit's CI-FAST1 items. Suite: checks.yml takes bfbc2.exe and bc2tools.exe from the test build (no 430 s release build only for --version, tasks --check and spec --check), links the tests with rust-lld, reads the tool groups from cargo metadata, and runs every cargo command but fmt with --locked; native.yml no longer re-runs fmt, clippy and the tests but runs after a successful checks run on main (workflow_run) and builds only. causeway: [profile.test] opt-level 2, the parallel-bake step on its three threaded test targets, one i686 run, rust-toolchain.toml at 1.100.0, --locked in ci.ps1. xenolith: the xma job and the fmt job folded into the others. Numbers in _rounds/ci-fast1/results.json."
+source = "_rounds/ci-test-audit/results.json; _rounds/ci-fast1/results.json (round CI-FAST1, 2026-12-11)"
+
+[[task]]
+id = "ci-test-audit"
+code = "CI-TEST-AUDIT"
+title = "Audit every repository's CI and tests: dead, duplicated, skipped and missing tests, CI time; follow-up rounds and rulings"
+lane = "done"
+repos = ["all"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-11"
+links = ["CI-FAST1", "CI-32BIT1", "TEST-PRUNE2", "TEST-DATA1", "TEST-GAPS1", "BOT-CONTRACT1", "CW15"]
+body = "Read-only audit of the five repositories' CI workflows and tests (_rounds/ci-test-audit/results.json: top_findings, follow_up_rounds, user_rulings_needed). Follow-up rounds in order: CI-FAST1, CI-32BIT1, TEST-PRUNE2 (with TEST-PRUNE3's items once ruled), TEST-DATA1, TEST-GAPS1, BOT-CONTRACT1; the NavKit test removals wait for CW15, the Onslaught / BF1943+ ones for ONS-REPO-01 / BF43-ERA-01. The user approved all nine recommendations the same day."
+source = "_rounds/ci-test-audit/results.json (round CI-TEST-AUDIT, 2026-12-11)"
+decisions = [
+    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11", choice = "all nine recommendations approved: delete tests/goldens; delete the onslaught test feature; retire bfbc2 mods and the in-place WW2 install; dedupe the bc2-convert / shaderdb fork; Python-format tests only with DICE evidence (PY1); a bfo game-data tier through BFO_ROOT; whole-export game tests one level per era; keep nemesis-ffi until HOST-11 settles it; keep the dinput8-proxy cleanup tests until v1", note = "safe rounds approved: CI-FAST1, CI-32BIT1, TEST-PRUNE2, TEST-GAPS1, BOT-CONTRACT1; the NavKit removals wait for CW15" },
+]
 
 [[task]]
 id = "ci1"
@@ -2423,7 +2469,7 @@ raised = "2026-12-03"
 started = "2026-12-03"
 done = "2026-12-04"
 depends = ["cw4", "cw9"]
-version = "unreleased"
+version = "0.40.0"
 score = { d = 3, t = 3, h = 22.0 }
 body = "The baseline must meet or beat NavKit's navmp1 baseline on routes found, islands and walkable area; bake time and size budgets; byte-identical rebakes; one-way ratchet like the goldens. Added 2026-12-03 (the user): tactical gates - squads sent to one objective use at least 2 distinct lanes (route overlap measured), and a sniper bot reaches and holds a vantage point on test maps (nemesis-sim, headless); these two gates switch on once CW11 and CW12 land."
 source = "round CW0 (2026-12-03; causeway docs/05-plan.md; _rounds/cw0/results.json)"
@@ -3927,6 +3973,22 @@ body = "The Rust test binaries' hangs and slow tests: the g3 / g4 editor hang wa
 source = "ROADMAP Done (Process and specification); TR0 group PROCESS"
 
 [[task]]
+id = "hk-reg"
+code = "HK-REG"
+title = "Housekeeping items 1 and 9: the task registry in line with the handoff of 2026-12-07 to 2026-12-11, the MOD-DEV-1 citations re-pointed to opfor-bots, the generated trackers name tasks/registry/"
+lane = "done"
+repos = ["suite", "bfo"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-11"
+parent = "hk-1211"
+version = "0.40.0"
+links = ["HK-1211", "REGISTRY-SPLIT"]
+body = "Round HK-REG (2026-12-11, _rounds/hk-reg/results.json). Registered the rounds of 2026-12-07 to 2026-12-11 and their follow-ups (CI-TEST-AUDIT, CI-32BIT1, TEST-GAPS1, BOT-CONTRACT1, BOT-PROTO-04, NET-02, UNINSTALL-RESTORE, UNINSTALL-ERAS, CONC-ALL, TEST-DATA1, CLIPPY-HOST1, DOCS-STD0 and its rewrite rounds, HK-1211, BOT-MODES, BF43-WAKE, LIVE-TRAIN-5); CI-FAST1, TEST-PRUNE2 and REPO-04 merged into the done lane; GFX-01 corrected to the user's 'Auto with DX11 preferred'; the 2026-12-11 rulings recorded. spec/engine/module.md MOD-DEV-1 cites bfo:crates/opfor-bots/src/ai_runtime.rs (moved there by bfo's HOST-11), so spec --check passes against bfo origin/main. bc2tools tasks names tasks/registry/ in ROADMAP's marker and line, TASKS.md's header and board.json's registry field (the older ROADMAP markers are still found)."
+source = "the user's housekeeping queue, 2026-12-11"
+
+[[task]]
 id = "hk0"
 code = "HK0"
 title = "Every guard, hook, patch and probe audited against DC0; the host-patching trail"
@@ -4090,7 +4152,7 @@ raised = "2026-12-04"
 started = "2026-12-04"
 done = "2026-12-04"
 depends = ["bfo-data1"]
-version = "unreleased"
+version = "0.40.0"
 score = { d = 2, t = 2, h = 2.0 }
 body = "BFO-DATA1 made ons_mp_004 resolve from battlefield-opfor's onslaught module, so bc2-editor's inspector_parity test reached it for the first time and found 6,575 entities against the 7,100 in tests/data/inspector_ons_mp_004.json.gz. OPFOR's copy of the same bundle also gives 6,575: the recording predates the OR13 console port. The test skips levels from the onslaught module until this is done. Find what the 525 entities were (an older Onslaught build's extras or entities the port drops), decide against DICE's Xbox data which count is right, fix the port if it lost entities, then re-record and remove the skip."
 source = "the coordinator, BFO-DATA1 merge verification (2026-12-04)"
@@ -6744,7 +6806,7 @@ category = "tooling"
 raised = "2026-12-11"
 started = "2026-12-11"
 done = "2026-12-11"
-version = "unreleased"
+version = "0.40.0"
 benchmarks = ["REGISTRY-SPLIT"]
 body = "tasks/registry.toml had reached 1,022,980 bytes, over the 1 MB push rule. The user's decision (2026-12-11): one file per lane. tasks/registry/meta.toml holds [meta], the categories and the priority groups; tasks/registry/<lane>.toml each lane's tasks by id. bc2tools tasks reads every shard; --fmt, merge and cut write each task to its lane's shard, so a lane change moves the block between files. --check fails on a shard out of canonical form, a stray shard, the retired single file, or a shard of 1,000,000 bytes or more. ROADMAP.md, tasks/board.json and battlefield-opfor's TASKS.md came out byte-identical before and after the split."
 source = "the user's decision, 2026-12-11; _rounds/registry-split/results.json"
@@ -6760,6 +6822,29 @@ tags = ["pacific"]
 done = "2026-11-17"
 body = "DbxEdit / FbrbTool, atomicio and the Rust writers retry a locked target; two WW2 rebuilds had stopped on one."
 source = "suite merge replace-retry; TR0 group E0-E4f"
+
+[[task]]
+id = "repo-04"
+code = "REPO-04"
+title = "Retire bf1943-tool-suite: switch the suite's bf1943import to the Rust FbRB reader, prove nothing else needs it, then delete the local folder"
+lane = "done"
+repos = ["suite"]
+category = "repos"
+tags = ["baseline", "retired"]
+raised = "2026-12-04"
+started = "2026-12-10"
+done = "2026-12-11"
+aliases = ["BF43-SUITE-RETIRE", "BF43-READER-RS"]
+version = "0.40.0"
+score = { d = 2, t = 2, h = 4.0 }
+needs_slot = true
+est_h = 4.0
+body = "The only live dependency: bc2-cli's bf1943src.rs:85 requires bf1943-tool-suite/bf1943-fbrb-tool/fbrb1943.py with a SHA-1 check; the suite already has a Rust FbRB reader (bc2-formats / xenolith frostbite-core). Its work/levels (4.5 GB) and bf1943-xenia-kit (557 MB) need a check that bfo's port regenerates everything. All code is on GitHub. Done in two rounds. BF43-SUITE-RETIRE (2026-12-10, suite 81f14e6b; bfo docs 915a345): the reader's reference moved into the suite, SHA-pinned; the local bf1943-tool-suite folder and the xenia output were deleted after a git bundle went to _data/archive/projects/bf1943-legacy/, and the user archived the GitHub repo. BF43-READER-RS (2026-12-11, suite 660f262c + dfb14d81; _rounds/bf43-reader-rs/results.json): BF1943 bundle reading is Rust alone (bfbc2 fbrb1943 list / info / extract / replace; the source index written as JSON by Rust), parity with the Python index proven on the user's copy (game tier), the PX4 fresh-machine bug fixed (bf1943import no longer stops with 'retired in round PX4' when the index must be written), and the reference copy deleted (user, 2026-12-11)."
+scope = "Switch bf1943import to the Rust reader with byte-identical output on the four BF1943 levels; grep every repo for other references (docs too) and fix them; confirm work/levels holds nothing bfo's port does not rebuild; then the coordinator deletes the local folder. The GitHub repo stays until the user decides archive vs delete. Est 4 h."
+source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus"
+decisions = [
+    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on .hpd, Napisal, bf1943-tool-suite and the console menus", choice = "if bf1943-tool-suite is indeed retired, superseded and unneeded, delete it" },
+]
 
 [[task]]
 id = "retire-e1"
@@ -7076,7 +7161,7 @@ tags = ["render-audit", "tooling"]
 raised = "2026-12-04"
 started = "2026-12-04"
 done = "2026-12-04"
-version = "unreleased"
+version = "0.40.0"
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 8.0
@@ -7100,7 +7185,7 @@ started = "2026-12-04"
 done = "2026-12-04"
 depends = ["rx-tools-1"]
 renamed_from = ["RX-TOOLS-3"]
-version = "unreleased"
+version = "0.40.0"
 score = { d = 4, t = 4, h = 12.0 }
 needs_slot = true
 est_h = 12.0
@@ -8210,10 +8295,13 @@ category = "navai"
 raised = "2026-12-11"
 started = "2026-12-11"
 done = "2026-12-11"
-version = "unreleased"
-links = ["BOT-18", "BOT-45"]
-body = "The user's ruling of 2026-12-11: the suite's causeway pin moves from d825101 to battlefield-opfor's fda5bf7 (d825101 is its ancestor), so the suite and bfo resolve one causeway. rust/bc2-causeway/Cargo.toml and Cargo.lock only; nemesis does not enter the adapter's lock (it uses causeway-format, causeway-build and causeway-runtime, not causeway-nemesis). Between the two revisions causeway changed only the multimodal planner (MmOptions::class_time_permille, BOT-45), its test and its nemesis pins; causeway-format and causeway-build's sources are unchanged and the adapter does not use the multimodal planner, so its .cwscene and bake output are unchanged."
+version = "0.40.0"
+links = ["BOT-18", "BOT-45", "BOT-CONTRACT1", "BOT-PROTO-04", "HK-1211"]
+body = "The user's ruling of 2026-12-11: the suite's causeway pin moves from d825101 to battlefield-opfor's fda5bf7 (d825101 is its ancestor), so the suite and bfo resolve one causeway. rust/bc2-causeway/Cargo.toml and Cargo.lock only; nemesis does not enter the adapter's lock (it uses causeway-format, causeway-build and causeway-runtime, not causeway-nemesis). Between the two revisions causeway changed only the multimodal planner (MmOptions::class_time_permille, BOT-45), its test and its nemesis pins; causeway-format and causeway-build's sources are unchanged and the adapter does not use the multimodal planner, so its .cwscene and bake output are unchanged. This is housekeeping item 6 (HK-1211). The pin is aligned: suite and bfo origin/main both pin causeway fda5bf7. When BOT-PROTO-04's bfo part merges (bfo moves to causeway d12d001), the suite's pin follows to d12d001."
 source = "the user's ruling, 2026-12-11; _rounds/suite-cw-pin/results.json"
+decisions = [
+    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md, rulings after TEST-GAPS1 / BOT-CONTRACT1)", choice = "causeway pin skew: yes, move the suite's causeway pin to bfo's fda5bf7", note = "BOT-CONTRACT1 found the skew (suite d825101, bfo fda5bf7)" },
+]
 
 [[task]]
 id = "suite-m1-m4"
@@ -8292,6 +8380,21 @@ done = "2026-12-04"
 version = "0.39.0"
 body = "The user's request (2026-12-04): remove the nonsensical tests that slow us down. Every test timed (per binary, per test) in the quick and game tiers; removed: bc2-formats' robustness / dbxedit_robustness / fbrb_robustness / writers and bc2-shader's forward_jumps / robust (byte-identical copies of xenolith's frostbite-core and x360-xenos-shader tests over the re-exported code; spec citations moved to xenolith:), the screenshot-only editor tests asset_browser_screenshots and g4::screenshots, inspect_parity.rs folded into inspector_parity.rs (the same four levels loaded once). Sped up: the mod manager's, bfbc2 mods' and the map installer's kill-at-every-step sweeps run their steps side by side, the Port Valdez Rush test leaves the every-stage checks to the game tier's sweep, which now runs its levels side by side, the vegetation tests make each biome's terrain once. Numbers in _rounds/test-prune1/results.json."
 source = "_rounds/test-prune1/results.json (round TEST-PRUNE1, 2026-12-04)"
+
+[[task]]
+id = "test-prune2"
+code = "TEST-PRUNE2"
+title = "Prune the dead and duplicated tests the CI test audit found; the game tier green again"
+lane = "done"
+repos = ["suite", "xenolith", "bfo", "nemesis"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-11"
+version = "0.40.0"
+links = ["TEST-PRUNE1", "CI-FAST1", "CI-32BIT1", "TEST-DATA1"]
+body = "The CI test audit's TEST-PRUNE2 and TEST-PRUNE3 items with the user's rulings of 2026-12-11: tests/goldens deleted (nothing read it) with the runner's goldens entries and its retired-Python list; bc2-install's never-compiled features levelbuild / rebuild / onslaught deleted, Project OPFOR's WW2 install in place (bfbc2 install plan / apply / revert / marks) and the mod manager (bfbc2 mods) retired with their tests; bc2-convert, bc2-formats::shaderdb and bc2-gamefs::meshindex re-export xenolith's copies (xenolith pinned at its main, 0d027cd) and their duplicate tests are gone; Python-format tests without DICE evidence deleted (PY1); whole-export game tests cut to one per era; the runner skips tests ignored as blocked: <TASK> or tool: in every tier; the ONS-PORT-01 sweeps run again without the Onslaught levels (one blocked test waits for ONS-PORT-01); the quick-tier tests that read the game copy are game tier. xenolith's duplicate corpus tests, bfo's dead gate1 / fixture tests and nemesis' tautologies removed. Numbers in _rounds/test-prune2/results.json."
+source = "_rounds/ci-test-audit/results.json; _rounds/test-prune2/results.json (round TEST-PRUNE2, 2026-12-11)"
 
 [[task]]
 id = "testrun"
@@ -8411,7 +8514,7 @@ raised = "2026-12-04"
 started = "2026-12-04"
 done = "2026-12-04"
 owner = "tool-12 (suite)"
-version = "unreleased"
+version = "0.40.0"
 benchmarks = ["TOOL-12"]
 score = { d = 2, t = 2, h = 3.0 }
 est_h = 3.0

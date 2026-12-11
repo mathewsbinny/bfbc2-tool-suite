@@ -297,7 +297,7 @@ pub fn roadmap(reg: &Registry, version: &str, root: &Path) -> String {
         String::new(),
         format!(
             "{} tasks in the registry, {n_open} open; the suite's version {version} (`VERSION`). Every task with its \
-             full scope, decisions and links: `tasks/registry.toml` (`bc2tools tasks show <code>`); every \
+             full scope, decisions and links: `tasks/registry/` (`bc2tools tasks show <code>`); every \
              repository's tasks on one page: battlefield-opfor's `docs/tasks/TASKS.md`.",
             reg.task.len()
         ),
@@ -473,7 +473,7 @@ fn dropped_why(t: &Task, ix: &HashMap<&str, &Task>) -> String {
 /// # Errors
 /// ROADMAP.md has no BEGIN / END GENERATED markers.
 pub fn splice(text: &str, body: &str) -> Result<String, String> {
-    let a = text.find(BEGIN).or_else(|| text.find(BEGIN_OLD));
+    let a = text.find(BEGIN).or_else(|| BEGIN_OLD.iter().find_map(|m| text.find(m)));
     let b = text.find(END);
     match (a, b) {
         (Some(a), Some(b)) if b >= a => {
@@ -499,7 +499,7 @@ pub fn tasks_md(reg: &Registry, version: &str, root: &Path) -> String {
         vec![
         "# Tasks".to_owned(),
         String::new(),
-        "**Generated** by the suite's `bc2tools tasks` from `<suite>/tasks/registry.toml`, the one task registry of \
+        "**Generated** by the suite's `bc2tools tasks` from `<suite>/tasks/registry/`, the one task registry of \
          every repository (round TK0, 2026-11-28): do not edit this page, edit the registry and run `bc2tools tasks` \
          in the suite. The suite's `ROADMAP.md` is written from the same registry."
             .to_owned(),
@@ -654,7 +654,7 @@ pub fn board(reg: &Registry) -> String {
         .collect();
     let data = Json::Obj(vec![
         ("generator".into(), Json::s("bc2tools tasks")),
-        ("registry".into(), Json::s("tasks/registry.toml")),
+        ("registry".into(), Json::s("tasks/registry/")),
         (
             "lanes".into(),
             Json::Arr(

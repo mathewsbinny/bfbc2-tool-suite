@@ -1,0 +1,62 @@
+[[task]]
+id = "conc-all"
+code = "CONC-ALL"
+title = "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair"
+lane = "run"
+repos = ["causeway", "suite", "bfo"]
+category = "navai"
+tags = ["bots", "causeway"]
+raised = "2026-12-11"
+started = "2026-12-11"
+owner = "conc-all"
+links = ["BOT-17", "BOT-18", "BOT-CONTRACT1", "NAV-CONSOLE-01"]
+body = "The user, 2026-12-11: 22 of the 73 NAV-BAKE .cwnav files have no CONC (concealment) layer, and the 3 install bakes (mp_004, mp_005, mp_012gr) predate it (BOT-CONTRACT1), so bots get no grass concealment there. Round CONC-ALL: find the cause, write CONC in every bake (an empty layer where a level has no undergrowth), treat a bake without CONC as stale and rebake it on install or repair, then LIVE-TRAIN-5."
+source = "the user, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
+
+[[task]]
+id = "hk-1211"
+code = "HK-1211"
+title = "Housekeeping queue of 2026-12-11: registry sync, Task Board, local mains, memory, branch sweep, causeway pin, bfo lints, JSON order, spec check, build-cache budget, old worktrees, OPFOR retirement, docs standard"
+lane = "run"
+repos = ["all"]
+category = "repos"
+raised = "2026-12-11"
+started = "2026-12-11"
+links = ["HK-REG", "HK-GIT", "SUITE-CW-PIN", "CLIPPY-HOST1", "DOCS-STD0", "TEST-DATA1"]
+body = "The user's housekeeping queue of 2026-12-11, run after the current rounds (_rounds/HANDOFF_2026-12-07.md). State on 2026-12-11: item 1 (registry sync, GFX-01's text, REPO-04, bfo TASKS.md) and item 9 (spec --check MOD-DEV-1) done by HK-REG; items 3, 5 and 12 running as HK-GIT; item 6 done (SUITE-CW-PIN); item 7 is CLIPPY-HOST1; item 14 is DOCS-STD0 and its rewrite rounds; items 2, 4, 8, 10 and 13 still to run, and TEST-DATA1 queued. Item 11 is a standing rule: never touch _data/win2win-*."
+scope = "1. Task registry sync: the rounds' results and follow-ups; GFX-01's text; REPO-04; regenerate bfo's TASKS.md (HK-REG). 2. Rebuild the Task Board artifact's lanes from the registry (after HK-REG). 3. Fast-forward the local main checkouts (bfo, causeway, xenolith); refresh bfo's untracked utility/bc2tools.exe (HK-GIT). 4. Memory tidy: fold superseded notes into the baseline (the coordinator). 5. Branch sweep: merged branches in all 5 repos, keeping what live packages use (HK-GIT). 6. Causeway pin alignment (SUITE-CW-PIN, done). 7. bfo old lint cleanup, then strict (CLIPPY-HOST1). 8. serde_json preserve_order for the 14 BF43-P4L report files that differ only in JSON key order, then re-prove the affected folders. 9. Suite spec --check: the 4 MOD-DEV-1 citations (HK-REG). 10. A build-cache budget for rust-targets. 11. Never touch _data/win2win-* (the user's ruling). 12. play1, bc1fix1 and gold1 checked against main: keep what is still relevant, delete the rest (HK-GIT). 13. project-opfor-bfbc2 retirement, planned and archived like bf1943-tool-suite: a plan round first (consumers, unique content to move, a git bundle to _data/archive, the docs); the user confirms before the local folder is deleted; never push OPFOR. 14. DOCS-STD (DOCS-STD0, then one rewrite round per repository, bfo first)."
+source = "the user's housekeeping queue, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
+decisions = [
+    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11", choice = "do not touch _data/win2win-* in any clean-up" },
+]
+
+[[task]]
+id = "hk-git"
+code = "HK-GIT"
+title = "Housekeeping items 3, 5 and 12: local main checkouts fast-forwarded, merged branches swept in all 5 repositories, play1 / bc1fix1 / gold1 checked against main"
+lane = "run"
+repos = ["all"]
+category = "repos"
+raised = "2026-12-11"
+started = "2026-12-11"
+owner = "hk-git"
+parent = "hk-1211"
+links = ["HK-1211"]
+body = "Fast-forward the local main checkouts (bfo was 195 behind; causeway, xenolith) and refresh bfo's untracked utility/bc2tools.exe; delete merged branches in all 5 repositories, keeping every branch a live-queue package uses; check play1, bc1fix1 and gold1 against main and keep only what is still relevant."
+source = "the user's housekeeping queue, 2026-12-11"
+
+[[task]]
+id = "uninstall-eras"
+code = "UNINSTALL-ERAS"
+title = "The era port steps write through the install ledger, so a single-era uninstall also restores the folder"
+lane = "run"
+repos = ["bfo"]
+category = "release"
+tags = ["setup", "baseline"]
+raised = "2026-12-11"
+started = "2026-12-11"
+owner = "uninstall-eras"
+depends = ["uninstall-restore"]
+links = ["UNINSTALL-RESTORE"]
+body = "Follow-up of UNINSTALL-RESTORE (the user, 2026-12-11), built on its branch: the BFBC1, BF1943 and Onslaught port steps, mp-navmeshes, mp-bots and gm3-data are captured in the ledger like the core steps, so uninstall --era <one era> removes exactly what that era added and --era all no longer relies on the sweep. Runtime change through LIVE-TRAIN-5 with UNINSTALL-RESTORE."
+source = "the user, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
