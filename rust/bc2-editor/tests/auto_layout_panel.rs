@@ -55,7 +55,7 @@ fn laguna(game: &Game, dir: &Path) -> PathBuf {
 }
 
 #[test]
-#[ignore = "TOOL-11: export reader reads engine MP_003, editor the routed one (XVAL-EDIT-1)"]
+#[ignore = "blocked: TOOL-11: export reader reads engine MP_003, editor the routed one (XVAL-EDIT-1)"]
 // spec: XVAL-PLACE-2, XVAL-PLACE-3, XVAL-PLACE-4, XLAY-AUTO-1
 fn the_auto_layout_is_proposed_drawn_accepted_and_validated() {
     let _gate = crate::gate();
@@ -185,7 +185,7 @@ fn the_auto_layout_is_proposed_drawn_accepted_and_validated() {
 }
 
 #[test]
-#[ignore = "game tier: a real level in the editor; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: a real level in the editor; bc2tools test game runs it"]
 // spec: XLAY-AUTO-2, XLAY-AUTO-3, XVAL-PLACE-6, XVAL-PLACE-7, XVAL-PLACE-8
 fn several_proposals_side_by_side_with_vehicles_and_the_areas_after_accept() {
     let _gate = crate::gate();

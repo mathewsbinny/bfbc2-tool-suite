@@ -5,11 +5,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/havok.rs:577-645"
+     "ref": "xenolith:middleware/havok/src/convert.rs:577-645"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/havok.rs:745"
+     "ref": "xenolith:middleware/havok/src/convert.rs:745"
     },
     {
      "kind": "retired-test",
@@ -17,11 +17,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/havok_tests.rs::a_byte_converted_as_two_widths_is_refused"
+     "ref": "xenolith:middleware/havok/src/convert_tests.rs::a_byte_converted_as_two_widths_is_refused"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/havok_tests.rs::refusals_and_the_reference"
+     "ref": "xenolith:middleware/havok/src/convert_tests.rs::refusals_and_the_reference"
     },
     {
      "kind": "data",
@@ -75,19 +75,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/mesh.rs:236"
+     "ref": "xenolith:engines/frostbite/src/mesh.rs:236"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/mesh_tests.rs::swaps_by_value_width"
+     "ref": "xenolith:engines/frostbite/src/mesh_tests.rs::swaps_by_value_width"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert"
+     "ref": "xenolith:engines/frostbite/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps"
+     "ref": "xenolith:engines/frostbite/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps"
     },
     {
      "kind": "retired-test",
@@ -104,11 +104,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:146-245"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:146-245"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:645"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:144"
     },
     {
      "kind": "retired-test",
@@ -120,7 +120,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/terrain.rs::quadtree"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs::quadtree"
     },
     {
      "kind": "data",
@@ -137,11 +137,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/wavport.rs:147-190"
+     "ref": "xenolith:engines/frostbite/src/wavport.rs:145-188"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/audio.rs:85-97"
+     "ref": "xenolith:engines/frostbite/src/audio.rs:85-97"
     },
     {
      "kind": "retired-test",
@@ -149,11 +149,11 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference"
+     "ref": "xenolith:engines/frostbite/src/audio_tests.rs::groups_as_the_reference"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/audio_tests.rs::layout_of_frames"
+     "ref": "xenolith:engines/frostbite/src/audio_tests.rs::layout_of_frames"
     },
     {
      "kind": "data",
@@ -190,7 +190,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:146-245"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:146-245"
     },
     {
      "kind": "doc",
@@ -211,7 +211,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/texcheck.rs:162-196"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs:162-196"
     },
     {
      "kind": "retired-code",
@@ -223,7 +223,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texcheck.rs::correlation_exact"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs::correlation_exact"
     },
     {
      "kind": "retired-test",
@@ -246,11 +246,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_port.py:1-30"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/driver.rs:14-31"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/driver.rs:64-120"
     },
     {
@@ -288,11 +288,11 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught.rs:549-568"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught.rs:1049-1058"
     },
     {
@@ -300,7 +300,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_onslaught.py:24-72"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught.rs::report_text"
     },
     {
@@ -310,18 +310,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "The console Onslaught import gives the retired Python's work files",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/linux.rs:244-330"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/linux.rs:354-370"
     },
     {
@@ -329,7 +329,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:57-73"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/linux.rs::cull_slots"
     },
     {
@@ -339,18 +339,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "The Linux base stage gives the retired Python's work files; its cull slots",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/mode.rs:125-170"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/mode.rs:221-240"
     },
     {
@@ -358,7 +358,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_mode.py:45-54"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/mode.rs::doors"
     },
     {
@@ -368,18 +368,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The Onslaught mode stage gives the retired Python's work files",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/loadset.rs:119-140"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/loadset.rs:199-305"
     },
     {
@@ -387,7 +387,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_loadset.py:46-54"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/loadset.rs::manifest_blocks"
     },
     {
@@ -397,18 +397,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-4",
-   "status": "verified",
+   "status": "implemented",
    "title": "The load set stage gives the retired Python's work files; the closure's order",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/vehicles.rs:52-90"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/vehicles.rs:94-150"
     },
     {
@@ -416,7 +416,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_vehicles.py:30-40"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/vehicles.rs::gone_follows_the_vehicle_name"
     },
     {
@@ -426,22 +426,22 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-5",
-   "status": "verified",
+   "status": "implemented",
    "title": "The vehicles stage gives the retired Python's work files",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/soldiers.rs:132-245"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/soldiers.rs:355-420"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught.rs:79-144"
     },
     {
@@ -449,7 +449,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_soldiers.py:45-60"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/soldiers.rs::blueprint_takes_the_console_kit"
     },
     {
@@ -459,18 +459,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-6",
-   "status": "verified",
+   "status": "implemented",
    "title": "The soldiers stage gives the retired Python's work files; its class map and notes' order",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/shaders.rs:98-124"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/shaders.rs:244-428"
     },
     {
@@ -482,7 +482,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_shaders.py:38-55"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/shaders.rs::patterns_and_donors"
     },
     {
@@ -507,15 +507,15 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/markv.rs:489-520"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/markv.rs:640-680"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/files.rs:9-21"
     },
     {
@@ -523,11 +523,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_markv.py:37-48"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/markv.rs::restore_spawn_grafts_and_copies_the_fields_that_named_it"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/markv.rs::console_layouts_find_the_record_after_its_guid"
     },
     {
@@ -537,18 +537,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-8",
-   "status": "verified",
+   "status": "implemented",
    "title": "The Mark V stage gives the retired Python's work files; its base and its texture check",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/input.rs:121-175"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/input.rs:236-292"
     },
     {
@@ -556,11 +556,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_input.py:54-79"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/input.rs::an_ai_seat_and_its_radius_stay"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/input.rs::the_role_rule_without_a_counterpart"
     },
     {
@@ -570,22 +570,22 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-9",
-   "status": "verified",
+   "status": "implemented",
    "title": "The input stage gives the retired Python's work files",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/deps.rs:181-200"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/deps.rs:218-232"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/files.rs:9-21"
     },
     {
@@ -593,7 +593,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_deps.py:31-39"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/deps.rs::the_first_name_with_a_prefix_in_insertion_order"
     },
     {
@@ -603,18 +603,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-10",
-   "status": "verified",
+   "status": "implemented",
    "title": "The dependency stage gives the retired Python's work files; stock sources only",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/cull.rs:139-182"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/cull.rs:184-211"
     },
     {
@@ -622,7 +622,7 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_cull.py:42-58"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/cull.rs::levels_and_paths"
     },
     {
@@ -632,18 +632,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-11",
-   "status": "verified",
+   "status": "implemented",
    "title": "The cull stage gives the retired Python's work files; culltree runs as its own command",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/loading.rs:88-123"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/loading.rs:149-215"
     },
     {
@@ -651,11 +651,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_loading.py:28-41"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/loading.rs::movie_in_startup"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/loading.rs::entries"
     },
     {
@@ -665,18 +665,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-12",
-   "status": "verified",
+   "status": "implemented",
    "title": "The loading stage gives the retired Python's work files",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/hud.rs:266-282"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/hud.rs:317-380"
     },
     {
@@ -684,11 +684,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_hud.py:67-92"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/hud.rs::never_patches_twice"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/hud.rs::records_and_names"
     },
     {
@@ -698,18 +698,18 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-13",
-   "status": "verified",
+   "status": "implemented",
    "title": "The HUD stage gives the retired Python's work files; its movie edits in process",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/icons.rs:589-772"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/icons.rs:793-832"
     },
     {
@@ -717,11 +717,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_icons.py:55-75"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/icons.rs::references_name_the_partition"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/icons.rs::chains_in_order"
     },
     {
@@ -731,34 +731,34 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-14",
-   "status": "verified",
+   "status": "implemented",
    "title": "The icons stage gives the retired Python's work files; the preview's encoding",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/audit.rs:306-380"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/audit.rs:497-620"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/audit.rs:923-1061"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/audit.rs::a_mesh_set_that_does_not_parse_is_a_gap_not_a_pass"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/audit.rs::instances_surfaces_and_known_gaps"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/audit.rs::a_mesh_entry_without_part_names_does_not_count"
     },
     {
@@ -768,14 +768,14 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-15",
-   "status": "verified",
+   "status": "observed",
    "title": "The shader audit gives the retired Python's report",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/driver.rs:64-140"
     },
     {
@@ -783,11 +783,11 @@
      "ref": "opfor@5d0feba23202:src/tools/onslaught/console_port.py:57-86"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/driver.rs::stages_per_level_and_restart"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/driver.rs::napisals_blocks_go"
     },
     {
@@ -797,34 +797,34 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-16",
-   "status": "verified",
+   "status": "implemented",
    "title": "The driver's plan is the retired Python's",
    "variants": "Xbox 360"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/sectoroff.rs:74-108"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/napisal.rs:210-255"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/squads.rs:89-169"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/sectoroff.rs::guids_entries_and_agreement"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/napisal.rs::templates_spawners_and_counts"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/squads.rs::positions_and_lines"
     },
     {
@@ -834,7 +834,7 @@
    ],
    "file": "spec/transforms/console.md",
    "id": "XCONS-ONS-17",
-   "status": "verified",
+   "status": "observed",
    "title": "The Napisal-level fixes give the retired Python's work files",
    "variants": "PC"
   }

@@ -37,6 +37,7 @@ fn timed(inst: &Install, lv: &str) -> Report {
 
 // spec: LVCHK-REG-3, LVCHK-REF-4, LVCHK-AI-1, LVCHK-ERA-1
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn av_p18_stock_opfor_and_bfbc1_levels() {
     let _gate = crate::gate();
     let Some(game) = game_dir() else {

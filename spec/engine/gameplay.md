@@ -70,7 +70,7 @@ a new mode (OPFOR's Onslaught) keeps `CONQUEST` and changes only its `ModeID`.
 
 [exe: BFBC2Game.exe 0x5680C0 maps MatchmakingQueryID to the stats category]
 [data: OPFOR's Onslaught with the console's ONSLAUGHT query id kept no score or stats (play test 2026-10-29)]
-[doc: rust/bc2-install/src/onslaught/mode.rs:35-43] [doc: bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:251-253]
+[doc: retired: rust/bc2-install/src/onslaught/mode.rs:35-43] [doc: bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:251-253]
 
 ### GAME-MODE-5: The UI tests ModeID against "conquest"
 
@@ -282,7 +282,7 @@ raised); every PC Conquest flag has 0. The console's Onslaught rule "the defende
 carry over as data. Why: the update skips a point whose progress belongs to the named team (ONS-CAP-3).
 
 [data: Onslaught play tests 2026-10-29 on PC: a flag with 1 was lowered but not raised by the attackers; with A 0 and B 2, A was captured and B not; every PC Conquest flag 0]
-[doc: rust/bc2-install/src/onslaught/mode.rs:9-11] [doc: bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:249-250]
+[doc: retired: rust/bc2-install/src/onslaught/mode.rs:9-11] [doc: bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:249-250]
 
 ### GAME-CQ-9: Objectives are not on hill tops
 
@@ -590,7 +590,7 @@ playtest: the game playing the longer chain.
 [data: E4-rest2 sweep, 2026-11-27: on all 30 Rush and Squad Rush levels a stage inserted between every two stages (57 insertions, 72 - 900 copies and 15 - 238 connections a level): each plays between the two with every old stage as before and, taken out again, gives back every instance, stage state and connection; 42 connections had no counterpart to split (0 - 5 a level); MP_006's dormant sixth forward base is not copied with its last stage; Port Valdez (mp_012gr) with a stage inserted after the first built in 28 - 37 s and held by `export::check`]
 [test: rust/bc2-levelwrite/tests/rush_stages.rs::every_rush_level_is_wired_stage_by_stage]
 [test: rust/bc2-levelwrite/tests/rush_stages.rs::stages_added_and_taken_out_on_a_synthetic_level]
-[test: rust/bc2-levelwrite/tests/rush_stages.rs::port_valdez_with_a_stage_inserted_exports]
+[test: retired: rust/bc2-levelwrite/tests/rush_stages.rs::port_valdez_with_a_stage_inserted_exports]
 [code: rust/bc2-levelwrite/src/rushstage.rs:703-1053]
 
 ### GAME-RULES-1: The round's rules and DICE's values for them

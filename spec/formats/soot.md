@@ -29,7 +29,7 @@ The file ends exactly after the tail; a 16-byte file is the empty form (TERR-SOO
 console converter walks (`soot_mesh`), confirmed on every PC file.
 
 [test: retired: core/tests/test_spec_probes.py::resources]
-[code: rust/bc2-convert/src/terrain.rs:647-704]
+[code: xenolith:engines/frostbite/src/terrain.rs:647-702]
 [data: spec/probes/resources.py on DICE's bundles, 2026-11-23: 40 distinct SootMesh entries (90 live), 40 of 40 fit to the last byte; first word 18 in all; boxes 2, 4, 8, 10 or 27; indices below the vertex count in 40]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
@@ -45,7 +45,7 @@ Xbox 360 files it converts, not of the PC set, so a 16-byte console file (BF1943
 converted.
 
 [test: retired: core/tests/test_spec_probes.py::resources]
-[code: rust/bc2-convert/src/terrain.rs:678-683]
+[code: xenolith:engines/frostbite/src/terrain.rs:673-678]
 [data: spec/probes/resources.py, 2026-11-23: stride 12 x 34, 16 x 6]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

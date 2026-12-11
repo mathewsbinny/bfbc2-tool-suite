@@ -1,4 +1,4 @@
-//! Round TG2's writers on DICE's data in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a
+//! Round TG2's writers on DICE's data in battlefield-opfor's game copy (run by `bc2tools test game`; ignored by a
 //! plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test terrain_visual_corpus -- --ignored --nocapture
@@ -91,7 +91,7 @@ fn corpus(g: &Path, bundle: &str, keep: impl Fn(&str, &str) -> bool) -> Vec<(Str
 
 // spec: TERR-VT-8, WATER-VIS-6
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn dice_visual_terrains_and_waters_round_trip() {
     let Some(g) = game() else {
         println!("no game copy: skipped");
@@ -162,7 +162,7 @@ fn half(h: u16) -> f32 {
 
 // spec: TGEN-OCC-1
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn dice_occlusion_maps_encode_as_dice_lays_them_out() {
     let Some(g) = game() else {
         println!("no game copy: skipped");
@@ -266,7 +266,7 @@ fn textures(db: &shaderdb::ShaderDb<'_>, entry: &str) -> Vec<String> {
 
 // spec: TGEN-VIS-4
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn a_donor_terrains_entries_clone_under_a_new_name() {
     let Some(g) = game() else {
         println!("no game copy: skipped");

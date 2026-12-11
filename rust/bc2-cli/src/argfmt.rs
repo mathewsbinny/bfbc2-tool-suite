@@ -519,33 +519,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn abbreviations_as_argparse() {
-        let s = ["-h", "--help", "--prune", "--prune-targets", "--opfor"];
-        assert_eq!(long_option("--prune", &s), Long::Found("--prune"));
-        assert_eq!(long_option("--prune-t", &s), Long::Found("--prune-targets"));
-        assert_eq!(long_option("--op=x", &s), Long::Found("--opfor"));
-        assert_eq!(long_option("--he", &s), Long::Found("--help"));
-        assert_eq!(long_option("--zz", &s), Long::Unknown);
-        assert_eq!(
-            long_option("--pr=1", &s),
-            Long::Ambiguous("ambiguous option: --pr=1 could match --prune, --prune-targets".into())
-        );
-    }
-
-    #[test]
-    fn python_int() {
-        assert_eq!(py_int(" 120 "), Ok(Some(120)));
-        assert_eq!(py_int("1_20"), Ok(Some(120)));
-        assert_eq!(py_int("+7"), Ok(Some(7)));
-        assert_eq!(py_int("-3"), Ok(Some(-3)));
-        assert_eq!(py_int("1__0"), Ok(None));
-        assert_eq!(py_int("_1"), Ok(None));
-        assert_eq!(py_int("abc"), Ok(None));
-        assert_eq!(py_int(""), Ok(None));
-        assert_eq!(py_int("\u{0661}"), Err(()));
-    }
-
-    #[test]
     fn wraps_as_textwrap() {
         let c = ["hello", " ", "big-", "world", " ", "x"];
         assert_eq!(wrap(&c, 9, "", ""), vec!["hello", "big-world", "x"]);

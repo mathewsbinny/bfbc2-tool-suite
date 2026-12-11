@@ -70,6 +70,7 @@ fn both_themes(h: &mut Headless, app: &mut EditorApp, name: &str) {
 /// level's layer data's, in the outliner, the simplified view and the game-accurate view.
 // spec: GAME-RUSH-9
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn mode_view_layer_hides_by_mode_and_rush_stage() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {
@@ -293,6 +294,7 @@ fn rank_corr(a: &[f64], b: &[f64]) -> f64 {
 /// dark and blue; the simplified view's tint follows.
 // spec: RNDR-WTHR-6, RNDR-WTHR-7
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn weather_states_in_both_views() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {
@@ -445,6 +447,7 @@ fn weather_states_in_both_views() {
 /// `ActiveState` (`default`, dark).
 // spec: RNDR-WTHR-6
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn game_view_opens_on_the_spawn_switch() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {

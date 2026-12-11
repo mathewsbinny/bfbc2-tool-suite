@@ -28,7 +28,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 
 PC little-endian, Xbox 360 big-endian. Format, flags, size and mip count carry over unchanged from console to PC.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:43-45] [code: rust/bc2-convert/src/texture.rs:272-309] [code: rust/bc2-convert/src/texcheck.rs:11-20] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages] [test: rust/bc2-render/src/material.rs::texture_header_checks] [data: 3,010 distinct PC ITexture entries of the game copy (2026-11-19): version 3 in all (the 1,184 wrapped ones read after TEX-WRAP-1); of the 1,826 unwrapped, type 0 x 1,808, 1 x 18, depth 0 in all] [doc: docs/formats/console_convert.md:77-81]
+Evidence: [code: rust/bc2-convert/src/texture.rs:43-45] [code: rust/bc2-convert/src/texture.rs:272-309] [code: xenolith:engines/frostbite/src/texcheck.rs:11-20] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages] [test: rust/bc2-render/src/material.rs::texture_header_checks] [data: 3,010 distinct PC ITexture entries of the game copy (2026-11-19): version 3 in all (the 1,184 wrapped ones read after TEX-WRAP-1); of the 1,826 unwrapped, type 0 x 1,808, 1 x 18, depth 0 in all] [doc: docs/formats/console_convert.md:77-81]
 
 ### TEX-HDR-2: PC level sizes and file length
 
@@ -116,7 +116,7 @@ Status: **verified** · Variants: PC
 After the header: each level's units (blocks or texels) in rows, top to bottom, level 0 first. A cube map is face
 after face (+X first, in the file's face order), each face with all its levels.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:487-538] [code: rust/bc2-convert/src/texcheck.rs:20] [test: rust/bc2-convert/src/texcheck.rs::levels_of_a_header] [test: retired: bfbc2-console-convert/tests/test_texture_helpers_native.py::main] [doc: docs/formats/console_convert.md:104-105]
+Evidence: [code: rust/bc2-convert/src/texture.rs:487-538] [code: xenolith:engines/frostbite/src/texcheck.rs:20] [test: xenolith:engines/frostbite/src/texcheck.rs::levels_of_a_header] [test: retired: bfbc2-console-convert/tests/test_texture_helpers_native.py::main] [doc: docs/formats/console_convert.md:104-105]
 
 ### TEX-PC-2: Block encodings the suite decodes
 
@@ -128,7 +128,7 @@ and 20 are decoded by `texcheck` as BC5 (two DXT5-style alpha blocks, red then g
 them (TEX-FMT-1, RNDR-DX9-7: DXT5 / BC3); task NRM-BC3 moves the suite's decoders to BC3. The DXT5 alpha block: two
 8-bit end values and 16 3-bit indices, eight values when end 0 > end 1, else six and 0, 255.
 
-Evidence: [code: rust/bc2-convert/src/texcheck.rs:103] [code: rust/bc2-convert/src/texture.rs:541-560] [test: rust/bc2-convert/src/texcheck.rs::dxt1_block] [test: retired: rust/bc2-convert/src/texcheck.rs::bc5_and_l8] [test: retired: bfbc2-console-convert/tests/test_texture_helpers_native.py::main]
+Evidence: [code: xenolith:engines/frostbite/src/texcheck.rs:20] [code: rust/bc2-convert/src/texture.rs:541-560] [test: xenolith:engines/frostbite/src/texcheck.rs::dxt1_block] [test: retired: rust/bc2-convert/src/texcheck.rs::bc5_and_l8] [test: retired: bfbc2-console-convert/tests/test_texture_helpers_native.py::main]
 
 ### TEX-PC-3: Textures the suite writes from pictures
 
@@ -137,7 +137,7 @@ Status: **verified** · Variants: PC
 The suite's writer makes each level by 2 x 2 averaging down to 1 x 1, and encodes DXT1 (with or without 1-bit
 alpha) and DXT5 alpha blocks along each block's principal axis; L8 atlases are halved with round-half-up.
 
-Evidence: [code: rust/bc2-convert/src/texwrite.rs:119] [test: rust/bc2-convert/src/texwrite.rs::mips_down_to_one] [test: rust/bc2-convert/src/texwrite.rs::flat_block_is_one_colour] [test: rust/bc2-convert/src/texwrite.rs::l8_rounds_up_halves]
+Evidence: [code: xenolith:engines/frostbite/src/texwrite.rs:119] [test: xenolith:engines/frostbite/src/texwrite.rs::mips_down_to_one] [test: xenolith:engines/frostbite/src/texwrite.rs::flat_block_is_one_colour] [test: xenolith:engines/frostbite/src/texwrite.rs::l8_rounds_up_halves]
 
 ## Xbox 360 data (XenonTexture)
 

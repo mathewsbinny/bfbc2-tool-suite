@@ -36,6 +36,7 @@ fn opfor() -> Option<PathBuf> {
 }
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn warehouse_as_the_harness_draws_it() {
     let _gate = crate::gate();
     let Some(root) = opfor() else {

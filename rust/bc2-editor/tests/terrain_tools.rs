@@ -410,7 +410,7 @@ fn terrain_brushes_through_the_interface() {
 /// Sculpt and paint on MP_005 and SP_01 as loaded (game tier): a raise and a material dab committed as strokes, the
 /// scene's heights following, the material target beside the height field, undo back to DICE's heights.
 #[test]
-#[ignore = "game tier: MP_005's and SP_01's terrains; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: MP_005's and SP_01's terrains; bc2tools test game runs it"]
 fn terrain_strokes_on_real_levels() {
     use bc2_editor::edit::Doc;
     use bc2_editor::sculpt::{BrushSettings, paint_dab, sculpt_dab};

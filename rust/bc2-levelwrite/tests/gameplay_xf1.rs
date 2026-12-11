@@ -54,6 +54,7 @@ fn closed(w: &LevelWriter, start: &str) -> usize {
 }
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn typed_gameplay_operations_on_valparaiso() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

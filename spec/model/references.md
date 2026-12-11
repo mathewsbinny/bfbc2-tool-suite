@@ -143,7 +143,7 @@ without case: `levels/mp_005/foo/<guid>` names the entry `Levels/MP_005/Foo.dbx`
 name; a partition does not name itself (TYPE-ATTR-1).
 
 [code: rust/bc2-levelwrite/src/export.rs:1610-1615] [code: rust/bc2-scene/src/scene.rs:674-710]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ## 4. Resolution
 
@@ -160,7 +160,7 @@ Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited
 
 ### REF-RES-2: External references resolve through the bundle stack
 
-Status: **verified**
+Status: **implemented**
 
 An external reference resolves to the instance with that GUID in the partition of that path, found in the bundles
 the referring level loads, in their precedence order (PREC-ORD): the first bundle with a live entry of that name
@@ -168,8 +168,10 @@ decides, and a `*deleted*` marker first hides the name. The suite's export check
 a new level (8,578 references into 777 partitions on SP_01).
 
 [code: rust/bc2-levelwrite/src/export.rs:1572-1631] [code: rust/bc2-levelwrite/src/export.rs:254-273]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 [doc: docs/editor/EDITOR_ARCHITECTURE.md:1108-1112]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### REF-RES-3: Stock data has dangling external references
 
@@ -203,7 +205,7 @@ does not create it, and the placement reads a null blueprint during the level ch
 Island's first load).
 
 [exe: BFBC2Game.exe 0x6EFCA4, null blueprint read in the level checksum]
-[code: rust/bc2-install/src/levelbuild/closure.rs:167-177] [doc: docs/editor/EDITOR_ARCHITECTURE.md:171-172]
+[code: retired: rust/bc2-install/src/levelbuild/closure.rs:167-177] [doc: docs/editor/EDITOR_ARCHITECTURE.md:171-172]
 
 ## 5. Removing a target
 

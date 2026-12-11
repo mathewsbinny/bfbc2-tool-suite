@@ -131,7 +131,7 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 
 // spec: TGEN-RING-1, TERR-HF-12
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn dices_single_ring_terrains_are_stitched_so() {
     let Some(g) = game() else {
         println!("no game copy: skipped");

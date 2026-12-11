@@ -79,7 +79,7 @@
      "ref": "OPFOR's Wake Island install: copied on-demand waves of mp_common resolved to a null wave on the client; the unwrapped copies play"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148"
     },
     {
@@ -125,7 +125,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/wake_install.py:147-149"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148"
     },
     {

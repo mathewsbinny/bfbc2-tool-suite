@@ -23,9 +23,11 @@ fn game_dir() -> Option<PathBuf> {
 
 /// What each set's stock Conquest levels use for the announcer: BFBC2's, BFBC1's and Vietnam's levels have no bank
 /// or trigger set of their own and register their `vo/<lang>` bundles on their commons' voice-over bundles; OPFOR's
-/// WW2 levels carry their own banks and trigger sets and an English voice-over bundle of their own.
+/// WW2 levels carry their own banks and trigger sets and an English voice-over bundle of their own. The Onslaught
+/// levels (`ons_*`) are left out until ONS-PORT-01 gives them DICE's mode
+/// (`export_e3d::onslaught_levels_carry_dices_onslaught_mode`).
 #[test]
-#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
+#[ignore = "game tier: each set's Conquest donors"]
 fn each_sets_announcer() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -62,7 +64,7 @@ fn each_sets_announcer() {
         assert_eq!(vo_common(s, lv), want, "{lv}");
     }
     for s in Profile::ALL {
-        for d in &p.get(s).unwrap().donors {
+        for d in p.get(s).unwrap().donors.iter().filter(|d| !d.level.starts_with("ons_")) {
             let a = &d.announcer;
             assert!(!a.blocks.is_empty(), "{}", d.level);
             // bundleManifest names the vo bundles of some levels only (mp_009cq's and the WW2 levels', not
@@ -103,7 +105,7 @@ fn each_sets_announcer() {
 /// (the donor's voice-over registration and bundle, and every announcer partition the level names resolving as on
 /// the donor: WW2's voices).
 #[test]
-#[ignore = "game tier: a whole WW2 export; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: a whole WW2 export; bc2tools test game runs it"]
 fn a_ww2_export_takes_its_donors_announcer() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

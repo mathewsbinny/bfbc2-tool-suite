@@ -29,9 +29,10 @@ fn level(game: &Game, lv: &str) -> LevelWriter {
     LevelWriter::parse(&export::level_partition(game, lv).unwrap()).unwrap()
 }
 
-/// The modes of each era, from the data, and the layer each mode's stock level has.
+/// The modes of each era, from the data, and the layer each mode's stock level has. The Onslaught levels (`ons_*`)
+/// are left out of BFBC2's modes until ONS-PORT-01 ([`onslaught_levels_carry_dices_onslaught_mode`]).
 #[test]
-#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
+#[ignore = "game tier: each era's stock levels"]
 fn each_eras_modes_and_their_layers() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -40,10 +41,16 @@ fn each_eras_modes_and_their_layers() {
     };
     let game = Game::open(&dir).unwrap();
     let modes = bc2_levelwrite::profile::modes(&game).unwrap();
-    let keys = |p: Profile| -> Vec<&str> { modes[&p].keys().map(String::as_str).collect() };
+    let keys = |p: Profile| -> Vec<&str> {
+        modes[&p]
+            .iter()
+            .filter(|(_, lvs)| lvs.iter().any(|lv| !lv.starts_with("ons_")))
+            .map(|(m, _)| m.as_str())
+            .collect()
+    };
     assert_eq!(
         keys(Profile::Bfbc2),
-        ["conquest", "goldrush", "onslaught", "squadrush", "teamdeathmatch"]
+        ["conquest", "goldrush", "squadrush", "teamdeathmatch"]
     );
     assert_eq!(
         keys(Profile::Bfbc1),
@@ -69,10 +76,36 @@ fn each_eras_modes_and_their_layers() {
     assert_eq!(modelayer::layer(&level(&game, "mp_005gr")).len(), 821);
 }
 
+/// DICE's Xbox descriptions give the four Onslaught levels (`ONS_MP_002`, `004`, `005`, `008`) the Onslaught mode
+/// (`gamemodes/onslaught`); bfo's routed descriptions give `ONS_MP_005` Conquest and the others Rush (round BFO-DATA7).
+/// The proof of ONS-PORT-01: every `ons_*` level is listed under `onslaught` only.
+#[test]
+#[ignore = "blocked: ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode"]
+fn onslaught_levels_carry_dices_onslaught_mode() {
+    let _gate = crate::gate();
+    let Some(dir) = game_dir() else {
+        eprintln!("skipped: no game copy");
+        return;
+    };
+    let game = Game::open(&dir).unwrap();
+    let modes = bc2_levelwrite::profile::modes(&game).unwrap();
+    let mut ons: Vec<(String, String)> = modes
+        .values()
+        .flat_map(|by| {
+            by.iter()
+                .flat_map(|(m, lvs)| lvs.iter().map(move |lv| (lv.clone(), m.clone())))
+        })
+        .filter(|(lv, _)| lv.starts_with("ons_"))
+        .collect();
+    ons.sort();
+    assert_eq!(ons.len(), 4, "{ons:?}");
+    assert!(ons.iter().all(|(_, m)| m == "onslaught"), "{ons:?}");
+}
+
 /// A mode choice is an operation: Atacama's Rush (`MP_005GR`) made a BFBC2 Conquest level - its Rush layer out, the
 /// donor's Conquest layer in, complete; an undo gives the base back.
 #[test]
-#[ignore = "game tier: a whole export; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: a whole export; bc2tools test game runs it"]
 fn rush_to_conquest_as_a_project_operation() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

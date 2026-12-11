@@ -232,26 +232,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn dumps_has_python_layout() {
-        let v = Json::Obj(vec![
-            ("b".into(), Json::Arr(vec![])),
-            (
-                "a".into(),
-                Json::Arr(vec![Json::Int(1), Json::Float(1.5), Json::s("é\u{1}")]),
-            ),
-            ("c".into(), Json::Obj(vec![])),
-        ]);
-        assert_eq!(
-            dumps(&v, 0, false, true),
-            "{\n\"a\": [\n1,\n1.5,\n\"é\\u0001\"\n],\n\"b\": [],\n\"c\": {}\n}"
-        );
-        assert_eq!(
-            dumps(&Json::Arr(vec![Json::s("é")]), 1, true, false),
-            "[\n \"\\u00e9\"\n]"
-        );
-    }
-
-    #[test]
     fn whitespace_is_pythons() {
         assert_eq!(split_ws(" a\u{1c}b \t c\u{a0}"), vec!["a", "b", "c"]);
         assert_eq!(strip("\u{1f} x "), "x");

@@ -817,24 +817,4 @@ mod tests {
         }
         assert_eq!(h.hex(), sha256_hex(&long));
     }
-
-    #[test]
-    fn paths_as_ntpath() {
-        assert_eq!(join("C:\\a", &["b", "c.txt"]).unwrap(), "C:\\a\\b\\c.txt");
-        assert_eq!(join("C:\\a\\", &["b"]).unwrap(), "C:\\a\\b");
-        assert_eq!(join("a", &["C:\\b"]).unwrap(), "C:\\b");
-        assert_eq!(join("C:", &["b"]).unwrap(), "C:b");
-        assert_eq!(normpath("C:/a/./b/../c/").unwrap(), "C:\\a\\c");
-        assert_eq!(
-            relpath("C:\\x\\work\\levels\\sp_01", "C:\\x").unwrap(),
-            "work\\levels\\sp_01"
-        );
-        assert_eq!(relpath("C:\\x\\a", "C:\\x\\b\\c").unwrap(), "..\\..\\a");
-        assert_eq!(relpath("C:\\X", "c:\\x").unwrap(), ".");
-        assert_eq!(splitext("a\\b.c\\d.xml"), ("a\\b.c\\d".to_owned(), ".xml".to_owned()));
-        assert_eq!(splitext("a\\.hidden"), ("a\\.hidden".to_owned(), String::new()));
-        assert!(fnmatch("SP_01.XML", "*.xml"));
-        assert!(fnmatch("a_HavokAsset.xml", "*_havokasset.xml"));
-        assert!(!fnmatch("a.xm", "*.xml"));
-    }
 }

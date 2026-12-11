@@ -59,7 +59,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/granny_edit.rs:1"
+     "ref": "xenolith:middleware/granny/src/edit.rs:1"
     },
     {
      "kind": "retired-doc",
@@ -159,15 +159,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/granny.rs:103-196"
+     "ref": "xenolith:middleware/granny/src/convert.rs:103-196"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/granny.rs::minimal_resource"
+     "ref": "xenolith:middleware/granny/src/convert.rs::minimal_resource"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/granny.rs::swaps_like_python_slices"
+     "ref": "xenolith:middleware/granny/src/convert.rs::swaps_like_python_slices"
     },
     {
      "kind": "retired-test",
@@ -192,7 +192,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/granny_edit.rs:1"
+     "ref": "xenolith:middleware/granny/src/edit.rs:1"
     },
     {
      "kind": "retired-test",

@@ -64,7 +64,7 @@
      "ref": "rust/bc2-levelwrite/tests/export_e3b.rs::the_campaign_checklist"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     },
     {
@@ -160,7 +160,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs::root_files_and_names"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     }
    ],
@@ -216,17 +216,21 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     },
     {
      "kind": "doc",
      "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1177-1179"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/export.md",
    "id": "XEXP-RO-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "The game copy is read only"
   },
   {
@@ -240,7 +244,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:2679-2807"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     },
     {

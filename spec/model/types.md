@@ -343,7 +343,7 @@ a class lists its members in the same order (the catalogue's `order`), so the da
 class.
 
 [inferred: no tag or attribute names a class definition (TYPE-ELEM-1, TYPE-ATTR-1); the importer's catalogue builds field order, shapes and defaults per class from the partitions themselves, which would be unnecessary with a schema in the files]
-[code: rust/bc2-convert/src/dbxcatalogue.rs:39-59]
+[code: xenolith:engines/frostbite/src/dbxcatalogue.rs:41-61]
 
 ### TYPE-SCH-2: The suite learns types from the data
 

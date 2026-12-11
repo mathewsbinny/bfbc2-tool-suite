@@ -53,7 +53,7 @@ fn atacama(game: &Game, dir: &Path) -> PathBuf {
 }
 
 #[test]
-#[ignore = "game tier: a real level in the editor; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: a real level in the editor; bc2tools test game runs it"]
 // spec: XVAL-CULL-4
 fn problems_panel_shows_the_rules_live() {
     let _gate = crate::gate();

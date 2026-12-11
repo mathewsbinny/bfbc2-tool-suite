@@ -5,15 +5,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:354-419"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:352-417"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::errors"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors"
     },
     {
      "kind": "test",
@@ -34,11 +34,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:354-405"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:352-403"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "data",
@@ -59,23 +59,23 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:278-296"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:276-294"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::layouts_disagree"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::layouts_disagree"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/open.rs:38-73"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs:38-73"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/open.rs::opens_as_shaderdb_py"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/open.rs::opens_as_shaderdb_py"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py"
     },
     {
      "kind": "test",
@@ -96,11 +96,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:298-308"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:296-306"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:32-167"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:32-167"
     },
     {
      "kind": "code",
@@ -108,7 +108,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs::blocks"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::blocks"
     },
     {
      "kind": "retired-test",
@@ -146,11 +146,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:309-316"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:307-314"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "test",
@@ -171,11 +171,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:317-324"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:315-322"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "doc",
@@ -192,15 +192,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:261-273"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:259-271"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:406-417"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:404-415"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::errors"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors"
     },
     {
      "kind": "doc",
@@ -217,7 +217,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:275-296"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:273-294"
     },
     {
      "kind": "code",
@@ -225,7 +225,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "doc",
@@ -242,15 +242,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:37-38"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:35-36"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:170-178"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:170-178"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs::program_indices"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::program_indices"
     },
     {
      "kind": "exe",
@@ -271,23 +271,23 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:39-42"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:37-40"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:167-171"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:165-169"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:385-390"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:383-388"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::errors"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors"
     },
     {
      "kind": "doc",
@@ -304,15 +304,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:43-44"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:41-42"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/meshconv.rs:86-98"
+     "ref": "xenolith:engines/frostbite/src/meshconv.rs:86-98"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/meshconv.rs:383-444"
+     "ref": "xenolith:engines/frostbite/src/meshconv.rs:383-444"
     },
     {
      "kind": "retired-test",
@@ -337,7 +337,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/meshconv.rs:251"
+     "ref": "xenolith:engines/frostbite/src/meshconv.rs:251"
     },
     {
      "kind": "doc",
@@ -379,19 +379,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:393-403"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:391-401"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:323-330"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:323-330"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:468-485"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:468-485"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs::md5_vectors"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::md5_vectors"
     },
     {
      "kind": "retired-test",
@@ -412,7 +412,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:533-546"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:533-546"
     },
     {
      "kind": "retired-test",
@@ -433,7 +433,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:547-560"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:547-560"
     },
     {
      "kind": "retired-test",
@@ -458,15 +458,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:330-351"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:328-349"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:416-417"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:416-417"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:493-531"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:493-531"
     },
     {
      "kind": "retired-test",
@@ -487,11 +487,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:437-562"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:437-562"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs::needed_and_coverage"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::needed_and_coverage"
     },
     {
      "kind": "retired-test",
@@ -516,11 +516,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:474-531"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:472-529"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "retired-test",
@@ -577,13 +577,13 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:3385-3447"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     }
    ],
    "file": "spec/formats/shaderdb.md",
    "id": "SHDB-LVL-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "An export adds the entries of the meshes it brings in",
    "variants": "PC"
   },
@@ -790,23 +790,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb.rs:173-178"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs:171-176"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::big_endian_detection"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::big_endian_detection"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/open.rs:38-73"
-    },
-    {
-     "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/open.rs::opens_as_shaderdb_py"
-    },
-    {
-     "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/open.rs::opens_as_shaderdb_py"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs:38-73"
     },
     {
      "kind": "test",
@@ -814,7 +806,15 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb.rs::round_trips"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py"
+    },
+    {
+     "kind": "test",
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py"
+    },
+    {
+     "kind": "test",
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips"
     },
     {
      "kind": "doc",
@@ -831,11 +831,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:376-386"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:376-386"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:420-423"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:420-423"
     },
     {
      "kind": "retired-test",

@@ -51,7 +51,7 @@ DICE stores every name in the Granny data - member names of type definitions and
 wrapper's string table, not a pointer. An index past the table reads as no string. New strings an edit needs are
 appended to the table.
 
-Evidence: [code: retired: rust/bc2-formats/src/granny.rs:337-346] [code: rust/bc2-convert/src/granny_edit.rs:1] [doc: retired: bfbc2-anim-tools/granny.py:35-36]
+Evidence: [code: retired: rust/bc2-formats/src/granny.rs:337-346] [code: xenolith:middleware/granny/src/edit.rs:1] [doc: retired: bfbc2-anim-tools/granny.py:35-36]
 
 ### GRANNY-FILE-1: The Granny 2 file
 
@@ -111,7 +111,7 @@ table optionally renumbered onto another skeleton), the Granny header, section t
 lists as u32, each section's 32-bit part as u32 and its 16-bit part as u16, then every object of the mixed-marshalling
 list member by member by its type (8-bit members as they are); the CRC recomputed.
 
-Evidence: [code: rust/bc2-convert/src/granny.rs:103-196] [test: rust/bc2-convert/src/granny.rs::minimal_resource] [test: rust/bc2-convert/src/granny.rs::swaps_like_python_slices] [test: retired: bfbc2-anim-tools/tests/test_granny.py::big_endian] [data: all 2,654 resources of BFBC2's Xbox 360 mp_common / sp_common with a same-size PC twin: the table, strings and every object value match the PC file, Granny's unused padding members aside (doc)] [doc: retired: bfbc2-anim-tools/granny.py:22-27]
+Evidence: [code: xenolith:middleware/granny/src/convert.rs:103-196] [test: xenolith:middleware/granny/src/convert.rs::minimal_resource] [test: xenolith:middleware/granny/src/convert.rs::swaps_like_python_slices] [test: retired: bfbc2-anim-tools/tests/test_granny.py::big_endian] [data: all 2,654 resources of BFBC2's Xbox 360 mp_common / sp_common with a same-size PC twin: the table, strings and every object value match the PC file, Granny's unused padding members aside (doc)] [doc: retired: bfbc2-anim-tools/granny.py:22-27]
 
 ### GRANNY-EDIT-1: Adding tracks to a PC animation
 
@@ -121,7 +121,7 @@ New objects are appended to the sections, so no pointer or marshalling entry mov
 name-ordered transform-track array; curve objects and type definitions the file lacks are copied from a donor PC
 animation (their strings into the string table); the sections are laid out again and the CRC recomputed.
 
-Evidence: [code: rust/bc2-convert/src/granny_edit.rs:1] [test: retired: bfbc2-anim-tools/tests/test_granny.py::add_tracks] [doc: retired: bfbc2-anim-tools/granny.py:40-44]
+Evidence: [code: xenolith:middleware/granny/src/edit.rs:1] [test: retired: bfbc2-anim-tools/tests/test_granny.py::add_tracks] [doc: retired: bfbc2-anim-tools/granny.py:40-44]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

@@ -105,7 +105,7 @@ fn views(h: &mut Headless, lv: &str) -> Option<Views> {
 }
 
 #[test]
-#[ignore = "game tier: opens MP_005 and SP_01 in both views; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: opens MP_005 and SP_01 in both views; bc2tools test game runs it"]
 fn both_views_show_the_same_objects() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {

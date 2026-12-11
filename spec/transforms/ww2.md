@@ -28,8 +28,8 @@ re-exported, pair all but subparts DICE merged. Converted MOPP code keeps BF1943
 what brute force over every triangle hits. Every byte of the WW2 side project's converted physics is accounted for by
 a 5.5.0 field.
 
-[code: rust/bc2-convert/src/havokport.rs:1-40] [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::mopp_check]
-[test: rust/bc2-convert/src/havokport.rs::refusals] [test: rust/bc2-convert/src/mopp.rs::ray_hits]
+[code: xenolith:middleware/havok/src/port.rs:1-40] [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::mopp_check]
+[test: xenolith:middleware/havok/src/port.rs::refusals] [test: xenolith:middleware/havok/src/mopp.rs::ray_hits]
 
 ### XWW2-MESH-1: Meshes: BF1943 weapons BFBC2 shipped port to BFBC2's files
 
@@ -40,7 +40,7 @@ own files: the same parts, counts, offsets, index buffer and bone palettes, ever
 within 0.01 on LOD 0; at least 37 rigid mesh sets BFBC2 shipped write as its files. A port under a new namespace
 (`Characters/WW2/`) gives the same LOD bytes and renames every name the mesh set holds.
 
-[code: rust/bc2-convert/src/meshport.rs:27-45] [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::renamed_port]
+[code: xenolith:engines/frostbite-shaders/src/meshport.rs:27-45] [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::main] [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::renamed_port]
 [test: retired: bfbc2-bf1943-import/tests/test_meshport.py::rigid_sets]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
@@ -74,8 +74,8 @@ Porter's layouts, mesh data, mesh set and textures) and compares it with DICE's 
 and JSON are the retired Python tools' byte for byte (round PR1b-1d).
 
 [data: the user's BF1943 and game copy, 2026-11-22: 2,353 partitions and 16,249 instances compared, 173 partitions predicted, 148 models (147 ported) - every report, JSON and console line the same SHA-256 as dbxparity.py / portparity.py at 0434c22; the 147 ports' LODs, mesh sets and textures identical to meshport.Porter's]
-[test: retired: bfbc2-bf1943-import/tests/test_parity_reports.py::main] [test: rust/bc2-cli/src/bf1943/argp.rs::every_recorded_answer] [test: rust/bc2-convert/src/meshconv.rs::converts_as_mesh_convert]
-[code: rust/bc2-cli/src/bf1943/dbxparity.rs:151-260] [code: rust/bc2-cli/src/bf1943/portparity.rs:252-360] [code: rust/bc2-convert/src/meshport.rs:450-560]
+[test: retired: bfbc2-bf1943-import/tests/test_parity_reports.py::main] [test: rust/bc2-cli/src/bf1943/argp.rs::every_recorded_answer] [test: xenolith:engines/frostbite/src/meshconv.rs::converts_as_mesh_convert]
+[code: rust/bc2-cli/src/bf1943/dbxparity.rs:151-260] [code: rust/bc2-cli/src/bf1943/portparity.rs:252-360] [code: xenolith:engines/frostbite-shaders/src/meshport.rs:460-570]
 
 ### XWW2-PAR-3: A float2 vertex element is compared as two singles
 
@@ -175,7 +175,7 @@ are kept (`*_reference`) and compared bit for bit where NumPy runs those kernels
 the check.
 
 [test: retired: bfbc2-model-tools/tests/test_decimate.py::parity] [test: retired: bfbc2-model-tools/tests/test_decimate.py::shapes_parity]
-[test: rust/bc2-convert/src/decimate.rs::blas_forms] [code: rust/bc2-convert/src/decimate.rs:54-68] [code: rust/bc2-convert/src/shapes.rs:33-62]
+[test: xenolith:engines/frostbite/src/decimate.rs::blas_forms] [code: xenolith:engines/frostbite/src/decimate.rs:55-69] [code: xenolith:engines/frostbite/src/shapes.rs:45-74]
 [data: 200,000 ddot and 100,000 quadric costs, 3,000 dgemv vectors, dgemm rows of n = 2 ... 1,000: all equal to NumPy on the reference machine]
 
 ### XWW2-PIC-1: The loadout pictures' renderer is NumPy's float64 order, its dgemv written out
@@ -191,7 +191,7 @@ means: the colour summed over the block in row order from +0, the coverage as Nu
 then added from +0); the colour bled into the transparent texels six times over the four neighbours (wrapping, as
 `np.roll`). The DXT5 encoding stays `texwrite`'s.
 
-[code: rust/bc2-convert/src/pictures/weapon.rs:65-73] [code: rust/bc2-convert/src/pictures/weapon.rs:213-278]
+[code: xenolith:engines/frostbite/src/picture/weapon.rs:65-73] [code: xenolith:engines/frostbite/src/picture/weapon.rs:213-278]
 [test: retired: bfbc2-model-tools/tests/test_pictures_native.py::renderer]
 [data: round OR4: 34 loadout pictures x 3 sizes and 30 seeded part sets identical to the retired NumPy renderer (Project OPFOR test_ww2_pictures_parity, its recorded digests)]
 
@@ -207,7 +207,7 @@ rounded to whole samples, normalised, in 22-bit fixed point rounded away from ze
 clips `>> 22` to 0 - 255; the horizontal pass first, over the rows the vertical pass reads. RGBA is premultiplied first
 (`MULDIV255`) and divided back after (`255 c / a`, kept where `a` is 0 or 255).
 
-[code: rust/bc2-convert/src/pictures/resample.rs:64-102] [code: rust/bc2-convert/src/pictures/resample.rs:177-206]
+[code: xenolith:engines/frostbite/src/picture/resample.rs:64-102] [code: xenolith:engines/frostbite/src/picture/resample.rs:177-206]
 [test: retired: bfbc2-model-tools/tests/test_pictures_native.py::resize_vs_pillow]
 [data: round OR4: 700 seeded pictures of 1, 3 and 4 channels and the four levels' loading and map pictures identical to Pillow's]
 
@@ -222,7 +222,7 @@ at least 30 dB against its source; a map picture DXT5, flags 1, 512 x 256, one l
 28 dB over its 295 x 196, its alpha 250 or more there and 0 from four texels past it. The PSNR's mean is NumPy's
 pairwise sum of the squared differences.
 
-[code: rust/bc2-convert/src/pictures/loading.rs:114-188] [code: rust/bc2-convert/src/pictures/mod.rs:97-164]
+[code: rust/bc2-convert/src/pictures/loading.rs:114-188] [code: xenolith:engines/frostbite/src/picture/mod.rs:85-152]
 [test: retired: bfbc2-model-tools/tests/test_pictures_native.py::loading]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
@@ -257,9 +257,9 @@ x86-simd-sort on an AVX-512 processor) orders equal keys by processor and NumPy 
 and DICE drew its own silhouettes by hand: the stable order is the rule. The pictures OPFOR ships - the Type 95 at
 78 x 36, the Mark V and the jet ski - are the same with either order.
 
-[code: rust/bc2-convert/src/pictures/polygon.rs:77-200] [code: rust/bc2-convert/src/pictures/side.rs:62-222]
-[test: rust/bc2-convert/src/pictures/polygon.rs::random_polygons_are_pillows]
-[test: rust/bc2-convert/src/pictures/side.rs::synthetic_meshes_match_the_python]
+[code: xenolith:engines/frostbite/src/picture/polygon.rs:77-200] [code: xenolith:engines/frostbite/src/picture/side.rs:62-222]
+[test: xenolith:engines/frostbite/src/picture/polygon.rs::random_polygons_are_pillows]
+[test: xenolith:engines/frostbite/src/picture/side.rs::synthetic_meshes_match_the_python]
 [data: round OR14: rust/parity_silhouette.py - 20,000 random polygons identical to Pillow 12.3; 85 game-mesh and 300 synthetic pictures identical to the Python with a stable argsort (67 / 84 differ from the default argsort only in pixels a tie can change); the Type 95, MRKV and JETS identical to the shipped Python]
 
 ### XWW2-PIC-6: The DXT encoders' principal axis is LAPACK's dsyevd as the oracle machine computes it
@@ -277,8 +277,8 @@ same bits on any processor; NumPy's answer on another processor (no FMA, other k
 DICE's textures were encoded by DICE's own tools, so no DICE data decides those bits: the oracle machine's are the
 rule, and they keep every rebuilt texture's bytes.
 
-[code: rust/bc2-convert/src/eigh3.rs:479-640] [code: rust/bc2-convert/src/texwrite.rs:1-20]
-[test: rust/bc2-convert/src/eigh3.rs::numpy_axes_to_the_bit]
+[code: xenolith:engines/frostbite/src/eigh3.rs:479-640] [code: xenolith:engines/frostbite/src/texwrite.rs:1-20]
+[test: xenolith:engines/frostbite/src/eigh3.rs::numpy_axes_to_the_bit]
 [data: round OR14: rust/parity_texwrite_axes.py - 10,000,000 random covariances, 8,017 degenerate ones and the blocks of 4,495 pictures (111,625,822 blocks) identical to numpy.linalg.eigh's axes; 0 encoded blocks differ]
 
 ### XWW2-FX-1: An effect's emitters are its level's copies, its templates the first BFBC2 documents naming a type
@@ -292,9 +292,9 @@ templates are DICE's small generic detonation, then each BFBC2 emitter document 
 needed in its bytes and holds it. Since round OR8 both are the Rust core's (`bc2_convert::effectport`); every effect
 set the WW2 builds port gave the retired Python's files, report lines and records.
 
-[code: rust/bc2-convert/src/effectport.rs:229-243] [code: rust/bc2-convert/src/effectport.rs:880-965]
-[test: rust/bc2-convert/src/effectport.rs::level_copies_the_levels_own_else_the_first_other]
-[test: rust/bc2-convert/src/effectport.rs::level_copies_the_levels_own_else_the_first_other]
+[code: xenolith:engines/frostbite/src/effectport.rs:229-243] [code: xenolith:engines/frostbite/src/effectport.rs:891-976]
+[test: xenolith:engines/frostbite/src/effectport.rs::level_copies_the_levels_own_else_the_first_other]
+[test: xenolith:engines/frostbite/src/effectport.rs::level_copies_the_levels_own_else_the_first_other]
 [data: round OR8: bf1943_fx's 29 effects, the 4 material grids' 44 / 47 / 47 / 38, the 3 level builds' effects, the vehicles' 2: 1,361 files, every report line and record identical to the Python twin; 50 walks at 2 levels identical]
 
 ### XWW2-FX-2: A template partition the game copy lacks is named
@@ -307,7 +307,7 @@ empty read (an accident of `dbx.parse(None)`): no DICE data decides an error's w
 the rule. Every other damaged input (cut, emptied and flipped partitions and textures, a dropped partition, a cut
 template, 300 cut emitter documents) gives the Python's outcome.
 
-[code: rust/bc2-convert/src/effectport.rs:880-965]
+[code: xenolith:engines/frostbite/src/effectport.rs:891-976]
 [data: round OR8: 20 damaged effect inputs, 19 the Python's outcome (the exception's type and message, or the same files), the missing template decided here]
 
 ### XWW2-SND-1: The fields BFBC2's sound classes add are set as DICE set them
@@ -320,8 +320,8 @@ BF1943's sounds (the 1,081 sound partitions both games ship, compared by guid): 
 `PreventDuplicateSpawnDistance` 10; every sound emitter's `HFDampingOcclusion` 1. Fields BF1943 has, and instances
 without a BF1943 version, keep the template's.
 
-[code: rust/bc2-convert/src/soundport.rs:93-108] [code: rust/bc2-convert/src/soundport.rs:139-158]
-[test: rust/bc2-convert/src/soundport.rs::skip_duplicates_decides_the_frame_count]
+[code: xenolith:engines/frostbite/src/soundport.rs:93-108] [code: xenolith:engines/frostbite/src/soundport.rs:139-158]
+[test: xenolith:engines/frostbite/src/soundport.rs::skip_duplicates_decides_the_frame_count]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_sound_fills.py::test_fills_rederived_from_dices_conversions]
 
 ### XWW2-SND-2: A wave whose audio the port puts in memory is not streaming
@@ -334,8 +334,8 @@ exactly when the audio is streamed (all 75 stock waves in Wake's bundle, all 793
 convert is reported (`FAILED`) with the Rust converter's reason, where the retired Python gave its `AudioError`'s; its
 partition stays as ported.
 
-[code: rust/bc2-convert/src/soundport.rs:212-238] [code: rust/bc2-convert/src/wavport.rs:172-233]
-[test: rust/bc2-convert/src/soundport.rs::streamed_waves_in_memory]
+[code: xenolith:engines/frostbite/src/soundport.rs:212-238] [code: xenolith:engines/frostbite/src/wavport.rs:170-231]
+[test: xenolith:engines/frostbite/src/soundport.rs::streamed_waves_in_memory]
 [data: round OR8: the five sound ports of the WW2 builds (bf1943_fx, Wake's grid, Wake's level, the menu music, the stings): 566 files, logs and returns identical to the Python twin]
 
 ## 3. The install

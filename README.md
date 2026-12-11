@@ -50,9 +50,9 @@ the same codes as the Python command line it ports:
 |---|---|---|
 | 0 | done; for a checking command, nothing found | every tool |
 | 1 | an error (the cause, what to do and the log's path printed), or a check that found problems: `dbxedit check` / `roundtrip`, `aptcheck`, `texqa --baseline` regressions, `mapexport check` failing lines, `run_tests.py` failed tests, `gameledger original` with no original; a retired command line's refused input (README "bfbc2.exe") | every tool |
-| 2 | wrong arguments: argparse's usage error (Python's and `bfbc2.exe`'s), `bfbc2-editor` options, `bfbc2 gameledger`, `bfbc2 install`, `bfbc2 mods` and `bfbc2 terrain` usage, a `bfbc2 mods` operation that changes other mods too (run again with `--yes`), `run_tests.py`'s unknown options, an `--only` that matches no test, `--no-game` outside the quick tier | every command line |
-| 3 | `dbxedit import`: written, but with guessed field types (check the result); `bfbc2 install`: another WW2 rebuild or install holds the rebuild lock (`work\ww2\_rebuild\rebuild.lock`), nothing done; `bfbc2 mods`: another mods operation is running | `dbxedit`, `install`, `mods` |
-| 9 | stopped on purpose by `BC2_LEDGER_CRASH_AT` / `BC2_INSTALL_CRASH_AT` / `BC2_MODS_CRASH_AT` (the install ledger's and the installer's crash tests only) | `bfbc2 gameledger`, `bfbc2 install`, ledger writes |
+| 2 | wrong arguments: argparse's usage error (Python's and `bfbc2.exe`'s), `bfbc2-editor` options, `bfbc2 gameledger`, `bfbc2 install` and `bfbc2 terrain` usage, `run_tests.py`'s unknown options, an `--only` that matches no test, `--no-game` outside the quick tier | every command line |
+| 3 | `dbxedit import`: written, but with guessed field types (check the result) | `dbxedit` |
+| 9 | stopped on purpose by `BC2_LEDGER_CRASH_AT` (the install ledger's crash tests only) | `bfbc2 gameledger`, ledger writes |
 
 A Python tool that stops with an uncaught error also exits 1 (after the window or the printed cause). Project
 OPFOR's scripts stop with `SystemExit(<message>)`, which is exit code 1 too.
@@ -271,7 +271,7 @@ few milliseconds). A module from other sources is never used silently: the piece
 | `rust/bc2-editor` | the map editor application, binary `bfbc2-editor.exe` (rounds G1 - G4, E2b, GR1; "The map editor" above); not part of `bc2_native` |
 | `rust/bc2-levelwrite` | the map project's operation log and its edits on a level partition (round E2), the export (`export`, `mpconvert`, `modelayer`, `profile`, `culltree`, `awards`; rounds E3 - E3d) and the binary `mapexport.exe` |
 | `rust/bc2-render` | the editor's game-accurate view: DICE's Direct3D 11 shaders over the level (rounds R5 - R5c) |
-| `rust/bc2-install` | the game-copy installer on the install ledger (round OR1, "OPFOR in Rust" stage 1): Project OPFOR's WW2 install after its build staged the bundles - the backup guard, the levels' bundles and records, the DLL's markers, the shared bundles and ini files through the ledger (`bc2_gamefs::ledger::Ledger::install_keep` / `restate` through `stages`, the records OPFOR's Python wrote; since round OR15 the ledger's one implementation, `ledgerapi` / `bc2_native.ledger_call` for the Python clients), the registration last, the verification, the opt-out, `--apply-staged`'s record and input fingerprint, the WW2 rebuild's lock; the registration and ini rules (`text`) as one implementation; `bfbc2 install` runs it; since round MM1 the mod manager (`mods`: enable / disable / uninstall / restore-original / verify, the migration of the markers from before the ledger), run by `bfbc2 mods` and the hub's Mods tab; since round OR7 the WW2 rebuild as a step graph (`rebuild`, feature `rebuild`: OPFOR's `rebuild_all` steps side by side within a memory budget, the step records and their decisions, `bc2_native.rebuild_run`) |
+| `rust/bc2-install` | what is left of the game-copy installer (round OR1): the registration and ini rules (`text`), Python's text reading (`pytext`), the ledger's stage names (`stages`, from xenolith-ledger) and the map editor's install (`mapedit`, feature `mapedit`, run by `bfbc2 install mapedit`); the WW2 in-place install, the WW2 rebuild, the Onslaught install and the mod manager (`bfbc2 mods`) were retired in round TEST-PRUNE2 (battlefield-opfor installs) |
 | `rust/bc2-terragen` | a new terrain from a seed (round TG1, `spec/transforms/terrain_gen.md`): the main height field shaped to one of DICE's five biomes (spectral synthesis, slope matching to the biome's slope distribution, hydraulic erosion, the border, the sea floor, objective pads, the water level), the material map painted from slope and height, the water mesh; round TG2: the sub-terrain ring stitched as DICE's, temperate's escarpment, and the visual side from a donor level (visual terrain, atlas, visual water, colour / occlusion map, the shader databases' cloned entries: `visual::build`); written through `bc2_formats::terrain_codec`; the library the editor's Create Level and sculpt tools call; `bfbc2 terrain generate` runs it |
 
 **The core formats** (round F1a: their Python retired, the module required): `dbx.parse`, `to_xml`, `parse_many` and
@@ -621,9 +621,8 @@ per call; `rust/BENCHMARKS.md`, "O1" - "O5"). `python rust\build_native.py --dow
 | `caches` | `core\bfbc2core\caches.py` (`python -m bfbc2core.caches`) | nothing on real use |
 | `meshview`, `dbxcatalogue`, `bf1943import` | `bfbc2-mesh-viewer\meshview.py`, `bfbc2-bf1943-import\<tool>.py` | the drawings, the catalogue's cache build, `bf1943import import` / `check` (Rust answers help, `list`, `find` and a current cache) |
 | `fbrb1943` | the BF1943 tool suite's `bf1943-fbrb-toolbrb1943.py` (round BF43-READER-RS: `list`, `info`, `extract` with its manifest, `replace`; `bc2_formats::bf1943::Bundle`; never into a BF1943 game copy or through a link out of the output folder) | nothing |
-| `mods` | none: new in round MM1 - Project OPFOR's mod manager on the install ledger (`list`, `status`, `enable`, `disable`, `install`, `uninstall`, `restore-original`, `verify`, `baseline`, `migrate`, `resume`; `bfbc2 mods` alone prints its usage; spec `transforms/install.md` section 5) | `install onslaught:<level>` runs OPFOR's `console_port.py` |
 | `terrain` | none: new in round TG1 - `bfbc2 terrain generate --biome <b> --size 1024\|2048 --seed <n> --out <folder>` writes a generated terrain's main height field, ring (round TG2; `--no-ring`), material map and water mesh and a `terrain.json` with the seed, settings, generator version and its statistics against the biome's DICE medians; `--donor <level>` (round TG2) also its visual side from that DICE level (visual terrain, atlas, visual water, `level\` colour / occlusion map and Dx9 / 10 / 11 databases), the water at the donor's level unless `--water-level`; `--rough` the escarpment | nothing |
-| `install` | Project OPFOR's `wake_install.py` / `ww2_level_install.py` install side (round OR1: OPFOR's build writes the install plan, `bfbc2 install plan / apply / revert / marks` does the rest; `crate bc2-install`) | nothing: OPFOR's Python builds the staging and calls it |
+| `install` | Project OPFOR's `wake_install.py` / `ww2_level_install.py` install side (round OR1; the plan / apply / revert / marks install was retired in round TEST-PRUNE2: battlefield-opfor installs; `bfbc2 install mapedit` is what is left) | nothing |
 | `shaderdb`, `renderqa`, `xdiff` | `bfbc2-shader-tools\<tool>.py` | renderqa's and xdiff's drawing (Direct3D 11, NumPy, Pillow; Rust checks the arguments); `shaderdb` is Rust end to end, `merge` included |
 
 The `--help` screens and argument errors of `caches`, `convert`, `audio`, `shaderdb`, `renderqa`, `xdiff`,
@@ -790,10 +789,9 @@ of the suite's Python in PX2-PX7 (2026-12-01). Its entries are what still exists
 (`rust-fmt`, `rust-clippy`, `rust-build`, `rust-quick`), `tasks-registry` (`bc2tools tasks --check`), `spec-trace`
 (`bc2tools spec --check`), the game tier's `rust-game` (`cargo test --workspace -- --ignored`, the corpus tests
 left to their own entry) and `rust-dbx-corpus` (`cargo test --release -p bc2-formats --test corpus --test
-fbrb_corpus -- --ignored`), and `goldens` / `goldens:game`: the retired Python tests' recorded answers in
-`tests/goldens/` replayed by round GOLD1's crate (`cargo test -p <it>`, its `--ignored` game-copy replays in the game
-tier), listed as skipped until that crate is in `rust/`. The 248 other entries of `run_tests.py` ran Python tests
-that no longer exist; `--list` names them. The game tier's game copy is battlefield-opfor, found as
+fbrb_corpus -- --ignored`). A test ignored as `blocked: <TASK>: ...` (a task's proof, waiting for that task) or
+`tool: ...` (a recorder or a measurement run by hand) runs in no tier: `rust-game` passes `--skip` for each (round
+TEST-PRUNE2). The game tier's game copy is battlefield-opfor, found as
 `bc2_gamefs::game::find_opfor` finds it (`BFO_ROOT`, else beside the suite); the cargo entries get it as `BFO_ROOT`.
 
 The output is one line per entry as it finishes (`ok` / `FAIL` / `skip`, its time and its last line), the failures'
@@ -813,5 +811,5 @@ against DbxEdit's fingerprints, every bundle extracted) are ignored for the same
 `rust-dbx-corpus`.
 
 The per-test table this section had (the Python tests and what each checked) describes deleted files; it is in the
-history before commit `5a28d634` (PX2-PX7), and the recorded answers of those tests are kept as data in
-`tests/goldens/` (`tests/goldens/README.md`).
+history before commit `5a28d634` (PX2-PX7). The recorded answers of those tests (`tests/goldens/`, which nothing read)
+were deleted in round TEST-PRUNE2; they are in the history before it.

@@ -132,6 +132,7 @@ fn tally(t: &mut Tally, r: &assetview::Report) {
 }
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn dices_own_assets_pass_the_viewers_rules() {
     let _gate = crate::gate();
     let Ok(root) = bc2_editor::levels::find_opfor(None) else {

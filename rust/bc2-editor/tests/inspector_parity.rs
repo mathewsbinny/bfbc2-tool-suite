@@ -135,6 +135,7 @@ fn bots_layer(root: &std::path::Path, lv: &str) -> bool {
 }
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn outliner_lists_what_the_map_inspector_lists() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {
@@ -286,7 +287,7 @@ fn props_recording(s: &Scene) -> Value {
 /// console Onslaught port (OR13) the game copy holds now (6,575: DICE's Xbox `ONS_MP_004` gameplay on the Linux server
 /// level; `_rounds\insp-ons1\results.json`). From then on the comparison guards the port's output and its reading.
 #[test]
-#[ignore = "writes tests/data: BC2_RECORD_INSPECTOR=<level> records that level's reference from the editor's load"]
+#[ignore = "tool: writes tests/data: BC2_RECORD_INSPECTOR=<level> records that level's reference from the editor's load"]
 fn record_reference_from_the_editor() {
     let Some(lv) = std::env::var_os("BC2_RECORD_INSPECTOR") else {
         println!("skipped: BC2_RECORD_INSPECTOR=<level> not set");
@@ -313,7 +314,7 @@ fn record_reference_from_the_editor() {
 }
 
 #[test]
-#[ignore = "game tier: four whole levels drawn; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: four whole levels drawn; bc2tools test game runs it"]
 fn each_level_draws_with_its_selection_outlined() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {

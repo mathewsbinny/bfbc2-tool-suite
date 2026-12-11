@@ -153,6 +153,7 @@ fn flag_names_and_refusals_on_the_demo_level() {
 // spec: GAME-RUSH-11
 // spec: XLOG-GAME-3
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn a_rush_stage_through_the_interface() {
     let _gate = crate::gate();
     let Ok(_root) = levels::find_opfor(None) else {

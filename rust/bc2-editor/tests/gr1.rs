@@ -168,6 +168,7 @@ fn links_and_fields_on_the_demo_level() {
 }
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn links_and_fields_on_mp_005() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {

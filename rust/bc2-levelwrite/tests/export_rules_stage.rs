@@ -109,7 +109,7 @@ fn failed(r: &export::CheckReport) -> BTreeSet<String> {
 }
 
 #[test]
-#[ignore = "game tier: a whole staged export and broken copies; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: a whole staged export and broken copies; bc2tools test game runs it"]
 // spec: XVAL-FILE-1, XVAL-FILE-2, XVAL-REG-1, XVAL-REG-2, XVAL-REG-4, XVAL-NAME-8, XVAL-NAME-9, XVAL-MODE-2, XVAL-SHDR-2, XVAL-SND-1, XVAL-SND-2, XVAL-CONS-1, XVAL-TERR-1, XVAL-GRP-1
 fn v1_stage_rules() {
     let _gate = crate::gate();
@@ -222,7 +222,7 @@ fn v1_stage_rules() {
 }
 
 #[test]
-#[ignore = "game tier: export refusals on real levels; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: export refusals on real levels; bc2tools test game runs it"]
 // spec: XVAL-REG-3, XVAL-MODE-1, XVAL-EDIT-1, XVAL-EDIT-2, XVAL-EDIT-3, XVAL-EDIT-5, XVAL-CULL-4
 fn v1_build_refusals() {
     let _gate = crate::gate();
@@ -244,7 +244,7 @@ fn v1_build_refusals() {
     let plain = MapProject::new("V1 plain", "mp_005gr", "levels/MP_005GR", &base, Profile::Bfbc2);
     let mut ons = spec_of(&plain, "MAPEDIT_V1_ONS");
     ons.mode = "onslaught".into();
-    ons.layer.donor = "ons_mp_005gr".into();
+    ons.layer.donor = "ons_mp_005".into();
     refused(&plain, &ons, "XVAL-MODE-1");
     // a paint stroke
     let mut paint = canary(&game);

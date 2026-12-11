@@ -301,7 +301,7 @@ fn compare(label: &'static str, w: &mut Pair<'_>, lim: f64) -> Compared {
 
 // spec: TGEN-VIS-2, TGEN-OUT-5
 #[test]
-#[ignore = "game tier: a generated terrain over MP_005's prepared files; run_tests.py game runs it"]
+#[ignore = "game tier: a generated terrain over MP_005's prepared files; bc2tools test game runs it"]
 fn a_generated_terrain_draws_with_its_donors_look() {
     let _gate = crate::gate();
     let opfor = common::opfor();

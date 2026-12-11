@@ -151,7 +151,7 @@ therefore be in a bundle the level loads (BF1943's `BeachHouseLodSettings_1`, `T
 in OPFOR's port; Fill_Tree's `Vegetation_Lod1` exists nowhere).
 
 [exe: BFBC2Game.exe 0x8D59FB, null read in the client's mesh set-up]
-[doc: rust/bc2-install/src/levelbuild/closure.rs:233-236] [doc: bfo:docs/research/opfor/WW2_SUBSTITUTION_AUDIT.md:58]
+[doc: retired: rust/bc2-install/src/levelbuild/closure.rs:233-236] [doc: bfo:docs/research/opfor/WW2_SUBSTITUTION_AUDIT.md:58]
 
 ### RNDR-DRAW-8: A program's material registers are its block header's window
 
@@ -170,8 +170,8 @@ its alpha 0 everywhere (RNDR-WATER-3).
 
 [test: rust/bc2-render/tests/deep_sea_materials.rs::block_windows_are_the_material_registers]
 [test: rust/bc2-render/src/frame.rs::a_shader_without_constants_takes_the_material_in_its_block_window]
-[test: rust/bc2-formats/src/shaderdb/query.rs::material_registers]
-[code: rust/bc2-render/src/frame.rs:181-228] [code: rust/bc2-formats/src/shaderdb/query.rs:151-162]
+[test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::material_registers]
+[code: rust/bc2-render/src/frame.rs:181-228] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:151-162]
 [data: the six levels' Dx11 databases: every program with a `constants` array has the header window of its registers]
 
 ## 3. Order, depth and culling

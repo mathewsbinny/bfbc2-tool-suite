@@ -880,7 +880,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn strips_as_python() {
+    fn strips_indices_and_families() {
         assert_eq!(generic(".A[12].B[3]"), ".A[].B[]");
         assert_eq!(family("objects/vehicles/beach/jap_zero_fighter/zero.dbx"), "zero");
         assert_eq!(

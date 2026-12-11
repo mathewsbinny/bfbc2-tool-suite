@@ -221,7 +221,7 @@
      "ref": "BFBC2Game.exe 0x8D59FB, null read in the client's mesh set-up"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "rust/bc2-install/src/levelbuild/closure.rs:233-236"
     },
     {
@@ -247,7 +247,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs::material_registers"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::material_registers"
     },
     {
      "kind": "code",
@@ -255,7 +255,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:151-162"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:151-162"
     },
     {
      "kind": "data",

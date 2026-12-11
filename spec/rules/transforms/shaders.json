@@ -188,7 +188,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/shadertranslate.rs:1043-1054"
+     "ref": "xenolith:engines/frostbite-shaders/src/plan.rs:1569-1580"
     },
     {
      "kind": "data",
@@ -209,11 +209,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/shadertranslate.rs:896-913"
+     "ref": "xenolith:engines/frostbite-shaders/src/plan.rs:1333-1350"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/shadertranslate.rs:457-474"
+     "ref": "xenolith:engines/frostbite-shaders/src/plan.rs:635-652"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -226,7 +226,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/shadertranslate.rs:271-283"
+     "ref": "xenolith:engines/frostbite-shaders/src/plan.rs:326-338"
     }
    ],
    "file": "spec/transforms/shaders.md",
@@ -271,7 +271,7 @@
      "ref": "bfbc2-shader-tools/shaderdb.py:1128-1130"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     },
     {
@@ -281,7 +281,7 @@
    ],
    "file": "spec/transforms/shaders.md",
    "id": "XSH-MERGE-1",
-   "status": "verified",
+   "status": "implemented",
    "title": "The merge copies entries by content and renumbers only what it adds",
    "variants": "PC"
   },

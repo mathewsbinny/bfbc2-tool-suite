@@ -41,7 +41,7 @@ independent tools applied and reverted gives every file back byte for byte. Ever
 other owners' records of other kinds are kept as they are, and a whole-file install over a file another owner holds
 slots in is refused.
 
-[code: retired: rust/bc2-gamefs/src/ledger.rs:863-1249] [code: rust/bc2-install/src/ledgerapi.rs:1-40]
+[code: retired: rust/bc2-gamefs/src/ledger.rs:863-1249] [code: retired: rust/bc2-install/src/ledgerapi.rs:1-40]
 [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::ds1_sequence_keeps_dices_file] [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::every_order_of_two_tools]
 [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::a_derived_layer_refuses_its_base_leaving] [test: xenolith:platform/xenolith-ledger/src/ledger_tests.rs::opfors_records_are_kept]
 [test: retired: core/tests/test_gameledger.py::python_twin] [test: retired: core/tests/test_gameledger.py::cross]
@@ -174,7 +174,7 @@ put its old backup over a later stage).
 [code: retired: rust/bc2-install/src/stages.rs:230-280] [code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:46-54]
 [test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_linux_base_redo_builds_on_the_first_stage_and_a_later_stage_refuses]
 [test: opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_hud_source_is_the_current_bundle_unless_a_redo]
-[test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
+[test: retired: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
 [test: opfor@5d0feba23202:src/tools/tests/test_onslaught.py::test_hud_passes_each_bundles_source_and_writes_the_records_after_the_install]
 [data: 2026-10-30, Valparaiso: two stages re-applied from old backups dropped the soldier pass and the Mark V; the rule followed]
 
@@ -396,8 +396,8 @@ ww2_common, the DLL's markers, the shared bundles (one commit each), opfor.ini a
 (package.mft, bundleManifest) last; then each level verified. An interrupted commit is rolled back before any file
 is read.
 
-[code: rust/bc2-install/src/run.rs:629-763] [code: rust/bc2-install/src/marks.rs:312-354]
-[test: rust/bc2-install/tests/main.rs::plan_apply_revert_on_a_fake_game] [test: rust/bc2-install/tests/main.rs::a_failed_gate_writes_nothing]
+[code: retired: rust/bc2-install/src/run.rs:629-763] [code: retired: rust/bc2-install/src/marks.rs:312-354]
+[test: retired: rust/bc2-install/tests/main.rs::plan_apply_revert_on_a_fake_game] [test: retired: rust/bc2-install/tests/main.rs::a_failed_gate_writes_nothing]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_gates_stop_before_the_first_write]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_guard_refuses_a_polluted_backup]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_an_install_on_top_refuses_the_redo]
@@ -414,9 +414,9 @@ and this one ran revert, apply of the real staging and revert: every file identi
 two markers name their own bundle's write time), every ledger record identical but its id and time, the printed
 lines identical, and each copy after the second revert byte for byte the one before the apply.
 
-[code: retired: rust/bc2-gamefs/src/ledger_keep.rs:83-440] [code: rust/bc2-install/src/run.rs:740-828]
+[code: retired: rust/bc2-gamefs/src/ledger_keep.rs:83-440] [code: retired: rust/bc2-install/src/run.rs:740-828]
 [data: round OR1 scratch proof, 2026-11-21: 37 / 74 / 37 files and 5-6 records identical per step (rust/BENCHMARKS.md OR1)]
-[test: rust/bc2-install/tests/main.rs::install_keep_orders_and_restate]
+[test: retired: rust/bc2-install/tests/main.rs::install_keep_orders_and_restate]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_revert_gives_the_files_back]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_a_launcher_edit_is_kept_by_the_opt_out]
 
@@ -429,7 +429,7 @@ ledger journal, blob, file or record), as a kill would; the next run rolls the i
 with the same files and records as a run never interrupted, for apply and revert alike. The run holds the WW2
 rebuild's lock (`work\ww2\_rebuild\rebuild.lock`): a rebuild and an install never run at once.
 
-[code: rust/bc2-install/src/run.rs:214-243] [code: rust/bc2-install/src/lock.rs:60-139]
+[code: retired: rust/bc2-install/src/run.rs:214-243] [code: retired: rust/bc2-install/src/lock.rs:60-139]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_a_kill_at_every_write_step_recovers]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_installer.py::test_the_rebuild_lock]
 
@@ -441,7 +441,7 @@ bindings, its roots, remaps and donors - as data).
 
 ### XINST-WW2-4: The closure takes what the level reaches and nothing it loads has
 
-Status: **verified**
+Status: **observed**
 
 The walk starts from the level partition, the partitions named after its assets, the masked partitions its root
 files name and the partition names our mesh sets hold; it goes in waves, a wave's stock partitions read bundle by
@@ -454,13 +454,15 @@ loaded has are. A terrain's water and its decals' materials and roads name no pa
 name goes to the shader databases; anything else resolving nowhere is reported as ours or stock, as is a reference
 naming an instance its partition lacks.
 
-[code: rust/bc2-install/src/levelbuild/closure.rs:297-420] [code: rust/bc2-install/src/levelbuild/index.rs:150-240]
-[test: rust/bc2-install/tests/levelbuild.rs::closure_walks_ours_stock_and_loaded] [test: rust/bc2-install/tests/levelbuild.rs::stock_bundles_index_and_our_files]
+[code: retired: rust/bc2-install/src/levelbuild/closure.rs:297-420] [code: retired: rust/bc2-install/src/levelbuild/index.rs:150-240]
+[test: retired: rust/bc2-install/tests/levelbuild.rs::closure_walks_ours_stock_and_loaded] [test: retired: rust/bc2-install/tests/levelbuild.rs::stock_bundles_index_and_our_files]
 [data: round OR2, 2026-11-23: a Wake build through bc2_install::levelbuild against OPFOR main's Python build, every one of the 6,260 staged files identical]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XINST-WW2-5: The staging and the shared patches keep their bundles' order
 
-Status: **verified**
+Status: **inferred**
 
 A staging folder's manifest lists its files by lower name with the level partition last (entries load in manifest
 order); a shared bundle (startup, overlay, ondemand_awards) and ww2_common (nam_common's three bundles) are unpacked,
@@ -468,8 +470,11 @@ a file of an entry's name replaces it in place (its type, flags and, for ww2_com
 the others are added at the end, then packed. A file staged again from the same unchanged source is not written
 again.
 
-[code: rust/bc2-install/src/levelbuild/stage.rs:109-160] [code: rust/bc2-install/src/levelbuild/stage.rs:316-420]
-[test: rust/bc2-install/tests/levelbuild.rs::staging_patches_and_common]
+[code: retired: rust/bc2-install/src/levelbuild/stage.rs:109-160] [code: retired: rust/bc2-install/src/levelbuild/stage.rs:316-420]
+[test: retired: rust/bc2-install/tests/levelbuild.rs::staging_patches_and_common]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ## 5. The mod manager (round MM1)
 
@@ -480,7 +485,7 @@ folders in `folders\`, the operation journal `.op.json`, a lock).
 
 ### XINST-MOD-1: A mod is the installs its tools name
 
-Status: **verified**
+Status: **inferred**
 
 Each ledger owner belongs to one mod by the name its tool gives it (`opforcore.stages.owner_of`): `wake` and
 `minimap-edges` the Pacific War (`ww2`), `pacificmenu` its menus (`pacific-menus`), the console port's 14 stages and
@@ -491,13 +496,16 @@ level folder holding an `opfor-<stage>-installed.json` beside the ledger is the 
 default since 2026-11-22). A mod is enabled, disabled or partly so (some of it kept aside). `pacific-menus` needs `ww2`
 and `vietnam`.
 
-[code: rust/bc2-install/src/mods/catalog.rs:1-230]
-[test: rust/bc2-install/src/mods/catalog.rs::owners_map_to_mods] [test: rust/bc2-install/src/mods/catalog.rs::groups_select_their_levels]
-[test: rust/bc2-install/tests/mods.rs::the_list_names_every_mod]
+[code: retired: rust/bc2-install/src/mods/catalog.rs:1-230]
+[test: retired: rust/bc2-install/src/mods/catalog.rs::owners_map_to_mods] [test: retired: rust/bc2-install/src/mods/catalog.rs::groups_select_their_levels]
+[test: retired: rust/bc2-install/tests/mods.rs::the_list_names_every_mod]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ### XINST-MOD-2: Disable keeps what each layer wrote; enable puts it back byte for byte, on what it was built on
 
-Status: **verified**
+Status: **observed**
 
 Disable takes a mod's layers out through the ledger (each file's prior back) after hard-linking what each wrote into
 the kept copy, with its write time; its level folders are moved aside (a rename: their write times, which the DLL's
@@ -508,53 +516,63 @@ to enable first, except a settings file (`.ini`), which gets the keys changed wh
 kept copy. An owner's own ini keys (`wake`'s `[dev] level` and `[gamemode] pacific_levels`, the WW2 install's
 `ini_refresh` rule) go back on disable with every other edit made since kept.
 
-[code: rust/bc2-install/src/mods/plan.rs:379-580] [code: rust/bc2-install/src/mods/plan.rs:662-820]
-[code: rust/bc2-install/src/mods/mod.rs:691-890] [code: retired: rust/bc2-gamefs/src/ledger_part.rs:29-150]
-[test: rust/bc2-install/tests/mods.rs::disable_and_enable_ww2_round_trip_byte_for_byte]
-[test: rust/bc2-install/tests/mods.rs::a_settings_edit_made_while_a_mod_is_out_is_carried_onto_it]
-[test: rust/bc2-install/src/mods/ini.rs::rebase_carries_the_edits_made_since] [test: rust/bc2-install/src/mods/ini.rs::owned_keys_alone_go_back]
+[code: retired: rust/bc2-install/src/mods/plan.rs:379-580] [code: retired: rust/bc2-install/src/mods/plan.rs:662-820]
+[code: retired: rust/bc2-install/src/mods/mod.rs:691-890] [code: retired: rust/bc2-gamefs/src/ledger_part.rs:29-150]
+[test: retired: rust/bc2-install/tests/mods.rs::disable_and_enable_ww2_round_trip_byte_for_byte]
+[test: retired: rust/bc2-install/tests/mods.rs::a_settings_edit_made_while_a_mod_is_out_is_carried_onto_it]
+[test: retired: rust/bc2-install/src/mods/ini.rs::rebase_carries_the_edits_made_since] [test: retired: rust/bc2-install/src/mods/ini.rs::owned_keys_alone_go_back]
 [data: round MM1 scratch proof, 2026-11-22: ww2, onslaught, pacific-menus, base and vietnam each disabled and enabled on a scratch copy of the author's game copy's 182 affected files: every game file identical to the copy before, bytes and write times (opfor.ini's write time new after the setting)]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XINST-MOD-3: What is built on a mod goes first, with a confirmation; it comes back with it
 
-Status: **verified**
+Status: **inferred**
 
 Disabling a mod takes first every owner whose layer sits on one of its layers (built on its file) and every mod that
 needs it; without `--yes` nothing is written and the command names them (exit 2). Enable brings back the mods disabled
 in the same operation (unless `--only`); mods it needs that are off come with `--yes` only.
 
-[code: rust/bc2-install/src/mods/plan.rs:267-313] [code: rust/bc2-install/src/mods/plan.rs:587-660]
-[test: rust/bc2-install/tests/mods.rs::disabling_onslaught_takes_what_was_built_on_it_first]
-[test: rust/bc2-cli/tests/mods.rs::the_command_lines_and_their_exit_codes]
+[code: retired: rust/bc2-install/src/mods/plan.rs:267-313] [code: retired: rust/bc2-install/src/mods/plan.rs:587-660]
+[test: retired: rust/bc2-install/tests/mods.rs::disabling_onslaught_takes_what_was_built_on_it_first]
+[test: retired: rust/bc2-cli/tests/mods.rs::the_command_lines_and_their_exit_codes]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ### XINST-MOD-4: restore-original gives DICE's files back and keeps the installs
 
-Status: **verified**
+Status: **observed**
 
 `restore-original <file> ...` takes every layer off the files given (each owner's other files kept: its mod is then
 partly disabled); `--all` disables every mod but the settings. The files are then the bottom layer's prior, DICE's
 original kept once by sha256 (none where an install created the file), and what came off is kept: `enable` puts each
 back, refused when the layer under it is not back yet.
 
-[code: rust/bc2-install/src/mods/plan.rs:825-912]
-[test: rust/bc2-install/tests/mods.rs::restore_original_all_gives_dices_files_and_enable_gives_the_mods_back]
-[test: rust/bc2-install/tests/mods.rs::restore_original_of_one_file_keeps_the_owners_other_files]
+[code: retired: rust/bc2-install/src/mods/plan.rs:825-912]
+[test: retired: rust/bc2-install/tests/mods.rs::restore_original_all_gives_dices_files_and_enable_gives_the_mods_back]
+[test: retired: rust/bc2-install/tests/mods.rs::restore_original_of_one_file_keeps_the_owners_other_files]
 [data: round MM1 scratch proof: restore-original --all left each of the 22 ledger files with its original sha256 and no WW2 level folder; enable gave every file back, bytes and write times]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XINST-MOD-5: A setting is set through every state the ledger keeps
 
-Status: **verified**
+Status: **inferred**
 
 Turning `vietnam` off or on sets the key in the file, in every layer's prior and value the ledger keeps of it (one
 journalled commit, `Ledger::edit_through`) and in every kept copy, so no later revert or enable, in any order, takes
 the setting back.
 
-[code: retired: rust/bc2-gamefs/src/ledger_part.rs:213-320] [code: rust/bc2-install/src/mods/mod.rs:891-945]
-[test: rust/bc2-install/tests/mods.rs::vietnam_is_set_through_every_layer_and_kept_copy]
+[code: retired: rust/bc2-gamefs/src/ledger_part.rs:213-320] [code: retired: rust/bc2-install/src/mods/mod.rs:891-945]
+[test: retired: rust/bc2-install/tests/mods.rs::vietnam_is_set_through_every_layer_and_kept_copy]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ### XINST-MOD-6: An operation interrupted at any step is finished by the next command
 
-Status: **verified**
+Status: **inferred**
 
 Every operation is planned and checked first, the kept bytes linked, then written as one journal holding every step
 with all its data before the first game write; each step can run again with the same result (each ledger step one
@@ -562,48 +580,59 @@ journalled ledger commit, XINST-GL-2). A killed process leaves the journal and a
 command (or `resume`) carries the operation to its end. `BC2_MODS_CRASH_AT=<n>` ends the process before its n-th write
 step, its own and the ledger's.
 
-[code: rust/bc2-install/src/mods/mod.rs:600-690]
-[test: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_a_disable_is_finished]
-[test: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_an_enable_is_finished]
-[test: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_restore_original_is_finished]
-[test: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_a_setting_is_finished]
-[test: rust/bc2-cli/tests/mods.rs::a_real_kill_at_every_step_of_a_disable] [test: rust/bc2-cli/tests/mods.rs::a_real_kill_at_every_step_of_an_enable]
+[code: retired: rust/bc2-install/src/mods/mod.rs:600-690]
+[test: retired: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_a_disable_is_finished]
+[test: retired: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_an_enable_is_finished]
+[test: retired: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_restore_original_is_finished]
+[test: retired: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_a_setting_is_finished]
+[test: retired: rust/bc2-cli/tests/mods.rs::a_real_kill_at_every_step_of_a_disable] [test: retired: rust/bc2-cli/tests/mods.rs::a_real_kill_at_every_step_of_an_enable]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ### XINST-MOD-7: Uninstall drops the kept copy; the WW2 opt-out keeps the manifest repair
 
-Status: **verified**
+Status: **inferred**
 
 `uninstall` is a disable (with its confirmation always) whose kept copies are dropped; the mods built on it stay
 disabled and kept. Uninstalling `ww2` keeps the bundleManifest repair as owner `manifestfix`, as the opt-out does.
 
-[code: rust/bc2-install/src/mods/plan.rs:210-265] [code: rust/bc2-install/src/mods/mod.rs:947-990]
-[test: rust/bc2-install/tests/mods.rs::uninstall_drops_the_kept_copy_and_keeps_the_manifest_repair]
+[code: retired: rust/bc2-install/src/mods/plan.rs:210-265] [code: retired: rust/bc2-install/src/mods/mod.rs:947-990]
+[test: retired: rust/bc2-install/tests/mods.rs::uninstall_drops_the_kept_copy_and_keeps_the_manifest_repair]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ### XINST-MOD-8: verify checks every file the ledger holds, the level folders and the kept copies
 
-Status: **verified**
+Status: **inferred**
 
 Per ledger file: the top layer's write is the file, each layer's write the next one's prior, every prior (DICE's
 original at the bottom) kept intact by its sha256; each installed level folder against its own install record; each
 kept copy by its sha256; files still carrying markers from before the ledger; with a baseline (`bfbc2 mods baseline`)
 every other game file. Exit 1 on any problem.
 
-[code: rust/bc2-install/src/mods/verify.rs:52-280]
-[test: rust/bc2-install/tests/mods.rs::verify_finds_a_changed_file_and_a_damaged_kept_copy]
+[code: retired: rust/bc2-install/src/mods/verify.rs:52-280]
+[test: retired: rust/bc2-install/tests/mods.rs::verify_finds_a_changed_file_and_a_damaged_kept_copy]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ### XINST-MOD-9: The migration in the suite is OPFOR's, and resumes from any interruption
 
-Status: **verified**
+Status: **observed**
 
 `bfbc2 mods migrate` (the plan) and `--apply` are `opforcore\migrate.py` in Rust: the same stacks, refusals, notes and
 lines. A run interrupted while archiving the markers resumes: the backups left may be fewer than the records already
 written, so a file is refused only when a backup's owner holds no record (before MM1, a kill after the first backup
 moved left the file refused for good, in OPFOR's Python too).
 
-[code: rust/bc2-install/src/mods/migrate.rs:123-560]
-[test: rust/bc2-install/tests/mods.rs::migrate_plans_applies_resumes_and_reverts_to_the_backups]
-[test: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_the_migration_is_finished]
+[code: retired: rust/bc2-install/src/mods/migrate.rs:123-560]
+[test: retired: rust/bc2-install/tests/mods.rs::migrate_plans_applies_resumes_and_reverts_to_the_backups]
+[test: retired: rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_the_migration_is_finished]
 [data: round MM1: two scratch copies of the author's 182 affected files, one migrated by OPFOR's migrate.py, one by bfbc2 mods migrate: the plan's 36 lines and the apply's lines identical, 288 files (game files, records less their id and time, blobs, archived markers) identical with their write times]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ## Open questions
 

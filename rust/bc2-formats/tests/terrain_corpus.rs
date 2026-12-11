@@ -1,5 +1,5 @@
 //! The terrain codec (`bc2_formats::terrain_codec`, round E5) on DICE's terrains in battlefield-opfor's game copy
-//! (run by `run_tests.py game`; ignored by a plain `cargo test`):
+//! (run by `bc2tools test game`; ignored by a plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test terrain_corpus -- --ignored --nocapture
 //!
@@ -53,7 +53,7 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 }
 
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn dice_terrains_round_trip() {
     let Some(g) = game() else {
         println!("no game copy: skipped");

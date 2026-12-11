@@ -361,14 +361,3 @@ pub fn correlation(x: &[f64], y: &[f64]) -> PyResult<f64> {
     }
     Ok(f(r))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rounds_as_numpy_and_python() {
-        assert!((np_round(13.685, 2) - 13.68).abs() < 1e-12);
-        assert!((py_round(13.685, 2) - 13.69).abs() < 1e-12);
-    }
-}

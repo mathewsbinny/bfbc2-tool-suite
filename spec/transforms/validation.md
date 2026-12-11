@@ -500,7 +500,7 @@ Error (round XF1); checked by `mapexport check`. A re-slotted object must stand 
 where it stands, or it pops or vanishes as the camera moves. Rests on CULL-ADD-1, CULL-SPH-1.
 
 [code: rust/bc2-levelwrite/src/rules.rs:569] [code: rust/bc2-levelwrite/src/export.rs:3503]
-[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
+[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: retired: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
 
 ### XVAL-CULL-3: Every new static object has a cull slot
 
@@ -510,7 +510,7 @@ Error (round XF1); checked by `mapexport check`. A new object left at slot 0 is 
 objects no level slots may stay without a slot. Rests on CULL-SLOT-3.
 
 [code: rust/bc2-levelwrite/src/rules.rs:579] [code: rust/bc2-levelwrite/src/export.rs:279]
-[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
+[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: retired: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
 
 ### XVAL-CULL-4: Objects stay within +-2048 m
 
@@ -532,7 +532,7 @@ Error (round XF1); checked by `mapexport check`. Every mesh the level reaches ne
 nothing. Rests on RNDR-DRAW-6, RNDR-DB-1.
 
 [code: rust/bc2-levelwrite/src/rules.rs:600] [code: rust/bc2-levelwrite/src/export.rs:3585]
-[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
+[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: retired: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
 
 ### XVAL-SHDR-2: No 40 km/h sign drawn with another level's entries
 
@@ -577,11 +577,11 @@ rewrote (round E5, XVAL-TERR-2). Rests on TERR-VT-5, TERR-NAME-1.
 
 [code: rust/bc2-levelwrite/src/rules.rs:644] [code: rust/bc2-levelwrite/src/export.rs:3778]
 [test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules]
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks]
 
 ### XVAL-TERR-2: A sculpted or painted terrain reads back whole
 
-Status: **verified**
+Status: **implemented**
 
 Error (round E5); checked by `mapexport check`. The height field and material map the project's strokes rewrote must
 read back as DICE's formats: the height field a main block of the base's size, bounds and depth map, its min / max
@@ -589,12 +589,14 @@ tree the one its heights give, every edited sample at or over its lower envelope
 and names, every cell one of them. Rests on TEDIT-HF-3, TEDIT-MM-1.
 
 [code: rust/bc2-levelwrite/src/rules.rs:656] [code: rust/bc2-levelwrite/src/export.rs:3869] [code: rust/bc2-levelwrite/src/terrainedit.rs:343-400]
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks]
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XVAL-TERR-3: A painted terrain's visual side reads back whole
 
-Status: **verified**
+Status: **implemented**
 
 Error (round E5-rest); checked by `mapexport check`. The visual terrain, mask atlas, colour / occlusion map and patch
 shader entries the project's paint rewrote must read back: every rewritten patch-map cell names a patch shader of the
@@ -604,11 +606,13 @@ every patch shader the paint cloned present in each of the level's databases. Re
 TEDIT-OCC-1.
 
 [code: rust/bc2-levelwrite/src/rules.rs:668] [code: rust/bc2-levelwrite/src/export.rs:3947] [code: rust/bc2-levelwrite/src/terrainpaint.rs:1066-1100]
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XVAL-TERR-4: A new level's terrain is its own, read back whole and registered alone
 
-Status: **verified**
+Status: **implemented**
 
 Error (rounds E7 / TG3); checked by `mapexport check`. A level made by Create Level (a height map or the terrain
 generator) carries its own terrain `Terrains/<LV>/<LV>` in its own terrain bundle: every new resource staged and
@@ -621,7 +625,9 @@ partitions copied under the new name keep DICE's references to editor partitions
 renamed: XVAL-REF-2 lists them as the base's own. Rests on TEDIT-NEW-1, TEDIT-NEW-2, TGEN-REQ-4, TGEN-REQ-5.
 
 [code: rust/bc2-levelwrite/src/rules.rs:681] [code: rust/bc2-levelwrite/src/newterrain.rs:553-570]
-[test: rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XVAL-CONS-1: No Xbox 360 resource in a PC level
 
@@ -646,7 +652,7 @@ not hold (an added member is a copy of one of its group's; another object is pla
 LEVEL-MG-5, LEVEL-MG-8, XLOG-MEM-2, LOAD-MG-1.
 
 [code: rust/bc2-levelwrite/src/rules.rs:664] [code: rust/bc2-levelwrite/src/export.rs:3329]
-[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: rust/bc2-levelwrite/src/export.rs::group_member_changes_are_named] [test: rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members]
+[test: rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules] [test: rust/bc2-levelwrite/src/export.rs::group_member_changes_are_named] [test: retired: rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members]
 
 ### XVAL-OBJ-1: No empty entry in the level's object list
 

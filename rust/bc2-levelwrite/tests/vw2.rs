@@ -52,6 +52,7 @@ fn names(w: &LevelWriter, guids: &[String]) -> Vec<String> {
 /// same play order; every M-COM in one stage, as [`modelayer::stages`] groups them.
 // spec: GAME-RUSH-9
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn rush_stages_as_played_match_l1() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -164,6 +165,7 @@ fn live(game: &Game, lv: &str) -> std::collections::HashMap<String, export::Foun
 /// or placed (MP_005), the system's states, `ActiveState` and the spawn switch, as WX0's inventory has them.
 // spec: RNDR-WTHR-5, RNDR-WTHR-6
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn levels_weather_as_the_export_reads_it() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -213,6 +215,7 @@ fn levels_weather_as_the_export_reads_it() {
 /// this test names the template to re-point.
 // spec: RNDR-WTHR-9
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn the_night_template_resolves() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

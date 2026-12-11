@@ -9,8 +9,6 @@
 //! bfbc2 leveldiff <a.dbx> <b.dbx> [options]  round EX1: LevelDiff.exe's command line (retired), in process
 //! bfbc2 gameledger status|holders|original|recover <game> ...
 //!                                             round DF2: the game copy's install ledger
-//! bfbc2 install plan|apply|revert|marks <plan.json> ...
-//!                                             round OR1: the game-copy installer (Project OPFOR's WW2 install)
 //! bfbc2 install mapedit plan|apply|revert|status ...
 //!                                             round OR6: the map export's install (mapedit_install.py)
 //! bfbc2 data where|doctor|plan|apply ...    round DA0: the data root, its registry, the doctor and the migration
@@ -129,10 +127,9 @@ mod gameledger_cli;
 mod data_cli;
 // round TOOLS-RS1: the task registry, the specification's index and the tiered tests
 mod devtools_cli;
-// round OR1: the game-copy installer (Project OPFOR's WW2 install)
+// `bfbc2 install mapedit` (round OR1's game-copy installer; its WW2 install and `bfbc2 mods` retired in TEST-PRUNE2)
 mod install_cli;
 mod leveldiff;
-// round MM1: the mod manager (Project OPFOR's mods on the install ledger)
 #[cfg_attr(
     not(all(
         feature = "menu",
@@ -160,8 +157,6 @@ mod meshview;
 // round OR6: the map export's install (`bfbc2 install mapedit`)
 #[cfg(feature = "mods")]
 mod mapedit_cli;
-#[cfg(feature = "mods")]
-mod mods_cli;
 // round OR15: a map project made ready to share (`bfbc2 project share`)
 #[cfg(feature = "nav")]
 mod nav;
@@ -263,13 +258,11 @@ const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      doctor [--game <folder>]   the setup, versions, install state and the fix for each problem (anonymised)\n  \
      settings [game-folder <folder> | --clear]   the game folder the installs write into\n  \
      project share <project.mapedit.json> <folder>   a map project copied to share: no PC name, no paths\n  \
-     install plan|apply|revert|marks <plan.json> ...   the game-copy installer: Project OPFOR's WW2 install\n  \
      install mapedit plan|apply|revert|status ...   the map export's install\n  \
      data where|doctor|plan|apply ...   the data root: where each data set is, its check, the migration to it\n  \
      tasks [--check|--fmt|show|merge|cut|next|stale|budget] ...   the task registry and its generated trackers\n  \
      spec --check|--emit|--lint|--coverage|--json   the specification's rule index and citations\n  \
      test [quick|game|full] [-j N] [--only <name>] [--list] [--plan] [--no-game]   the suite's tiered tests\n  \
-     mods list|status|enable|disable|install|uninstall|verify|restore-original|migrate ...   OPFOR's mod manager\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
      levelcheck <level> [--stage|--server|--compare|--deep|--json] | --all   a built level's wiring into the game copy\n  \
@@ -493,10 +486,6 @@ fn main() -> ExitCode {
     #[cfg(feature = "navtools")]
     if first == "knavbuild" {
         return knavbuild_cli::main(rest);
-    }
-    #[cfg(feature = "mods")]
-    if first == "mods" {
-        return mods_cli::main(rest);
     }
     #[cfg(feature = "mods")]
     if first == "project" {

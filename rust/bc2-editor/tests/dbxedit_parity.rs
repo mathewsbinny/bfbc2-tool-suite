@@ -539,7 +539,7 @@ fn the_inspector_gives_dbxeditguis_answers() {
 /// written back byte for byte, its XML export imported back (typed from the file, as Import XML does) byte for byte -
 /// what DbxEditGUI's corpus tests (`DbxTests.cs --corpus`, retired with it) asked of its classes.
 #[test]
-#[ignore = "game tier: every prepared level's .dbx files (run_tests.py game)"]
+#[ignore = "game tier: every prepared level's .dbx files (bc2tools test game)"]
 fn every_level_file_round_trips_through_the_inspector() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {
