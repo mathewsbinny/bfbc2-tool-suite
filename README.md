@@ -231,8 +231,8 @@ and round F2a's ports) run in Python without the module.
   checks their SHA-256 and their fingerprint, and puts them in place (a release made before round RT1 has the module
   only, and the download says so). The map editor and `mapexport.exe` are not in the release: build them
   (`--editor`). Each push to `main` that changes `rust\` publishes one
-  (`.github/workflows/native.yml`: built with the pinned toolchain, the Rust checks and the Python tests without
-  game data run first, release `native-<12 hex digits of the fingerprint>`). A checkout with Rust changes of its
+  (`.github/workflows/native.yml`: built with the pinned toolchain once the checks workflow passed on that commit,
+  release `native-<12 hex digits of the fingerprint>`). A checkout with Rust changes of its
   own has no download: build it.
 - **Build** (once, and after changing anything in `rust/`; the quick test tier rebuilds it when it is stale):
   1. Install Rust from rustup.rs (stable, MSVC; `rust/rust-toolchain.toml` pins 1.100.0 and rustup fetches it) and
@@ -620,7 +620,12 @@ per call; `rust/BENCHMARKS.md`, "O1" - "O5"). `python rust\build_native.py --dow
 | `harness` | `bfbc2-automated-map-and-bot-test-harness\harness.py` | `run` (NavKit builds, NumPy drawings) |
 | `caches` | `core\bfbc2core\caches.py` (`python -m bfbc2core.caches`) | nothing on real use |
 | `meshview`, `dbxcatalogue`, `bf1943import` | `bfbc2-mesh-viewer\meshview.py`, `bfbc2-bf1943-import\<tool>.py` | the drawings, the catalogue's cache build, `bf1943import import` / `check` (Rust answers help, `list`, `find` and a current cache) |
+<<<<<<< HEAD
 | `fbrb1943` | the BF1943 tool suite's `bf1943-fbrb-tool| `terrain` | none: new in round TG1 - `bfbc2 terrain generate --biome <b> --size 1024\|2048 --seed <n> --out <folder>` writes a generated terrain's main height field, ring (round TG2; `--no-ring`), material map and water mesh and a `terrain.json` with the seed, settings, generator version and its statistics against the biome's DICE medians; `--donor <level>` (round TG2) also its visual side from that DICE level (visual terrain, atlas, visual water, `level\` colour / occlusion map and Dx9 / 10 / 11 databases), the water at the donor's level unless `--water-level`; `--rough` the escarpment | nothing |
+=======
+| `fbrb1943` | the BF1943 tool suite's `bf1943-fbrb-toolbrb1943.py` (round BF43-READER-RS: `list`, `info`, `extract` with its manifest, `replace`; `bc2_formats::bf1943::Bundle`; never into a BF1943 game copy or through a link out of the output folder) | nothing |
+| `terrain` | none: new in round TG1 - `bfbc2 terrain generate --biome <b> --size 1024\|2048 --seed <n> --out <folder>` writes a generated terrain's main height field, ring (round TG2; `--no-ring`), material map and water mesh and a `terrain.json` with the seed, settings, generator version and its statistics against the biome's DICE medians; `--donor <level>` (round TG2) also its visual side from that DICE level (visual terrain, atlas, visual water, `level\` colour / occlusion map and Dx9 / 10 / 11 databases), the water at the donor's level unless `--water-level`; `--rough` the escarpment | nothing |
+>>>>>>> origin/main
 | `install` | Project OPFOR's `wake_install.py` / `ww2_level_install.py` install side (round OR1; the plan / apply / revert / marks install was retired in round TEST-PRUNE2: battlefield-opfor installs; `bfbc2 install mapedit` is what is left) | nothing |
 | `shaderdb`, `renderqa`, `xdiff` | `bfbc2-shader-tools\<tool>.py` | renderqa's and xdiff's drawing (Direct3D 11, NumPy, Pillow; Rust checks the arguments); `shaderdb` is Rust end to end, `merge` included |
 
@@ -799,7 +804,7 @@ nothing (no game copy, no graphics adapter) and counts as skipped. Each passed e
 `%LOCALAPPDATA%\bfbc2-tool-suite\bc2tools_test_times.json` for `--plan`.
 
 **CI.** `.github/workflows/checks.yml` runs on every push and pull request (Windows): cargo fmt, clippy `-D warnings`
-(the workspace and each bc2-cli tool group alone), the workspace's cargo tests, a release build of `bfbc2.exe`,
+(the workspace and each bc2-cli tool group alone), the workspace's cargo tests, `bfbc2.exe --version` (the tests' dev build),
 `bc2tools tasks --check` and `bc2tools spec --check` (the latter not yet a gate: task SPEC-CITES1). Merge a branch into `main` once its checks are green
 (`RELEASING.md`). The game tier runs only where the game copy is.
 

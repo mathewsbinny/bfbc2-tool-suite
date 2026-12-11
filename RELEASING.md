@@ -19,8 +19,9 @@ from it.
    (`bc2tools tasks --check`) and the specification's (`bc2tools spec --check`).
 4. Wait for the checks to be green, then merge the branch into `main` (a pull request, or a merge commit from the
    branch). A red check is fixed on the branch, not on `main`.
-5. On `main`: the **native** workflow (`.github/workflows/native.yml`) builds and publishes the prebuilt Rust module
-   and `bfbc2.exe` (since round RT1) when the Rust sources (or `VERSION`) changed; `python rust\build_native.py
+5. On `main`: once the checks workflow passed on the merge, the **native** workflow (`.github/workflows/native.yml`)
+   builds and publishes the prebuilt Rust module and `bfbc2.exe` (since round RT1) when the Rust sources (or
+   `VERSION`) changed; `python rust\build_native.py
    --download` fetches both. The map editor and `mapexport.exe` are not published (built with `--editor`).
    Both published binaries are built with the default `xma` feature (round XM2), so they combine the suite's MIT
    code with `rust/bc2-xma`, the LGPL-2.1-or-later XMA2 decoder (README.md, "Licence"); the release notes say so and
