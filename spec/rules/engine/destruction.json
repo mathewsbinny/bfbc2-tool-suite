@@ -80,7 +80,7 @@
      "ref": "the part material is read per health state at 0x6D84D0 (vtable+0xE0 at 0xAAED90 for the part)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:25-29"
     }
    ],
@@ -156,7 +156,7 @@
      "ref": "the part damage paths (0x722990, 0x8D6730, 0x6A19A0) read the part material and the damage relation (0x6E44A0); the health bookkeeping itself was not traced"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:83-87"
     }
    ],

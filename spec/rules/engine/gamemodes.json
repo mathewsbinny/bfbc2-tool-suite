@@ -215,7 +215,7 @@
      "ref": "BFBC2Game.exe every address in the table; extern names from the getters' jump tables (bfbc2-menu-tools/aptrefslib.py GETTERS, the HUD getter 0x777B30's table 0x77BAB8 / 0x77B880)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:69-107"
     }
    ],
@@ -380,7 +380,7 @@
      "ref": "from ERA-MOD-1 - ERA-MOD-3, ERA-RES-1, ERA-RES-2, ERA-LIC-1, GMD-PERS-1"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:267-321"
     }
    ],
@@ -397,7 +397,7 @@
      "ref": "from ERA-NEW-1; OPFOR's module implements (1) - (4) for the Pacific War except the HUD configuration and icon set"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:135-184"
     }
    ],

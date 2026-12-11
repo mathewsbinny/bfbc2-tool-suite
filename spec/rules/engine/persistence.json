@@ -168,7 +168,7 @@
      "ref": "round SPG2's reads of DICE's two start-up bundles, 2026-11-22: class counts per partition as listed"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:179-188"
     }
    ],
@@ -236,7 +236,7 @@
      "ref": "round SPG2's read of MP_Awards / Ons_Awards in both start-up bundles, 2026-11-22: the splits listed"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:198-220"
     }
    ],
@@ -270,7 +270,7 @@
   {
    "evidence": [
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:279-299"
     },
     {
@@ -384,7 +384,7 @@
      "ref": "0x86DD97 the scoring-flag test in 0x86DC90; 0x7D27A0 the stats add; 0x86DCAE (null victim), 0x86C12D (AI killer), 0x865D7F (no record for an AI player), 0x86A7EE (no award to an AI player)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:380-386"
     }
    ],
@@ -443,7 +443,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/ww2_awards.py:212-225"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:138-157"
     }
    ],
@@ -477,7 +477,7 @@
      "ref": "opfor@5d0feba23202:src/dll/gamemode_rules.h:134-139"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:71-72"
     }
    ],

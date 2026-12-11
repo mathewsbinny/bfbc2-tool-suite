@@ -208,7 +208,7 @@
      "ref": "private:opfor-research/research/WW2_LANDING_GEAR_RE2_2026-11-14.md:244-247"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:272-275"
     }
    ],
@@ -285,7 +285,7 @@
      "ref": "14 SensingTemplateData of sp_common (ai_probe ranges); the grunt template's values"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:48-50"
     }
    ],
@@ -879,7 +879,7 @@
      "ref": "BehaviourTemplateData (14), SensingTemplateData (14), SoldierSpawnTemplateData (18), SoldierSpawnEntityData (ai_probe)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:227-240"
     }
    ],

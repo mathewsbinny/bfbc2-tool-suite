@@ -134,11 +134,11 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/emitter_atlas.py:136-195"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/EMITTER_ATLAS.md:27-49"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/EMITTER_ATLAS.md:136-154"
     }
    ],

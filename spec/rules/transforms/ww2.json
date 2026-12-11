@@ -203,7 +203,7 @@
      "ref": "rebuild_all on 2026-11-19 (main and the suite's RT1 branch): 10,852 of 10,852 outputs' sha1 identical to the recorded oracle"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_PORT_PLAN.md:446-451"
     },
     {

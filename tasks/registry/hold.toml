@@ -45,7 +45,7 @@ category = "tooling"
 tags = ["onslaught", "pacific", "navai"]
 raised = "2026-11-20"
 renamed_from = ["INGAME"]
-kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
+kb = ["docs/dev/reference/bf1943-as-shipped.md"]
 score = { d = 3, t = 5, h = 36.0 }
 est_h = 3.6
 body = "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with RE-01's retarget; Nemesis bot live runs are CW13 / BF43-LIVE-02."
