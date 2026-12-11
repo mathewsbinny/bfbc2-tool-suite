@@ -33,8 +33,8 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use crate::restart::{self, Index, RestartError, Spans};
 
-/// The reference version [`Bundle`] ports: `fbrb1943.py`'s SHA-1 (bf1943-tool-suite e56d878; kept for provenance as
-/// `rust/bc2-formats/reference/fbrb1943.py.txt`, never read at run time since round BF43-READER-RS).
+/// The reference version [`Bundle`] ports: `fbrb1943.py`'s SHA-1 (bf1943-tool-suite e56d878, retired 2026-12-10; the
+/// Python is in that repository's archived history, not in this suite).
 pub const READER_SHA1: &str = "ad8238401cd380f834b2b1ae30606a8ca4783db3";
 /// This reader's version id: which bundles [`check`] takes and what it makes of them. `Source`'s index is stamped
 /// with it (an index of another reader is read again), so it changes whenever [`Bundle::parse`]'s verdict or its
@@ -1217,17 +1217,6 @@ mod tests {
             e.starts_with("the directory's gzip header (1f8b0808") && e.contains("flag byte 8, not 0"),
             "{e}"
         );
-    }
-
-    /// The reference kept for provenance is the version [`Bundle`] ports (a line-ending conversion would change it).
-    #[test]
-    fn reference_copy_is_the_ported_version() {
-        let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("reference")
-            .join("fbrb1943.py.txt");
-        let mut h = sha1_smol::Sha1::new();
-        h.update(&std::fs::read(p).unwrap());
-        assert_eq!(h.digest().to_string(), READER_SHA1);
     }
 
     #[test]
