@@ -15,7 +15,9 @@
 //!   layer's mask is its mask-atlas tile (+ 1e-6), the tile slot its rank among the shader's tiled layers in name
 //!   order (TEDIT-VT-2), the tile spanning `flag` x `flag` patch cells (TERR-VT-7); the `Destruction` layer's mask is
 //!   the dynamic (crater) mask, empty on a fresh level; rule layers compute theirs from altitude or slope with
-//!   constants compiled into each shader (not read here: see [`GroundReport::rule_layer_types`]). Output channel k
+//!   constants compiled into each shader: a shader with undergrowth on a rule layer (Battlefield 1943's grass), or
+//!   whose layers do not resolve, is run instead ([`crate::ugmask`], round CONC-ALL; what still cannot run:
+//!   [`GroundReport::rule_layer_types`], [`GroundReport::unrun_shaders`]). Output channel k
 //!   is the k-th layer with undergrowth in name order, which is the k-th group.
 //! - **Instances** (VEG-UG-7): a type keeps a sample with probability `m = clamp((w - MinMask) / (MaxMask -
 //!   MinMask), 0, 1)` (a width of 1 when the two are equal), on a grid of `Density` samples per metre per axis.
@@ -28,6 +30,8 @@
 use std::collections::BTreeMap;
 
 use bc2_formats::visual_terrain::{PatchShader, UgMesh, VisualTerrain};
+
+use crate::ugmask::UgPrograms;
 
 /// Raster cell value: no ground cover.
 pub const NONE: u8 = 0xFF;
@@ -154,7 +158,8 @@ pub enum LayerKind {
     Tiled(usize),
     /// The dynamic (destruction) mask: empty on a fresh level.
     Dynamic,
-    /// Computed from altitude or slope by constants in the shader (not read: mask 0 above the bottom, 1 at it).
+    /// Computed from altitude or slope by constants in the shader (the layer walk gives mask 0 above the bottom, 1 at
+    /// it; a shader with undergrowth on such a layer is run instead: [`crate::ugmask`]).
     Rule,
 }
 
@@ -270,7 +275,10 @@ pub fn segment(names: &[(String, usize)]) -> Vec<Option<Vec<String>>> {
 fn is_dynamic(name: &str) -> bool {
     let l = name.to_ascii_lowercase();
     let last = match l.split_once('_') {
-        Some((t, rest)) if is_tag(t) => rest,
+        // a level tag, or Battlefield 1943's two-letter map prefix (`GC_Destr`, `Wake_Destr`: round CONC-ALL)
+        Some((t, rest)) if is_tag(t) || (1..=4).contains(&t.len()) && t.chars().all(|c| c.is_ascii_alphabetic()) => {
+            rest
+        }
         _ => l.as_str(),
     };
     matches!(last, "destruction" | "destr" | "dest" | "dst")
@@ -521,6 +529,98 @@ impl<'a> Atlas<'a> {
         let b = px(x0, y0 + 1.0) * (1.0 - fx) + px(x0 + 1.0, y0 + 1.0) * fx;
         a * (1.0 - fy) + b * fy
     }
+
+    /// Tile `t`'s point (`u`, `v`) in `[0, 1]` of its inside as an atlas uv (what the `UgMaskShaders` vertex shader
+    /// hands the pixel shader).
+    #[must_use]
+    pub fn uv(&self, t: usize, u: f64, v: f64) -> [f32; 2] {
+        let span = (self.tile - 2 * self.border) as f64;
+        let (col, row) = (t % self.per_row, t / self.per_row);
+        [
+            (((col * self.tile + self.border) as f64 + u * span) / self.width as f64) as f32,
+            (((row * self.tile + self.border) as f64 + v * span) / self.height as f64) as f32,
+        ]
+    }
+
+    /// The atlas at a uv, bilinear, clamped at its edges.
+    #[must_use]
+    #[allow(clippy::many_single_char_names, reason = "the shader's texture-space short names")]
+    pub fn sample_uv(&self, u: f32, v: f32) -> f32 {
+        let x = f64::from(u) * self.width as f64 - 0.5;
+        let y = f64::from(v) * self.height as f64 - 0.5;
+        let (x0, y0) = (x.floor(), y.floor());
+        let (fx, fy) = ((x - x0) as f32, (y - y0) as f32);
+        let px = |xx: f64, yy: f64| -> f32 {
+            let xi = (xx.max(0.0) as usize).min(self.width - 1);
+            let yi = (yy.max(0.0) as usize).min(self.height - 1);
+            f32::from(self.texels.get(yi * self.stride + xi).copied().unwrap_or(0)) / 255.0
+        };
+        let a = px(x0, y0) * (1.0 - fx) + px(x0 + 1.0, y0) * fx;
+        let b = px(x0, y0 + 1.0) * (1.0 - fx) + px(x0 + 1.0, y0 + 1.0) * fx;
+        a * (1.0 - fy) + b * fy
+    }
+}
+
+/// The heightfield as the `UgMaskShaders` pixel shader samples it (`texture_heightmap`, normalised, bilinear) and
+/// its `heightmapPixelSizeAndAspect` (one texel in uv; the height range over the sample spacing).
+struct HeightTex<'a> {
+    hf: &'a bc2_formats::terrain::Heightfield,
+    n: usize,
+    cell: f64,
+}
+
+impl HeightTex<'_> {
+    fn uv(&self, x: f64, z: f64) -> [f32; 2] {
+        let n = self.n as f64;
+        [
+            (((x - f64::from(self.hf.min[0])) / self.cell + 0.5) / n) as f32,
+            (((z - f64::from(self.hf.min[2])) / self.cell + 0.5) / n) as f32,
+        ]
+    }
+
+    fn pixel_size(&self) -> [f32; 4] {
+        let range = f64::from(self.hf.max[1]) - f64::from(self.hf.min[1]);
+        [(1.0 / self.n as f64) as f32, (range / self.cell) as f32, 0.0, 0.0]
+    }
+
+    /// `heightmapScaleAndOffsetXZ`: uv = world x, z x scale + offset.
+    fn scale_offset(&self) -> [f32; 4] {
+        let k = 1.0 / (self.cell * self.n as f64);
+        let o = 0.5 / self.n as f64;
+        [
+            k as f32,
+            k as f32,
+            (o - f64::from(self.hf.min[0]) * k) as f32,
+            (o - f64::from(self.hf.min[2]) * k) as f32,
+        ]
+    }
+
+    /// `heightmapWorldScaleY`: the height range (Wake's sea-floor rule, `h x 1000 - 213.5`, is in metres).
+    fn world_scale_y(&self) -> [f32; 4] {
+        [
+            (f64::from(self.hf.max[1]) - f64::from(self.hf.min[1])) as f32,
+            self.hf.min[1],
+            0.0,
+            0.0,
+        ]
+    }
+
+    #[allow(clippy::many_single_char_names, reason = "the shader's texture-space short names")]
+    fn sample(&self, u: f32, v: f32) -> f32 {
+        let n = self.n;
+        let x = f64::from(u) * n as f64 - 0.5;
+        let y = f64::from(v) * n as f64 - 0.5;
+        let (x0, y0) = (x.floor(), y.floor());
+        let (fx, fy) = ((x - x0) as f32, (y - y0) as f32);
+        let px = |xx: f64, yy: f64| -> f32 {
+            let xi = (xx.max(0.0) as usize).min(n - 1);
+            let yi = (yy.max(0.0) as usize).min(n - 1);
+            f32::from(self.hf.raw.get(yi * n + xi).copied().unwrap_or(0)) / 65535.0
+        };
+        let a = px(x0, y0) * (1.0 - fx) + px(x0 + 1.0, y0) * fx;
+        let b = px(x0, y0 + 1.0) * (1.0 - fx) + px(x0 + 1.0, y0 + 1.0) * fx;
+        a * (1.0 - fy) + b * fy
+    }
 }
 
 /// A raster of ground cover over the ground (Frostbite x, z).
@@ -555,6 +655,41 @@ pub struct GroundReport {
     pub blocks: usize,
     /// No mask atlas: tiled layers read as empty.
     pub no_atlas: bool,
+    /// Patch shaders whose weights came from running their `UgMaskShaders` pixel shader (round CONC-ALL: those
+    /// with undergrowth on a rule layer, or whose layers do not resolve).
+    pub run_shaders: usize,
+    /// Patch shaders that needed their pixel shader run but could not: `<entry>: <why>`.
+    pub unrun_shaders: Vec<String>,
+}
+
+impl GroundReport {
+    /// Why [`ground_cover`] found no cell with ground cover (round CONC-ALL), most basic cause first.
+    #[must_use]
+    pub fn empty_reason(&self, vt: &VisualTerrain) -> String {
+        let named = vt.shaders.iter().filter(|s| !s.groups.is_empty()).count();
+        if named == 0 {
+            "the visual terrain names no undergrowth (no patch shader has an undergrowth group)".into()
+        } else if self.blocks == 0 {
+            "the visual terrain has no patch map".into()
+        } else if self.types == 0 && !self.missing_meshes.is_empty() {
+            format!(
+                "no undergrowth mesh found ({} named: {})",
+                self.missing_meshes.len(),
+                self.missing_meshes.join(" ")
+            )
+        } else if self.types == 0 {
+            format!(
+                "every undergrowth type is on a rule layer whose UgMaskShaders pixel shader did not run ({})",
+                self.unrun_shaders.join("; ")
+            )
+        } else if self.unresolved_shaders >= named {
+            "no patch shader with undergrowth resolves into layers".into()
+        } else if self.no_atlas {
+            "no mask-tile atlas: every tiled layer reads empty".into()
+        } else {
+            "no cell inside the box keeps undergrowth (layer weights below every type's MinMask)".into()
+        }
+    }
 }
 
 /// One undergrowth group's entries: per mesh its cover type and numbers (`None`: left out).
@@ -570,6 +705,7 @@ pub fn ground_cover(
     atlas: Option<&[u8]>,
     mesh: &dyn Fn(&str) -> Option<[f32; 6]>,
     bx: [f64; 4],
+    run: Option<(&UgPrograms, &bc2_formats::terrain::Heightfield)>,
 ) -> (Vec<CoverType>, Vec<Raster>, GroundReport) {
     let mut rep = GroundReport {
         no_atlas: atlas.is_none(),
@@ -582,21 +718,68 @@ pub fn ground_cover(
         .zip(&layers)
         .filter(|(s, l)| !s.groups.is_empty() && l.is_none())
         .count();
+    // the patch shaders whose weights come from running their UgMaskShaders pixel shader (round CONC-ALL): those
+    // with a group on a rule layer above the bottom, or whose layers do not resolve (`BC2_CAUSEWAY_UGMASK=all`:
+    // every one, to check the interpreter against the layer walk)
+    let all = std::env::var("BC2_CAUSEWAY_UGMASK").is_ok_and(|v| v == "all");
+    let mut programs: Vec<Option<&crate::ugmask::Program>> = vec![None; vt.shaders.len()];
+    for (si, (s, sl)) in vt.shaders.iter().zip(&layers).enumerate() {
+        if s.groups.is_empty() {
+            continue;
+        }
+        let needs = all
+            || sl.as_ref().is_none_or(|sl| {
+                sl.group
+                    .iter()
+                    .enumerate()
+                    .any(|(li, g)| g.is_some() && li > 0 && sl.kinds.get(li) == Some(&LayerKind::Rule))
+            });
+        if !needs {
+            continue;
+        }
+        let key = s.undergrowth.to_ascii_lowercase();
+        let found = run.and_then(|(p, _)| p.programs.get(&key));
+        if let Some(slot) = programs.get_mut(si) {
+            *slot = found;
+        }
+        if found.is_none() && (sl.is_some() || run.is_some()) {
+            let why = match run {
+                None => "no shader database or heightfield".to_owned(),
+                Some((p, _)) => p
+                    .unsupported
+                    .get(&key)
+                    .cloned()
+                    .unwrap_or_else(|| "not in the database".into()),
+            };
+            rep.unrun_shaders.push(format!("{}: {why}", s.undergrowth));
+        }
+    }
+    rep.run_shaders = programs.iter().filter(|p| p.is_some()).count();
+    let tex = run.and_then(|(_, hf)| {
+        let n = hf.size as usize;
+        (n >= 2 && hf.raw.len() >= n * n).then(|| HeightTex {
+            hf,
+            n,
+            cell: hf.cell().0,
+        })
+    });
     // the types: per shader, per group, per entry -> index into `types` (None: no mesh, or past the cap)
     let mut types: Vec<CoverType> = Vec::new();
     let mut bounds_of: BTreeMap<String, Option<[f32; 6]>> = BTreeMap::new();
     let mut missing: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
     let mut rule_types: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
     let mut entry: Vec<Vec<GroupEntries>> = Vec::with_capacity(vt.shaders.len());
-    for (s, sl) in vt.shaders.iter().zip(&layers) {
+    for (si, (s, sl)) in vt.shaders.iter().zip(&layers).enumerate() {
+        let ran = programs.get(si).is_some_and(Option::is_some);
         let mut per_group = Vec::with_capacity(s.groups.len());
         for (gi, g) in s.groups.iter().enumerate() {
-            let on_rule = sl.as_ref().is_some_and(|sl| {
-                sl.group
-                    .iter()
-                    .enumerate()
-                    .any(|(li, gg)| *gg == Some(gi) && li > 0 && sl.kinds.get(li) == Some(&LayerKind::Rule))
-            });
+            let on_rule = !ran
+                && sl.as_ref().is_some_and(|sl| {
+                    sl.group
+                        .iter()
+                        .enumerate()
+                        .any(|(li, gg)| *gg == Some(gi) && li > 0 && sl.kinds.get(li) == Some(&LayerKind::Rule))
+                });
             let mut per_entry = Vec::with_capacity(g.len());
             for m in g {
                 let key = m.mesh.to_ascii_lowercase();
@@ -688,7 +871,7 @@ pub fn ground_cover(
                     .shader
                     .get(pz * ratio * map.shader_side as usize + px * ratio)
                     .map_or(usize::MAX, |&s| usize::from(s));
-                let (Some(Some(sl)), Some(groups)) = (layers.get(si), entry.get(si)) else {
+                let Some(groups) = entry.get(si) else {
                     continue;
                 };
                 if groups.is_empty() {
@@ -696,39 +879,81 @@ pub fn ground_cover(
                 }
                 let tiles = map.tiles.get(pz * w + px).copied().unwrap_or_default();
                 let flags = map.flags.get(pz * w + px).copied().unwrap_or_default();
-                let masks: Vec<f32> = sl
-                    .kinds
-                    .iter()
-                    .enumerate()
-                    .map(|(li, k)| match k {
-                        LayerKind::Tiled(slot) => {
-                            let (Some(a), Some(&t), Some(&f)) = (&at, tiles.get(*slot), flags.get(*slot)) else {
-                                return 0.0;
-                            };
-                            let f = usize::from(f.max(1));
-                            let u = ((px % f) as f64 + fx.fract()) / f as f64;
-                            let v = ((pz % f) as f64 + fz.fract()) / f as f64;
-                            (a.sample(usize::from(t), u, v) + 1e-6).min(1.0)
-                        }
-                        LayerKind::Dynamic => 0.0,
-                        LayerKind::Rule => {
-                            if li == 0 {
-                                1.0
-                            } else {
-                                0.0
+                let tile_uv = |slot: usize| -> Option<(usize, f64, f64)> {
+                    let (&t, &f) = (tiles.get(slot)?, flags.get(slot)?);
+                    let f = usize::from(f.max(1));
+                    let u = ((px % f) as f64 + fx.fract()) / f as f64;
+                    let v = ((pz % f) as f64 + fz.fract()) / f as f64;
+                    Some((usize::from(t), u, v))
+                };
+                // per group, its weight
+                let gw: Vec<f32> = if let (Some(Some(prog)), Some(ht)) = (programs.get(si), &tex) {
+                    let mut mask_uv = [0.0f32; 4];
+                    if let Some(a) = &at {
+                        for slot in 0..2 {
+                            if let Some((t, u, v)) = tile_uv(slot) {
+                                let [mu, mv] = a.uv(t, u, v);
+                                mask_uv[2 * slot] = mu;
+                                mask_uv[2 * slot + 1] = mv;
                             }
                         }
-                    })
-                    .collect();
-                let lw = layer_weights(&masks);
+                    }
+                    let height = |u: f32, v: f32| ht.sample(u, v);
+                    let mask = |u: f32, v: f32| at.as_ref().map_or(0.0, |a| a.sample_uv(u, v));
+                    let out = prog.run(&crate::ugmask::Pixel {
+                        mask_uv,
+                        height_uv: ht.uv(x, z),
+                        pixel_size: ht.pixel_size(),
+                        scale_offset: ht.scale_offset(),
+                        world_scale_y: ht.world_scale_y(),
+                        height: &height,
+                        mask: &mask,
+                    });
+                    (0..groups.len())
+                        .map(|g| out.get(g / 4).and_then(|o| o.get(g % 4)).copied().unwrap_or(0.0))
+                        .collect()
+                } else {
+                    let Some(Some(sl)) = layers.get(si) else {
+                        continue;
+                    };
+                    let masks: Vec<f32> = sl
+                        .kinds
+                        .iter()
+                        .enumerate()
+                        .map(|(li, k)| match k {
+                            LayerKind::Tiled(slot) => {
+                                let (Some(a), Some((t, u, v))) = (&at, tile_uv(*slot)) else {
+                                    return 0.0;
+                                };
+                                (a.sample(t, u, v) + 1e-6).min(1.0)
+                            }
+                            LayerKind::Dynamic => 0.0,
+                            LayerKind::Rule => {
+                                if li == 0 {
+                                    1.0
+                                } else {
+                                    0.0
+                                }
+                            }
+                        })
+                        .collect();
+                    let lw = layer_weights(&masks);
+                    let mut gw = vec![0.0f32; groups.len()];
+                    for (li, g) in sl.group.iter().enumerate() {
+                        if let (Some(g), Some(&wl)) = (g, lw.get(li))
+                            && let Some(x) = gw.get_mut(*g)
+                        {
+                            *x = wl;
+                        }
+                    }
+                    gw
+                };
                 let mut best: Option<(f32, usize, f32)> = None;
-                for (li, g) in sl.group.iter().enumerate() {
-                    let Some(g) = g else { continue };
-                    let wl = lw.get(li).copied().unwrap_or(0.0);
+                for (g, &wl) in gw.iter().enumerate() {
                     if wl <= 0.0 {
                         continue;
                     }
-                    for (k, v) in groups.get(*g).into_iter().flatten().flatten() {
+                    for (k, v) in groups.get(g).into_iter().flatten().flatten() {
                         let m = v.keep(wl);
                         let c = types.get(*k).map_or(0.0, |t| t.cover(m));
                         if c > 0.0 && best.is_none_or(|b| c > b.0) {
@@ -905,6 +1130,7 @@ mod tests {
         );
         assert!(is_dynamic("MP007_Destruction") && is_dynamic("dest") && is_dynamic("mp04_dst"));
         assert!(!is_dynamic("mp03_desert"));
+        assert!(is_dynamic("GC_Destr") && is_dynamic("Wake_Destr") && !is_dynamic("GC_Sand"));
         // MP_002: a layer drawn alone without a mask is tiled where it lies above another; `dest` is dynamic
         let g = || vec![ug("g", GRASS)];
         let shaders = vec![
@@ -971,7 +1197,7 @@ mod tests {
             maps: vec![map],
         };
         let mesh = |_: &str| Some(GRASS_BOUNDS);
-        let (types, rasters, rep) = ground_cover(&vt, Some(&atlas), &mesh, [0.0, 0.0, 64.0, 64.0]);
+        let (types, rasters, rep) = ground_cover(&vt, Some(&atlas), &mesh, [0.0, 0.0, 64.0, 64.0], None);
         assert_eq!(types.len(), 1);
         assert_eq!(rasters.len(), 1);
         let r = &rasters[0];
@@ -983,10 +1209,10 @@ mod tests {
         assert!(rep.cells > 200 && rep.cells < 16 * 17, "{}", rep.cells);
         assert_eq!(rep.tall_cells, rep.cells);
         // no atlas: tiled masks read empty, nothing grows
-        let (_, none, rep) = ground_cover(&vt, None, &mesh, [0.0, 0.0, 64.0, 64.0]);
+        let (_, none, rep) = ground_cover(&vt, None, &mesh, [0.0, 0.0, 64.0, 64.0], None);
         assert!(none.is_empty() && rep.no_atlas);
         // a missing mesh leaves its type out
-        let (t, r, rep) = ground_cover(&vt, Some(&atlas), &|_| None, [0.0, 0.0, 64.0, 64.0]);
+        let (t, r, rep) = ground_cover(&vt, Some(&atlas), &|_| None, [0.0, 0.0, 64.0, 64.0], None);
         assert!(t.is_empty() && r.is_empty());
         assert_eq!(rep.missing_meshes, vec!["g".to_owned()]);
     }

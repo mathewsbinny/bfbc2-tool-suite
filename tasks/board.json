@@ -5622,6 +5622,33 @@
 "version": ""
 },
 {
+"category": "navai",
+"code": "CONC-ALL",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [
+"bot-18"
+],
+"id": "conc-all",
+"lane": "next",
+"note": "22 of NAV-BAKE's 73 bakes had no CONC. Causes: the Package levels' bundles are deltas over their registry targets (visual terrain, mask-tile atlas and undergrowth meshes now read through the level's stacks); Battlefield 1943's grass is a rule layer (the level's UgMaskShaders pixel shaders are now run per cell from Dx9_Single.res). causeway: .cwnav 1.6, every bake writes CONC (empty, with conc_none, when there is no ground cover); a file without it is a stale bake. bfo: Setup's causeway-navmeshes step rebakes stale files on install or repair; the host refuses them.",
+"onRoadmap": true,
+"repo": "suite · causeway · bfo",
+"score": {
+"d": 3,
+"h": 8.0,
+"t": 4
+},
+"tags": [
+"bots",
+"v1-bots",
+"combat"
+],
+"title": "Every causeway bake carries its concealment layer: ground cover on the Package and BF1943 levels, stale bakes rebaked",
+"version": ""
+},
+{
 "category": "host",
 "code": "CRASH-INV",
 "contention": false,

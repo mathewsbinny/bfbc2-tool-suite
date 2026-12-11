@@ -226,6 +226,9 @@ pub struct Level {
     pub water: Option<bc2_formats::water::WaterMesh>,
     /// The terrain's ground cover sources (round BOT-18a): its visual terrain, mask-tile atlas and undergrowth meshes.
     pub ground: Option<GroundSource>,
+    /// Why [`Level::ground`] is `None` (round CONC-ALL: a level without ground cover says why, so missing input is
+    /// never mistaken for a level without undergrowth).
+    pub ground_missing: Option<String>,
     /// Ladders.
     pub ladders: Vec<Ladder>,
     /// Vehicle spawners.
@@ -255,6 +258,11 @@ pub struct GroundSource {
     pub atlas: Option<Vec<u8>>,
     /// Undergrowth meshes' LOD0 bounds, by mesh name lower case (the ones found and read).
     pub meshes: BTreeMap<String, [f32; 6]>,
+    /// Where they came from (round CONC-ALL): the bundles of the visual terrain and the atlas, the meshes found.
+    pub sources: String,
+    /// The level's `UgMaskShaders` pixel shaders (round CONC-ALL: run for the layers whose mask is a rule), or why
+    /// they were not read.
+    pub ug: std::result::Result<crate::ugmask::UgPrograms, String>,
 }
 
 /// Where a prepared level lives.
@@ -262,6 +270,8 @@ pub struct GroundSource {
 pub struct Source {
     /// Level name, lower case.
     pub level: String,
+    /// The root it was prepared from (battlefield-opfor or a game install; round CONC-ALL: its bundle registry).
+    pub root: PathBuf,
     /// `work\levels\<lv>`.
     pub dir: PathBuf,
     /// The shared bundles' unpacks (`work\navkit\common\...`).
@@ -296,6 +306,7 @@ impl Source {
         let s = work.join("navkit").join(&level).join("navkit.json");
         Ok(Self {
             level,
+            root: opfor.to_path_buf(),
             dir,
             common,
             settings: s.is_file().then_some(s),
@@ -891,7 +902,10 @@ pub fn read_level(src: &Source) -> Result<Level> {
     lv.terrain = terrain;
     lv.water = water;
     lv.notes.extend(tnote);
-    lv.ground = ground_source(dir, &src.level, &bases);
+    match ground_source(&src.root, dir, &src.level, &bases, GroundFrom::from_env()) {
+        Ok(g) => lv.ground = Some(g),
+        Err(e) => lv.ground_missing = Some(e),
+    }
 
     // ladders
     if let Ok(l) = json_list(&dir.join("ladders.json")) {
@@ -1121,15 +1135,83 @@ fn find_ci(base: &Path, rel: &str) -> Option<PathBuf> {
     Some(cur)
 }
 
-/// The terrain's visual terrain, its mask-tile atlas and its undergrowth meshes' bounds (the meshes from the level's
-/// `pkg`, `dist`, then the shared bundles). `None` without a readable visual terrain; read only.
-fn ground_source(dir: &Path, lv: &str, bases: &[PathBuf]) -> Option<GroundSource> {
-    let tdir = dir.join("terrain");
+/// Where the ground cover is read from: the game's bundle stacks (the default) or the prepare's unpacks.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GroundFrom {
+    /// The level's registry stacks (`cache\package.mft`), as the game resolves names (round CONC-ALL).
+    Stacks,
+    /// The prepare's terrain unpack and the search bases only (before CONC-ALL; `BC2_CAUSEWAY_GROUND_FROM=unpack`,
+    /// for comparisons).
+    Unpack,
+}
+
+impl GroundFrom {
+    /// `BC2_CAUSEWAY_GROUND_FROM` (`unpack`), else [`GroundFrom::Stacks`].
+    #[must_use]
+    pub fn from_env() -> Self {
+        match std::env::var("BC2_CAUSEWAY_GROUND_FROM") {
+            Ok(v) if v.eq_ignore_ascii_case("unpack") => Self::Unpack,
+            _ => Self::Stacks,
+        }
+    }
+}
+
+/// The terrain's visual terrain, its mask-tile atlas and its undergrowth meshes' bounds, as the game finds them
+/// (round CONC-ALL): the visual terrain and the atlas through the level's terrain stack and the meshes through its
+/// level stack (`cache\package.mft`: a Package level's bundles are deltas over their targets, so `mp_005gr`'s
+/// terrain bundle holds only its patched `MP_005.Visual.res` and height field and the atlas is `mp_005`'s, and its
+/// undergrowth meshes are in `mp_005`'s level bundle); without a registry stack, the prepare's terrain unpack. A mesh
+/// the level stack lacks is then looked up in the level's `pkg`, `dist` and the shared unpacks (an era's commons:
+/// BF1943's stand-in meshes). Read only. Without a readable visual terrain, why (the reason lands in the scene's
+/// `ground_cover` META line and the `.cwnav`'s empty `CONC`).
+fn ground_source(
+    root: &Path,
+    dir: &Path,
+    lv: &str,
+    bases: &[PathBuf],
+    from: GroundFrom,
+) -> std::result::Result<GroundSource, String> {
+    use bc2_scene::levelprep::Stack;
     let name = terrain_name(dir, lv);
-    let visual = find_file(&tdir, &format!("{name}.visual.res"))
-        .and_then(|p| std::fs::read(p).ok())
-        .and_then(|d| bc2_formats::visual_terrain::VisualTerrain::decode(&d).ok())?;
-    let atlas = find_file(&tdir, &format!("{name}.masktileatlas.res")).and_then(|p| std::fs::read(p).ok());
+    let stack = |kind: &str| match from {
+        GroundFrom::Stacks => Stack::open(root, lv, kind).map_err(|e| format!("the {kind} stack: {e}")),
+        GroundFrom::Unpack => Ok(None),
+    };
+    let tstack = stack("terrain")?;
+    let (data, atlas, visual_from, atlas_from) = if let Some(ts) = &tstack {
+        let labels = || {
+            ts.bundles()
+                .map(bc2_scene::levelprep::Bundle::label)
+                .collect::<Vec<_>>()
+                .join(", ")
+        };
+        let v = ts
+            .find_suffix(&format!("{name}.visual.res"))
+            .ok_or_else(|| format!("no {name}.Visual.res in the terrain stack ({})", labels()))?;
+        let a = ts.find_suffix(&format!("{name}.masktileatlas.res"));
+        let names: Vec<String> = std::iter::once(v.clone()).chain(a.clone()).collect();
+        let mut got = ts.read(&names).map_err(|e| e.to_string())?;
+        let data = got.remove(&v).ok_or_else(|| format!("{v}: not read"))?;
+        let label = |n: &str| {
+            ts.locate(n)
+                .map_or_else(|| "-".to_owned(), bc2_scene::levelprep::Bundle::label)
+        };
+        let (vf, af) = (label(&v), a.as_deref().map_or_else(|| "none".to_owned(), label));
+        (data, a.and_then(|a| got.remove(&a)), vf, af)
+    } else {
+        let tdir = dir.join("terrain");
+        if !tdir.is_dir() {
+            return Err("no terrain unpack (work/levels/<lv>/terrain) and no terrain stack".into());
+        }
+        let path = find_file(&tdir, &format!("{name}.visual.res"))
+            .ok_or_else(|| format!("no {name}.Visual.res in the terrain unpack"))?;
+        let data = std::fs::read(&path).map_err(|e| format!("{name}.Visual.res: {e}"))?;
+        let atlas = find_file(&tdir, &format!("{name}.masktileatlas.res")).and_then(|p| std::fs::read(p).ok());
+        let af = if atlas.is_some() { "terrain unpack" } else { "none" };
+        (data, atlas, "terrain unpack".to_owned(), af.to_owned())
+    };
+    let visual = bc2_formats::visual_terrain::VisualTerrain::decode(&data)
+        .map_err(|e| format!("{name}.Visual.res does not decode: {e}"))?;
     let wanted: BTreeSet<String> = visual
         .shaders
         .iter()
@@ -1137,7 +1219,23 @@ fn ground_source(dir: &Path, lv: &str, bases: &[PathBuf]) -> Option<GroundSource
         .map(|m| m.mesh.clone())
         .collect();
     let mut meshes = BTreeMap::new();
-    for m in wanted {
+    let mut from_stack = 0usize;
+    let lstack = stack("level")?;
+    if let Some(ls) = &lstack {
+        let names: Vec<String> = wanted.iter().map(|m| format!("{m}.res")).collect();
+        let got = ls.read(&names).map_err(|e| e.to_string())?;
+        for m in &wanted {
+            if let Some(b) = got.get(&format!("{m}.res")).and_then(|d| crate::ground::mesh_bounds(d)) {
+                meshes.insert(m.to_ascii_lowercase(), b);
+                from_stack += 1;
+            }
+        }
+    }
+    let rest: Vec<&String> = wanted
+        .iter()
+        .filter(|m| !meshes.contains_key(&m.to_ascii_lowercase()))
+        .collect();
+    for m in rest {
         let found = bases
             .iter()
             .find_map(|b| find_ci(b, &format!("{m}.res")))
@@ -1147,7 +1245,45 @@ fn ground_source(dir: &Path, lv: &str, bases: &[PathBuf]) -> Option<GroundSource
             meshes.insert(m.to_ascii_lowercase(), b);
         }
     }
-    Some(GroundSource { visual, atlas, meshes })
+    // the shader database: the level's own `Shaders/Dx9_Single.res` (through the level stack, else the unpacks)
+    let (db, db_from) = if let Some(ls) = &lstack {
+        let n = ls
+            .find_suffix(&format!("levels/{lv}/shaders/dx9_single.res"))
+            .or_else(|| ls.find_suffix("shaders/dx9_single.res"));
+        let label = n
+            .as_deref()
+            .and_then(|n| ls.locate(n))
+            .map_or_else(|| "none".to_owned(), bc2_scene::levelprep::Bundle::label);
+        let got = n.and_then(|n| ls.read(std::slice::from_ref(&n)).ok().and_then(|mut g| g.remove(&n)));
+        (got, label)
+    } else {
+        let got = ["pkg", "dist"]
+            .iter()
+            .find_map(|k| find_file(&dir.join(k), "dx9_single.res"))
+            .and_then(|p| std::fs::read(p).ok());
+        (got, "unpack".to_owned())
+    };
+    let ug = match db {
+        Some(d) => crate::ugmask::UgPrograms::of(&d).map_err(|e| format!("Dx9_Single.res does not parse: {e}")),
+        None => Err("no Shaders/Dx9_Single.res".to_owned()),
+    };
+    let sources = format!(
+        "visual={visual_from} atlas={atlas_from} meshes={}/{} (level stack {from_stack}) shaders={db_from} ({})",
+        meshes.len(),
+        wanted.len(),
+        ug.as_ref().map_or_else(Clone::clone, |u| format!(
+            "{} UgMaskShaders, {} not runnable",
+            u.programs.len(),
+            u.unsupported.len()
+        ))
+    );
+    Ok(GroundSource {
+        visual,
+        atlas,
+        meshes,
+        sources,
+        ug,
+    })
 }
 
 #[cfg(test)]

@@ -536,6 +536,99 @@ fn resolve(layers: &[Layer], name: &str) -> Result<(usize, usize), bool> {
     Err(false)
 }
 
+/// A level's bundle stack as the game resolves names in it (round CONC-ALL): the registry's bundles for the level's
+/// `level-00.fbrb` or `terrain-00.fbrb`, in order; a name is the first bundle's that lists it, or nothing when a
+/// `*deleted*` marker comes first (a Package level's bundles are deltas over their targets: `mp_005gr`'s terrain holds
+/// only the patched `MP_005.Visual.res` and height field over `mp_005`'s, which keeps the mask atlas; a Bad Company 1
+/// map's marks the other terrains of `mp2_common` deleted). Reads only the entries asked for.
+pub struct Stack {
+    layers: Vec<Layer>,
+}
+
+impl Stack {
+    /// The installed bundles of `lv`'s `kind` stack (`level`, `terrain`) in the registry of `opfor`; `Ok(None)` when
+    /// the registry does not name one or none of its bundles is installed.
+    ///
+    /// # Errors
+    /// A bundle whose header does not read.
+    pub fn open(opfor: &Path, lv: &str, kind: &str) -> Result<Option<Self>, PrepError> {
+        let Some(reg) = Registry::read_for_opfor(opfor) else {
+            return Ok(None);
+        };
+        let Some(refs) = reg.stack(lv, kind) else {
+            return Ok(None);
+        };
+        let mut layers = Vec::new();
+        for r in refs {
+            let Some(path) = bc2_gamefs::game::resolve_bundle_ref(opfor, r).filter(|p| p.is_file()) else {
+                continue;
+            };
+            layers.push(Layer::open(&Bundle {
+                reference: r.clone(),
+                path,
+            })?);
+        }
+        Ok((!layers.is_empty()).then_some(Self { layers }))
+    }
+
+    /// The stack's bundles, in order.
+    pub fn bundles(&self) -> impl Iterator<Item = &Bundle> {
+        self.layers.iter().map(|l| &l.bundle)
+    }
+
+    /// The full name (as the bundle spells it) of the first live entry whose name ends with `suffix` (any case,
+    /// matched after a `/` or as the whole name), as the game would find it: `None` when a `*deleted*` marker of an
+    /// earlier bundle hides every one, or no bundle has one.
+    #[must_use]
+    pub fn find_suffix(&self, suffix: &str) -> Option<String> {
+        let want = suffix.to_ascii_lowercase();
+        let hit = |n: &str| n == want || n.ends_with(&format!("/{want}"));
+        let mut hidden: HashSet<&str> = HashSet::new();
+        for l in &self.layers {
+            let mut live: Vec<(&String, &usize)> = l.live.iter().filter(|(n, _)| hit(n)).collect();
+            live.sort();
+            if let Some((_, &e)) = live.into_iter().find(|(n, _)| !hidden.contains(n.as_str())) {
+                return Some(l.name(e).to_owned());
+            }
+            hidden.extend(l.deleted.iter().filter(|n| hit(n)).map(String::as_str));
+        }
+        None
+    }
+
+    /// The bundle a name (any case) resolves to, if any.
+    #[must_use]
+    pub fn locate(&self, name: &str) -> Option<&Bundle> {
+        resolve(&self.layers, name)
+            .ok()
+            .and_then(|(l, _)| self.layers.get(l))
+            .map(|l| &l.bundle)
+    }
+
+    /// The data of these names (any case), each as the stack resolves it; a name no bundle has (or one a
+    /// `*deleted*` marker hides) is left out. Each bundle's payload is streamed once.
+    ///
+    /// # Errors
+    /// A bundle whose payload does not read.
+    pub fn read(&self, names: &[String]) -> Result<BTreeMap<String, Vec<u8>>, PrepError> {
+        let mut at: BTreeMap<(usize, usize), Vec<String>> = BTreeMap::new();
+        for n in names {
+            if let Ok(k) = resolve(&self.layers, n) {
+                at.entry(k).or_default().push(n.clone());
+            }
+        }
+        let wanted: BTreeSet<(usize, usize)> = at.keys().copied().collect();
+        let cancel = AtomicBool::new(false);
+        let data = read_entries(&self.layers, &wanted, &cancel, &mut |_| {}, &mut Stats::default())?;
+        let mut out = BTreeMap::new();
+        for (k, d) in data {
+            for n in at.get(&k).into_iter().flatten() {
+                out.insert(n.clone(), d.clone());
+            }
+        }
+        Ok(out)
+    }
+}
+
 /// One bundle's read: its index, the entries asked for, their data or the error, the seconds it took.
 type ReadOne = (usize, Vec<usize>, Result<Vec<Vec<u8>>, PrepError>, f64);
 

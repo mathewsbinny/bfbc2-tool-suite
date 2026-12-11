@@ -3903,6 +3903,22 @@ decisions = [
 ]
 
 [[task]]
+id = "conc-all"
+code = "CONC-ALL"
+title = "Every causeway bake carries its concealment layer: ground cover on the Package and BF1943 levels, stale bakes rebaked"
+lane = "next"
+repos = ["suite", "causeway", "bfo"]
+category = "navai"
+tags = ["bots", "v1-bots", "combat"]
+raised = "2026-12-11"
+depends = ["bot-18"]
+score = { d = 3, t = 4, h = 8.0 }
+needs_slot = true
+est_h = 8.0
+body = "22 of NAV-BAKE's 73 bakes had no CONC. Causes: the Package levels' bundles are deltas over their registry targets (visual terrain, mask-tile atlas and undergrowth meshes now read through the level's stacks); Battlefield 1943's grass is a rule layer (the level's UgMaskShaders pixel shaders are now run per cell from Dx9_Single.res). causeway: .cwnav 1.6, every bake writes CONC (empty, with conc_none, when there is no ground cover); a file without it is a stale bake. bfo: Setup's causeway-navmeshes step rebakes stale files on install or repair; the host refuses them."
+source = "round CONC-ALL brief (coordinator, 2026-12-11)"
+
+[[task]]
 id = "crash-inv"
 code = "CRASH-INV"
 title = "The OPFOREngine.exe crash investigation"
