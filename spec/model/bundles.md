@@ -158,7 +158,7 @@ the base hid (SP_01's level bundle hides `mp_common`'s neutral flag and spawn ca
 level's own bundle, which comes before the base's in the stack.
 
 [code: rust/bc2-levelwrite/src/export.rs:1085-1101] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1062-1063]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ## 4. Precedence
 

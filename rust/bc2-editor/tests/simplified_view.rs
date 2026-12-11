@@ -130,7 +130,7 @@ fn game_indices(world: &bc2_render::world::World, entity_of: &[usize], k: usize)
 }
 
 #[test]
-#[ignore = "game tier: opens MP_005 and SP_01; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: opens MP_005 and SP_01; bc2tools test game runs it"]
 fn the_simplified_view_draws_render_meshes() {
     let _gate = crate::gate();
     let Ok(opfor) = levels::find_opfor(None) else {

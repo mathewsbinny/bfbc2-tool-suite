@@ -106,25 +106,3 @@ pub fn relpath(path: &str, start: &str) -> String {
     out.extend(a.iter().skip(common).cloned());
     if out.is_empty() { ".".to_owned() } else { out.join("\\") }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn splitlines_as_python() {
-        assert_eq!(splitlines_keep("a\r\nb\rc\nd"), ["a\r\n", "b\r", "c\n", "d"]);
-        assert_eq!(splitlines_keep("a\n\n"), ["a\n", "\n"]);
-        assert_eq!(splitlines("a\r\nb\u{0b}c"), ["a", "b", "c"]);
-        assert_eq!(splitlines_keep(""), Vec::<&str>::new());
-        assert_eq!(strip("\u{1c} x \u{a0}"), "x");
-        assert_eq!(to_latin1(&latin1(&[0, 0x85, 0xff])), Some(vec![0, 0x85, 0xff]));
-        assert_eq!(basename(r"C:\g\Dist\win32\package.mft"), "package.mft");
-        assert_eq!(
-            relpath(r"C:\o\game\Package\levels\x", r"C:\O"),
-            r"game\Package\levels\x"
-        );
-        assert_eq!(relpath(r"C:\t\p\game", r"C:\o\s"), r"..\..\t\p\game");
-        assert_eq!(relpath(r"D:\x", r"C:\o"), r"D:\x");
-    }
-}

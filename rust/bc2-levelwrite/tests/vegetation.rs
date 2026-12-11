@@ -31,7 +31,7 @@ use bc2_levelwrite::project::{GenerateSpec, HeightFormat, KeptFile, TerrainImpor
 use bc2_levelwrite::vegetation::{self, LevelGround};
 use bc2_levelwrite::{LevelWriter, MapProject, Op, Profile};
 use bc2_terragen::Biome;
-use bc2_terragen::vegetation::{BiomeStats, Kind, measure};
+use bc2_terragen::vegetation::{BiomeStats, Kind};
 
 /// The game copy (round BFO-DATA7: battlefield-opfor's game with its modules as one flat copy -
 /// `bc2_gamefs::game::flat_view` - found as the tools find it: `BFO_ROOT`, or above the suite).
@@ -43,7 +43,7 @@ fn game_dir() -> Option<PathBuf> {
 /// and held equal to the table `bc2_terragen::vegetation::BiomeStats::dice` keeps (`BC2_VEG_TABLE=<file>` writes the
 /// table's source there instead).
 #[test]
-#[ignore = "game tier: DICE's multiplayer terrains' vegetation; run_tests.py game runs it"]
+#[ignore = "game tier: DICE's multiplayer terrains' vegetation; bc2tools test game runs it"]
 fn dice_biome_statistics() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -115,7 +115,7 @@ impl Sources for GroupSources {
 /// as the vegetation step's edits use them), each added member given DICE's leaf - give DICE's group file and
 /// partition byte for byte, and the group's physics laid out again for the result is DICE's.
 #[test]
-#[ignore = "game tier: DICE's model groups of one multiplayer level per biome through the member writer"]
+#[ignore = "game tier: DICE's model groups of one multiplayer level per era through the member writer"]
 fn dice_groups_round_trip_through_the_member_writer() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -124,7 +124,9 @@ fn dice_groups_round_trip_through_the_member_writer() {
     };
     let game = Game::open(&dir).unwrap();
     let (mut groups, mut members_n, mut same) = (0usize, 0usize, 0usize);
-    for lv in ["mp_005", "mp_009cq", "mp_007", "mp_004", "nam_mp_003cq"] {
+    // one level per era (round TEST-PRUNE2, the user's ruling: whole-level game tests sample one level per era;
+    // before, one multiplayer level per biome: mp_005, mp_009cq, mp_007, mp_004, nam_mp_003cq)
+    for lv in ["mp_005", "nam_mp_003cq"] {
         let l = LevelGround::read(&game, lv).unwrap();
         let base_part = export::level_partition(&game, lv).unwrap();
         let live = game.live(&game.loaded(lv, "level")).unwrap();
@@ -270,7 +272,7 @@ fn dice_groups_round_trip_through_the_member_writer() {
         }
     }
     println!("{same} of {groups} groups ({members_n} members) round-trip byte for byte");
-    assert!(groups >= 15);
+    assert!(groups >= 2, "{groups} groups");
 }
 
 /// A Conquest project on MP_005 with a generated terrain (arid 1,024, seed 7, a pad), its vegetation placed (TG4),
@@ -461,107 +463,6 @@ fn staged_vegetation(stage: &Path, level: &str) -> (LevelGround, Vec<Vec<[f64; 2
         },
         polys,
     )
-}
-
-/// TGEN-VEG-1 - 4, TEDIT-NEW-4: a generated level with its vegetation placed, a sculpt and a visual paint made on its
-/// new terrain, exported and checked: `export::check` passes every rule the base's Conquest layer passes (the group
-/// lines: each group's members as its types count them, leaves in the client tree, the physics laid out), the
-/// staged vegetation measures on DICE's arid statistics, and the stroke's hill is in the staged main block.
-#[test]
-#[ignore = "game tier: a whole staged export of a generated level with vegetation on MP_005"]
-fn a_generated_level_with_vegetation_exports_and_checks() {
-    let _gate = crate::gate();
-    let Some(dir) = game_dir() else {
-        eprintln!("skipped: no game copy");
-        return;
-    };
-    let game = Game::open(&dir).unwrap();
-    let tmp = temp("export");
-    let (p, file) = veg_project(&game, &tmp, true);
-    let level = "MAPEDIT_TG4_VEG";
-    let stage = tmp.join(level);
-    let t = std::time::Instant::now();
-    let rec = export::build(
-        &game,
-        &p,
-        &file.display().to_string(),
-        &spec_of(level, &p, false),
-        &stage,
-    )
-    .unwrap();
-    println!("{level}: built in {:.1} s", t.elapsed().as_secs_f64());
-    for l in rec
-        .report
-        .iter()
-        .filter(|l| l.starts_with("new terrain") || l.contains("group"))
-    {
-        println!("  {l}");
-    }
-    assert!(
-        rec.report
-            .iter()
-            .any(|l| l.contains("vegetation:") && l.contains("forest"))
-    );
-    let t = std::time::Instant::now();
-    let r = export::check(&game, &stage).unwrap();
-    println!("{level}: checked in {:.1} s", t.elapsed().as_secs_f64());
-    for (ok, l) in &r.checks {
-        if !*ok || l.contains("group") || l.starts_with("new terrain") || l.starts_with("terrain") {
-            println!(
-                "  {} {}",
-                if *ok { "ok    " } else { "FAILED" },
-                l.chars().take(400).collect::<String>()
-            );
-        }
-    }
-    // what the base's Conquest layer fails without a new terrain (XVAL-PLACE-5's points: the layer's, TG3)
-    let allowed = ["XVAL-PLACE"];
-    let failed: Vec<&String> = r.checks.iter().filter(|c| !c.0).map(|c| &c.1).collect();
-    assert!(
-        failed
-            .iter()
-            .all(|f| allowed.iter().any(|a| f.contains(a)) || f.contains("points off")),
-        "{failed:#?}"
-    );
-    // the staged vegetation on DICE's arid statistics
-    let (lg, polys) = staged_vegetation(&stage, level);
-    let g = lg.ground();
-    let outside = vegetation::outside_fn(polys, g.side());
-    let m = measure(&g, &lg.instances(), &outside);
-    let dice = BiomeStats::dice(Biome::Arid);
-    for k in Kind::ALL {
-        let (Some((_, d)), Some(s)) = (&dice.kinds[k.index()], &m.kinds[k.index()]) else {
-            continue;
-        };
-        println!(
-            "  {:12} n {:5} inside {:.1} / {:.1} per ha, nn p50 {:.1} / {:.1} m, k10 {:.2} / {:.2}, slope p50 {:.1} / {:.1}, tilt p50 {:.1} / {:.1}, sink p50 {:.2} / {:.2}",
-            k.name(),
-            s.count,
-            s.band_density[0],
-            d.band_density[0],
-            s.nn[1],
-            d.nn[1],
-            s.k_ratio[1],
-            d.k_ratio[1],
-            s.slope[1],
-            d.slope[1],
-            s.tilt[0],
-            d.tilt[0],
-            s.sink[1],
-            d.sink[1]
-        );
-        assert!(
-            (s.band_density[0] - d.band_density[0]).abs() / d.band_density[0].max(1e-9) < 0.15,
-            "{k:?} density"
-        );
-    }
-    // the sculpt's hill on the staged ground: 15 m over the generated ground at (100, 100)
-    let view = newterrain::view(&game, "mp_005", p.new_terrain().unwrap(), &file).unwrap();
-    let generated = terrain::parse(&view.files[&format!("{}.heightfield-000.res", view.stem)]).unwrap();
-    let rise = lg.heights.height(100.0, 100.0) - generated.height(100.0, 100.0);
-    println!("  the stroke's hill: {rise:.2} m");
-    assert!((rise - 15.0).abs() < 0.5, "{rise}");
-    let _ = std::fs::remove_dir_all(&tmp);
 }
 
 /// TGEN-VEG-3: the generated level with its vegetation in place sampled offline on the stage and its path data built

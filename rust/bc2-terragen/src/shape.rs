@@ -321,7 +321,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn numpy_semantics() {
+    fn percentiles_medians_slopes_and_box_means() {
         assert_eq!(percentile_sorted(&[1.0, 2.0, 3.0, 4.0], 50.0), 2.5);
         assert_eq!(median(vec![3.0, 1.0, 2.0]), 2.0);
         // a plane 0.5 m per metre along x: 26.57 degrees everywhere, edges included

@@ -6,11 +6,13 @@
 //! ```
 //!
 //! - `quick` (no game data): cargo fmt --check, clippy -D warnings, the workspace's tests built and run (every test
-//!   not `#[ignore]`), the task registry's check (`bc2tools tasks --check`), the specification's
-//!   (`bc2tools spec --check`), and the replayed goldens of `tests/goldens/` when their crate is there (round GOLD1).
+//!   not `#[ignore]`), the task registry's check (`bc2tools tasks --check`) and the specification's
+//!   (`bc2tools spec --check`).
 //! - `game` (+ the game copy: battlefield-opfor, found as `bc2_gamefs::game::find_opfor` finds it): the tests marked
-//!   `#[ignore = "game tier: ..."]`, the DBX and FBRB corpus tests (release), and the goldens' game-copy replays.
-//! - `full`: the game tier (its other entries were Python tests; `--list` names them).
+//!   `#[ignore = "game tier: ..."]` and the DBX and FBRB corpus tests (release). A test ignored for another reason
+//!   runs in no tier (round TEST-PRUNE2): `#[ignore = "blocked: <TASK>: ..."]` waits for that task (the test is its
+//!   proof), `#[ignore = "tool: ..."]` is a recorder or a measurement run by hand; [`not_in_a_tier`] finds them.
+//! - `full`: the game tier.
 //!
 //! Entries run `-j N` at a time (default half the CPU threads, at most 8); the cargo entries one at a time in their
 //! listed order (they share the build folder's lock). One line per entry as it finishes, the failures' last 25 lines
@@ -18,8 +20,6 @@
 //! graphics adapter): it counts as skipped. `--plan` prints the schedule from the durations kept after each run
 //! (`%LOCALAPPDATA%\bfbc2-tool-suite\bc2tools_test_times.json`) without running anything. `--no-game` runs the quick
 //! tier's entries that need nothing but the checkout (CI).
-//!
-//! The entries `run_tests.py` had whose Python tests are gone are listed by `--list` as retired: nothing runs them.
 
 use std::collections::{BTreeMap, HashMap};
 use std::io::Write as _;
@@ -71,30 +71,6 @@ fn cargo(args: &[&str]) -> Action {
     Action::Cargo(args.iter().map(|a| (*a).to_owned()).collect())
 }
 
-/// The goldens' crate of round GOLD1 (`tests/goldens/` replayed): the workspace member whose package name has
-/// "golden" in it, if any.
-#[must_use]
-pub fn goldens_crate(suite: &Path) -> Option<String> {
-    let rd = std::fs::read_dir(suite.join("rust")).ok()?;
-    let mut found = Vec::new();
-    for e in rd.filter_map(Result::ok) {
-        let Ok(text) = read_text(&e.path().join("Cargo.toml")) else {
-            continue;
-        };
-        let name = splitlines(&text).into_iter().find_map(|l| {
-            strip(l)
-                .strip_prefix("name = \"")
-                .and_then(|r| r.strip_suffix('"'))
-                .map(str::to_owned)
-        });
-        if let Some(n) = name.filter(|n| n.contains("golden")) {
-            found.push(n);
-        }
-    }
-    found.sort();
-    found.into_iter().next()
-}
-
 /// Every entry, in the listed order.
 #[must_use]
 pub fn entries(suite: &Path) -> Vec<Entry> {
@@ -105,12 +81,19 @@ pub fn entries(suite: &Path) -> Vec<Entry> {
         action,
         game,
     };
-    let gold = goldens_crate(suite);
-    let gold_action = |game: bool| match &gold {
-        Some(c) if game => cargo(&["test", "-p", c, "--", "--ignored"]),
-        Some(c) => cargo(&["test", "-p", c]),
-        None => Action::Absent("round GOLD1's goldens crate is not in rust/ yet".to_owned()),
-    };
+    let mut game_args: Vec<String> = ["test", "--workspace", "--", "--ignored"]
+        .iter()
+        .map(|a| (*a).to_owned())
+        .collect();
+    // the corpus tests run in release (rust-dbx-corpus); the blocked and tool tests in no tier
+    let skips = [
+        "corpus_xml_matches_dbxedit".to_owned(),
+        "every_bundle_extracts".to_owned(),
+    ];
+    for name in skips.into_iter().chain(not_in_a_tier(suite)) {
+        game_args.push("--skip".to_owned());
+        game_args.push(name);
+    }
     vec![
         e(
             "rust-fmt",
@@ -155,26 +138,10 @@ pub fn entries(suite: &Path) -> Vec<Entry> {
             false,
         ),
         e(
-            "goldens",
-            "the retired Python tests' recorded answers replayed on synthetic inputs (tests/goldens/, GOLD1)",
-            "quick",
-            gold_action(false),
-            false,
-        ),
-        e(
             "rust-game",
             "Rust core: the game tests (#[ignore = \"game tier: ...\"]: whole levels, the editor, levelwrite, the renderer)",
             "game",
-            cargo(&[
-                "test",
-                "--workspace",
-                "--",
-                "--ignored",
-                "--skip",
-                "corpus_xml_matches_dbxedit",
-                "--skip",
-                "every_bundle_extracts",
-            ]),
+            Action::Cargo(game_args),
             true,
         ),
         e(
@@ -196,19 +163,56 @@ pub fn entries(suite: &Path) -> Vec<Entry> {
             ]),
             true,
         ),
-        e(
-            "goldens:game",
-            "the retired Python tests' recorded answers replayed on the game copy (tests/goldens/ *_game, GOLD1)",
-            "game",
-            gold_action(true),
-            true,
-        ),
     ]
 }
 
-/// The entries `run_tests.py` had whose Python tests were deleted (PX2-PX7, 2026-12-01): (id, tier). `tasks-harness`
-/// is not among them: its checks are bc2-devtools' cargo tests (rust-quick).
-pub const RETIRED: &[(&str, &str)] = include!("testrun_retired.in");
+/// The `#[ignore]`d tests of the workspace (`rust/`) that no tier runs (round TEST-PRUNE2): those whose ignore reason
+/// starts with `blocked:` (a task's proof, waiting for that task) or `tool:` (a recorder or a measurement run by
+/// hand). Each test's function name, as `--skip` takes it; sorted, each once.
+#[must_use]
+pub fn not_in_a_tier(suite: &Path) -> Vec<String> {
+    fn walk(dir: &Path, out: &mut Vec<String>) {
+        let Ok(rd) = std::fs::read_dir(dir) else { return };
+        for e in rd.flatten() {
+            let p = e.path();
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
+                if e.file_name() != "target" {
+                    walk(&p, out);
+                }
+            } else if p.extension().is_some_and(|x| x == "rs")
+                && let Ok(text) = read_text(&p)
+            {
+                out.extend(not_in_a_tier_of(&text));
+            }
+        }
+    }
+    let mut out = Vec::new();
+    walk(&suite.join("rust"), &mut out);
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// [`not_in_a_tier`] for one source file's text: the function after each `#[ignore = "blocked: ` or
+/// `#[ignore = "tool: ` (within the next few lines: other attributes and `// spec:` lines may come between).
+fn not_in_a_tier_of(text: &str) -> Vec<String> {
+    let lines = splitlines(text);
+    let mut out = Vec::new();
+    for (i, l) in lines.iter().enumerate() {
+        let l = strip(l);
+        if !(l.starts_with("#[ignore = \"blocked:") || l.starts_with("#[ignore = \"tool:")) {
+            continue;
+        }
+        let name = lines.iter().skip(i + 1).take(6).find_map(|n| {
+            let n = strip(n);
+            let rest = n.strip_prefix("fn ").or_else(|| n.strip_prefix("async fn "))?;
+            let end = rest.find(|c: char| !(c.is_alphanumeric() || c == '_'))?;
+            rest.get(..end).map(str::to_owned)
+        });
+        out.extend(name);
+    }
+    out
+}
 
 #[derive(Debug, Clone)]
 struct Opts {
@@ -414,25 +418,12 @@ macro_rules! say {
     }};
 }
 
-fn list(chosen: &[&Entry], skipped: &[(&Entry, String)], tier_i: usize) {
+fn list(chosen: &[&Entry], skipped: &[(&Entry, String)]) {
     for e in chosen {
         say!("{:6} {}  [{}]", e.tier, e.name, e.id);
     }
     for (e, why) in skipped {
         say!("skip   {}  ({why})", e.name);
-    }
-    let retired: Vec<&str> = RETIRED
-        .iter()
-        .filter(|(_, t)| tier_index(t) <= tier_i)
-        .map(|(id, _)| *id)
-        .collect();
-    say!(
-        "retired ({}): run_tests.py's entries whose Python tests were deleted with the suite's Python (PX2-PX7, \
-         2026-12-01); nothing runs them (tasks-harness is bc2-devtools' cargo tests now):",
-        retired.len()
-    );
-    for chunk in retired.chunks(8) {
-        say!("  {}", chunk.join(", "));
     }
 }
 
@@ -525,7 +516,7 @@ pub fn run(argv: &[String], suite: &Path, game: Option<&Path>) -> i32 {
         }
     }
     if opts.list {
-        list(&chosen, &skipped, tier_i);
+        list(&chosen, &skipped);
         return 0;
     }
     if opts.plan {
@@ -677,25 +668,34 @@ mod tests {
         assert!(parse(&["-j".into(), "0".into()]).is_err());
         let es = entries(Path::new("."));
         assert!(es.iter().all(|e| TIERS.contains(&e.tier)));
-        assert!(es.iter().any(|e| e.id == "goldens") && es.iter().any(|e| e.id == "goldens:game"));
-        assert!(RETIRED.iter().all(|(id, _)| es.iter().all(|e| e.id != *id)));
-        assert!(!RETIRED.iter().any(|(id, _)| *id == "tasks-harness"));
-        assert_eq!(RETIRED.len(), 248);
+        assert!(!es.iter().any(|e| e.id.contains("golden")));
     }
 
     #[test]
-    fn goldens_entry_follows_its_crate() {
-        let dir = std::env::temp_dir().join(format!("bc2-devtools-gold-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        let krate = dir.join("rust").join("bc2-goldens");
-        std::fs::create_dir_all(&krate).unwrap();
-        assert!(goldens_crate(&dir).is_none());
-        std::fs::write(krate.join("Cargo.toml"), "[package]\nname = \"bc2-goldens\"\n").unwrap();
-        assert_eq!(goldens_crate(&dir).as_deref(), Some("bc2-goldens"));
-        let es = entries(&dir);
-        let g = es.iter().find(|e| e.id == "goldens:game").map(|e| e.action.clone());
-        assert_eq!(g, Some(cargo(&["test", "-p", "bc2-goldens", "--", "--ignored"])));
-        let _ = std::fs::remove_dir_all(&dir);
+    fn blocked_and_tool_tests_are_in_no_tier() {
+        let text = "#[test]
+#[ignore = \"blocked: TOOL-11: the export reader\"]
+// spec: X-1
+fn a_blocked_one() {}
+\
+                    #[test]
+#[ignore = \"game tier: whole levels\"]
+fn a_game_one() {}
+\
+                    #[test]
+#[ignore = \"tool: a recorder\"]
+#[allow(unused)]
+fn a_tool_one() {}
+";
+        assert_eq!(not_in_a_tier_of(text), ["a_blocked_one", "a_tool_one"]);
+        let es = entries(Path::new("."));
+        let Some(Action::Cargo(args)) = es.iter().find(|e| e.id == "rust-game").map(|e| e.action.clone()) else {
+            panic!("no rust-game entry");
+        };
+        assert!(
+            args.windows(2)
+                .any(|w| w[0] == "--skip" && w[1] == "every_bundle_extracts")
+        );
     }
 
     #[test]

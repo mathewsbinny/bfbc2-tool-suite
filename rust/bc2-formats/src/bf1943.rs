@@ -616,7 +616,7 @@ mod tests {
     }
 
     #[test]
-    fn gzip_as_python() {
+    fn gzip_members_concatenate_and_a_cut_member_is_refused() {
         assert_eq!(gunzip(b"").unwrap(), b"");
         let mut two = gz(b"hello ");
         two.extend([0, 0, 0]);

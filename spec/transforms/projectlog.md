@@ -152,7 +152,7 @@ kinds applies to the same partition bytes as before and to no other file.
 
 ### XLOG-FILE-2: A base file is recorded when first edited; the export writes the edited group files
 
-Status: **verified**
+Status: **implemented**
 
 The first operation that edits a level file besides the partition records the file's sha1 and size in the project
 (`base.files`, keyed `group:<file>` / `terrain:<file>`). The export reads such a file from the base level's bundles
@@ -163,7 +163,9 @@ words; a project that edits only the partition exports byte for byte as before.
 
 [code: rust/bc2-levelwrite/src/project.rs:766-785] [code: rust/bc2-levelwrite/src/export.rs:585-600]
 [code: rust/bc2-levelwrite/src/export.rs:1032-1083] [code: rust/bc2-levelwrite/src/export.rs:1215-1255]
-[test: rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members]
+[test: retired: rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XLOG-MEM-1: Static group members are named by identity, never by place
 
@@ -203,7 +205,7 @@ of DICE's 23,780 member transforms read on six levels is scaled, and a kind's co
 
 ### XLOG-MEM-3: The export makes the member edits whole: leaves, the client tree, the physics
 
-Status: **verified**
+Status: **implemented**
 
 For a log with member edits the export (`groupexport::stage`, after the log is applied): a moved member keeps its
 client-tree leaf, moved where it now stands (taken from under its parent and inserted where the tree's spheres hold
@@ -218,7 +220,9 @@ member's leaf is reused by the first add and the second gets leaf L + 1, the oth
 an export without the member edits. A log without member edits runs none of this.
 
 [code: rust/bc2-levelwrite/src/groupexport.rs:1-30] [code: rust/bc2-levelwrite/src/culltree.rs:448-500]
-[test: rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members]
+[test: retired: rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ## 2. Apply
 
@@ -254,7 +258,7 @@ A delete without event connections is DbxEdit's `drop` byte for byte (with conne
 connections are removed, LEVEL-EVT-3, where `drop` leaves them pointing at null); text and number field sets are
 DbxEdit's `setfield`; transforms, duplicates and field sets are the Python `dbxbin` reference's bytes.
 
-[test: rust/bc2-levelwrite/tests/real_levels.rs::python_reference] [test: rust/bc2-levelwrite/tests/real_levels.rs::edits_on_real_levels]
+[test: retired: rust/bc2-levelwrite/tests/real_levels.rs::python_reference] [test: rust/bc2-levelwrite/tests/real_levels.rs::edits_on_real_levels]
 
 ### XLOG-APP-4: A duplicate is wired in; a delete takes its wiring out
 
@@ -331,7 +335,7 @@ shows (the same rule, XLOG-APP-5).
 [code: rust/bc2-editor/src/tool.rs:347-500]
 [test: rust/bc2-levelwrite/tests/gameplay_tools.rs::the_tools_on_a_synthetic_level]
 [test: rust/bc2-levelwrite/tests/gameplay_tools.rs::a_spawn_point_added_and_deleted]
-[test: rust/bc2-levelwrite/tests/gameplay_tools.rs::aurora_conquest_with_the_tools_edits_exports]
+[test: retired: rust/bc2-levelwrite/tests/gameplay_tools.rs::aurora_conquest_with_the_tools_edits_exports]
 
 ### XLOG-GAME-2: The tools in the editor: one operation, one undo step
 

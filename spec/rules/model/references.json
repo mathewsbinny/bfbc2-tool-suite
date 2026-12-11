@@ -240,7 +240,7 @@
      "ref": "rust/bc2-scene/src/scene.rs:674-710"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     }
    ],
@@ -276,7 +276,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:254-273"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     },
     {
@@ -286,7 +286,7 @@
    ],
    "file": "spec/model/references.md",
    "id": "REF-RES-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "External references resolve through the bundle stack"
   },
   {
@@ -336,7 +336,7 @@
      "ref": "BFBC2Game.exe 0x6EFCA4, null blueprint read in the level checksum"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/closure.rs:167-177"
     },
     {

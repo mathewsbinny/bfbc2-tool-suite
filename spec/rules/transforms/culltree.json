@@ -104,7 +104,7 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     }
    ],
@@ -120,13 +120,13 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:2998-3382"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     }
    ],
    "file": "spec/transforms/culltree.md",
    "id": "XCULL-RES-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The check holds each new shape to its blueprint"
   },
   {
@@ -136,7 +136,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:2608-2654"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     },
     {
@@ -146,7 +146,7 @@
    ],
    "file": "spec/transforms/culltree.md",
    "id": "XCULL-RES-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "The stage's cull check"
   }
  ]

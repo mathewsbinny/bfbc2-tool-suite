@@ -132,7 +132,7 @@ overrides are not seen there.
 [test: rust/bc2-levelwrite/src/export.rs::streamed_waves_named]
 [code: rust/bc2-levelwrite/src/export.rs:393-415]
 [code: rust/bc2-editor/src/catalog.rs:140-151]
-[code: rust/bc2-install/src/plan.rs:117-123]
+[code: retired: rust/bc2-install/src/plan.rs:117-123]
 [code: rust/bc2-render/src/post.rs:103-112]
 [code: retired: bfbc2-console-convert/audio.py:46]
 

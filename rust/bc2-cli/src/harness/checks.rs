@@ -1139,7 +1139,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn worst_as_python() {
+    fn the_worst_status_wins() {
         assert_eq!(worst(&[]), "skip");
         assert_eq!(worst(&["pass", "info", "skip"]), "pass");
         assert_eq!(worst(&["warn", "fail"]), "fail");

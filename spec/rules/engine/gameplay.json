@@ -68,7 +68,7 @@
      "ref": "OPFOR's Onslaught with the console's ONSLAUGHT query id kept no score or stats (play test 2026-10-29)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "rust/bc2-install/src/onslaught/mode.rs:35-43"
     },
     {
@@ -404,7 +404,7 @@
      "ref": "Onslaught play tests 2026-10-29 on PC: a flag with 1 was lowered but not raised by the attackers; with A 0 and B 2, A was captured and B not; every PC Conquest flag 0"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "rust/bc2-install/src/onslaught/mode.rs:9-11"
     },
     {
@@ -849,7 +849,7 @@
      "ref": "rust/bc2-levelwrite/tests/rush_stages.rs::stages_added_and_taken_out_on_a_synthetic_level"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/rush_stages.rs::port_valdez_with_a_stage_inserted_exports"
     },
     {

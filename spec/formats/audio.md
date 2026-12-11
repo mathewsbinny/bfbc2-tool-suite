@@ -217,7 +217,7 @@ EA-XAS audio data is a sequence of 76-byte frames, each 128 samples of one chann
 channel: frame 0 of every channel, then frame 1 of every channel, and so on. A frame's 128 samples are four groups of
 32 (group g: samples 32g .. 32g + 31).
 
-[test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames] [code: rust/bc2-convert/src/audio.rs:51-53] [code: rust/bc2-convert/src/audio.rs:124-128]
+[test: xenolith:engines/frostbite/src/audio_tests.rs::layout_of_frames] [code: xenolith:engines/frostbite/src/audio.rs:51-53] [code: xenolith:engines/frostbite/src/audio.rs:124-128]
 [doc: retired: bfbc2-console-convert/audio.py:87-88]
 
 ### XAS-FRM-2: Frame layout
@@ -229,7 +229,7 @@ Status: **verified** · Variants: PC
 | 0 - 15 | 4 u32 little-endian, one per group g: bits 0 - 3 the coefficient set (0 - 3), bits 4 - 15 the group's first sample (the top 12 bits of a 16-bit sample), bits 16 - 19 the shift k, bits 20 - 31 the second sample (top 12 bits) |
 | 16 - 75 | 15 rows of 4 bytes: row r, byte g holds group g's samples 2 + 2r (high nibble) and 3 + 2r (low nibble) |
 
-[test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames] [test: rust/bc2-convert/src/audio_tests.rs::frames_decode_as_the_reference] [code: rust/bc2-convert/src/audio.rs:276-303]
+[test: xenolith:engines/frostbite/src/audio_tests.rs::layout_of_frames] [test: xenolith:engines/frostbite/src/audio_tests.rs::frames_decode_as_the_reference] [code: xenolith:engines/frostbite/src/audio.rs:276-303]
 [doc: retired: bfbc2-console-convert/audio.py:89-91]
 
 ### XAS-DEC-1: Decoding a group
@@ -244,7 +244,7 @@ following sample n (2 - 31) is
 with d the sample's nibble as a signed 4-bit value (-8 .. 7), k the group's shift, and (c0, c1) the coefficient set:
 0 = (0, 0), 1 = (240, 0), 2 = (460, -208), 3 = (392, -220). clip16 clamps to -32768 .. 32767.
 
-[test: rust/bc2-convert/src/audio_tests.rs::frames_decode_as_the_reference] [test: rust/bc2-convert/src/audio_tests.rs::decode_inverts_closely] [code: rust/bc2-convert/src/audio.rs:283-301] [code: rust/bc2-convert/src/audio.rs:56-58]
+[test: xenolith:engines/frostbite/src/audio_tests.rs::frames_decode_as_the_reference] [test: xenolith:engines/frostbite/src/audio_tests.rs::decode_inverts_closely] [code: xenolith:engines/frostbite/src/audio.rs:283-301] [code: xenolith:engines/frostbite/src/audio.rs:56-58]
 [doc: retired: bfbc2-console-convert/audio.py:91-93]
 
 ### XAS-ENC-1: The suite's encoder: least squared error per group
@@ -258,7 +258,7 @@ tie. This is the same result as trying all 64 (set, shift) pairs. It is the suit
 game decodes any valid frame.
 
 [data: 41.6 dB SNR on the end credits' music, about 20 - 25 dB on noise-like high-frequency effects (audio.py); every sound of BFBC2's Xbox copy (1,680 Waves) and BF1943 (2,750) gives the retired NumPy reference's bytes (BENCHMARKS E3a, F-round goldens)]
-[test: rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference_on_extremes] [test: rust/bc2-convert/src/audio_tests.rs::need_is_the_float_formula] [test: rust/bc2-convert/src/audio_tests.rs::rint_is_half_to_even] [test: retired: bfbc2-console-convert/tests/test_audio_native.py::shift_rule] [code: rust/bc2-convert/src/audio.rs:157-195]
+[test: xenolith:engines/frostbite/src/audio_tests.rs::groups_as_the_reference_on_extremes] [test: xenolith:engines/frostbite/src/audio_tests.rs::need_is_the_float_formula] [test: xenolith:engines/frostbite/src/audio_tests.rs::rint_is_half_to_even] [test: retired: bfbc2-console-convert/tests/test_audio_native.py::shift_rule] [code: xenolith:engines/frostbite/src/audio.rs:157-195]
 [doc: retired: bfbc2-console-convert/audio.py:97-100]
 
 ### XAS-BLK-1: DICE's block length
@@ -283,7 +283,7 @@ encoded as 0 (silence); DICE's blocks (XAS-BLK-1) are then cut from those frames
 samples it holds per channel, the last block the rest. The stream's sample word (WAVE-STR-1) holds the true total,
 so the padding samples of the last frame are not played.
 
-[code: rust/bc2-convert/src/audio.rs:85-94] [code: rust/bc2-convert/src/audio.rs:140] [code: xenolith:engines/frostbite/src/audioframe.rs:158-181]
+[code: xenolith:engines/frostbite/src/audio.rs:85-94] [code: xenolith:engines/frostbite/src/audio.rs:140] [code: xenolith:engines/frostbite/src/audioframe.rs:158-181]
 [inferred: that the game stops at the sample count rather than the frame end is assumed from DICE's own last blocks, which are cut the same way]
 
 ## Impulse responses (`ImpulseResponse`)

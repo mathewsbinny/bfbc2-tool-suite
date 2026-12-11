@@ -178,7 +178,7 @@ matrices; BFBC2's composite vertices hold the composite part number (not a palet
 
 [code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:1-12]
 [code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:240-245]
-[code: rust/bc2-convert/src/shadertranslate.rs:1043-1054]
+[code: xenolith:engines/frostbite-shaders/src/plan.rs:1569-1580]
 [data: OPFOR's Wake Island carrier, 2026-11-07: the deck drew blotchy until the key's layout GUID was the part's; verified in game after]
 
 ### XSH-FETCH-1: A BF1943 program is picked by fetch format, not by offset alone
@@ -194,8 +194,8 @@ coordinate sets than any of the material's programs) one is wired by role: its k
 layout's k-th element of that format.
 
 [code: opfor@5d0feba23202:src/tools/ww2/wake_translate.py:14-23]
-[code: rust/bc2-convert/src/shadertranslate.rs:896-913]
-[code: rust/bc2-convert/src/shadertranslate.rs:457-474]
+[code: xenolith:engines/frostbite-shaders/src/plan.rs:1333-1350]
+[code: xenolith:engines/frostbite-shaders/src/plan.rs:635-652]
 
 ### XSH-FETCH-2: Overlapping PC layout elements are skipped
 
@@ -207,7 +207,7 @@ from its tangent: black hull). The pairing takes the stream-0 elements in offset
 inside the previous one (85 entries changed on 2026-11-08). BFBC2's same-named models can hold more texture
 coordinate sets than BF1943's vertex: the k-th element of a kind pairs with the k-th, extras unread.
 
-[code: rust/bc2-convert/src/shadertranslate.rs:271-283]
+[code: xenolith:engines/frostbite-shaders/src/plan.rs:326-338]
 
 ### XSH-PATCH-1: Terrain patches translate onto BFBC2's two patch layouts
 
@@ -224,7 +224,7 @@ the template's vertex inputs, BF1943's own textures and sampler states on BF1943
 
 ### XSH-MERGE-1: The merge copies entries by content and renumbers only what it adds
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 `shaderdb::merge` (round SD1's `shaderdb.py merge`, in `bc2-formats` since round XF1) adds to a base database every
 donor entry of the same kind whose name a needed mesh covers and the base lacks, with its programs, shaders, parameter
@@ -238,8 +238,10 @@ export uses it to add the entries a level reaches (SHDB-LVL-2); OPFOR's installs
 [code: rust/bc2-formats/src/shaderdb/merge.rs:359-370]
 [code: retired: bfbc2-shader-tools/shaderdb.py:1003-1010]
 [code: retired: bfbc2-shader-tools/shaderdb.py:1128-1130]
-[test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
+[test: retired: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
 [test: retired: bfbc2-shader-tools/tests/test_shaderdb_native.py::run_merges]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XSH-MERGE-2: A cloned entry must cover its parts' layouts, or the install re-clones it
 

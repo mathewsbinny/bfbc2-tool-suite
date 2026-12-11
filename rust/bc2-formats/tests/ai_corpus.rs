@@ -1,5 +1,5 @@
 //! The AI specification's data rules (`spec/engine/bot_ai.md`, `spec/model/ai_orders.md`) checked on DICE's AI
-//! partitions and campaign levels in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a plain
+//! partitions and campaign levels in battlefield-opfor's game copy (run by `bc2tools test game`; ignored by a plain
 //! `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test ai_corpus -- --ignored --nocapture

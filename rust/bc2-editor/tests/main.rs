@@ -14,8 +14,7 @@
 //!
 //! **The hang guard** (round HG1): a test that holds its place longer than `BC2_TEST_HANG_S` seconds (default
 //! [`HANG_S`]) ends the binary with the names of the tests still running and how long each has run, instead of the
-//! runner's timeout naming nothing. With `BC2_TEST_HANG_STACKS=1` it first prints where each thread waits
-//! (`rust\hang_stacks.py`: a minidump of the binary, each thread's stack named from the PDBs; at most two minutes).
+//! runner's timeout naming nothing.
 
 use std::sync::{Condvar, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
@@ -98,22 +97,6 @@ fn watch() {
                     continue;
                 }
                 eprintln!("hang guard: a test ran over {limit} s (BC2_TEST_HANG_S); running now: {held:?}");
-                if std::env::var("BC2_TEST_HANG_STACKS").is_ok_and(|v| v == "1") {
-                    let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                        .join("..")
-                        .join("hang_stacks.py");
-                    if let Ok(mut child) = std::process::Command::new("python")
-                        .arg(script)
-                        .arg(std::process::id().to_string())
-                        .spawn()
-                    {
-                        let t = Instant::now();
-                        while matches!(child.try_wait(), Ok(None)) && t.elapsed() < Duration::from_mins(2) {
-                            std::thread::sleep(Duration::from_millis(200));
-                        }
-                        let _ = child.kill();
-                    }
-                }
                 std::process::exit(101);
             }
         });

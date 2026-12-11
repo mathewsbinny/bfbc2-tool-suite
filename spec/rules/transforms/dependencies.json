@@ -132,11 +132,11 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps.py:1-38"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/tracker.rs:527-660"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/tracker.rs:663-736"
     },
     {
@@ -144,15 +144,15 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::a_record_joins_the_hooks_records_and_decides"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::record_names_are_stepstamps_keys"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::a_listing_digest_is_the_hooks"
     }
    ],
@@ -192,7 +192,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/tracker.rs:697-704"
     },
     {
@@ -228,17 +228,17 @@
      "ref": "from XDEP-STEP-1 - XDEP-STEP-3 and rebuild_all's OUTPUTS / JOBS / MIN_FREE"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/graph.rs:91-181"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/run.rs:320-577"
     }
    ],
    "file": "spec/transforms/dependencies.md",
    "id": "XDEP-STEP-4",
-   "status": "implemented",
+   "status": "inferred",
    "title": "What a step-graph runner must keep"
   },
   {
@@ -328,15 +328,15 @@
      "ref": "round WW2-ORC1, 2026-11-23: OPFOR's step records of the Wake shader databases - wake_shaders, the clone pass, wake_translate and wake_sky record them as outputs and none as an input, fidelity_checks reads wake_sky's / wake_translate's versions; a second --changed on main sent back to the clone pass (\"its inputs from wake_shaders.py --clone were rewritten by a later step - back to 8\") and left 9 files differing from the seeded-empty rebuild, which a full rebuild restored (7,945 of 7,945)"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/tracker.rs:612-620"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/tracker.rs:723-736"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/run.rs:92-171"
     },
     {
@@ -350,21 +350,21 @@
    ],
    "file": "spec/transforms/dependencies.md",
    "id": "XDEP-STEP-7",
-   "status": "implemented",
+   "status": "observed",
    "title": "A step that edits another step's output in place depends on the version it read"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/graph.rs:91-181"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/mod.rs:187-205"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/run.rs:580-620"
     },
     {
@@ -372,11 +372,11 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:357-398"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::the_graph_keeps_every_conflict_in_list_order"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::the_derived_graph_orders_a_reader_after_its_writer"
     },
     {
@@ -400,23 +400,23 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/run.rs:206-228"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/run.rs:320-577"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/sys.rs:1-118"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::independent_steps_run_side_by_side_within_the_budget_and_a_rerun_skips_them"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/rebuild/tests.rs::a_failed_step_stops_the_run_and_keeps_no_record"
     },
     {
@@ -438,7 +438,7 @@
    ],
    "file": "spec/transforms/dependencies.md",
    "id": "XDEP-STEP-9",
-   "status": "implemented",
+   "status": "observed",
    "title": "Running the graph side by side within a memory budget"
   },
   {
@@ -452,7 +452,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:250-281"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/rebuild/tracker.rs:26-36"
     },
     {

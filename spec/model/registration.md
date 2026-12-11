@@ -126,7 +126,7 @@ For a new level the suite adds one line per bundle it ships, `levels/<lv>/<kind>
 
 [code: rust/bc2-levelwrite/src/export.rs:603-613] [code: rust/bc2-levelwrite/src/export.rs:1536-1553]
 [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ## 3. Registering a new level
 
@@ -147,7 +147,7 @@ Every target other than the level's own bundles must exist in the game copy. The
 whose registration misses a kind, names one twice, or targets a missing bundle.
 
 [code: rust/bc2-levelwrite/src/export.rs:563-601] [code: rust/bc2-levelwrite/src/export.rs:1536-1571]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 [test: rust/bc2-levelwrite/tests/export_e3b.rs::a_vietnam_export_with_its_own_name_and_picture]
 [doc: docs/editor/EDITOR_ARCHITECTURE.md:1059-1067]
 
@@ -182,7 +182,7 @@ An install copies the level's bundles in, patches the shared bundles (startup's 
 menus), and writes `package.mft` and `bundleManifest` **last**, so that at no point a level is registered whose
 bundles are not there; a revert takes the registration out first.
 
-[code: rust/bc2-install/src/mapedit.rs:1038-1055] [code: rust/bc2-install/src/run.rs:718-731] [code: rust/bc2-install/src/run.rs:419-455]
+[code: rust/bc2-install/src/mapedit.rs:1038-1055] [code: retired: rust/bc2-install/src/run.rs:718-731] [code: retired: rust/bc2-install/src/run.rs:419-455]
 [doc: docs/editor/EDITOR_ARCHITECTURE.md:1116-1132]
 
 ### REG-NEW-5: The menus need the startup bundle too

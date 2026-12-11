@@ -25,6 +25,7 @@ use bc2_render::world::World;
 use bc2_render::{job, water};
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn mp_005_world_draws_and_matches_the_harness() {
     let _gate = crate::gate();
     let opfor = common::opfor();

@@ -84,7 +84,7 @@
      "ref": "XEXP-BLD-2 (base bundles read at run time), XEXP-REG-1, XEXP-CHK-1; LVL-MODE-2"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks"
     },
     {
@@ -621,7 +621,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks"
     },
     {
@@ -635,7 +635,7 @@
    ],
    "file": "spec/transforms/terrain_gen.md",
    "id": "TGEN-MAT-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The donor's tiled layers are laid on new ground as the donor lays them",
    "variants": "PC"
   },
@@ -696,7 +696,7 @@
      "ref": "rust/bc2-terragen/tests/vegetation.rs::a_placement_is_its_seeds"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks"
     },
     {

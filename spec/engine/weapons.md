@@ -446,7 +446,7 @@ the template's camera recoil; hand grenades thrown at 20 (from 24) with gravity 
 magazine size, reload and zoom FOVs are kept. The Rust port does the same.
 
 [code: retired: bfbc2-bf1943-import/dbxport.py:647-665] [code: retired: bfbc2-bf1943-import/dbxport.py:2111-2200]
-[code: rust/bc2-convert/src/dbxport/port.rs:1474-1727]
+[code: xenolith:engines/frostbite/src/dbxport/port.rs:1474-1727]
 [test: retired: bfbc2-bf1943-import/tests/test_dbxport_rules.py::main] [test: retired: bfbc2-bf1943-import/tests/test_dbxport_native.py::main]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
@@ -521,7 +521,7 @@ Garand and Type 5) has `AlwaysAimHead` false, as DICE's 32 do (WPN-WW2-4).
 [data: spec/probes/weapons.py on the game copy, 2026-11-22: AnimBaseSet wabsShg on 20 player weapons, all wcShotgun; 1 AI clone]
 [data: a read of the game copy, 2026-11-22: wcShotgun wabsShg x21 all fltSingleFireWithBoltAction (20 players, 1 AI clone); wabsRif x23 (fltAutomaticFire 9, fltSingleFire 6, fltSingleFireWithBoltAction 8: the SPAS-12); OPFOR's bundles: us_shg_m1897 x3 wcShotgun wabsShg fltSingleFireWithBoltAction, 11 WW2 wcSniper weapons AlwaysAimHead false 11 of 11]
 [data: a read of BF1943's Xbox 360 bundles, 2026-11-22: SoldierWeaponData wabsShg x1 (jap_shingunto_knife, wcKnife); no wcShotgun]
-[code: retired: bfbc2-bf1943-import/dbxport.py:2180-2190] [code: rust/bc2-convert/src/dbxport/port.rs:1670-1697]
+[code: retired: bfbc2-bf1943-import/dbxport.py:2180-2190] [code: xenolith:engines/frostbite/src/dbxport/port.rs:1670-1697]
 [test: retired: bfbc2-bf1943-import/tests/test_dbxport_rules.py::main] [test: retired: bfbc2-bf1943-import/tests/test_dbxport_native.py::main]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.

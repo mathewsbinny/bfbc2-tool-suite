@@ -98,11 +98,11 @@ two), Guadalcanal as Rush gave 20 grafted M-COMs the shapes of the base objects 
 numbers.
 
 [code: rust/bc2-levelwrite/src/culltree.rs:543-593] [test: rust/bc2-levelwrite/src/culltree.rs::add_keeps_one_preorder_tree]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ### XCULL-RES-3: The check holds each new shape to its blueprint
 
-Status: **verified**
+Status: **implemented**
 
 `mapexport check` reads each re-slotted object's recorded shape source again, refuses one whose source is another
 blueprint, and compares the object's leaves in the staged tree with the source's shape placed where the object
@@ -110,18 +110,22 @@ stands (centres within 0.5 m, radii within 0.5 m plus 5 %, the keys' rounding: C
 not have may stand at slot 0 only when the export recorded that no level slots its blueprint and the base does not.
 
 [code: rust/bc2-levelwrite/src/export.rs:2998-3382]
-[test: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
+[test: retired: rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCULL-RES-2: The stage's cull check
 
-Status: **verified**
+Status: **implemented**
 
 A staged export passes its cull check only when the exclusive tree reads as one preorder tree and no two placed
 objects share a slot and every slot names a leaf of the tree (CULL-SLOT-3). On the first Aurora export the two moved
 objects got slots 8,248 and 8,250 (leaves 4,612 -> 4,615) and no slot was shared.
 
-[code: rust/bc2-levelwrite/src/export.rs:2608-2654] [test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[code: rust/bc2-levelwrite/src/export.rs:2608-2654] [test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 [doc: docs/editor/EDITOR_ARCHITECTURE.md:1176]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ## Open questions
 

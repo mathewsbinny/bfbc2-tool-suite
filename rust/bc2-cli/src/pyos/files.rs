@@ -69,18 +69,3 @@ pub fn normpath(p: &str) -> String {
     out.push_str(&parts.join("\\"));
     if out.is_empty() { ".".to_owned() } else { out }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn normpaths_as_ntpath() {
-        assert_eq!(normpath("C:/a//b/./c/../d"), "C:\\a\\b\\d");
-        assert_eq!(normpath("a\\..\\..\\b"), "..\\b");
-        assert_eq!(normpath("C:\\..\\x"), "C:\\x");
-        assert_eq!(normpath(""), ".");
-        assert_eq!(normpath("C:"), "C:");
-        assert_eq!(normcase("C:/A/b"), "c:\\a\\b");
-    }
-}

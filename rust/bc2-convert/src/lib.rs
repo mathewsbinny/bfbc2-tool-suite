@@ -51,38 +51,43 @@
 //! - Round AV-CORE: [`assetview`] (the asset viewer's core: asset kinds, panels P1 / P2 / P13 and their checks,
 //!   for the map editor's asset browser and `bfbc2 assetview`).
 #![deny(unsafe_code)]
+//!
+//! Round TEST-PRUNE2 (the user's ruling, 2026-12-11: one copy): the modules xenolith carries are its crates'
+//! (`x360_frostbite`, `x360_frostbite_shaders`, `x360_havok`, `x360_granny`), re-exported under their suite names;
+//! their tests are xenolith's. The suite's own: [`assetview`], [`dbxparity`], [`havok`]'s glue, [`meshview`]'s page,
+//! [`pictures`]' loading pictures, [`shadercmd`], [`shaderlevels`], [`texqa`] and [`texture`].
 
 pub mod assetview;
-pub mod audio;
-pub mod dbxcatalogue;
+pub use x360_frostbite::audio;
+pub use x360_frostbite::dbxcatalogue;
 pub mod dbxparity;
-pub mod dbxport;
-pub mod decimate;
-pub mod effectport;
-pub mod eigh3;
-pub mod emitteratlas;
-pub mod granny;
-pub mod granny_edit;
+pub use x360_frostbite::dbxport;
+pub use x360_frostbite::decimate;
+pub use x360_frostbite::effectport;
+pub use x360_frostbite::eigh3;
+pub use x360_frostbite::emitteratlas;
+pub use x360_granny::convert as granny;
+pub use x360_granny::edit as granny_edit;
 pub mod havok;
-pub mod havokport;
-pub mod hkclasses;
-pub mod mesh;
-pub mod meshconv;
-pub mod meshport;
+pub use x360_frostbite::hkclasses;
+pub use x360_frostbite::mesh;
+pub use x360_frostbite::meshconv;
+pub use x360_frostbite_shaders::meshport;
+pub use x360_havok::port as havokport;
 pub mod meshview;
-pub mod mopp;
-pub mod physmat;
+pub use x360_frostbite::physmat;
+pub use x360_havok::mopp;
 pub mod pictures;
-pub mod pyfmt;
+pub use x360_frostbite::pyfmt;
 pub mod shadercmd;
 pub mod shaderlevels;
-pub mod shadertranslate;
-pub mod shapes;
-pub mod skinmesh;
-pub mod soundport;
-pub mod terrain;
-pub mod texcheck;
+pub use x360_frostbite::shapes;
+pub use x360_frostbite::skinmesh;
+pub use x360_frostbite::soundport;
+pub use x360_frostbite::terrain;
+pub use x360_frostbite::texcheck;
+pub use x360_frostbite_shaders::plan as shadertranslate;
 pub mod texqa;
 pub mod texture;
-pub mod texwrite;
-pub mod wavport;
+pub use x360_frostbite::texwrite;
+pub use x360_frostbite::wavport;

@@ -57,7 +57,7 @@
      "ref": "rust/bc2-formats/src/havok.rs:587-591"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "rust/bc2-install/src/levelbuild/materialgrid.rs:634-643"
     }
    ],
@@ -190,7 +190,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/physmat.rs:146-312"
+     "ref": "xenolith:engines/frostbite/src/physmat.rs:147-313"
     },
     {
      "kind": "doc",
@@ -262,7 +262,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/physmat.rs:324-385"
+     "ref": "xenolith:engines/frostbite/src/physmat.rs:325-386"
     },
     {
      "kind": "doc",
@@ -394,11 +394,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs:211-226"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:211-226"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-formats/src/shaderdb/query.rs::kinds"
+     "ref": "xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::kinds"
     },
     {
      "kind": "doc",
@@ -866,7 +866,7 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/materialgrid.rs:656-742"
     },
     {

@@ -104,7 +104,7 @@ uses the vertices from its lowest to its highest index; parts may share a vertex
 other parts' vertices), and a depth-only part's index range may cover several parts' triangles. The vertex offset
 is usually, but not always, a whole number of the part's own strides.
 
-Evidence: [code: rust/bc2-convert/src/skinmesh.rs:72] [code: rust/bc2-convert/src/meshconv.rs:251] [data: vertex offset a multiple of the stride in 7,058 of 7,191 PC parts, not in 133 (2026-11-19)] [doc: docs/formats/console_convert.md:173-181]
+Evidence: [code: xenolith:engines/frostbite/src/skinmesh.rs:72] [code: xenolith:engines/frostbite/src/meshconv.rs:251] [data: vertex offset a multiple of the stride in 7,058 of 7,191 PC parts, not in 133 (2026-11-19)] [doc: docs/formats/console_convert.md:173-181]
 
 ### MESH-PART-4: Strides
 
@@ -113,7 +113,7 @@ Status: **observed** · Variants: PC
 PC part strides are multiples of 4 between 16 and 80 bytes; the stride equals the layout record's stream-0 stride
 (SHDB-LAY-2) of the part's layout.
 
-Evidence: [data: PC strides over 7,191 parts: 48 x 3,650, 16 x 1,817, 32 x 988, 64 x 546, 68 x 95, 72 x 65, 76 x 24, 80 x 6 (2026-11-19)] [code: rust/bc2-convert/src/meshconv.rs:88-98]
+Evidence: [data: PC strides over 7,191 parts: 48 x 3,650, 16 x 1,817, 32 x 988, 64 x 546, 68 x 95, 72 x 65, 76 x 24, 80 x 6 (2026-11-19)] [code: xenolith:engines/frostbite/src/meshconv.rs:88-98]
 
 ### MESH-PRIM-1: Primitive type `k`
 
@@ -124,7 +124,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 is no restart index. BFBC2's PC meshes are lists only (k = 3 in every part); BF1943 draws tree bark and some
 depth-only parts as strips (81 parts).
 
-Evidence: [code: rust/bc2-convert/src/meshconv.rs:100-130] [test: rust/bc2-convert/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::quick] [data: k = 3 in 7,191 of 7,191 PC parts (2026-11-19)] [doc: docs/formats/console_convert.md:173-181]
+Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:100-130] [test: xenolith:engines/frostbite/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::quick] [data: k = 3 in 7,191 of 7,191 PC parts (2026-11-19)] [doc: docs/formats/console_convert.md:173-181]
 
 ### MESH-PRIM-2: A strip as a list
 
@@ -135,7 +135,7 @@ equal (degenerate), and writing it as `(a, b, c)` for even `i` and `(b, a, c)` f
 needs lists (MESH-PRIM-1), so a ported strip part must be unrolled; the converter appends the unrolled indices after
 the existing ones so no other part's first index moves.
 
-Evidence: [code: rust/bc2-convert/src/meshconv.rs:114-130] [test: rust/bc2-convert/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::game] [doc: docs/formats/console_convert.md:177-180]
+Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:114-130] [test: xenolith:engines/frostbite/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::game] [doc: docs/formats/console_convert.md:177-180]
 
 ### MESH-LIST-1: The four part lists
 
@@ -180,7 +180,7 @@ A layout element's format byte (SHDB-LAY-1) gives its size:
 
 Any other format is refused by the converter.
 
-Evidence: [code: rust/bc2-convert/src/mesh.rs:37-47] [code: rust/bc2-convert/src/meshconv.rs:161-173] [test: rust/bc2-convert/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert] [doc: docs/formats/console_convert.md:185-187]
+Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:37-47] [code: xenolith:engines/frostbite/src/meshconv.rs:161-173] [test: xenolith:engines/frostbite/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert] [doc: docs/formats/console_convert.md:185-187]
 
 ### MESH-VTX-2: Element usages
 
@@ -191,7 +191,7 @@ The usage byte: 0 texture coordinate, 1 position, 2 bone indices, 3 bone weights
 usage-0 stream-0 element of format half2 or float2, else the first usage-0 stream-0 element of another float
 format (soldiers start with a half4 that is not the texture's).
 
-Evidence: [code: rust/bc2-convert/src/skinmesh.rs:40-54] [code: rust/bc2-convert/src/meshconv.rs:132-150] [test: retired: tests/test_converter_units.py::texcoords] [doc: docs/formats/console_convert.md:187-190]
+Evidence: [code: xenolith:engines/frostbite/src/skinmesh.rs:40-54] [code: xenolith:engines/frostbite/src/meshconv.rs:132-150] [test: retired: tests/test_converter_units.py::texcoords] [doc: docs/formats/console_convert.md:187-190]
 
 ### MESH-VTX-3: PC weapons
 
@@ -212,7 +212,7 @@ An element of a format both platforms share converts by reversing each value's b
 formats (0x02-0x04), 2-byte values for the half formats (0x05-0x08), nothing for ubyte4 (0x0C) - except a colour
 ubyte4, whose four bytes are reversed as one word.
 
-Evidence: [code: rust/bc2-convert/src/mesh.rs:52-59] [code: rust/bc2-convert/src/mesh.rs:196-217] [test: rust/bc2-convert/src/mesh_tests.rs::swaps_by_value_width]
+Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:52-59] [code: xenolith:engines/frostbite/src/mesh.rs:196-217] [test: xenolith:engines/frostbite/src/mesh_tests.rs::swaps_by_value_width]
 
 ### MESH-CONV-2: Console-only formats decode to half4
 
@@ -222,7 +222,7 @@ Status: **verified** · Variants: Xbox 360 -> PC
 rounded to a half to nearest, ties to even, from the double. 0x0D (bytes w, z, y, x) becomes half4 (x, y, z, w) /
 255.
 
-Evidence: [code: rust/bc2-convert/src/mesh.rs:173-232] [test: rust/bc2-convert/src/mesh_tests.rs::packed_normals_and_bytes] [test: rust/bc2-convert/src/mesh_tests.rs::halves_round_to_nearest_even_from_the_double]
+Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:173-232] [test: xenolith:engines/frostbite/src/mesh_tests.rs::packed_normals_and_bytes] [test: xenolith:engines/frostbite/src/mesh_tests.rs::halves_round_to_nearest_even_from_the_double]
 
 ### MESH-CONV-3: Buffers and regions
 
@@ -234,7 +234,7 @@ console region each get the window of vertices they use, at an offset that keeps
 vertex no element fills are zero. The index buffer is converted whole: byte-swapped, 32-bit console indices narrowed
 to 16 bits.
 
-Evidence: [code: rust/bc2-convert/src/mesh.rs:236] [test: rust/bc2-convert/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_mesh_decode.py::bfbc2_xbox] [doc: docs/formats/console_convert.md:194-200] [doc: rust/BENCHMARKS_ARCHIVE_1.md:766-767]
+Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:236] [test: xenolith:engines/frostbite/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_mesh_decode.py::bfbc2_xbox] [doc: docs/formats/console_convert.md:194-200] [doc: rust/BENCHMARKS_ARCHIVE_1.md:766-767]
 
 ## Mesh sets
 

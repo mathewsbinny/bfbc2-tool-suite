@@ -1,5 +1,5 @@
 //! The specification's corpus rules (`spec/formats/*.md`, `spec/model/types.md`, `spec/model/references.md`) checked
-//! on DICE's bundles in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a plain `cargo test`):
+//! on DICE's bundles in battlefield-opfor's game copy (run by `bc2tools test game`; ignored by a plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test spec_corpus -- --ignored --nocapture
 //!

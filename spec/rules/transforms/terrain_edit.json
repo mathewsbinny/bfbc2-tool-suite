@@ -55,7 +55,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
     },
     {
@@ -142,7 +142,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
     },
     {
@@ -242,7 +242,7 @@
      "ref": "rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
     },
     {
@@ -450,7 +450,7 @@
      "ref": "rust/bc2-editor/tests/terrain_tools.rs::terrain_brushes_through_the_interface"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks"
     }
    ],
@@ -513,7 +513,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks"
     },
     {
@@ -563,7 +563,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks"
     },
     {

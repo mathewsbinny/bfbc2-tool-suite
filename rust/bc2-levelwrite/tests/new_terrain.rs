@@ -32,7 +32,7 @@
 
 use std::path::{Path, PathBuf};
 
-use bc2_formats::terrain_codec::{MainBlock, minmax_tree};
+use bc2_formats::terrain_codec::MainBlock;
 use bc2_formats::{fbrb, terrain};
 use bc2_levelwrite::delta::{DirStore, Raster};
 use bc2_levelwrite::export::{self, ExportSpec, Game};
@@ -90,7 +90,7 @@ fn import_of(file: &str, n: u32, range: [f64; 2], water: f64, generate: Option<G
 }
 
 #[test]
-#[ignore = "game tier: Dist's main height fields through the height-map import; run_tests.py game runs it"]
+#[ignore = "game tier: Dist's main height fields through the height-map import; bc2tools test game runs it"]
 fn dice_heights_through_the_import() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -251,111 +251,6 @@ fn project(game: &Game, folder: &Path, generated: bool) -> (MapProject, PathBuf)
     (p, file)
 }
 
-fn failed(r: &export::CheckReport) -> Vec<String> {
-    r.checks.iter().filter(|c| !c.0).map(|c| c.1.clone()).collect()
-}
-
-#[test]
-#[ignore = "game tier: two whole staged exports with a new terrain on MP_005; run_tests.py game runs it"]
-fn new_level_exports_and_checks() {
-    let _gate = crate::gate();
-    let Some(dir) = game_dir() else {
-        eprintln!("skipped: no game copy");
-        return;
-    };
-    let game = Game::open(&dir).unwrap();
-    let tmp = temp("export");
-    // the base's Conquest layer without a new terrain: what it fails is the layer's
-    let plain = {
-        let base = export::level_partition(&game, "mp_005").unwrap();
-        let mut p = MapProject::new("Plain", "mp_005", "levels/MP_005", &base, Profile::Bfbc2);
-        let c = export::choose_mode(&game, &p, Profile::Bfbc2, "conquest", None).unwrap();
-        p.push(Op::SetMode { to: Box::new(c) }, "target");
-        let stage = tmp.join("plain");
-        export::build(&game, &p, "plain", &spec_of("MAPEDIT_NT_PLAIN", &p, false), &stage).unwrap();
-        failed(&export::check(&game, &stage).unwrap())
-    };
-    println!("the plain layer fails: {plain:?}");
-    for generated in [true, false] {
-        let (p, file) = project(&game, &tmp, generated);
-        let level = if generated { "MAPEDIT_NT_GEN" } else { "MAPEDIT_NT_COPY" };
-        let stage = tmp.join(level);
-        let t = std::time::Instant::now();
-        let rec = export::build(
-            &game,
-            &p,
-            &file.display().to_string(),
-            &spec_of(level, &p, false),
-            &stage,
-        )
-        .unwrap();
-        println!("{level}: built in {:.1} s", t.elapsed().as_secs_f64());
-        for l in rec.report.iter().filter(|l| l.starts_with("new terrain")) {
-            println!("  {l}");
-        }
-        let nt = rec.new_terrain.clone().unwrap();
-        assert_eq!(nt.name, level);
-        assert_eq!(nt.replaces, "terrains/mp_005/mp_005");
-        // registered alone: the terrain block names no bundle of MP_005
-        let tb = rec
-            .mft_blocks
-            .iter()
-            .find(|b| b[0].ends_with(&format!("levels/{}/terrain-00.fbrb", level.to_ascii_lowercase())))
-            .unwrap();
-        println!("  terrain block: {tb:?}");
-        assert!(!tb.iter().any(|l| l.contains("levels/mp_005/")));
-        let t = std::time::Instant::now();
-        let r = export::check(&game, &stage).unwrap();
-        println!("{level}: checked in {:.1} s", t.elapsed().as_secs_f64());
-        for (ok, l) in r
-            .checks
-            .iter()
-            .filter(|c| !c.0 || c.1.starts_with("new terrain") || c.1.starts_with("terrain"))
-        {
-            println!("  {} {l}", if *ok { "ok    " } else { "FAILED" });
-        }
-        let f = failed(&r);
-        assert!(
-            f.iter()
-                .all(|x| plain.iter().any(|y| y.split(':').next() == x.split(':').next())
-                    && !x.starts_with("new terrain")
-                    && !x.starts_with("terrain:")),
-            "the new terrain fails a rule: {f:#?}"
-        );
-        assert!(
-            r.checks.iter().any(|c| c.0 && c.1.starts_with("new terrain:")),
-            "XVAL-TERR-4 ran"
-        );
-        // the staged main block
-        let (h, data) = fbrb::extract_path_uncached(stage.join("terrain-00.fbrb")).unwrap();
-        let main = h
-            .entries
-            .iter()
-            .zip(&data)
-            .find(|(e, _)| {
-                e.name
-                    .eq_ignore_ascii_case(&format!("Terrains/{level}/{level}.Heightfield-000.res"))
-            })
-            .map(|(_, d)| MainBlock::decode(d).unwrap())
-            .unwrap();
-        assert_eq!(main.tree, minmax_tree(&main.heights, main.size as usize));
-        if !generated {
-            let base = export::level_partition(&game, "mp_005").unwrap();
-            let w = bc2_levelwrite::write::LevelWriter::parse(&base).unwrap();
-            let hname = export::heightfield_name(&w).unwrap();
-            let dice = MainBlock::decode(&export::base_terrain_file(&game, "mp_005", &hname).unwrap()).unwrap();
-            assert_eq!(main.heights, dice.heights, "the imported level's heights are DICE's");
-            assert_eq!((main.min, main.max), (dice.min, dice.max));
-        }
-        assert!(
-            !h.entries
-                .iter()
-                .any(|e| newterrain::is_base_terrain_entry(&e.name, "terrains/mp_005/mp_005"))
-        );
-    }
-    let _ = std::fs::remove_dir_all(&tmp);
-}
-
 /// The staged path data's bot measures on the staged level's playable box, the ground from the staged main block.
 fn measures(stage: &Path, level: &str, water: f64) -> bc2_levelwrite::pathdata::BotMeasures {
     let hpd_bytes = std::fs::read(stage.join("ai").join("infantry").join("pathdata.hpd")).unwrap();
@@ -404,7 +299,7 @@ fn measures(stage: &Path, level: &str, water: f64) -> bc2_levelwrite::pathdata::
 
 #[test]
 #[ignore = "game tier: new terrains on MP_005 sampled offline on the stage and built (needs bin\\bfbc2.exe and MP_005 \
-            prepared for NavKit); run_tests.py game runs it"]
+            prepared for NavKit); bc2tools test game runs it"]
 fn new_level_path_data() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

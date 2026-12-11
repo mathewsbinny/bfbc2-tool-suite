@@ -97,7 +97,7 @@
    "evidence": [
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs::undergrowth_second_string_is_a_string"
     },
     {
      "kind": "test",
@@ -125,7 +125,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs::undergrowth_second_string_is_a_string"
     },
     {
      "kind": "data",
@@ -133,7 +133,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:427-436"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:427-436"
     }
    ],
    "file": "spec/engine/vegetation.md",
@@ -273,7 +273,7 @@
      "ref": "OPFOR's Wake Island port, 2026-11-08 onward: BF1943's beach grass and fern meshes have no part layouts in BF1943's five level databases"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "rust/bc2-install/src/levelbuild/levelfiles.rs:405-411"
     }
    ],
@@ -286,21 +286,25 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/levelfiles.rs:294-415"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/terrainfiles.rs:76-113"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/terrainfiles.rs:125-172"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired code showed, kept until a new proof lands"
     }
    ],
    "file": "spec/engine/vegetation.md",
    "id": "VEG-OPF-1",
-   "status": "implemented",
+   "status": "inferred",
    "title": "BF1943's undergrowth is DICE's, by stand-in",
    "variants": "PC, BF1943"
   }

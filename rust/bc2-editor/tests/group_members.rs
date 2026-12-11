@@ -359,7 +359,7 @@ fn members_are_edited_like_objects() {
 }
 
 #[test]
-#[ignore = "game tier: OPFOR's Wake Island opened in the headless editor; run_tests.py game runs it"]
+#[ignore = "game tier: OPFOR's Wake Island opened in the headless editor; bc2tools test game runs it"]
 fn wake_members_through_the_interface() {
     use bc2_editor::actions::Action;
     use bc2_editor::app::{EditorApp, Then};

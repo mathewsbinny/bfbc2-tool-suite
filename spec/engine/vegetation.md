@@ -92,16 +92,16 @@ visual-terrain walk (the Xbox / BF1943 conversion and `visual_terrain_parts`; co
 through it) read the same one byte until round SPG2-rest2 and reads the string now: its Xbox and BF1943 inputs all
 have the empty string, so their output is unchanged, and the PC walk reaches the end of NAM_MP_003 too.
 
-[test: rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string] [test: rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string]
+[test: xenolith:engines/frostbite/src/terrain.rs::undergrowth_second_string_is_a_string] [test: rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string]
 [test: rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string]
 [test: rust/bc2-render/tests/visual_terrains.rs::every_dice_visual_terrain_reads_with_its_undergrowth]
 [data: spec/probes/terrain.py, 2026-11-22: 3,069 entries, tail 01 00 on all; second string set on 30, all in NAM_MP_003 (Package nam_common); shader name on 1,091]
 [data: SPG2-rest, 2026-11-22: old and new reader over the game copy's 34 visual terrains: the same shaders, maps and roads on 33, NAM_MP_003 refused before ("runs past the end at 0x2f65c") and read now; Terrain::load of nam_mp_003cq prepares its 53 patch shaders]
 [code: rust/bc2-render/src/terrain.rs:245-280]
-[test: rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string]
+[test: xenolith:engines/frostbite/src/terrain.rs::undergrowth_second_string_is_a_string]
 
 [data: SPG2-rest2, 2026-11-22: bc2-convert's walk over DICE's 30 PC visual terrains: main's 29 (NAM_MP_003 refused, "runs past the end at 0x2f65c"), this round's 30; the console twins (20 levels) and BF1943's Wake, Iwo Jima, Guadalcanal convert as before]
-[code: rust/bc2-convert/src/terrain.rs:427-436]
+[code: xenolith:engines/frostbite/src/terrain.rs:427-436]
 
 ### VEG-UG-3: An entry is the engine's TerrainUndergrowthType
 
@@ -303,13 +303,13 @@ layouts. BF1943's undergrowth meshes have part layouts that none of BF1943's sha
 be ported as BF1943 has them (VEG-OPF-1).
 
 [data: OPFOR's Wake Island port, 2026-11-08 onward: BF1943's beach grass and fern meshes have no part layouts in BF1943's five level databases]
-[doc: rust/bc2-install/src/levelbuild/levelfiles.rs:405-411]
+[doc: retired: rust/bc2-install/src/levelbuild/levelfiles.rs:405-411]
 
 ## 3. OPFOR's undergrowth step
 
 ### VEG-OPF-1: BF1943's undergrowth is DICE's, by stand-in
 
-Status: **implemented** · Variants: PC, BF1943
+Status: **inferred** · Variants: PC, BF1943
 
 OPFOR's Wake Island install draws BF1943's two undergrowth meshes with DICE's of the same kind under BF1943's names
 (`UG_STANDIN`: Isla Inocentes' beach grass for `Beach_grass_01_Mesh`, the campaign beach's fern for `Fern02_Mesh`):
@@ -317,9 +317,12 @@ the donor mesh sets copied with their set names renamed, their LOD data as DICE'
 cloned into Wake's databases under the new names, and each use's 12 numbers set to the block the donor's own level
 uses most for that mesh (MP_004 uses one block in all 40 of its grass's patch groups, SP_01 one in its fern's 14).
 
-[code: rust/bc2-install/src/levelbuild/levelfiles.rs:294-415]
-[code: rust/bc2-install/src/levelbuild/terrainfiles.rs:76-113]
-[code: rust/bc2-install/src/levelbuild/terrainfiles.rs:125-172]
+[code: retired: rust/bc2-install/src/levelbuild/levelfiles.rs:294-415]
+[code: retired: rust/bc2-install/src/levelbuild/terrainfiles.rs:76-113]
+[code: retired: rust/bc2-install/src/levelbuild/terrainfiles.rs:125-172]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired code showed, kept until a new proof lands]
 
 ## Open questions
 

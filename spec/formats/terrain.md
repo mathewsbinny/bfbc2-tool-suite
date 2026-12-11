@@ -154,8 +154,8 @@ The Xbox 360 height field has the PC layout big-endian: each field is swapped by
 2, the byte at 0x2C as it is). The Xbox sub-terrains have 128 samples where DICE's PC copies of the same level have
 64. The converter checks that A equals the tail's real first-section length.
 
-[code: rust/bc2-convert/src/terrain.rs:146-188]
-[code: rust/bc2-convert/src/terrain.rs:114-139]
+[code: xenolith:engines/frostbite/src/terrain.rs:146-188]
+[code: xenolith:engines/frostbite/src/terrain.rs:114-139]
 [test: retired: bfbc2-console-convert/tests/test_terrain.py::main]
 [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
 [data: BFBC2's Xbox / PC twins: the converted Xbox height field equals the PC file byte for byte on 7 levels; on 13 others the heights differ where DICE edited the PC terrain, the structure is the same]
@@ -171,7 +171,7 @@ values than BFBC2's (Wake Island: 707 and 0x40). Converting to BFBC2 computes A 
 0x2C as BFBC2 has them (0). The tails are the same grammar (the fixed part's last block holds 4,098 values in both
 games).
 
-[code: rust/bc2-convert/src/terrain.rs:154-182]
+[code: xenolith:engines/frostbite/src/terrain.rs:154-182]
 [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::heightfield_x]
 [doc: retired: bfbc2-console-convert/terrain.py:24-26]
 
@@ -291,8 +291,8 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 The names section ends exactly at the end of the file. The Xbox 360 file swaps the u32 / u16 fields and the
 256-entry tables; the data bytes and names are the same on both. A block's 256 lengths add up to its byte length.
 
-[code: rust/bc2-convert/src/terrain.rs:208-240]
-[code: rust/bc2-convert/src/terrain.rs:246]
+[code: xenolith:engines/frostbite/src/terrain.rs:208-240]
+[code: xenolith:engines/frostbite/src/terrain.rs:246]
 [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::material_map_x]
 [test: retired: bfbc2-console-convert/tests/test_terrain.py::main]
 [data: game copy: (width, blocks) = (4096, 128) x 41, (2048, 32) x 12; all 20 BFBC2 Xbox / PC twin levels convert byte for byte; BF1943's Wake Island, Iwo Jima, Guadalcanal read the same way]
@@ -370,7 +370,7 @@ Strings are NUL-terminated.
 The file ends exactly after the last patch map.
 
 [code: rust/bc2-render/src/terrain.rs:164-275]
-[code: rust/bc2-convert/src/terrain.rs:396-468]
+[code: xenolith:engines/frostbite/src/terrain.rs:396-468]
 [test: rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads]
 [test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_terrain]
 [data: game copy: 97 visual terrains, N = 1 x 43, 13 x 43, 25 x 6, 37 x 4, 49 x 1]
@@ -405,7 +405,7 @@ slope, destruction, sea floor: computed, no tile).
 [code: rust/bc2-render/src/terrain.rs:245-280]
 [test: rust/bc2-render/src/terrain.rs::a_minimal_visual_terrain_reads]
 [test: rust/bc2-render/src/terrain.rs::undergrowth_entries_read_their_asset_string]
-[test: rust/bc2-convert/src/terrain.rs::undergrowth_second_string_is_a_string]
+[test: xenolith:engines/frostbite/src/terrain.rs::undergrowth_second_string_is_a_string]
 [test: rust/bc2-render/tests/visual_terrains.rs::every_dice_visual_terrain_reads_with_its_undergrowth]
 [doc: rust/bc2-render/src/terrain.rs:1-15]
 [data: spec/probes/terrain.py, 2026-11-22: 30 DICE visual terrains, 1,515 patch shaders, 3,069 undergrowth entries, every one ending 01 00; second string set on 30 (NAM_MP_003), shader name on 1,091]
@@ -485,7 +485,7 @@ part equals it but DICE's PC edits (rebuilt roads with patches reordered on MP_0
 MP_012; MP_008's patch shaders; the sub-terrain patch maps, 4 x 4 on the PC against the Xbox's 8 x 8). The
 converter keeps the Xbox's 8 x 8 sub-terrain maps, which match the Xbox's 128-sample sub-terrain height fields.
 
-[code: rust/bc2-convert/src/terrain.rs:461-468]
+[code: xenolith:engines/frostbite/src/terrain.rs:461-468]
 [test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_terrain]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
@@ -499,8 +499,8 @@ Status: **verified** · Variants: Xbox 360, BF1943
 The Xbox 360 `SootMesh` converts to the PC by swapping its fields by width (the converter's `soot_mesh`); an empty
 soot mesh is the 16-byte header alone. Its full grammar is not part of this file (the mesh family's file).
 
-[code: rust/bc2-convert/src/terrain.rs:645]
-[test: rust/bc2-convert/src/terrain.rs::empty_soot]
+[code: xenolith:engines/frostbite/src/terrain.rs:144]
+[test: xenolith:engines/frostbite/src/terrain.rs::empty_soot]
 [test: retired: bfbc2-console-convert/tests/test_soot.py::main]
 
 ## Open questions

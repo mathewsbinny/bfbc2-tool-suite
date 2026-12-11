@@ -1,4 +1,4 @@
-//! Round E5-rest's terrain layers on DICE's data (game tier; `run_tests.py game` runs them):
+//! Round E5-rest's terrain layers on DICE's data (game tier; `bc2tools test game` runs them):
 //!
 //! - `dice_paint_layers`: every DICE visual terrain of the game copy (each once) split into its layers
 //!   (`terrainpaint::LayerModel`); on the terrains whose layers have one kind each, every aligned block of a patch map

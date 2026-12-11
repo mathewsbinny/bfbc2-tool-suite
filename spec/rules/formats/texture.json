@@ -13,7 +13,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/texcheck.rs:11-20"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs:11-20"
     },
     {
      "kind": "test",
@@ -220,11 +220,11 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/texcheck.rs:20"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs:20"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texcheck.rs::levels_of_a_header"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs::levels_of_a_header"
     },
     {
      "kind": "retired-test",
@@ -245,7 +245,7 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/texcheck.rs:103"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs:20"
     },
     {
      "kind": "code",
@@ -253,7 +253,7 @@
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texcheck.rs::dxt1_block"
+     "ref": "xenolith:engines/frostbite/src/texcheck.rs::dxt1_block"
     },
     {
      "kind": "retired-test",
@@ -274,19 +274,19 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/texwrite.rs:119"
+     "ref": "xenolith:engines/frostbite/src/texwrite.rs:119"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texwrite.rs::mips_down_to_one"
+     "ref": "xenolith:engines/frostbite/src/texwrite.rs::mips_down_to_one"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texwrite.rs::flat_block_is_one_colour"
+     "ref": "xenolith:engines/frostbite/src/texwrite.rs::flat_block_is_one_colour"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/texwrite.rs::l8_rounds_up_halves"
+     "ref": "xenolith:engines/frostbite/src/texwrite.rs::l8_rounds_up_halves"
     }
    ],
    "file": "spec/formats/texture.md",

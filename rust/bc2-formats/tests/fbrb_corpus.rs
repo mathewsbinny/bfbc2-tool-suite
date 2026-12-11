@@ -1,4 +1,4 @@
-//! The Rust bundle reader on the game's own bundles (run by `run_tests.py game`; ignored by a plain `cargo test`):
+//! The Rust bundle reader on the game's own bundles (run by `bc2tools test game`; ignored by a plain `cargo test`):
 //!
 //! ```text
 //! cargo test --release -p bc2-formats --test fbrb_corpus -- --ignored --nocapture
@@ -40,7 +40,7 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 }
 
 #[test]
-#[ignore = "reads every bundle of the game copy (about 11 GB); run_tests.py game runs it"]
+#[ignore = "reads every bundle of the game copy (about 11 GB); bc2tools test game runs it (release)"]
 fn every_bundle_extracts() {
     let Some(root) = opfor() else {
         println!("skipped: no game copy (battlefield-opfor: BFO_ROOT, or above the suite)");

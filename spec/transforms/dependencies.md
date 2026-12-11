@@ -195,11 +195,11 @@ writes). Since round OR7 the records are made and judged in the suite (`bc2_inst
 records). Tracker version 4 adds each step's measured peak memory (`peak_mb`: the commit of all its processes) and
 time (`seconds`).
 
-[code: opfor@5d0feba23202:src/tools/ww2/stepstamps.py:1-38] [code: rust/bc2-install/src/rebuild/tracker.rs:527-660]
-[code: rust/bc2-install/src/rebuild/tracker.rs:663-736] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156]
-[test: rust/bc2-install/src/rebuild/tests.rs::a_record_joins_the_hooks_records_and_decides]
-[test: rust/bc2-install/src/rebuild/tests.rs::record_names_are_stepstamps_keys]
-[test: rust/bc2-install/src/rebuild/tests.rs::a_listing_digest_is_the_hooks]
+[code: opfor@5d0feba23202:src/tools/ww2/stepstamps.py:1-38] [code: retired: rust/bc2-install/src/rebuild/tracker.rs:527-660]
+[code: retired: rust/bc2-install/src/rebuild/tracker.rs:663-736] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::a_record_joins_the_hooks_records_and_decides]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::record_names_are_stepstamps_keys]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::a_listing_digest_is_the_hooks]
 
 ### XDEP-STEP-2: The measured graph
 
@@ -253,7 +253,7 @@ list order had it; a test holds `OURS_TOPS` equal to `wake_install.OURS`.
 
 [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:128-156] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:158-171]
 [code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:45-53]
-[code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76] [code: rust/bc2-install/src/rebuild/tracker.rs:697-704]
+[code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:71-76] [code: retired: rust/bc2-install/src/rebuild/tracker.rs:697-704]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_ours_readers_after_every_ours_producer]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_a_run_from_an_empty_work_settles]
@@ -262,7 +262,7 @@ list order had it; a test holds `OURS_TOPS` equal to `wake_install.OURS`.
 
 ### XDEP-STEP-4: What a step-graph runner must keep
 
-Status: **implemented**
+Status: **inferred**
 
 A runner that schedules the rebuild from its records instead of the fixed list must keep:
 
@@ -283,7 +283,9 @@ A runner that schedules the rebuild from its records instead of the fixed list m
 Round OR7's runner keeps all six (XDEP-STEP-8, XDEP-STEP-9).
 
 [inferred: from XDEP-STEP-1 - XDEP-STEP-3 and rebuild_all's OUTPUTS / JOBS / MIN_FREE]
-[code: rust/bc2-install/src/rebuild/graph.rs:91-181] [code: rust/bc2-install/src/rebuild/run.rs:320-577]
+[code: retired: rust/bc2-install/src/rebuild/graph.rs:91-181] [code: retired: rust/bc2-install/src/rebuild/run.rs:320-577]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XDEP-STEP-5: Inputs inside work\ww2 that no step writes
 
@@ -382,7 +384,7 @@ an install before PR1b-1c holds. The plan left `game\` unchanged (sha256 of 1,58
 
 ### XDEP-STEP-7: A step that edits another step's output in place depends on the version it read
 
-Status: **implemented**
+Status: **observed**
 
 Some steps read a file an earlier step wrote and rewrite it in place. The Wake shader databases
 (`wake\levels\wake_island_s\shaders\Dx9 / Dx10 / Dx11_Single.res`) are written by the full `wake_shaders` run and
@@ -410,10 +412,12 @@ and each step that would run while its input (or edited file) on disk is not the
 recorded sends the run back to that writer, to a fixed point. A step that the pass did not foresee this way stops the
 run rather than read the wrong version.
 
-[code: rust/bc2-install/src/rebuild/tracker.rs:612-620] [code: rust/bc2-install/src/rebuild/tracker.rs:723-736]
-[code: rust/bc2-install/src/rebuild/run.rs:92-171]
+[code: retired: rust/bc2-install/src/rebuild/tracker.rs:612-620] [code: retired: rust/bc2-install/src/rebuild/tracker.rs:723-736]
+[code: retired: rust/bc2-install/src/rebuild/run.rs:92-171]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_step_editing_a_file_in_place_reruns_on_the_version_it_edited]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XDEP-STEP-8: The step graph: which step waits for which
 
@@ -444,17 +448,17 @@ The records at hand add their edges to the declared ones. After a run, the runne
 - a pair that the records order but the declared graph does not imply is reported, with the command that
   re-derives the graph.
 
-[code: rust/bc2-install/src/rebuild/graph.rs:91-181] [code: rust/bc2-install/src/rebuild/mod.rs:187-205]
-[code: rust/bc2-install/src/rebuild/run.rs:580-620] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:357-398]
-[test: rust/bc2-install/src/rebuild/tests.rs::the_graph_keeps_every_conflict_in_list_order]
-[test: rust/bc2-install/src/rebuild/tests.rs::the_derived_graph_orders_a_reader_after_its_writer]
+[code: retired: rust/bc2-install/src/rebuild/graph.rs:91-181] [code: retired: rust/bc2-install/src/rebuild/mod.rs:187-205]
+[code: retired: rust/bc2-install/src/rebuild/run.rs:580-620] [code: opfor@5d0feba23202:src/tools/ww2/rebuild_all.py:357-398]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::the_graph_keeps_every_conflict_in_list_order]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::the_derived_graph_orders_a_reader_after_its_writer]
 [test: opfor@5d0feba23202:src/tools/tests/test_ww2_build.py::test_the_declared_graph_knows_every_step_and_keeps_the_order]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_the_levels_run_in_two_parts_and_the_graph_declares_their_reads]
 [data: round OR7, 2026-11-27: rebuild_all --graph on the tracker-4 records of a seeded-empty rebuild: 55 steps, 514 edges, 62 after the reduction, the longest path 6.2 min of measured step times; no edge between two level chains; the graph derived from the main checkout's tracker-3 records ordered the three chains one after another]
 
 ### XDEP-STEP-9: Running the graph side by side within a memory budget
 
-Status: **implemented**
+Status: **observed**
 
 A step starts when every step it waits for is done (`bc2_install::rebuild::run`). Several steps may run at once, up
 to these limits:
@@ -472,13 +476,15 @@ With `--changed`, a step decides when it becomes ready, against the files as the
 the decision the list order gave (XDEP-STEP-1). A skipped step's recorded outputs stand for it, so the steps after a
 rerun that gave the same files are skipped too. The send-backs of XDEP-STEP-7 are found before the run starts.
 
-[code: rust/bc2-install/src/rebuild/run.rs:206-228] [code: rust/bc2-install/src/rebuild/run.rs:320-577] [code: rust/bc2-install/src/rebuild/sys.rs:1-118]
-[test: rust/bc2-install/src/rebuild/tests.rs::independent_steps_run_side_by_side_within_the_budget_and_a_rerun_skips_them]
-[test: rust/bc2-install/src/rebuild/tests.rs::a_failed_step_stops_the_run_and_keeps_no_record]
+[code: retired: rust/bc2-install/src/rebuild/run.rs:206-228] [code: retired: rust/bc2-install/src/rebuild/run.rs:320-577] [code: retired: rust/bc2-install/src/rebuild/sys.rs:1-118]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::independent_steps_run_side_by_side_within_the_budget_and_a_rerun_skips_them]
+[test: retired: rust/bc2-install/src/rebuild/tests.rs::a_failed_step_stops_the_run_and_keeps_no_record]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_tracker.py::test_independent_steps_run_side_by_side_and_a_failure_stops_the_run]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_rewritten_input_sends_the_run_back_to_its_writer]
 [test: opfor@5d0feba23202:src/tools/tests/test_rebuild_changed.py::test_a_writer_a_rerun_leaves_unchanged_is_still_sent_back_to]
 [data: round OR7, 2026-11-27, OPFOR's or7 worktree, work\ww2 seeded with the 14 declared inputs (599 files), a PC shared with other rounds: seeded-empty runs 9.8 min (3 at once, --memory-gb 7) and 10.5 min (4 at once, defaults), a --changed run of all 55 steps 7.6 min (4 at once), against 11.8 - 14 min one after another; each 7,945 of 7,945 against the oracle; --changed with nothing changed 0 of 55 steps (0.2 min); install_ports\plans.json touched: 7 of 55 (wake_translate and the writers XDEP-STEP-7 sends back to), 1.7 min; one leaf's code touched: 1 of 55; wake_install --plan afterwards 21,149 of 21,149; game\ 0 of 1,582 files changed]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XDEP-STEP-10: A folder too big to stamp, and the cache budget's calls, are no step's inputs
 
@@ -501,7 +507,7 @@ Since tracker version 4:
 The same records gave a step graph in which no level's chain waits for another's.
 
 [code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:38-44] [code: opfor@5d0feba23202:src/tools/ww2/stepstamps_hook/sitecustomize.py:250-281]
-[code: rust/bc2-install/src/rebuild/tracker.rs:26-36]
+[code: retired: rust/bc2-install/src/rebuild/tracker.rs:26-36]
 [data: round OR7, 2026-11-27: OPFOR's main-checkout records of the rebuild of 2026-11-23 (tracker 3): the guadal_canal chain's record held 33,019 inputs, among them 5,051 of install_iwo_jima_s\level, 1,106 of _qa\object_audit, 271 of menu_install\apply and 527 / 422 files of the iwo_jima_s / coral_sea chains' outputs, and work\ww2\.pruned as an output; the graph derived from them ordered the three chains one after another (write-after-read)]
 
 ## Open questions

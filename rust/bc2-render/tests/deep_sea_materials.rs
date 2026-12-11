@@ -50,7 +50,7 @@ fn database(opfor: &Path, lv: &str) -> Option<Db> {
 
 // spec: RNDR-DRAW-8
 #[test]
-#[ignore = "game tier: six levels' shader databases; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: six levels' shader databases; bc2tools test game runs it"]
 fn block_windows_are_the_material_registers() {
     let _gate = crate::gate();
     let opfor = common::opfor();
@@ -157,7 +157,7 @@ fn block_windows_are_the_material_registers() {
 
 // spec: RNDR-DRAW-8, RNDR-WATER-3
 #[test]
-#[ignore = "game tier: Wake Island and Guadalcanal drawn; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: Wake Island and Guadalcanal drawn; bc2tools test game runs it"]
 fn the_ww2_open_sea_is_drawn() {
     let _gate = crate::gate();
     let opfor = common::opfor();

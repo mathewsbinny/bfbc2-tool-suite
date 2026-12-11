@@ -59,7 +59,7 @@ such a wave in a level bundle resolves to nothing (SND-NULL-1). A level that nee
 `IsOnDemand` false, its audio unwrapped from the on-demand form into the level bundle.
 
 [data: OPFOR's Wake Island install: copied on-demand waves of mp_common resolved to a null wave on the client; the unwrapped copies play]
-[code: rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148] [doc: opfor@5d0feba23202:src/tools/ww2/wake_install.py:193-206]
+[code: retired: rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148] [doc: opfor@5d0feba23202:src/tools/ww2/wake_install.py:193-206]
 
 ## 2. Sound set-up at load
 
@@ -87,7 +87,7 @@ this reason.
 
 [exe: BFBC2Game.exe 0xFF2AC2, client sound set-up]
 [doc: opfor@5d0feba23202:src/tools/ww2/wake_install.py:98-101] [doc: opfor@5d0feba23202:src/tools/ww2/wake_install.py:147-149]
-[code: rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1704]
+[code: retired: rust/bc2-install/src/levelbuild/levelfiles.rs:1146-1148] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1704]
 
 ## 3. The announcer
 

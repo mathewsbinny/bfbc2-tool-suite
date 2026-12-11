@@ -533,7 +533,7 @@
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/dbxcatalogue.rs:39-59"
+     "ref": "xenolith:engines/frostbite/src/dbxcatalogue.rs:41-61"
     }
    ],
    "file": "spec/model/types.md",

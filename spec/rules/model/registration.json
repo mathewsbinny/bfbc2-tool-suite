@@ -176,7 +176,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs::root_files_and_names"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     }
    ],
@@ -196,7 +196,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:1536-1571"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     },
     {
@@ -256,11 +256,11 @@
      "ref": "rust/bc2-install/src/mapedit.rs:1038-1055"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/run.rs:718-731"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/run.rs:419-455"
     },
     {

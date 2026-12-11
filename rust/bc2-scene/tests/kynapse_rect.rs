@@ -1,5 +1,5 @@
 //! KYG-RECT-1 (`spec/transforms/kynapse_generation.md`) checked on the campaign levels: DICE's path data stops at the
-//! box of the level's soldier and vehicle spawns grown by 25 m. Game tier (run by `run_tests.py game`; ignored by a
+//! box of the level's soldier and vehicle spawns grown by 25 m. Game tier (run by `bc2tools test game`; ignored by a
 //! plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-scene --test kynapse_rect -- --ignored --nocapture

@@ -240,7 +240,7 @@
      "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1062-1063"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     }
    ],

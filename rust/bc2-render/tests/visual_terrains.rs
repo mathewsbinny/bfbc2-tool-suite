@@ -60,6 +60,7 @@ fn dice_terrain_bundles(root: &std::path::Path) -> Vec<PathBuf> {
 
 // spec: VEG-UG-1, VEG-UG-2, TERR-VT-3
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn every_dice_visual_terrain_reads_with_its_undergrowth() {
     let _gate = crate::gate();
     let game = bc2_gamefs::game::game_dir(&common::opfor());

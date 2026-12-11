@@ -8,7 +8,7 @@
      "ref": "rust/bc2-gamefs/src/ledger.rs:863-1249"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/ledgerapi.rs:1-40"
     },
     {
@@ -260,7 +260,7 @@
      "ref": "opfor@5d0feba23202:src/tools/tests/test_df2_installs.py::test_hud_source_is_the_current_bundle_unless_a_redo"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/onslaught/hud.rs::never_patches_twice"
     },
     {
@@ -600,19 +600,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/run.rs:629-763"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/marks.rs:312-354"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/main.rs::plan_apply_revert_on_a_fake_game"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/main.rs::a_failed_gate_writes_nothing"
     },
     {
@@ -640,7 +640,7 @@
      "ref": "rust/bc2-gamefs/src/ledger_keep.rs:83-440"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/run.rs:740-828"
     },
     {
@@ -648,7 +648,7 @@
      "ref": "round OR1 scratch proof, 2026-11-21: 37 / 74 / 37 files and 5-6 records identical per step (rust/BENCHMARKS.md OR1)"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/main.rs::install_keep_orders_and_restate"
     },
     {
@@ -668,11 +668,11 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/run.rs:214-243"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/lock.rs:60-139"
     },
     {
@@ -692,19 +692,19 @@
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/closure.rs:297-420"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/index.rs:150-240"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/levelbuild.rs::closure_walks_ours_stock_and_loaded"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/levelbuild.rs::stock_bundles_index_and_our_files"
     },
     {
@@ -714,65 +714,73 @@
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-WW2-4",
-   "status": "verified",
+   "status": "observed",
    "title": "The closure takes what the level reaches and nothing it loads has"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/stage.rs:109-160"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/stage.rs:316-420"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/levelbuild.rs::staging_patches_and_common"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-WW2-5",
-   "status": "verified",
+   "status": "inferred",
    "title": "The staging and the shared patches keep their bundles' order"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/catalog.rs:1-230"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/mods/catalog.rs::owners_map_to_mods"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/mods/catalog.rs::groups_select_their_levels"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::the_list_names_every_mod"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-1",
-   "status": "verified",
+   "status": "inferred",
    "title": "A mod is the installs its tools name"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/plan.rs:379-580"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/plan.rs:662-820"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/mod.rs:691-890"
     },
     {
@@ -780,19 +788,19 @@
      "ref": "rust/bc2-gamefs/src/ledger_part.rs:29-150"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::disable_and_enable_ww2_round_trip_byte_for_byte"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::a_settings_edit_made_while_a_mod_is_out_is_carried_onto_it"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/mods/ini.rs::rebase_carries_the_edits_made_since"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/src/mods/ini.rs::owned_keys_alone_go_back"
     },
     {
@@ -802,45 +810,49 @@
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-2",
-   "status": "verified",
+   "status": "observed",
    "title": "Disable keeps what each layer wrote; enable puts it back byte for byte, on what it was built on"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/plan.rs:267-313"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/plan.rs:587-660"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::disabling_onslaught_takes_what_was_built_on_it_first"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-cli/tests/mods.rs::the_command_lines_and_their_exit_codes"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-3",
-   "status": "verified",
+   "status": "inferred",
    "title": "What is built on a mod goes first, with a confirmation; it comes back with it"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/plan.rs:825-912"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::restore_original_all_gives_dices_files_and_enable_gives_the_mods_back"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::restore_original_of_one_file_keeps_the_owners_other_files"
     },
     {
@@ -850,7 +862,7 @@
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-4",
-   "status": "verified",
+   "status": "observed",
    "title": "restore-original gives DICE's files back and keeps the installs"
   },
   {
@@ -860,103 +872,119 @@
      "ref": "rust/bc2-gamefs/src/ledger_part.rs:213-320"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/mod.rs:891-945"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::vietnam_is_set_through_every_layer_and_kept_copy"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-5",
-   "status": "verified",
+   "status": "inferred",
    "title": "A setting is set through every state the ledger keeps"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/mod.rs:600-690"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_a_disable_is_finished"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_an_enable_is_finished"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_restore_original_is_finished"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_a_setting_is_finished"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-cli/tests/mods.rs::a_real_kill_at_every_step_of_a_disable"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-cli/tests/mods.rs::a_real_kill_at_every_step_of_an_enable"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-6",
-   "status": "verified",
+   "status": "inferred",
    "title": "An operation interrupted at any step is finished by the next command"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/plan.rs:210-265"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/mod.rs:947-990"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::uninstall_drops_the_kept_copy_and_keeps_the_manifest_repair"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-7",
-   "status": "verified",
+   "status": "inferred",
    "title": "Uninstall drops the kept copy; the WW2 opt-out keeps the manifest repair"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/verify.rs:52-280"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::verify_finds_a_changed_file_and_a_damaged_kept_copy"
+    },
+    {
+     "kind": "inferred",
+     "ref": "what the retired test showed, kept until a new proof lands"
     }
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-8",
-   "status": "verified",
+   "status": "inferred",
    "title": "verify checks every file the ledger holds, the level folders and the kept copies"
   },
   {
    "evidence": [
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/mods/migrate.rs:123-560"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::migrate_plans_applies_resumes_and_reverts_to_the_backups"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/mods.rs::a_kill_at_every_step_of_the_migration_is_finished"
     },
     {
@@ -966,7 +994,7 @@
    ],
    "file": "spec/transforms/install.md",
    "id": "XINST-MOD-9",
-   "status": "verified",
+   "status": "observed",
    "title": "The migration in the suite is OPFOR's, and resumes from any interruption"
   }
  ]

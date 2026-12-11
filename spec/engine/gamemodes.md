@@ -435,7 +435,7 @@ What stays shared and cannot be per mode: the persistence template and career (G
 category beyond the four (GMD-SW-3), the online "any" search list.
 
 [inferred: from GMD-DATA-1 - GMD-DATA-3, GMD-SW-1 - GMD-SW-4, GMD-CAT-1, GMD-PERS-1; OPFOR's two new modes followed it (ONS-MODE-2, LOAD-START-2)]
-[code: rust/bc2-install/src/onslaught/mode.rs:35-43] [code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:2675-2676]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:35-43] [code: opfor@5d0feba23202:src/tools/ww2/wake_install.py:2675-2676]
 
 ### GMD-NEW-2: What a new ModeID needs in code
 

@@ -820,21 +820,4 @@ mod tests {
         assert_eq!(restore_stand_in(half.clone()), half, "both marks or nothing");
         assert_eq!(restore_stand_in(b"SI".to_vec()), b"SI".to_vec(), "too short: as it is");
     }
-
-    #[test]
-    fn python_strings_and_paths() {
-        assert_eq!(splitlines("a\r\nb\rc\n\nd"), vec!["a", "b", "c", "", "d"]);
-        assert_eq!(splitlines("a\n"), vec!["a"]);
-        assert_eq!(split(" a\t b\u{1c}c "), vec!["a", "b", "c"]);
-        assert_eq!(splitext("C:\\x\\t.apt"), ("C:\\x\\t".to_owned(), ".apt".to_owned()));
-        assert_eq!(splitext("C:\\x\\.apt"), ("C:\\x\\.apt".to_owned(), String::new()));
-        assert_eq!(basename("C:\\a/b.patch"), "b.patch");
-        assert_eq!(dirname("C:\\a\\b"), "C:\\a");
-        assert_eq!(dirname("C:\\b"), "C:\\");
-        assert_eq!(int16("1_0").ok().flatten(), Some(16));
-        assert_eq!(int16("0x24").ok().flatten(), Some(0x24));
-        assert_eq!(int16("zz").ok().flatten(), None);
-        assert!(fnmatch(&fold("A1.PATCH"), &fold("a?.patch")));
-        assert!(!fnmatch(&fold("c.txt"), &fold("*.patch")));
-    }
 }
