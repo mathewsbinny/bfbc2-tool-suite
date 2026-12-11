@@ -77,27 +77,32 @@ pub fn default_source(suite: &str, _py: &mut crate::pyproc::Py) -> String {
     bc2_pyrt::py::join(&root.to_string_lossy(), &bc2_gamefs::dataroot::BF1943_XENON)
 }
 
-/// `bf1943import.fbrb1943()`'s folder: beside the suite first, then `BF1943_SUITE_FBRB`; the reader's SHA-1 checked
-/// (another version is the Python's to read).
+/// The suite's own copy of the reference reader `fbrb1943.py` (round BF43-SUITE-RETIRE: moved from
+/// `bf1943-tool-suite\bf1943-fbrb-tool`, bytes unchanged; `reference\PROVENANCE.txt`). It is kept as `.py.txt`: the
+/// suite holds no Python file (PX6), and the suite never runs it.
+const READER_COPY: [&str; 4] = ["rust", "bc2-formats", "reference", "fbrb1943.py.txt"];
+
+/// The reference reader: `fbrb1943.py` in `BF1943_SUITE_FBRB`'s folder when that holds one, else the suite's own copy
+/// ([`READER_COPY`]); its SHA-1 must be [`READER_SHA1`], the version `bc2_formats::bf1943::check` ports.
 fn reader(suite: &str) -> PyResult<String> {
-    let here = bc2_pyrt::py::join(
-        &bc2_pyrt::py::dirname(suite),
-        &["bf1943-tool-suite", "bf1943-fbrb-tool"],
-    );
     let there = std::env::var("BF1943_SUITE_FBRB").unwrap_or_default();
-    for p in [here, there] {
-        if !p.is_empty() && pyos::isfile(&bc2_pyrt::py::join(&p, &["fbrb1943.py"])) {
-            let file = bc2_pyrt::py::join(&p, &["fbrb1943.py"]);
+    let there = (!there.is_empty()).then(|| bc2_pyrt::py::join(&there, &["fbrb1943.py"]));
+    let here = bc2_pyrt::py::join(suite, &READER_COPY);
+    for file in there.into_iter().chain([here]) {
+        if pyos::isfile(&file) {
             let data = std::fs::read(&file).map_err(|_| Fail::Python)?;
             if pyos::sha1_hex(&data) != READER_SHA1 {
-                return Err(Fail::Python);
+                return Err(import_error(format!(
+                    "{file} is not the BF1943 bundle reader version the suite's Rust reader follows (SHA-1 \
+                     {READER_SHA1}): unset BF1943_SUITE_FBRB or restore the file"
+                )));
             }
             return Ok(file);
         }
     }
     Err(import_error(
-        "the BF1943 tool suite (bf1943-tool-suite\\bf1943-fbrb-tool\\fbrb1943.py) was not found next to this suite: \
-         its bundle reader reads the Xbox 360 bundles",
+        "the BF1943 bundle reader's reference (rust\\bc2-formats\\reference\\fbrb1943.py.txt) was not found in this \
+         suite: its version stamps the Xbox 360 bundles' index",
     ))
 }
 
@@ -362,5 +367,21 @@ impl Source {
             )
             .ok()
             .map(|(d, _)| d)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The suite's own copy is the version the port follows (a line-ending conversion would change its SHA-1).
+    #[test]
+    fn own_reader_copy_matches_reader_sha1() -> std::io::Result<()> {
+        let mut p = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
+        for d in READER_COPY {
+            p.push(d);
+        }
+        assert_eq!(pyos::sha1_hex(&std::fs::read(&p)?), READER_SHA1);
+        Ok(())
     }
 }

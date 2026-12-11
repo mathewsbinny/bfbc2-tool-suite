@@ -28,7 +28,8 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use crate::restart::{self, Index, RestartError, Spans};
 
-/// `fbrb1943.py`'s SHA-1 (bf1943-tool-suite e56d878): the reader [`check`] follows.
+/// `fbrb1943.py`'s SHA-1 (bf1943-tool-suite e56d878; the suite's copy since round BF43-SUITE-RETIRE:
+/// `rust/bc2-formats/reference/fbrb1943.py.txt`): the reader [`check`] follows.
 pub const READER_SHA1: &str = "ad8238401cd380f834b2b1ae30606a8ca4783db3";
 /// The output between a compressed payload's restart points (`bf1943import.SPAN`).
 pub const SPAN: u64 = restart::SPAN;

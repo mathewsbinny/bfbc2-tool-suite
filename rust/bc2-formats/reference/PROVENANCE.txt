@@ -1,0 +1,35 @@
+fbrb1943.py.txt: fbrb1943.py, the BF1943 Xbox 360 FbRB bundle reader that bc2_formats::bf1943::check
+ports, kept as .py.txt because the suite holds no Python file (PX6) and runs none.
+
+Origin: bf1943-tool-suite (public, https://github.com/mathewsbinny/bf1943-tool-suite),
+bf1943-fbrb-tool/fbrb1943.py at commit e56d878 (2026-11-01). Copied unchanged (round BF43-SUITE-RETIRE,
+2026-12-10): its SHA-1 is ad8238401cd380f834b2b1ae30606a8ca4783db3, bc2_formats::bf1943::READER_SHA1.
+This folder's .gitattributes turns off line-ending conversion so the checked-out bytes keep that SHA-1.
+
+It is a reference only: the suite runs no Python. bfbc2.exe checks that this file (or the one in the
+BF1943_SUITE_FBRB folder) is the version the Rust port follows. Its command line also imports the BF1943
+tool suite's core (core/suitepath.py, bfbc2core.errors, bfbc2core.game1943); those stay in that repository.
+
+Licence: MIT, as the BF1943 tool suite's LICENSE:
+
+MIT License
+
+Copyright (c) 2026 mathewsbinny
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
