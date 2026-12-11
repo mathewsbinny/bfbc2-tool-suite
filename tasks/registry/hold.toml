@@ -1,0 +1,106 @@
+[[task]]
+id = "aurora"
+code = "BC2-LIVE-01"
+title = "The first in-game test of an exported Aurora level"
+lane = "hold"
+repos = ["suite", "bfo"]
+category = "editor"
+tags = ["tooling", "medium-term"]
+raised = "2026-11-16"
+depends = ["mv0-12"]
+renamed_from = ["AURORA"]
+score = { d = 3, t = 2, h = 1.8 }
+est_h = 0.2
+body = "Waits for in-game tests. Includes the first in-game test of any exported level (OPFOR, raised 2026-11-19). OPFOR's 2026-11-05 hold (no Aurora reuse until a full map editor) was lifted by the 2026-11-16 editor ruling. Tested through battlefield-opfor after MV0-12 (the export's install there)"
+source = "TR0; ROADMAP On hold; memory map-editor-planning; DEVELOPMENT_NOTES section 4 'Map editor exports'; PACIFIC_GAP_ANALYSIS 3.1"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold, test through bfo after MV0-12" },
+]
+
+[[task]]
+id = "ingame"
+code = "LIVE-02"
+title = "In-game tests and playthroughs (the suite's playtest backlog)"
+lane = "hold"
+repos = ["bfo", "suite"]
+category = "tooling"
+tags = ["onslaught", "pacific", "navai"]
+raised = "2026-11-20"
+renamed_from = ["INGAME"]
+kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
+score = { d = 3, t = 5, h = 36.0 }
+est_h = 3.6
+body = "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with RE-01's retarget; Nemesis bot live runs are CW13 / BF43-LIVE-02."
+source = "TR0; ROADMAP On hold; BENCHMARKS Left sections; PACIFIC_GAP_ANALYSIS 2 'Built, waiting for a human check'; DEVELOPMENT_NOTES section 4 status per map; STOCK_MP_AI_PLAN 14; DEVELOPMENT_NOTES section 7; DEVELOPMENT_NOTES where to resume 2026-10-26"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "INGAME: the bot AI playtest steps 1-10 dropped from the backlog (MP bots are Nemesis); Nemesis live runs are CW13 / WW2-LIVE1. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "lic-defer"
+code = "REL-02"
+title = "Licensing fixes, deferred to the very end"
+lane = "hold"
+repos = ["bfo"]
+category = "release"
+tags = ["eras", "persistence"]
+raised = "2026-11-27"
+renamed_from = ["LIC-DEFER"]
+score = { d = 2, t = 2, h = 1.5 }
+est_h = 0.2
+body = "persistence.rs grants, the promo bits, the Vietnam opt-in gate on 0x75FCC9, the 0x75FE35 redeem popup (B3, B4, MV0 rank 2); not until the user asks."
+source = "TR0; memory console-menu-offline-ruling; KB TASKS On hold"
+
+[[task]]
+id = "ons-m2"
+code = "ONS-MENU-01"
+title = "Original Xbox Onslaught front end, host answering startPeerHostedGame"
+lane = "hold"
+repos = ["bfo"]
+category = "onslaught"
+tags = ["menus"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["ons-m1"]
+renamed_from = ["ONS-M2"]
+est_h = 8.0
+body = "The original Xbox Onslaught front end with the host answering startPeerHostedGame, done with the faithful Onslaught port; hours a placeholder. Folded into MENU-12 (2026-12-05): Onslaught's Xbox front end is BFBC2's Title Update #3 front end (bfo original/onslaught/454108A800000003 = TU #3 deltas over the BFBC2 disc); MENU-12 ports disc + TU #3 as one console set."
+source = "_rounds/xbm34-0/trace.json"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28", choice = "Original Xbox Onslaught front end later, with the faithful port", note = "ONS-M1 ruling" },
+]
+
+[[task]]
+id = "release"
+code = "REL-01"
+title = "The full suite release"
+lane = "hold"
+repos = ["suite"]
+category = "release"
+tags = ["tooling", "medium-term"]
+raised = "2026-11-17"
+renamed_from = ["Release"]
+score = { d = 3, t = 3, h = 4.8 }
+est_h = 0.5
+body = "The final suite task; ask the user before starting; ships without tests, with the IN1 diagnostics."
+scope = "started only after asking the user (the user, 2026-11-22: \"check in with me before full release\"): the full suite release: standalone, WITHOUT the tests (tests, goldens, replays, BENCHMARKS and spec tooling stay in the repo and CI; the user, 2026-11-21); `RELEASING.md` gets an include list and a check that nothing from `tests\\` reaches the zip; users get the IN1 diagnostics instead"
+source = "TR0; ROADMAP Queued Release; memory suite-full-release-last"
+
+[[task]]
+id = "rx-live-1"
+code = "LIVE-01"
+title = "In-game render pass: the audits' in-game-only items on BFBC1 and BF1943 (live)"
+lane = "hold"
+repos = ["bfo"]
+category = "shaders"
+tags = ["render-audit", "live"]
+raised = "2026-12-04"
+renamed_from = ["RX-LIVE-1"]
+links = ["battlefield-opfor docs/eras/render-audit-2026-12-04.md"]
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+reason = "a live run: needs the user's approval and the live slot, which PLAY1 holds"
+body = "The items only a live game can verify: 11 from AUD-BC1 (emitters, real shadows, WorldRenderSettings fog / exposure, Gunrack scene, 3D minimap, water and refused patches after RX-BC1-1/2, SP terrains, skinned characters in motion, destruction + LOD, black vehicles / heads after BC1-SHD-02) and 11 from AUD-BF43 (far ocean horizon band, emitters, distant tree cards, dragon-teeth LOD1, undergrowth, LCVP colour, scopes / zoom overlays, carrier moving shadow, 1p arms on Dx9, minimap image, black hedgehogs). The full list with level, place and view is in the AUD-REG tracker and the KB page. Blocks play: no."
+scope = "RenderDoc (or DXVK + RenderDoc on Vulkan where a D3D9/11 capture fails) captures at each listed place, per API, after the fixes they wait for; a verdict per item. Follow agent_rules' live-run rules. Est 6 h."
+source = "round AUD-REG (2026-12-04) from the render audits AUD-BC1 / AUD-BF43 (_rounds/aud-bc1, _rounds/aud-bf43 results.json); KB page docs/eras/render-audit-2026-12-04.md"

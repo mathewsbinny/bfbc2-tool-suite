@@ -4,7 +4,7 @@ Tools for building and debugging AI on Battlefield: Bad Company 2 maps, in one r
 share one core: level loading, a 3D view, picking and the game's data formats.
 
 Version: see `VERSION` and `CHANGELOG.md`. What is being worked on and what comes next: `ROADMAP.md`, generated from
-the task registry `tasks/registry.toml` (`tasks/README.md`). How changes are merged and versions released:
+the task registry `tasks/registry/`, one file per lane (`tasks/README.md`). How changes are merged and versions released:
 `RELEASING.md`. **Pure Rust (`PX1`–`PX7` complete):** all 404 legacy Python scripts and `bc2-py` have been retired;
 every CLI command, converter, navmesh builder, QA harness, and the 3D map editor runs natively in Rust (`cargo test`
 and `bfbc2 baseline` enforce zero Python files via `tests/suite_invariants.rs`).

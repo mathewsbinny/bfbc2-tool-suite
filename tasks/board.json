@@ -16503,6 +16503,23 @@
 "version": "0.39.0"
 },
 {
+"category": "tooling",
+"code": "REGISTRY-SPLIT",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "registry-split",
+"lane": "done",
+"note": "tasks/registry.toml had reached 1,022,980 bytes, over the 1 MB push rule. The user's decision (2026-12-11): one file per lane. tasks/registry/meta.toml holds [meta], the categories and the priority groups; tasks/registry/<lane>.toml each lane's tasks by id. bc2tools tasks reads every shard; --fmt, merge and cut write each task to its lane's shard, so a lane change moves the block between files. --check fails on a shard out of canonical form, a stray shard, the retired single file, or a shard of 1,000,000 bytes or more. ROADMAP.md, tasks/board.json and battlefield-opfor's TASKS.md came out byte-identical before and after the split.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "Split the task registry into one file per lane (tasks/registry/<lane>.toml), each under 1 MB",
+"version": "unreleased"
+},
+{
 "category": "release",
 "code": "REL-01",
 "contention": false,

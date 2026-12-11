@@ -125,7 +125,7 @@ pub fn entries(suite: &Path) -> Vec<Entry> {
         ),
         e(
             "tasks-registry",
-            "the task registry: tasks/registry.toml valid and the generated files current (bc2tools tasks --check)",
+            "the task registry: tasks/registry/ valid and the generated files current (bc2tools tasks --check)",
             "quick",
             Action::Tasks,
             false,

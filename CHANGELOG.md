@@ -193,6 +193,11 @@ folders, so they run again in a round's worktree and once OPFOR is gone (round B
   registered bundles (`package.mft`'s level and terrain stacks), choosing the copy with the recorded SHA-1: the
   recording mixes patched and shipped copies.
 
+Round REGISTRY-SPLIT: the task registry in one file per lane.
+
+### Changed
+- The task registry is now `tasks/registry/`: `meta.toml` (the categories and priority groups) and one `<lane>.toml` per lane. `bc2tools tasks` reads them all and writes each task into its lane's file; `--check` also fails when a registry file reaches 1 MB. The generated `ROADMAP.md`, `tasks/board.json` and battlefield-opfor's `TASKS.md` are unchanged.
+
 ## [0.39.0] - 2026-12-04
 
 ### Added

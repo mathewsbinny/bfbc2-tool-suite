@@ -1,6 +1,6 @@
 # The task registry
 
-`tasks/registry.toml` is the one source of truth for every task of the project: the suite's rounds, battlefield-opfor's,
+The registry, `tasks/registry/`, is the one source of truth for every task of the project: the suite's rounds, battlefield-opfor's,
 xenolith's, Project OPFOR BFBC2's and the retired BF1943 projects', done or not (round TK0, 2026-11-28, seeded from round
 TR1's whole-history list and the user's 46 review decisions). The trackers people read are generated from it by
 `bc2tools tasks` (round TOOLS-RS1's port of the retired `tasks/build.py`: the same outputs, byte for byte):
@@ -11,6 +11,14 @@ TR1's whole-history list and the user's 46 review decisions). The trackers peopl
 | `tasks/board.json` | the task board's data (the board page's generator reads it) |
 | battlefield-opfor's `docs/tasks/TASKS.md` | every task of every repository by lane, written into the battlefield-opfor checkout (`--bfo <path>`, `BFBC2_BFO_ROOT`, else the one beside the suite) |
 
+The registry is one file per lane (round REGISTRY-SPLIT, 2026-12-11, because the single `tasks/registry.toml` passed
+the 1 MB limit of a pushed file): `tasks/registry/meta.toml` holds `[meta]`, the categories and the priority groups,
+and `tasks/registry/<lane>.toml` (`run`, `merge`, `next`, `bfo`, `later`, `hold`, `done`, `dropped`) that lane's tasks,
+sorted by id. A lane without tasks has no file. `bc2tools tasks` reads every file; `--fmt`, `merge` and `cut` write
+each task into its lane's file, so moving a task to another lane moves its block to that lane's file (after a hand
+edit of a `lane`, run `--fmt`). `--check` fails while a file is out of its canonical form, a file holds no lane's
+tasks, the retired `tasks/registry.toml` is back, or a file reaches 1,000,000 bytes.
+
 The other repositories cite a task by its code (`PX1`, `XM9-XM11`) and never keep a status of their own: a status is
 the registry's `lane`.
 
@@ -19,7 +27,8 @@ the registry's `lane`.
 ```
 bc2tools tasks                     write the generated files
 bc2tools tasks --check             the registry valid, the files current (CI; the quick tier's tasks-registry entry)
-bc2tools tasks --fmt               the registry in its canonical form again, after a hand edit
+bc2tools tasks --fmt               the registry in its canonical form again, after a hand edit (each task into its
+                                   lane's file)
 bc2tools tasks show <code>         one task with its scope, decisions and links (a code, alias or old code)
 bc2tools tasks merge <code>        at a round's merge: done, its CHANGELOG fragment, its version (RELEASING.md)
 bc2tools tasks cut [--version V]   CHANGELOG's Unreleased released as a version (RELEASING.md)
@@ -90,7 +99,8 @@ changes the order.
 
 The check fails on:
 
-- a registry not in canonical form, or an unknown key;
+- a registry file not in canonical form (a task in another lane's file, a stray file), or an unknown key;
+- a registry file of 1,000,000 bytes or more (the push limit);
 - a duplicate id, code or alias;
 - an unknown lane, repository or category;
 - a `depends`, `parent`, `merged_into` or priority entry naming no task;
@@ -114,10 +124,10 @@ The check fails on:
 
 ## Merge conflicts
 
-The registry is one block per task, sorted by id, so two rounds that change their own tasks, or add tasks with
+The registry is one block per task, sorted by id in its lane's file, so two rounds that change their own tasks, or add tasks with
 different ids, merge cleanly. A conflict inside one block is a real disagreement: settle it by hand. The generated
 files (the ROADMAP's generated part, `board.json`, battlefield-opfor's `TASKS.md`) are never merged by hand. On a
-conflict, take either side, run `bc2tools tasks` on the merged registry and commit the result. `--check` proves
+conflict, take either side, run `bc2tools tasks --fmt` and `bc2tools tasks` on the merged registry and commit the result. `--check` proves
 it is right. CHANGELOG fragments are one file per task and never conflict.
 
 ## Naming

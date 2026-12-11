@@ -1,6 +1,7 @@
 //! `bc2tools tasks`: the task registry's generator and check (round TK0's `tasks/build.py`, ported in round
-//! TOOLS-RS1). `tasks/registry.toml` is the one source of truth for every task of the project; the trackers people
-//! read are written from it:
+//! TOOLS-RS1). The task registry, `tasks/registry/` (one file per lane since round REGISTRY-SPLIT: `meta.toml` holds
+//! `[meta]`, the categories and the priority groups, `<lane>.toml` that lane's tasks), is the one source of truth for
+//! every task of the project; the trackers people read are written from it:
 //!
 //! - `ROADMAP.md`, between its BEGIN / END GENERATED markers;
 //! - `tasks/board.json`, the task board's data;
@@ -133,9 +134,19 @@ pub struct Paths {
 }
 
 impl Paths {
-    /// `tasks/registry.toml`
+    /// `tasks/registry`, the registry's folder (one file per lane)
     #[must_use]
     pub fn registry(&self) -> PathBuf {
+        self.suite.join("tasks").join("registry")
+    }
+    /// `tasks/registry/<name>.toml`, one shard
+    #[must_use]
+    pub fn shard(&self, name: &str) -> PathBuf {
+        self.registry().join(format!("{name}.toml"))
+    }
+    /// `tasks/registry.toml`, the one file the registry was before round REGISTRY-SPLIT
+    #[must_use]
+    pub fn legacy_registry(&self) -> PathBuf {
         self.suite.join("tasks").join("registry.toml")
     }
     /// `tasks/changes`
@@ -342,10 +353,19 @@ pub fn priorities(reg: &Registry) -> Vec<&Table> {
     ps
 }
 
-/// The registry in its canonical form: `[meta]`, the categories, the priority groups by rank, the tasks by id;
+/// The registry in its canonical form as one text (the shards of [`dump_shards`] together): `[meta]`, the categories, the priority groups by rank, the tasks by id;
 /// fixed key order, empty values left out, no comments.
 #[must_use]
 pub fn dump(reg: &Registry) -> String {
+    let mut lines = meta_lines(reg);
+    for t in sorted_tasks(reg) {
+        lines.push(String::new());
+        lines.extend(table("task", &TASK_KEYS, t));
+    }
+    lines.join("\n") + "\n"
+}
+
+fn meta_lines(reg: &Registry) -> Vec<String> {
     let mut lines = vec!["[meta]".to_owned()];
     for (k, v) in &reg.meta {
         lines.push(format!("{k} = {}", toml_value(v)));
@@ -358,21 +378,125 @@ pub fn dump(reg: &Registry) -> String {
         lines.push(String::new());
         lines.extend(table("priority", &PRIORITY_KEYS, p));
     }
-    let mut ts: Vec<&Task> = reg.task.iter().collect();
-    ts.sort_by(|a, b| s(a, "id").cmp(s(b, "id")));
-    for t in ts {
-        lines.push(String::new());
-        lines.extend(table("task", &TASK_KEYS, t));
-    }
-    lines.join("\n") + "\n"
+    lines
 }
 
-/// Read the registry's text.
+fn sorted_tasks(reg: &Registry) -> Vec<&Task> {
+    let mut ts: Vec<&Task> = reg.task.iter().collect();
+    ts.sort_by(|a, b| s(a, "id").cmp(s(b, "id")));
+    ts
+}
+
+/// The shard of `[meta]`, the categories and the priority groups.
+pub const META_SHARD: &str = "meta";
+/// The shard of the tasks whose lane is none of [`LANES`] (`--check` names each of them).
+pub const UNKNOWN_SHARD: &str = "unknown-lane";
+/// A shard must stay under this many bytes (no file of 1 MB or more is pushed).
+pub const SHARD_LIMIT: usize = 1_000_000;
+/// The registry's files: (shard name, text), the name being the file's stem in `tasks/registry/`.
+pub type Shards = Vec<(String, String)>;
+
+/// The shard a task belongs in: its lane, else [`UNKNOWN_SHARD`].
+#[must_use]
+pub fn shard_of(t: &Task) -> &'static str {
+    let lane = s(t, "lane");
+    LANES.iter().find(|(k, _)| *k == lane).map_or(UNKNOWN_SHARD, |(k, _)| k)
+}
+
+/// The registry in its canonical form, one file per lane (round REGISTRY-SPLIT): `meta.toml` (`[meta]`, the
+/// categories, the priority groups by rank), then each lane with tasks in [`LANES`]' order, its tasks by id; a lane
+/// without tasks has no file. Concatenated, the shards hold exactly [`dump`]'s tables.
+#[must_use]
+pub fn dump_shards(reg: &Registry) -> Shards {
+    let mut out: Shards = vec![(META_SHARD.to_owned(), meta_lines(reg).join("\n") + "\n")];
+    let ts = sorted_tasks(reg);
+    let names = LANES.iter().map(|(k, _)| *k).chain([UNKNOWN_SHARD]);
+    for name in names {
+        let mut lines: Vec<String> = Vec::new();
+        for t in ts.iter().filter(|t| shard_of(t) == name) {
+            if !lines.is_empty() {
+                lines.push(String::new());
+            }
+            lines.extend(table("task", &TASK_KEYS, t));
+        }
+        if !lines.is_empty() {
+            out.push((name.to_owned(), lines.join("\n") + "\n"));
+        }
+    }
+    out
+}
+
+/// Every `*.toml` of the registry's folder, by name.
+///
+/// # Errors
+/// The folder or a file cannot be read.
+pub fn read_shards(dir: &Path) -> Result<Shards, String> {
+    let entries = std::fs::read_dir(dir).map_err(|e| format!("tasks/registry: {e}"))?;
+    let mut out: Shards = Vec::new();
+    for e in entries {
+        let p = e.map_err(|e| format!("tasks/registry: {e}"))?.path();
+        if p.extension().is_none_or(|x| x != "toml") || !p.is_file() {
+            continue;
+        }
+        let Some(stem) = p.file_stem().map(|x| x.to_string_lossy().into_owned()) else {
+            continue;
+        };
+        let text = crate::text::read_text(&p).map_err(|e| format!("tasks/registry/{stem}.toml: {e}"))?;
+        out.push((stem, text));
+    }
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(out)
+}
+
+/// Write the shards into the registry's folder and remove every other `*.toml` there (a lane left without tasks).
+///
+/// # Errors
+/// A file cannot be written or removed.
+pub fn write_shards(dir: &Path, shards: &Shards) -> Result<(), String> {
+    std::fs::create_dir_all(dir).map_err(|e| format!("tasks/registry: {e}"))?;
+    for (name, text) in shards {
+        let p = dir.join(format!("{name}.toml"));
+        if crate::text::read_text(&p).is_ok_and(|old| old == *text) {
+            continue;
+        }
+        crate::text::write_text(&p, text).map_err(|e| format!("tasks/registry/{name}.toml: {e}"))?;
+    }
+    for (name, _) in read_shards(dir)? {
+        if !shards.iter().any(|(n, _)| *n == name) {
+            std::fs::remove_file(dir.join(format!("{name}.toml")))
+                .map_err(|e| format!("tasks/registry/{name}.toml: {e}"))?;
+        }
+    }
+    Ok(())
+}
+
+/// Read the registry from its shards; the tasks come out by id, as in [`dump`].
+///
+/// # Errors
+/// A shard's TOML is not valid.
+pub fn parse_shards(shards: &Shards) -> Result<Registry, String> {
+    let mut reg = Registry::default();
+    for (name, text) in shards {
+        let part = parse_named(text, &format!("tasks/registry/{name}.toml"))?;
+        reg.meta.extend(part.meta);
+        reg.category.extend(part.category);
+        reg.priority.extend(part.priority);
+        reg.task.extend(part.task);
+    }
+    reg.task.sort_by(|a, b| s(a, "id").cmp(s(b, "id")));
+    Ok(reg)
+}
+
+/// Read one registry text (all of it in one file, as [`dump`] writes it).
 ///
 /// # Errors
 /// The TOML is not valid.
 pub fn parse(text: &str) -> Result<Registry, String> {
-    let mut root: Table = toml::from_str(text).map_err(|e| format!("tasks/registry.toml: {e}"))?;
+    parse_named(text, "tasks/registry")
+}
+
+fn parse_named(text: &str, name: &str) -> Result<Registry, String> {
+    let mut root: Table = toml::from_str(text).map_err(|e| format!("{name}: {e}"))?;
     let tables = |v: Option<Value>| -> Vec<Table> {
         v.and_then(|v| match v {
             Value::Array(a) => Some(

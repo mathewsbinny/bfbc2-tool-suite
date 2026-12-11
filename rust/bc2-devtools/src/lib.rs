@@ -42,14 +42,14 @@ pub struct Outcome {
     pub stderr: String,
 }
 
-/// The suite checkout: `given`, else the first folder holding `tasks/registry.toml` from the current folder up, else
-/// from the running binary's folder up.
+/// The suite checkout: `given`, else the first folder holding the task registry (`tasks/registry/meta.toml`) from the
+/// current folder up, else from the running binary's folder up.
 #[must_use]
 pub fn suite_root(given: Option<&str>) -> Option<PathBuf> {
     if let Some(g) = given.filter(|g| !g.is_empty()) {
         return Some(std::path::absolute(g).unwrap_or_else(|_| PathBuf::from(g)));
     }
-    let is_suite = |d: &Path| d.join("tasks").join("registry.toml").is_file() && d.join("spec").is_dir();
+    let is_suite = |d: &Path| d.join("tasks").join("registry").join("meta.toml").is_file() && d.join("spec").is_dir();
     if let Ok(cwd) = std::env::current_dir()
         && let Some(d) = cwd.ancestors().find(|d| is_suite(d))
     {

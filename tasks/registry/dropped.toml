@@ -1,0 +1,2473 @@
+[[task]]
+id = "a2-rest"
+code = "A2-rest"
+title = "What the auto layout and NK6 left"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["pacific", "navai", "terrain"]
+raised = "2026-11-22"
+merged_into = ["a3"]
+score = { d = 3, t = 3, h = 4.8 }
+est_h = 0.5
+reason = "Folded into A3 (auto-layout leftovers combined into A3)"
+body = "A sculpted terrain sampled from the stage, NavKit for Package-only (WW2) levels, the stock-MP AI layer for a staged level, a later Rush stage's vehicles, engine limits."
+scope = "what rounds A2 and NK6 left (`rust/BENCHMARKS.md` \"A2\", \"NK6\"; ~~NavKit's build in process with the project's spawns and objectives~~, ~~its navigation edits~~, ~~the stage sampled offline~~ (a Python step), ~~OPFOR's install of the staged `path_data`~~: NK6): the offline sampler in Rust, a sculpted terrain sampled from the stage, NavKit for Package-only levels (the WW2 levels), the stock-MP AI layer for the staged level (HasAI, PathfindingTypes, SectorOffsets, AI spawners, orders; `stockmp` takes a stock level's name today), the rest of the export's install (IN1: `bc2_install::mapedit` since OR6); a later Rush stage's vehicles (their stage events); A1's other leftovers: engine limits (instances, spawns, connections: RE first), the level's memory against the stock levels', Xbox 360 meshes in a stage, L1-HT-001"
+source = "TR0; ROADMAP Queued A2-rest"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; A2-rest stays dropped (its leftovers went to A3, now dropped too)" },
+]
+
+[[task]]
+id = "a3"
+code = "A3"
+title = "Auto layout from 'valid' to 'plays like DICE'"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["navai"]
+raised = "2026-11-22"
+score = { d = 5, t = 5, h = 90.0 }
+est_h = 15.0
+reason = "DICE-parity work stopped: NavKit / k-navbuild frozen for DICE's campaign and Onslaught AI; MP bots move to causeway (the user, 2026-12-03)"
+body = "Auto-layout generator from structurally valid to DICE-quality gameplay balance (travel-time balance, Rush flow, sightlines, cover, held-out score against DICE layouts). Absorbs A2-rest (sculpted terrain sampled from stage, NavKit for Package-only WW2 levels, stock-MP AI layer for staged levels, later Rush stage vehicles, engine limits)."
+scope = "after A2 and NK5, once real path data exists (the user, 2026-11-22): proposals from \"valid\" to \"plays like DICE\" - a real generator instead of a transformed donor layer (objectives anchored on the level's own structures: buildings, compounds, hilltops, bridges, choke points; combat areas shaped from the terrain: coastline, ridges); balance by travel time over the path data (foot and vehicle, each team's spawns to each objective), not straight-line distance; Rush flow (stages moving forward with growing areas, attackers' spawns close enough, defenders not on the next M-COM, an M-COM height-difference statistic); sightlines and cover (line of sight from bases and spawns to objectives, a cover score along approaches, a spawn-camping warning, from the scene's collision and HG1's ray grid); engine limits once reverse-engineered (V1's leftovers), WW2 kit and faction rules, Air Superiority and Onslaught; a held-out score against DICE's actual layouts (anchor distance, area overlap, travel-time balance) tracked over time"
+source = "TR0; ROADMAP Queued A3"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; A3 dropped" },
+]
+
+[[task]]
+id = "ais-rest2-re1"
+code = "AIS-rest2-RE1"
+title = "The AI input object in a running game"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["re", "bots"]
+raised = "2026-11-28"
+parent = "ais-rest2"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["BOT-CTL-2", "BOT-CTL-3", "BOT-CTL-4", "BOT-CTL-7"]
+score = { d = 3, t = 2, h = 1.8 }
+est_h = 0.2
+reason = "Folded into INGAME (bot AI playtest steps 1-7 already tracked in INGAME)"
+body = "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
+
+[[task]]
+id = "ais-rest2-re2"
+code = "AIS-rest2-RE2"
+title = "Bots in captures and tickets: the play-test confirmation"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["re", "bots"]
+raised = "2026-11-28"
+parent = "ais-rest2"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["BOT-GS-5", "BOT-GS-6", "BOT-GS-7", "BOT-GS-8"]
+score = { d = 3, t = 2, h = 1.8 }
+est_h = 0.2
+reason = "Folded into INGAME (bot AI playtest steps 8-9 already tracked in INGAME)"
+body = "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
+
+[[task]]
+id = "ais-rest2-re6"
+code = "AIS-rest2-RE6"
+title = "Who sets the seat-entry request"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["re", "bots"]
+raised = "2026-11-28"
+parent = "ais-rest2"
+merged_into = ["ais-rest2"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["BOT-CTL-8"]
+score = { d = 4, t = 3, h = 6.4 }
+est_h = 0.6
+reason = "Obsolete for MP: it finds how DICE's AI code sets the proxy's seat-entry request (BOT-CTL-8); Nemesis virtual players enter seats through player input (the user, 2026-12-03)"
+body = "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "AIS-rest2-RE6 dropped: seat entry for MP bots is Nemesis player input, not DICE's AI proxy. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "av-p1"
+code = "AV-P1"
+title = "Asset viewer P1: Geometry & LODs"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+started = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 28.0 }
+est_h = 2.8
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: parts, LOD chain, vertex declaration + stride, topology (strip / list), bounds, index buffer; compare: part table, stride, indices, decoded streams vs the Xbox source / DICE twin / the stock asset a mod replaces. Reader: bc2-formats meshdata + meshset (needs a big-endian Xbox mesh-set reader: meshset_parse returns None on Xbox sets). Checks made visible: MESH-1, MESH-2, MESH-3, MESH-4, MESH-5, MESH-6. Gap today: Xbox big-endian mesh-set reader (meshset_parse returns None); MESH-5 stream compare not wired. 20 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the core: parts, counts, layouts per part, strides (part / layout / span / DICE rule SHDB-LAY-3), lists, bounds from the vertices, the LOD chain from the mesh set; checks P1-HDR / KIND / IDX / VTX / TOPO / LAYOUT / STRIDE-PART / STRIDE-DICE / FORMATS / SET / BOUNDS and compare P1-CMP-PARTS / INDEX / STRIDE / BYTES / STREAMS / SET. Left: the Xbox big-endian mesh-set reader, MESH-6 pairing, polish."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p10"
+code = "AV-P10"
+title = "Asset viewer P10: Sky / weather fields"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 12.0 }
+est_h = 1.2
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: side-by-side DBX field table, colour swatches, sky dome render. Reader: dbx. Checks made visible: SKY-1. Gap today: field table missing (XML diff exists). 8 h core + 4 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p11"
+code = "AV-P11"
+title = "Asset viewer P11: Vegetation"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 19.0 }
+est_h = 1.9
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: tree mesh sets, billboard atlases, undergrowth layers, instance counts per level. Reader: meshset, terrain undergrowth, level DBX placements. Checks made visible: VEG-1. Gap today: instance counts per level missing. 14 h core + 5 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p12"
+code = "AV-P12"
+title = "Asset viewer P12: Terrain heights / masks / decals"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 24.0 }
+est_h = 2.4
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: heightfield view + diff, mask tile atlas, material map, spline / quad decals. Reader: bc2-formats terrain. Checks made visible: TER-1, TER-2, DEC-1. Gap today: heightfield diff / mask atlas view missing. 18 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p13"
+code = "AV-P13"
+title = "Asset viewer P13: Compare-to-ground-truth mode (all panels) + DBX field diff"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+started = "2026-11-28"
+parent = "asset-viewer"
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 24.0 }
+est_h = 2.4
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: pairing (Xbox source by name, DICE twin, the stock asset a mod replaces, an imported file), field diff, pass / fail per check, JSON report; headless batch (bfbc2 assetaudit) for audit sweeps. Reader: all readers above. Checks made visible: DBX-1, DBX-2. Gap today: one pairing + report mode for all panels; headless batch for sweeps. 16 h core + 8 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the skeleton: P13-PAIR, P13-SUMMARY (the kind panel's compare checks gathered), the side-by-side facts, the second source by name, file or the stock asset of a file's name. Left: the DBX field diff (DBX-1 / DBX-2), pairing across the ground-truth folders, the batch over many pairs."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p14"
+code = "AV-P14"
+title = "Asset viewer P14: Effects"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 11.0 }
+est_h = 1.1
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: emitter fields, emitter atlas frames. Reader: dbx + emitteratlas. Checks made visible: FX-1. Gap today: emitter atlas view missing (prove exists). 8 h core + 3 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p15"
+code = "AV-P15"
+title = "Asset viewer P15: Water"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 8.0 }
+est_h = 0.8
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: water mesh, VisualWater fields. Reader: water readers. Checks made visible: WAT-1. Gap today: water view missing. 6 h core + 2 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p16"
+code = "AV-P16"
+title = "Asset viewer P16: UI 3D scenes"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 11.0 }
+est_h = 1.1
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: scene graph (Gunrack, BFBC1 3D minimap): meshes, entries, glue. Reader: scene_load + meshset. Checks made visible: UI3D-1. Gap today: scene graph view missing. 8 h core + 3 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p2"
+code = "AV-P2"
+title = "Asset viewer P2: Textures by channel"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+started = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 20.0 }
+est_h = 2.0
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: format, flags, mips, R / G / B / A, normal maps as the game reads them (BC3 x=alpha, y=green, z rebuilt), mip coherence, decoded diff vs source / twin / imported file. Reader: bc2-convert texcheck + texture (Xenos untile). Checks made visible: TEX-1, TEX-2, TEX-3, TEX-4, TEX-5, TEX-6, TEX-7. Gap today: pairing for BFBC1 / Onslaught sources (texqa pairs BF1943 only); per-channel normal view as the game reads it. 14 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV1. AV-CORE built the core: format with DICE usage (19 / 20 BC3), header / sizes, mips with box-filter coherence, channels R / G / B / A and the normal as the game reads it, off-unit-disk BC3 vs BC5; checks P2-HDR / FMT / NRM / MIP and compare P2-CMP-HDR / BYTES (TEX-4 reproducibility against an Xbox source through the converter) / PIXELS with the difference picture. Left: BFBC1 / Onslaught pairing by name, cube-map faces, polish."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p3"
+code = "AV-P3"
+title = "Asset viewer P3: Material overlays"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 22.0 }
+est_h = 2.2
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: per part / per face: part material (damage), hit material (penetration, impact fx), shader entry per API. Reader: physmat / havokport material tables, shaderdb. Checks made visible: MAT-1, SHD-1. Gap today: no material overlay anywhere. 16 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p4"
+code = "AV-P4"
+title = "Asset viewer P4: Skeleton & skin weights"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 24.0 }
+est_h = 2.4
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: bones, bind pose, weight heat map, weight sums, palette per part, bone-name remap vs the target skeleton. Reader: granny + skin_decode. Checks made visible: SKIN-1, SKIN-2. Gap today: weights / bind pose / name-remap view missing. 18 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p5"
+code = "AV-P5"
+title = "Asset viewer P5: Collision"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 24.0 }
+est_h = 2.4
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: Havok shapes, MOPP ray probe, per-face materials; compare vs the console packfile. Reader: havok / mopp readers. Checks made visible: COL-1. Gap today: collision view missing (verify exists headless). 18 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p6"
+code = "AV-P6"
+title = "Asset viewer P6: Destruction states"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 19.0 }
+est_h = 1.9
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: health states, composite parts, destroyed meshes, MatMask. Reader: DBX + CompositeMeshSet. Checks made visible: DES-1. Gap today: destruction state viewer missing. 14 h core + 5 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV2."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p7"
+code = "AV-P7"
+title = "Asset viewer P7: Shader render Dx9 / 10 / 11"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 17.0 }
+est_h = 1.7
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: renderqa views per API, apicompare SSIM / IoU, coverage per part, vs-reference view. Reader: bc2-render (RQ-DX9 Dx9 device). Checks made visible: SHD-1, SHD-2, SHD-3. Gap today: exists as renderqa (CLI); reference path for non-twin assets missing. 12 h core + 5 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p8"
+code = "AV-P8"
+title = "Asset viewer P8: Animation player"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 26.0 }
+est_h = 2.6
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: clips, frame counts, tracks, playback on the skeleton, curve compare; anim trees. Reader: granny_sample, aimanim, AnimTreeInfo reader (new). Checks made visible: ANI-1, ANI-2. Gap today: anim tree comparer missing; clip player missing. 20 h core + 6 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "av-p9"
+code = "AV-P9"
+title = "Asset viewer P9: Sound player"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+tags = ["audit", "asset-viewer"]
+raised = "2026-11-28"
+parent = "asset-viewer"
+depends = ["av-p13"]
+merged_into = ["asset-viewer"]
+score = { d = 3, t = 3, h = 14.0 }
+est_h = 1.4
+reason = "Folded into ASSET-VIEWER (consolidated 16 per-panel tickets into one milestone-sliced Asset Viewer task)"
+body = "Shows: decode + play, waveform, SNR / length compare vs source, sound graph refs. Reader: bc2-xma, xas decode, wave_read. Checks made visible: SND-1, SND-2. Gap today: player missing (decode exists). 10 h core + 4 h user-facing polish (plain labels, help text per field, clear errors for unreadable / mismatched user files, compare against the stock asset the mod replaces). AUD-CV1 group AV3."
+source = "AUD-CV1 (_rounds/aud-cv1/audit.json), registered by AUD-FIX1 (2026-11-28)"
+
+[[task]]
+id = "b43ts-conv"
+code = "B43TS-CONV"
+title = "bf1943-converter end-user toolkit"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["formats"]
+raised = "2026-10-22"
+score = { d = 3, t = 3, h = 4.8 }
+reason = "Retired with bf1943-tool-suite (superseded by xenolith)"
+body = "Verify the user's copy and convert it to the native PC build; never created, and its target client is retired (probably obsolete)"
+source = "bf1943-tool-suite README.md layout table"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold" },
+]
+
+[[task]]
+id = "b43ts-docs"
+code = "B43TS-DOCS"
+title = "bf1943-tool-suite: anything unique moved to the suite / xenolith, then a reference page of its peculiarities"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["docs"]
+raised = "2026-11-27"
+score = { d = 1, t = 1, h = 0.5 }
+reason = "Retired with bf1943-tool-suite (superseded by xenolith)"
+body = "Kept on hold. First move anything unique in bf1943-tool-suite to the suite or xenolith; afterwards write one document describing its peculiarities, as a reference for later. (Was: the README still describes the retired client.)"
+source = "bf1943-tool-suite README.md"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold", note = "move anything unique to the suite / xenolith first. afterward, make a document describing the peculiarities, as a reference for later." },
+]
+
+[[task]]
+id = "b43ts-harness"
+code = "B43TS-HARNESS"
+title = "Map and bot tests in the test harness"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["navai", "tooling"]
+raised = "2026-10-23"
+score = { d = 3, t = 3, h = 4.8 }
+reason = "Retired with bf1943-tool-suite (superseded by xenolith)"
+body = "Xenia run tools are ready; map and bot tests are planned and not written"
+source = "bf1943-tool-suite README.md layout table"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold" },
+]
+
+[[task]]
+id = "b43ts-nkle"
+code = "B43TS-NKLE"
+title = "Little-endian NavKit for converted BF1943 PC data"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai", "editor"]
+raised = "2026-10-31"
+score = { d = 3, t = 3, h = 4.8 }
+reason = "Retired with bf1943-tool-suite (superseded by xenolith)"
+body = "Only partly adapted (its prepare needs OPFOR's FbrbTool); meant for the retired PC port's converted levels"
+source = "bf1943-tool-suite README.md layout table"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold" },
+]
+
+[[task]]
+id = "b43ts-placeholders"
+code = "B43TS-PLACEHOLDERS"
+title = "Placeholder tool folders"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["navai"]
+raised = "2026-10-22"
+score = { d = 1, t = 1, h = 0.5 }
+reason = "Retired with bf1943-tool-suite (superseded by xenolith)"
+body = "ai-behavior-simulator, bot-ai-debugger, tactical-map-authoring-tool are empty OPFOR placeholders; the retired-tools policy says no placeholder folders"
+source = "bf1943-tool-suite README.md layout table"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold" },
+]
+
+[[task]]
+id = "bf43-p0"
+code = "BF43-P0"
+title = "Phase 0: seam map"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "shaders"]
+raised = "2026-10-22"
+reason = "Classify every function as game, Xbox platform or boundary; choose the render seam; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-p1"
+code = "BF43-P1"
+title = "Phase 1: recompilation baseline"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "re", "tooling"]
+raised = "2026-10-22"
+reason = "Recompile with Xbox back ends stubbed; headless native start matching a Xenia trace; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-p2"
+code = "BF43-P2"
+title = "Phase 2: platform services"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "menus"]
+raised = "2026-10-22"
+reason = "File system, threads, timing, memory, offline XAM/Live, input; native main menu and Wake tutorial; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-p3"
+code = "BF43-P3"
+title = "Phase 3: D3D12/Vulkan renderer"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "shaders", "formats"]
+raised = "2026-10-22"
+reason = "New renderer back end with offline shader and texture conversion; frame comparisons against Xenia captures; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-p4"
+code = "BF43-P4"
+title = "Phase 4: WASAPI audio"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "formats"]
+raised = "2026-10-22"
+reason = "Audio back end and XMA conversion matched against Xenia logs; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-p5"
+code = "BF43-P5"
+title = "Phase 5 gate: offline Wake match with bots"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai"]
+raised = "2026-10-22"
+reason = "Native offline match on Wake Island with bots (combat, vehicle use and in-game values never started); superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-p6"
+code = "BF43-P6"
+title = "Phase 6: converter and packaging"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "release", "formats"]
+raised = "2026-10-22"
+reason = "End-to-end converter, PC install layout, clean-machine no-network test; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "project-opfor-bf1943 docs docs/PLAN.md"
+
+[[task]]
+id = "bf43-setup-05"
+code = "BF43-SETUP-05"
+title = "Setup's BF1943 Vanilla / BF1943+ choice selects the recipe set and kit set; repair re-assembles"
+lane = "dropped"
+repos = ["bfo"]
+category = "pacific"
+tags = ["bf1943-vanilla", "bf1943-plus", "release"]
+raised = "2026-12-05"
+merged_into = ["bf43-era-02"]
+score = { d = 3, t = 4, h = 4.0 }
+est_h = 4.0
+reason = "Superseded by BF43-ERA-02 (user, 2026-12-07): BF1943+ becomes its own era instead of an install-time variant choice"
+body = "BF43-SETUP-01 + BF43-SETUP-03: the recipe assembler and the kit-set choice exist; Setup must tie them to the install-time variant choice. User ruling (2026-12-06): BF1943+ is a medium-term objective, after bfo v1; v1 ships BF1943 Vanilla. Existing BF1943+ code stays and keeps working, but no longer gates v1."
+scope = "Setup: Vanilla -> Vanilla recipes + Vanilla kits; BF1943+ -> + recipes + Pacific (or + ) kits; repair runs bf1943-assemble --force; the ledger records the variant. Proof: unit tests; both variants installed into scratch roots. Est 4 h."
+source = "round BF43-SETUP-01 (2026-12-05), _rounds/bf43-setup-01/results.json; bfo branch bf43-setup-01 7c7cd6f"
+
+[[task]]
+id = "bfbc-g"
+code = "BFBC-G"
+title = "BF1943 port gaps G1-G22"
+lane = "dropped"
+repos = ["all", "bfo"]
+category = "pacific"
+tags = ["bfbc1", "navai", "shaders"]
+raised = "2026-11-24"
+merged_into = ["airraid", "dx9-port", "ingame", "pac-awards", "veh-ai", "ww2-deferred", "ww2-nav"]
+score = { d = 5, t = 5, h = 90.0 }
+reason = "split into the cards that own each open gap: G1 WW2-NAV; G2 VEH-AI; G3 AIRRAID; G15 PAC-AWARDS; G22 DX9-PORT; G23 WW2-DEFERRED; G12, G19, G20, G21 (built, not yet seen in game) INGAME. The other gaps of G1-G22 are done (PACIFIC_GAP_ANALYSIS, \"Done since 2026-11-09\"); G18, the tutorial, is excluded"
+body = "Pacific War gaps (navmeshes and bots, Dx9 shader port, others) from the BF1943 gap spec; tracked in bfo"
+source = "bfo docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md section 5"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "split into those cards and drop the umbrella" },
+]
+
+[[task]]
+id = "bfbc-k"
+code = "BFBC-K"
+title = "Reconcile BFBC1 spec contradictions"
+lane = "dropped"
+repos = ["all", "bfo"]
+category = "bfbc1"
+tags = ["docs", "formats"]
+raised = "2026-11-27"
+merged_into = ["kb2-kb4"]
+score = { d = 2, t = 2, h = 1.5 }
+reason = "the BFBC1 spec contradictions belong to the knowledge base rounds; K7 (which map is Oasis) was settled by KB1-bfo: Oasis exists in both BFBC1 and BFBC2, as separate versions"
+body = "Guard counts, HPD v1 handling, 256x256 tiles, height-field header, which map is Oasis, Havok version, target client disagree between specs; tracked in bfo docs/issues/contradictions.md"
+source = "bfo docs/issues/contradictions.md"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into KB1-KB4" },
+]
+
+[[task]]
+id = "bfbc-m4"
+code = "BFBC-M4"
+title = "Rehosted engine milestone 4: entity factory extension"
+lane = "dropped"
+repos = ["all", "bfo"]
+category = "bfbc1"
+tags = ["pacific"]
+raised = "2026-11-26"
+merged_into = ["ep1-ep4", "airraid"]
+score = { d = 5, t = 4, h = 30.0 }
+reason = "the entity factory extension: the carrier classes to EP1-EP4, the air-raid classes to AIRRAID"
+body = "Register custom entity adapters via Frostbite's reflection for BFBC1-only and BF1943-only classes (carrier, air raid); tracked in bfo"
+source = "bfo docs/research/bfbc/OPFOR_REHOSTED_ENGINE_ARCHITECTURE.md"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into EP1-EP4 / AIRRAID (carrier, air raid classes)" },
+]
+
+[[task]]
+id = "bots-breach"
+code = "BOTS-BREACH"
+title = "Breach links through destruction"
+lane = "dropped"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-10-23"
+parent = "stockmp-next"
+depends = ["ais-rest2"]
+merged_into = ["stockmp-next"]
+score = { d = 4, t = 3, h = 6.4 }
+est_h = 0.6
+reason = "Folded into STOCKMP-NEXT (stock-MP bot polish pass)"
+body = "Precomputed links enabled when a wall part is destroyed; bfo tracks it now. 2026-12-02 (suite 59f6e391): k-navbuild now wires navfeat doors/breaches and filters dead links by default; remaining work is runtime breach link toggling in bfo."
+source = "DEVELOPMENT_NOTES section 7; STOCK_MP_AI_PLAN 11"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "fold into a bfo bot family with STOCKMP-NEXT" },
+]
+
+[[task]]
+id = "bots-command"
+code = "BOTS-COMMAND"
+title = "Squad / tactical / strategic command layer"
+lane = "dropped"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-10-15"
+parent = "stockmp-next"
+depends = ["ais-rest2"]
+merged_into = ["stockmp-next"]
+score = { d = 4, t = 4, h = 16.0 }
+est_h = 1.6
+reason = "Folded into STOCKMP-NEXT (stock-MP bot polish pass)"
+body = "Issue native AI orders at runtime; first experiment: inject one order"
+source = "DEVELOPMENT_NOTES resume note 2026-10-15"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "fold into a bfo bot family with STOCKMP-NEXT" },
+]
+
+[[task]]
+id = "bots-kits"
+code = "BOTS-KITS"
+title = "Randomised MP kits for bots"
+lane = "dropped"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-10-21"
+parent = "stockmp-next"
+depends = ["ais-rest2"]
+merged_into = ["stockmp-next"]
+score = { d = 2, t = 2, h = 1.5 }
+est_h = 0.2
+reason = "Folded into STOCKMP-NEXT (stock-MP bot polish pass)"
+body = "All four classes with varied loadouts; bfo tracks it now"
+source = "OPFOR git 3f6ecbc; STOCK_MP_AI_PLAN 11"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "fold into a bfo bot family with STOCKMP-NEXT" },
+]
+
+[[task]]
+id = "bots-scoreboard"
+code = "BOTS-SCOREBOARD"
+title = "Every bot named and on the scoreboard"
+lane = "dropped"
+repos = ["bfo"]
+category = "navai"
+tags = ["menus"]
+raised = "2026-10-20"
+parent = "stockmp-next"
+depends = ["ais-rest2"]
+merged_into = ["stockmp-next"]
+score = { d = 3, t = 2, h = 1.8 }
+est_h = 0.2
+reason = "Folded into STOCKMP-NEXT (stock-MP bot polish pass)"
+body = "Both teams listed like players; bfo tracks it now"
+source = "OPFOR git 716faf6; DEVELOPMENT_NOTES section 7"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "fold into a bfo bot family with STOCKMP-NEXT" },
+]
+
+[[task]]
+id = "cl-bf1943"
+code = "CL-BF1943"
+title = "Move BF1943's extracted data to _data/extracted/bf1943; delete the operation-rising-sun folder"
+lane = "dropped"
+repos = ["all"]
+category = "repos"
+tags = ["pacific", "tooling"]
+raised = "2026-11-27"
+merged_into = ["da0-apply"]
+score = { d = 1, t = 1, h = 0.5 }
+reason = "the move is one of DA0-apply's steps"
+body = "DP1's post-merge step (create _data/extracted first; the first read rebuilds the source index). The folder must stay until then: deleting it broke the WW2 rebuild once."
+source = "TR0; session; BENCHMARKS DP1 Left; memory bf1943-repos-retired"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge CL-BF1943 into DA0-apply" },
+]
+
+[[task]]
+id = "crash-inv"
+code = "CRASH-INV"
+title = "The OPFOREngine.exe crash investigation"
+lane = "dropped"
+repos = ["bfo"]
+category = "host"
+raised = "2026-11-27"
+depends = ["vr-fix4"]
+score = { d = 4, t = 3, h = 6.4 }
+est_h = 1.1
+reason = "Did not reproduce across VR4-ERA-SCR and 15/15 BFBC1 + 4/4 BF1943 live-boot verification runs (73af5ab)"
+body = "Until the user asks. Re-checked after VR-fix4; closed (dropped) if the crash does not reproduce"
+source = "TR0; KB TASKS On hold; KB decisions"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "re-check after VR-fix4 and close if not reproduced" },
+]
+
+[[task]]
+id = "ctrl-focusring"
+code = "CTRL-FOCUSRING"
+title = "Pad focus ring over live menu items"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "input"
+tags = ["menus"]
+raised = "2026-10-25"
+reason = "Menus differ too much; replaced by the virtual mouse"
+source = "bfo docs/architecture/opfor-readme.md Status"
+
+[[task]]
+id = "cui-art"
+code = "CUI-ART"
+title = "OPFOR Hub setting 'Controller button art' read by the host"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["input"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cui-ps"]
+merged_into = ["cui3"]
+est_h = 2.0
+reason = "Folded into CUI3 (consolidated remaining console controller-UI polish pass)"
+body = "Hub setting 'Controller button art' = Automatic (default) | Xbox | PlayStation | Keyboard/mouse, read by the host."
+source = "_rounds/cui0/inventory.json; memory decisions 2026-11-28"
+
+[[task]]
+id = "cui-controls"
+code = "CUI-CONTROLS"
+title = "Controls page per device (Xbox scheme page / PC rebind page)"
+lane = "dropped"
+repos = ["bfo"]
+category = "input"
+tags = ["menus"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["xbm2", "inp0-inp6"]
+merged_into = ["cui3"]
+est_h = 10.0
+reason = "Folded into CUI3 (consolidated remaining console controller-UI polish pass)"
+body = "The settings controls page follows the device in use: the Xbox scheme page for a pad, the PC rebind page for keyboard and mouse; both stay reachable."
+source = "_rounds/cui0/inventory.json; memory decisions 2026-11-28"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28", choice = "The controls page switches by device; both pages reachable", note = "after XBM2 + INP2" },
+]
+
+[[task]]
+id = "cui-era"
+code = "CUI-ERA"
+title = "Per-era extras of the controller look"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["input"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cui1"]
+merged_into = ["cui3"]
+est_h = 4.0
+reason = "Folded into CUI3 (consolidated remaining console controller-UI polish pass)"
+body = "The per-era extras from the CUI0 inventory (BFBC1 / BF1943 specifics)."
+source = "_rounds/cui0/inventory.json; memory decisions 2026-11-28"
+
+[[task]]
+id = "cui-hud"
+code = "CUI-HUD"
+title = "HUD layers of the console controller look"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["input"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cui1"]
+merged_into = ["cui3"]
+est_h = 5.0
+reason = "Folded into CUI3 (consolidated remaining console controller-UI polish pass)"
+body = "The console HUD layers from the CUI0 inventory (controller-look HUD pieces) ported."
+source = "_rounds/cui0/inventory.json; memory decisions 2026-11-28"
+
+[[task]]
+id = "cv7c"
+code = "CV7c"
+title = "Community-mod cull-slot remap (C6), only if the mod levels are re-imported"
+lane = "dropped"
+repos = ["suite"]
+category = "onslaught"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+depends = ["cv6"]
+score = { d = 4, t = 3, h = 4.0 }
+est_h = 0.4
+reason = "Obsolete: community-mod cull-slot remap retired alongside Napisal pipeline (ONS-FAITHFUL / zero-state STFS Onslaught)"
+body = "Community-mod cull-slot remap (C6), only if the mod levels are re-imported. CT1 impact: broken; when: later (ONS-FAITHFUL may retire it); 1 tracker items; groups: napisal-cull-remap."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "d4"
+code = "D4"
+title = "FIX5's D4: the white-window live run with window_thread=dedicated, a procdump and the debug probes"
+lane = "dropped"
+repos = ["bfo"]
+category = "host"
+tags = ["live"]
+raised = "2026-11-28"
+parent = "fix5"
+depends = ["fix6"]
+score = { d = 3, t = 1, h = 1.0 }
+est_h = 0.3
+reason = "Obsolete: white-window hang resolved by window-thread / DXGI deadlock fixes (f121e1c, 1a87039, 6d1784d) and superseded by VR4-ERA-SCR"
+body = "FIX5 left it open (the white window's cause): a live run with window_thread=dedicated and a procdump -ma of the window, the [debug] probes on. Combine with VR3's session."
+source = "TK1 (2026-11-28) from _rounds/fix5/results.json left"
+
+[[task]]
+id = "grk0-grk4"
+code = "GRK0-GRK4"
+title = "The Gunrack on the engine's UI 3D scene path"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["shaders", "formats"]
+raised = "2026-11-27"
+merged_into = ["grk1", "grk2", "grk3", "grk4"]
+reason = "Split into GRK1-GRK4 (GRK0 folded into HK4 as its first step)"
+body = "Renamed from GR0-GR4 (2026-11-27): GRK0 static, GRK1 meshes / textures, GRK2 per-scene shaders, GRK3 host glue and weapon row, GRK4 polish; fixes B24. KB TASKS still lists 'GR0-GR4, name to confirm'."
+source = "TR0; XB3D0 report A; KB plans/bfo-phase.md"
+
+[[task]]
+id = "in1-rest"
+code = "IN1-rest"
+title = "Suite modder diagnostics and export-stage cleanup"
+lane = "dropped"
+repos = ["suite"]
+category = "release"
+tags = ["editor", "formats"]
+raised = "2026-11-20"
+merged_into = ["mm-pkg1"]
+aliases = ["IN1"]
+score = { d = 2, t = 3, h = 4.0 }
+est_h = 0.4
+reason = "Folded into MM-PKG1 (suite modder diagnostics and export-stage cleanup)"
+body = "Rescoped (2026-12-02): player installer moved to battlefield-opfor Setup.exe / MV0-12. Remaining suite-only items: prune old export stages, one-button anonymised bug-report bundle, and Help > Diagnostics."
+scope = "before the public release (the user, 2026-11-20; audit AU1 R42-R49). Done in OR15: the level installer with no Python and no OPFOR (`bfbc2 install mapedit`, its `--game` from the game-folder setting), the game-folder setting (`bfbc2 settings`), anonymised project sharing (`bfbc2 project share`), `bfbc2.exe doctor`. Left: a small \"install this project\" tool for players, old export stages pruned; the users' diagnostics (the user, 2026-11-21): a one-button anonymised bug-report bundle (doctor, crash reading, logs), Help > Diagnostics in the editor"
+source = "TR0; ROADMAP Queued IN1"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep for modders only (suite installs editor exports)" },
+]
+
+[[task]]
+id = "live-ct1"
+code = "LIVE-CT1"
+title = "One approved live run: the CT1 live checklist (horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus)"
+lane = "dropped"
+repos = ["bfo"]
+category = "host"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "ctr1"
+merged_into = ["lv4"]
+score = { d = 2, t = 3, h = 3.0 }
+est_h = 0.5
+reason = "Folded into LV4 (CT1 12-item live checklist combined into LV4 session)"
+body = "One approved live run: the CT1 live checklist (horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus). CT1 impact: unverified; when: needs the user; 12 tracker items; groups: pacific-human-checks, bc1-live-pass."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "live-runs"
+code = "LIVE-RUNS"
+title = "The research rounds' live runs"
+lane = "dropped"
+repos = ["bfo"]
+category = "host"
+tags = ["onslaught", "menus", "re"]
+raised = "2026-11-27"
+merged_into = ["lv4"]
+score = { d = 2, t = 3, h = 4.0 }
+est_h = 0.7
+reason = "Folded into LV4 (remaining Wireshark DNS/Winsock and Gunrack live checks)"
+body = "Rescoped (2026-12-02): BFBC1/BF1943 boot, Documents redirect, and retired-guard checks superseded by VR4-ERA-SCR and 73af5ab. Remaining unverified checks not covered by LV4 / LIVE-CT1: Wireshark DNS/Winsock offline traffic audit and Gunrack live scene verification."
+source = "TR0; XBM0, MC0, XB3D0, HK0, EP0, MV0 reports"
+
+[[task]]
+id = "ls0-ls7"
+code = "LS0-LS7"
+title = "The native list screens, fed by the host"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific", "persistence"]
+raised = "2026-11-27"
+merged_into = ["ls2", "ls3", "ls4", "ls5", "ls6", "ls7"]
+kb = ["docs/research/rounds/xb3d0-summary.md"]
+reason = "Split into LS2-LS7 (LS0 answered by XBM-T0, LS1 is XBM4)"
+body = "LS0 static, LS1 service core, LS2 BFBC1 server list, LS3 BFBC1 saves (B26), LS4 leaderboards and friends, LS5 careers and BF1943's grid, LS6 BFBC1 award import, LS7 BFBC1 dog tags; on XBM2 / XBM4."
+source = "TR0; XB3D0 report C; KB plans/bfo-phase.md"
+
+[[task]]
+id = "ls4"
+code = "LS4"
+title = "Leaderboards and friends (then unhidden)"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific"]
+raised = "2026-11-28"
+parent = "ls0-ls7"
+depends = ["lv3", "xbm4"]
+reason = "User ruling (2026-12-02): leaderboards and friend requests/lists will be removed across all eras."
+body = "Dropped per user ruling (2026-12-02): leaderboards and friend requests/lists will be removed across all eras."
+source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
+
+[[task]]
+id = "lv0-lv4"
+code = "LV0-LV4"
+title = "Removing Live and the EA sign-in gates"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["persistence"]
+raised = "2026-11-27"
+merged_into = ["lv1", "lv2", "lv3", "lv4"]
+kb = ["docs/research/rounds/xb3d0-summary.md"]
+reason = "Split into LV1-LV4 (LV0 answered by XBM-T0 and folded into LV1)"
+body = "LV0 static, LV1 host answers and command remaps (B28), LV2 operand patch table, LV3 appended filters, LV4 live runs. Decided 2026-11-27: keep the achievements blade (trophies) and quick match; hide leaderboards and dog tags until LS4 / LS7. Ownership checks never touched."
+source = "TR0; XB3D0 report D; memory console-menu-offline-ruling"
+
+[[task]]
+id = "menu-dropdown"
+code = "MENU-DROPDOWN"
+title = "Close menu gaps left by removed items"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "menus"
+raised = "2026-10-15"
+merged_into = ["mv0-9"]
+score = { d = 2, t = 2, h = 1.5 }
+body = "Resize the dropdown background and re-space items (size-preserving APT edits)"
+source = "OPFOR git 35afd26; DEVELOPMENT_NOTES section 7"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into MV0-9" },
+]
+
+[[task]]
+id = "mg0"
+code = "MG0"
+title = "The multi-game plan around the GameProfile design (MOH 2010, BFBC1, BF3, MOH WF, BF4), and the suite's rename decided"
+lane = "dropped"
+repos = ["suite", "bf1943", "all"]
+category = "repos"
+tags = ["bfbc1", "persistence", "editor"]
+raised = "2026-11-22"
+score = { d = 5, t = 5, h = 90.0 }
+est_h = 15.0
+reason = "Cancelled by the user (2026-12-02)"
+body = "After the BFBC2 editor is complete; keep a game layer meanwhile. bf1943-tool-suite and xenolith's ECOSYSTEM_ROADMAP plan to fold the tool suites into one frostbite-tool-suite with per-game profiles. MOH 2010 (moh-tool-suite / project-opfor-moh folders exist). MOH Warfighter (Frostbite 2) comes late; its project folder is empty. Cancelled by the user on 2026-12-02."
+scope = "after the BFBC2 editor is complete (the user, 2026-11-22): the multi-game plan - the suite and editor extended to Medal of Honor (2010, multiplayer: Frostbite 1.5), Battlefield: Bad Company (Frostbite 1.0, Xbox 360 / PS3), Battlefield 3 and Medal of Honor: Warfighter (Frostbite 2: superbundles and catalogs, EBX / RES / chunks) and Battlefield 4 (Frostbite 3). A planning round: per game, what the user's copy holds and its formats surveyed read-only, the game layer designed (per-game format readers / writers, export and install, the renderer's shaders, AI and navigation, a spec namespace per game), offline / local play's reverse engineering scoped, and the work estimated; suggested order MOH 2010 MP, BFBC1, BF3, MOH Warfighter, BF4. No game data shipped"
+source = "TR0; ROADMAP Queued MG0; memory multi-game-goal; bfo docs/architecture/retired-and-planned.md; project-opfor-moh README.md, BOT_PLAN.md; moh-tool-suite README.md; project-opfor-moh-warfighter folder (empty, mtime)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite MG0 around the GameProfile design and decide the rename" },
+    { date = "2026-12-02", by = "the user", source = "session (2026-12-02)", choice = "cancel MG0" },
+]
+
+[[task]]
+id = "mm1-rest"
+code = "MM1-rest"
+title = "Editor mod-manager leftovers (Help > Diagnostics, per-level export slots, layer rebasing)"
+lane = "dropped"
+repos = ["suite"]
+category = "release"
+tags = ["onslaught", "pacific", "editor"]
+raised = "2026-11-22"
+merged_into = ["mm-pkg1"]
+score = { d = 2, t = 2, h = 1.5 }
+est_h = 0.2
+reason = "Folded into MM-PKG1 (editor-side diagnostics, per-level export slots, layer rebasing)"
+body = "Rescoped (2026-12-02): hub mod tracker, toggles, repair/uninstall, and WW2/Onslaught installs completed in SETUP-R1 and Setup.exe. Remaining suite editor items: Help > Diagnostics, per-level export enable/disable slots, and rebasing a kept layer (coordinated with MM-PKG1)."
+scope = "the rest of round MM1 (`rust/BENCHMARKS.md` \"MM1\", \"Left\"): the editor's Help > Diagnostics entry beside IN1's doctor; one map editor export disabled while the others stay (the shared patch is one owner, `mapedit`: rebuilt by `bc2_install::mapedit` from each level's kept copy since OR6, or per-level slots with IN1); a kept layer re-based onto a changed file other than a settings file (IN1's registration slots); the WW2 install's and the Onslaught port's install run from the hub"
+source = "TR0; ROADMAP Queued MM1-rest"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "rewrite against bfo's modules / Setup.exe" },
+]
+
+[[task]]
+id = "mmap0-mmap2"
+code = "MMAP0-MMAP2"
+title = "BFBC1's 3D minimap through the HUD minimap's mode 1"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "editor"]
+raised = "2026-11-27"
+merged_into = ["mmap0", "mmap1", "mmap2"]
+reason = "Split into MMAP0, MMAP1, MMAP2"
+body = "Renamed from MM0-MM2: MMAP0 static, MMAP1 one level (the cheaper first proof of the scene path), MMAP2 the other 14 levels; answers Q5."
+source = "TR0; XB3D0 report B; KB plans/bfo-phase.md"
+
+[[task]]
+id = "nap1"
+code = "NAP1"
+title = "Provenance index + manifest generator (Rust)"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap0", "xm6"]
+score = { d = 4, t = 4, h = 8.0 }
+est_h = 0.8
+reason = "Obsolete: Napisal community-mod rebuild pipeline superseded by XM6 + zero-state STFS Onslaught assembly (c95eb25, bfbfecf, ONS-FAITHFUL)"
+body = "stream-index the DICE sources and <napisal>; classify a/b/c; write the per-level manifest (names, sha1s, renames, aliases, markers, graft/drop GUID lists, his layer extracted as JSON); port of this round's Python. Proof: reproduces this round's counts. Decisions for the user: D1 his authored layer (13105 new + 58573 changed level instances, the tuning values, 5 textures): ship as a credited JSON data layer in battlefield-opfor (recommended; his release allows community use with credit), read it from his install at build time, or drop it and re-author | D2 faithful or fixed by default: keep his bugs (wrong path data on MP_SP_001GR / 003GR, DefaultSoldier template, no sector offsets, stale cull slots) or run the fix stage by default (recommended: build faithful, prove, fixes on by default) | D3 the Linux server data is a required input (his game layers are the Linux partitions): confirm it counts as the user's own data | D4 scope and order: the 3 Onslaught levels first (recommended), then the 20 others and the two 3.7 GB commons | D5 location: xenolith after XM6 (recommended) or the suite now"
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap2"
+code = "NAP2"
+title = "Bundle assembler"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap1"]
+score = { d = 4, t = 5, h = 12.0 }
+est_h = 1.2
+reason = "Obsolete: Napisal community-mod rebuild pipeline superseded by XM6 + zero-state STFS Onslaught assembly (c95eb25, bfbfecf, ONS-FAITHFUL)"
+body = "steps 1-3, 9-11: copy/rename/alias/markers/shader patches, pack; ONS_MP_002/004/005GR first, then the rest + the commons. Proof: P1, P2, P6 on all 23 levels + 2 commons."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap3"
+code = "NAP3"
+title = "DBX rules"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap2"]
+score = { d = 5, t = 5, h = 14.0 }
+est_h = 1.4
+reason = "Obsolete: Napisal community-mod rebuild pipeline superseded by XM6 + zero-state STFS Onslaught assembly (c95eb25, bfbfecf, ONS-FAITHFUL)"
+body = "steps 4, 5, 7, 8: renames, clones (UUIDv5), descriptions, tuning tables. Proof: P3 on every b entry (4,477 changed DBX + the clones)."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap4"
+code = "NAP4"
+title = "Level partition graft + his layer"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap3"]
+score = { d = 5, t = 5, h = 14.0 }
+est_h = 1.4
+reason = "Obsolete: Napisal community-mod rebuild pipeline superseded by XM6 + zero-state STFS Onslaught assembly (c95eb25, bfbfecf, ONS-FAITHFUL)"
+body = "step 6 on the suite's mpconvert / dbx graft; the layer applied from the credited file. Proof: P3 + P4 on the 23 level partitions."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap5"
+code = "NAP5"
+title = "Registration, path data, fix stage"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap4"]
+score = { d = 4, t = 4, h = 8.0 }
+est_h = 0.8
+reason = "Obsolete: Napisal community-mod rebuild pipeline superseded by XM6 + zero-state STFS Onslaught assembly (c95eb25, bfbfecf, ONS-FAITHFUL)"
+body = "steps 10, 12, 13; OPFOR import_onslaught.bat retired for the Napisal version. Proof: P5; the fix stage against OR13's outputs."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap6"
+code = "NAP6"
+title = "Proof command + live run"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap5"]
+score = { d = 4, t = 4, h = 8.0 }
+est_h = 1.3
+reason = "Obsolete: Napisal community-mod rebuild pipeline superseded by XM6 + zero-state STFS Onslaught assembly (c95eb25, bfbfecf, ONS-FAITHFUL)"
+body = "step 14 as a Rust command, BENCHMARKS section; user-approved live load of 3 levels. Proof: P1-P7."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nap7"
+code = "NAP7"
+title = "NavKit path data for the mismatched maps (optional)"
+lane = "dropped"
+repos = ["xenolith"]
+category = "onslaught"
+tags = ["napisal"]
+raised = "2026-11-28"
+parent = "ons-faithful"
+depends = ["nap4"]
+score = { d = 4, t = 5, h = 10.0 }
+est_h = 1.0
+reason = "Obsolete: optional Napisal mismatched-map navmesh task retired alongside NAP1-NAP6"
+body = "MP_SP_001GR (SP_01 world) and MP_SP_003GR (SP_03 world), plus MP-area coverage. Proof: NavKit parity tooling; bots walk the MP layer."
+source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
+
+[[task]]
+id = "nav-hpd-2"
+code = "NAV-HPD-2"
+title = "NAV-HPD-FIX follow-ups: path data per level at level start, side-file sector units, off-mesh snapping, planning off the game thread"
+lane = "dropped"
+repos = ["bfo"]
+category = "navai"
+tags = ["nemesis"]
+raised = "2026-12-03"
+depends = ["nav-hpd-fix"]
+merged_into = ["cw13"]
+score = { d = 3, t = 3, h = 5.0 }
+reason = "Merged by TASKS-TIDY1 (2026-12-04): the .hpd / traversal-v3 / flat-grid path it fixes is replaced by causeway in CW13 (CW12's NavWorld landed 2026-12-04) and retires with NavKit (CW15, the user's ruling of 2026-12-04); the causeway equivalents (per-level load at level start, planning off the game thread) belong to CW13."
+body = "Left by NAV-HPD-FIX: (1) the path data is picked once at start-up from [dev] nemesis_hpd / [dev] level, so levels started from the menu still get the flat grid: re-pick at each level start; (2) bfo reads only the global config/nemesis_traversal_v3.txt, not the suite's per-level <lv>.traversal.json, and the side-file loader still adds SectorOffsets as metres; (3) only 163 of 200 positions 1-4 m off a node snap onto the mesh, and in 6 m cell mode 1 of 20 MP_006 plans picked the wrong overlapping cell: snap to the nearest reachable point; (4) planning runs on the game thread (worst 161 ms): time-slice or move it off. Superseded by causeway's CW12 NavWorld where that lands first."
+source = "round NAV-HPD-FIX (2026-12-03)"
+
+[[task]]
+id = "nav-islands"
+code = "NAV-ISLANDS"
+title = "Edge / under-deck island class: follow-up investigation"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["bots", "navkit"]
+raised = "2026-11-28"
+parent = "nav-joingap"
+depends = ["nav-joingap"]
+merged_into = ["cw14"]
+est_h = 3.0
+reason = "NavKit frozen for DICE's campaign and Onslaught AI: no further DICE-parity island work; the under-deck / edge points go to CW14's gates (the user, 2026-12-03)"
+body = "Spawn / objective points on lower layers or under decks (mp_005gr (-2.4, 322.2), M-COM (176.8, 467.5)) that the plain flood joins to main; follow-up to NAV-JOINGAP."
+source = "_rounds/nav-gaps0/findings.json"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "NAV-ISLANDS dropped: NavKit's .hpd island class is frozen; the listed spawn / objective points are test material for causeway's CW14 gates. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "nav-obstacle"
+code = "NAV-OBSTACLE"
+title = "Obstacle-order route rule"
+lane = "dropped"
+repos = ["OPFOR", "suite"]
+category = "navai"
+tags = ["editor"]
+raised = "2026-10-20"
+reason = "Not adopted: fired on campaign levels and its nodes were pruned"
+source = "DEVELOPMENT_NOTES section 7"
+
+[[task]]
+id = "nav-regen"
+code = "NAV-REGEN"
+title = "Regenerate path data in game"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "navai"
+tags = ["host", "formats"]
+raised = "2026-10-23"
+reason = "Ruled out: builder port into the DLL and live Kynapse edits; breach links instead"
+source = "DEVELOPMENT_NOTES section 7"
+
+[[task]]
+id = "net-wireshark"
+code = "NET-WIRESHARK"
+title = "No-traffic check during a real match"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "host"
+raised = "2026-10-14"
+merged_into = ["live-runs"]
+score = { d = 1, t = 1, h = 0.5 }
+reason = "one traffic check, on battlefield-opfor's live runs"
+body = "Wireshark check not yet done"
+source = "DEVELOPMENT_NOTES section 7"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into LIVE-RUNS" },
+]
+
+[[task]]
+id = "nk5-rest2"
+code = "NK5-rest2"
+title = "NavKit build memory if a level outgrows the budget"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["editor"]
+raised = "2026-11-22"
+score = { d = 3, t = 2, h = 1.8 }
+est_h = 0.2
+reason = "NavKit frozen for DICE's campaign and Onslaught AI (the user, 2026-12-03): no further build-memory work unless a campaign level breaks, which would be a new task"
+body = "Conditional round: stage a reduced, stage b traced in sector chunks."
+scope = "if a level grows past the memory budget (`rust/BENCHMARKS.md` \"NK5\", \"What is left\" item 3; NK5-rest retired `navbuild.py`): stage a reduced to what the merge reads before stage b, stage b's tracing in chunks of sectors"
+source = "TR0; ROADMAP Queued NK5-rest2"
+decisions = [
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "NK5-rest2 dropped: NavKit build memory work stopped with the freeze. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "nkg-rest"
+code = "NKG-rest"
+title = "What NKG2 and NKG3 left"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+raised = "2026-11-22"
+merged_into = ["nkm0-nkmn", "ingame"]
+score = { d = 4, t = 4, h = 16.0 }
+reason = "the static items to NKM0-NKMn, the sample runs to INGAME"
+body = "DICE_DETAILED stays off until offline 0.2 m samples build as well as in-game ones; vehicle D / F needs a sample run; mostly folded into NKS-deep."
+scope = "what rounds NKG2 and NKG3 left (`rust/BENCHMARKS.md` \"NKG2\", \"NKG3\"): DICE's detailed sector choice (now sampleable at 0.2 m offline, NKS-deep C) and the coarse build that must match before `DICE_DETAILED` goes on, the rectangle on DICE's own levels (needs DICE's seeding rule: NKS-deep D), object-side and detailed D / F rules, vehicle D / F (needs an in-game vehicle-shaped sample run: a playtest item) - most of it folded into NKS-deep B and D. The user's ruling (2026-11-23, after NKS-deep E): `DICE_DETAILED` stays off until the offline 0.2 m samples build as well as the in-game ones (offline against in-game on the same sector choice: connectivity 98.33 against 99.06, ai_pairwise 93.84 against 95.57); `dice_seeds` and `midline_cut` stay off until NavKit has DICE's sector margins with a linking stage and DICE-sized area records (rust/BENCHMARKS.md \"NKS-deep E\")"
+source = "TR0; ROADMAP Queued NKG-rest"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge the static part into NKM0-NKMn and the sampling into INGAME" },
+    { date = "2026-12-03", by = "the user", source = "CW0 coordinator relay of the user's decisions (2026-12-03)", choice = "NavKit / k-navbuild are frozen for DICE's campaign and Onslaught AI (.hpd), kept as-is with no further DICE-parity work; MP bots move to causeway; NKG-rest stays dropped, nothing of it is to be picked up" },
+]
+
+[[task]]
+id = "nks-deep-rest"
+code = "NKS-deep-rest"
+title = "What NKS-deep B, D and E left"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["terrain", "formats"]
+raised = "2026-11-22"
+merged_into = ["nkm0-nkmn"]
+score = { d = 4, t = 4, h = 16.0 }
+reason = "the same open rules, answered by reading the map builder instead of fitting"
+body = "A narrower terrain_fill, mesh_corners at area boundaries, DICE seeds needing sector margins and a linking stage, the midline cut needing DICE-sized records; largely superseded by NKM once DC0 is read."
+scope = "the user, 2026-11-22: go deeper on the Kynapse specification to raise NavKit's accuracy, in three parts, each finding measured on all 35 DICE files and kept only if no measure gets worse (or ruled by the user). **A** (done 2026-11-22, see Done: KYG-PAR-1 to 3, KYN-FILE-2, KYG-NODE-6, HPD-TAB-4, KYG-DOC-1). **B** (done 2026-11-23, see Done: KYG-NODE-7, KYG-NODE-8, KYG-EDGE-5, KYG-AREA-4; DICE's placement in NavKit behind `Switches::placement`, on by the user's ruling 2026-11-23). Left from B (D: sp_007's `over_connection` rise 10.87 -> 17.47 %, a 142-node DICE island joined by short detailed edges); KYG-AREA-4's record size fitted on C's 0.2 m samples before NavKit cuts; DICE's detailed sectors measured again with C's samples; the rectangle on the Onslaught files; the vehicle D / F rule (a vehicle sample run); the runtime's LPF (KYRT-DYN-2) and node +0x14. **C** (done 2026-11-23, see Done: the offline sampler in Rust, `bfbc2 navkit sample --offline`; DICE's 502 detailed sectors sampled at 0.2 m; a vehicle-shaped run, unvalidated). **E** (done 2026-11-23, see Done: XNAV-MEAS-1, KYG-SEED-2, KYG-AREA-5; the seeds, the cut and DICE's detailed sectors measured and left off for the user's ruling). Left from E: DICE's seed list needs NavKit's sectors to have DICE's margins and a linking stage (its border nodes stand in), and the DICE seeds' build of sp_005 ran past 50 minutes; the midline cut needs NavKit's area records DICE-sized first (its detailed records reach 48 KB); `DICE_DETAILED` with the offline 0.2 m samples (better on 11 means, worse on portals, outline, costs, nodes_paired: a ruling); the old exact-match measures (`nodes_same`, `edges_same`, `costs`) to be dropped from navregress after one round. Was: **E** (the user, 2026-11-23; after B, before D): node placement's remaining inputs and better measures - DICE's exact per-sector seed list decoded from the map builder in `BFBC2Game.exe` (NavKit seeds from border nodes and order positions; a different start shifts the whole 3.35 m lattice, likely the largest cause of `nodes_near` 56.2 %), the midline cut implemented (KYG-AREA-4: its record-size trigger fitted on C's 0.2 m samples), DICE's detailed sector choice re-measured with C's sampler, and the measure rework: `costs` and exact-node / exact-edge scores over all edges by nearest-node pairing instead of the handful matched within 5 cm, so D is judged on numbers that mean something. **D** (done 2026-11-27, see Done: KYG-RECT-1 corrected - the player's alternate spawns are not in DICE's box, all 52 campaign sides at it; KYG-SEED-3, KYG-PAR-4, KYG-NODE-9, XNAV-BLD-5; four switches measured and left off and ruled by the user 2026-11-27: `lip_object_flat_all` on (its dips named exceptions in spec/transforms/navkit.md), `terrain_fill`, `mesh_corners` and `RECT_ON_DICE_LEVELS` off). Left from D: a narrower `terrain_fill` (fill only under the objects the sampler got stuck on: sp_003_b's gain, `ai_pairwise` 74.4 -> 93.4, without the extra ground on sp_008 / sp_008_b or sp_03's dip); `mesh_corners` at area boundaries only (the next test); the exploration's walkable test (the edge speckle of `extra_ground`), DICE's graph gaps on open ground, the sp_003_b sector-line corner break."
+source = "TR0; ROADMAP Queued NKS-deep"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into NKM0-NKMn" },
+]
+
+[[task]]
+id = "opfor-installer"
+code = "OPFOR-INSTALLER"
+title = "Installer"
+lane = "dropped"
+repos = ["OPFOR", "bfo"]
+category = "release"
+raised = "2026-10-14"
+reason = "OPFOR's planned installer; superseded by bfo's Setup.exe (2026-11-26) and, for the suite, IN1; OPFOR itself retires (XM11)."
+source = "DEVELOPMENT_NOTES section 4 'Installer'"
+
+[[task]]
+id = "opfor-python"
+code = "OPFOR-PYTHON"
+title = "OPFOR's Python pipeline as the implementation"
+lane = "dropped"
+repos = ["OPFOR", "suite"]
+category = "tooling"
+raised = "2026-11-27"
+reason = "Replaced by the suite's Rust in OR0-OR15; Python twins retired"
+source = "bfo docs/plans/opfor/RUST_PORT_PLAN.md; OR merges"
+
+[[task]]
+id = "ors-bot0"
+code = "ORS-BOT0"
+title = "Bot phase 0: in-guest module harness"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "host"]
+raised = "2026-10-24"
+reason = "C core compiled for the guest and called from a hook; replaced in practice by the external navhost; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-bot3"
+code = "ORS-BOT3"
+title = "Bot phase 3: combat"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific"]
+raised = "2026-10-24"
+reason = "Perception rays, target memory, aim with human error, bursts, reload, friendly-fire check; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-bot4"
+code = "ORS-BOT4"
+title = "Bot phase 4: sprint, pose, grenades, AT"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific"]
+raised = "2026-10-24"
+reason = "Button pulses, kit weapon tables, grenade and bazooka logic; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-bot5"
+code = "ORS-BOT5"
+title = "Bot phase 5: ground vehicles and landing craft"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific"]
+raised = "2026-10-24"
+reason = "Seat entry, jeep and tank driving, carrier lanes, bail rules; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-bot6"
+code = "ORS-BOT6"
+title = "Bot phase 6: stationary guns"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific"]
+raised = "2026-10-24"
+reason = "AA and MG seats with closed-loop turret aim; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-bot7"
+code = "ORS-BOT7"
+title = "Bot phase 7: planes"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "shaders"]
+raised = "2026-10-24"
+reason = "Flight control, orbit and strafe, take-off and landing in game; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-bot8"
+code = "ORS-BOT8"
+title = "Bot phase 8: difficulty and polish"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "menus", "persistence"]
+raised = "2026-10-24"
+reason = "Difficulty profiles in the offline browser, level-of-detail scheduler, squad follow, tick budget; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-m4"
+code = "ORS-M4"
+title = "PC execution feasibility"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "re", "formats"]
+raised = "2026-10-16"
+reason = "Static recompilation vs selective reconstruction, memory model, kernel/XAM, graphics/audio support, native startup; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/ROADMAP.md"
+
+[[task]]
+id = "ors-m5"
+code = "ORS-M5"
+title = "Solo bots validation and packaging"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai", "formats"]
+raised = "2026-10-16"
+reason = "One bot end to end, then many bots on all maps; importer for user-owned assets; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/ROADMAP.md"
+
+[[task]]
+id = "ors-n0b"
+code = "ORS-N0B"
+title = "Rest of probe N0"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "host"]
+raised = "2026-10-30"
+reason = "Ladders, wading speed, fall damage, carrier landing craft, how a running soldier turns; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-n2b"
+code = "ORS-N2B"
+title = "N2: BFBC2 SP_005 benchmark"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "editor"]
+raised = "2026-10-24"
+reason = "rsnav benchmark on a BFBC2 level never recorded; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-n4g"
+code = "ORS-N4G"
+title = "N4 in-game run of navhost"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai", "host"]
+raised = "2026-10-30"
+reason = "First in-game run on Wake Island: bots leave spawns, reach flags, 20-minute match without a crash; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-n5"
+code = "ORS-N5"
+title = "N5: landing-craft transfers in game"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai"]
+raised = "2026-10-24"
+reason = "Carrier bots reach a beach flag by landing craft in at least 80% of attempts (runtime side built offline); superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-n6"
+code = "ORS-N6"
+title = "N6: destruction edges"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai", "editor"]
+raised = "2026-10-24"
+reason = "NavKit blocker attribution to conditional edges and the game's destruction signal; the lesson (not exported) is recorded in bfo docs/architecture/retired-and-planned.md; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-n7"
+code = "ORS-N7"
+title = "N7: vehicles and planes in game"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific"]
+raised = "2026-10-24"
+reason = "Jeeps and tanks flag to flag on Guadalcanal, planes take off and patrol on Coral Sea (simulation only so far); superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-n8"
+code = "ORS-N8"
+title = "N8: rsnav in the PC client"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "tooling"]
+raised = "2026-10-24"
+reason = "Link rsnav into the native server tick with a deterministic replay test; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/NAVIGATION_RUNTIME_DESIGN.md"
+
+[[task]]
+id = "ors-navslopes"
+code = "ORS-NAVSLOPES"
+title = "Three steep slopes for an in-game check"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai", "repos"]
+raised = "2026-10-30"
+reason = "NavKit audit left 3 steep slopes to confirm in game; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs README.md, research/NAVMESH_AUDIT.md"
+
+[[task]]
+id = "ors-re"
+code = "ORS-RE"
+title = "RE investigations R1-R16"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "navai"]
+raised = "2026-10-24"
+reason = "Open questions for in-guest bots: code space, data loading, ray casts, sprint enum, dispersion, pose, ladders, turrets, timebase, destructible state; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/BOT_MODULE_DESIGN.md"
+
+[[task]]
+id = "ors-unusedq"
+code = "ORS-UNUSEDQ"
+title = "Unused-content runtime questions"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "shaders", "formats"]
+raised = "2026-10-30"
+reason = "Whether the tutorial air raid shows the Kord, bunker destructibility, BFBC2 textures in shader databases; tutorial excluded from Pacific War (2026-11-15) and superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/UNUSED_CONTENT.md"
+
+[[task]]
+id = "ors-vmxopaque"
+code = "ORS-VMXOPAQUE"
+title = "Remaining opaque vector ops"
+lane = "dropped"
+repos = ["bf1943"]
+category = "bf1943-native"
+tags = ["pacific", "re", "formats"]
+raised = "2026-10-26"
+reason = "vpkd3d128 and some vupkd3d128 types left opaque; their D3D formats needed for exact recompilation; superseded by the BF1943 Reborn retirement 2026-11-27; bfo runs BF1943 content in the BFBC2 engine"
+source = "operation-rising-sun docs research/ROADMAP.md"
+
+[[task]]
+id = "ov-spl1"
+code = "OV-SPL1"
+title = "Draw DICE's terrain splines, rivers, shores and lakes in the editor's views"
+lane = "dropped"
+repos = ["suite"]
+category = "editor"
+raised = "2026-11-28"
+merged_into = ["spl1"]
+score = { d = 2, t = 3, h = 4 }
+est_h = 0.4
+reason = "Folded into SPL1 (read-only spline overlay is SPL1's first step)"
+body = "A read-only view overlay of every spline and plane by type; SPL1's first step (REF1 idea 3); our own design, better than the reference, never its implementation (the user, 2026-11-28): the design notes record where it improves on the original"
+source = "the user, 2026-11-28 (after REF1)"
+
+[[task]]
+id = "probes-remove"
+code = "PROBES-REMOVE"
+title = "Remove research probes"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "host"
+tags = ["re", "formats"]
+raised = "2026-10-31"
+score = { d = 1, t = 1, h = 0.5 }
+reason = "the user chose to drop it (the probes stay where MV0-13 leaves them)"
+body = "Stats get/set, killprobe, captureprobe, VO walk probe once answered"
+source = "DEVELOPMENT_NOTES where to resume 2026-10-31"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop" },
+]
+
+[[task]]
+id = "pt-eras"
+code = "PT-ERAS"
+title = "Pending playtests: eras"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["ERA-NAT-3", "ERA-NAT-4", "ERA-NAT-5", "ERA-SITE-2", "ERA-SITE-3", "ERA-SITE-4", "ERA-UI-2", "ERA-RISK-3"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "pt-eras-n"
+code = "PT-ERAS-N"
+title = "Pending playtests: N eras"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["ERA-N-2", "ERA-N-11", "ERA-N-12", "ERA-N-13"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "pt-gamemodes"
+code = "PT-GAMEMODES"
+title = "Pending playtests: game modes"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["ERA-MOD-2", "ERA-OPF-1", "ERA-OPF-2", "GMD-SW-2", "GMD-CAT-1", "GMD-NEW-2"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "pt-scripting"
+code = "PT-SCRIPTING"
+title = "Pending playtests: scripting"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["SCR-CMD-2"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "pt-settings"
+code = "PT-SETTINGS"
+title = "Pending test start: settings files"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["SET-BIN-1"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "pt-squads"
+code = "PT-SQUADS"
+title = "Pending playtest: squad spawning"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["SQD-PLAY-2"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "pt-vegetation"
+code = "PT-VEGETATION"
+title = "Pending playtests: vegetation"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "tooling"
+tags = ["playtest"]
+raised = "2026-11-28"
+parent = "ingame"
+merged_into = ["ingame"]
+kb = ["docs/tasks/spec-task-notes.md"]
+spec = ["VEG-UG-8", "VEG-UG-11", "SET-CLI-1"]
+score = { d = 2, t = 1, h = 0.5 }
+est_h = 0.2
+reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
+body = "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
+
+[[task]]
+id = "quickstart"
+code = "QUICKSTART"
+title = "A beginner QUICKSTART covering every tool"
+lane = "dropped"
+repos = ["suite"]
+category = "docs"
+tags = ["editor"]
+raised = "2026-10-16"
+merged_into = ["release"]
+score = { d = 2, t = 3, h = 4.0 }
+reason = "a beginner guide for bfbc2.exe and the editor is one of the release's deliverables"
+body = "Expected after the suite is complete; the 'GUIs for every tool' half is now the editor-folding policy."
+source = "TR0; memory tooling-phase-rationale"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into Release" },
+]
+
+[[task]]
+id = "rd1"
+code = "RD1"
+title = "Road and track drawing tool"
+lane = "dropped"
+repos = ["suite"]
+category = "terrain"
+raised = "2026-11-23"
+merged_into = ["spl1"]
+score = { d = 3, t = 3, h = 4.8 }
+est_h = 0.5
+reason = "Folded into SPL1 (road drawing on DICE TerrainSplineData/PlaneData is part of SPL1)"
+body = "End of the queue, after E5-rest; Catmull-Rom / Bezier, baked to the road blocks. REF1: roads on DICE's TerrainSplineData / PlaneData (Road type, per-point Left / RightEdge, Segments, UserMasks, Start / EndIndex, AttachedStart / End for junctions); shipped Road planes in the proof if SPL-PROBE1 finds any; through SPL1."
+scope = "end of the queue (the user, 2026-11-23); after E5-rest, whose paint and sculpt layers it uses: a road / track drawing tool in the map editor for asphalt, dirt, gravel and tyre-track roads. **Drawing:** straight segments (a polyline with optional corner rounding at a set radius), Catmull-Rom splines through the clicked points (centripetal by default; uniform and chordal as options), and cubic Bezier - any Catmull-Rom or polyline road converts exactly to Bezier segments with editable handles (uniform: P1 + (P2 - P0) / 6 and P2 - (P3 - P1) / 6; the centripetal / chordal forms from each segment's own parameter spacing); Bezier back to Catmull-Rom only while the handles still match; the kinds mix along one road with continuous joins. The project keeps the curve (points, kind, handles), never only the bake. **Bake:** strips sampled by arc length (density independent of the drawing), conformed to the ground, written to both road blocks of the visual terrain (DECAL-STRIP-1, TERR-VT-2) with a donor road strip's shader entries of the strip vertex layout (DECAL-STRIP-2), a width, a road type from DICE's own road strips in the content set, and a layer 0 - 7 for overlaps. **Ground:** optional flatten / smooth along the road through E5's sculpt layer, the matching physics material painted under it (E5's material map), undergrowth cleared by the mask (VEG-UG-5), the road reaching NavKit's road cost (BOT-MOV-4: RoadCostModifier 0.5). **Edits:** re-bake on every sculpt, undo / redo and point move (DECAL-STRIP-3: nothing re-bakes in game). **Export:** the terrain bundle, read back by a new XVAL rule. **Proof:** Catmull-Rom and its Bezier conversion agree point for point and round-trip unchanged; arc-length sampling stable in the point count; DICE's own roads re-baked from splines fitted to their strips and compared with DICE's strips; the look in game once in-game tests resume"
+source = "TR0; ROADMAP Queued RD1"
+
+[[task]]
+id = "reg-probe1"
+code = "REG-PROBE1"
+title = "Registered but absent level bundles: does start-up really crash?"
+lane = "dropped"
+repos = ["suite"]
+category = "formats"
+raised = "2026-11-28"
+merged_into = ["ingame"]
+score = { d = 2, t = 2, h = 1.5 }
+est_h = 0.2
+reason = "Folded into INGAME (on-hold in-game absent-level registration probe)"
+body = "The Mod Loader pre-registered 10 community levels whether or not installed; test a fully absent registered level against a half-present one on a scratch copy (CSUM-CHK-2's open condition). In game, so on hold"
+source = "REF1 report (_rounds/ref1/REPORT.md)"
+
+[[task]]
+id = "sc1b-1"
+code = "SC1b-1"
+title = "SC1b-1: the BFBC1 level shaders' remaining causes A-H and the FB1.0 emitter / weather decisions"
+lane = "dropped"
+repos = ["xenolith", "suite"]
+category = "shaders"
+tags = ["bfbc1"]
+raised = "2026-11-28"
+started = "2026-11-28"
+parent = "sc1"
+depends = ["rx-bc1-4", "rx-bc1-3"]
+merged_into = ["rx-bc1-4"]
+score = { d = 4, t = 4, h = 6.0 }
+needs_slot = true
+reason = "Merged by TASKS-TIDY1 (2026-12-04): A-H is done; its reopened parts are RX-BC1-3's emitters (done 2026-12-04) and RX-BC1-4's two-pass Dx9 split, so it closes with RX-BC1-4. The 'Running' owner was stale (no sc1b-1 round folder)."
+body = "Running (_rounds/sc1b-1). Plan: case alias (A), the generalised template-layout path and fragment alias (B / C), the (stream, offset) element map (D), the Dx9 cut, sampler count and shadow contract (E-H), FB1.0 weather check and emitters (faithful BFBC1 ShaderFragment translation by default, optional VTex backup behind a build switch), the two-pass split for the harbour's 20-sampler Dx9 patches. Proof: coverage per level and API plus read-back. Reopened 2026-12-04 (AUD-BC1): the two-pass split for 17+ sampler Dx9 patches was never made: Harbour's 4 twenty-sampler patches cut Test_seabed4 on Dx9, and no Dx9 database holds a second pass. The emitters' faithful default is not in effect either (RX-BC1-3). The rest of A-H stands. Closes with RX-BC1-4 and RX-BC1-3."
+source = "TK1 (2026-11-28) from _rounds/sc1b-1/results.json"
+
+[[task]]
+id = "scr7a"
+code = "SCR7a"
+title = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9"
+lane = "dropped"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["sc1b-1", "rx-bc1-7"]
+merged_into = ["rx-bc1-7"]
+score = { d = 3, t = 3, h = 4.0 }
+reason = "Merged by TASKS-TIDY1 (2026-12-04): reopened by AUD-BC1 as the same MatMask Dx9 donor work, and its own body says it closes with RX-BC1-7."
+body = "SC1-rest: SM3 interpolator packing (dedupe VS outputs, constants to PS) vs DICE MatMask Dx9. CT1 impact: donor; when: after SC1; 48 tracker items; groups: sm3-interpolator-packing. Reopened 2026-12-04 (AUD-BC1): the MatMask Dx9 fix is not in the installed bundles: 41 unique MatMask entries (200 level instances) are still DICE programs on Dx9. Closes with RX-BC1-7."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr7b"
+code = "SCR7b"
+title = "SC1-rest: interpolator packing, the 47 objects compiled + render QA"
+lane = "dropped"
+repos = ["xenolith"]
+category = "shaders"
+tags = ["ct1"]
+raised = "2026-11-28"
+parent = "sc1-sm3"
+depends = ["scr7a", "rx-bc1-7"]
+merged_into = ["rx-bc1-7"]
+score = { d = 3, t = 3, h = 4.0 }
+reason = "Merged by TASKS-TIDY1 (2026-12-04): reopened by AUD-BC1 as the same MatMask Dx9 donor work, and its own body says it closes with RX-BC1-7."
+body = "SC1-rest: interpolator packing, the 47 objects compiled + render QA. CT1 impact: donor; when: after SCR7a; 48 tracker items; groups: sm3-interpolator-packing. Reopened 2026-12-04 (AUD-BC1): as SCR7a: the MatMask objects' installed Dx9 programs are still DICE's (41 unique donor entries). Closes with RX-BC1-7."
+source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
+
+[[task]]
+id = "scr9-donors"
+code = "SCR9-DONORS"
+title = "Translate remaining BF1943/BFBC1 donor shader families (rotors, propellers, glass, particles) & DX10/DX11 parity"
+lane = "dropped"
+repos = ["xenolith", "bfo"]
+category = "shaders"
+tags = ["shaders"]
+raised = "2026-12-01"
+depends = ["rx-bc1-3", "rx-bc1-4", "rx-bc1-7", "rx-bf43-2", "rx-bf43-4"]
+merged_into = ["rx-bc1-4", "rx-bc1-7"]
+reason = "Merged by TASKS-TIDY1 (2026-12-04): an umbrella that closes with RX-BC1-3, RX-BC1-4, RX-BC1-7, RX-BF43-2 and RX-BF43-4; RX-BC1-3, RX-BF43-2 and RX-BF43-4 are done, so its rest is RX-BC1-4 and RX-BC1-7."
+body = "Completed (xenolith de56612, ccf8ec4, c90e062 + bfo dbad782): retired BF1943_KEEP_DONOR ([], rotors/propellers/glass translate natively across Dx9/Dx10/Dx11), landed SCR9a/b/c 4-tier SM3.0 Dx9 sampler ladder, wired SCR4b BF1943 undergrowth into opfor-cli port-bf1943, and verified 15/15 BFBC1 hybrid DX11 ShaderDatabases + 63/63 x360-frostbite-shaders unit tests. Reopened 2026-12-04 (AUD-BC1, AUD-BF43): '15/15 verified' does not hold. BFBC1 still has 77 unique donor entries on Dx9 (MatMask 41, UgMask, 5 terrain patches, emitters 12, Lotus_01, Smallstones, Debug) and 15 on Dx10/11 (emitters 12, Lotus_01, Debug); BF1943 keeps DICE donors for its emitters, WaterOcean and weather (EngineContract) and matched meshes. The remaining work is RX-BC1-3, RX-BC1-4, RX-BC1-7, RX-BF43-2 and RX-BF43-4; this closes with them."
+source = "chat, 2026-12-01"
+
+[[task]]
+id = "server-ini"
+code = "SERVER-INI"
+title = "Server settings file"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "host"
+raised = "2026-10-14"
+merged_into = ["aut0-aut7"]
+score = { d = 2, t = 2, h = 1.5 }
+reason = "the same presets, one owner: AUT0-AUT7's AUT7 (text and server presets)"
+body = "Allowlisted engine settings; on hold, do not implement until asked"
+source = "DEVELOPMENT_NOTES section 4 'Server settings file'"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into AUT7" },
+]
+
+[[task]]
+id = "setup-dry1"
+code = "SETUP-DRY1"
+title = "The deferred scratch dry run of Setup (matrix.json dry_run), one build slot"
+lane = "dropped"
+repos = ["bfo"]
+category = "release"
+raised = "2026-11-28"
+parent = "setup-aud0"
+merged_into = ["setup-reh"]
+score = { d = 3, t = 2, h = 1.5 }
+est_h = 0.2
+reason = "Folded into SETUP-REH (scratch dry run is a subset of full clean-machine rehearsal)"
+body = "the deferred scratch dry run (see matrix.json dry_run)"
+source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "spec-l3-4"
+code = "SPEC-L3-4"
+title = "Spec layers 3-4: engine subsystems and the suite's transformations"
+lane = "dropped"
+repos = ["suite"]
+category = "docs"
+tags = ["formats"]
+raised = "2026-11-19"
+score = { d = 3, t = 5, h = 36.0 }
+reason = "the layers exist (SP2); \"each porting round adds its spec rules\" is a standing rule in RELEASING.md"
+body = "Grows with each porting round."
+source = "TR0; ROADMAP Queued"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop the card and make \"each porting round adds its spec rules\" a standing rule in RELEASING.md" },
+]
+
+[[task]]
+id = "spl-probe1"
+code = "SPL-PROBE1"
+title = "Terrain spline planes: PlaneType census and lake / road geometry against DICE's water"
+lane = "dropped"
+repos = ["suite"]
+category = "terrain"
+raised = "2026-11-28"
+merged_into = ["spl1"]
+score = { d = 2, t = 2, h = 1.5 }
+est_h = 0.2
+reason = "Folded into SPL1 (PlaneType census probe for SPL1)"
+body = "Count the 1,372 planes by type; compare each Lake polygon (Start / EndIndex respected) with the visual water's open-water triangles (WATER-VIS-4 / -6); record shipped Road planes. A probe for SPL1, TG-rest and RD1"
+source = "REF1 report (_rounds/ref1/REPORT.md)"
+
+[[task]]
+id = "stats-awards"
+code = "STATS-AWARDS"
+title = "Awards and Dog Tags offline"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "persistence"
+raised = "2026-10-26"
+merged_into = ["ls5"]
+score = { d = 3, t = 3, h = 4.8 }
+reason = "awards to MV0-11, dog tags to LS0-LS7 (LS7)"
+body = "Still empty offline"
+source = "DEVELOPMENT_NOTES section 7"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into MV0-11 / LS7" },
+]
+
+[[task]]
+id = "tg5"
+code = "TG5"
+title = "Gameplay on generated terrain and the WW2 (pacific) biome"
+lane = "dropped"
+repos = ["suite"]
+category = "terrain"
+tags = ["pacific", "tooling"]
+raised = "2026-11-23"
+merged_into = ["tg-rest"]
+score = { d = 4, t = 4, h = 16.0 }
+est_h = 1.6
+reason = "Folded into TG-rest (in-game proof of generated terrain and Pacific biome)"
+body = "After TG4 and A3; in-game proof when tests resume."
+scope = "after TG4 and A3: gameplay on generated terrain (objectives on the generator's pads, combat areas from its flat region: TGEN-PLAY-1 - 3) and the WW2 (pacific) biome under WW2 mode (TGEN-BIOME-3); the in-game proof (terrain_edit.md section 5 step 7) once in-game tests resume"
+source = "TR0; ROADMAP Queued TG5"
+
+[[task]]
+id = "tool-bundlemgr"
+code = "TOOL-BUNDLEMGR"
+title = "Bundle manager (tooling backlog 8)"
+lane = "dropped"
+repos = ["OPFOR", "suite"]
+category = "release"
+tags = ["editor", "tooling"]
+raised = "2026-10-15"
+score = { d = 2, t = 2, h = 1.5 }
+reason = "superseded by MM1 and battlefield-opfor's modules"
+body = "Open 11-20; partly covered by the mod manager and install ledger"
+source = "DEVELOPMENT_NOTES tooling backlog"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop as superseded by MM1 / bfo modules" },
+]
+
+[[task]]
+id = "tool-porter"
+code = "TOOL-PORTER"
+title = "Level porter (tooling backlog 6)"
+lane = "dropped"
+repos = ["OPFOR", "suite"]
+category = "formats"
+tags = ["onslaught"]
+raised = "2026-10-15"
+score = { d = 3, t = 3, h = 4.8 }
+reason = "superseded by xenolith's ports and the editor's export"
+body = "Generalise the Nelson Bay recipe; still open 11-20"
+source = "DEVELOPMENT_NOTES tooling backlog"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop as superseded" },
+]
+
+[[task]]
+id = "tool-probekit"
+code = "TOOL-PROBEKIT"
+title = "Probe toolkit spin-off"
+lane = "dropped"
+repos = ["OPFOR", "suite"]
+category = "host"
+raised = "2026-10-15"
+score = { d = 2, t = 2, h = 1.5 }
+reason = "superseded"
+body = "Stack sampler, crash / debug-output logging as a [debug] option"
+source = "DEVELOPMENT_NOTES tooling backlog"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop" },
+]
+
+[[task]]
+id = "tool-viewers"
+code = "TOOL-VIEWERS"
+title = "Separate path-data viewer and spawn map tools"
+lane = "dropped"
+repos = ["OPFOR", "suite"]
+category = "editor"
+tags = ["docs"]
+raised = "2026-11-20"
+reason = "Became Navigation Studio / Map Inspector, retired 11-20 into the map editor"
+source = "DEVELOPMENT_NOTES tooling backlog status 11-20"
+
+[[task]]
+id = "veh-ai"
+code = "VEH-AI"
+title = "Vehicle AI (bots driving, flying, seated)"
+lane = "dropped"
+repos = ["OPFOR", "bfo", "suite"]
+category = "navai"
+raised = "2026-10-12"
+merged_into = ["veh-ai-heli", "ww2-bots1", "ww2-drive1", "ww2-flight1", "ww2-re1", "ww2-live1"]
+kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
+score = { d = 5, t = 5, h = 90.0 }
+est_h = 15.0
+reason = "Redundant umbrella shell; every concrete vehicle AI deliverable is tracked in VEH-AI-HELI and WW2-BOTS1/DRIVE1/FLIGHT1/RE1/LIVE1"
+body = "Part of the original project outline; partly in AIS-rest2 (a seated driver) and NKG-rest (vehicle D / F); no round of its own. 2026-12-02 (suite d7a4c1d5, 18b7d3ce): k-navbuild now builds naval water navmeshes + vehicle convoy/combat traversal and airnav builds free-3D obstacle floors, 4 aircraft profiles, LZs, and Air CombatArea XML. BF1943 port gap G2 (from BFBC-G) BOTM-AIR0: helicopter bots for BFBC2 / Vietnam need DICE's InvalidForAI / Forbidden driver-seat flags cleared (AH60, AH64, Mi28, Huey), HasFlyingAI per level and a generated AerialHeightmap per level."
+source = "TR0; memory bc2-offline-skirmish-project; PACIFIC_GAP_ANALYSIS G2; DEVELOPMENT_NOTES section 7; STOCK_MP_AI_PLAN 11; _rounds/botm-air0/findings.json"
+
+[[task]]
+id = "vw2-rest"
+code = "VW2-rest"
+title = "The lamp tool (VW2c), rain and snow (VW2d), VW1's leftovers"
+lane = "dropped"
+repos = ["suite"]
+category = "shaders"
+tags = ["editor"]
+raised = "2026-11-21"
+merged_into = ["vw3"]
+score = { d = 4, t = 4, h = 16.0 }
+est_h = 1.6
+reason = "Folded into VW3 (lamp tool and rain/snow weather combined into weather editor)"
+body = "Needs placing another bundle's blueprints with emitters; exported night / rain off by default until seen in game."
+scope = "the rest of round VW2 (left 2026-11-21, reasons in `rust/BENCHMARKS.md` \"VW2\"): **VW2c** the lamp tool (point-light effect emitters with `ActAsPointLight` from SP_01's donors, placed by the user in the Objects workspace: needs placing a blueprint of another level's bundle with its emitters, E2b's \"+bundle\" and XF1's shader entries); **VW2d** rain and snow beyond the state's values (the grid of camera-proximity area effects over the combat area and the sound areas, from SP_03 rain / MP_007 snow donors: the effects' emitters under the target's emitter namespace and the atlas entries, the sound partitions and their Wave chunks); VW1's leftovers (overlays following project edits, damage and clear-area triggers, wall collision for the walk camera, the FOV and box-evaluator readings proved); all exported night / rain off by default until seen in game"
+source = "TR0; ROADMAP Queued VW2-rest"
+
+[[task]]
+id = "vw2e"
+code = "VW2e"
+title = "Night conversion: the light-fixtures view and lit variants"
+lane = "dropped"
+repos = ["suite"]
+category = "shaders"
+raised = "2026-11-21"
+merged_into = ["vw3"]
+score = { d = 4, t = 3, h = 6.4 }
+est_h = 0.6
+reason = "Folded into VW3 (night-conversion fixtures view combined into weather editor)"
+body = "After WX1 and VW2c."
+scope = "with VW2c's lamp tool, after research round WX1 (the user, 2026-11-21): **night conversion** - a \"Light fixtures\" view that highlights every object that is a light source in daytime mode (lamps, street lights, lanterns, searchlights, lit windows and signs, vehicle and building lights: placed objects and static group members) and lists them in a sidebar by kind and count; for each, its light-emitting equivalent: DICE's own lit variant where one exists (the day/night pairs WX1 finds, e.g. ONS_MP_002 against ONS_MP_002_night), otherwise a lit variant built by the suite (the same mesh with an emissive material and a point-light emitter at the fixture's bulb, from SP_01's ActAsPointLight donors); replace one, a selection or all of a kind, manually or with \"convert all\" as undoable project operations, previewed in both views with the night state; fixtures without an equivalent listed as such; off by default until seen in game"
+source = "TR0; ROADMAP Queued VW2e"
+
+[[task]]
+id = "wiki"
+code = "WIKI"
+title = "The wiki-style docs restructure of the suite's docs"
+lane = "dropped"
+repos = ["suite"]
+category = "docs"
+raised = "2026-11-20"
+score = { d = 2, t = 4, h = 10.0 }
+reason = "the knowledge base (battlefield-opfor's docs/) is the wiki"
+body = "Shelved 2026-11-20; bfo's KB is separate from it."
+source = "TR0; ROADMAP On hold; memory wiki-docs-restructure-shelved"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "drop; the KB is the wiki" },
+]
+
+[[task]]
+id = "ww2-cradle1"
+code = "WW2-CRADLE1"
+title = "Defect: a bot driver cannot release a landing craft from its carrier cradle"
+lane = "dropped"
+repos = ["bfo", "OPFOR"]
+category = "navai"
+tags = ["pacific", "bots", "host"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+merged_into = ["ww2-re1", "ww2-bots1"]
+est_h = 2.0
+reason = "Duplicate defect already covered by WW2-RE1 (server-side cradle release RE) and WW2-BOTS1 (LCVP bot cradle release)"
+body = "Round WW2-BOT0: OPFOR's boatrelease.cpp posts the release request only from the local human player's client input (ClientPlayer+0xC68 LCVP, first open-throttle frame of EiaThrottle); the server side (the wrapped spawner update, ServerVehicleSpawnEntity vtable 0x14296D0 slot 45 0x72BCA0, raising OnOccupantInputTriggered through 0x1002950) is never reached for an AI driver on the server, so a bot LCVP hangs in its cradle. Fix: a server-side request the bot layer posts when its driver opens the throttle (or when the decision layer launches), the same spawner match by position; port with the boat release into battlefield-opfor's host. Blocks WW2-BOTS1's carrier launches."
+source = "_rounds/ww2-bot0/design.json finding A8"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
+]
+
+[[task]]
+id = "ww2-drive1"
+code = "WW2-DRIVE1"
+title = "Run-time vehicle followers in Rust: hybrid A*, pure pursuit, stuck recovery"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots"]
+raised = "2026-11-28"
+parent = "veh-ai"
+depends = ["ww2-sea1"]
+merged_into = ["cw6", "cw7", "cw10"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 4.0
+reason = "Superseded by CW6 (ground vehicles and boats: lattice hybrid A*, port of rsnvhybrid), CW7 and CW10 (steering); Nemesis controllers drive them (the user, 2026-12-03)"
+body = "Port of the user's rsnav_hybrid / rsnav_vehicle (16-heading lattice, per-kind primitives: car 4.5 m, boat 8 m, tanks pivot; corner speed planning; stuck recovery) with its kinematic simulator: LCVP 96/96 including cradle drops, jeep / tank 120/120; outputs as BOT-VEH-5 analog levels through AI input slot 3."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-DRIVE1 superseded by CW6 / CW7 / CW10: the vehicle followers are causeway's hybrid A* and steering consumed by Nemesis domain controllers. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "ww2-flamerdup"
+code = "WW2-FLAMERDUP"
+title = "Type 100 flamethrower as an M2 duplicate"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "pacific"
+raised = "2026-11-06"
+reason = "Dropped: type100.py builds it with its own tanks"
+source = "OPFOR git 7019aed"
+
+[[task]]
+id = "ww2-flight1"
+code = "WW2-FLIGHT1"
+title = "Run-time flight follower in Rust: take-off, patrol, strafe / bomb, bail-out, landing"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots"]
+raised = "2026-11-28"
+parent = "veh-ai"
+depends = ["ww2-air1"]
+merged_into = ["cw8", "cw10"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 5.0
+reason = "Superseded by CW8 (air: flight floor, helicopter A*, Dubins-airplane, take-off / landing) and CW10; Nemesis air controllers fly (the user, 2026-12-03)"
+body = "Port of rsnav_flight (65 KB C) and its point-mass simulator (374/374 runs): phases take-off, cruise, patrol, attack (guns, bomb release), bail-out over a drop point, return and land on a repair pad; outputs bank / climb / heading / speed mapped to the ported planes' seat input (WW2-RE1)."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28); _rounds/nap-ai0/findings.json (REG2 evidence)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
+    { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (REG2 / NAP-AI0, merged from the dropped WW2-AIR)", choice = "Napisal's AI / Settings raises are a measured starting point only; keep DICE's 2.5 m vehicle-radius check" },
+    { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (REG2 / NAP-AI0, merged from the dropped WW2-AIR)", choice = "Helicopter AI on a jet analysed on paper: poor; build our own air controller instead (reusable from the nap-ai0 analysis: target / threat evaluation, the Evasive trigger, turret AI, the heightmap, the analog input path)" },
+    { date = "2026-11-28", by = "the user", source = "chat, 2026-11-28 (REG2 / NAP-AI0, merged from the dropped WW2-AIR)", choice = "Napisal's mods are open to reuse with credit", note = "agent_rules.md exception" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-FLIGHT1 superseded by CW8 / CW10; the flight phases (take-off, patrol, attack, bail-out, landing) and the rsnav_flight / simulator facts carry over as CW8's inputs and Nemesis pilot behaviour. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "ww2-kyboat"
+code = "WW2-KYBOAT"
+title = "Experiment: a third Kynapse world for boats"
+lane = "dropped"
+repos = ["suite", "bfo"]
+category = "navai"
+tags = ["pacific", "bots", "navkit"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["ww2-sea1"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+needs_slot = true
+est_h = 2.0
+reason = "Obsolete: boats get causeway's water layer (CW7) driven by Nemesis, so an experiment with a third Kynapse world for DICE's driver is no longer wanted (the user, 2026-12-03)"
+body = "The runtime builds one database per PathfindingTypes entry (0xF2EFF0 / 0xF1B980 loop the list), but no behaviour drives a boat by Kynapse (PBL is NTNone). One live check whether a boat PathfindingType plus a PBL-like NTGround behaviour makes DICE's driver use it; not the plan."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Stays on hold (an experiment, not the plan)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-KYBOAT dropped: boats are CW7; no further DICE-AI experiments for MP. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "ww2-nav"
+code = "WW2-NAV"
+title = "WW2 navmesh and bot planning"
+lane = "dropped"
+repos = ["bfo", "suite"]
+category = "navai"
+tags = ["pacific", "formats"]
+raised = "2026-11-15"
+merged_into = ["ww2-aikits", "ww2-nav1", "ww2-plan1", "ww2-bots1"]
+kb = ["docs/research/bfbc/BF1943_SOFTWARE_SPECIFICATION_AND_PORT_GAPS.md"]
+score = { d = 4, t = 4, h = 16.0 }
+est_h = 1.6
+reason = "Superseded by WW2-AIKITS, WW2-NAV1, WW2-SEA1, WW2-GND1, WW2-AIR1 (done 2026-12-01) and WW2-PLAN1 / WW2-BOTS1"
+body = "Don't start; a WW2 mode in the AI toolkit refusing modern kits; planes single-seaters. BF1943 port gap G1 (from BFBC-G). Rescoped to battlefield-opfor and the suite's NavKit WW2 mode"
+source = "TR0; ROADMAP On hold; memory ww2-navmesh-planning; OPFOR git 897ea6f, c868c8c; PACIFIC_GAP_ANALYSIS G1; operation-rising-sun docs research/NAVMESH_AUDIT.md; bfo docs/architecture/retired-and-planned.md"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "keep on hold, rescope to bfo + the suite's NavKit WW2 mode" },
+]
+
+[[task]]
+id = "ww2-plan1"
+code = "WW2-PLAN1"
+title = "Multimodal planner in Rust: foot + land + boat + air, nearest capable vehicle, seat ledger"
+lane = "dropped"
+repos = ["suite"]
+category = "navai"
+tags = ["pacific", "bots", "navigation"]
+raised = "2026-11-28"
+parent = "ww2-nav"
+depends = ["ww2-sea1"]
+merged_into = ["cw9"]
+kb = ["docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md"]
+est_h = 4.0
+reason = "Superseded by CW9 (causeway's multimodal planner: transition nodes, seat reservations) - bots are Nemesis players on causeway, not a Rust side-file planner (the user, 2026-12-03)"
+body = "navdomains (hierarchical, exact) + rsnvtrip into bc2_navbuild::domains: per-domain transition tables, availability, choice of the nearest available vehicle able to cross to the objective's island, seat-claim API (driver exclusive, passengers, gunners, AA seats), replanning on claim loss / vehicle destroyed or taken / objective change; exactness test against flat Dijkstra."
+source = "_rounds/ww2-bot0/design.json (round WW2-BOT0, 2026-11-28)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Lane later (from hold), ordered after the BFBC2 bots core (BOT0's BOTS-CMD0 / BOTS-PLAN0 / LIVE-BOT1)" },
+    { date = "2026-11-28", by = "the user", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Coral Sea: bots use planes only (no boats between the ships)" },
+    { date = "2026-11-28", by = "the coordinator", source = "coordinator relay of the user, 2026-11-28 (WW2-BOT0 review)", choice = "Side file: extend the existing bfbc2-traversal format to v3 (one format, no separate domains.json)" },
+    { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "WW2-PLAN1 superseded by CW9: the multimodal planner (nearest capable vehicle, seat ledger, replanning) is causeway's; R1 and R2 above. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
+]
+
+[[task]]
+id = "ww2-translate"
+code = "WW2-TRANSLATE"
+title = "Translating the WW2 hand-held weapons and soldiers on Dx10 / 11"
+lane = "dropped"
+repos = ["OPFOR", "bfo"]
+category = "shaders"
+tags = ["pacific", "release"]
+raised = "2026-11-15"
+merged_into = ["sc1"]
+score = { d = 3, t = 2, h = 1.8 }
+reason = "the same weapons and translator; the live target is battlefield-opfor (and K26: Dx9 / Dx10 / Dx11, the donors the default)"
+body = "About a day; CA0 found bfo's own install already has translated soldiers (provenance unknown) and 76 of 82 weapon entries still donors; SC1 covers the bfo side."
+source = "TR0; ROADMAP On hold; memory translate-weapons-soldiers-queued; OPFOR git 8deebdb; WW2_PORT_PLAN status 11-14/15"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "merge into SC1" },
+]
+
+[[task]]
+id = "ww2-tutorial"
+code = "WW2-TUTORIAL"
+title = "BF1943 tutorial"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "pacific"
+raised = "2026-11-15"
+reason = "Left out completely by the user's ruling"
+source = "PACIFIC_GAP_ANALYSIS G18"
+
+[[task]]
+id = "ww2-type92"
+code = "WW2-TYPE92"
+title = "Type 92 HMG"
+lane = "dropped"
+repos = ["OPFOR"]
+category = "pacific"
+raised = "2026-11-05"
+reason = "Shelved by the user's ruling 10"
+source = "bfo docs/plans/opfor/WW2_KITS.md"
+
+[[task]]
+id = "ww2b6"
+code = "WW2B6"
+title = "Clean-machine rehearsal of the WW2 build: empty work / cache / modules, a full Setup run, the three-tier proof"
+lane = "dropped"
+repos = ["bfo"]
+category = "pacific"
+tags = ["live"]
+raised = "2026-11-28"
+parent = "ww2b0"
+depends = ["ww2b5"]
+merged_into = ["setup-reh"]
+score = { d = 3, t = 2, h = 2.0 }
+est_h = 0.2
+reason = "Folded into SETUP-REH (clean-machine WW2 Setup rehearsal is a subset of full Setup rehearsal)"
+body = "clean-machine rehearsal: empty work / cache / modules/bf1943, a full Setup run, the three-tier proof, the hash manifest recorded"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xbm1-xbm7"
+code = "XBM1-XBM7"
+title = "BF1943's and BFBC1's original Xbox menus in the PC engine"
+lane = "dropped"
+repos = ["bfo"]
+category = "menus"
+tags = ["bfbc1", "pacific", "input"]
+raised = "2026-11-27"
+merged_into = ["xbm1", "xbm2", "xbm3", "xbm4", "xbm5", "xbm6", "xbm7"]
+reason = "Split into XBM1-XBM9, LOC1 and the sub-rounds of _rounds/xbm1/track.json (TK1, 2026-11-28)"
+body = "XBM1 Setup / pristine BFBC1 menu / aptcheck gate / console-call rewrite pass (BIGF writer done in bfo-fix); XBM2 = UI4 registries; XBM3 profile, saves, settings; XBM4 list service (M per MC0); XBM5 BF1943 bundle (tutorial mapping: tutorial excluded); XBM6 BFBC1 campaign + Gunrack; XBM7 mouse / keys."
+scope = "battlefield-opfor phase (the user, 2026-11-27; research round XBM0, its report `_rounds/xbm0/REPORT.md`, kept outside the repos): BF1943's and BFBC1's original Xbox menus in the BFBC2 PC engine, unmodified (APT 74 on both, no opcode outside the PC's table, aptcheck clean; only byte order and textures / audio converted) - **XBM1** Setup stops overwriting OPFOREngine.exe, BFBC1's menu re-staged from pristine without the mouse blob, a Rust aptcheck gate on every staged movie, the BIGF writer on DICE's layout, the era codes aligned with ERA-NAT-1; the console-call rewrite pass at conversion (the user, 2026-11-27): a per-game table that renames FSCommands with a PC equivalent in the constant pool, removes Xbox-only buttons and screens (marketplace, party, gamer card, storage device, trial, Live friends, achievements blade) and turns constant externs into constants (`isTrial` 0, `hasCoralSea` 1, `canChangeStorageDevice` 0), every edit through opfor-apt's assembler (avm.rs), aptcheck-gated and verified against the pristine movie, constant-pool renames before removals before code rewrites; the user's own converted copy only, never shipped (S - M); **XBM2** (= UI4) one FSCommand registry at the menu callback (0x1BEAAF8 / 0xFA5380), one extern registry (0x76EC30, 0x95A1B0, the HUD getter 0x777B30) and one event sender, a per-era pass / rename / emulate / drop table; era_ui off 0x753540 (M); **XBM3** the console services that keep state, per era: the profile handshake (`userLogin` then `settingsLoaded`), saves, settings and stats into the era's own Documents folder; presence, party, store, storage and achievements left to the rewrite pass (S - M); **XBM4** the console list service (UIArray: leaderboards, awards, dog tags, saved games; with the RC oracles) (L); **XBM5** BF1943's Xbox bundle under its own name (`menu/main/mainmenu_bf1943`, name thunks at the two UI +0xC3F20 sites 0x9294E0 / 0x9098B0), its fonts, the Coral Sea / music / trial / tutorial mappings through the rewrite pass's BF1943 table, the re-skin kept as a fallback (M); **XBM6** BFBC1's bundle: the campaign flow and the Gunrack decision (host 3D or 2D stats) (M - L); **XBM7** keyboard and mouse in the console menus by host translation to pad events (0xF82020), replacing the injected mouse listener (M)"
+source = "TR0; ROADMAP Queued XBM1 - XBM7; KB plans/bfo-phase.md"
+
+[[task]]
+id = "xm12"
+code = "XM12"
+title = "NavKit's generator, the stockmp layer writer and the bot gate move into xenolith, so bfo needs only xenolith"
+lane = "dropped"
+repos = ["xenolith", "suite", "bfo"]
+category = "repos"
+raised = "2026-11-28"
+reason = "user ruling 2026-11-28: pinned suite tool instead (NavKit and the bot layer stay in the suite; bfo calls a pinned bfbc2.exe, see SETUP-SUITE-CLI)"
+body = "Proposed by the coordinator (about 15-20 h) and then dropped."
+source = "TK1 (2026-11-28) from the coordinator (2026-11-28)"
+decisions = [
+    { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "NavKit and the bot layer stay in the suite; bfo uses pinned copies of xenolith.exe and the suite bfbc2.exe through versioned CLI contracts" },
+]
+
+[[task]]
+id = "xm5-xm8"
+code = "XM5-XM8"
+title = "Ledger / atomic writes / stages, the Onslaught port, the WW2 port, the BFBC1 upgraders into xenolith"
+lane = "dropped"
+repos = ["suite", "xenolith", "bfo"]
+category = "repos"
+tags = ["bfbc1", "onslaught", "pacific"]
+raised = "2026-11-27"
+merged_into = ["xm5", "xm6", "xm7", "xm8"]
+reason = "Split into XM5, XM6, XM7 (with XM7-W1..W10) and XM8"
+body = "XM5 ledger (bfo adopts it), XM6 onslaught -> ports/bfbc2-console (OR9-OR13 byte for byte), XM7 levelbuild / WW2 -> ports/bf1943 (XL; rebuild 7,945 / install 21,149 / qa 8 of 8), XM8 BFBC1 upgraders + versioned CLI contract."
+source = "TR0; _rounds/xm0 REPORT; memory three-repo-plan"
+
+[[task]]
+id = "xm7-w1"
+code = "XM7-W1"
+title = "glTF reader + Type 30 + Type 38 (type38.py, gltf.py) -> work/ww2/type38 identical to the oracle"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm3", "xm7"]
+merged_into = ["xm7"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "glTF reader + Type 30 + Type 38 (type38.py, gltf.py) -> work/ww2/type38 identical to the oracle."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w10"
+code = "XM7-W10"
+title = "menu_art + menu_install (optional)"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w9"]
+merged_into = ["xm7"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "menu_art + menu_install (optional). Waits on the user's call: keep the BFBC2-style Pacific War menu?"
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w2"
+code = "XM7-W2"
+title = "winchester1897 -> m1897"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w1"]
+merged_into = ["xm7"]
+score = { d = 3, t = 2, h = 2.0 }
+body = "winchester1897 -> m1897."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w3"
+code = "XM7-W3"
+title = "attachments + rifle_grenades + rg_projectiles -> meshes, rifle_grenades"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w1"]
+merged_into = ["xm7"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "attachments + rifle_grenades + rg_projectiles -> meshes, rifle_grenades."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w4"
+code = "XM7-W4"
+title = "scopes + type100 + shingunto"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7"]
+merged_into = ["xm7"]
+score = { d = 4, t = 3, h = 4.0 }
+body = "scopes + type100 + shingunto."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w5"
+code = "XM7-W5"
+title = "soldiers + kitbags + ww2_char_shaders + skinning"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7"]
+merged_into = ["xm7"]
+score = { d = 4, t = 4, h = 5.0 }
+body = "soldiers + kitbags + ww2_char_shaders + skinning."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w6"
+code = "XM7-W6"
+title = "weapons + melee + anims + duplicates"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w3", "xm7-w4"]
+merged_into = ["xm7"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "weapons + melee + anims + duplicates."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w7"
+code = "XM7-W7"
+title = "kits + names"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w5", "xm7-w6"]
+merged_into = ["xm7"]
+score = { d = 3, t = 3, h = 3.0 }
+body = "kits + names."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w8"
+code = "XM7-W8"
+title = "grime --apply"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w1", "xm7-w4"]
+merged_into = ["xm7"]
+score = { d = 3, t = 2, h = 2.5 }
+body = "grime --apply."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"
+
+[[task]]
+id = "xm7-w9"
+code = "XM7-W9"
+title = "the meshview renderer; pictures + weapon_icons + type95_icon"
+lane = "dropped"
+repos = ["xenolith"]
+category = "pacific"
+tags = ["ww2"]
+raised = "2026-11-28"
+parent = "xm7"
+depends = ["xm7-w8"]
+merged_into = ["xm7"]
+score = { d = 4, t = 4, h = 5.0 }
+body = "the meshview renderer; pictures + weapon_icons + type95_icon."
+source = "TK1 (2026-11-28) from _rounds/ww2b0/inventory.json"

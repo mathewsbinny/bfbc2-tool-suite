@@ -4,7 +4,10 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use super::ops::{self, now_s};
-use super::{Paths, Registry, board, dump, find, parse, problems, roadmap, show, splice, tasks_md};
+use super::{
+    Paths, Registry, board, dump_shards, find, parse_shards, problems, read_shards, roadmap, show, splice, tasks_md,
+    write_shards,
+};
 pub use crate::Outcome;
 use crate::text::{read_text, strip, write_text};
 
@@ -13,7 +16,8 @@ pub const USAGE: &str =
     "usage: bc2tools tasks                    write every generated file (ROADMAP.md's part, tasks/board.json,
                                          battlefield-opfor's docs/tasks/TASKS.md)
        bc2tools tasks --check            fail if the registry is invalid or a generated file is stale
-       bc2tools tasks --fmt              rewrite tasks/registry.toml in its canonical form (after a hand edit)
+       bc2tools tasks --fmt              rewrite tasks/registry/ in its canonical form, each task in its lane's
+                                         file (after a hand edit)
        bc2tools tasks show <code>        print one task (its code, an alias or an old code)
        bc2tools tasks merge <code> [--date D] [--version V] [--actual-h X] [--tokens N]
                                          at a round's merge: Done, its CHANGELOG fragment, its version
@@ -85,15 +89,15 @@ pub fn run(argv: &[String], suite: &Path, today: &str) -> Outcome {
         suite: suite.to_path_buf(),
         bfo: super::bfo_root(suite, opt(argv, "--bfo")),
     };
-    let text = match read_text(&paths.registry()) {
+    let shards = match read_shards(&paths.registry()) {
         Ok(t) => t,
-        Err(e) => return fail(&mut o, &format!("tasks/registry.toml: {e}")),
+        Err(e) => return fail(&mut o, &e),
     };
-    let mut reg = match parse(&text) {
+    let mut reg = match parse_shards(&shards) {
         Ok(r) => r,
         Err(e) => return fail(&mut o, &e),
     };
-    let mut text = text;
+    let mut shards = shards;
     let date = opt(argv, "--date").unwrap_or(today).to_owned();
     let args: Vec<&str> = argv
         .iter()
@@ -111,10 +115,10 @@ pub fn run(argv: &[String], suite: &Path, today: &str) -> Outcome {
         })
     };
     if argv.iter().any(|a| a == "--fmt") {
-        if let Err(e) = write_text(&paths.registry(), &dump(&reg)) {
-            return fail(&mut o, &format!("tasks/registry.toml: {e}"));
+        if let Err(e) = write_shards(&paths.registry(), &dump_shards(&reg)) {
+            return fail(&mut o, &e);
         }
-        o.stdout.push_str("tasks/registry.toml: canonical form written\n");
+        o.stdout.push_str("tasks/registry: canonical form written\n");
         return o;
     }
     match args.first().copied() {
@@ -202,9 +206,9 @@ pub fn run(argv: &[String], suite: &Path, today: &str) -> Outcome {
             if let Err(e) = r {
                 return fail(&mut o, &e);
             }
-            text = dump(&reg);
-            if let Err(e) = write_text(&paths.registry(), &text) {
-                return fail(&mut o, &format!("tasks/registry.toml: {e}"));
+            shards = dump_shards(&reg);
+            if let Err(e) = write_shards(&paths.registry(), &shards) {
+                return fail(&mut o, &e);
             }
         }
         Some(other) => {
@@ -218,7 +222,7 @@ pub fn run(argv: &[String], suite: &Path, today: &str) -> Outcome {
         }
         None => {}
     }
-    let mut found = problems(&reg, &text, &paths);
+    let mut found = problems(&reg, &shards, &paths);
     let outs = match outputs(&reg, &paths) {
         Ok(x) => x,
         Err(e) => return fail(&mut o, &e),

@@ -1,7 +1,7 @@
 # Releasing
 
 How changes reach `main`, and how a version is released. The version scheme is in `CHANGELOG.md`'s header. The
-tasks and their lanes are in the task registry, `tasks/registry.toml` (`tasks/README.md`); `ROADMAP.md` is generated
+tasks and their lanes are in the task registry, `tasks/registry/<lane>.toml` (`tasks/README.md`); `ROADMAP.md` is generated
 from it.
 
 ## How a round reaches main
@@ -40,7 +40,7 @@ picked "the next version" itself, so two open branches claimed the same number (
 
 - the round's user-visible changes go in `tasks/changes/<task id>.md` (Keep a Changelog lists; `tasks/README.md`);
 - its measurements are a section appended at the end of `rust/BENCHMARKS.md`, named in its task's `benchmarks`;
-- its task's lane and dates are in `tasks/registry.toml`. `ROADMAP.md`'s generated part is regenerated, never
+- its task's lane and dates are in `tasks/registry/`. `ROADMAP.md`'s generated part is regenerated, never
   edited, and on a merge conflict it is regenerated, not merged by hand (`tasks/README.md`, "Merge conflicts").
 
 ### At the merge: the version is assigned (round QW2, audit AU3 AR-9; since TK0 by the registry)

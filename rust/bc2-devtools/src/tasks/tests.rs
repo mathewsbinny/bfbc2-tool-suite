@@ -209,7 +209,7 @@ fn harness_next_stale_budget_merge() {
     let paths = suite_files(&tmp.0.join("suite"));
 
     // validation: the harness fields are accepted, then checked
-    let bad = problems(&reg, &dump(&reg), &paths);
+    let bad = problems(&reg, &dump_shards(&reg), &paths);
     assert!(
         bad.iter().all(|p| p.contains("canonical") || p.contains("category")),
         "{bad:?}"
@@ -220,7 +220,7 @@ fn harness_next_stale_budget_merge() {
     t.insert("est_h".into(), Value::String("lots".into()));
     t.insert("tokens".into(), Value::Float(1.5));
     t.insert("needs_slot".into(), Value::String("yes".into()));
-    let bad = problems(&broken, &dump(&broken), &paths);
+    let bad = problems(&broken, &dump_shards(&broken), &paths);
     for needle in ["agent_state", "est_h", "tokens", "needs_slot"] {
         assert!(
             bad.iter().any(|p| p.contains(needle)),
@@ -319,10 +319,11 @@ fn canonical_form_and_checks() {
     assert_eq!(dump(&parse(&canon).unwrap()), canon);
     assert!(canon.starts_with("[meta]\nschema = 1\n\n[[category]]\nid = \"tooling\""));
     assert!(canon.contains("score = { d = 2, t = 2, h = 1.5 }"));
+    let shards = dump_shards(&reg);
     assert!(
-        problems(&reg, &canon, &paths).is_empty(),
+        problems(&reg, &shards, &paths).is_empty(),
         "{:?}",
-        problems(&reg, &canon, &paths)
+        problems(&reg, &shards, &paths)
     );
     // the causeway repository is a known one (round CW0's tasks)
     let cw = canon.replace(
@@ -330,17 +331,21 @@ fn canonical_form_and_checks() {
         "title = \"Depends on a done task\"\nlane = \"next\"\nrepos = [\"causeway\"]",
     );
     assert_ne!(cw, canon);
-    assert_eq!(problems(&parse(&cw).unwrap(), &cw, &paths), Vec::<String>::new());
+    let cw_reg = parse(&cw).unwrap();
+    assert_eq!(problems(&cw_reg, &dump_shards(&cw_reg), &paths), Vec::<String>::new());
     // a hand edit out of order is not canonical
-    let swapped = canon.replacen(
-        "title = \"Needs a slot\"\nlane = \"next\"",
-        "lane = \"next\"\ntitle = \"Needs a slot\"",
-        1,
-    );
-    let p = problems(&parse(&swapped).unwrap(), &swapped, &paths);
+    let mut swapped = shards.clone();
+    for (_, text) in &mut swapped {
+        *text = text.replacen(
+            "title = \"Needs a slot\"\nlane = \"next\"",
+            "lane = \"next\"\ntitle = \"Needs a slot\"",
+            1,
+        );
+    }
+    let p = problems(&parse_shards(&swapped).unwrap(), &swapped, &paths);
     assert_eq!(
         p,
-        ["tasks/registry.toml is not in its canonical form (run: bc2tools tasks --fmt)"]
+        ["tasks/registry/next.toml is not in its canonical form (run: bc2tools tasks --fmt)"]
     );
     // references, lanes, dates, duplicates, fragments
     let bad = canon
@@ -353,7 +358,8 @@ fn canonical_form_and_checks() {
         .replace("code = \"H\"", "code = \"a\"");
     std::fs::write(paths.changes().join("g.md"), "### Added\n\n- x\n").unwrap();
     std::fs::write(paths.changes().join("nobody.md"), "x").unwrap();
-    let p = problems(&parse(&bad).unwrap(), &bad, &paths);
+    let bad_reg = parse(&bad).unwrap();
+    let p = problems(&bad_reg, &dump_shards(&bad_reg), &paths);
     for want in [
         "task c: depends names 'zz', no task has that id",
         "task e: unknown lane 'nowhere'",
@@ -505,8 +511,10 @@ fn generated_files() {
 fn cli_writes_and_checks() {
     let tmp = Tmp::new("cli");
     let paths = suite_files(&tmp.0);
+    // the whole registry by hand in one shard: not canonical, and --fmt splits it into its lanes' files
+    std::fs::create_dir_all(paths.registry()).unwrap();
     std::fs::write(
-        paths.registry(),
+        paths.shard("meta"),
         REGISTRY.replace("{wt_old}", "x").replace("{wt_new}", "y"),
     )
     .unwrap();
@@ -524,12 +532,13 @@ fn cli_writes_and_checks() {
     assert_eq!(o.code, 1, "{}{}", o.stdout, o.stderr);
     assert!(
         o.stdout
-            .starts_with("FAIL tasks/registry.toml is not in its canonical form"),
+            .starts_with("FAIL tasks/registry/meta.toml is not in its canonical form"),
         "{}",
         o.stdout
     );
     let o = cli::run(&args(&["--fmt"]), &tmp.0, "2026-12-03");
-    assert_eq!(o.stdout, "tasks/registry.toml: canonical form written\n");
+    assert_eq!(o.stdout, "tasks/registry: canonical form written\n");
+    assert_eq!(shard_names(&paths), ["done", "meta", "next", "run"]);
     let o = cli::run(&args(&["--check"]), &tmp.0, "2026-12-03");
     assert_eq!(o.code, 1, "{}", o.stdout);
     assert!(
@@ -555,10 +564,99 @@ fn cli_writes_and_checks() {
     let o = cli::run(&args(&["merge", "H"]), &tmp.0, "2026-12-03");
     assert_eq!(o.code, 0, "{}{}", o.stdout, o.stderr);
     assert!(o.stdout.contains("H: done 2026-12-03"), "{}", o.stdout);
-    let reg = parse(&std::fs::read_to_string(paths.registry()).unwrap()).unwrap();
+    let reg = parse_shards(&read_shards(&paths.registry()).unwrap()).unwrap();
     assert_eq!(s(find(&reg, "h").unwrap(), "lane"), "done");
+    // the merge moved h from next.toml to done.toml
+    let read = |n: &str| std::fs::read_to_string(paths.shard(n)).unwrap();
+    assert!(read("done").contains("id = \"h\"") && !read("next").contains("id = \"h\""));
     let o = cli::run(&args(&["--check", "--strict-bfo"]), &tmp.0, "2026-12-03");
     assert_eq!(o.code, 0, "the merge regenerated everything: {}", o.stdout);
     let o = cli::run(&args(&["bogus"]), &tmp.0, "2026-12-03");
     assert_eq!(o.code, 2);
+}
+
+fn shard_names(paths: &Paths) -> Vec<String> {
+    read_shards(&paths.registry())
+        .unwrap()
+        .into_iter()
+        .map(|(n, _)| n)
+        .collect()
+}
+
+#[test]
+fn shards_by_lane() {
+    let tmp = Tmp::new("shards");
+    let paths = suite_files(&tmp.0);
+    let mut reg = parse(&REGISTRY.replace("{wt_old}", "x").replace("{wt_new}", "y")).unwrap();
+    let shards = dump_shards(&reg);
+    // meta first, then the lanes with tasks in LANES' order; the shards hold exactly dump's tables
+    let names: Vec<&str> = shards.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(names, ["meta", "run", "next", "done"]);
+    assert!(shards[0].1.starts_with("[meta]") && !shards[0].1.contains("[[task]]"));
+    assert!(shards[1].1.starts_with("[[task]]\nid = \"d\""), "{}", shards[1].1);
+    let joined: Vec<&str> = shards.iter().map(|(_, t)| t.as_str()).collect();
+    let mut one = joined.join("\n").lines().map(str::to_owned).collect::<Vec<_>>();
+    let mut all = dump(&reg).lines().map(str::to_owned).collect::<Vec<_>>();
+    one.sort();
+    all.sort();
+    assert_eq!(one, all);
+    // the round trip: read back, the same registry, the tasks by id
+    write_shards(&paths.registry(), &shards).unwrap();
+    let back = parse_shards(&read_shards(&paths.registry()).unwrap()).unwrap();
+    assert_eq!(dump(&back), dump(&reg));
+    assert_eq!(
+        problems(&back, &read_shards(&paths.registry()).unwrap(), &paths),
+        Vec::<String>::new()
+    );
+    // a task moved to another lane moves to that lane's file; a lane left empty loses its file
+    for t in &mut reg.task {
+        if s(t, "lane") == "done" {
+            t.insert("lane".into(), Value::String("dropped".into()));
+            t.remove("done");
+            t.insert("reason".into(), Value::String("a test".into()));
+        }
+    }
+    write_shards(&paths.registry(), &dump_shards(&reg)).unwrap();
+    assert_eq!(shard_names(&paths), ["dropped", "meta", "next", "run"]);
+    // a hand edit of a lane without moving the task: both files are out of their canonical form
+    let next = std::fs::read_to_string(paths.shard("next")).unwrap();
+    std::fs::write(
+        paths.shard("next"),
+        next.replacen("lane = \"next\"", "lane = \"hold\"", 1),
+    )
+    .unwrap();
+    let sh = read_shards(&paths.registry()).unwrap();
+    let p = problems(&parse_shards(&sh).unwrap(), &sh, &paths);
+    assert_eq!(
+        p,
+        [
+            "tasks/registry/next.toml is not in its canonical form (run: bc2tools tasks --fmt)",
+            "tasks/registry/hold.toml is missing (run: bc2tools tasks --fmt)",
+        ]
+    );
+    // a stray file, the retired single file, and a shard at the size limit
+    std::fs::write(paths.registry().join("stray.toml"), "").unwrap();
+    std::fs::write(paths.legacy_registry(), "").unwrap();
+    let mut big = parse_shards(&read_shards(&paths.registry()).unwrap()).unwrap();
+    big.task[0].insert("body".into(), Value::String("x".repeat(SHARD_LIMIT)));
+    let sh = read_shards(&paths.registry()).unwrap();
+    let p = problems(&big, &sh, &paths);
+    let lane = shard_of(&big.task[0]);
+    for want in [
+        "tasks/registry/stray.toml holds no lane's tasks (run: bc2tools tasks --fmt)".to_owned(),
+        "tasks/registry.toml: the registry is split into tasks/registry/<lane>.toml; move its tasks there and delete it"
+            .to_owned(),
+        format!("tasks/registry/{lane}.toml: "),
+    ] {
+        assert!(p.iter().any(|x| x.starts_with(&want)), "missing {want:?} in {p:?}");
+    }
+    assert!(
+        p.iter()
+            .any(|x| x.ends_with("at or over the 1000000-byte limit of a pushed file")),
+        "{p:?}"
+    );
+    // a task of no known lane has a file of its own, and --check names its lane
+    let mut odd = reg.clone();
+    odd.task[0].insert("lane".into(), Value::String("nowhere".into()));
+    assert!(dump_shards(&odd).iter().any(|(n, _)| n == UNKNOWN_SHARD));
 }

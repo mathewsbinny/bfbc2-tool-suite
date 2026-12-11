@@ -24,7 +24,7 @@ specification's history, plans, task lists and its network study there; each pla
 | Architecture | `DESIGN.md` (the suite), `bfbc2-map-editor/EDITOR_ARCHITECTURE.md` (the editor) | Code cites both by section number, so keep the numbering |
 | The design system | `design/project/README.md` (tokens, components), `design/icons/README.md` (the application icon) | |
 | Process | `RELEASING.md` (merging and versions), `RETIRED.md` (every retired tool) | |
-| Tasks and trackers | `tasks/registry.toml` (every task of every repository; `tasks/README.md`), `ROADMAP.md` (generated from it), `CHANGELOG.md` (user-visible changes per version), `rust/BENCHMARKS.md` with `rust/BENCHMARKS_ARCHIVE_1.md` (measurements per round) | One home each since round TK0: a task's status and dates are the registry's, and the trackers are generated or keep only their own kind of record. battlefield-opfor's `docs/tasks/TASKS.md` is generated from the same registry. (`PYTHON_STATUS.md` was retired with the zero-Python exit `PX7`.) |
+| Tasks and trackers | `tasks/registry/` (every task of every repository, one file per lane; `tasks/README.md`), `ROADMAP.md` (generated from it), `CHANGELOG.md` (user-visible changes per version), `rust/BENCHMARKS.md` with `rust/BENCHMARKS_ARCHIVE_1.md` (measurements per round) | One home each since round TK0: a task's status and dates are the registry's, and the trackers are generated or keep only their own kind of record. battlefield-opfor's `docs/tasks/TASKS.md` is generated from the same registry. (`PYTHON_STATUS.md` was retired with the zero-Python exit `PX7`.) |
 | Finished audits and scans | `docs/archive/` | Each with a one-line outcome in `docs/archive/README.md` |
 | Licences | `LICENSE` (MIT), `rust/bc2-xma/LICENSE` (LGPL-2.1-or-later), `rust/bc2-editor/fonts/OFL.txt` | |
 
@@ -33,7 +33,7 @@ specification's history, plans, task lists and its network study there; each pla
 **At the root:**
 - `README.md` (the manual), `DESIGN.md`, `RELEASING.md`, `RETIRED.md`;
 - the trackers: `ROADMAP.md`, `CHANGELOG.md`;
-- the task registry: `tasks/README.md` (with `tasks/registry.toml`, `tasks/changes/README.md`).
+- the task registry: `tasks/README.md` (with `tasks/registry/`, `tasks/changes/README.md`).
 
 **In `docs/`:**
 - this index;

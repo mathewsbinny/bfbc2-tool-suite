@@ -8,8 +8,8 @@ use toml::Value;
 
 use super::render::{bench_sections, changelog_versions};
 use super::{
-    AGENT_STATES, CATEGORY_KEYS, LANES, Paths, REPOS, REQUIRED, Registry, TASK_KEYS, dump, field, list, py_repr, s,
-    truthy,
+    AGENT_STATES, CATEGORY_KEYS, LANES, Paths, REPOS, REQUIRED, Registry, SHARD_LIMIT, Shards, TASK_KEYS, dump_shards,
+    field, list, py_repr, s, truthy,
 };
 use crate::text::{read_text, repr};
 
@@ -28,17 +28,52 @@ fn lane_known(l: &str) -> bool {
     LANES.iter().any(|(k, _)| *k == l)
 }
 
-/// Every problem of the registry (`text` is the file as read, compared with its canonical form).
+/// The registry's files against their canonical form (`shards` as read; [`dump_shards`]), the size limit and the
+/// retired single file.
+fn layout_problems(reg: &Registry, shards: &Shards, paths: &Paths, out: &mut Vec<String>) {
+    let canon = dump_shards(reg);
+    for (name, text) in &canon {
+        match shards.iter().find(|(n, _)| n == name) {
+            None => out.push(format!(
+                "tasks/registry/{name}.toml is missing (run: bc2tools tasks --fmt)"
+            )),
+            Some((_, have)) if have != text => out.push(format!(
+                "tasks/registry/{name}.toml is not in its canonical form (run: bc2tools tasks --fmt)"
+            )),
+            Some(_) => {}
+        }
+        if text.len() >= SHARD_LIMIT {
+            out.push(format!(
+                "tasks/registry/{name}.toml: {} bytes, at or over the {SHARD_LIMIT}-byte limit of a pushed file",
+                text.len()
+            ));
+        }
+    }
+    for (name, _) in shards {
+        if !canon.iter().any(|(n, _)| n == name) {
+            out.push(format!(
+                "tasks/registry/{name}.toml holds no lane's tasks (run: bc2tools tasks --fmt)"
+            ));
+        }
+    }
+    if paths.legacy_registry().exists() {
+        out.push(
+            "tasks/registry.toml: the registry is split into tasks/registry/<lane>.toml; move its tasks there and \
+             delete it"
+                .to_owned(),
+        );
+    }
+}
+
+/// Every problem of the registry (`shards` are its files as read, compared with their canonical form).
 #[must_use]
 #[allow(
     clippy::too_many_lines,
     reason = "one check after another, as the Python's problems()"
 )]
-pub fn problems(reg: &Registry, text: &str, paths: &Paths) -> Vec<String> {
+pub fn problems(reg: &Registry, shards: &Shards, paths: &Paths) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
-    if dump(reg) != text {
-        out.push("tasks/registry.toml is not in its canonical form (run: bc2tools tasks --fmt)".to_owned());
-    }
+    layout_problems(reg, shards, paths, &mut out);
     let cats: Vec<&str> = reg.category.iter().map(|c| s(c, "id")).collect();
     if cats.iter().collect::<HashSet<_>>().len() != cats.len() {
         out.push("a category id is used twice".to_owned());

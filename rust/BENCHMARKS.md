@@ -3,7 +3,7 @@
 This file holds measurements and proofs only: timings, parity runs, oracle results and what a round left. It has
 one section per round, headed `## <round code>: <subject> (<date>, branch ...)`. Sections are in the order they were
 written, not sorted by date. A new round appends its section at the end and names it in its task's `benchmarks`
-field in `tasks/registry.toml`. The registry is the index of which round has which section, and `ROADMAP.md`'s Done
+field in `tasks/registry/`. The registry is the index of which round has which section, and `ROADMAP.md`'s Done
 list links each section from its round's line. The older sections are in `BENCHMARKS_ARCHIVE_1.md`; the spec
 cites that file by line, so edit it line-neutrally. Other records live elsewhere:
 - what a round changed for users: `CHANGELOG.md`;
@@ -7711,3 +7711,15 @@ DbxEditGUI's recording (round GR4) against the inspector, replayed on DICE's fil
 - **Fresh machine** (`bfbc2 bf1943import list ske01`, empty `BF1943_SOURCE_INDEX` folder, the user's copy, debug
   build): 4.3 s cold (every bundle checked, `<key>.json` index written, 4.0 MB), 0.23 s warm (index read). Before
   this round the cold run stopped with the "retired in round PX4" error.
+
+## REGISTRY-SPLIT: the task registry in one file per lane (2026-12-11)
+
+- **Before:** `tasks/registry.toml`, 1,022,980 bytes (origin/main 3bcefa7d), 1,068 tasks. **After** (canonical
+  form, LF): `meta.toml` 9,736, `next.toml` 241,820, `bfo.toml` 10,891, `later.toml` 106,077, `hold.toml` 6,257,
+  `done.toml` 507,383, `dropped.toml` 124,410 bytes (no `run` or `merge` tasks at the split). Largest: `done.toml`,
+  51% of the limit.
+- **Content:** the shards' non-blank lines, sorted, equal the old file's (15,305 lines each).
+- **Outputs byte-identical:** origin/main's `bc2tools tasks` on the old file, then this round's on the shards, the
+  three outputs first emptied (ROADMAP.md's generated part cut to its markers): ROADMAP.md SHA-256 `ceb0d398...`,
+  `tasks/board.json` `ea5ef00e...`, battlefield-opfor's `TASKS.md` (a scratch copy of its committed docs)
+  `59bd3585...`, the same before and after.
