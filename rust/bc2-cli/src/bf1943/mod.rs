@@ -199,7 +199,7 @@ fn error(py: &mut Py, p: &Parser, message: &str) -> PyResult<i32> {
 fn open(py: &mut Py) -> PyResult<(crate::bf1943src::Source, bc2_convert::meshview::Index, String)> {
     let suite = bc2_pyrt::py::suite_root().to_string_lossy().into_owned();
     let folder = crate::bf1943src::default_source(&suite, py);
-    let src = crate::bf1943src::Source::open_reading(&folder, &suite).map_err(|e| match e {
+    let src = crate::bf1943src::Source::open(&folder).map_err(|e| match e {
         // uncaught here: the traceback names the module's class
         Fail::Err(mut e) if e.kind == "Bf1943ImportError" => {
             "bf1943import.Bf1943ImportError".clone_into(&mut e.kind);

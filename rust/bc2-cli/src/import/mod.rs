@@ -53,13 +53,18 @@ data), sounds.
 The game copy and the source are never written; <out> may not lie inside either.""""#;
 const SOLDIER: &str = "characters/skeletons/ske01.res";
 
+mod fbrb1943;
+
 /// The group's tools.
-pub const TOOLS: &[Tool] = &[Tool {
-    name: "bf1943import",
-    script: "bfbc2-bf1943-import\\bf1943import.py",
-    log: Some("bf1943import"),
-    run,
-}];
+pub const TOOLS: &[Tool] = &[
+    Tool {
+        name: "bf1943import",
+        script: "bfbc2-bf1943-import\\bf1943import.py",
+        log: Some("bf1943import"),
+        run,
+    },
+    fbrb1943::TOOL,
+];
 
 /// `NOT_YET`
 fn not_yet(kind: &str) -> Option<&'static str> {
@@ -365,7 +370,7 @@ pub fn run(py: &mut Py, argv: &[String]) -> PyResult<i32> {
     let folder = opt("--source")
         .filter(|s| !s.is_empty())
         .map_or_else(|| default_source(&suite, py), str::to_owned);
-    let source = Source::open(&folder, &suite)?;
+    let source = Source::open(&folder)?;
     let filters: Vec<String> = positional.iter().skip(1).map(|s| (*s).to_owned()).collect();
     match cmd {
         "list" => {

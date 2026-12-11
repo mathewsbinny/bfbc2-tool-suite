@@ -150,7 +150,8 @@ pub const SPECS: &[Spec] = &[
     suite(
         "bf1943source",
         "BF1943_SOURCE_INDEX",
-        &[".pkl", ".points"],
+        // .json: the index since round BF43-READER-RS (.pkl: the Python's, left to age out)
+        &[".json", ".pkl", ".points"],
         "BF1943_SOURCE_INDEX_MB",
         MB,
         64.0,

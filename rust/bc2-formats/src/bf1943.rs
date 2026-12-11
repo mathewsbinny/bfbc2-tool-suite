@@ -1,8 +1,12 @@
-//! Battlefield 1943's Xbox 360 bundles (`.fbrb`, version 2 of the format, big-endian): the one reader of the suite
-//! (round PR1b-1-rest), used by `bf1943import.Source` (through `bc2_native`) and by `bfbc2 bf1943import` / `texqa`.
+//! Battlefield 1943's Xbox 360 bundles (`.fbrb`, version 2 of the format, big-endian): the one reader and writer of
+//! the suite (round PR1b-1-rest; whole in Rust since round BF43-READER-RS), used by `bfbc2 bf1943import`, `fbrb1943`,
+//! `texqa`, `xdiff` and the BF1943 parity tools.
 //!
-//! - [`check`]: the BF1943 tool suite's `fbrb1943.Bundle(raw)` verdict on a whole file (the bundles it refuses
-//!   left out by `Source`), a port of the version whose SHA-1 is [`READER_SHA1`];
+//! - [`Bundle`]: `fbrb1943.Bundle(raw)` - a whole bundle read with the reference's checks and its refusal texts
+//!   ([`Bundle::parse`]), an entry's bytes ([`Bundle::data`]), and the bundle written back with entries replaced
+//!   ([`Bundle::build`], [`gzip_member`]); [`check`] is its verdict without the payload kept, [`foreign_layout`]
+//!   the game's own `build_overlay-00.fbrb` layout the reader refuses. [`READER_ID`] names this reader's rules
+//!   (it stamps `Source`'s index); [`READER_SHA1`] the reference version they port;
 //! - [`gunzip`]: Python's `gzip.decompress` (every member, zero padding between members skipped);
 //! - [`Payloads`]: an entry's bytes from a compressed payload through restart points ([`crate::restart`]): the
 //!   payload is decompressed once (by any process: the points are kept on disk, by the payload's content), then
@@ -20,7 +24,8 @@
     reason = "fbrb1943.Bundle's reads: every index after its bound is checked, as the reader checks them"
 )]
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
+use std::fmt::Write as _;
 use std::fs::File;
 use std::io::{self, BufReader, Read, Seek, SeekFrom};
 use std::path::PathBuf;
@@ -28,9 +33,13 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use crate::restart::{self, Index, RestartError, Spans};
 
-/// `fbrb1943.py`'s SHA-1 (bf1943-tool-suite e56d878; the suite's copy since round BF43-SUITE-RETIRE:
-/// `rust/bc2-formats/reference/fbrb1943.py.txt`): the reader [`check`] follows.
+/// The reference version [`Bundle`] ports: `fbrb1943.py`'s SHA-1 (bf1943-tool-suite e56d878; kept for provenance as
+/// `rust/bc2-formats/reference/fbrb1943.py.txt`, never read at run time since round BF43-READER-RS).
 pub const READER_SHA1: &str = "ad8238401cd380f834b2b1ae30606a8ca4783db3";
+/// This reader's version id: which bundles [`check`] takes and what it makes of them. `Source`'s index is stamped
+/// with it (an index of another reader is read again), so it changes whenever [`Bundle::parse`]'s verdict or its
+/// entries could change.
+pub const READER_ID: &str = "bc2-formats bf1943 reader 1 (fbrb1943.py ad8238401cd3)";
 /// The output between a compressed payload's restart points (`bf1943import.SPAN`).
 pub const SPAN: u64 = restart::SPAN;
 /// The environment variable bounding the process's restart points, MiB (`bf1943import.RESTARTS_ENV`).
@@ -147,76 +156,358 @@ fn be(b: &[u8], at: usize) -> Option<u32> {
     b.get(at..at + 4)?.try_into().ok().map(u32::from_be_bytes)
 }
 
+/// Why a bundle was refused or could not be rebuilt: the reference's `ValueError` / `KeyError` text.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("{0}")]
+pub struct BundleError(pub String);
+
+fn refused<T>(why: impl Into<String>) -> Result<T, BundleError> {
+    Err(BundleError(why.into()))
+}
+
+/// A whole bundle in memory (`fbrb1943.Bundle(raw)`): its directory, entries and (decompressed) payload, and what
+/// [`Bundle::build`] needs to write it back in the same layout.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Bundle {
+    /// The file's length.
+    pub raw_len: u64,
+    /// The decompressed directory.
+    pub directory: Vec<u8>,
+    /// The entries, in the directory's order.
+    pub entries: Vec<Entry>,
+    /// Whether the payload is gzip.
+    pub compressed: bool,
+    /// Where the payload starts in the file.
+    pub payload_at: u64,
+    /// The decompressed payload.
+    pub payload: Vec<u8>,
+    /// The directory's gzip header (`raw[8:18]`, as many of those bytes as the file has).
+    pub dir_header: Vec<u8>,
+    /// The payload's gzip header (its first 10 bytes) when it is compressed.
+    pub payload_header: Option<Vec<u8>>,
+    entries_at: usize,
+    tail_at: usize,
+}
+
+/// What [`Bundle::build`] writes: the bundle's bytes, its directory and its payload (both decompressed).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Built {
+    /// The whole bundle file.
+    pub bundle: Vec<u8>,
+    /// The directory, decompressed.
+    pub directory: Vec<u8>,
+    /// The payload, decompressed.
+    pub payload: Vec<u8>,
+}
+
+impl Bundle {
+    /// `fbrb1943.Bundle(raw)`: the bundle, or the reference's `ValueError` text for a file it refuses (anything but
+    /// a whole version-2 bundle whose entries lie contiguous in directory order and cover the payload).
+    ///
+    /// # Errors
+    /// [`BundleError`]: the reason, in the reference's words.
+    #[allow(
+        clippy::too_many_lines,
+        reason = "the reference's constructor, check by check in its order (each refusal its own text)"
+    )]
+    pub fn parse(raw: &[u8]) -> Result<Self, BundleError> {
+        if raw.get(..4) != Some(b"FbRB".as_slice()) {
+            return refused("not an FbRB bundle");
+        }
+        if raw.len() < 8 {
+            return refused(format!(
+                "damaged bundle: {} bytes, cut inside its 8-byte header",
+                raw.len()
+            ));
+        }
+        let cut = be(raw, 4).map_or(0, |c| c as usize);
+        if 8 + cut > raw.len() {
+            return refused(format!(
+                "damaged bundle: a directory of {cut} bytes runs past the end of the file ({} bytes)",
+                raw.len()
+            ));
+        }
+        let dir_header = raw[8..raw.len().min(18)].to_vec();
+        let Some(dir) = gunzip(&raw[8..8 + cut]) else {
+            return refused("damaged bundle: its directory is not whole gzip data");
+        };
+        if dir.len() < 12 || be(&dir, 0) != Some(2) {
+            return refused("unsupported directory version");
+        }
+        let strlen = be(&dir, 4).map_or(0, |s| s as usize);
+        if 12 + strlen > dir.len() {
+            return refused(format!(
+                "damaged bundle: a string table of {strlen} bytes runs past its directory"
+            ));
+        }
+        let count = be(&dir, 8 + strlen).map_or(0, |c| c as usize);
+        let entries_at = 12 + strlen;
+        let tail_at = count
+            .checked_mul(24)
+            .and_then(|n| n.checked_add(entries_at))
+            .unwrap_or(usize::MAX);
+        if tail_at.checked_add(5) != Some(dir.len()) {
+            return refused("unexpected directory length");
+        }
+        let compressed = dir[tail_at] != 0;
+        let body = &raw[8 + cut..];
+        let payload_header = compressed.then(|| body[..body.len().min(10)].to_vec());
+        let payload = if compressed {
+            let Some(p) = gunzip(body) else {
+                return refused("damaged bundle: its payload is not whole gzip data");
+            };
+            p
+        } else {
+            body.to_vec()
+        };
+        if be(&dir, tail_at + 1).map(u64::from) != Some(payload.len() as u64) {
+            return refused("payload size differs from the directory");
+        }
+        // cstr: a NUL inside the table (directory.find(0, 8 + offset, entries_at - 4)), ASCII
+        let cstr = |offset: u32| -> Result<String, BundleError> {
+            let start = 8 + offset as usize;
+            let Some(z) = dir
+                .get(start..entries_at - 4)
+                .and_then(|t| t.iter().position(|&c| c == 0))
+            else {
+                return refused(format!(
+                    "damaged bundle: a name at {offset} of the string table does not end inside it"
+                ));
+            };
+            let s = &dir[start..start + z];
+            if !s.is_ascii() {
+                return refused(format!(
+                    "damaged bundle: the name at {offset} of the string table is not ASCII"
+                ));
+            }
+            Ok(String::from_utf8_lossy(s).into_owned())
+        };
+        let mut entries = Vec::with_capacity(count);
+        let mut repeated = Vec::with_capacity(count);
+        for k in 0..count {
+            let at = entries_at + 24 * k;
+            let w = |i: usize| be(&dir, at + 4 * i).unwrap_or(0);
+            let (name, flags, offset, size, size2, kind) = (w(0), w(1), w(2), w(3), w(4), w(5));
+            entries.push(Entry {
+                name: cstr(name)?,
+                kind: cstr(kind)?,
+                flags,
+                offset,
+                size,
+            });
+            repeated.push(size2);
+        }
+        let mut pos: u64 = 0;
+        for (e, size2) in entries.iter().zip(repeated) {
+            if u64::from(e.offset) != pos || e.size != size2 {
+                return refused(format!("entry layout differs from the observed convention: {}", e.name));
+            }
+            pos += u64::from(e.size);
+        }
+        if pos != payload.len() as u64 {
+            return refused("entries do not cover the payload");
+        }
+        Ok(Self {
+            raw_len: raw.len() as u64,
+            directory: dir,
+            entries,
+            compressed,
+            payload_at: 8 + cut as u64,
+            payload,
+            dir_header,
+            payload_header,
+            entries_at,
+            tail_at,
+        })
+    }
+
+    /// `Bundle.data(name)`: the bytes of the first entry named `name` (exactly), or `None`.
+    #[must_use]
+    pub fn data(&self, name: &str) -> Option<&[u8]> {
+        let e = self.entries.iter().find(|e| e.name == name)?;
+        self.entry_data(e)
+    }
+
+    /// An entry's bytes in the payload.
+    #[must_use]
+    pub fn entry_data(&self, e: &Entry) -> Option<&[u8]> {
+        let lo = e.offset as usize;
+        self.payload.get(lo..lo + e.size as usize)
+    }
+
+    /// `Bundle.build(replace)`: the bundle with the entries named in `replace` given new bytes (every entry of such a
+    /// name); every other byte of the layout kept (the directory's offsets and sizes and the payload's size rewritten).
+    /// With nothing replaced the directory and the (decompressed) payload are the original's byte for byte; a
+    /// compressed part's gzip bytes are this encoder's ([`gzip_member`]).
+    ///
+    /// # Errors
+    /// [`BundleError`]: a name not in the bundle (`not in the bundle: [...]`), or a gzip header that is not the
+    /// plain one (flag byte 0) this writer reuses.
+    pub fn build(&self, replace: &BTreeMap<String, Vec<u8>>) -> Result<Built, BundleError> {
+        let missing: Vec<&String> = replace
+            .keys()
+            .filter(|n| !self.entries.iter().any(|e| &e.name == *n))
+            .collect();
+        if !missing.is_empty() {
+            let list: Vec<String> = missing.iter().map(|n| py_repr(n)).collect();
+            return refused(format!("not in the bundle: [{}]", list.join(", ")));
+        }
+        for (what, header) in [
+            ("directory", Some(&self.dir_header)),
+            ("payload", self.payload_header.as_ref()),
+        ] {
+            let Some(h) = header else { continue };
+            if h.len() < 10 || h[..3] != [0x1f, 0x8b, 0x08] || h[3] != 0 {
+                let flag = h.get(3).map_or_else(|| "-".to_owned(), u8::to_string);
+                let hex = h.iter().fold(String::new(), |mut o, b| {
+                    let _ = write!(o, "{b:02x}");
+                    o
+                });
+                return refused(format!(
+                    "the {what}'s gzip header ({hex}) is not the plain one this tool rebuilds (flag byte {flag}, \
+                     not 0); not rebuilt"
+                ));
+            }
+        }
+        let mut directory = self.directory.clone();
+        let mut payload = Vec::with_capacity(self.payload.len());
+        for (k, e) in self.entries.iter().enumerate() {
+            let data: &[u8] = match replace.get(&e.name) {
+                Some(d) => d,
+                None => self.entry_data(e).unwrap_or_default(),
+            };
+            let at = self.entries_at + 24 * k + 8;
+            let pos = payload.len() as u32;
+            let len = data.len() as u32;
+            directory[at..at + 4].copy_from_slice(&pos.to_be_bytes());
+            directory[at + 4..at + 8].copy_from_slice(&len.to_be_bytes());
+            directory[at + 8..at + 12].copy_from_slice(&len.to_be_bytes());
+            payload.extend_from_slice(data);
+        }
+        let plen = payload.len() as u32;
+        directory[self.tail_at + 1..self.tail_at + 5].copy_from_slice(&plen.to_be_bytes());
+        let packed = gzip_member(&directory, &self.dir_header);
+        let mut bundle = Vec::with_capacity(8 + packed.len() + payload.len());
+        bundle.extend_from_slice(b"FbRB");
+        bundle.extend_from_slice(&(packed.len() as u32).to_be_bytes());
+        bundle.extend_from_slice(&packed);
+        match &self.payload_header {
+            Some(h) if self.compressed => bundle.extend_from_slice(&gzip_member(&payload, h)),
+            _ => bundle.extend_from_slice(&payload),
+        }
+        Ok(Built {
+            bundle,
+            directory,
+            payload,
+        })
+    }
+}
+
+/// Python's `repr()` of a name (single quotes unless it holds one and no double quote; `\\` and the quote escaped).
+fn py_repr(s: &str) -> String {
+    let q = if s.contains('\'') && !s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push(q);
+    for c in s.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if c == q => {
+                out.push('\\');
+                out.push(c);
+            }
+            c if (c as u32) < 0x20 || c as u32 == 0x7f => {
+                let _ = write!(out, "\\x{:02x}", c as u32);
+            }
+            c => out.push(c),
+        }
+    }
+    out.push(q);
+    out
+}
+
+/// `fbrb1943.gzip_member(data, template_header)`: one gzip member of `data` with the template's 10-byte header (the
+/// mtime, flags and OS byte DICE's tools wrote), raw deflate at level 9, then the CRC-32 and length. The reference
+/// used zlib's `memLevel` 9 where this encoder uses its own; the compressed bytes may differ, the content does not
+/// (the game reads the decompressed content).
+#[must_use]
+pub fn gzip_member(data: &[u8], template_header: &[u8]) -> Vec<u8> {
+    use std::io::Write as _;
+    let mut out = template_header.get(..10).unwrap_or(template_header).to_vec();
+    let mut enc = flate2::write::DeflateEncoder::new(&mut out, flate2::Compression::new(9));
+    // writing into a Vec cannot fail
+    let _ = enc.write_all(data);
+    let _ = enc.finish();
+    let mut h = flate2::Crc::new();
+    h.update(data);
+    out.extend_from_slice(&h.sum().to_le_bytes());
+    out.extend_from_slice(&((data.len() as u64 & 0xFFFF_FFFF) as u32).to_le_bytes());
+    out
+}
+
 /// `fbrb1943.Bundle(raw)`'s verdict on a whole bundle file: `None` where it raises `ValueError` (the bundle is
-/// refused). The payload is decompressed to check it and not kept.
+/// refused). The payload is decompressed to check it and not kept ([`Bundle::parse`] for the reason and the bytes).
 #[must_use]
 pub fn check(raw: &[u8]) -> Option<Checked> {
-    if raw.get(..4) != Some(b"FbRB".as_slice()) || raw.len() < 8 {
-        return None;
+    let b = Bundle::parse(raw).ok()?;
+    Some(Checked {
+        payload_len: b.payload.len() as u64,
+        entries: b.entries,
+        compressed: b.compressed,
+        payload_at: b.payload_at,
+    })
+}
+
+/// `fbrb1943.foreign_layout(path)`: whether the file is a version-2 bundle whose directory lists its entries out of
+/// the contiguous order every bundle this reader takes has (the game's `build_overlay-00.fbrb` is one); false for
+/// anything else, an unreadable file included. Reads the gzip directory only.
+#[must_use]
+pub fn foreign_layout(path: &std::path::Path) -> bool {
+    let Ok(mut f) = File::open(path) else { return false };
+    let mut head = [0u8; 8];
+    if f.read_exact(&mut head).is_err() || head[..4] != *b"FbRB" {
+        return false;
     }
-    let cut = be(raw, 4)? as usize;
-    if 8 + cut > raw.len() {
-        return None;
+    let cut = u32::from_be_bytes([head[4], head[5], head[6], head[7]]);
+    if cut > 1 << 26 {
+        return false;
     }
-    let dir = gunzip(&raw[8..8 + cut])?;
-    if dir.len() < 12 || be(&dir, 0)? != 2 {
-        return None;
+    let mut zdir = Vec::new();
+    if (&mut f).take(u64::from(cut)).read_to_end(&mut zdir).is_err() {
+        return false;
     }
-    let strlen = be(&dir, 4)? as usize;
-    if 12 + strlen > dir.len() {
-        return None;
+    let Some(dir) = gunzip(&zdir) else { return false };
+    if be(&dir, 0) != Some(2) {
+        return false;
     }
-    let count = be(&dir, 8 + strlen)? as usize;
-    let entries_at = 12 + strlen;
-    let tail_at = entries_at.checked_add(count.checked_mul(24)?)?;
-    if tail_at + 5 != dir.len() {
-        return None;
-    }
-    let compressed = dir[tail_at] != 0;
-    let body = &raw[8 + cut..];
-    let payload_len = if compressed { gunzip(body)?.len() } else { body.len() };
-    if be(&dir, tail_at + 1)? as usize != payload_len {
-        return None;
-    }
-    // cstr: a NUL inside the table (directory.find(0, 8 + offset, entries_at - 4)), ASCII
-    let cstr = |offset: u32| -> Option<String> {
-        let start = 8 + offset as usize;
-        let end = entries_at - 4;
-        let z = dir.get(start..end)?.iter().position(|&c| c == 0)?;
-        let s = &dir[start..start + z];
-        if !s.is_ascii() {
-            return None;
-        }
-        Some(String::from_utf8_lossy(s).into_owned())
+    let Some(strlen) = be(&dir, 4).map(|s| s as usize) else {
+        return false;
     };
-    let mut entries = Vec::with_capacity(count);
+    let Some(count) = be(&dir, 8 + strlen) else {
+        return false;
+    };
     let mut pos: u64 = 0;
-    for k in 0..count {
-        let at = entries_at + 24 * k;
+    for k in 0..count as usize {
+        let at = 12 + strlen + 24 * k;
         let w = |i: usize| be(&dir, at + 4 * i);
-        let (name, flags, offset, size, size2, kind) = (w(0)?, w(1)?, w(2)?, w(3)?, w(4)?, w(5)?);
-        let e = Entry {
-            name: cstr(name)?,
-            kind: cstr(kind)?,
-            flags,
-            offset,
-            size,
+        let (Some(offset), Some(size), Some(size2)) = (w(2), w(3), w(4)) else {
+            return false; // struct.error
         };
-        if u64::from(e.offset) != pos || size != size2 {
-            return None;
+        if w(5).is_none() {
+            return false;
+        }
+        if u64::from(offset) != pos || size != size2 {
+            return true;
         }
         pos += u64::from(size);
-        entries.push(e);
     }
-    if pos != payload_len as u64 {
-        return None;
-    }
-    Some(Checked {
-        entries,
-        compressed,
-        payload_at: 8 + cut as u64,
-        payload_len: payload_len as u64,
-    })
+    false
 }
 
 /// Why a read failed (`bf1943import.Bf1943ImportError`'s cases).
@@ -774,5 +1065,178 @@ mod tests {
         let got = p.read(&r, u64::from(e.offset), u64::from(e.size), store, Budgets::from_env());
         assert!(got.is_err());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn refusal(raw: &[u8]) -> String {
+        Bundle::parse(raw).unwrap_err().0
+    }
+
+    /// Every `ValueError` of `fbrb1943.Bundle(raw)`, in its words (the gzip ones without Python's exception names).
+    #[test]
+    fn parse_refuses_as_the_reference() {
+        assert_eq!(refusal(b"FbRX0000"), "not an FbRB bundle");
+        assert_eq!(
+            refusal(b"FbRB\0\0"),
+            "damaged bundle: 6 bytes, cut inside its 8-byte header"
+        );
+        assert_eq!(
+            refusal(b"FbRB\0\0\0\x09abc"),
+            "damaged bundle: a directory of 9 bytes runs past the end of the file (11 bytes)"
+        );
+        assert_eq!(
+            refusal(b"FbRB\0\0\0\x03abc"),
+            "damaged bundle: its directory is not whole gzip data"
+        );
+        let with_dir = |dir: &[u8], body: &[u8]| {
+            let z = gz(dir);
+            let mut raw = b"FbRB".to_vec();
+            raw.extend((z.len() as u32).to_be_bytes());
+            raw.extend(z);
+            raw.extend(body);
+            raw
+        };
+        let mut v3 = vec![0, 0, 0, 3];
+        v3.extend([0u8; 12]);
+        assert_eq!(refusal(&with_dir(&v3, b"")), "unsupported directory version");
+        let mut long = vec![0, 0, 0, 2, 0, 0, 1, 0];
+        long.extend([0u8; 8]);
+        assert_eq!(
+            refusal(&with_dir(&long, b"")),
+            "damaged bundle: a string table of 256 bytes runs past its directory"
+        );
+        let good = bundle(&[("a", b"xy"), ("b", b"z")], false, false);
+        let c = check(&good).unwrap();
+        // the directory one byte longer
+        let b = Bundle::parse(&good).unwrap();
+        let mut d = b.directory.clone();
+        d.push(0);
+        assert_eq!(refusal(&with_dir(&d, b"xyz")), "unexpected directory length");
+        // the payload one byte short of the directory's size
+        assert_eq!(
+            refusal(&with_dir(&b.directory, b"xy")),
+            "payload size differs from the directory"
+        );
+        // a compressed payload that is not gzip
+        let mut z = b.directory.clone();
+        let tail = z.len() - 5;
+        z[tail] = 1;
+        assert_eq!(
+            refusal(&with_dir(&z, b"xyz")),
+            "damaged bundle: its payload is not whole gzip data"
+        );
+        // a name offset past the table; a name that is not ASCII
+        let mut d = b.directory.clone();
+        let entries_at = b.entries_at;
+        d[entries_at..entries_at + 4].copy_from_slice(&999u32.to_be_bytes());
+        assert_eq!(
+            refusal(&with_dir(&d, b"xyz")),
+            "damaged bundle: a name at 999 of the string table does not end inside it"
+        );
+        let mut d = b.directory.clone();
+        let name_at = 8 + d[entries_at..entries_at + 4]
+            .iter()
+            .fold(0usize, |a, &x| a * 256 + usize::from(x));
+        d[name_at] = 0xC9;
+        assert_eq!(
+            refusal(&with_dir(&d, b"xyz")),
+            format!(
+                "damaged bundle: the name at {} of the string table is not ASCII",
+                name_at - 8
+            )
+        );
+        // size2 differing; entries out of order; entries short of the payload
+        let mut d = b.directory.clone();
+        d[entries_at + 16..entries_at + 20].copy_from_slice(&3u32.to_be_bytes());
+        assert_eq!(
+            refusal(&with_dir(&d, b"xyz")),
+            "entry layout differs from the observed convention: a"
+        );
+        assert!(foreign_layout_bytes(&with_dir(&d, b"xyz")));
+        let mut d = b.directory.clone();
+        let len = d.len();
+        d[len - 4..].copy_from_slice(&4u32.to_be_bytes());
+        assert_eq!(refusal(&with_dir(&d, b"xyzw")), "entries do not cover the payload");
+        assert!(!foreign_layout_bytes(&with_dir(&d, b"xyzw")));
+        assert!(!foreign_layout_bytes(b"not a bundle"));
+        assert!(!foreign_layout_bytes(&good));
+        assert_eq!(c.entries.len(), 2);
+    }
+
+    fn foreign_layout_bytes(raw: &[u8]) -> bool {
+        let p = std::env::temp_dir().join(format!("bc2-bf1943-foreign-{}-{}.fbrb", std::process::id(), raw.len()));
+        std::fs::write(&p, raw).unwrap();
+        let got = foreign_layout(&p);
+        let _ = std::fs::remove_file(&p);
+        got
+    }
+
+    /// `Bundle.build`: with nothing replaced the directory and payload come back byte for byte; replaced entries move
+    /// the later offsets; the result reads back; unknown names and gzip headers with fields are refused.
+    #[test]
+    fn build_as_the_reference() {
+        for compressed in [false, true] {
+            let raw = bundle(&[("a/one", b"hello"), ("B", b""), ("c", b"world!")], compressed, false);
+            let b = Bundle::parse(&raw).unwrap();
+            assert_eq!(b.data("a/one").unwrap(), b"hello");
+            assert_eq!(b.data("c").unwrap(), b"world!");
+            assert!(b.data("A/ONE").is_none());
+            let same = b.build(&BTreeMap::new()).unwrap();
+            assert_eq!(same.directory, b.directory);
+            assert_eq!(same.payload, b.payload);
+            if !compressed {
+                // a stored payload: only the directory's gzip bytes may differ
+                assert_eq!(
+                    same.bundle[8 + (same.bundle.len() - 8 - b.payload.len())..],
+                    b.payload[..]
+                );
+            }
+            let back = Bundle::parse(&same.bundle).unwrap();
+            assert_eq!(
+                (back.entries.clone(), back.payload.clone()),
+                (b.entries.clone(), b.payload.clone())
+            );
+            assert_eq!(back.dir_header, b.dir_header);
+            assert_eq!(back.payload_header, b.payload_header);
+            let mut rep = BTreeMap::new();
+            rep.insert("a/one".to_owned(), b"HELLO, LONGER".to_vec());
+            let out = b.build(&rep).unwrap();
+            let r = Bundle::parse(&out.bundle).unwrap();
+            assert_eq!(r.data("a/one").unwrap(), b"HELLO, LONGER");
+            assert_eq!(r.data("c").unwrap(), b"world!");
+            assert_eq!(r.entries[2].offset, 13);
+            assert_eq!(r.compressed, compressed);
+            rep.insert("zz".to_owned(), Vec::new());
+            rep.insert("it's".to_owned(), Vec::new());
+            assert_eq!(b.build(&rep).unwrap_err().0, "not in the bundle: [\"it's\", 'zz']");
+        }
+        let raw = bundle(&[("a", b"x")], false, false);
+        let mut b = Bundle::parse(&raw).unwrap();
+        b.dir_header[3] = 8;
+        let e = b.build(&BTreeMap::new()).unwrap_err().0;
+        assert!(
+            e.starts_with("the directory's gzip header (1f8b0808") && e.contains("flag byte 8, not 0"),
+            "{e}"
+        );
+    }
+
+    /// The reference kept for provenance is the version [`Bundle`] ports (a line-ending conversion would change it).
+    #[test]
+    fn reference_copy_is_the_ported_version() {
+        let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("reference")
+            .join("fbrb1943.py.txt");
+        let mut h = sha1_smol::Sha1::new();
+        h.update(&std::fs::read(p).unwrap());
+        assert_eq!(h.digest().to_string(), READER_SHA1);
+    }
+
+    #[test]
+    fn gzip_member_keeps_the_template_header() {
+        let header = [0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0x0b];
+        let data = noise(70_000, 3);
+        let m = gzip_member(&data, &header);
+        assert_eq!(m[..10], header);
+        assert_eq!(gunzip(&m).unwrap(), data);
+        assert_eq!(gunzip(&gzip_member(b"", &header)).unwrap(), b"");
     }
 }

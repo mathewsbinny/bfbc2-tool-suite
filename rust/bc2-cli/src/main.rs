@@ -287,7 +287,7 @@ const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      harness, texqa ...   the map and bot test harness, the texture QA\n  \
      shaderdb, renderqa, xdiff ...   the shader tools\n  \
      dbxcatalogue, dbxparity, portparity ...   the BF1943 importer's catalogue and parity checks\n  \
-     apt, stfs, xiso, bf1943import ...   the console readers, the BF1943 importer\n  \
+     apt, stfs, xiso, bf1943import, fbrb1943 ...   the console readers, the BF1943 importer and bundle tool\n  \
      --source-hash   the Rust sources' fingerprint this binary was built from\n  \
      --version   the suite's version\n";
 

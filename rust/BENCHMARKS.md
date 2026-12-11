@@ -7699,3 +7699,15 @@ DbxEditGUI's recording (round GR4) against the inspector, replayed on DICE's fil
   `levels\mp_005\shaders.dbx`. From `Dist\win32`: `levels\SP_01.dbx`, `Terrains\MP_005\MP_005.dbx` (both also in
   `Package\` with other bytes); every other file matched its `Dist\win32` copy.
 - The data root's prepared `work\opfor-bfbc2\levels\mp_005\dist\levels\MP_005.dbx` (Dec 1) is the shipped copy.
+
+## BF43-READER-RS (2026-12-11): BF1943's bundle reader Rust alone
+
+- **Parity with the Python reader** (`bc2-cli/tests/fbrb1943.rs::python_index_parity_on_the_users_copy`, game tier,
+  run with `BF1943_XENON` = the data registry's copy and `BF1943_PYTHON_INDEX` = the Python's last `bf1943source`
+  pickle of the same bundles): 85 rows; 82 bundles taken with the same entries (name, type, flags, offset, size),
+  compressed flag, payload start and length; the same 3 refused (`async/ondemand_awards-00`,
+  `async/ondemand_sounds-00`, `build_overlay-00`); all 82 rebuilt by `Bundle::build` with nothing replaced to the
+  same directory and decompressed payload, byte for byte, and read back. 46 s (debug build, opt-level 1).
+- **Fresh machine** (`bfbc2 bf1943import list ske01`, empty `BF1943_SOURCE_INDEX` folder, the user's copy, debug
+  build): 4.3 s cold (every bundle checked, `<key>.json` index written, 4.0 MB), 0.23 s warm (index read). Before
+  this round the cold run stopped with the "retired in round PX4" error.

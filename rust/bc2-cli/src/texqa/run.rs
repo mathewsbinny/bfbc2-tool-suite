@@ -895,8 +895,7 @@ pub fn main(py: &mut Py, argv: &[String]) -> PyResult<i32> {
             crate::bf1943src::default_source(&suite, py)
         };
         if pyos::isdir(&folder) {
-            let suite = suite_root().to_string_lossy().into_owned();
-            bf1943_src = Some(crate::bf1943src::Source::open(&folder, &suite)?);
+            bf1943_src = Some(crate::bf1943src::Source::open(&folder)?);
         } else {
             py.print(&format!(
                 "no BF1943 source at {folder}: textures are compared with DICE's copies only"

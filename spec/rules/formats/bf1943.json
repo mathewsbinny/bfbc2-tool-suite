@@ -71,6 +71,39 @@
   {
    "evidence": [
     {
+     "kind": "code",
+     "ref": "rust/bc2-formats/src/bf1943.rs:213-322"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-formats/src/bf1943.rs:346-403"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/bf1943.rs::parse_refuses_as_the_reference"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-formats/src/bf1943.rs::build_as_the_reference"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-cli/tests/fbrb1943.rs::python_index_parity_on_the_users_copy"
+    },
+    {
+     "kind": "data",
+     "ref": "round BF43-READER-RS, 2026-12-11: the Rust reader against the Python reader's own index of the user's copy (85 rows): 82 taken with the same entries, flags, payload start and length, 3 refused; 82 rebuilt byte for byte"
+    }
+   ],
+   "file": "spec/formats/bf1943.md",
+   "id": "B43-BNDL-3",
+   "status": "implemented",
+   "title": "The reader takes a bundle only in the contiguous layout; 82 of 85",
+   "variants": "BF1943"
+  },
+  {
+   "evidence": [
+    {
      "kind": "data",
      "ref": "the extraction's level folders, 2026-11-22: the five listed"
     },

@@ -58,7 +58,7 @@ fn load_db_bytes(py: &mut Py, db: &str) -> PyResult<Vec<u8>> {
     }
     let suite = suite_root().to_string_lossy().into_owned();
     let folder = default_source(&suite, py);
-    let src = Source::open(&folder, &suite)?;
+    let src = Source::open(&folder)?;
     let key = match db.to_ascii_lowercase().as_str() {
         "wake" => "levels/wake_island_s/shaders/dx9_single.res".to_owned(),
         other => format!("levels/{other}/shaders/dx9_single.res"),
