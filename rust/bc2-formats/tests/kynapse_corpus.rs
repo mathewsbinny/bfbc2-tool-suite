@@ -1,5 +1,5 @@
 //! The Kynapse specification's corpus rules (`spec/formats/kynapse.md`, `spec/transforms/kynapse_generation.md`)
-//! checked on DICE's path data in battlefield-opfor's game copy (run by `run_tests.py game`; ignored by a plain
+//! checked on DICE's path data in battlefield-opfor's game copy (run by `bc2tools test game`; ignored by a plain
 //! `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test kynapse_corpus -- --ignored --nocapture

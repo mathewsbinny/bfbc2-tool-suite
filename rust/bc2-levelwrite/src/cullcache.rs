@@ -407,13 +407,4 @@ mod tests {
         assert!(other.get(p, e.level).is_none(), "another code's entry is a miss");
         let _ = std::fs::remove_dir_all(&dir);
     }
-
-    #[test]
-    fn code_id_as_python() {
-        // culltree._code_id() of a text: CACHE_VERSION and the first 16 hex digits of its SHA-1
-        let src = "x = 1\nCACHE_VERSION = 1\n";
-        let d = sha1_smol::Sha1::from(src.as_bytes()).digest().to_string();
-        assert_eq!(code_id(src).unwrap(), format!("1-{}", &d[..16]));
-        assert!(code_id("no version").is_none());
-    }
 }

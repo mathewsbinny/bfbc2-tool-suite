@@ -126,7 +126,7 @@ generated terrain and with MP_005's own heights imported (XVAL-TERR-4, XVAL-LVL-
 field). Whether the engine loads it stays a playtest's.
 
 [inferred: XEXP-BLD-2 (base bundles read at run time), XEXP-REG-1, XEXP-CHK-1; LVL-MODE-2]
-[test: rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks]
 [code: rust/bc2-levelwrite/src/export.rs:1920-1932]
 
 ### TGEN-REQ-6: Collision, water, navigation and cull trees
@@ -701,7 +701,7 @@ and paths as both (RD1), are later.
 
 ### TGEN-MAT-3: The donor's tiled layers are laid on new ground as the donor lays them
 
-Status: **verified** · Variants: PC
+Status: **implemented** · Variants: PC
 
 Round TG4 (`bc2_levelwrite::newterrain::paint_tiled`): each tiled layer of the donor (its weights read back from its
 patch maps and mask atlas, `terrainpaint::layer_weights`) is measured on the donor's own ground - its mean weight
@@ -723,9 +723,11 @@ left out (its cells with the sea floor need `Dunes_Asphalt_Seafloor_Destruction`
 clone); `Dirt` added to the material map for Dirtfloor's pair; `export::check` passes XVAL-TERR-4 (every patch map's
 shader in each staged database). How the painted layers look in game is unproven until a playtest.
 
-[test: rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks]
 [code: rust/bc2-levelwrite/src/newterrain.rs:889-1276]
 [code: rust/bc2-levelwrite/src/terrainpaint.rs:842-885]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### TGEN-VEG-1: Vegetation and props are placed as the level's model groups
 
@@ -849,7 +851,7 @@ is TG5's); the preference is DICE's.
 
 [test: rust/bc2-terragen/tests/vegetation.rs::every_biome_falls_on_dices_statistics]
 [test: rust/bc2-terragen/tests/vegetation.rs::a_placement_is_its_seeds]
-[test: rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks]
 [code: rust/bc2-terragen/src/vegetation.rs:692-1230]
 
 ### TGEN-VEG-4: DICE's model groups written again through the member writer are DICE's bytes

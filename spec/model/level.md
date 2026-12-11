@@ -324,7 +324,7 @@ Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited
 
 ### LEVEL-MG-4: The group's part counts must match the member's physics
 
-Status: **verified**
+Status: **observed**
 
 A group's physics resource lists one entry per placement and part, so it indexes each member's physics parts. For
 static, rigid and middle-growth groups the group uses exactly the member blueprint's physics part count; forest
@@ -333,7 +333,9 @@ count crashes the load at 0xAB4E58 (a part bitset set out of range).
 
 [data: every stock level's groups: 4,356 of 4,356 member types of static, rigid and middle-growth groups use exactly the member's part count]
 [exe: BFBC2Game.exe 0xAB4E58] [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1465-1476]
-[code: rust/bc2-install/src/levelbuild/gates.rs:198-290] [test: rust/bc2-install/tests/levelbuild.rs::model_groups_against_their_members]
+[code: retired: rust/bc2-install/src/levelbuild/gates.rs:198-290] [test: retired: rust/bc2-install/tests/levelbuild.rs::model_groups_against_their_members]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### LEVEL-MG-5: Member types lay the group file out in order
 

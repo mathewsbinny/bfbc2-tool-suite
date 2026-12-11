@@ -11,27 +11,26 @@ repository.workspace = true
 [dependencies]
 bc2-formats.workspace = true
 bc2-gamefs.workspace = true
-# EA-XMA decoded in process (wavport, soundport): the LGPL-2.1-or-later decoder, behind the xma feature (below)
-bc2-xma = { workspace = true, optional = true }
-# shadertranslate: BF1943's vertex shaders read for the translation plan (round OR3c)
-bc2-shader.workspace = true
+# the modules xenolith carries, re-exported (round TEST-PRUNE2: one copy, xenolith's)
+x360-frostbite.workspace = true
+x360-frostbite-shaders.workspace = true
+x360-havok.workspace = true
+x360-granny.workspace = true
 thiserror.workspace = true
 rayon.workspace = true
-regex.workspace = true
-memchr.workspace = true
-flate2.workspace = true
 # meshview::page: the preview pages' textures (round OR4)
 png.workspace = true
-# effectport's emitter index on disk (round OR8)
+# assetview's reports
 serde_json.workspace = true
 
-# xma (round XM2): bc2-xma, FFmpeg's XMA2 decoder ported (LGPL-2.1-or-later), linked in. Without it the crate is
-# MIT only and an EA-XMA stream does not decode (wavport::decode_xma_part gives None). On by default for a build of
-# this crate alone; the workspace's bc2-convert dependency has default-features = false, so a crate that depends on
-# it links the decoder only by asking (bc2-cli's and bc2-py's own xma features, on by default there)
+# xma (round XM2): xenolith's x360-xma (FFmpeg's XMA2 decoder ported, LGPL-2.1-or-later), linked into wavport
+# through x360-frostbite's own xma feature. Without it the crate is MIT only and an EA-XMA stream does not decode
+# (wavport::decode_xma_part gives None). On by default for a build of this crate alone; the workspace's bc2-convert
+# dependency has default-features = false, so a crate that depends on it links the decoder only by asking (bc2-cli's
+# own xma feature, on by default there)
 [features]
 default = ["xma"]
-xma = ["dep:bc2-xma"]
+xma = ["x360-frostbite/xma"]
 
 [dev-dependencies]
 proptest.workspace = true

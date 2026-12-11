@@ -132,13 +132,13 @@
      "ref": "bfbc2-automated-map-and-bot-test-harness/crash-reader/tests/test_crashreader.py::main"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level"
     }
    ],
    "file": "spec/engine/loading.md",
    "id": "LOAD-CSUM-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "The suite's checks catch both checksum defects before a launch"
   },
   {
@@ -152,7 +152,7 @@
      "ref": "opfor@5d0feba23202:src/dll/levelfix.cpp:272-275"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "rust/bc2-install/src/levelbuild/index.rs:156-182"
     }
    ],

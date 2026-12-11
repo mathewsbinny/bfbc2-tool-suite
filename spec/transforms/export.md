@@ -53,7 +53,7 @@ the log the result is E3's. The level's fields and description come from the don
 licences, matchmaking id, sound states), with the base's map, minimap, music and the export's name.
 
 [code: rust/bc2-levelwrite/src/mpconvert.rs:1-40] [test: rust/bc2-levelwrite/tests/export_e3b.rs::the_campaign_checklist]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level] [test: rust/bc2-levelwrite/src/mpconvert.rs::groups_cover_the_lists]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level] [test: rust/bc2-levelwrite/src/mpconvert.rs::groups_cover_the_lists]
 
 ### XEXP-BLD-2: Files found by the level's name are copied under the new name
 
@@ -109,7 +109,7 @@ common bundles; no other era's commons; for voice-over the donor's blocks (REG-N
 writes no game file.
 
 [code: rust/bc2-levelwrite/src/export.rs:746-800] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ### XEXP-REG-2: No voice-over block without its bundleManifest line
 
@@ -138,13 +138,16 @@ awards bundles differ from their sources only in the level's keys and entries.
 
 ### XEXP-RO-1: The game copy is read only
 
-Status: **verified**
+Status: **inferred**
 
 Build and check never write the game copy: after a build, check and install plan, all 1,582 files of `game\` keep
 their size and write time and the key shared files their sha256.
 
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 [doc: docs/editor/EDITOR_ARCHITECTURE.md:1177-1179]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
+[inferred: what the retired test showed, kept until a new proof lands]
 
 ## 3. The check
 
@@ -164,7 +167,7 @@ shape and no new object is at slot 0 that some level slots (XCULL-RES-3); every 
 in its shader databases (SHDB-LVL-2). Each failing line is stated in words.
 
 [code: rust/bc2-levelwrite/src/export.rs:2225-2659] [code: rust/bc2-levelwrite/src/export.rs:2679-2807]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level] [test: rust/bc2-levelwrite/tests/export_e3b.rs::a_vietnam_export_with_its_own_name_and_picture]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level] [test: rust/bc2-levelwrite/tests/export_e3b.rs::a_vietnam_export_with_its_own_name_and_picture]
 [test: rust/bc2-levelwrite/tests/export_e3c.rs::a_ww2_export_takes_its_donors_announcer]
 
 ### XEXP-CHK-2: A mode layer must be complete for its mode

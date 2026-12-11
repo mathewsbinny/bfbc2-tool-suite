@@ -591,6 +591,7 @@ fn connections_added_and_taken_out() {
 // spec: GAME-RUSH-12
 // spec: XLOG-GAME-3
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn a_stage_added_and_taken_out_on_port_valdez() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -636,12 +637,13 @@ type Swept = (usize, usize, usize);
 
 /// Game tier: DICE's Rush stage wiring (GAME-RUSH-11) on every stock Rush and Squad Rush level of each set - one base
 /// counter per stage taking a base from the defenders, as many as their `BaseCount`, chained stage to stage - and the
-/// tools on each: a stage added and taken out again, every stage taken out once ([`check_level`]). The Onslaught
-/// install's `ons_mp_005gr`, wired otherwise, is refused in words.
+/// tools on each: a stage added and taken out again, every stage taken out once ([`check_level`]). None is refused.
+/// The Onslaught levels (`ons_*`) are left out: bfo's routed descriptions give them Rush where DICE's say Onslaught
+/// (ONS-PORT-01; `export_e3d::onslaught_levels_carry_dices_onslaught_mode` waits for it).
 // spec: GAME-RUSH-11
 // spec: GAME-RUSH-12
 #[test]
-#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
+#[ignore = "game tier: every stock Rush and Squad Rush level of each set"]
 fn every_rush_level_is_wired_stage_by_stage() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -654,7 +656,7 @@ fn every_rush_level_is_wired_stage_by_stage() {
     for by_mode in modes.values() {
         for (mode, lvs) in by_mode {
             if ["rush", "goldrush", "squadrush"].contains(&mode.as_str()) {
-                all.extend(lvs.iter().cloned());
+                all.extend(lvs.iter().filter(|lv| !lv.starts_with("ons_")).cloned());
             }
         }
     }
@@ -720,96 +722,9 @@ fn every_rush_level_is_wired_stage_by_stage() {
         "{levels} levels, {stages} stages; refused {refused:?}; {differs} states differ after a stage taken out; \
          {insertions} stages inserted"
     );
-    assert_eq!(
-        refused,
-        ["ons_mp_005gr"],
-        "only the Onslaught install's level is wired otherwise"
+    assert!(
+        refused.is_empty(),
+        "every stock Rush level is wired stage by stage: {refused:?}"
     );
     assert!(levels >= 30, "{levels}");
-}
-
-/// Game tier (round E4-rest2): Port Valdez as BFBC2 Rush with a stage inserted between its first two, exported by the
-/// export's own path (`export::build`) and held by its stage check (`export::check`); the staged partition reads back
-/// byte for byte and plays five stages, the inserted one second. Whether the game plays it so stays unproven until a
-/// playtest (in-game tests are paused).
-// spec: GAME-RUSH-12
-#[test]
-#[ignore = "game tier: a whole staged export; run_tests.py game runs it (tests/test_rust.py run --game)"]
-fn port_valdez_with_a_stage_inserted_exports() {
-    let _gate = crate::gate();
-    let Some(dir) = game_dir() else {
-        println!("skipped: no game copy");
-        return;
-    };
-    let game = Game::open(&dir).unwrap();
-    let base = export::level_partition(&game, "mp_012gr").unwrap();
-    let mut p = MapProject::new(
-        "Rush insert export",
-        "mp_012gr",
-        "levels/MP_012GR",
-        &base,
-        Profile::Bfbc2,
-    );
-    let c = export::choose_mode(&game, &p, Profile::Bfbc2, "rush", None).unwrap();
-    p.push(Op::SetMode { to: Box::new(c) }, "target");
-    let (cur, _) = export::current(&game, &p).unwrap();
-    let schema = Schema::scan(Some(&cur.d));
-    let before = modelayer::rush_play(&cur).0;
-    assert!(before.len() >= 2, "{} stages", before.len());
-    let t = cur.transform(&before[1].mcoms[0]).unwrap()[3];
-    let n = p.next_n();
-    let id = p.id.clone();
-    let s = rushstage::insert_stage(
-        &cur,
-        &schema,
-        0,
-        [t[0] + 60.0, t[1], t[2] - 30.0],
-        &|g| bc2_levelwrite::new_guid(&id, n, g),
-        &|_, _| None,
-    )
-    .unwrap();
-    p.push(s.op, "Insert Rush stage 2");
-    let spec = export::ExportSpec {
-        format: export::FORMAT.into(),
-        version: export::VERSION,
-        level: "MAPEDIT_RUSH_INSERT".into(),
-        folder: String::new(),
-        title: "Port Valdez five stages".into(),
-        mode: "rush".into(),
-        layer: bc2_levelwrite::mpconvert::LayerSpec {
-            donor: p.mode().unwrap().donor.clone(),
-            bases: Vec::new(),
-            flags: Vec::new(),
-            combat_area: String::new(),
-        },
-        profile: Profile::Bfbc2,
-        identity: None,
-        path_data: false,
-    };
-    let tmp = std::env::temp_dir().join(format!("bc2_rush_insert_{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&tmp);
-    let stage = tmp.join("stage");
-    let t = std::time::Instant::now();
-    let rec = export::build(&game, &p, "test", &spec, &stage).unwrap();
-    println!("built in {:.1} s", t.elapsed().as_secs_f64());
-    let report = export::check(&game, &stage).unwrap();
-    for (code, ok, what) in report.lines() {
-        if !ok {
-            println!("FAIL {code} {what}");
-        }
-    }
-    assert!(report.ok(), "the stage check holds the export");
-    let name = format!("Levels/{}.dbx", rec.level);
-    let level = bc2_gamefs::bundles::read_path(stage.join("level-00.fbrb"), &[&name]).unwrap();
-    let w = round_trip(&level[0]);
-    let (play, uncertain) = modelayer::rush_play(&w);
-    assert!(!uncertain);
-    assert_eq!(play.len(), before.len() + 1);
-    assert_eq!(play[1].mcoms, s.mcoms, "the inserted stage second");
-    assert_eq!(play[0].mcoms, before[0].mcoms);
-    for k in 1..before.len() {
-        assert_eq!(play[k + 1].mcoms, before[k].mcoms, "stage {} one later", k + 1);
-    }
-    assert_eq!(base_count(&w, &Schema::scan(Some(&w.d))), before.len() as i64 + 1);
-    let _ = std::fs::remove_dir_all(&tmp);
 }

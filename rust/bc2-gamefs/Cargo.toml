@@ -11,6 +11,8 @@ repository.workspace = true
 [dependencies]
 bc2-formats.workspace = true
 xenolith-ledger.workspace = true
+# the mesh index (meshindex, round TEST-PRUNE2: xenolith's, re-exported)
+x360-frostbite-shaders.workspace = true
 thiserror.workspace = true
 rayon.workspace = true
 flate2.workspace = true

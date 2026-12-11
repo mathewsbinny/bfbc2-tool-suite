@@ -222,17 +222,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn floats_as_python_reads_them() {
-        assert_eq!(py_float(" 1_0 "), Some(10.0));
-        assert_eq!(py_float("1__0"), None);
-        assert_eq!(py_float("_1"), None);
-        assert_eq!(py_float("\u{0663}.5"), Some(3.5));
-        assert_eq!(py_float("\u{1c}2\u{3000}"), Some(2.0));
-        assert!(py_float("nan").is_some_and(f64::is_nan));
-        assert_eq!(py_float("x"), None);
-    }
-
-    #[test]
     fn digits_and_joins() {
         assert_eq!(digit_value('\u{0669}'), Some(9));
         assert_eq!(digit_value('\u{1D7D9}'), Some(1)); // a mathematical digit: runs of ten side by side

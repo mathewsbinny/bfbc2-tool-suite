@@ -13608,6 +13608,19 @@ body = "The user's request (2026-12-04): remove the nonsensical tests that slow 
 source = "_rounds/test-prune1/results.json (round TEST-PRUNE1, 2026-12-04)"
 
 [[task]]
+id = "test-prune2"
+code = "TEST-PRUNE2"
+title = "Prune the dead and duplicated tests the CI test audit found; the game tier green again"
+lane = "next"
+repos = ["suite", "xenolith", "bfo", "nemesis"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+links = ["TEST-PRUNE1", "CI-FAST1", "CI-32BIT1", "TEST-DATA1"]
+body = "The CI test audit's TEST-PRUNE2 and TEST-PRUNE3 items with the user's rulings of 2026-12-11: tests/goldens deleted (nothing read it) with the runner's goldens entries and its retired-Python list; bc2-install's never-compiled features levelbuild / rebuild / onslaught deleted, Project OPFOR's WW2 install in place (bfbc2 install plan / apply / revert / marks) and the mod manager (bfbc2 mods) retired with their tests; bc2-convert, bc2-formats::shaderdb and bc2-gamefs::meshindex re-export xenolith's copies (xenolith pinned at its main, 0d027cd) and their duplicate tests are gone; Python-format tests without DICE evidence deleted (PY1); whole-export game tests cut to one per era; the runner skips tests ignored as blocked: <TASK> or tool: in every tier; the ONS-PORT-01 sweeps run again without the Onslaught levels (one blocked test waits for ONS-PORT-01); the quick-tier tests that read the game copy are game tier. xenolith's duplicate corpus tests, bfo's dead gate1 / fixture tests and nemesis' tautologies removed. Numbers in _rounds/test-prune2/results.json."
+source = "_rounds/ci-test-audit/results.json; _rounds/test-prune2/results.json (round TEST-PRUNE2, 2026-12-11)"
+
+[[task]]
 id = "testrun"
 code = "TESTRUN"
 title = "testrun.bat level test"
@@ -15933,6 +15946,18 @@ version = "0.10.0"
 benchmarks = ["XF1"]
 body = "The export registers every mesh the level reaches in its shader databases (merged from the levels that draw it; 0x98BD6E traced to the draw-record builder) and gives every copied, placed or grafted object its own blueprint's cull shape, ..."
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-R"
+
+[[task]]
+id = "xm-dedupe2"
+code = "XM-DEDUPE2"
+title = "The rest of the suite's xenolith forks: port the suite-only parts to xenolith, then re-export"
+lane = "next"
+repos = ["suite", "xenolith"]
+category = "repos"
+raised = "2026-12-11"
+links = ["TEST-PRUNE2", "XM3", "XM4"]
+body = "TEST-PRUNE2 re-exported the bc2-convert / shaderdb / meshindex modules whose xenolith copy is equal or ahead. Still forked because the suite's copy is ahead or has no twin: bc2-formats::shaderdb::merge (SHDB-MRG-1 orphan programs, SHDB-MRG-2 mesh-part names, round CV1; xenolith's frostbite-shaders merge lacks both), shaderdb::levels and shaderdb::terrain, bc2-convert::texture (+ texture_tests; xenolith split it into x360-xenos-texture and engines/frostbite texture), pictures::loading (xenolith's ports/bf1943 made/loading differs), meshview::page, shadercmd, shaderlevels, texqa, dbxparity, assetview, havok's classes_of / convert glue. Port the suite-only parts to xenolith (one commit there, pushed by the train), pin the suite at that commit, re-export, and drop the suite's copies and tests. Also: bc2-cli's tool group `mods` now holds only `install mapedit` and `project`: rename it when CI-FAST1's tool groups change."
+source = "_rounds/test-prune2/results.json (round TEST-PRUNE2, 2026-12-11)"
 
 [[task]]
 id = "xm0"

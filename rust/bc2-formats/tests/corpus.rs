@@ -1,4 +1,4 @@
-//! The Rust reader on the game's own files (run by `run_tests.py game`; ignored by a plain `cargo test`):
+//! The Rust reader on the game's own files (run by `bc2tools test game`; ignored by a plain `cargo test`):
 //!
 //!   cargo test --release -p bc2-formats --test corpus -- --ignored --nocapture
 //!

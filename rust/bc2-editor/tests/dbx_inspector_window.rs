@@ -243,7 +243,7 @@ fn field_path(d: &DbxDoc, guid: &str, field: &str) -> Option<Vec<usize>> {
 }
 
 #[test]
-#[ignore = "game tier: MP_005's project partition (run_tests.py game)"]
+#[ignore = "game tier: MP_005's project partition (bc2tools test game)"]
 fn project_partition_edits_are_project_operations() {
     let _gate = crate::gate();
     if levels::find_opfor(None).is_err() {

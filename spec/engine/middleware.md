@@ -41,7 +41,7 @@ triangle-mesh collision (`HavokPhysicsData`: DICE wrapper + `hkPackfile`, HAVOK-
   (extracted by `bc2-convert` / `xenolith` `hkclasses::classes` for endianness and version conversion;
   HAVOK-CLS-1) plus the `hkUFloat8` lookup table.
 
-[code: rust/bc2-convert/src/havok.rs:577-645]
+[code: xenolith:middleware/havok/src/convert.rs:577-645]
 [code: xenolith:engines/frostbite/src/bfbc1/havok.rs:11-55]
 [doc: spec/formats/havok.md:1-60]
 
@@ -94,7 +94,7 @@ Skeletal rigs and animation clips are stored as Granny 2 (`.gr2`) payloads insid
 between Xbox 360 and PC (`GRANNY-CONV-1`).
 
 [doc: spec/formats/granny.md:1-60]
-[code: rust/bc2-convert/src/granny.rs:1-40]
+[code: xenolith:middleware/granny/src/convert.rs:1-40]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

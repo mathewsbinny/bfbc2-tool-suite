@@ -256,13 +256,13 @@
      "ref": "rust/bc2-levelwrite/src/export.rs:1215-1255"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members"
     }
    ],
    "file": "spec/transforms/projectlog.md",
    "id": "XLOG-FILE-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "A base file is recorded when first edited; the export writes the edited group files"
   },
   {
@@ -324,13 +324,13 @@
      "ref": "rust/bc2-levelwrite/src/culltree.rs:448-500"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members"
     }
    ],
    "file": "spec/transforms/projectlog.md",
    "id": "XLOG-MEM-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "The export makes the member edits whole: leaves, the client tree, the physics"
   },
   {
@@ -376,7 +376,7 @@
   {
    "evidence": [
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/real_levels.rs::python_reference"
     },
     {
@@ -496,7 +496,7 @@
      "ref": "rust/bc2-levelwrite/tests/gameplay_tools.rs::a_spawn_point_added_and_deleted"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/gameplay_tools.rs::aurora_conquest_with_the_tools_edits_exports"
     }
    ],

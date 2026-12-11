@@ -21,8 +21,9 @@
 # rounds E2, E3), bc2-render (the editor's game-accurate view: DICE's Direct3D 11 shaders, round R5), bc2-cli (the
 # command-line binary bfbc2: the tools' command lines as subcommands, round O1), bc2-pyrt (what the Python command lines
 # show of the Python runtime, for bc2-cli's ports, rounds O2 - O3), bc2-menu (the menu tools' library, rounds O2 - O3),
-# bc2-install (the game-copy installer on the install ledger: Project OPFOR's WW2 install, round OR1; bfbc2 install),
-# bc2-xma (the XMA2 decoder: FFmpeg's ported, round PR1b-1c; LGPL-2.1-or-later as FFmpeg is, its README.md),
+# bc2-install (what is left of the game-copy installer, round OR1: the text rules and bfbc2 install mapedit),
+# bc2-xma (the XMA2 decoder: FFmpeg's ported, round PR1b-1c; LGPL-2.1-or-later as FFmpeg is, its README.md; since
+# round TEST-PRUNE2 no crate here uses it: bc2-convert's audio is xenolith's, follow-up XM-DEDUPE2),
 # bc2-terragen (a new terrain from a seed: biome-shaped height fields, materials, water; round TG1; bfbc2 terrain).
 # Later crates join `members` and take their dependencies from [workspace.dependencies].
 
@@ -43,14 +44,18 @@ repository = "https://github.com/mathewsbinny/bfbc2-tool-suite"
 
 # Exact versions: a format reader's output must not change under a dependency update nobody chose.
 [workspace.dependencies]
-frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
-xenolith-ledger = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
-x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
-x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
-x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
-x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0", default-features = false }
-x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
-x360-xma = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.0" }
+# xenolith at a commit of its main (round TEST-PRUNE2: the modules bc2-convert re-exports landed after v0.3.0)
+frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+xenolith-ledger = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab", default-features = false }
+x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+# the shader databases, the mesh index, the mesh port and viewer, the translation plan: bc2-convert / bc2-formats /
+# bc2-gamefs re-export them (round TEST-PRUNE2: one copy, xenolith's)
+x360-frostbite-shaders = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
+x360-xma = { git = "https://github.com/mathewsbinny/xenolith.git", rev = "0d027cd4ccfe242559db5e9623d009bba724e8ab" }
 bc2-formats = { path = "bc2-formats" }
 bc2-scene = { path = "bc2-scene" }
 # without its xma feature (the LGPL decoder): bc2-cli and bc2-py ask for it (round XM2)
@@ -67,7 +72,6 @@ bc2-menu = { path = "bc2-menu" }
 bc2-install = { path = "bc2-install" }
 bc2-gamefs = { path = "bc2-gamefs" }
 bc2-tools = { path = "bc2-tools" }
-bc2-xma = { path = "bc2-xma" }
 bc2-terragen = { path = "bc2-terragen" }
 bc2-devtools = { path = "bc2-devtools" }
 thiserror = "=2.0.21"

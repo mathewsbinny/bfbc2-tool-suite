@@ -81,6 +81,7 @@ fn round_trip(bytes: &[u8]) -> LevelWriter {
 /// by the chosen team. Deleted again with its unit: the level has its instances and connections back.
 // spec: GAME-CQ-11
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn a_flag_added_wired_and_deleted_on_valparaiso() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -212,6 +213,7 @@ fn a_flag_added_wired_and_deleted_on_valparaiso() {
 /// `AlternativeSpawnPoints`), then deleted: the spawner lists it, then not.
 // spec: GAME-SPAWN-1
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn a_spawn_point_added_and_deleted() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -269,6 +271,7 @@ fn a_spawn_point_added_and_deleted() {
 /// counts three (GAME-RUSH-10), the stages are played in the same order; deleted, the level has its two again.
 // spec: GAME-RUSH-10
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn an_mcom_added_to_a_rush_stage_and_taken_out() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -334,6 +337,7 @@ fn an_mcom_added_to_a_rush_stage_and_taken_out() {
 /// refused in words.
 // spec: GAME-RULES-1
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn round_rules_stock_set_and_refused() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -382,10 +386,11 @@ fn round_rules_stock_set_and_refused() {
 }
 
 /// Game tier: every flag of every stock Conquest level (each set) has a unit of its own - its zone, marker, spawners
-/// and announcement logic - that no other capture point's unit shares (GAME-CQ-11).
+/// and announcement logic - that no other capture point's unit shares (GAME-CQ-11). The Onslaught levels (`ons_*`) are
+/// left out until ONS-PORT-01 gives them DICE's mode (`export_e3d::onslaught_levels_carry_dices_onslaught_mode`).
 // spec: GAME-CQ-11
 #[test]
-#[ignore = "ONS-PORT-01: bfo's Onslaught module does not yet carry DICE's mode; see results.json"]
+#[ignore = "game tier: every stock Conquest level of each set"]
 fn every_conquest_flag_has_a_unit_of_its_own() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -396,7 +401,12 @@ fn every_conquest_flag_has_a_unit_of_its_own() {
     let modes = bc2_levelwrite::profile::modes(&game).unwrap();
     let (mut levels, mut flags, mut filters) = (0, 0, 0);
     for (set, by_mode) in &modes {
-        for lv in by_mode.get("conquest").into_iter().flatten() {
+        for lv in by_mode
+            .get("conquest")
+            .into_iter()
+            .flatten()
+            .filter(|lv| !lv.starts_with("ons_"))
+        {
             let w = LevelWriter::parse(&export::level_partition(&game, lv).unwrap()).unwrap();
             let cps: Vec<String> =
                 w.d.of_type(b".CapturePointEntityData")
@@ -434,7 +444,7 @@ fn every_conquest_flag_has_a_unit_of_its_own() {
 /// of the stage's M-COMs whose `onDestroyed` reaches it - on every stock level of each set (GAME-RUSH-10).
 // spec: GAME-RUSH-10
 #[test]
-#[ignore = "game tier: every stock Rush and Squad Rush level; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: every stock Rush and Squad Rush level; bc2tools test game runs it"]
 fn every_rush_stage_counter_counts_its_mcoms() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -645,115 +655,4 @@ fn the_tools_on_a_synthetic_level() {
     raw["operations"] = ops;
     let again = MapProject::from_json(&raw.to_string()).unwrap();
     assert_eq!(again.operations, p.operations);
-}
-
-/// Game tier: the user's first target - Operation Aurora (`SP_01`) as a BFBC2 Conquest level - with the gameplay
-/// tools' edits (a flag E added, a spawn point added to its spawner, the rules set to 250 tickets and 25 s) exported
-/// by the export's own path (`export::build`, `mapexport build`'s) and held by its stage check (`export::check`); the
-/// staged partition reads back byte for byte and holds the new flag wired, its spawn point and the rules. What the
-/// game does with them stays unproven until a playtest (in-game tests are paused).
-// spec: GAME-CQ-11, GAME-RULES-1
-#[test]
-#[ignore = "game tier: a whole staged export; run_tests.py game runs it (tests/test_rust.py run --game)"]
-fn aurora_conquest_with_the_tools_edits_exports() {
-    let _gate = crate::gate();
-    let Some(dir) = game_dir() else {
-        println!("skipped: no game copy");
-        return;
-    };
-    let game = Game::open(&dir).unwrap();
-    let base = export::level_partition(&game, "sp_01").unwrap();
-    let mut p = MapProject::new("Gameplay tools export", "sp_01", "levels/SP_01", &base, Profile::Bfbc2);
-    let c = export::choose_mode(&game, &p, Profile::Bfbc2, "conquest", None).unwrap();
-    p.push(Op::SetMode { to: Box::new(c) }, "target");
-    let (cur, _) = export::current(&game, &p).unwrap();
-    let schema = Schema::scan(Some(&cur.d));
-    let flags0 = gameplay::flags(&cur);
-    let template = gameplay::flag_template(&cur).unwrap();
-    let mut at = cur.transform(&template).unwrap()[3];
-    at[2] += 50.0;
-    let n = p.next_n();
-    let id = p.id.clone();
-    let (op, flag) = gameplay::add_flag(&cur, at, Team::TeamNeutral, &|s| bc2_levelwrite::new_guid(&id, n, s)).unwrap();
-    p.push(op, "Add flag");
-    let (cur, _) = export::current(&game, &p).unwrap();
-    let spawner = gameplay::spawners(&cur, &flag)
-        .into_iter()
-        .find(|s| cur.type_of(cur.find(s).unwrap()).ends_with("SoldierSpawnEntityData"))
-        .unwrap();
-    let n = p.next_n();
-    let (op, point) = gameplay::add_spawn_point(&cur, &spawner, [at[0] + 6.0, at[1], at[2] + 6.0], &|s| {
-        bc2_levelwrite::new_guid(&id, n, s)
-    })
-    .unwrap();
-    p.push(op, "Add spawn point");
-    let now = gameplay::rules_of(&cur, &schema);
-    let mut to = Rules::default();
-    to.set(Rule::Tickets, Some(250.0));
-    to.set(Rule::CaptureS, Some(25.0));
-    p.push(Op::SetRules { from: Some(now), to }, "");
-    let spec = export::ExportSpec {
-        format: export::FORMAT.into(),
-        version: export::VERSION,
-        level: "MAPEDIT_GAMEPLAY_AURORA".into(),
-        folder: String::new(),
-        title: "Aurora gameplay tools".into(),
-        mode: "conquest".into(),
-        layer: bc2_levelwrite::mpconvert::LayerSpec {
-            donor: p.mode().unwrap().donor.clone(),
-            bases: Vec::new(),
-            flags: Vec::new(),
-            combat_area: String::new(),
-        },
-        profile: Profile::Bfbc2,
-        identity: None,
-        path_data: false,
-    };
-    let tmp = std::env::temp_dir().join(format!("bc2_gameplay_tools_{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&tmp);
-    let stage = tmp.join("stage");
-    let t = std::time::Instant::now();
-    let rec = export::build(&game, &p, "test", &spec, &stage).unwrap();
-    println!("built in {:.1} s", t.elapsed().as_secs_f64());
-    let report = export::check(&game, &stage).unwrap();
-    for (code, ok, what) in report.lines() {
-        if !ok {
-            println!("FAIL {code} {what}");
-        }
-    }
-    assert!(report.ok(), "the stage check holds the export");
-    let name = format!("Levels/{}.dbx", rec.level);
-    let level = bc2_gamefs::bundles::read_path(stage.join("level-00.fbrb"), &[&name]).unwrap();
-    let w = round_trip(&level[0]);
-    let flags = gameplay::flags(&w);
-    assert_eq!(flags.len(), flags0.len() + 1, "{flags:?}");
-    assert!(flags.contains(&flag));
-    assert!(gameplay::points(&w, &spawner).contains(&point));
-    let schema = Schema::scan(Some(&w.d));
-    let rules = gameplay::rules_of(&w, &schema);
-    assert_eq!((rules.tickets, rules.capture_s), (Some(250), Some(25.0)));
-    assert_eq!(
-        gameplay::unit(&w, &flag).len(),
-        gameplay::unit(&w, &template).len() + 1,
-        "the new flag's unit: its template's and the new spawn point"
-    );
-    // its texts (round E4-rest, GAME-CQ-12): the deploy screen's name under the level's own key, in the record the
-    // install adds to every language
-    let letter = text(&w, &gameplay::marker_of(&w, &flag).unwrap(), b"Sid");
-    let key = format!("{}_{letter}", rec.level);
-    assert_eq!(text(&w, &spawner, b"LocationNameSid"), key);
-    assert!(
-        rec.strings.contains(&(key.clone(), format!("{letter}: FLAG {letter}"))),
-        "{:?}",
-        rec.strings
-    );
-    println!("flag texts: {:?}", rec.strings);
-    println!(
-        "staged {}: {} flags, letters {:?}, {}",
-        rec.level,
-        flags.len(),
-        gameplay::letters(&w),
-        rules.describe()
-    );
-    let _ = std::fs::remove_dir_all(&tmp);
 }

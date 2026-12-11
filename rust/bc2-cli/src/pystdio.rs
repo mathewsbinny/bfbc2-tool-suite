@@ -280,32 +280,3 @@ pub fn emit_or_fail(out: &str, err: &str) -> Option<i32> {
 pub fn emit(out: &str, err: &str) {
     let _ = emit_or_fail(out, err);
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn cp1252_as_python() {
-        assert_eq!(
-            encode("a\u{20ac}\u{e9}", Codec::Cp1252, false),
-            Ok(vec![b'a', 0x80, 0xE9])
-        );
-        assert_eq!(
-            encode("ab\u{416}\u{417}c\u{418}", Codec::Cp1252, false).map_err(|e| e.message()),
-            Err("'charmap' codec can't encode characters in position 2-3: character maps to <undefined>".to_owned())
-        );
-        assert_eq!(
-            encode("\u{81}", Codec::Cp1252, false).map_err(|e| e.message()),
-            Err(
-                "'charmap' codec can't encode character '\\x81' in position 0: character maps to <undefined>"
-                    .to_owned()
-            )
-        );
-        assert_eq!(
-            encode("\u{416}\u{1F600}", Codec::Cp1252, true),
-            Ok(b"\\u0416\\U0001f600".to_vec())
-        );
-        assert_eq!(encode("\u{416}", Codec::Utf8, false), Ok("\u{416}".as_bytes().to_vec()));
-    }
-}

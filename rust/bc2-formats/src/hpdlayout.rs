@@ -391,12 +391,4 @@ mod tests {
         assert_eq!(py_hex(-16), "-0x10");
         assert_eq!(read(&[0; 4], -8, 4), Err(Error::Range { offset: -8, len: 4 }));
     }
-
-    #[test]
-    fn nan_as_cpython_reads_it() {
-        assert_eq!(c_double(f32::from_bits(0x7F80_0001)).to_bits(), 0x7FF8_0000_2000_0000);
-        assert_eq!(c_double(f32::from_bits(0xFF80_0ABC)).to_bits(), 0xFFF8_0157_8000_0000);
-        assert_eq!(c_double(f32::from_bits(0x7FC0_0000)).to_bits(), f64::NAN.to_bits());
-        assert_eq!(c_double(1.5).to_bits(), 1.5f64.to_bits());
-    }
 }

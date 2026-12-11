@@ -19781,6 +19781,23 @@
 },
 {
 "category": "tooling",
+"code": "TEST-PRUNE2",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "test-prune2",
+"lane": "next",
+"note": "The CI test audit's TEST-PRUNE2 and TEST-PRUNE3 items with the user's rulings of 2026-12-11: tests/goldens deleted (nothing read it) with the runner's goldens entries and its retired-Python list; bc2-install's never-compiled features levelbuild / rebuild / onslaught deleted, Project OPFOR's WW2 install in place (bfbc2 install plan / apply / revert / marks) and the mod manager (bfbc2 mods) retired with their tests; bc2-convert, bc2-formats::shaderdb and bc2-gamefs::meshindex re-export xenolith's copies (xenolith pinned at its main, 0d027cd) and their duplicate tests are gone; Python-format tests without DICE evidence deleted (PY1); whole-export game tests cut to one per era; the runner skips tests ignored as blocked: <TASK> or tool: in every tier; the ONS-PORT-01 sweeps run again without the Onslaught levels (one blocked test waits for ONS-PORT-01); the quick-tier tests that read the game copy are game tier. xenolith's duplicate corpus tests, bfo's dead gate1 / fixture tests and nemesis' tautologies removed. Numbers in _rounds/test-prune2/results.json.",
+"onRoadmap": true,
+"repo": "suite · xenolith · bfo · nemesis",
+"score": null,
+"tags": [],
+"title": "Prune the dead and duplicated tests the CI test audit found; the game tier green again",
+"version": ""
+},
+{
+"category": "tooling",
 "code": "TESTRUN",
 "contention": false,
 "date": "2026-10-16",
@@ -23105,6 +23122,23 @@
 ],
 "title": "The export registers every mesh the level reaches in its shader databases",
 "version": "0.10.0"
+},
+{
+"category": "repos",
+"code": "XM-DEDUPE2",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "xm-dedupe2",
+"lane": "next",
+"note": "TEST-PRUNE2 re-exported the bc2-convert / shaderdb / meshindex modules whose xenolith copy is equal or ahead. Still forked because the suite's copy is ahead or has no twin: bc2-formats::shaderdb::merge (SHDB-MRG-1 orphan programs, SHDB-MRG-2 mesh-part names, round CV1; xenolith's frostbite-shaders merge lacks both), shaderdb::levels and shaderdb::terrain, bc2-convert::texture (+ texture_tests; xenolith split it into x360-xenos-texture and engines/frostbite texture), pictures::loading (xenolith's ports/bf1943 made/loading differs), meshview::page, shadercmd, shaderlevels, texqa, dbxparity, assetview, havok's classes_of / convert glue. Port the suite-only parts to xenolith (one commit there, pushed by the train), pin the suite at that commit, re-export, and drop the suite's copies and tests. Also: bc2-cli's tool group `mods` now holds only `install mapedit` and `project`: rename it when CI-FAST1's tool groups change.",
+"onRoadmap": true,
+"repo": "suite · xenolith",
+"score": null,
+"tags": [],
+"title": "The rest of the suite's xenolith forks: port the suite-only parts to xenolith, then re-export",
+"version": ""
 },
 {
 "category": "repos",

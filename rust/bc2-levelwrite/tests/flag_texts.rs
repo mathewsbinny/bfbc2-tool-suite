@@ -138,6 +138,7 @@ fn a_new_flags_texts_on_a_synthetic_level() {
 /// FOXTROT (English "WE HAVE TAKEN POSITION GOLF", German "WIR HABEN POSITION GOLF ...").
 // spec: GAME-CQ-12
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn a_new_flags_texts_on_valparaiso() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -213,6 +214,7 @@ fn a_new_flags_texts_on_valparaiso() {
 /// the level's instances and the flag's spawners are as they were.
 // spec: GAME-SPAWN-1
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn a_spawner_added_to_a_flag_and_deleted() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -267,7 +269,7 @@ fn a_spawner_added_to_a_flag_and_deleted() {
 /// game. Counted per set; the keys that do not follow the form are printed.
 // spec: GAME-CQ-12
 #[test]
-#[ignore = "game tier: every stock Conquest level; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: every stock Conquest level; bc2tools test game runs it"]
 fn every_conquest_flags_texts_name_its_letter() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {

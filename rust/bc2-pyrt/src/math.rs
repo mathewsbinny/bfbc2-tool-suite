@@ -131,19 +131,3 @@ pub fn sq(x: f64) -> f64 {
 pub fn pow(x: f64, y: f64) -> f64 {
     x.powf(black_box(y))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn known_values() {
-        assert_eq!(dist3([0.0, 0.0, 0.0], [3.0, 4.0, 12.0]).to_bits(), 13.0f64.to_bits());
-        assert_eq!(dist3([1.0, 1.0, 1.0], [1.0, 1.0, 1.0]).to_bits(), 0.0f64.to_bits());
-        assert!(dist3([f64::NAN, 0.0, 0.0], [0.0, 0.0, 0.0]).is_nan());
-        assert_eq!(sq(-3.0).to_bits(), 9.0f64.to_bits());
-        assert_eq!(pow(16.0, 0.5).to_bits(), 4.0f64.to_bits());
-        // CPython 3.13: math.dist((0.1, 0.2, 0.3), (1.7, -2.9, 3.3)) == 4.601086828130937
-        assert_eq!(dist3([0.1, 0.2, 0.3], [1.7, -2.9, 3.3]), 4.601_086_828_130_937);
-    }
-}

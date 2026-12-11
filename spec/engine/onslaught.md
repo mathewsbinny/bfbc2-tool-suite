@@ -41,7 +41,7 @@ id (the mode owner 0x92AB10, +0x6C) through the string compare 0x4304D0; server 
 
 ### ONS-MODE-2: OPFOR's GameModes/Onslaught is PC Conquest re-identified, matchmaking CONQUEST
 
-Status: **implemented** · Variants: PC
+Status: **observed** · Variants: PC
 
 OPFOR writes `GameModes/Onslaught.dbx` into the level's Package bundle: the PC `gamemodes/conquest` (mp_common)
 under the console mode's GUIDs (so the console level's reference resolves unchanged), `ModeID` `onslaught`,
@@ -49,9 +49,11 @@ under the console mode's GUIDs (so the console level's reference resolves unchan
 (0x5680C0) maps the matchmaking id to a stats category (RUSH / CONQUEST 0x20, SQDM 0x10, SQRUSH 8, else -1): with
 ONSLAUGHT no score, kills or round-end stats were kept. (`private:opfor-research/DEVELOPMENT_NOTES.md` still says ONSLAUGHT.)
 
-[code: rust/bc2-install/src/onslaught/mode.rs:35-43]
-[code: rust/bc2-install/src/onslaught/mode.rs:331-353]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:35-43]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:331-353]
 [exe: 0x5680C0 the matchmaking id to stats category]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### ONS-MODE-3: The UI reads "onslaught" and "airsuperiority" as "conquest"
 
@@ -77,7 +79,7 @@ ONS-CAP-3, GAME-CQ-10), which explains all three results.
 
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:334]
 [data: OPFOR playtest 2026-10-29 on a console-ported level: flag A with OnlyTakeableByTeam 1, 2 and 0, as described]
-[code: rust/bc2-install/src/onslaught/mode.rs:31-32]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:31-32]
 
 ### ONS-CAP-3: OnlyTakeableByTeam T freezes a point whose progress belongs to team T
 
@@ -106,16 +108,18 @@ test with "skip when +0x7C = T and the point is captured (+0xAC set)"; inferred,
 
 ### ONS-CAP-2: Door pre-destructions and the console's explosive objects are left out
 
-Status: **implemented** · Variants: PC
+Status: **observed** · Variants: PC
 
 Console pre-destruction spheres reaching within their radius + 1.5 m of a placed door are dropped (on the PC they made
 walls see-through and doors unusable). The console's explosive objects are not restored: with them Nelson Bay crashed at
 load at 0x56C58A, under the AI sphere query (0x577390 -> 0x574780 -> 0x56C4E0), though SP_01 places 20
 `ExplosiveObjectData` on the PC without trouble.
 
-[code: rust/bc2-install/src/onslaught/mode.rs:9-15]
-[code: rust/bc2-install/src/onslaught/mode.rs:123-170]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:9-15]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:123-170]
 [exe: 0x56C58A the fault; 0x577390 the AI sphere query]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### ONS-END-1: A round ends at the last flag; the stopwatch is OPFOR's
 
@@ -132,7 +136,7 @@ fields the port strips).
 [code: opfor@5d0feba23202:src/dll/onslaught_hud.cpp:106-147]
 [code: opfor@5d0feba23202:src/dll/onslaught_hud_format.h:8-16]
 [code: opfor@5d0feba23202:src/tools/onslaught/console_hud.py:8-25]
-[test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
+[test: retired: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice]
 [test: opfor@5d0feba23202:src/tools/tests/test_onslaught.py::test_hud_passes_each_bundles_source_and_writes_the_records_after_the_install]
 
 ### ONS-WAVE-1: Waves are spawners switched on by events
@@ -191,8 +195,8 @@ PC map's own. The installed level: 0 lamp effects, 2 `GameEffectEntityData`, no 
 null. (WX1 attributed this level to Napisal; it is OPFOR's console port.) A faithful port must convert those
 resources instead of dropping them.
 
-[code: rust/bc2-install/src/onslaught.rs:704-736]
-[code: rust/bc2-install/src/onslaught.rs:820-899]
+[code: retired: rust/bc2-install/src/onslaught.rs:704-736]
+[code: retired: rust/bc2-install/src/onslaught.rs:820-899]
 [data: round SPG2, 2026-11-22: the game copy's Package ONS_MP_002 level partition (2,861 instances, OPFOR's `.opfor-*-applied` stage markers beside it): the counts listed; Napisal's backed-up ONS_MP_002: 53 lamp-effect references, 143 GameEffectEntityData, 10 sound areas with sounds]
 
 ### ONS-PORT-4: The console port rebuilds on the Linux server's level
@@ -204,7 +208,7 @@ Linux dedicated server's levels have them. The port keeps the Linux level's worl
 reference) and grafts every non-world console instance onto it.
 
 [code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:9-20]
-[code: rust/bc2-install/src/onslaught/linux.rs:27-48]
+[code: retired: rust/bc2-install/src/onslaught/linux.rs:27-48]
 [doc: private:opfor-research/research/BFBC2_NAPISAL_RESEARCH.md:268-271]
 
 ### ONS-REG-1: Registration, and what the game copy lists
@@ -235,7 +239,7 @@ without `work\backups\napisal_ons_*`. ONS_MP_005GR exists only as Napisal's.
 [code: opfor@5d0feba23202:import_onslaught.bat:42-103]
 [code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:75-76]
 [code: opfor@5d0feba23202:src/tools/onslaught/apply_ai_template.py:14-16]
-[test: rust/bc2-install/src/onslaught/napisal.rs::templates_spawners_and_counts]
+[test: retired: rust/bc2-install/src/onslaught/napisal.rs::templates_spawners_and_counts]
 
 ## Open questions
 

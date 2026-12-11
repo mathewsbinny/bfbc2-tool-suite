@@ -267,7 +267,7 @@ pub const IOU: f64 = 0.995;
 
 // spec: RNDR-DX9-5 RNDR-DX9-7
 #[test]
-#[ignore = "game tier: MP_005 drawn on three APIs; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: MP_005 drawn on three APIs; bc2tools test game runs it"]
 fn mp_005_objects_agree_across_apis() {
     let _gate = crate::gate();
     let Some(root) = opfor() else {

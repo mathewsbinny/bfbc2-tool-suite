@@ -24,7 +24,6 @@ mod export_e3d;
 mod export_ex1;
 mod export_rules;
 mod export_rules_stage;
-mod export_sp01;
 mod export_xf1;
 mod flag_texts;
 mod gameplay_tools;

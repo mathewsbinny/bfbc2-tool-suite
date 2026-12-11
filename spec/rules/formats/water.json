@@ -50,11 +50,11 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:193-204"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:193-204"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/terrain.rs::water_mesh_swaps_words"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs::water_mesh_swaps_words"
     },
     {
      "kind": "retired-test",
@@ -104,15 +104,15 @@
    "evidence": [
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:542-557"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:542-557"
     },
     {
      "kind": "code",
-     "ref": "rust/bc2-convert/src/terrain.rs:606-633"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs:606-633"
     },
     {
      "kind": "test",
-     "ref": "rust/bc2-convert/src/terrain.rs::dec3n_zero_vector"
+     "ref": "xenolith:engines/frostbite/src/terrain.rs::dec3n_zero_vector"
     },
     {
      "kind": "retired-test",

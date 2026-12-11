@@ -508,17 +508,17 @@
      "ref": "private:opfor-research/DEVELOPMENT_NOTES.md:1465-1476"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/levelbuild/gates.rs:198-290"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-install/tests/levelbuild.rs::model_groups_against_their_members"
     }
    ],
    "file": "spec/model/level.md",
    "id": "LEVEL-MG-4",
-   "status": "verified",
+   "status": "observed",
    "title": "The group's part counts must match the member's physics"
   },
   {

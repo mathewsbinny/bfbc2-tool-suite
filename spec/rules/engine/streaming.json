@@ -127,7 +127,7 @@
      "ref": "rust/bc2-editor/src/catalog.rs:140-151"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/plan.rs:117-123"
     },
     {

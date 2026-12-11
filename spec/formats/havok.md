@@ -73,8 +73,8 @@ The n part words are not always hashes. In a blueprint's physics resource they a
 33 ^ byte` from 5381 over the lower-case name: `bc2_formats::havok::part_hash`, read as `havok::Parts.hashes`); in a
 model group's `_HavokAsset.res` they are each physics part's owning instance's leaf (HAVOK-RUN-3), not hashes.
 
-[code: rust/bc2-convert/src/havokport.rs:934-963]
-[code: rust/bc2-convert/src/havok.rs:745-794]
+[code: xenolith:middleware/havok/src/port.rs:962-991]
+[code: xenolith:middleware/havok/src/convert.rs:745-794]
 [test: retired: tests/test_converter_units.py::part_materials]
 [test: retired: bfbc2-console-convert/tests/test_havok.py::main]
 [data: game copy: n equals the second count in 4,128 of 4,128; the 1, k, hashes tail found in 4,128; n 1 - 14,752, a 0 - 60, c 1 - 115, k 1 - 22]
@@ -89,7 +89,7 @@ The Xbox 360 wrapper converts field by field: counts and hashes as u32, a and c 
 the part run copied as it is (the same bytes on both platforms), then 1, k and the hashes as u32. The converted
 wrapper is byte-identical to the PC file's on every shared resource.
 
-[code: rust/bc2-convert/src/havok.rs:745-794]
+[code: xenolith:middleware/havok/src/convert.rs:745-794]
 [test: retired: bfbc2-console-convert/tests/test_havok.py::main]
 [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::wrapper_x]
 [data: 358 HavokPhysicsData the console and PC share: 355 converted with identical wrappers (3 are different assets)]
@@ -105,8 +105,8 @@ materials the parts use), `u8 t` (the highest index), then, when d is not 1, one
 the material list (HAVOK-MAT-1). With d = 1 every part uses index t and the run is 4 bytes; otherwise 4 + n bytes.
 The indices used must be exactly d distinct values, the highest t, and t must be below k.
 
-[code: rust/bc2-convert/src/havokport.rs:976-1012]
-[code: rust/bc2-convert/src/havokport.rs:1015-1034]
+[code: xenolith:middleware/havok/src/port.rs:1004-1040]
+[code: xenolith:middleware/havok/src/port.rs:1043-1062]
 [test: retired: tests/test_converter_units.py::part_materials]
 [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::material_slots]
 [data: game copy: 3,599 runs in this form (every `_Havok.res`), 2,652 with d = 1, 947 one byte per part, every one of the stated length]
@@ -122,8 +122,8 @@ ascending end positions whose last equals k2 (all little-endian on the PC; BF194
 swapped by the port). Bytes the suite does not decode follow up to the material tail. The suite reads the table's
 shape only; it refuses to read or write part indices in this form.
 
-[code: rust/bc2-convert/src/havokport.rs:561-601]
-[code: rust/bc2-convert/src/havokport.rs:605-632]
+[code: xenolith:middleware/havok/src/port.rs:589-629]
+[code: xenolith:middleware/havok/src/port.rs:633-660]
 [data: game copy: 529 runs whose first u16 is not 0; all 529 are `_HavokAsset.res` files and all 529 have a valid little-endian table (m not equal to n); the undecoded bytes after the table are 8 - 8,506 bytes]
 
 ### HAVOK-RUN-3: The model groups' wrapper decoded
@@ -152,7 +152,7 @@ The wrapper's tail hashes are the resource's physics material list, one u32 hash
 in step with two other lists: the HavokAsset partition's `MaterialMappings` and the packfile's `HavokMaterials`
 object. The part run indexes this list; a list may only grow at its end (existing indices keep their material).
 
-[code: rust/bc2-convert/src/havokport.rs:1037-1060]
+[code: xenolith:middleware/havok/src/port.rs:1065-1088]
 [test: retired: tests/test_converter_units.py::part_materials]
 [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::material_slots]
 [data: on every object HavokAsset BFBC2 ships, HavokMaterials equals MaterialMappings and the part run names PartInfoDatas' materials]
@@ -197,7 +197,7 @@ Status: **verified** · Variants: PC, Xbox 360
 | 56 | 8 | flags, padding | |
 
 [code: retired: rust/bc2-formats/src/havok.rs:218-230]
-[code: rust/bc2-convert/src/havokport.rs:513-522]
+[code: xenolith:middleware/havok/src/port.rs:541-550]
 [test: xenolith:middleware/havok/src/packfile.rs::classes_are_read]
 [data: game copy: 4,128 of 4,128 PC packfiles: user tag 0, version 5, layout `04 01 00 01`, 3 sections, `Havok-5.5.0-r1`]
 
@@ -230,7 +230,7 @@ padded to its end with 0xFF bytes).
 
 [code: retired: rust/bc2-formats/src/havok.rs:261-284]
 [test: xenolith:middleware/havok/src/packfile.rs::reads_meshes_and_boxes]
-[test: rust/bc2-convert/src/havok_tests.rs::objects_members_pointers_and_arrays]
+[test: xenolith:middleware/havok/src/convert_tests.rs::objects_members_pointers_and_arrays]
 
 ### HAVOK-PF-4: Class names section
 
@@ -239,8 +239,8 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 `__classnames__` is a list of entries `u32 class signature`, the byte 0x09, the class name, NUL; padded to a
 multiple of 16 with 0xFF. A virtual fixup's name offset points at the name (5 bytes after the entry's start).
 
-[code: rust/bc2-convert/src/havokport.rs:131-171]
-[code: rust/bc2-convert/src/havokport.rs:276-286]
+[code: xenolith:middleware/havok/src/port.rs:131-171]
+[code: xenolith:middleware/havok/src/port.rs:307-317]
 [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::compare]
 [data: game copy: 260,287 class-name entries, the separator byte 0x09 on all]
 
@@ -284,7 +284,7 @@ Each member is a 24-byte record:
 A class's members follow its parent's. 289 classes are read (285 `hk*` and DICE's own such as `HavokMaterials`).
 
 [exe: BFBC2Game.exe hkClass initializers, the constructor the most-called target of the `B9 .. E8` sites]
-[code: rust/bc2-convert/src/hkclasses.rs:120-190]
+[code: xenolith:engines/frostbite/src/hkclasses.rs:120-190]
 [test: retired: bfbc2-console-convert/tests/test_havok_classes_native.py::build_pe]
 [test: retired: bfbc2-console-convert/tests/test_havok.py::main]
 [doc: docs/formats/console_convert.md:44-56]
@@ -315,8 +315,8 @@ Havok 5.5 member types and the width each value's bytes are reversed by:
 | 26, 27 | simple array, homogeneous array | followed |
 | 28 | variant | followed |
 
-[code: rust/bc2-convert/src/havok.rs:37-63]
-[test: rust/bc2-convert/src/havok_tests.rs::objects_members_pointers_and_arrays]
+[code: xenolith:middleware/havok/src/convert.rs:37-63]
+[test: xenolith:middleware/havok/src/convert_tests.rs::objects_members_pointers_and_arrays]
 
 ### HAVOK-X360-1: Xbox 360 and PC packfiles differ only in byte order
 
@@ -335,9 +335,9 @@ Bytes that differ from DICE's own PC file after a correct conversion are values 
 | `hkpExtendedMeshShapeTrianglesSubpart.triangleOffset` | computed at load |
 | `hkpMotion.savedQualityTypeIndex` without a saved motion | not read |
 
-[code: rust/bc2-convert/src/havok.rs:577-581]
-[code: rust/bc2-convert/src/havok.rs:646-720]
-[test: rust/bc2-convert/src/havok_tests.rs::a_byte_converted_as_two_widths_is_refused]
+[code: xenolith:middleware/havok/src/convert.rs:577-581]
+[code: xenolith:middleware/havok/src/convert.rs:646-720]
+[test: xenolith:middleware/havok/src/convert_tests.rs::a_byte_converted_as_two_widths_is_refused]
 [test: retired: bfbc2-console-convert/tests/test_havok.py::main]
 [data: 358 shared resources: 355 convert, every other byte identical (51,344 padding, 10,253 bounding-volume, 297 triangle-offset, 69 saved-quality bytes differ); all 594 console HavokPhysicsData of the four Onslaught levels convert]
 
@@ -370,7 +370,7 @@ convex vertices), centre.w = 1 + lanes . child centre, half.w = |lanes| . child 
 subpart's lo / hi over its children, widened by the box stored so far; centre = (hi + lo) / 2, half = (hi - lo) / 2,
 subpart by subpart in file order. A shape with triangle subparts gets no w from this rule.
 
-[code: rust/bc2-convert/src/havokport.rs:663-719]
+[code: xenolith:middleware/havok/src/port.rs:691-747]
 [test: retired: tests/test_converter_units.py::havok_model_group]
 [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::model_group_w]
 [data: bit-identical to DICE's on all 299 model-group shapes of BFBC2's levels; translation.w 1.0 on all 277,950 subparts with children]
@@ -398,10 +398,10 @@ but two classes changed layout:
 5.5.0 file is written with BFBC2's class-name section, sections in the order class names, types, data, and file
 version 5.
 
-[code: rust/bc2-convert/src/havokport.rs:174-190]
-[code: rust/bc2-convert/src/havokport.rs:250-261]
-[code: rust/bc2-convert/src/havokport.rs:394-395]
-[code: rust/bc2-convert/src/havokport.rs:513-536]
+[code: xenolith:middleware/havok/src/port.rs:174-190]
+[code: xenolith:middleware/havok/src/port.rs:281-292]
+[code: xenolith:middleware/havok/src/port.rs:422-423]
+[code: xenolith:middleware/havok/src/port.rs:541-564]
 [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::compare]
 [data: BF1943's Kurogane converted pairs BFBC2's own Kurogane object for object (62 objects) and field for field (floats within 0.1 %) but for values rebuilt at load and MOPP lengths DICE rebuilt]
 
@@ -415,7 +415,7 @@ Status: **implemented** · Variants: BF1943, PC
 f32 values from 0 to about 10^6, its second entry 0.01. The port takes the table from `BFBC2Game.exe` (found by
 those properties) and writes the nearest entry (the first of equals).
 
-[code: rust/bc2-convert/src/havokport.rs:196-246]
+[code: xenolith:middleware/havok/src/port.rs:227-277]
 [exe: the hkUFloat8 decoding table in BFBC2Game.exe: 256 increasing f32, 0.0 first, 0.01 second, the last between 9e5 and 1.1e6]
 
 ## 5. MOPP byte code
@@ -427,7 +427,7 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 A point p is quantized to `q = (p - info.xyz) * info.w` (the `hkpMoppCode` code info: offset and scale), 24-bit
 integers. A command compares bytes of `(q - o) >> s`, with o = (0, 0, 0) and s = 16 at the start.
 
-[code: rust/bc2-convert/src/mopp.rs:202-218]
+[code: xenolith:middleware/havok/src/mopp.rs:202-218]
 [test: retired: tests/test_converter_units.py::mopp_vm]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
@@ -453,9 +453,9 @@ The same byte code in Havok 4.6.1 and 5.5.0 (multi-byte operands big-endian on e
 
 Both branches of a split may be taken; comparisons are inclusive. Any other opcode is an error.
 
-[code: rust/bc2-convert/src/mopp.rs:94-193]
-[test: rust/bc2-convert/src/mopp.rs::terminals_and_splits]
-[test: rust/bc2-convert/src/mopp.rs::errors_and_refusals]
+[code: xenolith:middleware/havok/src/mopp.rs:94-193]
+[test: xenolith:middleware/havok/src/mopp.rs::terminals_and_splits]
+[test: xenolith:middleware/havok/src/mopp.rs::errors_and_refusals]
 [test: retired: tests/test_converter_units.py::mopp_vm]
 [data: every opcode of the 88 physics files both games ship, BF1943's converted and DICE's own, is in this set]
 
@@ -467,9 +467,9 @@ A converted BF1943 packfile keeps its 4.6.1-built MOPP code: it differs from DIC
 choices and jump offsets. Every triangle's own box reaches its terminal, rays through the tree hit what brute force
 hits, and the trees are as tight as DICE's.
 
-[code: rust/bc2-convert/src/mopp.rs:231-262]
+[code: xenolith:middleware/havok/src/mopp.rs:231-262]
 [test: retired: bfbc2-bf1943-import/tests/test_havokport.py::mopp_check]
-[test: rust/bc2-convert/src/mopp.rs::ray_hits]
+[test: xenolith:middleware/havok/src/mopp.rs::ray_hits]
 [data: 88 shared physics files: 54,245 triangles of BF1943's 236 converted codes all reach their terminals; 11,800 rays equal brute force; a triangle's own box returns 28.3 % of the keys against DICE's 27.7 %]
 
 ## 6. The ragdoll (`RagdollResource`)

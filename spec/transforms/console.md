@@ -25,8 +25,8 @@ in every byte but values the game does not read or rebuilds at load, which diffe
 layouts come from the user's `BFBC2Game.exe` (HAVOK-CLS-1); a byte the layouts would convert at two widths, or a
 class the executable lacks, is refused.
 
-[code: rust/bc2-convert/src/havok.rs:577-645] [code: rust/bc2-convert/src/havok.rs:745]
-[test: retired: bfbc2-console-convert/tests/test_havok.py::main] [test: rust/bc2-convert/src/havok_tests.rs::a_byte_converted_as_two_widths_is_refused] [test: rust/bc2-convert/src/havok_tests.rs::refusals_and_the_reference]
+[code: xenolith:middleware/havok/src/convert.rs:577-645] [code: xenolith:middleware/havok/src/convert.rs:745]
+[test: retired: bfbc2-console-convert/tests/test_havok.py::main] [test: xenolith:middleware/havok/src/convert_tests.rs::a_byte_converted_as_two_widths_is_refused] [test: xenolith:middleware/havok/src/convert_tests.rs::refusals_and_the_reference]
 [data: 400 HavokPhysicsData shared by the four Onslaught builds and the PC: all equivalent; all 594 of the four console levels convert]
 [doc: docs/formats/console_convert.md:58-73]
 
@@ -53,8 +53,8 @@ element formats decoded to half4 (MESH-CONV-2), triangle strips unrolled into li
 vertex windows zeroed; a mesh set is rewritten by the PC writer (MSET-WRITE-1). A layout the reference did not
 convert is refused.
 
-[code: rust/bc2-convert/src/mesh.rs:236] [test: rust/bc2-convert/src/mesh_tests.rs::swaps_by_value_width] [test: rust/bc2-convert/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert]
-[test: rust/bc2-convert/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::meshes]
+[code: xenolith:engines/frostbite/src/mesh.rs:236] [test: xenolith:engines/frostbite/src/mesh_tests.rs::swaps_by_value_width] [test: xenolith:engines/frostbite/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert]
+[test: xenolith:engines/frostbite/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::meshes]
 
 ### XCONS-TERR-1: Terrain, water and soot: the twin's bytes
 
@@ -63,8 +63,8 @@ Status: **verified** · Variants: Xbox 360, BF1943
 Height fields, material maps, visual terrain, water meshes and visual water convert by swapping each value at its
 width with the quadtree's node count recomputed; a converted soot mesh equals its PC twin byte for byte.
 
-[code: rust/bc2-convert/src/terrain.rs:146-245] [code: rust/bc2-convert/src/terrain.rs:645]
-[test: retired: bfbc2-console-convert/tests/test_terrain.py::main] [test: retired: bfbc2-console-convert/tests/test_soot.py::main] [test: rust/bc2-convert/src/terrain.rs::quadtree]
+[code: xenolith:engines/frostbite/src/terrain.rs:146-245] [code: xenolith:engines/frostbite/src/terrain.rs:144]
+[test: retired: bfbc2-console-convert/tests/test_terrain.py::main] [test: retired: bfbc2-console-convert/tests/test_soot.py::main] [test: xenolith:engines/frostbite/src/terrain.rs::quadtree]
 [data: soot: 30 of 30 BFBC2 twins byte for byte; BF1943 404 of 406 (16-byte vertices refused)]
 
 ### XCONS-SND-1: Sounds: EA-XMA in, EA-XAS out, the PC wrapper
@@ -75,8 +75,8 @@ A console Wave is decoded (EA-XMA, XMA-DEC-1) and re-encoded as EA-XAS by the su
 DICE's block layout (XAS-BLK-1), held in memory in a PC Wave (WAVE-WR-1); its structure (segments, block lengths,
 sample counts) is that of the PC twins.
 
-[code: rust/bc2-convert/src/wavport.rs:147-190] [code: rust/bc2-convert/src/audio.rs:85-97]
-[test: retired: bfbc2-console-convert/tests/test_audio.py::main] [test: rust/bc2-convert/src/audio_tests.rs::groups_as_the_reference] [test: rust/bc2-convert/src/audio_tests.rs::layout_of_frames]
+[code: xenolith:engines/frostbite/src/wavport.rs:145-188] [code: xenolith:engines/frostbite/src/audio.rs:85-97]
+[test: retired: bfbc2-console-convert/tests/test_audio.py::main] [test: xenolith:engines/frostbite/src/audio_tests.rs::groups_as_the_reference] [test: xenolith:engines/frostbite/src/audio_tests.rs::layout_of_frames]
 [data: 35,811 BFBC2 twins' wrappers compared]
 
 ### XCONS-PAR-1: The Rust converters give the retired Python's bytes
@@ -102,7 +102,7 @@ PC little-endian) rather than guessed ambiguously; where a format probe checks e
 height-field or APT headers), an input that passes validation under both byte orders must be refused rather than
 silently misconverted (round `TERR-BC1`).
 
-[code: rust/bc2-convert/src/terrain.rs:146-245]
+[code: xenolith:engines/frostbite/src/terrain.rs:146-245]
 [doc: spec/formats/apt.md:20-35]
 [test: retired: bfbc2-console-convert/tests/test_texture_native.py::game]
 
@@ -121,9 +121,9 @@ re-recorded where only the correlation differed), and `navpath.route`'s straight
 formula (`navpath.distance`: np.linalg.norm's bits on the recording PC, so the recorded routes stand). The quick
 tier passes with `OPENBLAS_CORETYPE=Haswell` (the runner's kernel) as without.
 
-[code: rust/bc2-convert/src/texcheck.rs:162-196] [code: retired: core/bfbc2core/navpath.py:89-93]
+[code: xenolith:engines/frostbite/src/texcheck.rs:162-196] [code: retired: core/bfbc2core/navpath.py:89-93]
 [code: rust/bc2-navbuild/src/astar.rs:26-33]
-[test: rust/bc2-convert/src/texcheck.rs::correlation_exact]
+[test: xenolith:engines/frostbite/src/texcheck.rs::correlation_exact]
 [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
 [test: retired: tests/test_e3o_native.py::quick_navpath]
 
@@ -142,8 +142,8 @@ console seats; 10 every referenced but unloaded PC partition copied in; 11 cull-
 9 and 10 follow 8. Stage 4 takes a level's folder list, if it has one, and the closure of what only PC
 mp2_common provides (XCONS-ONS-4). The plan is the suite's since round OR13 (XCONS-ONS-16).
 
-[code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:1-30] [code: rust/bc2-install/src/onslaught/driver.rs:14-31]
-[code: rust/bc2-install/src/onslaught/driver.rs:64-120]
+[code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:1-30] [code: retired: rust/bc2-install/src/onslaught/driver.rs:14-31]
+[code: retired: rust/bc2-install/src/onslaught/driver.rs:64-120]
 [doc: private:opfor-research/DEVELOPMENT_NOTES.md:1256-1279]
 
 ### XCONS-STG-2: What the stages guard against
@@ -161,7 +161,7 @@ RNDR-DRAW-6.
 
 ### XCONS-ONS-1: The console Onslaught import gives the retired Python's work files
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 The first stage (`console_onslaught.py`'s build and install preparation, `bc2_install::onslaught` since round OR5)
 gives the retired Python's files in its work folder byte for byte: the extracted package files, the unpacks and
@@ -172,13 +172,15 @@ folder listing's order, it does not: the shared files are copied in name order, 
 CAMPAIGN's order. The printed count of a stripped bundle's dropped markers is the Python's (markers dropped less
 the renamed copies added; it can be negative).
 
-[code: rust/bc2-install/src/onslaught.rs:549-568] [code: rust/bc2-install/src/onslaught.rs:1049-1058] [code: opfor@5d0feba23202:src/tools/onslaught/console_onslaught.py:24-72]
-[test: rust/bc2-install/src/onslaught.rs::report_text]
+[code: retired: rust/bc2-install/src/onslaught.rs:549-568] [code: retired: rust/bc2-install/src/onslaught.rs:1049-1058] [code: opfor@5d0feba23202:src/tools/onslaught/console_onslaught.py:24-72]
+[test: retired: rust/bc2-install/src/onslaught.rs::report_text]
 [data: round OR5, 2026-11-23: the user's Update #3 package on ONS_MP_008 / MP_008 and ONS_MP_002 / MP_002, every work file and write of the Rust import identical to the Python's (rust/BENCHMARKS.md "OR5")]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-2: The Linux base stage gives the retired Python's work files; its cull slots
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 2 (`console_linux_base.py`'s build, `bc2_install::onslaught::linux` since round OR9) gives the retired Python's
 work files byte for byte: the Linux level's stamped unpack, the renamed base, the copied Linux files (new partition
@@ -191,13 +193,15 @@ choose another object: the distance is CPython's `math.dist` (its compensated `v
 the rounding `round(x, 1)`, -0.0 the same key as 0.0. On the user's four levels the Rust stage 2 bundles are the
 Python's, and ONS_MP_002's is the bundle the user's own install made (its `.opfor-mode-orig`).
 
-[code: rust/bc2-install/src/onslaught/linux.rs:244-330] [code: rust/bc2-install/src/onslaught/linux.rs:354-370] [code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:57-73]
-[test: rust/bc2-install/src/onslaught/linux.rs::cull_slots]
+[code: retired: rust/bc2-install/src/onslaught/linux.rs:244-330] [code: retired: rust/bc2-install/src/onslaught/linux.rs:354-370] [code: opfor@5d0feba23202:src/tools/onslaught/console_linux_base.py:57-73]
+[test: retired: rust/bc2-install/src/onslaught/linux.rs::cull_slots]
 [data: round OR9, 2026-11-27: the user's ONS_MP_002 / 004 / 005 / 008 on their Linux server levels, every work and game file of the Rust stage identical to the Python's (rust/BENCHMARKS.md "OR9")]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-3: The Onslaught mode stage gives the retired Python's work files
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 3 (`console_mode.py`'s plan and apply, `bc2_install::onslaught::mode` since round OR9) gives the retired
 Python's work files byte for byte: the level's partition with the console `GameMode` reference, the console
@@ -209,13 +213,15 @@ mode's GUIDs (the console's partition GUID when its mp2_common has the mode, els
 branch, which the Python never ran (`EXPLOSIVES` off: Nelson Bay crashed at load with them). Only the temporary
 folder's name differs (Python's `mkdtemp`), and it is deleted before the bundle is packed.
 
-[code: rust/bc2-install/src/onslaught/mode.rs:125-170] [code: rust/bc2-install/src/onslaught/mode.rs:221-240] [code: opfor@5d0feba23202:src/tools/onslaught/console_mode.py:45-54]
-[test: rust/bc2-install/src/onslaught/mode.rs::doors]
+[code: retired: rust/bc2-install/src/onslaught/mode.rs:125-170] [code: retired: rust/bc2-install/src/onslaught/mode.rs:221-240] [code: opfor@5d0feba23202:src/tools/onslaught/console_mode.py:45-54]
+[test: retired: rust/bc2-install/src/onslaught/mode.rs::doors]
 [data: round OR9, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's; ONS_MP_002's bundle is the user's installed one (its `.opfor-loadset-orig`)]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-4: The load set stage gives the retired Python's work files; the closure's order
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 4 (`console_loadset.py`'s plan and apply, `bc2_install::onslaught::loadset` since round OR9) gives the retired
 Python's work files and writes byte for byte: the level's `package.mft` blocks without their `mp2_common` targets
@@ -227,13 +233,15 @@ order; the closure, and the partitions' XML files written on the way, do not dep
 order. Not ported: `mp2_only`, a diagnostic nothing called; a level without a folder list does not stop at this stage
 (XCONS-STG-1's "stops at stage 4" was the docstring's, not the code's): it takes the closure alone.
 
-[code: rust/bc2-install/src/onslaught/loadset.rs:119-140] [code: rust/bc2-install/src/onslaught/loadset.rs:199-305] [code: opfor@5d0feba23202:src/tools/onslaught/console_loadset.py:46-54]
-[test: rust/bc2-install/src/onslaught/loadset.rs::manifest_blocks]
+[code: retired: rust/bc2-install/src/onslaught/loadset.rs:119-140] [code: retired: rust/bc2-install/src/onslaught/loadset.rs:199-305] [code: opfor@5d0feba23202:src/tools/onslaught/console_loadset.py:46-54]
+[test: retired: rust/bc2-install/src/onslaught/loadset.rs::manifest_blocks]
 [data: round OR9, 2026-11-27: the user's four levels, also with the manifest from before a loadset run (146 mp2_common targets) and damaged inputs, every work and game file of the Rust stage identical to the Python's]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-5: The vehicles stage gives the retired Python's work files
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 5 (`console_vehicles.py`'s build and apply, `bc2_install::onslaught::vehicles` since round OR10) gives the
 retired Python's work files byte for byte: each `VehicleSpawnEntityData` whose vehicle partition is in the level's
@@ -243,13 +251,15 @@ they reach that bears the name's first word once no partition left names it - wi
 manifest size is set again and the XML deleted. A vehicle another bundle holds (a PC vehicle) is kept. On the user's
 levels only ONS_MP_002's Mark V is dropped (five partitions with it); the other three levels pack nothing.
 
-[code: rust/bc2-install/src/onslaught/vehicles.rs:52-90] [code: rust/bc2-install/src/onslaught/vehicles.rs:94-150] [code: opfor@5d0feba23202:src/tools/onslaught/console_vehicles.py:30-40]
-[test: rust/bc2-install/src/onslaught/vehicles.rs::gone_follows_the_vehicle_name]
+[code: retired: rust/bc2-install/src/onslaught/vehicles.rs:52-90] [code: retired: rust/bc2-install/src/onslaught/vehicles.rs:94-150] [code: opfor@5d0feba23202:src/tools/onslaught/console_vehicles.py:30-40]
+[test: retired: rust/bc2-install/src/onslaught/vehicles.rs::gone_follows_the_vehicle_name]
 [data: round OR10, 2026-11-27: the user's ONS_MP_002 / 004 / 005 / 008, stages 5 - 7 chained, every work and game file of the Rust stages identical to the Python's (rust/BENCHMARKS.md "OR10")]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-6: The soldiers stage gives the retired Python's work files; its class map and notes' order
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 6 (`console_soldiers.py`'s build and apply, `bc2_install::onslaught::soldiers` since round OR10) gives the
 retired Python's work files byte for byte: per console class a spawner or the Onslaught team names, a copy of the PC
@@ -263,9 +273,11 @@ which round OR5 moved to Rust, so since OR5 the stage stopped at once with `Valu
 player kit's console fields are set per type in the console blueprint's instance order, where the Python went through
 a set (its notes' order changed from run to run; the partition does not depend on it).
 
-[code: rust/bc2-install/src/onslaught/soldiers.rs:132-245] [code: rust/bc2-install/src/onslaught/soldiers.rs:355-420] [code: rust/bc2-install/src/onslaught.rs:79-144] [code: opfor@5d0feba23202:src/tools/onslaught/console_soldiers.py:45-60]
-[test: rust/bc2-install/src/onslaught/soldiers.rs::blueprint_takes_the_console_kit]
+[code: retired: rust/bc2-install/src/onslaught/soldiers.rs:132-245] [code: retired: rust/bc2-install/src/onslaught/soldiers.rs:355-420] [code: retired: rust/bc2-install/src/onslaught.rs:79-144] [code: opfor@5d0feba23202:src/tools/onslaught/console_soldiers.py:45-60]
+[test: retired: rust/bc2-install/src/onslaught/soldiers.rs::blueprint_takes_the_console_kit]
 [data: round OR10, 2026-11-27: the user's four levels (the Python twin given the pre-OR5 class map), every work and game file of the Rust stage identical to the Python's]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-7: The shaders stage merges as shaderdb.py does and translates nothing
 
@@ -288,13 +300,13 @@ through references in its own, the PC map's and the shared bundles (the shader a
 XML read from its DBX), so the placed `mp_common` objects with no entry - ONS_MP_004's 40 km/h and stop signs and
 their Banger meshes, the house interiors, the building blocks - are merged with their mesh-part names (SHDB-MRG-2).
 
-[code: rust/bc2-install/src/onslaught/shaders.rs:98-124] [code: rust/bc2-install/src/onslaught/shaders.rs:244-428] [code: rust/bc2-convert/src/shadercmd.rs:560-700] [code: opfor@5d0feba23202:src/tools/onslaught/console_shaders.py:38-55]
-[test: rust/bc2-install/src/onslaught/shaders.rs::patterns_and_donors] [test: rust/bc2-convert/src/shadercmd.rs::needs_from_a_file]
+[code: retired: rust/bc2-install/src/onslaught/shaders.rs:98-124] [code: retired: rust/bc2-install/src/onslaught/shaders.rs:244-428] [code: rust/bc2-convert/src/shadercmd.rs:560-700] [code: opfor@5d0feba23202:src/tools/onslaught/console_shaders.py:38-55]
+[test: retired: rust/bc2-install/src/onslaught/shaders.rs::patterns_and_donors] [test: rust/bc2-convert/src/shadercmd.rs::needs_from_a_file]
 [data: round OR10, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's, the merged databases among them; on ONS_MP_004 both sides refused the Dx9 merge alike (32 programs in no entry group)] [data: round OR13, 2026-11-27: with SHDB-MRG-1, ONS_MP_004's stages 5 - 7 succeed on both sides, the merged Dx9 database byte for byte the user's installed one]
 
 ### XCONS-ONS-8: The Mark V stage gives the retired Python's work files; its base and its texture check
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 8 (`console_markv.py`'s build, `bc2_install::onslaught::markv` since round OR11) gives the retired Python's
 work files byte for byte: the boat's console physics (`bc2_convert::havok::convert` on the executable's hkClass
@@ -319,13 +331,15 @@ the Python, where it was an accident of the code and not DICE data:
   build's reader (a damaged bundle's `ValueError`) instead of in the ledger's refusal. Either way nothing is written
   to `game\` and the work folder is dropped.
 
-[code: rust/bc2-install/src/onslaught/markv.rs:489-520] [code: rust/bc2-install/src/onslaught/markv.rs:640-680] [code: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor@5d0feba23202:src/tools/onslaught/console_markv.py:37-48]
-[test: rust/bc2-install/src/onslaught/markv.rs::restore_spawn_grafts_and_copies_the_fields_that_named_it] [test: rust/bc2-install/src/onslaught/markv.rs::console_layouts_find_the_record_after_its_guid]
+[code: retired: rust/bc2-install/src/onslaught/markv.rs:489-520] [code: retired: rust/bc2-install/src/onslaught/markv.rs:640-680] [code: retired: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor@5d0feba23202:src/tools/onslaught/console_markv.py:37-48]
+[test: retired: rust/bc2-install/src/onslaught/markv.rs::restore_spawn_grafts_and_copies_the_fields_that_named_it] [test: retired: rust/bc2-install/src/onslaught/markv.rs::console_layouts_find_the_record_after_its_guid]
 [data: round OR11, 2026-11-27: the user's ONS_MP_002 (Valparaiso), stages 8 - 10 chained, every work and game file of the Rust stages identical to the Python's (rust/BENCHMARKS.md "OR11")]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-9: The input stage gives the retired Python's work files
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 9 (`console_input.py`'s build, `bc2_install::onslaught::input` since round OR11) gives the retired Python's
 work files byte for byte: every seat whose `InputActionMaps` names the console's input set takes the PC set of the
@@ -337,13 +351,15 @@ player seats are entered from 5 m, as the PC patrol boat's; the console input pa
 something still names them. DbxEdit's XML pass over the unpack is not checked for its return code, as in the Python
 (a partition it cannot read has no XML and is left as it is). Nothing was decided against the Python.
 
-[code: rust/bc2-install/src/onslaught/input.rs:121-175] [code: rust/bc2-install/src/onslaught/input.rs:236-292] [code: opfor@5d0feba23202:src/tools/onslaught/console_input.py:54-79]
-[test: rust/bc2-install/src/onslaught/input.rs::an_ai_seat_and_its_radius_stay] [test: rust/bc2-install/src/onslaught/input.rs::the_role_rule_without_a_counterpart]
+[code: retired: rust/bc2-install/src/onslaught/input.rs:121-175] [code: retired: rust/bc2-install/src/onslaught/input.rs:236-292] [code: opfor@5d0feba23202:src/tools/onslaught/console_input.py:54-79]
+[test: retired: rust/bc2-install/src/onslaught/input.rs::an_ai_seat_and_its_radius_stay] [test: retired: rust/bc2-install/src/onslaught/input.rs::the_role_rule_without_a_counterpart]
 [data: round OR11, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's (rust/BENCHMARKS.md "OR11")]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-10: The dependency stage gives the retired Python's work files; stock sources only
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 10 (`console_deps.py`'s build, `bc2_install::onslaught::deps` since round OR11) gives the retired Python's work
 files byte for byte: every partition the level references that no bundle it loads holds (its Package and Dist level,
@@ -360,12 +376,14 @@ and the manifest's lines for them. Decided against the Python:
   copy already holds the copies this stage made, so the Python found nothing missing and its rebuilt bundle (from
   the ledger's source) lost them.
 
-[code: rust/bc2-install/src/onslaught/deps.rs:181-200] [code: rust/bc2-install/src/onslaught/deps.rs:218-232] [code: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor@5d0feba23202:src/tools/onslaught/console_deps.py:31-39]
-[test: rust/bc2-install/src/onslaught/deps.rs::the_first_name_with_a_prefix_in_insertion_order]
+[code: retired: rust/bc2-install/src/onslaught/deps.rs:181-200] [code: retired: rust/bc2-install/src/onslaught/deps.rs:218-232] [code: retired: rust/bc2-install/src/onslaught/files.rs:9-21] [code: opfor@5d0feba23202:src/tools/onslaught/console_deps.py:31-39]
+[test: retired: rust/bc2-install/src/onslaught/deps.rs::the_first_name_with_a_prefix_in_insertion_order]
 [data: round OR11, 2026-11-27: the user's four levels on the stock install, every work and game file of the Rust stage identical to the Python's (rust/BENCHMARKS.md "OR11")]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 ### XCONS-ONS-11: The cull stage gives the retired Python's work files; culltree runs as its own command
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 11 (`console_cull.py`'s build and apply, `bc2_install::onslaught::cull` since round OR12) gives the retired
 Python's work files and write byte for byte: the installed level bundle unpacked, `bfbc2 culltree add --auto
@@ -378,13 +396,15 @@ OPFOR names (`cli_command('culltree')`), as the Python ran it: its library is in
 installer, so the installer cannot call it in process. Its output is read as UTF-8 (the Python read it in the ANSI code
 page, a difference only for a non-ASCII blueprint name; DICE's names are ASCII).
 
-[code: rust/bc2-install/src/onslaught/cull.rs:139-182] [code: rust/bc2-install/src/onslaught/cull.rs:184-211] [code: opfor@5d0feba23202:src/tools/onslaught/console_cull.py:42-58]
-[test: rust/bc2-install/src/onslaught/cull.rs::levels_and_paths]
+[code: retired: rust/bc2-install/src/onslaught/cull.rs:139-182] [code: retired: rust/bc2-install/src/onslaught/cull.rs:184-211] [code: opfor@5d0feba23202:src/tools/onslaught/console_cull.py:42-58]
+[test: retired: rust/bc2-install/src/onslaught/cull.rs::levels_and_paths]
 [data: round OR12, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-12: The loading stage gives the retired Python's work files
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 12 (`console_loading.py`'s build, `bc2_install::onslaught::loading` since round OR12) gives the retired
 Python's work files and writes byte for byte: the console level's `LoadingMovie` partition path (its first part
@@ -396,13 +416,15 @@ level's and description's `LoadingMovie` and the description's `GameMode` (OPFOR
 present is never added twice; a run with nothing to change is "already applied". The ledger's layers of `startup-00`
 (one per level) and the reverts stay OPFOR's.
 
-[code: rust/bc2-install/src/onslaught/loading.rs:88-123] [code: rust/bc2-install/src/onslaught/loading.rs:149-215] [code: opfor@5d0feba23202:src/tools/onslaught/console_loading.py:28-41]
-[test: rust/bc2-install/src/onslaught/loading.rs::movie_in_startup] [test: rust/bc2-install/src/onslaught/loading.rs::entries]
+[code: retired: rust/bc2-install/src/onslaught/loading.rs:88-123] [code: retired: rust/bc2-install/src/onslaught/loading.rs:149-215] [code: opfor@5d0feba23202:src/tools/onslaught/console_loading.py:28-41]
+[test: retired: rust/bc2-install/src/onslaught/loading.rs::movie_in_startup] [test: retired: rust/bc2-install/src/onslaught/loading.rs::entries]
 [data: round OR12, 2026-11-27: the user's four levels, every work and game file of the Rust stage identical to the Python's]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-13: The HUD stage gives the retired Python's work files; its movie edits in process
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 13 (`console_hud.py`'s apply and `--loading-screen`, `bc2_install::onslaught::hud` since round OR12) gives the
 retired Python's work files and writes byte for byte: `ingame-00`'s `hudlayer_shared` (the console timer),
@@ -417,13 +439,15 @@ aptgraft` handed such a movie to the retired `aptgraft.py`, whose own reading th
 test reference (OR14: OPFOR's movie tools are `bc2_native.AptMovie`). A failing step names its command
 (`aptgraft <command> ...`) and the model's message rather than the binary's path and its error report.
 
-[code: rust/bc2-install/src/onslaught/hud.rs:266-282] [code: rust/bc2-install/src/onslaught/hud.rs:317-380] [code: opfor@5d0feba23202:src/tools/onslaught/console_hud.py:67-92]
-[test: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice] [test: rust/bc2-install/src/onslaught/hud.rs::records_and_names]
+[code: retired: rust/bc2-install/src/onslaught/hud.rs:266-282] [code: retired: rust/bc2-install/src/onslaught/hud.rs:317-380] [code: opfor@5d0feba23202:src/tools/onslaught/console_hud.py:67-92]
+[test: retired: rust/bc2-install/src/onslaught/hud.rs::never_patches_twice] [test: retired: rust/bc2-install/src/onslaught/hud.rs::records_and_names]
 [data: round OR12, 2026-11-27: the user's four levels, a redo on the entry records and the main menu's loading screen, every work and game file of the Rust stage identical to the Python's]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-14: The icons stage gives the retired Python's work files; the preview's encoding
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 Stage 14 (`console_icons.py`'s apply and `--check-all`, `bc2_install::onslaught::icons` since round OR13) gives the
 retired Python's work files and writes byte for byte on Valparaiso (`ons_mp_002`, the one level ICONS names): the
@@ -436,13 +460,15 @@ every registered level are the Rust's too; OPFOR's script keeps its verdict (cam
 Decided: the review picture `work\console_icons\preview\MRKV.png` keeps the Python's pixels but is encoded by the
 `png` crate, not Pillow's zlib stream (nothing reads it back).
 
-[code: rust/bc2-install/src/onslaught/icons.rs:589-772] [code: rust/bc2-install/src/onslaught/icons.rs:793-832] [code: opfor@5d0feba23202:src/tools/onslaught/console_icons.py:55-75]
-[test: rust/bc2-install/src/onslaught/icons.rs::references_name_the_partition] [test: rust/bc2-install/src/onslaught/icons.rs::chains_in_order]
+[code: retired: rust/bc2-install/src/onslaught/icons.rs:589-772] [code: retired: rust/bc2-install/src/onslaught/icons.rs:793-832] [code: opfor@5d0feba23202:src/tools/onslaught/console_icons.py:55-75]
+[test: retired: rust/bc2-install/src/onslaught/icons.rs::references_name_the_partition] [test: retired: rust/bc2-install/src/onslaught/icons.rs::chains_in_order]
 [data: round OR13, 2026-11-27: ons_mp_002's --plan and --apply on the user's installed bundles and the gate over every registered level, every work and game file of the Rust stage identical to the Python's (the preview by its pixels)]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-15: The shader audit gives the retired Python's report
 
-Status: **verified** · Variants: Xbox 360
+Status: **observed** · Variants: Xbox 360
 
 The shader audit (`console_shader_audit.py`, `bc2_install::onslaught::audit` since round OR13) prints the retired
 Python's report and leaves its files: the placed and reached (mesh, shader) pairs against the level's three databases,
@@ -456,13 +482,15 @@ XML for some partitions only) is read from its DBX, so the road signs' blueprint
 and the container shader sets are reached; a mesh entry whose mesh has no mesh-part name in the database does not
 cover its pair; and the 40 km/h sign is no longer skipped as a known gap.
 
-[code: rust/bc2-install/src/onslaught/audit.rs:306-380] [code: rust/bc2-install/src/onslaught/audit.rs:497-620] [code: rust/bc2-install/src/onslaught/audit.rs:923-1061]
-[test: rust/bc2-install/src/onslaught/audit.rs::a_mesh_set_that_does_not_parse_is_a_gap_not_a_pass] [test: rust/bc2-install/src/onslaught/audit.rs::instances_surfaces_and_known_gaps] [test: rust/bc2-install/src/onslaught/audit.rs::a_mesh_entry_without_part_names_does_not_count]
+[code: retired: rust/bc2-install/src/onslaught/audit.rs:306-380] [code: retired: rust/bc2-install/src/onslaught/audit.rs:497-620] [code: retired: rust/bc2-install/src/onslaught/audit.rs:923-1061]
+[test: retired: rust/bc2-install/src/onslaught/audit.rs::a_mesh_set_that_does_not_parse_is_a_gap_not_a_pass] [test: retired: rust/bc2-install/src/onslaught/audit.rs::instances_surfaces_and_known_gaps] [test: retired: rust/bc2-install/src/onslaught/audit.rs::a_mesh_entry_without_part_names_does_not_count]
 [data: round OR13, 2026-11-27: the user's four levels (ONS_MP_008 reports 10 vehicle part gaps and 2 placed-object part gaps, mesh sets the reader does not read), the report and every work file identical to the Python's but the decided prefix]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-16: The driver's plan is the retired Python's
 
-Status: **verified** · Variants: Xbox 360
+Status: **implemented** · Variants: Xbox 360
 
 `console_port.py`'s plan (`bc2_install::onslaught::driver` since round OR13): a restart at stage N reverts the level's
 stages N - 14 that are installed, the last first; stage 1 needs the backup of Napisal's ports and drops his
@@ -471,13 +499,15 @@ terrain>-00.fbrb`) unless the console port is built; stage 8 runs for Valparaiso
 pictures; an option a stage needs that was not given stops the run when it reaches that stage, after the stages
 before it.
 
-[code: rust/bc2-install/src/onslaught/driver.rs:64-140] [code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:57-86]
-[test: rust/bc2-install/src/onslaught/driver.rs::stages_per_level_and_restart] [test: rust/bc2-install/src/onslaught/driver.rs::napisals_blocks_go]
+[code: retired: rust/bc2-install/src/onslaught/driver.rs:64-140] [code: opfor@5d0feba23202:src/tools/onslaught/console_port.py:57-86]
+[test: retired: rust/bc2-install/src/onslaught/driver.rs::stages_per_level_and_restart] [test: retired: rust/bc2-install/src/onslaught/driver.rs::napisals_blocks_go]
 [data: round OR13, 2026-11-27: 5,282 runs (5 levels, 11 restarts, the options, three ledger states, built or not, backup or not, two package.mft texts) recorded alike to the retired driver's]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ### XCONS-ONS-17: The Napisal-level fixes give the retired Python's work files
 
-Status: **verified** · Variants: PC
+Status: **observed** · Variants: PC
 
 The fixes OPFOR applies to Napisal's Onslaught levels (`bc2_install::onslaught::{sectoroff, napisal, squads}` since
 round OR13) give the retired Python's work files and bundles byte for byte: the `Precomputed/<Kind>/SectorOffsets`
@@ -487,9 +517,11 @@ the campaign grunt template (`copyfield` from an `sp_004_b` spawner; its chain p
 the DbxEdit check's errors exactly the original's); ONS_MP_002's enabled AI spawners grouped by fours, nearest first
 (`math.dist`), each group given the nearest of the console level's squads.
 
-[code: rust/bc2-install/src/onslaught/sectoroff.rs:74-108] [code: rust/bc2-install/src/onslaught/napisal.rs:210-255] [code: rust/bc2-install/src/onslaught/squads.rs:89-169]
-[test: rust/bc2-install/src/onslaught/sectoroff.rs::guids_entries_and_agreement] [test: rust/bc2-install/src/onslaught/napisal.rs::templates_spawners_and_counts] [test: rust/bc2-install/src/onslaught/squads.rs::positions_and_lines]
+[code: retired: rust/bc2-install/src/onslaught/sectoroff.rs:74-108] [code: retired: rust/bc2-install/src/onslaught/napisal.rs:210-255] [code: retired: rust/bc2-install/src/onslaught/squads.rs:89-169]
+[test: retired: rust/bc2-install/src/onslaught/sectoroff.rs::guids_entries_and_agreement] [test: retired: rust/bc2-install/src/onslaught/napisal.rs::templates_spawners_and_counts] [test: retired: rust/bc2-install/src/onslaught/squads.rs::positions_and_lines]
 [data: round OR13, 2026-11-27: Napisal's ONS_MP_002 / 004 / 005GR from the user's backup, sector offsets then the AI template then the squads, 73,106 of 73,106 work and game files identical to the Python's; ONS_MP_004's and ONS_MP_005GR's bundles also the user's October install byte for byte]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ## Open questions
 

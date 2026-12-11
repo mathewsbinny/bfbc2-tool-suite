@@ -88,7 +88,7 @@ fn scratch_opfor(dir: &Path, root: &Path, lv: &str) -> PathBuf {
 }
 
 #[test]
-#[ignore = "game tier: builds a real level's navigation; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: builds a real level's navigation; bc2tools test game runs it"]
 fn edit_build_install_restore_on_a_scratch_copy() {
     let _gate = crate::gate();
     let Ok(root) = levels::find_opfor(None) else {

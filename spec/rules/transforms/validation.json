@@ -932,7 +932,7 @@
      "ref": "rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     }
    ],
@@ -956,7 +956,7 @@
      "ref": "rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     }
    ],
@@ -1004,7 +1004,7 @@
      "ref": "rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/export_xf1.rs::a_cross_set_object_gets_its_entries_and_shape"
     }
    ],
@@ -1104,7 +1104,7 @@
      "ref": "rust/bc2-levelwrite/tests/export_rules_stage.rs::v1_stage_rules"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks"
     }
    ],
@@ -1128,17 +1128,17 @@
      "ref": "rust/bc2-levelwrite/src/terrainedit.rs:343-400"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
     }
    ],
    "file": "spec/transforms/validation.md",
    "id": "XVAL-TERR-2",
-   "status": "verified",
+   "status": "implemented",
    "title": "A sculpted or painted terrain reads back whole"
   },
   {
@@ -1156,13 +1156,13 @@
      "ref": "rust/bc2-levelwrite/src/terrainpaint.rs:1066-1100"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks"
     }
    ],
    "file": "spec/transforms/validation.md",
    "id": "XVAL-TERR-3",
-   "status": "verified",
+   "status": "implemented",
    "title": "A painted terrain's visual side reads back whole"
   },
   {
@@ -1176,13 +1176,13 @@
      "ref": "rust/bc2-levelwrite/src/newterrain.rs:553-570"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks"
     }
    ],
    "file": "spec/transforms/validation.md",
    "id": "XVAL-TERR-4",
-   "status": "verified",
+   "status": "implemented",
    "title": "A new level's terrain is its own, read back whole and registered alone"
   },
   {
@@ -1228,7 +1228,7 @@
      "ref": "rust/bc2-levelwrite/src/export.rs::group_member_changes_are_named"
     },
     {
-     "kind": "test",
+     "kind": "retired-test",
      "ref": "rust/bc2-levelwrite/tests/model_group_members.rs::an_export_deletes_moves_and_adds_members"
     }
    ],

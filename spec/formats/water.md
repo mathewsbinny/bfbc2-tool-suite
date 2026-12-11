@@ -48,8 +48,8 @@ Status: **verified** · Variants: Xbox 360
 The Xbox 360 WaterMesh is the PC layout with every 4-byte value reversed: the file is all 4-byte values, so the
 conversion swaps each word. A file whose length is not a multiple of 4 is refused.
 
-[code: rust/bc2-convert/src/terrain.rs:193-204]
-[test: rust/bc2-convert/src/terrain.rs::water_mesh_swaps_words]
+[code: xenolith:engines/frostbite/src/terrain.rs:193-204]
+[test: xenolith:engines/frostbite/src/terrain.rs::water_mesh_swaps_words]
 [test: retired: bfbc2-console-convert/tests/test_console_f2a_native.py::quick]
 
 ## 2. VisualWater
@@ -94,9 +94,9 @@ to the PC writes each as f16; a zero vector (all 30 low bits 0) becomes (-1.5, -
 have it. The PC's vertex shader reads the position as half4, normal and tangent at bytes 8 and 16, a half2 texture
 coordinate at 24 (the vertex layout DICE compiled for water).
 
-[code: rust/bc2-convert/src/terrain.rs:542-557]
-[code: rust/bc2-convert/src/terrain.rs:606-633]
-[test: rust/bc2-convert/src/terrain.rs::dec3n_zero_vector]
+[code: xenolith:engines/frostbite/src/terrain.rs:542-557]
+[code: xenolith:engines/frostbite/src/terrain.rs:606-633]
+[test: xenolith:engines/frostbite/src/terrain.rs::dec3n_zero_vector]
 [test: retired: bfbc2-console-convert/tests/test_terrain.py::visual_water]
 [data: MP_005: the PC visual water is 15,216 bytes larger than the Xbox's, 8 bytes more per vertex over 1,902 vertices; across 20 levels everything but normals and tangents converts byte for byte (whole files on 6), and 91 % of the decoded components are exact, the rest within 1 / 511]
 

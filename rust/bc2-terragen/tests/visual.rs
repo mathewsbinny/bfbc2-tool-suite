@@ -56,7 +56,7 @@ fn one(m: &BTreeMap<String, Vec<u8>>, suffix: &str) -> Vec<u8> {
 
 // spec: TGEN-VIS-1, TGEN-VIS-3, TGEN-VIS-4, TGEN-WATER-1, TGEN-OCC-1, TGEN-REQ-4
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn a_generated_terrain_draws_with_mp_005s_shaders() {
     let Some(g) = game() else {
         println!("no game copy: skipped");
@@ -216,7 +216,7 @@ fn a_generated_terrain_draws_with_mp_005s_shaders() {
 
 // spec: TGEN-VIS-3
 #[test]
-#[ignore = "game tier: reads the game copy (run_tests.py game)"]
+#[ignore = "game tier: reads the game copy (bc2tools test game)"]
 fn the_cell_rule_against_dices_own_cells() {
     let Some(g) = game() else {
         println!("no game copy: skipped");

@@ -10,8 +10,7 @@
 //!   (d) loads in bc2-scene with each moved entity at its new transform, the copies at theirs, the deleted gone.
 //! Against references: a delete without connections is DbxEdit's `drop` byte for byte (with connections: the same
 //! but for the connections, which levelwrite removes and DbxEdit leaves pointing at `null`); text and number field
-//! sets are DbxEdit's `setfield` byte for byte; the Python `dbxbin` reference (`tests/dbxbin_reference.py`, the edits
-//! `author.py` makes) gives the same bytes for transforms, duplicates and field sets when Python is installed.
+//! sets are DbxEdit's `setfield` byte for byte.
 //!
 //! Skipped (with a note) without the game copy.
 #![allow(
@@ -211,6 +210,7 @@ fn moved(r: &Rows, by: [f32; 3]) -> Rows {
 }
 
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn edits_on_real_levels() {
     let _gate = crate::gate();
     let Some(root) = opfor() else {
@@ -218,7 +218,6 @@ fn edits_on_real_levels() {
         return;
     };
     let mut done = 0;
-    let python = python_ok();
     for (name, lv, src) in bases(&root) {
         if !src.is_file() {
             println!("skipped {name}: {} not there", src.display());
@@ -452,42 +451,6 @@ fn edits_on_real_levels() {
                 _ => "set decimal = DbxEdit setfield",
             });
         }
-        // the Python reference (dbxbin, the edits author.py makes)
-        if python {
-            let mut edits = Vec::new();
-            for o in &proj.operations {
-                match &o.op {
-                    Op::Move { items } | Op::Rotate { items } => {
-                        for m in items {
-                            edits.push(serde_json::json!({"kind": "transform", "guid": m.guid, "rows": bits(&m.to)}));
-                        }
-                    }
-                    Op::Duplicate { items } => {
-                        for d in items {
-                            edits.push(serde_json::json!({"kind": "duplicate", "source": d.source, "guid": d.guid, "rows": bits(&d.transform)}));
-                        }
-                    }
-                    Op::SetField { items } => {
-                        for f in items {
-                            edits.push(
-                                serde_json::json!({"kind": "field", "guid": f.guid, "field": f.field, "value": f.to}),
-                            );
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            // the same log without its deletes (dbxbin has no delete; DbxEdit is that reference)
-            let keep: Vec<_> = proj
-                .operations
-                .iter()
-                .filter(|o| !matches!(o.op, Op::Delete { .. }))
-                .collect();
-            let ours = apply(&base, keep, &schema).unwrap();
-            let theirs = python_reference(&dir, &dir.join(src.file_name().unwrap()), &edits);
-            assert_eq!(ours.bytes, theirs, "{name}: the Python dbxbin reference");
-            refs.push("transforms, duplicates, field sets = Python dbxbin");
-        }
         println!(
             "{name}: {} instances, {} operations applied in {:.3} s ({} transforms, {} duplicates, {} deleted, {} \
              fields); {} changes, exactly the expected; parse / round trip / scene ok; references: {}",
@@ -505,37 +468,4 @@ fn edits_on_real_levels() {
         done += 1;
     }
     println!("levels edited and proven: {done}");
-}
-
-fn bits(r: &Rows) -> Vec<Vec<u32>> {
-    r.iter().map(|row| row.iter().map(|v| v.to_bits()).collect()).collect()
-}
-
-fn python_ok() -> bool {
-    let script = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests")
-        .join("dbxbin_reference.py");
-    script.is_file()
-}
-
-fn python_reference(dir: &Path, base: &Path, edits: &[serde_json::Value]) -> Vec<u8> {
-    let script = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests")
-        .join("dbxbin_reference.py");
-    let job = dir.join("edits.json");
-    let out = dir.join("python.dbx");
-    std::fs::write(&job, serde_json::to_string(edits).unwrap()).unwrap();
-    let r = std::process::Command::new("python")
-        .arg(&script)
-        .arg(base)
-        .arg(&job)
-        .arg(&out)
-        .output()
-        .unwrap();
-    assert!(
-        r.status.success(),
-        "the Python reference failed: {}",
-        String::from_utf8_lossy(&r.stderr)
-    );
-    std::fs::read(&out).unwrap()
 }

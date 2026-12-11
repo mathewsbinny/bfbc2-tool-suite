@@ -894,18 +894,6 @@ pub fn run(py: &mut Py, run: &Run) -> PyResult<i32> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn numbers_as_python() {
-        assert_eq!(fmt_g(0.000_976_562_5, 4), "0.0009766");
-        assert_eq!(fmt_g(1.031_25, 4), "1.031");
-        assert_eq!(fmt_g(2.0, 4), "2");
-        assert_eq!(fmt_g(12345.0, 4), "1.234e+04");
-        assert_eq!(fmt_g(0.000_01, 4), "1e-05");
-        assert_eq!(float_repr(np_round(0.9386, 3)), "0.939");
-        assert_eq!(float_repr(np_round(-0.0001, 3)), "-0.0");
-        assert_eq!(pairwise(&[1.0; 300]), 300.0);
-    }
-
     /// A float2 element is two singles (the game's format, not the retired Python's three).
     // spec: XWW2-PAR-3
     #[test]

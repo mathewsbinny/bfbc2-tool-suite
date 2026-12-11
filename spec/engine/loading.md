@@ -89,7 +89,7 @@ Wake Island (BF1943's effects placed as `ReferenceObjectData` naming the effect 
 
 ### LOAD-CSUM-2: The suite's checks catch both checksum defects before a launch
 
-Status: **verified**
+Status: **implemented**
 
 The checksum's two faults are data the suite can see offline: `bfbc2.exe dbxedit check` refuses a null or dangling
 `Objects` item (LEVEL-OBJ-2), and the map export's check refuses a reference into another partition that names no
@@ -97,7 +97,9 @@ instance of a partition the level loads. The crash reader names the 0x6EFF8A sit
 
 [code: xenolith:engines/frostbite-core/src/dbxedit/check.rs:317-343] [test: retired: core/tests/test_dbxedit.py::cases]
 [test: retired: bfbc2-automated-map-and-bot-test-harness/crash-reader/tests/test_crashreader.py::main]
-[test: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+[test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
+
+Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
 ## 4. Partitions and references at load
 
@@ -111,7 +113,7 @@ null there and the load faults at 0x49EDF4. The known cause is streamed wave dat
 loader reads as a partition (SND-STRM-1; Wake Island's first load, session state 4).
 
 [exe: BFBC2Game.exe partition load 0x4AAB60 -> stream parse 0x4A3390 -> 0x49EDF0, fault at 0x49EDF4 (state 4)]
-[doc: opfor@5d0feba23202:src/dll/levelfix.cpp:272-275] [doc: rust/bc2-install/src/levelbuild/index.rs:156-182]
+[doc: opfor@5d0feba23202:src/dll/levelfix.cpp:272-275] [doc: retired: rust/bc2-install/src/levelbuild/index.rs:156-182]
 
 ### LOAD-PART-2: A reference element must carry its target (0x4EB538)
 

@@ -81,7 +81,7 @@ and envelope rebuilt over the whole block, a ring's blocks rescaled with it (TED
 single-ring terrains of `Dist\win32` a range of 1.5 times DICE's keeps every sample within 0.0038 - 0.0076 m (less than
 one stored unit of the new range) and reads back (XVAL-TERR-2).
 
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks] [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_rings_stitched_after_a_sculpt]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks] [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_rings_stitched_after_a_sculpt]
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::dice_rings_stitched_after_a_sculpt]
 [code: rust/bc2-levelwrite/src/terrainedit.rs:47-64]
 [data: spec/probes/terrain.py, 2026-11-22: per main block (terrain, n, range) as listed; TerrainHeightfieldData.SizeY counts as listed]
@@ -146,7 +146,7 @@ E5-rest's visual paint writes every cell it rewrites so (`bc2_levelwrite::terrai
 maps have W = 64 or 128 cells a side (a cell is 16 m of a 1,024 or 2,048 m terrain); sub-terrain maps 4, 8 or 16 and
 carry no tiles (one exception: 139 flags of 4 on W = 4 maps).
 
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks] [test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks] [test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
 [data: spec/probes/terrain.py, 2026-11-22: (W, non-zero flags = tiled count): (128, yes) 305,154, (128, no) 6,142, (64, yes) 41,608, (64, no) 3,448, (16 / 8 / 4, yes) 3,072 / 5,376 / 3,072; every mismatch a rule-only shader (tiled 0) with 1 flag (MP_002 343, SP_009 4,804, NAM_MP_002R 3,000 ...)]
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
 
@@ -229,7 +229,7 @@ donor layer's constants (tiling, colour) with the painted layer's textures: whet
 
 [code: rust/bc2-levelwrite/src/terrainpaint.rs:475-532]
 [test: rust/bc2-levelwrite/tests/terrain_layers.rs::mp_005_paint_written]
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::painted_export_stages_and_checks]
 
 [data: spec/probes/terrain.py, 2026-11-22: patch shaders per terrain 7 - 109; layer counts 1: 48, 2: 194, 3: 344, 4: 424, 5: 328, 6: 152, 7: 24, 8: 1; tiled counts 0: 177, 1: 410, 2: 478, 3: 321, 4: 129]
 [inferred: RNDR-TERR-1 (the entry per cell) and SHDB-LVL-1 (a level draws through its own databases only)]
@@ -378,7 +378,7 @@ base's entries; the rest of the bundle stays byte for byte (XVAL-TERR-1, XVAL-TE
 [code: rust/bc2-levelwrite/src/export.rs:704-760]
 [code: rust/bc2-editor/src/sculpt.rs:402-470]
 [test: rust/bc2-editor/tests/terrain_tools.rs::terrain_brushes_through_the_interface]
-[test: rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/terrain_edits.rs::sculpted_export_stages_and_checks]
 
 ### TEDIT-NAV-1: A sculpted level's path data is sampled on the staged height field
 
@@ -445,7 +445,7 @@ Objects, gameplay and combat areas stay the base's, placed for the base's ground
 Whether the engine loads a level whose terrain bundle is its own and whose base's is not registered is unproven
 until a playtest (section 5, step 7).
 
-[test: rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/new_terrain.rs::new_level_exports_and_checks]
 [code: rust/bc2-levelwrite/src/newterrain.rs:1-30]
 [code: rust/bc2-levelwrite/src/export.rs:1423-1465]
 [inferred: TGEN-REQ-4, TGEN-REQ-5, XEXP-BLD-2, LVL-MODE-2]
@@ -489,7 +489,7 @@ terrain for it and the export refuses them (XVAL-TERR-4), as before. On MP_005 a
 1,024 terrain: a 15 m hill and an Asphalt paint stroke on one 16 m cell made on the new terrain's view, exported:
 the staged main block 15.00 m higher at the hill's centre, `export::check` passes every rule.
 
-[test: rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks]
+[test: retired: rust/bc2-levelwrite/tests/vegetation.rs::a_generated_level_with_vegetation_exports_and_checks]
 [test: rust/bc2-levelwrite/src/project.rs::a_version_13_create_levels_strokes_stay_on_the_base]
 [test: rust/bc2-editor/src/newterrain_view.rs::a_new_terrain_replaces_the_scenes_under_the_bases_names]
 [code: rust/bc2-levelwrite/src/export.rs:1417-1565]

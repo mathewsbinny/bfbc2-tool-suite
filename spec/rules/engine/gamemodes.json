@@ -342,7 +342,7 @@
      "ref": "from GMD-DATA-1 - GMD-DATA-3, GMD-SW-1 - GMD-SW-4, GMD-CAT-1, GMD-PERS-1; OPFOR's two new modes followed it (ONS-MODE-2, LOAD-START-2)"
     },
     {
-     "kind": "code",
+     "kind": "retired-code",
      "ref": "rust/bc2-install/src/onslaught/mode.rs:35-43"
     },
     {

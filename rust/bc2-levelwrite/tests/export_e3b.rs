@@ -44,6 +44,7 @@ fn types(w: &LevelWriter) -> BTreeMap<String, usize> {
 /// The default choice removes what E3 removed; keeping the campaign vehicles keeps `SP_01`'s 53 vehicle spawns and
 /// nothing else; the choice is an undoable entry of the project's log.
 #[test]
+#[ignore = "game tier: reads the game copy (battlefield-opfor); prints skipped without it"]
 fn the_campaign_checklist() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
@@ -97,7 +98,7 @@ fn the_campaign_checklist() {
 /// commons, kits and fields, the names, the pictures); the overlay and awards patches built from the game copy's
 /// bundles hold the texts and pictures, and every other entry and text is as it was.
 #[test]
-#[ignore = "game tier: a whole Vietnam export; run_tests.py game runs it (tests/test_rust.py run --game)"]
+#[ignore = "game tier: a whole Vietnam export; bc2tools test game runs it"]
 fn a_vietnam_export_with_its_own_name_and_picture() {
     let _gate = crate::gate();
     let Some(dir) = game_dir() else {
