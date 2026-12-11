@@ -194,7 +194,7 @@
      "ref": "on every object HavokAsset BFBC2 ships, HavokMaterials equals MaterialMappings and the part run names PartInfoDatas' materials"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:54-64"
     }
    ],
@@ -214,7 +214,7 @@
      "ref": "DICE's 991 object HavokAssets: in 922 the per-part bytes name exactly PartInfoData.MaterialName's materials, 69 share one byte"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:21-56"
     }
    ],
@@ -453,7 +453,7 @@
      "ref": "bit-identical to DICE's on all 299 model-group shapes of BFBC2's levels; translation.w 1.0 on all 277,950 subparts with children"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/HAVOK_AABB_W.md:1-62"
     }
    ],

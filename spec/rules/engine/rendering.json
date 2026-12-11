@@ -41,7 +41,7 @@
      "ref": "docs/editor/EDITOR_ARCHITECTURE.md:760-776"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:30-36"
     }
    ],
@@ -58,11 +58,11 @@
      "ref": "Wake Island, Iwo Jima and Guadalcanal: 33 BF1943 terrain patch entries declare 17-22 pixel samplers; DICE's Dx9 programs: s0 the shadow map in 4,360 pixel shaders; patches with stream 0 SHORT2 grid and stream 1 SHORT2N height"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:37-44"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:64"
     }
    ],
@@ -225,7 +225,7 @@
      "ref": "rust/bc2-install/src/levelbuild/closure.rs:233-236"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_SUBSTITUTION_AUDIT.md:58"
     }
    ],
@@ -997,7 +997,7 @@
      "ref": "docs/editor/EDITOR_ARCHITECTURE.md:823-825"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_DX9_SHADER_PORT_PLAN_2026-11-15.md:43"
     }
    ],
@@ -1039,11 +1039,11 @@
      "ref": "BFBC2Game.exe: execution at 0x00F30005, outside the image's code, render path"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PACIFIC_GAP_ANALYSIS.md:358-360"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/QA_SWEEP_2026-11-14.md:84"
     }
    ],

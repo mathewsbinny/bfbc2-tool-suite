@@ -24,7 +24,7 @@
      "ref": "bfbc2-bf1943-import/bf1943import.py:35"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/BF1943_WW2_ASSETS.md:9-23"
     },
     {
@@ -45,7 +45,7 @@
      "ref": "the extraction listed on 2026-11-22 (round SPG2): 86 files, 85 .fbrb and config.zz; 5 level folders of 9 bundles each; 22 async/weapon bundles"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PACIFIC_GAP_ANALYSIS.md:21-25"
     }
    ],
@@ -108,7 +108,7 @@
      "ref": "the extraction's level folders, 2026-11-22: the five listed"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PACIFIC_GAP_ANALYSIS.md:75-83"
     }
    ],
@@ -125,7 +125,7 @@
      "ref": "name comparison, 2026-11-22: BF1943's 22 async/weapon bundles against the game copy's 323 Dist async/weapon bundles"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/BF1943_WW2_ASSETS.md:127-154"
     }
    ],
@@ -138,11 +138,11 @@
   {
    "evidence": [
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_PORT_PLAN.md:128-135"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/DBXPORT_DEEP_AUDIT.md:37-51"
     },
     {
@@ -163,11 +163,11 @@
   {
    "evidence": [
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_PORT_PLAN.md:96-106"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_FIELD_PARITY_AUDIT.md:16"
     },
     {

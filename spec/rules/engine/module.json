@@ -178,11 +178,11 @@
      "ref": "bfo:crates/opfor-host/src/hooks.rs:686-697"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:29"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_AWARDS_COMPARISON_2026-11-15.md:239"
     }
    ],
@@ -223,7 +223,7 @@
      "ref": "opfor@5d0feba23202:src/dll/gamemode.cpp:636-711"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:24-75"
     }
    ],
@@ -334,7 +334,7 @@
      "ref": "opfor@5d0feba23202:src/dll/inputframe.cpp:19-59"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-104"
     }
    ],

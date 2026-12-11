@@ -72,7 +72,7 @@
      "ref": "ai_probe \"order Area targets by type\", campaign and Onslaught"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:316-318"
     }
    ],
@@ -89,7 +89,7 @@
      "ref": "ai_probe: enabled SSAiPlayer spawners 1,497, named 1,340 (campaign); 275 / 246 (Onslaught); Soldiers 0..7, Squads 0..4 per Area order"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:288-300"
     }
    ],
@@ -140,7 +140,7 @@
      "ref": "ai_probe \"IssueOrder sources\", campaign and Onslaught"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:312-315"
     }
    ],
@@ -230,7 +230,7 @@
      "ref": "ai_probe IsUrgent tallies per class"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:316-318"
     }
    ],

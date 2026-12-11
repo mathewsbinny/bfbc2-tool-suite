@@ -300,7 +300,7 @@
      "ref": "the user's report of 2026-11-06 (Wake Island, a new level under a new name); recorded in OPFOR's WW2 port plan, phase F"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_PORT_PLAN.md:53-59"
     }
    ],
@@ -316,7 +316,7 @@
      "ref": "OPFOR's install audit C2: a failed install that left the level registered with absent bundles is the start-up checksum crash"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PYTHON_CODE_AUDIT.md:38"
     },
     {

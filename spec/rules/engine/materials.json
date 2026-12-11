@@ -33,7 +33,7 @@
      "ref": "the runtime material id (grid index plus flag bits) is built at 0x10029E0"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:25-29"
     }
    ],
@@ -137,7 +137,7 @@
      "ref": "from DICE's assignments read against the grid in OPFOR's physics-material review (every indestructible, metal and concrete relation x0; Bridge x0 against every vehicle ram) and the field names; no executable function was followed for the arithmetic"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:83-87"
     }
    ],
@@ -193,7 +193,7 @@
      "ref": "xenolith:engines/frostbite/src/physmat.rs:147-313"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:31-36"
     }
    ],
@@ -213,7 +213,7 @@
      "ref": "spec/probes/materials.py, 2026-11-22: PartInfoDatas of the 1,183 DICE physics assets: 4,454 parts, 65 distinct materials, none outside DICE's grids"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:149-153"
     }
    ],
@@ -245,7 +245,7 @@
      "ref": "part damage 0x722990 (server), 0x8D6730 (client), 0x6122B0; explosions 0x6A19A0; whole-entity damage reads entity+0x30"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:46-55"
     }
    ],
@@ -265,7 +265,7 @@
      "ref": "xenolith:engines/frostbite/src/physmat.rs:325-386"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:111"
     }
    ],
@@ -285,7 +285,7 @@
      "ref": "spec/probes/materials.py, 2026-11-22: NeverPenetrate true on 11,246 of 162,950 damage items; 23 Penetrable materials (MAT-GRID-4)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:51"
     }
    ],
@@ -301,7 +301,7 @@
      "ref": "DICE's re-assignment R5 (Metal to Metal_Seethrough on indestructible open metal, the same x0 damage) and the flag's name; the AI's use of the flag was not traced in the executable"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:66-70"
     }
    ],
@@ -321,7 +321,7 @@
      "ref": "0x8F47F0, 0xB059D0, 0xAB5430"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:65-70"
     }
    ],
@@ -341,7 +341,7 @@
      "ref": "spec/probes/materials.py, 2026-11-22: DICE's grids: ImpactEffect set on 69,547 of 70,241 effect items, ImpactSound on 30,228 of 57,871 sound items, Decal on 17,338 of 19,730 decal items"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/MATERIAL_SLOTS_RE.md:38-42"
     }
    ],
@@ -373,11 +373,11 @@
      "ref": "relations are looked up per material pair in the level's grid (0x1005730), and a grid holds only its level's materials (MAT-GRID-2)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:172-177"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:291-293"
     }
    ],
@@ -421,7 +421,7 @@
      "ref": "spec/probes/grime.py, 2026-11-22: (entry, slot) bindings over the distinct entries: DirtMaskRGB in texture_DirtMask* 84 and in texture_Texture<N> 310; Dt_Dirt_001 in texture_Layer2_Detail2 372, texture_Layer1_Detail2 171, texture_Texture<N> 136; DirtMap_01 in texture_Texture<N> 394, DirtMap_01_C 360; the per-vehicle dirt maps BMD3_Dirt, Cav_dirt, Cobra_dirt, M1A2_Dirt, M3Bradley_Dirt, T90_dirt, Truck_Dirt, Vodnik_Dirt only in texture_Texture<N> (or a register the pixel shader does not read)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_VISUAL_PARITY.md:19-33"
     }
    ],
@@ -441,7 +441,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/detail_layers.py:12-15"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_VISUAL_PARITY.md:35-38"
     }
    ],
@@ -836,7 +836,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/detail_layers.py:1-25"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_VISUAL_PARITY.md:46-62"
     }
    ],
@@ -878,7 +878,7 @@
      "ref": "spec/probes/materials.py, 2026-11-22: 4 materials_xenon grids, 104 - 111 materials, 4,049 - 4,706 relations"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:92"
     }
    ],
@@ -895,7 +895,7 @@
      "ref": "OPFOR's physics-material census of 2026-11-09 (physmat scripts): 88 shared HavokPhysicsData, 48 differing, 31 part-material changes"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:97-170"
     }
    ],
@@ -916,7 +916,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/bf1943_vehicles.py:352-392"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/PHYSICS_MATERIALS.md:27-43"
     }
    ],

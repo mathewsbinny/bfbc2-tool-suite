@@ -62,7 +62,7 @@
      "ref": "PathfindingTypes infantry + vehicles on Napisal's ONS_MP_005GR, ONS_MP_002, ONS_MP_004, DICE's Xbox ONS_MP_002 and SP_004_B; empty on every stock MP level read"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:301-305"
     },
     {
@@ -201,7 +201,7 @@
      "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:590-596"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:62-78"
     }
    ],
@@ -218,11 +218,11 @@
      "ref": "SSAiPlayer spawners enabled / named by an order: Napisal ONS_MP_005GR 24 / 17, ONS_MP_002 28 / 28, Xbox ONS_MP_002 78 / 78 (54 via squads), SP_004_B 91 / 91; orders 7, 41, 47, 182; SquadEntityData 0, 0, 17, 16"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:288-300"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:337-345"
     }
    ],
@@ -239,11 +239,11 @@
      "ref": "OPFOR's Onslaught play tests: DefaultSoldier bots aim and do not fire, DICE's grunt template fires; mp_005's package.mft block loads its own bundles and mp_common only"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:48-50"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:319-321"
     }
    ],
@@ -264,7 +264,7 @@
      "ref": "private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:597-600"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md:329-336"
     }
    ],

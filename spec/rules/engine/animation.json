@@ -46,7 +46,7 @@
      "ref": "bfbc2-anim-tools/granny.py:688-693"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:76-82"
     },
     {
@@ -96,7 +96,7 @@
      "ref": "DICE's animations/weapons partitions, 2026-11-22: AnimationAsset 1,922, AimAnimationAsset 258, DeltaAnimationAsset 206"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:84-87"
     }
    ],
@@ -189,7 +189,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/weapons.py:265-302"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:30"
     }
    ],
@@ -210,7 +210,7 @@
      "ref": "bfbc2-bf1943-import/bf1943import.py:636-711"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_WEAPON_ANIM_AUDIT.md:89-93"
     },
     {
@@ -248,7 +248,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/kits.py:27-34"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/WW2_KITS.md:89-96"
     }
    ],
@@ -269,7 +269,7 @@
      "ref": "opfor@5d0feba23202:src/tools/ww2/soldiers.py:16-26"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WAKE_VEHICLE_SEATED_POSE_2026-11-12.md:18-24"
     }
    ],

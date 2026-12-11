@@ -42,7 +42,7 @@
      "ref": "BFBC2Game.exe field tables: IDK_W 0x01C2FF68, IDB_Rdown 0x01C2FB48, IDA_Axis0Y 0x01C2F890, IampXenon 0x01C285B8, IAMESlot1 0x01C28600"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-97"
     }
    ],
@@ -63,7 +63,7 @@
      "ref": "spec/probes/options.py, 2026-11-23: DICE's startup bundle, the eight concept partitions' instance counts above"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:51-78"
     }
    ],
@@ -118,7 +118,7 @@
      "ref": "the element and field names of one per-user input file (read only): EntryInputActionMapDataVersion with MapDataVersion and EntryInputActionMapData, one EntryInputActionMapData (PlatformSpecific, Slot), InputActionsData, Keyboard- / Mouse- / PadInputActionData"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:51-78"
     }
    ],
@@ -152,7 +152,7 @@
      "ref": "BFBC2Game.exe 0x7C3E70 (caller 0x596CD2 in 0x596BA0; \"Sensitivity0\" - \"5\", \"InvertScrollWheel\" between 0x7C3F00 and 0x7C4A80; getter 0x80D0C0 at 0x7C401C ... 0x7C485A); setters 0x7CC820 / 0x7CC840; 0x8301D0 (caller 0x955C73) reads Vibration, Scheme*, AimAssist, Crouch"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:91-97"
     }
    ],
@@ -190,7 +190,7 @@
      "ref": "BFBC2Game.exe 0x7E7D50 (reached by the jump at 0x7E845C); 0x7CC4A0 (caller 0x7D2504); XInput device constructor 0x7D6890, motors 0x7CC010 / 0x7CC050, switch 0x7BA010: no call and no absolute reference in the round's call index and reference search; 0x7BA120 reached only by the jump at 0x7CBFFD; XINPUT1_3 imports IAT 0x1405A54 - 0x1405A5C, read only at 0xE42CE2 - 0xE42CEE"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:79-129"
     },
     {
@@ -211,7 +211,7 @@
      "ref": "BFBC2Game.exe field tables: the deadzone fields 0x01C1A788 - 0x01C1A7E8 (+0x28 - +0x38); the camera sensitivities 0x01C2F020 - 0x01C2F068 (+0xC0 - +0xD0); IsPadRumbleEnabled 0x01C142D8 (a Client field)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:51-78"
     },
     {
@@ -236,7 +236,7 @@
      "ref": "opfor@5d0feba23202:src/dll/input.cpp:211-252"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/plans/opfor/CONTROLLER_PLAN.md:192-209"
     }
    ],

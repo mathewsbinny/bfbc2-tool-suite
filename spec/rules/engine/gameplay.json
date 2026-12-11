@@ -8,7 +8,7 @@
      "ref": "stock gamemodes/conquest and gamemodes/namconquest partitions; the WW2 levels' descriptions (GameMode gamemodes/namconquest, MatchmakingModID PACIFIC)"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:201-226"
     }
    ],
@@ -72,7 +72,7 @@
      "ref": "rust/bc2-install/src/onslaught/mode.rs:35-43"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:251-253"
     }
    ],
@@ -88,7 +88,7 @@
      "ref": "BFBC2Game.exe literal at 0x0142ABD8, compared at 9 sites (8 through 0x92AB10, one on the description's mode): GMD-SW-1"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:254-257"
     }
    ],
@@ -108,11 +108,11 @@
      "ref": "Wake Island before OPFOR's parser hook: every icon id looked up as 0 and the flag pass drew no diamonds; stock Atacama unchanged"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:25-66"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/QA_SWEEP_2026-11-14.md:60"
     }
    ],
@@ -128,7 +128,7 @@
      "ref": "BFBC2Game.exe multiplayerMaps builder 0x9421F0 (compare at 0x942247 via 0x508440); server 0x865087 in 0x864E50"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/WW2_THIRD_MODE.md:94-100"
     }
    ],
@@ -408,7 +408,7 @@
      "ref": "rust/bc2-install/src/onslaught/mode.rs:9-11"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:249-250"
     }
    ],
@@ -513,7 +513,7 @@
      "ref": "bfo:docs/research/suite/L1_placement_report.md:62-63"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:93-106"
     }
    ],
@@ -533,7 +533,7 @@
      "ref": "BFBC2Game.exe: TicketCountPercentage {VOEvent +0, TicketLossPerMin +4, MaxPercentOfTicketsLeft +8}, TicketCounterEntityData.TicketPercentages at +0x84"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:93-112"
     },
     {
@@ -561,7 +561,7 @@
      "ref": "private:opfor-research/research/WW2_VO_EVENTS_RE_2026-11-14.md:67-68"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:113-122"
     }
    ],
@@ -937,7 +937,7 @@
      "ref": "bfo:docs/research/suite/L1_placement_report.md:191-196"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:240-243"
     }
    ],
@@ -1025,7 +1025,7 @@
      "ref": "bfo:docs/research/suite/L1_placement_report.md:145"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:244-248"
     }
    ],
@@ -1097,7 +1097,7 @@
      "ref": "Coral Sea's partition against BFBC2's class catalogue"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "bfo:docs/research/opfor/AIR_SUPERIORITY_RE_2026-11-14.md:218-239"
     }
    ],
