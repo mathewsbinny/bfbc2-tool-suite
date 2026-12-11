@@ -1,9 +1,14 @@
 # The suite's checks on every push (any branch) and pull request, on Windows:
 # cargo fmt, clippy with warnings as errors (workspace + each bc2-cli tool group alone),
-# the workspace's cargo tests, a release build of bfbc2.exe, and (round TOOLS-RS1) the task registry's
-# and the specification's checks (bc2tools tasks --check, bc2tools spec --check).
+# the workspace's cargo tests, bfbc2.exe --version, and (round TOOLS-RS1) the task registry's
+# and the specification's checks (bc2tools tasks --check, bc2tools spec --check). Every cargo command but fmt
+# runs with --locked: a stale Cargo.lock fails (round CI-FAST1).
 #
-# native.yml (pushes to main) builds and publishes the prebuilt bfbc2.exe; this workflow publishes nothing.
+# native.yml builds bfbc2.exe in release and publishes it once this workflow passed on a push to main; this workflow
+# publishes nothing. Round CI-FAST1: bfbc2.exe and bc2tools.exe are the dev-profile binaries cargo test builds
+# anyway, instead of a release build (430 s) used only for --version and the two checks; the release build is
+# native.yml's. The tests link with rust-lld (the MSVC linker was most of the time spent on the
+# test binaries); the published bfbc2.exe keeps the MSVC linker.
 # Cargo's build folder is rust\target here (CARGO_TARGET_DIR=target, relative to rust\), cached by
 # Swatinem/rust-cache with the registry (main writes the cache, branches read it).
 #
@@ -66,34 +71,55 @@ jobs:
         run: cargo fmt --all --check
 
       - name: cargo clippy -D warnings
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings
 
       - name: bfbc2.exe's tool groups, each built alone (clippy -D warnings)
-        # round QW2 (audit AU2 A18): the groups are meant to build alone (bc2-cli/Cargo.toml [features])
+        # round QW2 (audit AU2 A18): the groups are meant to build alone (bc2-cli/Cargo.toml [features]); the groups
+        # are bc2-cli's default features but xma, read from cargo metadata (as mit-only does) so a new group joins
+        # without an edit here (round CI-FAST1)
         run: |
-          foreach ($g in @('menu','crash','nav','caches','stockmp','graft','audio','bf1943','meshview','cull','navkit','navtools','harness','texqa','shader','readers','import','mods','terrain','levelcheck')) {
-            cargo clippy -p bc2-cli --no-default-features --features $g -- -D warnings
+          $cli = (cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq 'bc2-cli'
+          $groups = @($cli.features.default | Where-Object { $_ -ne 'xma' })
+          if ($groups.Count -lt 1) { Write-Error "no tool groups in bc2-cli's default features"; exit 1 }
+          foreach ($g in $groups) {
+            cargo clippy --locked -p bc2-cli --no-default-features --features $g -- -D warnings
             if ($LASTEXITCODE) { Write-Error "the $g group does not build alone"; exit $LASTEXITCODE }
           }
+          Write-Output "ok   $($groups.Count) groups alone: $($groups -join ', ')"
 
       - name: cargo test (the workspace)
-        run: cargo test --workspace
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER: rust-lld
+        run: cargo test --locked --workspace
 
-      - name: Build bfbc2.exe (release)
+      - name: bfbc2.exe and bc2tools.exe from the test build
+        # cargo test built both (bc2-cli has integration tests), in the dev profile with the workspace's features; a
+        # separate `cargo build -p bc2-cli` would resolve other features and recompile ~60 crates. cargo names the
+        # binaries it built (all fresh, nothing rebuilds); the release build is native.yml's.
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER: rust-lld
         run: |
-          cargo build --release -p bc2-cli
+          $bins = cargo test --locked --workspace --no-run --message-format json 2>$null | ForEach-Object { $_ | ConvertFrom-Json } |
+            Where-Object { $_.reason -eq 'compiler-artifact' -and $_.target.kind -contains 'bin' -and -not $_.profile.test -and $_.target.name -in 'bfbc2', 'bc2tools' }
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          ./target/release/bfbc2.exe --version
+          foreach ($n in 'bfbc2', 'bc2tools') {
+            $exe = @($bins | Where-Object { $_.target.name -eq $n })[0].executable
+            if (-not $exe -or -not (Test-Path $exe)) { Write-Error "cargo test built no $n.exe"; exit 1 }
+            "$($n.ToUpper())_EXE=$exe" >> $env:GITHUB_ENV
+            Write-Output "ok   $n.exe: $exe"
+          }
+          & ($bins | Where-Object { $_.target.name -eq 'bfbc2' })[0].executable --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: The task registry and its generated trackers (bc2tools tasks --check)
         # round TOOLS-RS1: the registry valid, ROADMAP.md's generated part and tasks/board.json current;
         # battlefield-opfor's TASKS.md is not in this checkout, so it is not checked here
-        run: ./target/release/bc2tools.exe tasks --check
+        run: '& $env:BC2TOOLS_EXE tasks --check'
 
       - name: The specification's rule index and citations (bc2tools spec --check)
         # round TOOLS-RS1, a gate since SPEC-CITES1; private:, bfo:, opfor: and xenolith: citations are skipped here
         # (those checkouts are not on CI)
-        run: ./target/release/bc2tools.exe spec --check
+        run: '& $env:BC2TOOLS_EXE spec --check'
 
   mit-only:
     # round XM2: the binaries without the xma feature are MIT only (README.md, "Licence")
@@ -129,27 +155,27 @@ jobs:
         # the linked dependencies only (-e normal); bfbc2.exe's tool groups are its default features but xma, read
         # from cargo metadata so a new group joins without an edit here
         run: |
-          $cli = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq 'bc2-cli'
+          $cli = (cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq 'bc2-cli'
           $groups = @($cli.features.default | Where-Object { $_ -ne 'xma' }) -join ','
           "groups=$groups" >> $env:GITHUB_ENV
           $g = @('-p', 'bc2-cli', '--no-default-features', '--features', $groups)
-          $tree = cargo tree @g -e normal --prefix none
+          $tree = cargo tree --locked @g -e normal --prefix none
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if ($tree | Where-Object { $_ -match '^bc2-xma ' }) { Write-Error "bc2-xma is linked: cargo tree $g"; exit 1 }
           Write-Output "ok   no bc2-xma: cargo tree $g"
-          $tree = cargo tree -p bc2-cli -e normal --prefix none
+          $tree = cargo tree --locked -p bc2-cli -e normal --prefix none
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if (-not ($tree | Where-Object { $_ -match '^bc2-xma ' })) { Write-Error "the default bc2-cli does not link bc2-xma"; exit 1 }
           Write-Output "ok   bc2-xma linked by the default bc2-cli"
 
       - name: Build bfbc2.exe without xma
-        run: cargo build -p bc2-cli --no-default-features --features "$($env:groups)"
+        run: cargo build --locked -p bc2-cli --no-default-features --features "$($env:groups)"
 
       - name: cargo clippy -D warnings without xma
-        run: cargo clippy -p bc2-cli -p bc2-convert --no-default-features --features "bc2-cli/$($env:groups -replace ',', ',bc2-cli/')" --all-targets -- -D warnings
+        run: cargo clippy --locked -p bc2-cli -p bc2-convert --no-default-features --features "bc2-cli/$($env:groups -replace ',', ',bc2-cli/')" --all-targets -- -D warnings
 
       - name: cargo test without xma (bc2-convert)
-        run: cargo test -p bc2-convert --no-default-features
+        run: cargo test --locked -p bc2-convert --no-default-features
 
   bc2-causeway:
     # round CW-CI1: the causeway level adapter is its own cargo workspace (rust/bc2-causeway; causeway by git revision)

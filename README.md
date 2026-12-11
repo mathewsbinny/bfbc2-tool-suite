@@ -231,8 +231,8 @@ and round F2a's ports) run in Python without the module.
   checks their SHA-256 and their fingerprint, and puts them in place (a release made before round RT1 has the module
   only, and the download says so). The map editor and `mapexport.exe` are not in the release: build them
   (`--editor`). Each push to `main` that changes `rust\` publishes one
-  (`.github/workflows/native.yml`: built with the pinned toolchain, the Rust checks and the Python tests without
-  game data run first, release `native-<12 hex digits of the fingerprint>`). A checkout with Rust changes of its
+  (`.github/workflows/native.yml`: built with the pinned toolchain once the checks workflow passed on that commit,
+  release `native-<12 hex digits of the fingerprint>`). A checkout with Rust changes of its
   own has no download: build it.
 - **Build** (once, and after changing anything in `rust/`; the quick test tier rebuilds it when it is stale):
   1. Install Rust from rustup.rs (stable, MSVC; `rust/rust-toolchain.toml` pins 1.100.0 and rustup fetches it) and
@@ -800,7 +800,7 @@ nothing (no game copy, no graphics adapter) and counts as skipped. Each passed e
 `%LOCALAPPDATA%\bfbc2-tool-suite\bc2tools_test_times.json` for `--plan`.
 
 **CI.** `.github/workflows/checks.yml` runs on every push and pull request (Windows): cargo fmt, clippy `-D warnings`
-(the workspace and each bc2-cli tool group alone), the workspace's cargo tests, a release build of `bfbc2.exe`,
+(the workspace and each bc2-cli tool group alone), the workspace's cargo tests, `bfbc2.exe --version` (the tests' dev build),
 `bc2tools tasks --check` and `bc2tools spec --check` (the latter not yet a gate: task SPEC-CITES1). Merge a branch into `main` once its checks are green
 (`RELEASING.md`). The game tier runs only where the game copy is.
 

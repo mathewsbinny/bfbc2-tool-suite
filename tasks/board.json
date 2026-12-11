@@ -5738,6 +5738,23 @@
 },
 {
 "category": "tooling",
+"code": "CI-FAST1",
+"contention": false,
+"date": "2026-12-11",
+"decided": false,
+"depends": [],
+"id": "ci-fast1",
+"lane": "next",
+"note": "The CI test audit's CI-FAST1 items. Suite: checks.yml takes bfbc2.exe and bc2tools.exe from the test build (no 430 s release build only for --version, tasks --check and spec --check), links the tests with rust-lld, reads the tool groups from cargo metadata, and runs every cargo command but fmt with --locked; native.yml no longer re-runs fmt, clippy and the tests but runs after a successful checks run on main (workflow_run) and builds only. causeway: [profile.test] opt-level 2, the parallel-bake step on its three threaded test targets, one i686 run, rust-toolchain.toml at 1.100.0, --locked in ci.ps1. xenolith: the xma job and the fmt job folded into the others. Numbers in _rounds/ci-fast1/results.json.",
+"onRoadmap": true,
+"repo": "suite · causeway · xenolith",
+"score": null,
+"tags": [],
+"title": "Faster CI with the same checks: suite, causeway, xenolith",
+"version": ""
+},
+{
+"category": "tooling",
 "code": "CI1",
 "contention": false,
 "date": "2026-11-22",
