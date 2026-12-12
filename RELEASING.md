@@ -24,9 +24,11 @@ from it.
    `VERSION`) changed; `python rust\build_native.py
    --download` fetches both. The map editor and `mapexport.exe` are not published (built with `--editor`).
    Both published binaries are built with the default `xma` feature (round XM2), so they combine the suite's MIT
-   code with `rust/bc2-xma`, the LGPL-2.1-or-later XMA2 decoder (README.md, "Licence"); the release notes say so and
-   name this repository as the source. The checks workflow proves the MIT-only build (`--no-default-features`, no
-   `bc2-xma` in `cargo tree`) on every push.
+   code with xenolith's `x360-xma`, the LGPL-2.1-or-later XMA2 decoder (README.md, "Licence"). The release ships
+   `LGPL-2.1.txt` and `THIRD-PARTY-NOTICES.txt` (the decoder's source URL, tag and commit from `rust/Cargo.lock`, the
+   suite's commit, how to relink; round LGPL-NOTICES) beside `bfbc2.exe`, and its notes say the same. The checks
+   workflow proves the MIT-only build (`--no-default-features`: no `x360-xma` and no GPL-family licence in
+   `cargo tree`) on every push.
 6. In the merge, before committing it: `bc2tools tasks merge <code>` (below), then `bc2tools tasks --check`,
    and commit the registry, `CHANGELOG.md`, `VERSION` and the regenerated files with the merge. Then
    `bc2tools tasks --bfo <battlefield-opfor checkout>` writes battlefield-opfor's `docs/tasks/TASKS.md`,

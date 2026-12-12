@@ -1,8 +1,8 @@
 //! Round O3's `audio` group: `bfbc2 audio bfbc2|bf1943 <input> <output> [--stream N=FILE]`, the command line of
 //! `bfbc2-console-convert\audio.py` (an Xbox 360 Wave resource, BFBC2's or Battlefield 1943's, as BFBC2's PC Wave)
 //! over the Rust core: the Wave and EA stream framing (`bc2_formats::wave`, round F0), the EA-XMA parts and the XMA2
-//! RIFF (`bc2_formats::audioframe`, F3), EA-XMA decoded in process (`bc2_xma`, round PR1b-1c: no ffmpeg), the EA-XAS encoder
-//! (`bc2_convert::audio`, E3a) and DICE's blocks.
+//! RIFF (`bc2_formats::audioframe`, F3), EA-XMA decoded in process (xenolith's `x360_xma`, round PR1b-1c: no
+//! ffmpeg), the EA-XAS encoder (`bc2_convert::audio`, E3a) and DICE's blocks.
 //!
 //! The readers' errors: where the core refuses a resource or stream, [`reference`] reads it as the Python reference
 //! does, for the `AudioError` it raises (or, for a Battlefield 1943 sample rate that is NaN, the values: the core
@@ -369,7 +369,7 @@ fn decode_xma(st: &Stream) -> AResult<Vec<i16>> {
         let ch = 2.min(ch_all - 2 * i);
         // the RIFF's own checks (a field past its width is the Python's struct.error)
         audioframe::xma2_riff(&[], ch as i64, i64::from(st.rate), i64::from(st.samples)).map_err(|_| PYTHON)?;
-        // decoded in process (bc2_xma, round PR1b-1c); a stream it gives no samples for is the Python's
+        // decoded in process (xenolith's x360_xma, round PR1b-1c); a stream it gives no samples for is the Python's
         cols.push((ch, bc2_convert::wavport::decode_xma_part(p, ch, st.rate).ok_or(PYTHON)?));
     }
     let n = cols.iter().map(|(ch, c)| c.len() / ch).min().unwrap_or(0);

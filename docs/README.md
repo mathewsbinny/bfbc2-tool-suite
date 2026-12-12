@@ -26,7 +26,7 @@ specification's history, plans, task lists and its network study there; each pla
 | Process | `RELEASING.md` (merging and versions), `RETIRED.md` (every retired tool) | |
 | Tasks and trackers | `tasks/registry/` (every task of every repository, one file per lane; `tasks/README.md`), `ROADMAP.md` (generated from it), `CHANGELOG.md` (user-visible changes per version), `rust/BENCHMARKS.md` with `rust/BENCHMARKS_ARCHIVE_1.md` (measurements per round) | One home each since round TK0: a task's status and dates are the registry's, and the trackers are generated or keep only their own kind of record. battlefield-opfor's `docs/tasks/TASKS.md` is generated from the same registry. (`PYTHON_STATUS.md` was retired with the zero-Python exit `PX7`.) |
 | Finished audits and scans | `docs/archive/` | Each with a one-line outcome in `docs/archive/README.md` |
-| Licences | `LICENSE` (MIT), `rust/bc2-xma/LICENSE` (LGPL-2.1-or-later), `rust/bc2-editor/fonts/OFL.txt` | |
+| Licences | `LICENSE` (MIT), `LICENSES/LGPL-2.1.txt` (LGPL-2.1-or-later: xenolith's `x360-xma`, which `bfbc2.exe` links), `rust/bc2-editor/fonts/OFL.txt` | |
 
 ## Every document
 
@@ -63,7 +63,7 @@ specification's history, plans, task lists and its network study there; each pla
 | `core/` | `README.md` (the `bfbc2core` package) |
 | `tools/exedb/` | `README.md` |
 
-**`rust/`:** `README.md`, `bc2-xma/README.md`, `BENCHMARKS.md`, `BENCHMARKS_ARCHIVE_1.md`.
+**`rust/`:** `README.md`, `BENCHMARKS.md`, `BENCHMARKS_ARCHIVE_1.md`.
 
 **`design/`:** `project/README.md` with `project/components/*/README.md` (one per component), `icons/README.md`.
 

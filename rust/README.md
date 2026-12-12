@@ -21,7 +21,6 @@ Listed bottom-up: a crate depends only on crates above it in its group's order. 
 | `bc2-formats` | `bc2_formats` | The game's file formats: DBX, FBRB, Granny, Havok, APT, HPD, shader databases, terrain and water, the Xbox containers, and more (`src/`, one module per format) | none |
 | `bc2-pyrt` | `bc2_pyrt` | What the Python command lines showed of the Python runtime: exception texts, `repr` / format, ntpath. It is kept only so the Rust ports answer byte for byte, and it goes once the Python exit (PX1-PX7) is done | none |
 | `bc2-shader` | `bc2_shader` | The Xbox 360 (Xenos) shader translator: microcode decoding, and HLSL for BFBC2's Dx10 / Dx11 (`bfbc2-shader-tools/XENOS.md`) | none |
-| `bc2-xma` | `bc2_xma` | The XMA2 sound decoder, FFmpeg's ported to Rust. **LGPL-2.1-or-later**; the rest of the suite is MIT (`bc2-xma/README.md`) | none |
 | `bc2-gamefs` | `bc2_gamefs` | The game layer over the formats: a game copy found and written safely (atomic writes, the install ledger), the bundle cache and the caches' budget, the mesh index | formats |
 | `bc2-tools` | `bc2_tools` | FbrbTool's and DbxEdit's commands in process (`fbrbtool.rs`, `dbxedit.rs`, `unpack.rs`, `leveldiff.rs`) | formats, gamefs |
 | `bc2-scene` | `bc2_scene` | A level as the tools see it: entities, collision, terrain, water | formats, gamefs |

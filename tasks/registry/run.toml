@@ -9,7 +9,7 @@ raised = "2026-12-12"
 started = "2026-12-12"
 owner = "ci-mit-xma"
 links = ["XM2", "TEST-PRUNE2", "XM-DEDUPE2", "DOCS-STD2"]
-body = "Since TEST-PRUNE2, bc2-convert's xma feature links xenolith's x360-xma (via x360-frostbite/xma); no crate uses the suite's bc2-xma, so the mit-only job's no-bc2-xma check passed vacuously and its default-build check (bc2-xma must be listed) cannot pass. The job now checks x360-xma by name and every linked crate's licence (no GPL-family licence without a non-GPL alternative) in the MIT-only build, and that the default build links x360-xma (LGPL-2.1-or-later) and no other such crate; bc2-cli/tests/licence_mit_only.rs runs the same rule in cargo test. Licence notices (README, native.yml naming rust/bc2-xma as the decoder's source; bfo's release bundling bfbc2.exe without the LGPL text) are reported to the user, not changed here."
+body = "Since TEST-PRUNE2, bc2-convert's xma feature links xenolith's x360-xma (via x360-frostbite/xma); no crate uses the suite's bc2-xma, so the mit-only job's no-bc2-xma check passed vacuously and its default-build check (bc2-xma must be listed) cannot pass. The job now checks x360-xma by name and every linked crate's licence (no GPL-family licence without a non-GPL alternative) in the MIT-only build, and that the default build links x360-xma (LGPL-2.1-or-later) and no other such crate; bc2-cli/tests/licence_mit_only.rs runs the same rule in cargo test. Licence notices (README, native.yml naming rust/bc2-xma as the decoder's source; bfo's release bundling bfbc2.exe without the LGPL text) are reported to the user, not changed here (fixed by LGPL-NOTICES)."
 source = "_rounds/ci-mit-xma/results.json (round CI-MIT-XMA, 2026-12-12; raised by DOCS-STD2)"
 
 [[task]]
@@ -43,6 +43,20 @@ parent = "hk-1211"
 links = ["HK-1211"]
 body = "Fast-forward the local main checkouts (bfo was 195 behind; causeway, xenolith) and refresh bfo's untracked utility/bc2tools.exe; delete merged branches in all 5 repositories, keeping every branch a live-queue package uses; check play1, bc1fix1 and gold1 against main and keep only what is still relevant."
 source = "the user's housekeeping queue, 2026-12-11"
+
+[[task]]
+id = "lgpl-notices"
+code = "LGPL-NOTICES"
+title = "Licence notices and release packaging for the statically linked LGPL decoder (x360-xma): suite, bfo, xenolith"
+lane = "run"
+repos = ["suite", "bfo", "xenolith"]
+category = "tooling"
+raised = "2026-12-12"
+started = "2026-12-12"
+owner = "lgpl-notices"
+links = ["CI-MIT-XMA", "XM2", "XM4", "XM-DEDUPE2"]
+body = "The XMA2 decoder is xenolith's x360-xma (tag v0.3.1, LGPL-2.1-or-later); everything else is MIT, and bfbc2.exe / xenolith.exe link the decoder statically. Suite: README, RELEASING and native.yml name x360-xma at v0.3.1 (commit 21e6c93) as the decoder's source instead of rust/bc2-xma; each native release ships LGPL-2.1.txt (LICENSES/) and THIRD-PARTY-NOTICES.txt (source URL, tag and commit read from Cargo.lock, the suite's commit, how to relink); the unused rust/bc2-xma re-export shim is removed (XM-DEDUPE2's part). bfo (branch lgpl-notices): release.yml stages the LGPL text, a THIRD-PARTY notice naming x360-xma, its licence, the exact source URL and commit and the relinking note whenever it bundles utility/bfbc2.exe, and a CI check fails the release if bfbc2.exe is bundled without them. xenolith (branch lgpl-ci): the mit-only job also covers crates that pull x360-xma through x360-frostbite's default features (xenolith-port-bfbc1 and the like), by name and by licence. No licence changes."
+source = "_rounds/ci-mit-xma/results.json decisions_for_user (round CI-MIT-XMA, 2026-12-12)"
 
 [[task]]
 id = "uninstall-eras"

@@ -10,9 +10,10 @@
 # run on the same commit (about 16 minutes of each main push). It now runs after checks.yml and only when that run
 # succeeded (every job: the checks, the MIT-only build, bc2-causeway), so nothing unchecked is published.
 #
-# Licensing (round XM2): bfbc2.exe is built with the default xma feature, so it links rust/bc2-xma,
-# the LGPL-2.1-or-later XMA2 decoder, beside the suite's MIT code; the release notes state it and
-# name this repository as the source (README.md, "Licence").
+# Licensing (rounds XM2, LGPL-NOTICES): bfbc2.exe is built with the default xma feature, so it statically links
+# xenolith's x360-xma, the LGPL-2.1-or-later XMA2 decoder, beside the suite's MIT code. Each release ships
+# LGPL-2.1.txt (LICENSES/) and THIRD-PARTY-NOTICES.txt (the decoder's source URL, tag and commit read from
+# rust/Cargo.lock, the suite's commit, how to relink); the release notes say the same (README.md, "Licence").
 name: native
 
 on:
@@ -80,7 +81,9 @@ jobs:
           "hash=$fp" >> $env:GITHUB_OUTPUT
           "tag=$tag" >> $env:GITHUB_OUTPUT
           gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' > assets.txt 2>$null
-          $published = (Test-Path assets.txt) -and ((Get-Content assets.txt) -contains 'bfbc2.exe')
+          # published = bfbc2.exe and its licence files (round LGPL-NOTICES: an older release without them is redone)
+          $have = if (Test-Path assets.txt) { @(Get-Content assets.txt) } else { @() }
+          $published = @('bfbc2.exe', 'LGPL-2.1.txt', 'THIRD-PARTY-NOTICES.txt' | Where-Object { $have -notcontains $_ }).Count -eq 0
           "published=$($published.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           Write-Output "sources $fp -> $tag (published already: $published)"
           $global:LASTEXITCODE = 0
@@ -120,7 +123,34 @@ jobs:
           Copy-Item rust/target/release/bfbc2.exe dist/bfbc2.exe
           $exe_sha = (Get-FileHash -Algorithm SHA256 dist/bfbc2.exe).Hash.ToLower()
           [IO.File]::WriteAllText("$PWD/dist/bfbc2.exe.sha256", "$exe_sha  bfbc2.exe`n")
-          $assets = @('dist/bfbc2.exe', 'dist/bfbc2.exe.sha256')
+          # round LGPL-NOTICES: bfbc2.exe statically links xenolith's x360-xma (LGPL-2.1-or-later), so the LGPL's
+          # text and a notice naming the decoder's exact source (read from Cargo.lock) ship beside it
+          $lock = Get-Content -Raw rust/Cargo.lock
+          $m = [regex]::Match($lock, '(?m)^name = "x360-xma"\r?\nversion = "[^"]+"\r?\nsource = "git\+(https://[^?"]+?)(?:\.git)?\?tag=([^#"]+)#([0-9a-f]{40})"')
+          if (-not $m.Success) { Write-Error 'rust/Cargo.lock pins no x360-xma git source: the notice cannot name it'; exit 1 }
+          $xurl = $m.Groups[1].Value; $xtag = $m.Groups[2].Value; $xsha = $m.Groups[3].Value
+          Copy-Item LICENSES/LGPL-2.1.txt dist/LGPL-2.1.txt
+          $suite = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+          $notice = @"
+          bfbc2.exe: third-party notices
+
+          bfbc2.exe is the BFBC2 Tool Suite's MIT-licensed code (LICENSE in $suite)
+          statically linked with one library under another licence:
+
+            x360-xma, an XMA2 decoder translated from FFmpeg's libavcodec/wmaprodec.c
+            Licence: GNU Lesser General Public License, version 2.1 or (at your option) any later version
+                     (SPDX: LGPL-2.1-or-later); its text is LGPL-2.1.txt beside this file
+            Source:  $xurl (platform/x360-xma), tag $xtag, commit $xsha
+
+          Relinking (LGPL 2.1, section 6): the complete corresponding source of this bfbc2.exe is public:
+          the suite at commit $env:SRC_SHA ($suite/tree/$env:SRC_SHA)
+          and the decoder at the xenolith commit above, which rust/Cargo.lock pins. To relink with a
+          changed decoder, add a [patch] entry for x360-xma in rust/Cargo.toml that points at the changed
+          copy and run cargo build --release -p bc2-cli in rust/. A build with --no-default-features links
+          no LGPL code.
+          "@
+          [IO.File]::WriteAllText("$PWD/dist/THIRD-PARTY-NOTICES.txt", ($notice -replace "`r`n", "`n") + "`n")
+          $assets = @('dist/bfbc2.exe', 'dist/bfbc2.exe.sha256', 'dist/LGPL-2.1.txt', 'dist/THIRD-PARTY-NOTICES.txt')
           $short = $env:SRC_SHA.Substring(0, 7)
           $notes = @"
           Prebuilt command-line binary (``bfbc2.exe``) for the BFBC2 Tool Suite.
@@ -132,11 +162,13 @@ jobs:
           | Source fingerprint | ``$($env:HASH.Substring(0, 12))`` |
           | SHA-256 (bfbc2.exe) | ``$exe_sha`` |
 
-          **Licence:** ``bfbc2.exe`` combines the suite's MIT-licensed code with ``rust/bc2-xma``, an XMA2 decoder
-          translated from FFmpeg and licensed under the GNU Lesser General Public License 2.1 or later (the
-          default ``xma`` Cargo feature). The complete source, the decoder's included, is this repository
-          at commit $short ($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY); ``rust/bc2-xma/LICENSE`` holds the LGPL's
-          text. See the README, "Licence".
+          **Licence:** ``bfbc2.exe`` statically links the suite's MIT-licensed code with xenolith's ``x360-xma``,
+          an XMA2 decoder translated from FFmpeg and licensed under the GNU Lesser General Public License 2.1 or
+          later (the default ``xma`` Cargo feature). The decoder's source is $xurl at tag ``$xtag``, commit
+          ``$xsha`` (``platform/x360-xma``); the rest is this repository at commit $short
+          ($suite). Both are public, so ``bfbc2.exe`` can be rebuilt and relinked with a changed decoder.
+          The assets ``LGPL-2.1.txt`` (the licence's text) and ``THIRD-PARTY-NOTICES.txt`` (the sources and how
+          to relink) come with every build. See the README, "Licence".
 
           Only the newest build is kept as a release.
           "@

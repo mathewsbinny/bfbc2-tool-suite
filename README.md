@@ -9,16 +9,19 @@ the task registry `tasks/registry/`, one file per lane (`tasks/README.md`). How 
 every CLI command, converter, navmesh builder, QA harness, and the 3D map editor runs natively in Rust (`cargo test`
 and `bfbc2 baseline` enforce zero Python files via `tests/suite_invariants.rs`).
 
-**Licence.** The suite is under the MIT licence (`LICENSE`), with one exception: `rust/bc2-xma`, the XMA2 sound
-decoder, is a translation of FFmpeg's decoder and is under FFmpeg's licence, the GNU Lesser General Public License
-2.1 or later (`rust/bc2-xma/LICENSE`, its `README.md`; the user's choice, 2026-11-22). Since round XM2 it is linked
-only through the `xma` Cargo feature (`bc2-convert`'s, asked for by `bc2-cli`'s), which is **on by
-default** for `bfbc2.exe`: `bfbc2.exe` is therefore MIT code combined with the LGPL-2.1-or-later
-decoder; the map editor (`bfbc2-editor.exe`) and `mapexport.exe` do not link it. The complete source of those binaries, the MIT parts and
-the LGPL decoder's, is this public repository (the decoder's is `rust/bc2-xma`), so the decoder can be changed and
-the binaries rebuilt from it. `--no-default-features` builds MIT-only binaries without it (an EA-XMA sound then does
-not convert), and the checks workflow proves that build on every push (`cargo tree` lists no `x360-xma`, the decoder linked since round TEST-PRUNE2, and no crate under a GPL-family
-licence: `rust/bc2-cli/tests/licence_mit_only.rs`).
+**Licence.** The suite is under the MIT licence (`LICENSE`). One dependency is not: the XMA2 sound decoder,
+xenolith's `x360-xma` (a translation of FFmpeg's decoder), is under FFmpeg's licence, the GNU Lesser General Public
+License 2.1 or later (`LICENSES/LGPL-2.1.txt`; the user's choice, 2026-11-22). Its source is xenolith at tag
+`v0.3.1`, commit `21e6c9336a75337744303aea0b3c1d932531cf66` (xenolith's public
+GitHub repository, the URL in `rust/Cargo.toml`; `platform/x360-xma`), pinned by `rust/Cargo.lock`. It is linked only through the `xma` Cargo feature (`bc2-convert`'s,
+asked for by `bc2-cli`'s; round XM2), which is **on by default** for `bfbc2.exe`: `bfbc2.exe` is therefore MIT code
+statically linked with the LGPL-2.1-or-later decoder; the map editor (`bfbc2-editor.exe`) and `mapexport.exe` do not
+link it. The complete source of `bfbc2.exe` is public at pinned commits (this repository for the MIT parts, xenolith
+for the decoder), so the decoder can be changed and `bfbc2.exe` relinked from it with `cargo build`. Each published
+`bfbc2.exe` comes with the LGPL's text and a `THIRD-PARTY-NOTICES.txt` naming both commits (`native.yml`).
+`--no-default-features` builds MIT-only binaries without it (an EA-XMA sound then does not convert), and the checks
+workflow proves that build on every push (`cargo tree` lists no `x360-xma` and no crate under a GPL-family licence:
+`rust/bc2-cli/tests/licence_mit_only.rs`).
 
 ## Getting started
 
@@ -345,8 +348,8 @@ NavKit's walkability rules (`headroom`, `stair_slope`, `narrow_lips`, landings, 
 `encode_xas` and the new `encode_xas_many`, all its sounds encoded at once; its NumPy reference retired 2026-11-18,
 see "Without a fallback" below). The new `audio.convert_many` converts many Waves side by side. Since round F4 (2026-11-20)
 `audio.convert` / `decode` run in Rust whole (`convert_many` without the interpreter's lock), the Python kept as the
-fallback; since round PR1b-1c EA-XMA is decoded in process (`rust/bc2-xma`, FFmpeg's xma2 decoder ported, under
-FFmpeg's LGPL), so no ffmpeg is needed.
+fallback; since round PR1b-1c EA-XMA is decoded in process (FFmpeg's xma2 decoder ported, under
+FFmpeg's LGPL; since round XM4 xenolith's `x360-xma`), so no ffmpeg is needed.
 So does `bfbc2-shader-tools`' shader translator (round E3f): `xenos.parse_shader` decodes in Rust (its tree's microcode attributes made on their first read), `xenos_hlsl.translate` translates in Rust (the program kept from the decode while the tree's microcode is unread, else the tree handed over), and the new `xenos.parse_many` / `xenos_hlsl.translate_many` take many programs at once on all cores; `parse_shader_python` is the decoder's reference (`xenos.use_native`, `xenos.backend()`); the translation has no Python since 2026-11-18.
 
 **Round F4** (2026-11-20, `rust/BENCHMARKS.md` "F4": F3's leftovers, each identical to its Python, which stays the
