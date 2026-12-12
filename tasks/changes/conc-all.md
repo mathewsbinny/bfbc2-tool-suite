@@ -19,4 +19,4 @@ Round CONC-ALL: every causeway bake carries its concealment layer.
   causeway's empty `CONC` says why; it also names where each input came from. `bc2tools causeway scene --json` gains
   `ground_cover.none`.
 - `bc2tools causeway bake` fails when the written `.cwnav` is a stale bake (no `CONC`).
-- `bc2-causeway` pins causeway's CONC-ALL commit (`.cwnav` 1.6: `CONC` in every file).
+- `bc2-causeway` pins causeway 261123d (`.cwnav` 1.6: `CONC` in every file; the planner's island crossings).
