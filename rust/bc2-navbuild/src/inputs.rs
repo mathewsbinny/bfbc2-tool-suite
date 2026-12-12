@@ -738,7 +738,6 @@ pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>
     .filter(|n| !n.is_empty())
     .unwrap_or_else(|| lv.to_owned());
     let dest = join(&work_of(root), &["levels", lv, "terrain"])?;
-    let mut bundle = None;
     let mut tops = vec![
         join(&game_of(root), &["Dist", "win32", "levels"])?,
         join(&game_of(root), &["Package", "levels"])?,
@@ -747,25 +746,68 @@ pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>
     for m in bc2_gamefs::game::bfo_module_dirs(Path::new(root)) {
         tops.push(m.join("levels").to_string_lossy().into_owned());
     }
-    for top in tops {
-        for d in os::glob(&join2(&top, "*")?)? {
-            if bundle.is_none() && os::basename(&d)?.to_lowercase() == lv && os::isfile(&join2(&d, "terrain-00.fbrb")?)
-            {
-                bundle = Some(join2(&d, "terrain-00.fbrb")?);
+    // The bundles that may hold the height field, in order (round NAV-BAKE): the level's own `terrain-00.fbrb` (the
+    // first top that has one), then the bundle of the level named by its terrain (a Package-only variant such as
+    // mp_001sdm shares mp_001's Dist terrain), then the other modes of that level (mp_009sr's mp_009 terrain is in
+    // mp_009cq's), then the `*_common` bundles, those beside the level's own first (BFBC1's terrains live in
+    // mp2_common). The first one whose unpack holds `<name>.heightfield-000.res` is kept.
+    let lv_lower = lv.to_lowercase();
+    let terrain_lower = name.to_lowercase();
+    let mut bundles: Vec<String> = Vec::new();
+    let terrain_modes = format!("{terrain_lower}*");
+    // a variant's terrain: the level of that name and its other modes; then the shared bundles (also for a level whose
+    // own bundle names its terrain but holds none: nam_mp_002r's is in nam_common)
+    let mut wanted: Vec<&str> = vec![&lv_lower];
+    if terrain_lower != lv_lower {
+        wanted.extend([terrain_lower.as_str(), terrain_modes.as_str()]);
+    }
+    wanted.push("*_common");
+    for want in wanted {
+        let mut first = true;
+        let mut commons = Vec::new();
+        for top in &tops {
+            for d in os::glob(&join2(top, "*")?)? {
+                let base = os::basename(&d)?.to_lowercase();
+                let hit = if let Some(suffix) = want.strip_prefix('*') {
+                    base.ends_with(suffix)
+                } else if let Some(prefix) = want.strip_suffix('*') {
+                    base.starts_with(prefix)
+                } else {
+                    first && base == want
+                };
+                let b = join2(&d, "terrain-00.fbrb")?;
+                if hit && os::isfile(&b) && !bundles.contains(&b) {
+                    if want.starts_with('*') {
+                        commons.push((top.clone(), b));
+                    } else {
+                        bundles.push(b);
+                        first = false;
+                    }
+                }
             }
         }
+        // the shared bundles beside the level's own first (nam_common for a Vietnam level, mp2_common for BFBC1)
+        let own_top = bundles
+            .first()
+            .and_then(|b| tops.iter().find(|t| b.starts_with(t.as_str())).cloned());
+        commons.sort_by_key(|(t, _)| Some(t) != own_top.as_ref());
+        bundles.extend(commons.into_iter().map(|(_, b)| b));
     }
     let mut path = if os::isdir(&dest) {
         terrain_find(&dest, &name)?
     } else {
         None
     };
-    if let Some(bundle) = bundle {
+    if !bundles.is_empty() {
         let stamp = join2(&dest, ".source.stamp")?;
-        let want = format!("{} {}", os::getsize(&bundle)?, os::mtime_ns(&bundle)?);
+        let mut wants = Vec::new();
+        for b in &bundles {
+            wants.push(format!("{} {}", os::getsize(b)?, os::mtime_ns(b)?));
+        }
         let current = |path: &Option<String>| -> bool {
             path.is_some()
-                && std::fs::read(&stamp).is_ok_and(|d| d.is_ascii() && os::strip(&String::from_utf8_lossy(&d)) == want)
+                && std::fs::read(&stamp)
+                    .is_ok_and(|d| d.is_ascii() && wants.iter().any(|w| w == os::strip(&String::from_utf8_lossy(&d))))
         };
         if !current(&path) {
             let lock = join(&work_of(root), &["levels", lv, ".terrain.lock"])?;
@@ -787,23 +829,28 @@ pub fn heightfield_of(root: &str, lv: &str, log: &mut dyn FnMut(&str) -> Res<()>
                     None
                 };
                 if !current(&path) {
-                    log(&format!("{lv}: unpacking {}", os::relpath(&bundle, root)?))?;
-                    if os::isdir(&dest) {
-                        std::fs::remove_dir_all(&dest).map_err(|e| os_error(&dest, &e))?;
+                    for (bundle, want) in bundles.iter().zip(&wants) {
+                        log(&format!("{lv}: unpacking {}", os::relpath(bundle, root)?))?;
+                        if os::isdir(&dest) {
+                            std::fs::remove_dir_all(&dest).map_err(|e| os_error(&dest, &e))?;
+                        }
+                        let args = vec!["unpack".to_owned(), bundle.clone(), dest.clone()];
+                        let code = tool(&args);
+                        if code != 0 {
+                            return Err(raise(
+                                "CalledProcessError",
+                                format!(
+                                    "Command '{}' returned non-zero exit status {code}.",
+                                    str_list_repr(&args)
+                                ),
+                            ));
+                        }
+                        os::atomic_write(&stamp, want.replace('\n', "\r\n").as_bytes())?;
+                        path = terrain_find(&dest, &name)?;
+                        if path.is_some() {
+                            break;
+                        }
                     }
-                    let args = vec!["unpack".to_owned(), bundle.clone(), dest.clone()];
-                    let code = tool(&args);
-                    if code != 0 {
-                        return Err(raise(
-                            "CalledProcessError",
-                            format!(
-                                "Command '{}' returned non-zero exit status {code}.",
-                                str_list_repr(&args)
-                            ),
-                        ));
-                    }
-                    os::atomic_write(&stamp, want.replace('\n', "\r\n").as_bytes())?;
-                    path = terrain_find(&dest, &name)?;
                 }
                 Ok(())
             })();
@@ -1012,6 +1059,42 @@ pub fn common_dirs(work: &str, first: &[&str]) -> Res<Vec<String>> {
             out.push(p.to_string_lossy().into_owned());
         }
     }
+    Ok(out)
+}
+
+/// The file in a prepared level's folder (`work\levels\<lv>`) naming its era's own shared-bundle unpacks (round
+/// NAV-BAKE): a JSON list of folders under `work\navkit\common` (`bf1943/ww2_common`, `bf1943/mp_common`), in the
+/// order the game looks a name up in them. Written by the prepare of a battlefield-opfor module level (BF1943, BFBC1,
+/// Vietnam); absent for BFBC2's own levels.
+pub const ERA_COMMONS: &str = "era_commons.json";
+
+/// The era-qualified shared-bundle unpacks a prepared level names in its [`ERA_COMMONS`] file, as full paths under
+/// `work\navkit\common`, the ones present only; empty without the file.
+#[must_use]
+pub fn era_common_dirs(work: &str, lv: &str) -> Vec<String> {
+    let lv = lv.to_lowercase();
+    let base = Path::new(work).join("navkit").join("common");
+    let file = Path::new(work).join("levels").join(&lv).join(ERA_COMMONS);
+    let Some(Value::List(names)) = std::fs::read(&file).ok().and_then(|d| pyjson::loads_utf8(&d)) else {
+        return Vec::new();
+    };
+    names
+        .iter()
+        .filter_map(Value::as_str)
+        .map(|n| n.split(['/', '\\']).fold(base.clone(), |p, s| p.join(s)))
+        .filter(|p| p.join("fbrb.manifest").is_file())
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect()
+}
+
+/// A prepared level's shared-bundle search bases: its era's own unpacks first ([`era_common_dirs`]), then
+/// [`common_dirs`] (BFBC2's `first`, then the add-ons'). For a BFBC2 level, [`common_dirs`] unchanged.
+///
+/// # Errors
+/// A path the join refuses.
+pub fn level_common_dirs(work: &str, lv: &str, first: &[&str]) -> Res<Vec<String>> {
+    let mut out = era_common_dirs(work, lv);
+    out.extend(common_dirs(work, first)?);
     Ok(out)
 }
 

@@ -286,11 +286,13 @@ impl Source {
                 dir.join("objects.json").display()
             )));
         }
-        let common = bc2_navbuild::inputs::common_dirs(&work.to_string_lossy(), &["sp_common", "mp_common"])
-            .map_err(|_| err("the shared bundles' folders"))?
-            .into_iter()
-            .map(PathBuf::from)
-            .collect();
+        // round NAV-BAKE: a module level's own era commons (BF1943's ww2_common, BFBC1's mp_common, ...) first
+        let common =
+            bc2_navbuild::inputs::level_common_dirs(&work.to_string_lossy(), &level, &["sp_common", "mp_common"])
+                .map_err(|_| err("the shared bundles' folders"))?
+                .into_iter()
+                .map(PathBuf::from)
+                .collect();
         let s = work.join("navkit").join(&level).join("navkit.json");
         Ok(Self {
             level,
