@@ -4,7 +4,7 @@
 //! bc2tools tasks [--check | --fmt | show | merge | cut | next | stale | budget] ...   the task registry
 //! bc2tools spec --check | --emit | --lint [FILE ...] | --coverage | --json            the specification's index
 //! bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game]   the tiered tests
-//! bc2tools patch-sites --rust <out.rs>                                                 bfo's vendored site table
+//! bc2tools patch-sites --rust <out.rs> | --check [--bfo <checkout>] [--strict]       the patch-site table
 //! ```
 //! Each takes `--suite <folder>` (default: the checkout holding the current folder, else the binary's).
 
@@ -81,7 +81,7 @@ pub fn spec_main(args: &[String]) -> ExitCode {
     code(o.code)
 }
 
-/// `bc2tools patch-sites --rust <out.rs>` (round CODE-BUGS1)
+/// `bc2tools patch-sites --rust <out.rs> | --check [--bfo <checkout>] [--strict]` (rounds CODE-BUGS1, PATCH-TABLE-SYNC)
 pub fn patch_sites_main(args: &[String]) -> ExitCode {
     let (given, rest) = split_suite(args);
     let root = match suite(given.as_deref(), "patch-sites") {

@@ -122,6 +122,19 @@ jobs:
         # spec --check prints a ::warning annotation with their count (round REPO-05)
         run: '& $env:BC2TOOLS_EXE spec --check'
 
+      - name: battlefield-opfor's main, for the patch-site check
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          repository: mathewsbinny/battlefield-opfor
+          path: bfo
+          persist-credentials: false
+
+      - name: The patch-site table against battlefield-opfor (bc2tools patch-sites --check --bfo)
+        # round PATCH-TABLE-SYNC: the table well formed (MOD-SITE-1), and bfo's crates/opfor-host/src/patch_sites.rs
+        # exactly what `patch-sites --rust` writes from it (MOD-SITE-4): a guard bfo retires or adds without the
+        # table, or a table edit bfo has not vendored, fails here. Stale `code` locations are notes, not failures.
+        run: '& $env:BC2TOOLS_EXE patch-sites --check --bfo "$env:GITHUB_WORKSPACE\bfo"'
+
   mit-only:
     # round XM2: the binaries without the xma feature are MIT only (README.md, "Licence")
     runs-on: windows-latest

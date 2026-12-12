@@ -45,6 +45,20 @@ body = "Fast-forward the local main checkouts (bfo was 195 behind; causeway, xen
 source = "the user's housekeeping queue, 2026-12-11"
 
 [[task]]
+id = "patch-table-sync"
+code = "PATCH-TABLE-SYNC"
+title = "The patch-site table follows battlefield-opfor's guard retirements; bc2tools patch-sites --check [--bfo] in CI"
+lane = "run"
+repos = ["bfo", "suite"]
+category = "repos"
+raised = "2026-12-12"
+started = "2026-12-12"
+owner = "patch-table-sync"
+links = ["CODE-BUGS1", "HK1c", "DOCS-STD2"]
+body = "The table applied 393 records (325 SITES lines) while bfo's vendored patch_sites.rs held 89: bfo retired 254 guards by hand (2ce86a9, 753b270, badf9ee) and added 21 (2ce86a9, 7fce269) without the table. Now each retired record says when and why (retired / superseded_by), the 21 are recorded in levelfix_bfo.toml (not yet audited), and lf.ui.movie_part_probe holds a pending note (bfo's host applies it; its vendored file never had it: a decision). bc2tools patch-sites --check ports the retired probe's --check (MOD-SITE-1) and --bfo (the vendored module must be the table's; code locations as notes, failures with --strict); CI runs it against bfo's main. bfo's patch_sites.rs regenerated: the same 89 + 26 entries, only its header changes."
+source = "_rounds/code-bugs1/results.json not_done; _rounds/patch-table-sync/results.json"
+
+[[task]]
 id = "uninstall-eras"
 code = "UNINSTALL-ERAS"
 title = "The era port steps write through the install ledger, so a single-era uninstall also restores the folder"
