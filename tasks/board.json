@@ -2778,11 +2778,11 @@
 "category": "host",
 "code": "BF43-FIX-15",
 "contention": false,
-"date": "2026-12-06",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "bf43-fix-15",
-"lane": "next",
+"lane": "done",
 "note": "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player. Progress 2026-12-07: bf43-wake a860af3 / d0404df / 2128e9c (round BF43-TR2, _rounds/bf43-tr2/results.json; unmerged). Root cause: bots were created with local-player slot 0x1000+i, so bot 1 (pid 2, team 2) held slot 1 and the client took it as its local player; the screen showed team 2 and the server spawn path (0x6422C0 -> 0x555990 -> 0x72D910) refused a spawner whose team differs from the player's (+0xA8). This is also the cause of RUSH-DEPLOY (every bot session of trains 2 and 3 failed the early deploy tries; b4 without bots deployed at once). Live train 2 (BF43-WAKE-T2): fail (T1 3 of 4 cells; T2 spawn place, T3 LCVP re-entry 5/5 when facing the boat, T4 0x00A50052 0 crashes in 5/5 runs pass; T5 partial: Type 97 / grenades / wrench fire, k98 not proven); one fix left, bots are dealt before the human joins (31 -> 16 / 15), so [dev] human_team is ignored and with 31 bots team 1 is full (BF43-TR2 addressed this; live re-test next train). Train 3 (FIX-SMALL): Rush attacker plans r1 / r2 / control still did not deploy because the fix is not in that build; fix-small-2 logs 'client local player team' per deploy try.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -2804,11 +2804,11 @@
 "category": "host",
 "code": "BF43-FIX-16",
 "contention": false,
-"date": "2026-12-06",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "bf43-fix-16",
-"lane": "next",
+"lane": "done",
 "note": "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works. Progress 2026-12-07: fix-small 0a1a204 + a6413b6 (unmerged). First fix: Tab -> Back (0x12C) in a BF1943 match (console_input.rs translate_hud_key; BF1943's hud_root_cq opens the scoreboard on start2_hold, key 300 = pad Back; BFBC2's hud_root reads Tab itself). Live train 3 (FIX-SMALL): fail: the board opened on release and stayed open; Escape closed it. Second fix (fix-small-2): AptPadEvent polarity was inverted host-wide (engine: state 0 = press, 1 = release, 0x7370A0 / 0x737290 send 0; APT_STATE_PRESS 0 / RELEASE 1 now), which also changes BFBC1 / BF1943 menus from acting on key-up to key-down. Open: whether pad Back is UI input 9 (the engine sends 300 for it), so pad Back might send two presses; the live plan checks open / close once. BFBC1 also uses console HUD movies; its Tab is BC1-UI-02.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -5860,14 +5860,14 @@
 "decided": false,
 "depends": [],
 "id": "ci-mit-xma",
-"lane": "run",
+"lane": "done",
 "note": "Since TEST-PRUNE2, bc2-convert's xma feature links xenolith's x360-xma (via x360-frostbite/xma); no crate uses the suite's bc2-xma, so the mit-only job's no-bc2-xma check passed vacuously and its default-build check (bc2-xma must be listed) cannot pass. The job now checks x360-xma by name and every linked crate's licence (no GPL-family licence without a non-GPL alternative) in the MIT-only build, and that the default build links x360-xma (LGPL-2.1-or-later) and no other such crate; bc2-cli/tests/licence_mit_only.rs runs the same rule in cargo test. Licence notices (README, native.yml naming rust/bc2-xma as the decoder's source; bfo's release bundling bfbc2.exe without the LGPL text) are reported to the user, not changed here (fixed by LGPL-NOTICES).",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
 "tags": [],
 "title": "checks.yml's mit-only job aimed at the decoder bfbc2.exe links (x360-xma), by name and by licence, plus a test",
-"version": ""
+"version": "0.42.0"
 },
 {
 "category": "tooling",
@@ -6102,7 +6102,7 @@
 "causeway"
 ],
 "title": "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair",
-"version": "unreleased"
+"version": "0.42.0"
 },
 {
 "category": "host",
@@ -8110,7 +8110,7 @@
 "score": null,
 "tags": [],
 "title": "bfbc2-tool-suite's docs rewritten to the DOCS-STD0 standard",
-"version": "unreleased"
+"version": "0.42.0"
 },
 {
 "category": "docs",
@@ -9396,11 +9396,11 @@
 "category": "input",
 "code": "FIX-01",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "fix-01",
-"lane": "next",
+"lane": "done",
 "note": "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate. Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; unmerged): root cause: no step kept a module bundle from carrying a partition BFBC2 PC's mp_common owns, so the ported ww2_common carried the 5000 / 5000 DefaultHaloAimer (partition 1F8A5AB4, 7 instances) under DICE's GUIDs. Fix: xenolith bundle_port PC_OWNED_PARTITIONS / is_pc_owned_partition (port_archive leaves them out); bfo console_aimer::drop_pc_owned_partitions; the ww2_common recipe stays the byte-identity record. Offline proof on copies of the installed ww2_common (306 MB) and ons_mp_002 level-00. Decision for the user: Vietnam's own levels keep DICE's 5000 copy (stock nam_common, untouched). Live proof by the train.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
@@ -10922,14 +10922,14 @@
 "decided": false,
 "depends": [],
 "id": "lgpl-notices",
-"lane": "run",
+"lane": "done",
 "note": "The XMA2 decoder is xenolith's x360-xma (tag v0.3.1, LGPL-2.1-or-later); everything else is MIT, and bfbc2.exe / xenolith.exe link the decoder statically. Suite: README, RELEASING and native.yml name x360-xma at v0.3.1 (commit 21e6c93) as the decoder's source instead of rust/bc2-xma; each native release ships LGPL-2.1.txt (LICENSES/) and THIRD-PARTY-NOTICES.txt (source URL, tag and commit read from Cargo.lock, the suite's commit, how to relink); the unused rust/bc2-xma re-export shim is removed (XM-DEDUPE2's part). bfo (branch lgpl-notices): release.yml stages the LGPL text, a THIRD-PARTY notice naming x360-xma, its licence, the exact source URL and commit and the relinking note whenever it bundles utility/bfbc2.exe, and a CI check fails the release if bfbc2.exe is bundled without them. xenolith (branch lgpl-ci): the mit-only job also covers crates that pull x360-xma through x360-frostbite's default features (xenolith-port-bfbc1 and the like), by name and by licence. No licence changes.",
 "onRoadmap": true,
 "repo": "suite · bfo · xenolith",
 "score": null,
 "tags": [],
 "title": "Licence notices and release packaging for the statically linked LGPL decoder (x360-xma): suite, bfo, xenolith",
-"version": ""
+"version": "0.42.0"
 },
 {
 "category": "release",
@@ -12362,7 +12362,7 @@
 "causeway"
 ],
 "title": "causeway bakes (.cwnav) for every BF1943 and BFBC1 MP level, so console-era bots get walls in sight lines, cover and vehicle domains like BFBC2",
-"version": "unreleased"
+"version": "0.42.0"
 },
 {
 "category": "navai",
