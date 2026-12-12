@@ -1676,6 +1676,23 @@ decisions = [
 ]
 
 [[task]]
+id = "pad-aim-era"
+code = "PAD-AIM-ERA"
+title = "Mouse aims as BFBC2 PC in every game; a pad aims with each game's own Xbox 360 aimer (BFBC2, BF1943 + knife, Onslaught u3, BFBC1)"
+lane = "next"
+repos = ["bfo"]
+category = "input"
+tags = ["input", "bf1943-vanilla", "onslaught"]
+raised = "2026-12-12"
+depends = ["fix-01"]
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "User ruling 2026-12-12: 'mouse aim between all three games should be at bfbc2 settings. for controller lets stick with their console original values.' Facts (round AIM-XBOX-CHECK): BFBC2 PC's stock levels play DICE's patched DefaultHaloAimer (yaw = pitch = 5000, 42 of 56 Package/levels patch bundles, SHA-1 59602e7a); retail mp_common (50 / 105) only where no patch bundle stacks (13 bc1_* / mp_sp_* patch bundles, every BFBC1 level). Progress 2026-12-12 (round PAD-AIM-ERA, _rounds/pad-aim-era/results.json; bfo branch pad-aim-era on fix01-port04, unmerged): bfo patch-module-aimers gives ww2_common and the Onslaught levels the player's DICE-patched copy (replaces FIX-01's drop); extract-console-aimer --set / extract-console-aimers write one pad ini per console game (BF1943's knife aimer on PC instance CE2E9E89, BFBC1 without ZoomedInputPolynomial); the BF1943 / Onslaught / BFBC1 ports call it; the host picks the set by era and level; BF1943 Vanilla's era-tags point each weapon's HaloAimer at BF1943's own choice (bayonets and Japanese wrench on the knife slot). Live proof by the train (live-queue/pad-aim-era.json)."
+scope = "Proof: pad switch lines name each game's set with its console speeds (BFBC2 3.5 / 2.5, Onslaught 3.5 / 2.5, BF1943 3.5 / 1.5, BFBC1 4.5 / 1.5) and the mouse switch reads 5000 / 5000 in MP_005, Wake and ONS_MP_002. Open: BFBC1's mouse (retail 50 / 105), a Setup input for the BFBC2 Xbox disc."
+source = "user ruling 2026-12-12; rounds AIM-XBOX-CHECK and PAD-AIM-ERA"
+
+[[task]]
 id = "repo-06"
 code = "REPO-06"
 title = "battlefield-opfor runs and installs without the editor suite: no bc2tools.exe / bfbc2.exe at install or run time"
