@@ -20134,6 +20134,23 @@
 "version": "0.40.0"
 },
 {
+"category": "navai",
+"code": "SUITE-CW-PIN-2",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [],
+"id": "suite-cw-pin-2",
+"lane": "next",
+"note": "Round TRAIN8-PREP (_rounds/train8-prep/results.json): rust/bc2-causeway/Cargo.toml and Cargo.lock move from causeway 261123d to bb625f4 (causeway main pushed by MERGE-T7, with CW-I686-GOLDEN's deterministic maths through nemesis). No nemesis enters the adapter's lock. The adapter's own fmt, clippy -D warnings and tests pass on the new pin.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "bc2-causeway pins causeway bb625f4, causeway's main after merge train 7 (was 261123d)",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "SUITE-M1-M4",
 "contention": false,

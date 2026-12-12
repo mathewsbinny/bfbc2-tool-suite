@@ -1946,6 +1946,19 @@ scope = "Record, from the files bfo's pipelines read today, the exact version of
 source = "user ruling 2026-12-04 (coordinator session)"
 
 [[task]]
+id = "suite-cw-pin-2"
+code = "SUITE-CW-PIN-2"
+title = "bc2-causeway pins causeway bb625f4, causeway's main after merge train 7 (was 261123d)"
+lane = "next"
+repos = ["suite"]
+category = "navai"
+raised = "2026-12-12"
+started = "2026-12-12"
+links = ["SUITE-CW-PIN", "CW-I686-CLIPPY"]
+body = "Round TRAIN8-PREP (_rounds/train8-prep/results.json): rust/bc2-causeway/Cargo.toml and Cargo.lock move from causeway 261123d to bb625f4 (causeway main pushed by MERGE-T7, with CW-I686-GOLDEN's deterministic maths through nemesis). No nemesis enters the adapter's lock. The adapter's own fmt, clippy -D warnings and tests pass on the new pin."
+source = "_rounds/HANDOFF_2026-12-07.md (MERGE-T7 TODO for TRAIN8-PREP)"
+
+[[task]]
 id = "test-data1"
 code = "TEST-DATA1"
 title = "Game-data tests resolve their data from BFO_ROOT with a minimum count instead of skipping silently; bfo's game tier in bc2tools test game"
