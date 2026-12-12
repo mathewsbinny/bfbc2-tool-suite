@@ -75,6 +75,13 @@ Round CONC-ALL: every causeway bake carries its concealment layer.
 - `bc2tools causeway bake` fails when the written `.cwnav` is a stale bake (no `CONC`).
 - `bc2-causeway` pins causeway 261123d (`.cwnav` 1.6: `CONC` in every file; the planner's island crossings).
 
+Round DOCS-STD2 (the suite's docs under the documentation standard).
+
+### Changed
+- The README is a short landing page; the manual is now `docs/user/` (getting started, edit your first map, prepare levels, export a map, read the logs, the `bc2tools` commands, the map editor, settings and caches, exit codes, the data root) and `docs/dev/` (architecture, the data root, build and test, adding spec rules, tasks and CHANGELOG fragments). `RELEASING.md` is now `CONTRIBUTING.md`.
+- Decision records in `docs/decisions/` (0001-0008), the map editor's rulings among them.
+- Deleted `docs/archive/` and `docs/navkit/` (the Python-era audits, the NavKit quick start and the cross-domain routes study; git history keeps them).
+
 ## [0.41.0] - 2026-12-11
 
 Round BOT-PROTO-04 (bot protocol 0.4: the action flags FIRE_COUNTERMEASURE, GEAR_UP and MELEE in nemesis-proto).
