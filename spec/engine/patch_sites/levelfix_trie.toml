@@ -85,7 +85,8 @@ address = 0x0041A1FC
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x0041A150
 function_size = 278
@@ -166,7 +167,8 @@ address = 0x00427406
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004273A0
 function_size = 1204
@@ -206,7 +208,8 @@ address = 0x00427510
 length = 7
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004273A0
 function_size = 1204
@@ -245,7 +248,8 @@ address = 0x004C36A1
 length = 6
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C3600
 function_size = 201
@@ -284,7 +288,8 @@ address = 0x004C3ABC
 length = 6
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C3A80
 function_size = 134
@@ -320,7 +325,8 @@ address = 0x004C37BB
 length = 6
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C36D0
 function_size = 933
@@ -359,7 +365,8 @@ address = 0x004BCBE0
 length = 7
 kind = "detour"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004BCBE0
 function_size = 40
@@ -401,7 +408,8 @@ address = 0x004C3678
 length = 6
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C3600
 function_size = 201
@@ -442,7 +450,8 @@ address = 0x004C3AA0
 length = 8
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C3A80
 function_size = 134
@@ -481,7 +490,8 @@ address = 0x004BCBC2
 length = 8
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004BCB90
 function_size = 71
@@ -520,7 +530,8 @@ address = 0x004BCBA3
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004BCB90
 function_size = 71
@@ -558,7 +569,8 @@ address = 0x004C37A0
 length = 6
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C36D0
 function_size = 933
@@ -637,7 +649,8 @@ address = 0x004BCB30
 length = 5
 kind = "detour"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004BCB30
 function_size = 92
@@ -753,7 +766,8 @@ address = 0x004968C0
 length = 5
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x00496880
 function_size = 318
@@ -792,7 +806,8 @@ address = 0x004CF9A2
 length = 7
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004CF980
 function_size = 257
@@ -835,7 +850,8 @@ address = 0x004C8950
 length = 10
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C8950
 function_size = 94
@@ -873,7 +889,8 @@ address = 0x004C89B0
 length = 10
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C89B0
 function_size = 90
@@ -911,7 +928,8 @@ address = 0x004C8A10
 length = 10
 kind = "guard"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C8A10
 function_size = 83
@@ -986,7 +1004,8 @@ address = 0x004C8AD0
 length = 7
 kind = "detour"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C8AD0
 function_size = 223
@@ -1026,7 +1045,8 @@ address = 0x004C8C80
 length = 6
 kind = "detour"
 family = "levelfix"
-status = "applied"
+status = "retired"
+retired = "2026-12-02 bfo 753b270 (no round or ADR named): a Trie / small-block-pool crash stopgap for the SoundTemplate WireCount=0 pool corruption, which is fixed; 0 hits on a 4-map BF1943 live-boot sweep (CORAL_SEA, GUADAL_CANAL, IWO_JIMA_S, WAKE_ISLAND_S) and 3 BFBC1 maps; bfo docs/dev/reference/host-patches/guard-retirement.md"
 era = "console"
 function = 0x004C8C80
 function_size = 335
