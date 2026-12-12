@@ -22,9 +22,9 @@
 //!   renamed under the level's folder, its resource beside it, its settings copied as the level's: the donor's sky.
 //!   The panorama and cloud textures keep their names (the closure copies them from the donor's bundle).
 //! - **`VW2c`, night:** DICE's one night (`r_mp02/ons_mp_002_night`, `MP_002`'s system, in the Onslaught Package)
-//! appended as the template, its values kept, the reflection cube's `ReflectionEnvmapScale` scaled down and the level's
-//! own sky panorama darkened by the state's panoramic layer (its `Trancparency`, DICE's spelling); lamps are placed
-//! with the editor's tool only, never by the export.
+//!   appended as the template, its values kept, the reflection cube's `ReflectionEnvmapScale` scaled down and the
+//!   level's own sky panorama darkened by the state's panoramic layer (its `Trancparency`, DICE's spelling); lamps are
+//!   placed with the editor's tool only, never by the export.
 //!
 //! Night and rain exports are **off by default** and marked "not yet seen in game": the build refuses them unless the
 //! choice says `unseen_ok` (in-game tests are paused, 2026-11-20).
