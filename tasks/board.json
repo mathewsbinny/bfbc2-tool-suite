@@ -15801,7 +15801,7 @@
 "code": "PAD-AIM-ERA-2",
 "contention": false,
 "date": "2026-12-12",
-"decided": false,
+"decided": true,
 "depends": [
 "pad-aim-era"
 ],

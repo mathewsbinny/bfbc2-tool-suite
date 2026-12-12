@@ -1658,8 +1658,11 @@ score = { d = 2, t = 2, h = 3.0 }
 needs_slot = true
 est_h = 3.0
 body = "User rulings 2026-12-12: 'Mouse on BFBC1 should use BFBC2's setting if it will be read and registered the same.' and 'Setup can ask for console copy'. Verified (static): BFBC1 runs in the same engine; its Xbox aimer partition is not installed, so its weapons' references (defaulthaloaimer/467d18bb, /bf54914a; 238 weapon partitions) resolve to BFBC2 PC's own DefaultHaloAimer instances; the aimer math 0x626540 (callers 0x629E10, 0x62A080) reads only the instance's fields, no mode / era check. So patch-module-aimers now gives every BFBC1 level (not its mp_common / sp_common HUD folders) DICE's patched copy, from port-bfbc1 and the BFBC1 era parity. Setup gains an optional 'BFBC2 Xbox 360 ISO' input: install --bfbc2-xbox and the install step console-aimers copy mp_common's level-00.fbrb from the disc image (or read an extracted folder / the bundle) into work and write config/opfor_console_aimer.ini; nothing from it is shipped; without it BFBC2's pads keep the PC aimer. Difference found: BFBC1's us_rif_xm8 (sp_01 only) carries an inline HaloAimerData with Xbox values (1.4 / 0.5) that neither the module copy nor the pad swap touches."
-scope = "Proof: MP_Harbour_Day1 reads patched 7, retail 0 and the mouse switch 5000 / 5000 (live-queue/pad-aim-era.json v2, plan padera_harbour_bfbc1). Open: whether BFBC1's XM8 should point at defaulthaloaimer (the user's call)."
-source = "user rulings 2026-12-12; round PAD-AIM-ERA-2"
+scope = "Proof: MP_Harbour_Day1 reads patched 7, retail 0 and the mouse switch 5000 / 5000 (live-queue/pad-aim-era.json v3, plan padera_harbour_bfbc1); SP_01 Greenacres: patch-module-aimers reports the XM8 repointed and --check passes (plan padera_sp01_xm8). TRAIN8-PREP: BFBC1's XM8 now points at the shared defaulthaloaimer/467d18bb like the other BFBC1 rifles (inline 7050F30D left unused); the BFBC2 Xbox 360 input also reads a Games on Demand copy (SVOD: header + .data folder, or the folder) and an STFS package (xenolith's STFS and XDVDFS readers; proven on synthetic copies only)."
+source = "user rulings 2026-12-12; round PAD-AIM-ERA-2; TRAIN8-PREP"
+decisions = [
+    { date = "2026-12-12", by = "the coordinator (within the user's aim ruling)", source = "TRAIN8-PREP brief", choice = "BFBC1's XM8 uses the shared BFBC2 PC aimer like the other BFBC1 rifles; Setup's BFBC2 Xbox input also reads Games on Demand / STFS copies" },
+]
 
 [[task]]
 id = "repo-06"
