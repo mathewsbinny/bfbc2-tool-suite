@@ -100,7 +100,7 @@ const CATEGORY_KEYS: [&str; 3] = ["id", "name", "definition"];
 const PRIORITY_KEYS: [&str; 7] = ["rank", "title", "ruled", "by", "source", "tasks", "lanes"];
 /// The BENCHMARKS files whose `## <name>: ...` sections a task may name.
 pub const BENCHES: [&str; 2] = ["rust/BENCHMARKS.md", "rust/BENCHMARKS_ARCHIVE_1.md"];
-/// The roadmap's Done rows before 2026-11-28.
+/// The roadmap's Done rows before 2026-11-28: the file was deleted with `docs/archive/`; git history keeps it.
 pub const ARCHIVE: &str = "docs/archive/ROADMAP_DONE_2026-11-28.md";
 /// The generated part's markers in ROADMAP.md.
 pub const BEGIN: &str =

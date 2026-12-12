@@ -352,7 +352,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:44-56"
+     "ref": "docs/dev/reference/formats/console-convert.md:52-64"
     }
    ],
    "file": "spec/formats/havok.md",

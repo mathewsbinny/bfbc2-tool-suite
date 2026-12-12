@@ -1,3 +1,11 @@
+---
+title: Xbox 360 and PC resource formats
+type: reference
+audience: developer
+status: current
+owner: convert
+last-reviewed: 2026-12-12
+---
 # Xbox 360 and PC resource formats
 
 What the converter knows about Bad Company 2's resources on the two platforms, and how each conversion was checked

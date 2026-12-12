@@ -29,7 +29,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:58-73"
+     "ref": "docs/dev/reference/formats/console-convert.md:66-81"
     }
    ],
    "file": "spec/transforms/console.md",
@@ -62,7 +62,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:118-134"
+     "ref": "docs/dev/reference/formats/console-convert.md:126-142"
     }
    ],
    "file": "spec/transforms/console.md",

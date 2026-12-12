@@ -406,7 +406,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/placement/l1_distributions.md:42"
+     "ref": "docs/dev/reference/dice-gameplay-placement/distributions.md:42"
     }
    ],
    "file": "spec/transforms/terrain_gen.md",

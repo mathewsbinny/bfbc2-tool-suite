@@ -35,7 +35,7 @@ A level has at most two path-data files, `Output/win32/ai/levels/<level>/infantr
 navigation data is ground only. Both files have the same format (sections 2-4); they differ in their values (HPD-SET-1).
 
 [data: 35 files in the game copy, 18 under infantry folders and 17 under vehicle folders; every level with DICE data has a vehicle file except sp_009]
-[doc: docs/dev/reference/kynapse-navigation-data.md:17-23] [doc: docs/dev/reference/kynapse-navigation-data.md:34-44]
+[doc: docs/dev/reference/kynapse-navigation-data.md:25-31] [doc: docs/dev/reference/kynapse-navigation-data.md:42-52]
 
 ### HPD-USE-2: Sector offsets
 
@@ -50,7 +50,7 @@ ids: per sector `floor(centre / 100) - grid id`, the most common value (27 of 27
 
 [exe: probes at 0x00F20AD2, 0x00F20B48, 0x00F20BB0 read SectorOffsetX / SectorOffsetZ at level load]
 [data: 27 of 27 shipped SectorOffsets assets equal the per-file most common floor(centre / 100) - grid id; 7 of 13 shipped vehicle assets do not follow the "one below the extent" rule]
-[doc: docs/dev/reference/kynapse-navigation-data.md:383-394] [doc: docs/dev/reference/kynapse-navigation-data.md:846-852]
+[doc: docs/dev/reference/kynapse-navigation-data.md:391-402] [doc: docs/dev/reference/kynapse-navigation-data.md:854-860]
 
 ## 2. File layout
 
@@ -188,7 +188,7 @@ game on leaving the level (a pure virtual call while freeing a Kynapse container
 
 [test: retired: bfbc2-auto-navkit/tools/hpdcheck.py::check] [data: 3,120 of 3,120 sectors sorted, border nodes last]
 [exe: the go-to request's result-set binary search; the unload crash in a Kynapse container's destructor, 2026-10-20]
-[doc: docs/dev/reference/kynapse-navigation-data.md:559-565] [doc: docs/dev/reference/kynapse-navigation-data.md:587-590]
+[doc: docs/dev/reference/kynapse-navigation-data.md:567-573] [doc: docs/dev/reference/kynapse-navigation-data.md:595-598]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -202,7 +202,7 @@ runtime read another node's edges and crash.
 
 [data: the rule holds for every node of 3,120 of 3,120 sectors]
 [exe: crash in game with a non-zero a on an edgeless node, 2026-10-15]
-[doc: docs/dev/reference/kynapse-navigation-data.md:444]
+[doc: docs/dev/reference/kynapse-navigation-data.md:452]
 
 ### HPD-NODE-4: Border nodes
 
@@ -214,7 +214,7 @@ sectors). Border nodes lie in a band beside the 100 m grid line (DICE: median 2.
 a single row.
 
 [data: 84,688 of 84,688 high-bit node ids of the campaign files appear in a neighbouring sector at the same position; sp_004_b: 55 border ids in 3 sectors, 36 in 4]
-[doc: docs/dev/reference/kynapse-navigation-data.md:440] [doc: docs/dev/reference/kynapse-navigation-data.md:601-607]
+[doc: docs/dev/reference/kynapse-navigation-data.md:448] [doc: docs/dev/reference/kynapse-navigation-data.md:609-615]
 
 ### HPD-NODE-5: Border-node owner flag
 
@@ -228,7 +228,7 @@ reached"). DICE's files are not perfectly regular here: some border ids have no 
 
 [data: bit 16 set on 127,880 nodes of the 35 files, every one a border node; sp_004_b: 1,379 of 1,445 border ids owned by the sector whose square holds the node]
 [exe: read as the byte at node +0x22: edges into a node with no loaded owner copy dropped (0x0105C8C0), non-owner copies skipped by the node lookup (0x0105E786); KYRT-PATH-3]
-[doc: docs/dev/reference/kynapse-navigation-data.md:566-570] [doc: retired: bfbc2-auto-navkit/tools/hpdcheck.py:14-15]
+[doc: docs/dev/reference/kynapse-navigation-data.md:574-578] [doc: retired: bfbc2-auto-navkit/tools/hpdcheck.py:14-15]
 
 ### HPD-NODE-6: Spatial lookup lists
 
@@ -241,7 +241,7 @@ binary-searches the three lists and walks one of them in order (KYRT-NODE-2), so
 read.
 
 [data: 93 % / 98.7 % / 92.8 % of entries exact over the 2,776 campaign sectors measured, the rest ties]
-[doc: docs/dev/reference/kynapse-navigation-data.md:445-450]
+[doc: docs/dev/reference/kynapse-navigation-data.md:453-458]
 
 ### HPD-NODE-7: No lone nodes
 
@@ -250,7 +250,7 @@ Status: **observed**
 Every node has at least one edge, incoming or outgoing, somewhere in the file.
 
 [data: 0 nodes without an edge in the 3,120 sectors of the 35 files]
-[doc: docs/dev/reference/kynapse-navigation-data.md:367-368]
+[doc: docs/dev/reference/kynapse-navigation-data.md:375-376]
 
 ### HPD-EDGE-1: Edge record and order
 
@@ -272,7 +272,7 @@ DICE's files have no zero-cost edge and no edge between two different nodes at t
 
 [data: 1,694,058 of 1,694,066 edges exact, 8 differ by one unit (float rounding of the length)]
 [test: retired: bfbc2-auto-navkit/tools/hpdcheck.py::check]
-[doc: docs/dev/reference/kynapse-navigation-data.md:448]
+[doc: docs/dev/reference/kynapse-navigation-data.md:456]
 
 ### HPD-SET-1: Per-type values
 
@@ -293,7 +293,7 @@ A sector is detailed entirely or not at all: no detailed sector also holds pitch
 follows the blueprint flag `NeedsDetailedPathfinding` of objects placed in or near them (partly measured).
 
 [data: 3,120 sectors: (infantry, 0.025, 0.8, 3 x 3) 2,055, (infantry, 0.05, 0.2, 6 x 6) 571, (vehicle, 0.02, 1.0, 3 x 3) 494; radius 0.4 in all 2,626 infantry sectors, 2.5 in all 494 vehicle sectors]
-[doc: docs/dev/reference/kynapse-navigation-data.md:532-542]
+[doc: docs/dev/reference/kynapse-navigation-data.md:540-550]
 
 ## 4. The runtime mesh record
 
@@ -352,7 +352,7 @@ the origin of the tile grid: the runtime files an area under the tile it looks i
 misfiles a one-cell band along each tile line.
 
 [data: 3,725 normal-sector axes at -0.8 m, 1,028 detailed-sector axes at -0.2 m, 369 edge-sector axes at 0.0 over 17 levels; the edge-sector rule matches 3,798 of 3,798 axes]
-[doc: docs/dev/reference/kynapse-navigation-data.md:470] [doc: docs/dev/reference/kynapse-navigation-data.md:713-727]
+[doc: docs/dev/reference/kynapse-navigation-data.md:478] [doc: docs/dev/reference/kynapse-navigation-data.md:721-735]
 
 ### KYM-TILE-1: Tile table and tiles
 
@@ -369,7 +369,7 @@ one tile in DICE's files (the tile holding it); its item's heights equal the are
 [code: rust/bc2-formats/src/kymesh.rs:301-325] [code: rust/bc2-formats/src/kymesh.rs:586-620]
 [test: rust/bc2-formats/src/kymesh.rs::writes_what_it_reads] [test: retired: tests/test_e3o_native.py::quick_kymesh]
 [data: end slot zero in 442 of 3,120 sectors, other bytes in the rest]
-[doc: docs/dev/reference/kynapse-navigation-data.md:478-482]
+[doc: docs/dev/reference/kynapse-navigation-data.md:486-490]
 
 ### KYM-AREA-1: Area object
 
@@ -399,7 +399,7 @@ file holds there). The data follows the header in the order B, C, D, E, F.
 
 [code: rust/bc2-formats/src/kymesh.rs:202-230] [code: rust/bc2-formats/src/kymesh.rs:452-540]
 [test: rust/bc2-formats/src/kymesh.rs::reads_the_record] [test: retired: bfbc2-auto-navkit/tests/test_pathdata_native.py::main]
-[doc: docs/dev/reference/kynapse-navigation-data.md:484-495] [doc: docs/dev/reference/kynapse-navigation-data.md:1069-1084]
+[doc: docs/dev/reference/kynapse-navigation-data.md:492-503] [doc: docs/dev/reference/kynapse-navigation-data.md:1077-1092]
 
 ### KYM-AREA-2: A records are unused
 
@@ -420,7 +420,7 @@ m, vehicle +3.2 m). Its outline vertices lie at ground + EntityHeight / 2 (infan
 reaching too low lets a lower floor's area claim points of the floor above.
 
 [data: sp_004_b normal-pitch areas: median +0.000 / +1.520 against the outline heights minus 0.95; vehicle files: lowest ground .. highest + 3.2 m]
-[doc: docs/dev/reference/kynapse-navigation-data.md:686-692]
+[doc: docs/dev/reference/kynapse-navigation-data.md:694-700]
 
 ### KYM-AREA-4: Areas are single-layer and closed
 
@@ -432,7 +432,7 @@ every end point. Coincident segment pairs (cracks between two unlinked cells of 
 inside test.
 
 [test: retired: bfbc2-auto-navkit/tools/hpdcheck.py::check] [data: 0 open areas in DICE's 15 files checked by hpdcheck; 458 of 2,381 sp_004_b areas hold a repeated segment]
-[doc: docs/dev/reference/kynapse-navigation-data.md:296-342]
+[doc: docs/dev/reference/kynapse-navigation-data.md:304-350]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -458,7 +458,7 @@ diagonal). Some have direction "up" (0, 1, 0), where the outline meets the borde
 
 [code: rust/bc2-formats/src/kymesh.rs:250-259] [code: rust/bc2-formats/src/kymesh.rs:470-480]
 [test: rust/bc2-formats/src/kymesh.rs::reads_the_record]
-[doc: docs/dev/reference/kynapse-navigation-data.md:819-824]
+[doc: docs/dev/reference/kynapse-navigation-data.md:827-832]
 
 ### KYM-E-1: Outline (E) and step lines (D)
 
@@ -483,7 +483,7 @@ every file. Each polygon is closed (first point repeated) with a horizontal unit
 
 [code: rust/bc2-formats/src/kymesh.rs:274-294] [code: rust/bc2-formats/src/kymesh.rs:506-521]
 [test: retired: bfbc2-auto-navkit/tools/hpdcheck.py::check] [test: rust/bc2-formats/src/kymesh.rs::writes_what_it_reads]
-[doc: docs/dev/reference/kynapse-navigation-data.md:951-963]
+[doc: docs/dev/reference/kynapse-navigation-data.md:959-971]
 
 ### KYM-DF-1: What D and F record
 
@@ -504,7 +504,7 @@ search itself (areas, portals, route graph) does not need them, so a file with n
 
 [data: sp_004_b normal areas: 70 % of sides with D or F step 0.61 m or more; 14 of 199,324 sides without D or F do; F twins at the same place facing opposite ways in 926 of 934 ONS_MP_002 cells]
 [exe: 0x1072A60 walks D (+0x38 / +0x3C), E (+0x40 / +0x44) and F (+0x48) of an area in its segment test; flag bits 2 = D, 1 = E, 4 = F; reached from game AI code via 0x58EF90]
-[doc: docs/dev/reference/kynapse-navigation-data.md:917-1014]
+[doc: docs/dev/reference/kynapse-navigation-data.md:925-1022]
 
 ### KYM-DF-2: F polygons where DICE's data decides nothing (NavKit's generator)
 
@@ -545,7 +545,7 @@ u32 count *m*} and *m* u32 offsets of this sector's C records (inside its areas)
 
 [code: rust/bc2-formats/src/kymesh.rs:327-358] [code: rust/bc2-formats/src/kymesh.rs:635-663]
 [test: rust/bc2-formats/src/kymesh.rs::writes_what_it_reads]
-[doc: docs/dev/reference/kynapse-navigation-data.md:497-499] [doc: docs/dev/reference/kynapse-navigation-data.md:1083]
+[doc: docs/dev/reference/kynapse-navigation-data.md:505-507] [doc: docs/dev/reference/kynapse-navigation-data.md:1091]
 
 ### KYM-REC-2: Trailer
 
@@ -587,7 +587,7 @@ then still failed in the second search stage when that node was 3.6-6.3 m from t
 near each AI order position fixed it. So route nodes must lie near the points the AI is ordered to.
 
 [exe: 0x0105ED80 point -> route node; 0x010795E0 second search stage (code 2: no node reached); 0x0107F620 the go-to computation]
-[doc: docs/dev/reference/kynapse-navigation-data.md:582-595]
+[doc: docs/dev/reference/kynapse-navigation-data.md:590-603]
 
 ### HPD-RT-2: Path data describes the intact level
 
@@ -599,7 +599,7 @@ not in it: a destroyed part leaves the local-pathfinding layer's part set and th
 (KYRT-DYN-3). Nothing checks that a file matches its level (KYRT-LOAD-5).
 
 [inferred: DICE's files route through PdtWhenAlive doors (sp_009, sp_003_b) and have islands reached only by ladder; the level settings DestructibleLocalPathfindingParts / MaxLocalPathfindingObjects point to run-time handling]
-[doc: docs/dev/reference/kynapse-navigation-data.md:356-361]
+[doc: docs/dev/reference/kynapse-navigation-data.md:364-369]
 
 ## Open questions
 

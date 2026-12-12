@@ -1,4 +1,12 @@
-# Kynapse navigation data in Battlefield: Bad Company 2 – specification (work in progress)
+---
+title: Kynapse navigation data
+type: reference
+audience: developer
+status: current
+owner: nav
+last-reviewed: 2026-12-12
+---
+# Kynapse navigation data
 
 Interoperability specification written from reverse engineering (see `..\README.md` for the
 clean-room rules). Sources: the user's own game files (`Output\win32\ai\levels\<level>\{infantry,

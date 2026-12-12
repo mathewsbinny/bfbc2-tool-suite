@@ -1,4 +1,12 @@
-# L1: how DICE laid out gameplay on the stock multiplayer maps
+---
+title: How DICE laid out gameplay on the stock multiplayer maps
+type: reference
+audience: developer, modder
+status: current
+owner: editor
+last-reviewed: 2026-12-12
+---
+# How DICE laid out gameplay on the stock multiplayer maps
 
 > Origin: the suite's `bfbc2-map-editor/placement/L1_placement_report.md`, last changed in commit e873df14 (KB1s), taken from suite main f7d5afd6. Moved into the knowledge base in round KB2 (2026-11-28): the report is the round's narrative; its data, scripts and generated tables stay in `<suite>/bfbc2-map-editor/placement/` (the file names below are relative to that folder). The text is unchanged.
 

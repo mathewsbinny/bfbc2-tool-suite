@@ -28,7 +28,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 
 PC little-endian, Xbox 360 big-endian. Format, flags, size and mip count carry over unchanged from console to PC.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:43-45] [code: rust/bc2-convert/src/texture.rs:272-309] [code: xenolith:engines/frostbite/src/texcheck.rs:11-20] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages] [test: rust/bc2-render/src/material.rs::texture_header_checks] [data: 3,010 distinct PC ITexture entries of the game copy (2026-11-19): version 3 in all (the 1,184 wrapped ones read after TEX-WRAP-1); of the 1,826 unwrapped, type 0 x 1,808, 1 x 18, depth 0 in all] [doc: docs/dev/reference/formats/console-convert.md:77-81]
+Evidence: [code: rust/bc2-convert/src/texture.rs:43-45] [code: rust/bc2-convert/src/texture.rs:272-309] [code: xenolith:engines/frostbite/src/texcheck.rs:11-20] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages] [test: rust/bc2-render/src/material.rs::texture_header_checks] [data: 3,010 distinct PC ITexture entries of the game copy (2026-11-19): version 3 in all (the 1,184 wrapped ones read after TEX-WRAP-1); of the 1,826 unwrapped, type 0 x 1,808, 1 x 18, depth 0 in all] [doc: docs/dev/reference/formats/console-convert.md:85-89]
 
 ### TEX-HDR-2: PC level sizes and file length
 
@@ -84,7 +84,7 @@ Formats 19 and 20 were written here as BC5 / DXN until round AUD-FIX1 (2026-11-2
 Dx9 and BC3 on Dx10 / 11 (round RQ-DX9), and DICE's own normal maps under them are unit normals only when read so
 (RNDR-DX9-7). The block size (16 bytes) is the same either way, so TEX-FMT-2's sizes stand.
 
-Evidence: [exe: the Dx9 texture format map 0x9D6A30 (19, 20 -> DXT5); the Dx10 / 11 maps 0x9D7850 and 0x9D87F0 (2, 19, 20 -> BC3)] [data: round AUD-CV1 NRM-BC3, 2026-11-28: DICE's PC formats 19 / 20 sampled, median texels off the unit disk 0.005 % read as BC3, 3.4 % read as BC5; every installed BFBC1 / BF1943 / Onslaught normal map of these formats (80) BC3 data] [code: rust/bc2-convert/src/texture.rs:75-85] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [data: PC formats over 1,826 unwrapped textures (2026-11-19): 0 x 871, 2 x 288, 18 x 255, 10 x 226, 20 x 89, 9 x 48, 1 x 24, 19 x 24, 13 x 1; no 3 or 5] [doc: docs/dev/reference/formats/console-convert.md:93-100]
+Evidence: [exe: the Dx9 texture format map 0x9D6A30 (19, 20 -> DXT5); the Dx10 / 11 maps 0x9D7850 and 0x9D87F0 (2, 19, 20 -> BC3)] [data: round AUD-CV1 NRM-BC3, 2026-11-28: DICE's PC formats 19 / 20 sampled, median texels off the unit disk 0.005 % read as BC3, 3.4 % read as BC5; every installed BFBC1 / BF1943 / Onslaught normal map of these formats (80) BC3 data] [code: rust/bc2-convert/src/texture.rs:75-85] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [data: PC formats over 1,826 unwrapped textures (2026-11-19): 0 x 871, 2 x 288, 18 x 255, 10 x 226, 20 x 89, 9 x 48, 1 x 24, 19 x 24, 13 x 1; no 3 or 5] [doc: docs/dev/reference/formats/console-convert.md:101-108]
 
 ### TEX-FMT-2: PC level size by format
 
@@ -94,7 +94,7 @@ A PC level of `lw x lh` texels takes `ceil(lw / e) x ceil(lh / e) x bytes per un
 edge), except L8 (10), whose rows are padded with zeros to a multiple of 4 bytes: `ceil(lw / 4) x 4 x lh` (a 2 x 2
 level is 8 bytes, a 1 x 1 level 4).
 
-Evidence: [data: every level of 1,826 unwrapped PC textures matches, per format: 0 x 871, 2 x 288, 18 x 255, 10 x 226, 20 x 89, 9 x 48, 1 x 24, 19 x 24, 13 x 1 (2026-11-19)] [code: rust/bc2-convert/src/texture.rs:243-255] [doc: docs/dev/reference/formats/console-convert.md:147-149] [test: rust/bc2-formats/tests/spec_corpus.rs::textures] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: every level of 3,826 distinct PC textures matches; unwrapped formats 0 x 1,537, 2 x 486, 18 x 375, 10 x 289, 20 x 86, 19 x 74, 9 x 59, 1 x 30, 13 x 1]
+Evidence: [data: every level of 1,826 unwrapped PC textures matches, per format: 0 x 871, 2 x 288, 18 x 255, 10 x 226, 20 x 89, 9 x 48, 1 x 24, 19 x 24, 13 x 1 (2026-11-19)] [code: rust/bc2-convert/src/texture.rs:243-255] [doc: docs/dev/reference/formats/console-convert.md:155-157] [test: rust/bc2-formats/tests/spec_corpus.rs::textures] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: every level of 3,826 distinct PC textures matches; unwrapped formats 0 x 1,537, 2 x 486, 18 x 375, 10 x 289, 20 x 86, 19 x 74, 9 x 59, 1 x 30, 13 x 1]
 
 ### TEX-FLAG-1: Header flags
 
@@ -105,7 +105,7 @@ for the console; set only on PC copies (the console build halves and clears it).
 360 and a PC copy, all 539 whose console copy is smaller have it on the PC, and 11 of the other 929. A converted
 console texture is at the console's size, so it keeps the console's flags with bit 1 clear.
 
-Evidence: [data: flags over 1,826 unwrapped PC textures of the game copy (2026-11-19): 0 x 620, 1 x 665, 3 x 335, 2 x 206; no other bit set] [code: rust/bc2-convert/src/texture.rs:52-53] [code: rust/bc2-convert/src/texture.rs:388-397] [doc: docs/dev/reference/formats/console-convert.md:83-91] [test: rust/bc2-formats/tests/spec_corpus.rs::textures] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: flags over 2,937 distinct unwrapped PC textures: 0 x 890, 1 x 1,110, 3 x 563, 2 x 374; no other bit]
+Evidence: [data: flags over 1,826 unwrapped PC textures of the game copy (2026-11-19): 0 x 620, 1 x 665, 3 x 335, 2 x 206; no other bit set] [code: rust/bc2-convert/src/texture.rs:52-53] [code: rust/bc2-convert/src/texture.rs:388-397] [doc: docs/dev/reference/formats/console-convert.md:91-99] [test: rust/bc2-formats/tests/spec_corpus.rs::textures] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: flags over 2,937 distinct unwrapped PC textures: 0 x 890, 1 x 1,110, 3 x 563, 2 x 374; no other bit]
 
 ## PC data
 
@@ -116,7 +116,7 @@ Status: **verified** · Variants: PC
 After the header: each level's units (blocks or texels) in rows, top to bottom, level 0 first. A cube map is face
 after face (+X first, in the file's face order), each face with all its levels.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:487-538] [code: xenolith:engines/frostbite/src/texcheck.rs:20] [test: xenolith:engines/frostbite/src/texcheck.rs::levels_of_a_header] [test: retired: bfbc2-console-convert/tests/test_texture_helpers_native.py::main] [doc: docs/dev/reference/formats/console-convert.md:104-105]
+Evidence: [code: rust/bc2-convert/src/texture.rs:487-538] [code: xenolith:engines/frostbite/src/texcheck.rs:20] [test: xenolith:engines/frostbite/src/texcheck.rs::levels_of_a_header] [test: retired: bfbc2-console-convert/tests/test_texture_helpers_native.py::main] [doc: docs/dev/reference/formats/console-convert.md:112-113]
 
 ### TEX-PC-2: Block encodings the suite decodes
 
@@ -148,7 +148,7 @@ Status: **implemented** · Variants: Xbox 360, BF1943
 The console header's size list holds one size, that of the whole tiled layout (TEX-X-3), not one per level. The data
 must be at least that long.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:329-338] [doc: docs/dev/reference/formats/console-convert.md:79-81]
+Evidence: [code: rust/bc2-convert/src/texture.rs:329-338] [doc: docs/dev/reference/formats/console-convert.md:87-89]
 
 ### TEX-X-2: Byte order of console data
 
@@ -157,7 +157,7 @@ Status: **verified** · Variants: Xbox 360, BF1943
 Console block data (formats with 2- to 16-byte units, and RGB565) is stored with every 16-bit word byte-swapped; L8
 is **not** swapped; format 9 is big-endian A8R8G8B8 words, not swapped by 16 bits.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:236-241] [code: rust/bc2-convert/src/texture.rs:487-512] [code: rust/bc2-convert/src/texture.rs:447-485] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [doc: docs/dev/reference/formats/console-convert.md:105-106]
+Evidence: [code: rust/bc2-convert/src/texture.rs:236-241] [code: rust/bc2-convert/src/texture.rs:487-512] [code: rust/bc2-convert/src/texture.rs:447-485] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [doc: docs/dev/reference/formats/console-convert.md:113-114]
 
 ### TEX-X-3: Storage per level
 
@@ -168,7 +168,7 @@ Each level has a storage of `pitch x align(blocks high, 32) x bytes per unit`, r
 power-of-two size `(2^ceil(log2 w)) >> i` (and the same for h), at least one unit. The storages follow each other:
 level 0 of every slice (face), then level 1 of every slice, and so on.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:153-213] [test: rust/bc2-convert/src/texture_tests.rs::layouts_as_the_reference] [doc: docs/dev/reference/formats/console-convert.md:107-115]
+Evidence: [code: rust/bc2-convert/src/texture.rs:153-213] [test: rust/bc2-convert/src/texture_tests.rs::layouts_as_the_reference] [doc: docs/dev/reference/formats/console-convert.md:115-123]
 
 ### TEX-X-4: Xenos 2D tiling
 
@@ -190,7 +190,7 @@ each at a unit offset in it: for the tail's levels 0 - 2 at (0, 16 >> k) when th
 2))` (texels, divided by the unit edge). When the texture's shorter side is 16 texels or less, level 0 is in the tail
 too. A cube map stores the tail six times.
 
-Evidence: [code: rust/bc2-convert/src/texture.rs:117-136] [code: rust/bc2-convert/src/texture.rs:186-206] [test: rust/bc2-convert/src/texture_tests.rs::tiling_as_the_reference] [test: rust/bc2-convert/src/texture_tests.rs::layouts_as_the_reference] [doc: docs/dev/reference/formats/console-convert.md:110-114]
+Evidence: [code: rust/bc2-convert/src/texture.rs:117-136] [code: rust/bc2-convert/src/texture.rs:186-206] [test: rust/bc2-convert/src/texture_tests.rs::tiling_as_the_reference] [test: rust/bc2-convert/src/texture_tests.rs::layouts_as_the_reference] [doc: docs/dev/reference/formats/console-convert.md:118-122]
 
 ### TEX-X-6: Conversion moves blocks
 
@@ -222,7 +222,7 @@ and format, 4 are byte-identical and 188 the same picture re-encoded (level-0 co
 console copy is half the PC's size, each console level matches the PC's next smaller one. Equality with the PC file
 is therefore not a conversion test; the picture is.
 
-Evidence: [data: 420 console textures of the four Onslaught builds against stock PC bundles (2026-10-30, doc)] [doc: docs/dev/reference/formats/console-convert.md:120-133]
+Evidence: [data: 420 console textures of the four Onslaught builds against stock PC bundles (2026-10-30, doc)] [doc: docs/dev/reference/formats/console-convert.md:128-141]
 
 ## Open questions
 

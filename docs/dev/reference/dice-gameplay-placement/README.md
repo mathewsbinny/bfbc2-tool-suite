@@ -1,4 +1,12 @@
-# DICE's gameplay placement (round L1, 2026-11-20)
+---
+title: DICE's gameplay placement
+type: readme
+audience: developer, modder
+status: current
+owner: editor
+last-reviewed: 2026-12-12
+---
+# DICE's gameplay placement
 
 How DICE laid out gameplay on the stock multiplayer levels, measured so the map editor can warn about unusual
 layouts (round V1) and propose a mode's layout (round A1). Read-only research: nothing here changes the game or a

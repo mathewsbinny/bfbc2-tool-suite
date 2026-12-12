@@ -1,4 +1,12 @@
-# Xenos shader container + microcode, as implemented in `xenos.py` and `rust/bc2-shader` (`bc2_shader::xenos`)
+---
+title: Xenos shader container and microcode
+type: reference
+audience: developer
+status: current
+owner: shaders
+last-reviewed: 2026-12-12
+---
+# Xenos shader container and microcode
 
 Sources: Xenia `src/xenia/gpu/ucode.h`, `ucode.cc`, `shader_translator.cc`, `shader_translator_disasm.cc`
 (BSD-3; the reference copies were the porting session's, not kept in the repository), hedge-dev XenosRecomp `shader.h`

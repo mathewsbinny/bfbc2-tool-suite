@@ -300,7 +300,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:141"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:149"
     }
    ],
    "file": "spec/engine/vehicles.md",

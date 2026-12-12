@@ -91,7 +91,7 @@ samples per level only with this split.
 
 [code: rust/bc2-formats/src/terrain.rs:257-278]
 [test: retired: core/tests/test_terrain.py::check]
-[doc: docs/dev/explanation/architecture.md:511]
+[doc: retired: DESIGN.md:511]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

@@ -1,4 +1,12 @@
-# Map Editor: architecture and design record (from the plan of 2026-11-16)
+---
+title: Map editor architecture
+type: explanation
+audience: developer
+status: current
+owner: editor
+last-reviewed: 2026-12-12
+---
+# Map editor architecture
 
 This began as the plan (2026-11-16) to grow the Map Inspector into a map editor for BFBC2, Vietnam and Pacific War
 (WW2) maps. The editor is built (`rust/bc2-editor`, `bfbc2-editor.exe`; how to use it: [README.md](README.md)), and

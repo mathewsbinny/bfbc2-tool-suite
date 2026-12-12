@@ -50,15 +50,15 @@
    "evidence": [
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:14"
+     "ref": "docs/dev/reference/formats/console-convert.md:22"
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:79"
+     "ref": "docs/dev/reference/formats/console-convert.md:87"
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:162"
+     "ref": "docs/dev/reference/formats/console-convert.md:170"
     },
     {
      "kind": "data",
@@ -79,7 +79,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:162"
+     "ref": "docs/dev/reference/formats/console-convert.md:170"
     }
    ],
    "file": "spec/formats/res.md",

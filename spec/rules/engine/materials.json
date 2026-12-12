@@ -402,7 +402,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:779-782"
+     "ref": "docs/dev/explanation/editor-architecture.md:787-790"
     }
    ],
    "file": "spec/engine/materials.md",

@@ -1,4 +1,12 @@
-# BC2 shader databases (Dx9_Single.res, Dx10_Single.res, Dx11_Single.res)
+---
+title: Shader databases
+type: reference
+audience: developer
+status: current
+owner: shaders
+last-reviewed: 2026-12-12
+---
+# Shader databases
 
 The format of Battlefield: Bad Company 2's per-level compiled shader databases (PC build 795745), as the shader tools
 read and write it (normative rules: `spec/formats/shaderdb.md`; this file is their evidence record, cited by line:

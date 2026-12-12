@@ -287,7 +287,7 @@ A class's members follow its parent's. 289 classes are read (285 `hk*` and DICE'
 [code: xenolith:engines/frostbite/src/hkclasses.rs:120-190]
 [test: retired: bfbc2-console-convert/tests/test_havok_classes_native.py::build_pe]
 [test: retired: bfbc2-console-convert/tests/test_havok.py::main]
-[doc: docs/dev/reference/formats/console-convert.md:44-56]
+[doc: docs/dev/reference/formats/console-convert.md:52-64]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

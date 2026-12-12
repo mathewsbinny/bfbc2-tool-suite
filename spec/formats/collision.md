@@ -90,7 +90,7 @@ A model group, model-group member, forest or tree member whose `PhysicsData` or 
 height field.
 
 [exe: model-group set-up dereferences the reference, crash at 0x00AF7144]
-[doc: docs/dev/reference/formats/dbx.md:166-169]
+[doc: docs/dev/reference/formats/dbx.md:174-177]
 
 ### COLL-MG-3: Model groups must be in the level's Objects
 
@@ -99,7 +99,7 @@ Status: **inferred**
 Terrain, model groups, forests and the static environment map are loaded only when listed in the level's
 `LevelData.Objects`; one left out is silently not loaded (its collision with it).
 
-[doc: docs/dev/reference/formats/dbx.md:171-172]
+[doc: docs/dev/reference/formats/dbx.md:179-180]
 [inferred: the level loader walks the Objects list (0x006EFBC0) and loads nothing it does not list]
 
 ## 3. Terrain and water

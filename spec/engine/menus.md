@@ -23,7 +23,7 @@ mode key. The menus' level lists, the server browser's rows (NET-SB-1) and the m
 is in no `LevelListQuery` item is in no menu (LEVEL-DESC-1).
 
 [exe: BFBC2Game.exe catalogue builder 0x951480 into UiManager+0xC3F34; mode keys CONQUEST, RUSH, SQRUSH, SQDM]
-[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:131-133] [doc: docs/dev/explanation/editor-architecture.md:1038-1040]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:131-133] [doc: docs/dev/explanation/editor-architecture.md:1046-1048]
 
 ### MENU-EVT-1: The engine talks to the movies by events and extern getters
 

@@ -41,7 +41,7 @@ Vehicle ground lies on infantry ground (98.8-99.7 % of its cells on the three le
 second build of the same level, not a layer of the infantry file. There is no air or water type (HPD-USE-1).
 
 [data: DICE's 35 files: 18 infantry (2,626 sectors: 2,055 at pitch 0.8, 571 at 0.2), 17 vehicle (494 sectors, all at pitch 1.0); radius 0.4 / 2.5 and DistEdgeMax 15 / 50 on every sector of its type]
-[doc: docs/dev/reference/kynapse-navigation-data.md:76-98]
+[doc: docs/dev/reference/kynapse-navigation-data.md:84-106]
 
 ## 2. The file and its sectors
 

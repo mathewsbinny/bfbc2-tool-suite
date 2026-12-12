@@ -283,7 +283,7 @@ air 101, sea 27.
 
 [test: retired: core/tests/test_spec_probes.py::spg_vehicles]
 [data: spec/probes/vehicles.py on the game copy, 2026-11-22: mp spawner field ranges as listed in the spawners section]
-[doc: docs/dev/reference/dice-gameplay-placement/report.md:141]
+[doc: docs/dev/reference/dice-gameplay-placement/report.md:149]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

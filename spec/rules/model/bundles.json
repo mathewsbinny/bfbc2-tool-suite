@@ -57,7 +57,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1030-1034"
+     "ref": "docs/dev/explanation/editor-architecture.md:1038-1042"
     }
    ],
    "file": "spec/model/bundles.md",
@@ -149,7 +149,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1044-1045"
+     "ref": "docs/dev/explanation/editor-architecture.md:1052-1053"
     }
    ],
    "file": "spec/model/bundles.md",
@@ -237,7 +237,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1062-1063"
+     "ref": "docs/dev/explanation/editor-architecture.md:1070-1071"
     },
     {
      "kind": "retired-test",

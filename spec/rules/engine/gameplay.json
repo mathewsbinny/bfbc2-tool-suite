@@ -33,7 +33,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1337-1350"
+     "ref": "docs/dev/explanation/editor-architecture.md:1345-1358"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -149,7 +149,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1347-1350"
+     "ref": "docs/dev/explanation/editor-architecture.md:1355-1358"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -201,7 +201,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1367-1375"
+     "ref": "docs/dev/explanation/editor-architecture.md:1375-1383"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -217,7 +217,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1007-1018"
+     "ref": "docs/dev/explanation/editor-architecture.md:1015-1026"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -277,7 +277,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:134-146"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:142-154"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -293,7 +293,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:48-50"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:56-58"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -309,11 +309,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:213-236"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:221-244"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:333-343"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:341-351"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -329,11 +329,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:54-55"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:62-63"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:268-272"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:276-280"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -349,11 +349,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:238-247"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:246-255"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:179-187"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:187-195"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -369,7 +369,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:57-58"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:65-66"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -385,11 +385,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:59-61"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:67-69"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:228-231"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:236-239"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -425,7 +425,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:81-85"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:89-93"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -510,7 +510,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:62-63"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:70-71"
     },
     {
      "kind": "retired-doc",
@@ -622,7 +622,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1377-1379"
+     "ref": "docs/dev/explanation/editor-architecture.md:1385-1387"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -638,7 +638,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:148-161"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:156-169"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -654,7 +654,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:24-31"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:32-39"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -670,7 +670,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:274-295"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:282-303"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -686,7 +686,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:32-39"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:40-47"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -702,7 +702,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:40-43"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:48-51"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -718,11 +718,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:44-46"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:52-54"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:297-300"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:305-308"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -738,11 +738,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:294"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:302"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:474"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:482"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -770,7 +770,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:148-165"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:156-173"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -894,11 +894,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:72-76"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:80-84"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:305-318"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:313-326"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -914,11 +914,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:76"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:84"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:191-196"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:199-204"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -934,7 +934,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:191-196"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:199-204"
     },
     {
      "kind": "retired-doc",
@@ -954,11 +954,11 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:80"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:88"
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:204-207"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:212-215"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -1022,7 +1022,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:145"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:153"
     },
     {
      "kind": "retired-doc",
@@ -1042,7 +1042,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:64-68"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:72-76"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -1058,7 +1058,7 @@
     },
     {
      "kind": "doc",
-     "ref": "bfo:docs/research/suite/L1_placement_report.md:204-207"
+     "ref": "docs/dev/reference/dice-gameplay-placement/report.md:212-215"
     }
    ],
    "file": "spec/engine/gameplay.md",

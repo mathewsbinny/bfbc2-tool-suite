@@ -1,4 +1,12 @@
-# Binary DBX format and DbxEdit's behaviour
+---
+title: Binary DBX format
+type: reference
+audience: developer
+status: current
+owner: formats
+last-reviewed: 2026-12-12
+---
+# Binary DBX format
 
 The description DbxEdit was written from; the normative rules are now `spec/formats/dbx.md` and `spec/transforms/dbx.md`
 (this file is their evidence record, cited by line: edit it line-neutrally). Format knowledge: the BC2 modding

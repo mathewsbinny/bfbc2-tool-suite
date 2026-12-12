@@ -121,7 +121,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:166-169"
+     "ref": "docs/dev/reference/formats/dbx.md:174-177"
     }
    ],
    "file": "spec/formats/collision.md",
@@ -133,7 +133,7 @@
    "evidence": [
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:171-172"
+     "ref": "docs/dev/reference/formats/dbx.md:179-180"
     },
     {
      "kind": "inferred",

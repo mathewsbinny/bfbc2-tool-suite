@@ -141,7 +141,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1176"
+     "ref": "docs/dev/explanation/editor-architecture.md:1184"
     }
    ],
    "file": "spec/transforms/culltree.md",
