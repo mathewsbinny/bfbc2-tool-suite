@@ -338,23 +338,6 @@ scope = "Find why BF1943's scoreboard movie does not open on ConceptScoreboard (
 source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
-id = "bf43-fix-17"
-code = "BF43-FIX-17"
-title = "BF1943 on Dx9: the game crashes at 0x009AFB8D about 30 s into a level (FX-PROC-4 emitter processor setup, 0x9AF940)"
-lane = "next"
-repos = ["xenolith", "bfo"]
-category = "pacific"
-tags = ["bf1943", "dx9", "crash", "live"]
-raised = "2026-12-07"
-depends = ["shd-01"]
-score = { d = 3, t = 3, h = 6.0 }
-needs_slot = true
-est_h = 6.0
-body = "Live train 3 (VIS-BF43 V2 / V4, 2026-12-07, _rounds/live-queue/done/VIS-BF43.json): BF1943 Dx9 on Wake and Guadalcanal crashes at eip 0x009AFB8D, 31-33 s after ingame, in 0x9AF940 (emitter processor setup), return 0x009B60E1 in 0x9B5FB0. Isolation: it also crashes with the pre-VIS-BF43 level bundle (x3), the fix-small-only exe (x4) and the main install's exe (x5), so it is pre-existing on the Dx9 path, not caused by VIS-BF43. Round DX9-EMIT is running (compares the Dx9 emitter data of the warm ww2_common). GFX-01 defaults ported eras to Dx11 / 10, so players are not on Dx9 by default; GFX-02 is the faithful Dx9 goal."
-scope = "Find the faulting read in 0x9AF940 (the Dx9 emitter data the converter or the donor leaves), fix in the converter / translator, never by a host guard; live: Wake and Guadalcanal on Dx9 play 180 s without a crash. Est 6 h (round DX9-EMIT)."
-source = "round VIS-BF43 train 3 (2026-12-07)"
-
-[[task]]
 id = "bf43-host-02"
 code = "BF43-HOST-02"
 title = "BF1943 horn and landing gear: hard-coded H / G keys read even when the game is not focused, no pad binding, not rebindable"
@@ -1077,24 +1060,6 @@ body = "Live train 4 (2026-12-07, live-queue/done/BOT-MODES-T4.json; round BOT-M
 source = "live train 4 (2026-12-07); _rounds/HANDOFF_2026-12-07.md step 5"
 
 [[task]]
-id = "bot-proto-04"
-code = "BOT-PROTO-04"
-title = "Bot protocol 0.4: ActionFlags FIRE_COUNTERMEASURE (16), GEAR_UP (17) and MELEE (18) in nemesis-proto; causeway and bfo pins moved"
-lane = "next"
-repos = ["nemesis", "causeway", "bfo"]
-category = "navai"
-tags = ["bots"]
-raised = "2026-12-11"
-started = "2026-12-11"
-depends = ["live-train-5"]
-links = ["BOT-CONTRACT1", "BOT-15", "BOT-44", "SUITE-CW-PIN"]
-body = "Round BOT-PROTO-04 (2026-12-11, _rounds/bot-proto-04/results.json), branch bot-proto-04 in each repo, push order nemesis, causeway, bfo. nemesis a6ae413 (protocol.rs: the three flags with the bot branches' exact lines, CURRENT_PROTOCOL_VERSION 0.4, wire_contract pins 0.4 and bits 16-18; a CHANGELOG with the protocol history 0.1-0.4) and causeway d12d001 (pins that nemesis) are pushed with the user's OK. bfo 0c3d187 moves opfor-bots to nemesis a6ae413 and causeway d12d001 (one nemesis in the lock), contract_tests PROTOCOL 0.4; it rides LIVE-TRAIN-5 (live-queue/bot-proto-04.md). When it merges, the suite's causeway pin moves to d12d001 too. Merge notes: bot-15's protocol.rs conflicts (take bot-proto-04's side); the other bot branches auto-merge; their pin lines take the newer nemesis holding both. Found: nemesis-ffi refuses any ABI but its exact version (stricter than the minor rule; bfo uses the Rust crates)."
-source = "the user's ruling, 2026-12-11; _rounds/bot-proto-04/results.json"
-decisions = [
-    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)", choice = "yes: the three new action flags make bot protocol 0.4" },
-]
-
-[[task]]
 id = "clippy-host1"
 code = "CLIPPY-HOST1"
 title = "bfo lint cleanup: workspace lints, opfor-host's 139 clippy errors and opfor-bots' i686 lints fixed, about 159 i686 warnings, then the clippy step gating"
@@ -1222,28 +1187,6 @@ est_h = 4.0
 body = "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate. Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; unmerged): root cause: no step kept a module bundle from carrying a partition BFBC2 PC's mp_common owns, so the ported ww2_common carried the 5000 / 5000 DefaultHaloAimer (partition 1F8A5AB4, 7 instances) under DICE's GUIDs. Fix: xenolith bundle_port PC_OWNED_PARTITIONS / is_pc_owned_partition (port_archive leaves them out); bfo console_aimer::drop_pc_owned_partitions; the ww2_common recipe stays the byte-identity record. Offline proof on copies of the installed ww2_common (306 MB) and ons_mp_002 level-00. Decision for the user: Vietnam's own levels keep DICE's 5000 copy (stock nam_common, untouched). Live proof by the train."
 scope = "Remove the partition from the ported bundles (BFBC2 PC's mp_common copy then serves) or replace it with the console values per scheme; fix the porter so it never emits it. Proof: live mouse and pad turn rate in Wake and one Onslaught level match BFBC2. Est 3-5 h."
 source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
-
-[[task]]
-id = "gfx-01"
-code = "GFX-01"
-title = "Ported eras start on Dx11 by default: DxVersion stays auto (Dx11 preferred, then Dx10, then Dx9), and a player who forces Dx9 in BFBC1, BF1943 or Onslaught gets a notice"
-lane = "next"
-repos = ["bfo"]
-category = "eras"
-tags = ["render-audit", "baseline"]
-raised = "2026-12-04"
-depends = ["live-train-5"]
-spec = ["SET-PARSE-1", "SET-INI-2"]
-links = ["HOST-03", "GFX-02", "BF43-FIX-17"]
-score = { d = 1, t = 2, h = 2.0 }
-est_h = 2.0
-body = "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know. User ruling 2026-12-07: 'Auto with DX11 preferred', and GFX-01 is split from HOST-03 and merged on its own. The renderer's start-up (0x5EF3B0) tries Dx11, then Dx10, then Dx9 when DxVersion is auto; an unknown DxVersion behaves like auto (spec SET-PARSE-1 / SET-INI-2, corrected 2026-12-11, suite f29af0ac). So the default is to keep auto, never to write an explicit 11 or 10. History: round HOST03-GFX01 (2026-12-07, bfo b123e88, superseded) wrote an explicit 11 / 10. Round GFX-01b (2026-12-11, bfo branch gfx-01: 21386ce, the GFX-01 part of b123e88 without HOST-03, plus 76ee719): when an era folder is prepared, gfx_api::apply leaves DxVersion auto as it is; a missing or invalid value, or a Dx9 copied in on the era's first use, becomes auto; a player's later 9 / 10 / 11 is kept. The host logs 'gfx: <mode> DxVersion <setting>' with the expected renderer, plus a NOTICE line on a Dx9 run of a ported era; the launcher shows the Dx9 notice. BFBC2 and Vietnam are unchanged. Live package live-queue/gfx-01.json rides LIVE-TRAIN-5; done when the train passes it and it is merged. BF1943 on Dx9 crashes at 0x9AFB8D (BF43-FIX-17)."
-scope = "Ported eras (BFBC1, BF1943, Onslaught): keep DxVersion auto (Dx11 preferred; the game falls back to Dx10, then Dx9), set auto on an era's first use when the value is missing, invalid or a copied Dx9, and keep a player's own later choice; if the player forces Dx9, show a one-line notice that Dx9 is not faithful for that era yet. BFBC2 and Vietnam unchanged (DICE's own Dx9 path). Proof: unit tests on the era / API choice; live: the train's gfx01b plans (fresh era kept auto, renderer Dx11; forced Dx9 notice). Est 2 h."
-source = "user ruling 2026-12-04 (coordinator session): Dx9 to medium term"
-decisions = [
-    { date = "2026-12-04", by = "the user", source = "coordinator session, 2026-12-04", choice = "faithful shaders scoped to Dx10 / Dx11 for bfo's completion; Dx9 parity for the ported games is medium term (GFX-02)" },
-    { date = "2026-12-07", by = "the user", source = "coordinator session, 2026-12-07 (_rounds/HANDOFF_2026-12-07.md)", choice = "Auto with DX11 preferred: DxVersion stays auto, never an explicit 11 / 10", note = "split from HOST-03 and merged on its own; an unknown DxVersion behaves like auto (Dx11, then Dx10, then Dx9)" },
-]
 
 [[task]]
 id = "gfx-04"
@@ -1794,26 +1737,6 @@ decisions = [
 ]
 
 [[task]]
-id = "repo-05"
-code = "REPO-05"
-title = "Stop the suite reading OPFOR's working folder: spec citations from a clone of the archived bundle, then repoint or remove the about 55 OPFOR fallbacks and the retired data-registry entries"
-lane = "next"
-repos = ["suite"]
-category = "repos"
-tags = ["baseline", "retired"]
-raised = "2026-12-04"
-score = { d = 2, t = 3, h = 6.0 }
-needs_slot = true
-est_h = 6.0
-body = "OPFOR-EXIT0 item B4. The spec pins 390 citations to opfor@5d0feba and reads them with git cat-file from OPFOR's checkout; about 55 suite code paths still fall back to OPFOR's folder. Also retired since 2026-12-04: OPFOR's game copy (deleted; data_registry.json's opfor-game set, legacy {projects}/project-opfor-bfbc2/game), its work junction (removed), operation-rising-sun (junction and folder gone: data_registry.json's legacy {projects}/operation-rising-sun/work/extracted, the scope entry in registry.rs / data_registry.json:13, spec/formats/bf1943.md:29)."
-scope = "Widened by OPFOR-RETIRE0 (2026-12-11). 1) spec.rs reads the opfor@5d0feba citations from the bare mirror OPFOR-RETIRE1 made (<data>/archive/projects/opfor-legacy/mirror.git; BFBC2_OPFOR_MIRROR overrides), accepts a bare repository, and says in a warn line (a GitHub Actions warning in CI) how many it did not check when the mirror is absent; spec --check passes with and without it. 2) The code fallbacks to OPFOR's folder and OPFOR_ROOT (crash, exedb, nav convert, 7 bc2-formats and 2 kynapse examples, testrun, causeway, bc2-gamefs OPFOR_ENV / OPFOR_DIR) removed or pointed at bfo / the retail install / the data root; the error and help texts. 3) The data registry: opfor-game and opfor-work dropped, the OPFOR and ORS legacy paths and the stale scope entries removed, the machine overlay's ww2 set moved in as bf1943-python-reference. 4) The suite docs that call OPFOR's checkout live (small edits; DOCS-STD2 rewrites them later). Out of scope: xenolith-ledger's migrate.py hint (stages.rs:74, ledger.rs:1373)."
-source = "OPFOR-EXIT0 (2026-12-04), item B4"
-decisions = [
-    { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) answering OPFOR-EXIT0's leftover questions", choice = "approved: clone the bundle, repoint the spec, then a round for the about 55 fallbacks" },
-    { date = "2026-12-11", by = "the user", source = "the user's rulings on OPFOR-RETIRE0 (2026-12-11), D5", choice = "remove OPFOR_ROOT from the suite; no legacy override" },
-]
-
-[[task]]
 id = "repo-06"
 code = "REPO-06"
 title = "battlefield-opfor runs and installs without the editor suite: no bc2tools.exe / bfbc2.exe at install or run time"
@@ -2145,20 +2068,6 @@ body = "The CI test audit's TEST-DATA1 item with the user's ruling of 2026-12-11
 source = "_rounds/ci-test-audit/results.json; _rounds/ci-32bit1/results.json follow_up"
 
 [[task]]
-id = "test-gaps1"
-code = "TEST-GAPS1"
-title = "Fill the test gaps the CI test audit found: a synthetic Setup end-to-end, one shared launch.ini type, the network-guard coverage table, pad patch sites, the bot contract checks"
-lane = "next"
-repos = ["bfo", "nemesis", "suite"]
-category = "tooling"
-raised = "2026-12-11"
-started = "2026-12-11"
-depends = ["live-train-5"]
-links = ["CI-TEST-AUDIT", "NET-02", "UNINSTALL-RESTORE", "BOT-CONTRACT1"]
-body = "Round TEST-GAPS1 (2026-12-11, _rounds/test-gaps1/results.json). nemesis merged (f6cff0c); suite 7adf4b0c merged (the vw2 weather correlation checks gated as blocked: ONS-PORT-01). bfo branch test-gaps1 (9c4f029, unmerged): opfor-cli install e2e on a synthetic BFBC2 tree (preflight, stage-engine, manifests, cache, hub, sync; repair and uninstall) plus a game-tier run on the stock game; opfor_vfs::LaunchIni shared by the launcher and the host with a round-trip test; net_guard_coverage.rs listing every network function; pad.rs patch sites; the build-hub cache fix. It changes how the launcher and host read launch.ini, so it rides LIVE-TRAIN-5 (a small launch + install plan); NET-02 and UNINSTALL-RESTORE are based on it and merge after it. Found: 26 network functions the guard did not hook (NET-02), uninstall leaving 1116 files on the real game (UNINSTALL-RESTORE). Left: the install_detour trampoline relative-branch check; causeway's committed conformance test (done by BOT-CONTRACT1)."
-source = "_rounds/ci-test-audit/results.json; _rounds/test-gaps1/results.json (round TEST-GAPS1, 2026-12-11)"
-
-[[task]]
 id = "tool-11"
 code = "TOOL-11"
 title = "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does"
@@ -2203,25 +2112,6 @@ est_h = 1.5
 body = "TOOL-12's test run: vw2 failed twice with no editor code change since bfo-data7, where it passed. It renders mp_002sr from bfo's live install, which other rounds were changing at the time."
 scope = "Rerun when no round is changing bfo's install; if it still fails, find what changed in mp_002sr's prepared data or the install and fix the test's input or the cause. Proof: vw2 passes twice in a row. Est 1.5 h."
 source = "round TOOL-12 (2026-12-04), _rounds/tool-12/results.json"
-
-[[task]]
-id = "uninstall-restore"
-code = "UNINSTALL-RESTORE"
-title = "uninstall --era all returns the folder to its exact pre-install state; --keep-settings keeps the settings and saves; Setup's 'Keep settings & saves' box ticked by default"
-lane = "next"
-repos = ["bfo"]
-category = "release"
-tags = ["setup", "baseline"]
-raised = "2026-12-11"
-started = "2026-12-11"
-depends = ["live-train-5", "test-gaps1"]
-links = ["TEST-GAPS1", "UNINSTALL-ERAS"]
-body = "Round UNINSTALL-RESTORE (2026-12-11, _rounds/uninstall-restore/results.json): bfo branch uninstall-restore 43ef06a, based on test-gaps1 9c4f029. The first install run records the pre-install state (ledger/pre-install.tsv plus the bytes of files it will replace) before any step; the core steps (stage-engine, bootstrap-cache, build-hub, sync-cache) are ledger-owned; uninstall --era all puts every recorded file back and removes the rest. --keep-settings keeps config/opfor.ini, display.ini, maps.ini, launch.ini, opfor_console_aimer.ini and user/** except user/logs. Documents/Battlefield OPFOR is never touched. Proof: the synthetic install ends byte-identical; on the game tier 1133 files installed, 0 left after uninstall (TEST-GAPS1 found 1116 left). Live package live-queue/uninstall-restore.md rides LIVE-TRAIN-5. Left: the era port steps are not ledger-owned yet (UNINSTALL-ERAS); a file a core step deletes is not recorded as a removal (the full uninstall is unaffected)."
-source = "the user's rulings, 2026-12-11; _rounds/uninstall-restore/results.json"
-decisions = [
-    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)", choice = "yes: uninstall --era all restores the pre-install state, with an option to keep settings and saves (--keep-settings)" },
-    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)", choice = "keep Setup's 'Keep settings & saves' checkbox ticked by default", note = "the CLI default stays a full restore" },
-]
 
 [[task]]
 id = "vr4-bc1-3"

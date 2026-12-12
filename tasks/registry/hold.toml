@@ -18,24 +18,6 @@ decisions = [
 ]
 
 [[task]]
-id = "ci-32bit1"
-code = "CI-32BIT1"
-title = "32-bit CI: i686 tests for opfor-host and opfor-bots and a nemesis i686 job; bfo rustfmt at width 120 and a gating fmt step; game-data tests behind BFO_ROOT"
-lane = "hold"
-repos = ["bfo", "nemesis"]
-category = "tooling"
-raised = "2026-12-11"
-started = "2026-12-11"
-depends = ["live-train-5"]
-links = ["CI-TEST-AUDIT", "CLIPPY-HOST1", "TEST-DATA1"]
-reason = "bfo's formatting commit touches 151 files and conflicts with about 25 open bfo branches: held until live train 5 has merged its packages, then merged at once (the user's OK, 2026-12-11)"
-body = "The CI test audit's CI-32BIT1 item (_rounds/ci-32bit1/results.json). nemesis: the i686 job, merged (bed48a5). bfo branch ci-32bit1 (6acbb8e: rustfmt.toml max_width 120 and cargo fmt over the workspace, 151 files; 9a2355a: a test-i686 CI job with an x86-only presence check, the fmt step gating, 12 env-gated tests turned into #[ignore = \"game: ...\"] read through opfor_vfs::game_tier, tools/game_tier.ps1) is held. After it merges, every open bfo branch runs cargo fmt after merging main. Workspace lints and the host / bots clippy gate are not in it: CLIPPY-HOST1."
-source = "_rounds/ci-test-audit/results.json; _rounds/ci-32bit1/results.json (round CI-32BIT1, 2026-12-11)"
-decisions = [
-    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)", choice = "hold bfo ci-32bit1 until train 5 has merged its packages, then merge it straight away" },
-]
-
-[[task]]
 id = "ingame"
 code = "LIVE-02"
 title = "In-game tests and playthroughs (the suite's playtest backlog)"

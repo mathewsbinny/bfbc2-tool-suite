@@ -2829,13 +2829,13 @@
 "category": "pacific",
 "code": "BF43-FIX-17",
 "contention": false,
-"date": "2026-12-07",
+"date": "2026-12-11",
 "decided": false,
 "depends": [
 "shd-01"
 ],
 "id": "bf43-fix-17",
-"lane": "next",
+"lane": "done",
 "note": "Live train 3 (VIS-BF43 V2 / V4, 2026-12-07, _rounds/live-queue/done/VIS-BF43.json): BF1943 Dx9 on Wake and Guadalcanal crashes at eip 0x009AFB8D, 31-33 s after ingame, in 0x9AF940 (emitter processor setup), return 0x009B60E1 in 0x9B5FB0. Isolation: it also crashes with the pre-VIS-BF43 level bundle (x3), the fix-small-only exe (x4) and the main install's exe (x5), so it is pre-existing on the Dx9 path, not caused by VIS-BF43. Round DX9-EMIT is running (compares the Dx9 emitter data of the warm ww2_common). GFX-01 defaults ported eras to Dx11 / 10, so players are not on Dx9 by default; GFX-02 is the faithful Dx9 goal.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
@@ -5580,7 +5580,7 @@
 "live-train-5"
 ],
 "id": "bot-proto-04",
-"lane": "next",
+"lane": "done",
 "note": "Round BOT-PROTO-04 (2026-12-11, _rounds/bot-proto-04/results.json), branch bot-proto-04 in each repo, push order nemesis, causeway, bfo. nemesis a6ae413 (protocol.rs: the three flags with the bot branches' exact lines, CURRENT_PROTOCOL_VERSION 0.4, wire_contract pins 0.4 and bits 16-18; a CHANGELOG with the protocol history 0.1-0.4) and causeway d12d001 (pins that nemesis) are pushed with the user's OK. bfo 0c3d187 moves opfor-bots to nemesis a6ae413 and causeway d12d001 (one nemesis in the lock), contract_tests PROTOCOL 0.4; it rides LIVE-TRAIN-5 (live-queue/bot-proto-04.md). When it merges, the suite's causeway pin moves to d12d001 too. Merge notes: bot-15's protocol.rs conflicts (take bot-proto-04's side); the other bot branches auto-merge; their pin lines take the newer nemesis holding both. Found: nemesis-ffi refuses any ABI but its exact version (stricter than the minor rule; bfo uses the Rust crates).",
 "onRoadmap": false,
 "repo": "nemesis · causeway · bfo",
@@ -5589,7 +5589,7 @@
 "bots"
 ],
 "title": "Bot protocol 0.4: ActionFlags FIRE_COUNTERMEASURE (16), GEAR_UP (17) and MELEE (18) in nemesis-proto; causeway and bfo pins moved",
-"version": ""
+"version": "0.41.0"
 },
 {
 "category": "release",
@@ -5826,7 +5826,7 @@
 "live-train-5"
 ],
 "id": "ci-32bit1",
-"lane": "hold",
+"lane": "done",
 "note": "The CI test audit's CI-32BIT1 item (_rounds/ci-32bit1/results.json). nemesis: the i686 job, merged (bed48a5). bfo branch ci-32bit1 (6acbb8e: rustfmt.toml max_width 120 and cargo fmt over the workspace, 151 files; 9a2355a: a test-i686 CI job with an x86-only presence check, the fmt step gating, 12 env-gated tests turned into #[ignore = \"game: ...\"] read through opfor_vfs::game_tier, tools/game_tier.ps1) is held. After it merges, every open bfo branch runs cargo fmt after merging main. Workspace lints and the host / bots clippy gate are not in it: CLIPPY-HOST1.",
 "onRoadmap": false,
 "repo": "bfo · nemesis",
@@ -9567,13 +9567,13 @@
 "category": "eras",
 "code": "GFX-01",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-11",
 "decided": true,
 "depends": [
 "live-train-5"
 ],
 "id": "gfx-01",
-"lane": "next",
+"lane": "done",
 "note": "User 2026-12-04: faithful shaders are scoped to Dx10 and Dx11 for bfo's completion; Dx9 parity for the ported games is a medium-term goal (GFX-02). Until GFX-02, the ported games' Dx9 path keeps the donor shaders it has today and is not faithful, so a player choosing Dx9 must know. User ruling 2026-12-07: 'Auto with DX11 preferred', and GFX-01 is split from HOST-03 and merged on its own. The renderer's start-up (0x5EF3B0) tries Dx11, then Dx10, then Dx9 when DxVersion is auto; an unknown DxVersion behaves like auto (spec SET-PARSE-1 / SET-INI-2, corrected 2026-12-11, suite f29af0ac). So the default is to keep auto, never to write an explicit 11 or 10. History: round HOST03-GFX01 (2026-12-07, bfo b123e88, superseded) wrote an explicit 11 / 10. Round GFX-01b (2026-12-11, bfo branch gfx-01: 21386ce, the GFX-01 part of b123e88 without HOST-03, plus 76ee719): when an era folder is prepared, gfx_api::apply leaves DxVersion auto as it is; a missing or invalid value, or a Dx9 copied in on the era's first use, becomes auto; a player's later 9 / 10 / 11 is kept. The host logs 'gfx: <mode> DxVersion <setting>' with the expected renderer, plus a NOTICE line on a Dx9 run of a ported era; the launcher shows the Dx9 notice. BFBC2 and Vietnam are unchanged. Live package live-queue/gfx-01.json rides LIVE-TRAIN-5; done when the train passes it and it is merged. BF1943 on Dx9 crashes at 0x9AFB8D (BF43-FIX-17).",
 "onRoadmap": false,
 "repo": "bfo",
@@ -16976,11 +16976,11 @@
 "category": "repos",
 "code": "REPO-05",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-11",
 "decided": true,
 "depends": [],
 "id": "repo-05",
-"lane": "next",
+"lane": "done",
 "note": "OPFOR-EXIT0 item B4. The spec pins 390 citations to opfor@5d0feba and reads them with git cat-file from OPFOR's checkout; about 55 suite code paths still fall back to OPFOR's folder. Also retired since 2026-12-04: OPFOR's game copy (deleted; data_registry.json's opfor-game set, legacy {projects}/project-opfor-bfbc2/game), its work junction (removed), operation-rising-sun (junction and folder gone: data_registry.json's legacy {projects}/operation-rising-sun/work/extracted, the scope entry in registry.rs / data_registry.json:13, spec/formats/bf1943.md:29).",
 "onRoadmap": true,
 "repo": "suite",
@@ -16994,7 +16994,7 @@
 "retired"
 ],
 "title": "Stop the suite reading OPFOR's working folder: spec citations from a clone of the archived bundle, then repoint or remove the about 55 OPFOR fallbacks and the retired data-registry entries",
-"version": ""
+"version": "0.41.0"
 },
 {
 "category": "repos",
@@ -20205,7 +20205,7 @@
 "live-train-5"
 ],
 "id": "test-gaps1",
-"lane": "next",
+"lane": "done",
 "note": "Round TEST-GAPS1 (2026-12-11, _rounds/test-gaps1/results.json). nemesis merged (f6cff0c); suite 7adf4b0c merged (the vw2 weather correlation checks gated as blocked: ONS-PORT-01). bfo branch test-gaps1 (9c4f029, unmerged): opfor-cli install e2e on a synthetic BFBC2 tree (preflight, stage-engine, manifests, cache, hub, sync; repair and uninstall) plus a game-tier run on the stock game; opfor_vfs::LaunchIni shared by the launcher and the host with a round-trip test; net_guard_coverage.rs listing every network function; pad.rs patch sites; the build-hub cache fix. It changes how the launcher and host read launch.ini, so it rides LIVE-TRAIN-5 (a small launch + install plan); NET-02 and UNINSTALL-RESTORE are based on it and merge after it. Found: 26 network functions the guard did not hook (NET-02), uninstall leaving 1116 files on the real game (UNINSTALL-RESTORE). Left: the install_detour trampoline relative-branch check; causeway's committed conformance test (done by BOT-CONTRACT1).",
 "onRoadmap": true,
 "repo": "bfo · nemesis · suite",
@@ -20858,7 +20858,7 @@
 "test-gaps1"
 ],
 "id": "uninstall-restore",
-"lane": "next",
+"lane": "done",
 "note": "Round UNINSTALL-RESTORE (2026-12-11, _rounds/uninstall-restore/results.json): bfo branch uninstall-restore 43ef06a, based on test-gaps1 9c4f029. The first install run records the pre-install state (ledger/pre-install.tsv plus the bytes of files it will replace) before any step; the core steps (stage-engine, bootstrap-cache, build-hub, sync-cache) are ledger-owned; uninstall --era all puts every recorded file back and removes the rest. --keep-settings keeps config/opfor.ini, display.ini, maps.ini, launch.ini, opfor_console_aimer.ini and user/** except user/logs. Documents/Battlefield OPFOR is never touched. Proof: the synthetic install ends byte-identical; on the game tier 1133 files installed, 0 left after uninstall (TEST-GAPS1 found 1116 left). Live package live-queue/uninstall-restore.md rides LIVE-TRAIN-5. Left: the era port steps are not ledger-owned yet (UNINSTALL-ERAS); a file a core step deletes is not recorded as a removal (the full uninstall is unaffected).",
 "onRoadmap": false,
 "repo": "bfo",
