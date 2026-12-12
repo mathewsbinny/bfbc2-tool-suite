@@ -75,7 +75,7 @@ top 1.9 (the soldier's EntityHeight), bottom 0.28 (StepMax: the "normal" run) or
 landings), ray radius 0.05. Other radii (0.2-0.3) come from experiments with narrower capsules.
 
 [data: 165 files: (0.8, 0.4, 0.28) 42, (0.2, 0.4, 0.28) 41, (0.8, 0.4, 0.6) 40, (0.2, 0.4, 0.6) 38, 4 experimental radii; top 1.9 and ray radius 0.05 in all]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:383-394]
+[doc: docs/dev/reference/kynapse-navigation-data.md:383-394]
 
 ### NAVS-REC-1: Surface record
 
@@ -150,7 +150,7 @@ replaced (`navsample_offline.py`'s sampling, now a call into it).
 [test: rust/bc2-navbuild/src/sampler/geom.rs::the_interval_against_brute_force]
 [test: rust/bc2-navbuild/src/sampler/tests.rs::the_file_is_write_v3s]
 [data: round NKS-deep C: the Rust sampler's files against the Python's (NumPy) on the 15 regression levels at pitch 0.8, both capsule runs: 30 of 30 byte-identical; at pitch 0.2 over the detailed sectors (sp_009, sp_004_b, ons_mp_004): 6 of 6; on the in-game files' grids (`like`; sp_009, sp_004_b, 0.8 and 0.2, both runs): 8 of 8]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:168-184]
+[doc: docs/dev/reference/kynapse-navigation-data.md:168-184]
 
 ### NAVS-SMP-2: The offline geometry covers every square a run samples
 

@@ -73,7 +73,7 @@ with the same field order wherever the suite has compared both (Havok wrappers a
 MeshData, mesh sets, water, terrain). Within a resource, data the GPU reads keeps the GPU's layout (Xenos tiling and
 16-bit swaps on the Xbox 360). The bundle container itself is big-endian on every platform (FBRB-HDR-2).
 
-Evidence: [doc: docs/formats/console_convert.md:14] [doc: docs/formats/console_convert.md:79] [doc: docs/formats/console_convert.md:162] [data: 358 HavokPhysicsData resources shared by the console's and the PC's bundles: same size, byte order the only difference (FORMAT.md 1.3)]
+Evidence: [doc: docs/dev/reference/formats/console-convert.md:14] [doc: docs/dev/reference/formats/console-convert.md:79] [doc: docs/dev/reference/formats/console-convert.md:162] [data: 358 HavokPhysicsData resources shared by the console's and the PC's bundles: same size, byte order the only difference (FORMAT.md 1.3)]
 
 ## 2. Names
 
@@ -86,7 +86,7 @@ An asset's resources are named after its partition: `<partition path>.res` for i
 `_Havok.res` collision, `.heightfield-000.res` terrain blocks). The engine finds a resource by name from the asset,
 not by a DBX reference; the naming rules per kind are in the data model (PART-NAME-2) and each format file.
 
-Evidence: [data: 146 `_HavokAsset.dbx` entries of the Dist level bundles, each with a `_HavokAsset.res` of the same stem (model/bundles.md)] [doc: docs/formats/console_convert.md:162]
+Evidence: [data: 146 `_HavokAsset.dbx` entries of the Dist level bundles, each with a `_HavokAsset.res` of the same stem (model/bundles.md)] [doc: docs/dev/reference/formats/console-convert.md:162]
 
 ### RES-NAME-2: Resources typed `<non-resource>`
 

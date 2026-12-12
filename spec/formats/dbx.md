@@ -279,7 +279,7 @@ duplicates. A tiny float (top byte 0: magnitudes below about 2.4e-38, denormals 
 `7.3e-40` reads back as `524288`; a 4-byte integer with an exponent pattern prints as a float. A tool that needs
 exact values reads the binary; DbxEdit's import recovers types from a reference file (DBX-IMP-1).
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:195-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts] [test: xenolith:engines/frostbite-core/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml] [doc: docs/formats/dbx.md:126-137]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbx/number.rs:195-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts] [test: xenolith:engines/frostbite-core/tests/robustness.rs::one_byte_numbers_show_two_bytes_in_the_xml] [doc: docs/dev/reference/formats/dbx.md:126-137]
 
 ## 6. Writing
 
@@ -304,7 +304,7 @@ word, each container's byte, every value's bytes, and the trailer. When the tabl
 string in table order (unused ones included) with its zero, offsets from the start of the string bytes. A string an
 edit needs reuses the first identical entry or is appended.
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:255] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:208-211] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::empty_file_round_trips] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::interning_reuses_the_first_entry] [test: xenolith:engines/frostbite-core/src/dbx/edit.rs::unchanged_files_come_back] [test: retired: core/tests/test_dbx_write_native.py::check_dbxedit] [doc: docs/formats/dbx.md:73-84]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:255] [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:208-211] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::empty_file_round_trips] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::interning_reuses_the_first_entry] [test: xenolith:engines/frostbite-core/src/dbx/edit.rs::unchanged_files_come_back] [test: retired: core/tests/test_dbx_write_native.py::check_dbxedit] [doc: docs/dev/reference/formats/dbx.md:73-84]
 
 ### DBX-WR-3: What the game requires of a written file
 
@@ -331,7 +331,7 @@ file byte for byte. A changed 4-byte token is read as the integer or the float t
 token; when both would, the reference value's reading decides. New elements take kind and size from the same field
 in the reference or the `--types` files, else the XML's shape decides and the guess is reported (exit code 3).
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/import.rs:1-8] [test: xenolith:engines/frostbite-core/src/dbxedit/import.rs::reader_keeps_what_dbxedit_keeps] [test: retired: core/tests/test_dbxedit.py::quick] [test: retired: core/tests/test_dbxedit.py::golden_edits] [doc: docs/formats/dbx.md:124-159]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/import.rs:1-8] [test: xenolith:engines/frostbite-core/src/dbxedit/import.rs::reader_keeps_what_dbxedit_keeps] [test: retired: core/tests/test_dbxedit.py::quick] [test: retired: core/tests/test_dbxedit.py::golden_edits] [doc: docs/dev/reference/formats/dbx.md:124-159]
 
 ### DBX-IMP-2: New files' defaults
 
@@ -340,7 +340,7 @@ Status: **verified**
 A file imported without a reference gets header word 12 = 0, container bytes 0, scalar first bytes 1 and no trailer:
 the values every game file has (DBX-HDR-4, DBX-ELEM-2, DBX-ELEM-5, DBX-ELEM-3).
 
-Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:246-254] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::empty_file_round_trips] [doc: docs/formats/dbx.md:157]
+Evidence: [code: xenolith:engines/frostbite-core/src/dbxedit/file.rs:246-254] [test: xenolith:engines/frostbite-core/src/dbxedit/file.rs::empty_file_round_trips] [doc: docs/dev/reference/formats/dbx.md:157]
 
 ## Worked example
 

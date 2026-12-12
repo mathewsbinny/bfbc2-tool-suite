@@ -83,7 +83,7 @@ renamed_from = ["Release"]
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
 body = "The final suite task; ask the user before starting; ships without tests, with the IN1 diagnostics."
-scope = "started only after asking the user (the user, 2026-11-22: \"check in with me before full release\"): the full suite release: standalone, WITHOUT the tests (tests, goldens, replays, BENCHMARKS and spec tooling stay in the repo and CI; the user, 2026-11-21); `RELEASING.md` gets an include list and a check that nothing from `tests\\` reaches the zip; users get the IN1 diagnostics instead"
+scope = "started only after asking the user (the user, 2026-11-22: \"check in with me before full release\"): the full suite release: standalone, WITHOUT the tests (tests, goldens, replays, BENCHMARKS and spec tooling stay in the repo and CI; the user, 2026-11-21); `CONTRIBUTING.md` gets an include list and a check that nothing from `tests\\` reaches the zip; users get the IN1 diagnostics instead"
 source = "TR0; ROADMAP Queued Release; memory suite-full-release-last"
 
 [[task]]

@@ -1,4 +1,4 @@
-//! A level's static cull trees on an export (`EDITOR_ARCHITECTURE.md` 3.5 step 4, 3.12): a placed object the edit
+//! A level's static cull trees on an export (`editor-architecture.md` 3.5 step 4, 3.12): a placed object the edit
 //! moved, or a copy that shares its original's slot, gets new leaves where it now stands - `bfbc2-culltree`'s `add`
 //! (`culltree.py`: `build`, `flatten`, `encode`, `enclose`, `insert`, `make_subtree`) ported, with the object's
 //! shape taken from its own leaves in the base level (moved and turned with it) rather than from other levels.

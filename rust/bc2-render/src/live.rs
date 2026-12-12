@@ -1,5 +1,5 @@
-//! The live draw list (round R5c, `EDITOR_ARCHITECTURE.md` 3.11 phase 3): a level's draws built once and kept, so a
-//! frame only writes what the camera changes.
+//! The live draw list (round R5c, `docs/dev/explanation/editor-architecture.md` 3.11 phase 3): a level's draws built
+//! once and kept, so a frame only writes what the camera changes.
 //!
 //! [`crate::frame::draw_calls`] builds every draw's constant buffers from a value map each frame. Here each placed
 //! instance's draws are planned once ([`Plan`]): the bytes [`crate::frame::cbuffer`] would write, with the values the

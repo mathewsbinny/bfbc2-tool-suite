@@ -1,4 +1,4 @@
-//! DICE's own post-process (round R5b, `EDITOR_ARCHITECTURE.md` 3.11 phase 2): the engine's compiled Direct3D 11
+//! DICE's own post-process (round R5b, `editor-architecture.md` 3.11 phase 2): the engine's compiled Direct3D 11
 //! post shaders from `Dist/win32/async/startup-00.fbrb` (`Systems/PostProcess/ShaderContainer/*_d3d11`, 112 pixel and
 //! 14 vertex shaders, each a bare DXBC resource) run unchanged as full-screen passes after the scene.
 //!

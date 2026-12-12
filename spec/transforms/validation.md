@@ -823,14 +823,14 @@ AI-NEED-2.
 ## 3. DICE's placement tendencies (L1)
 
 Round L1 measured how DICE laid out gameplay on the 64 stock multiplayer levels of Conquest, Rush, Squad Rush and
-Squad Deathmatch (`bfo:docs/research/suite/L1_placement_report.md`) and proposed a rule per tendency
+Squad Deathmatch (`docs/dev/reference/dice-gameplay-placement/report.md`) and proposed a rule per tendency
 (`bfbc2-map-editor/placement/l1_rules.json`, an index of its own: IDs such as L1-RU-004). Round V1 checks them live
 in the editor (`bc2_levelwrite::placement`, a Rust port of `l1_measure.py`: on the 64 levels its 3,539 measurements
 the rules read are L1's to 0.1). A value outside a rule's warning band is a **warning**, one inside it but outside
 DICE's own range a **note**, never an error; each finding quotes the stock range, the number of levels it was
 measured on and the rule's ID ("Stage 3 is 40 m from stage 2; DICE's Rush stages are 93-316 m apart (median 174 m).
 [L1-RU-004: stock 92.9 to 315.6 over 16 levels]"). On the 64 stock levels they raise no warning; the notes are
-exactly L1's own list of DICE's outliers (`l1_rules_check.md`). The engine rules they illustrate are
+exactly L1's own list of DICE's outliers (`docs/dev/reference/dice-gameplay-placement/rules-check.md`). The engine rules they illustrate are
 `engine/gameplay.md`'s GAME-CQ-2 to GAME-CQ-9, GAME-RUSH-3 to GAME-RUSH-8, GAME-SDM-1, GAME-SDM-2, GAME-SPAWN-2,
 GAME-AREA-1 and GAME-AREA-2. Each rule has a synthetic broken layout that raises it
 (`rust/bc2-levelwrite/tests/export_rules.rs`, `each_placement_rule_has_a_broken_layout_that_raises_it`).

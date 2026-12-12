@@ -25,7 +25,7 @@ to a zero byte. The file is a stream of sections read front to back: records fol
 no offsets, nothing is stored about the file's total size, and the file ends exactly after the last section. A
 reader must consume every byte.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:352-417] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors] [test: rust/bc2-formats/tests/shaderdb_robustness.rs::databases_read_back] [doc: docs/formats/shaderdb.md:20-24]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:352-417] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors] [test: rust/bc2-formats/tests/shaderdb_robustness.rs::databases_read_back] [doc: docs/dev/reference/formats/shaderdb.md:20-24]
 
 ### SHDB-HDR-2: Header and section order
 
@@ -46,7 +46,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 
 Every section is `u32 n` then *n* records.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:352-403] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [data: game copy 2026-11-19: version 120 and flag 0 in all 80 distinct Dx9, 80 Dx10 and 80 Dx11 databases read (bundles over 350 MB of payload not read); 270 level databases parse to their last byte (doc)] [doc: docs/formats/shaderdb.md:26-39]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:352-403] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [data: game copy 2026-11-19: version 120 and flag 0 in all 80 distinct Dx9, 80 Dx10 and 80 Dx11 databases read (bundles over 350 MB of payload not read); 270 level databases parse to their last byte (doc)] [doc: docs/dev/reference/formats/shaderdb.md:26-39]
 
 ### SHDB-HDR-3: The three PC kinds differ only in vertex inputs and code
 
@@ -57,7 +57,7 @@ Dx9, Dx10 and Dx11 databases have the same layout except the end of a vertex sha
 (names and GUIDs) and the same numbers of fragments, mesh parts and layouts, but different fragment and layout GUIDs,
 and Dx11 compiles fewer programs than Dx9 / Dx10. A database is merged only with databases of its own kind.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:276-294] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::layouts_disagree] [code: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs:38-73] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [doc: docs/formats/shaderdb.md:276-283]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:276-294] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::layouts_disagree] [code: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs:38-73] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [doc: docs/dev/reference/formats/shaderdb.md:276-283]
 
 ## Sections
 
@@ -86,7 +86,7 @@ Offsets inside a block count from the block's start, so a block is copied betwee
 textures are in its second block (SHDB-PROG-1); a shader's own block holds sampler states (and on terrain strips,
 engine-named constants). Nothing names a texture's role: only its sampler register.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:296-306] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:32-167] [code: rust/bc2-render/src/material.rs:197-212] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::blocks] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [doc: docs/formats/shaderdb.md:41-91]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:296-306] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:32-167] [code: rust/bc2-render/src/material.rs:197-212] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::blocks] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [doc: docs/dev/reference/formats/shaderdb.md:41-91]
 
 ### SHDB-PB-2: Name hashes are Adler-32 of the lower-case name
 
@@ -94,7 +94,7 @@ Status: **observed** · Variants: PC, BF1943
 
 The u32 after a constant's or engine texture's name is Adler-32 of the name in lower case.
 
-Evidence: [data: all 16,062 records of mp_005, mp_006, sp_01 Dx9 / Dx10 and BF1943's Wake (doc)] [doc: docs/formats/shaderdb.md:72-73]
+Evidence: [data: all 16,062 records of mp_005, mp_006, sp_01 Dx9 / Dx10 and BF1943's Wake (doc)] [doc: docs/dev/reference/formats/shaderdb.md:72-73]
 
 ### SHDB-BIND-1: Binding tables (section 2)
 
@@ -106,7 +106,7 @@ Each record: u16 k, u16 first (the first register after the engine's: where a ma
 u8 count (1; the declared element count for bone arrays). The ids are the renderer's per-draw values (view and
 projection matrices, world matrix, bones, camera, time, lights; the table is in the doc cited).
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:307-314] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: rust/bc2-render/src/dxbc.rs::globals_size_rounds_to_registers] [doc: docs/formats/shaderdb.md:93-110]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:307-314] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: rust/bc2-render/src/dxbc.rs::globals_size_rounds_to_registers] [doc: docs/dev/reference/formats/shaderdb.md:93-110]
 
 ### SHDB-REG-1: Register tables (section 3)
 
@@ -116,7 +116,7 @@ Each record: u32 k, then k x 4 bytes: u8 engine id, u8 kind (0x40 2D, 0x42 cube)
 They bind the engine's own textures (the shadow map, the reflection cube) to a shader's slots. A translated Dx10 / 11
 shader must take its slots from its own compiled resource bindings, not a donor's table.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:315-322] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [doc: docs/formats/shaderdb.md:112-124]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:315-322] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [doc: docs/dev/reference/formats/shaderdb.md:112-124]
 
 ### SHDB-SH-1: Shader records (sections 4 and 5)
 
@@ -127,7 +127,7 @@ index (each index inside its section). The code: Dx9, one flag byte (bit 0: crea
 then D3D9 bytecode; Dx10 / 11, a DXBC container; Xbox 360, Xenos microcode in the XDK container (XENOS-CON-1), no flag
 byte. A vertex shader record continues with its vertex input description (SHDB-SH-2); a pixel shader record ends there.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:259-271] [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:404-415] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors] [doc: docs/formats/shaderdb.md:127-150]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:259-271] [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:404-415] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors] [doc: docs/dev/reference/formats/shaderdb.md:127-150]
 
 ### SHDB-SH-2: Vertex input description
 
@@ -139,7 +139,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 | Dx10 / 11 | u32 n, n bytes (probably the input signature); u32 m, m x 0x1C-byte `D3D10/11_INPUT_ELEMENT_DESC` (the name pointer unused); u32 k, k x cstr semantic names |
 | Xbox 360 | u32 k, k x 12-byte Xenon vertex elements (u16 stream, u16 offset, u32 type, u8 method, usage, usage index, pad; ending with the end element), then 16 bytes: one u8 stride per stream |
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:273-294] [code: rust/bc2-render/src/material.rs:177-195] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [doc: docs/formats/shaderdb.md:139-145]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:273-294] [code: rust/bc2-render/src/material.rs:177-195] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [doc: docs/dev/reference/formats/shaderdb.md:139-145]
 
 ### SHDB-PROG-1: Program records (section 6a)
 
@@ -160,7 +160,7 @@ n x 0x30 bytes:
 
 The loader inserts programs into a sorted map by id: a repeated id would be dropped.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:35-36] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:170-178] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::program_indices] [exe: 0x9CC520 the sorted vector-map insert (FORMAT.md)] [doc: docs/formats/shaderdb.md:152-164]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:35-36] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:170-178] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::program_indices] [exe: 0x9CC520 the sorted vector-map insert (FORMAT.md)] [doc: docs/dev/reference/formats/shaderdb.md:152-164]
 
 ### SHDB-KEY-1: Program keys (section 6b)
 
@@ -174,7 +174,7 @@ composite: one visibility register per part), byte 4 instanced (1: stream 1 carr
 rows), bytes 8 and 14 a point light. The renderer looks a program up by the part's layout guid and the permutation;
 an entry with no matching program draws with something else, silently.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:37-40] [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:165-169] [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:383-388] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors] [doc: docs/formats/shaderdb.md:166-175]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:37-40] [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:165-169] [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:383-388] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::errors] [doc: docs/dev/reference/formats/shaderdb.md:166-175]
 
 ### SHDB-LAY-1: Vertex layouts (section 7)
 
@@ -185,7 +185,7 @@ stream; formats and usages in `formats/mesh.md` MESH-VTX-1 / MESH-VTX-2), the el
 followed by a zero byte, and stream 0's stride at body byte 69. Layout GUIDs are unique in a file and named only by
 GUID (program keys, mesh parts).
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:41-42] [code: xenolith:engines/frostbite/src/meshconv.rs:86-98] [code: xenolith:engines/frostbite/src/meshconv.rs:383-444] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [doc: docs/formats/shaderdb.md:218-221] [doc: docs/formats/console_convert.md:183-185]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:41-42] [code: xenolith:engines/frostbite/src/meshconv.rs:86-98] [code: xenolith:engines/frostbite/src/meshconv.rs:383-444] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [doc: docs/dev/reference/formats/shaderdb.md:218-221] [doc: docs/dev/reference/formats/console-convert.md:183-185]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -196,7 +196,7 @@ Status: **implemented** · Variants: PC, Xbox 360
 A part's stride (MESH-PART-1) is the stride of the layout its mesh-part name maps to; the console's packed formats
 give Xbox 360 layouts smaller strides (0x0C) than their PC twins (0x10), and then different GUIDs.
 
-Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:251] [doc: docs/formats/shaderdb.md:345-351]
+Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:251] [doc: docs/dev/reference/formats/shaderdb.md:345-351]
 
 ### SHDB-LAY-3: DICE's PC stream-0 stride rule
 
@@ -218,7 +218,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 decals and terrain patches), in the assets' own case; names are unique. **The guid is MD5 of the name's bytes**
 (Xbox 360: SHDB-X-2). An entry is found only by its exact name.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:391-401] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:323-330] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:468-485] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::md5_vectors] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::game] [doc: docs/formats/shaderdb.md:225-232]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:391-401] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:323-330] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:468-485] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::md5_vectors] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::game] [doc: docs/dev/reference/formats/shaderdb.md:225-232]
 
 ### SHDB-NAME-2: Fragments (section 8.2)
 
@@ -226,7 +226,7 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 
 The same shape: cstr fragment name, guid. Every non-zero fragment guid a program key names is listed here.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:533-546] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [doc: docs/formats/shaderdb.md:233-234]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:533-546] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [doc: docs/dev/reference/formats/shaderdb.md:233-234]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -239,7 +239,7 @@ few stand-alone names), guid of a vertex layout in section 7. The same part name
 level. PC adds a `StreamInstancingFloat` name for every part; the Xbox 360 file has `Standard` and
 `StreamInstancingHalf`.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:547-560] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [doc: docs/formats/shaderdb.md:235-238] [doc: docs/formats/shaderdb.md:345-351]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:547-560] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [doc: docs/dev/reference/formats/shaderdb.md:235-238] [doc: docs/dev/reference/formats/shaderdb.md:345-351]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -251,7 +251,7 @@ Status: **implemented** · Variants: PC, Xbox 360, BF1943
 sorted by guid, each list ascending; every program in exactly one group, the group of the entry its key names.
 Because the indices are u16, a database holds at most 65,535 programs (the largest seen: 24,932).
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:328-349] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:416-417] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:493-531] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [doc: docs/formats/shaderdb.md:240-242]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:328-349] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:416-417] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:493-531] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [doc: docs/dev/reference/formats/shaderdb.md:240-242]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -265,7 +265,7 @@ sorted; entry guids MD5 of their names, names unique; groups and entries one to 
 one group and that group the entry its key names; every fragment and layout guid a key or mesh part names present.
 Program, shader, layout and fragment ids are copied, never computed. Every DICE database passes.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:437-562] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::needed_and_coverage] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [test: retired: bfbc2-shader-tools/tests/test_shaderdb_native.py::main] [doc: docs/formats/shaderdb.md:259-274]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:437-562] [test: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs::needed_and_coverage] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::quick] [test: retired: bfbc2-shader-tools/tests/test_shaderdb_native.py::main] [doc: docs/dev/reference/formats/shaderdb.md:259-274]
 
 ### SHDB-WRITE-1: Writing gives the bytes back
 
@@ -275,7 +275,7 @@ The suite keeps every record as the file's bytes in the file's byte order; writi
 bytes. Every PC level database of the game copy, every BFBC2 Xbox 360 level database (20) and BF1943's Wake
 round-trip.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:472-529] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::wake] [doc: docs/formats/shaderdb.md:9-13]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:472-529] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::wake] [doc: docs/dev/reference/formats/shaderdb.md:9-13]
 
 ### SHDB-LVL-1: A level draws through its own databases only
 
@@ -431,7 +431,7 @@ Blend modes 1 - 7: lerp (premultiplied: one, inverse source alpha), additive, su
 multiply (destination colour / alpha, zero), min, max. A state of (0, 0) means none recorded. The stock levels' Dx10
 and Dx11 databases use 57 distinct words over 1,940,372 programs; Xbox 360 databases use the same encoding.
 
-Evidence: [code: rust/bc2-render/src/material.rs:203-307] [test: rust/bc2-render/src/material.rs::render_states_as_dice_encodes_them] [exe: draw setup 0x9BC230; blend 0x98C6D0 (Dx10 0x98C220), depth-stencil 0x99FF00, rasterizer 0x99FD80; factor tables 0x1445C28 / 0x1445C98 (FORMAT.md)] [doc: docs/formats/shaderdb.md:177-216]
+Evidence: [code: rust/bc2-render/src/material.rs:203-307] [test: rust/bc2-render/src/material.rs::render_states_as_dice_encodes_them] [exe: draw setup 0x9BC230; blend 0x98C6D0 (Dx10 0x98C220), depth-stencil 0x99FF00, rasterizer 0x99FD80; factor tables 0x1445C28 / 0x1445C98 (FORMAT.md)] [doc: docs/dev/reference/formats/shaderdb.md:177-216]
 
 ### SHDB-RS-2: Alpha test is in the Dx10 / 11 pixel shader
 
@@ -441,7 +441,7 @@ On Dx10 / 11 nothing applies state bit 0x10 or the reference byte: DICE's compil
 into the pixel shader as a compare and `discard`. A translated or new pixel shader for an alpha-tested material must
 discard itself.
 
-Evidence: [data: stock levels' unblended main-pass Dx11 programs with 0x10: 75,718 with the literal test, 432 another discard form, 17,348 none (alpha output literal 1) (doc)] [exe: the Dx10 state device's alpha-test call is an empty `ret 8` (vtable 0x1449898 + 0x20)] [code: rust/bc2-render/src/dxbc.rs:121] [doc: docs/formats/shaderdb.md:188]
+Evidence: [data: stock levels' unblended main-pass Dx11 programs with 0x10: 75,718 with the literal test, 432 another discard form, 17,348 none (alpha output literal 1) (doc)] [exe: the Dx10 state device's alpha-test call is an empty `ret 8` (vtable 0x1449898 + 0x20)] [code: rust/bc2-render/src/dxbc.rs:121] [doc: docs/dev/reference/formats/shaderdb.md:188]
 
 ## Compiled code
 
@@ -466,7 +466,7 @@ program indices, the groups' u16 indices, the parameter blocks' header words and
 sampler. Bytes stay bytes. A file is big-endian when its first byte is 0 and its fourth is not. Version 120 for
 BFBC2's Xbox 360 files, 117 for BF1943 (keys 0x5C bytes).
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:171-176] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::big_endian_detection] [code: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs:38-73] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [doc: docs/formats/shaderdb.md:318-333]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb.rs:171-176] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::big_endian_detection] [code: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs:38-73] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb/open.rs::opens_as_shaderdb_py] [test: xenolith:engines/frostbite-shaders/src/shaderdb.rs::round_trips] [doc: docs/dev/reference/formats/shaderdb.md:318-333]
 
 ### SHDB-X-2: GUIDs have big-endian fields
 
@@ -476,7 +476,7 @@ A GUID's first three fields (u32, u16, u16) are stored byte-reversed against the
 are. So a console entry's GUID is MD5(name) with its first 4, 2 and 2 bytes reversed, the same asset has the swapped
 GUID of its PC twin, and programs and groups are sorted by the swapped (PC-order) bytes, not the stored bytes.
 
-Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:376-386] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:420-423] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [doc: docs/formats/shaderdb.md:324-327]
+Evidence: [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:376-386] [code: xenolith:engines/frostbite-shaders/src/shaderdb/query.rs:420-423] [test: retired: bfbc2-shader-tools/tests/test_shaderdb.py::xbox] [doc: docs/dev/reference/formats/shaderdb.md:324-327]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -490,7 +490,7 @@ constant table offset (0x24); 0x14 literal (definition) table offset or 0; 0x18 
 The constant table, literal table and header tile `[0x24, virtual size)` without gaps. The header's physical offset +
 physical size must equal the physical section: the microcode ends the blob.
 
-Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1914-1975] [test: xenolith:platform/x360-xenos-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::quick] [data: all 735 vertex and 815 pixel shaders of BF1943's Wake database (doc)] [doc: docs/formats/xenos.md:11-23]
+Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1914-1975] [test: xenolith:platform/x360-xenos-shader/tests/robust.rs::a_blob_cut_anywhere_is_refused_not_a_panic] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::quick] [data: all 735 vertex and 815 pixel shaders of BF1943's Wake database (doc)] [doc: docs/dev/reference/formats/xenos.md:11-23]
 
 ### XENOS-CON-2: Constant and literal tables
 
@@ -501,7 +501,7 @@ registers are D3D numbers, float4 c#, sampler s#). The literal table holds float
 float count, u32 offset into the physical section}; a pixel shader's register is the GPU index - 256. BF1943 has one
 float definition list per shader ending at c255 (vertex) or c251 (pixel); integer and bool literals never occur.
 
-Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1105] [doc: docs/formats/xenos.md:25-50]
+Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1105] [doc: docs/dev/reference/formats/xenos.md:25-50]
 
 Evidence: [inferred: the retired Python proof and implementation are gone; the rule stands as written until a Rust test is cited]
 
@@ -518,7 +518,7 @@ words (fetch slot, usage, usage index), interpolator words and export-slot words
 templates (fetch constant 95, format 0, stride 0): the real stream, offset and type come from the vertex shader's
 input description (SHDB-SH-2) matched by usage and index.
 
-Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1237] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::game] [data: 3,602 vertex fetches of BF1943's Wake all templates (doc)] [doc: docs/formats/xenos.md:52-80] [doc: docs/formats/xenos.md:178-187]
+Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1237] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::game] [data: 3,602 vertex fetches of BF1943's Wake all templates (doc)] [doc: docs/dev/reference/formats/xenos.md:52-80] [doc: docs/dev/reference/formats/xenos.md:178-187]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from implemented; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -531,7 +531,7 @@ exec address; then ALU and fetch instructions, 3 words each, decoded as Xenia do
 BF1943 uses only exec, exec_end, predicated execs, predicated jumps and alloc: no loops, calls or memexport. The suite
 decodes every program of BF1943's and BFBC2's Xbox 360 databases and translates them to HLSL.
 
-Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1448] [test: xenolith:platform/x360-xenos-shader/tests/robust.rs::random_microcode] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::game] [doc: docs/formats/xenos.md:82-110]
+Evidence: [code: retired: rust/bc2-shader/src/xenos.rs:1448] [test: xenolith:platform/x360-xenos-shader/tests/robust.rs::random_microcode] [test: retired: bfbc2-shader-tools/tests/test_xenos_native.py::game] [doc: docs/dev/reference/formats/xenos.md:82-110]
 
 ## Resource types
 

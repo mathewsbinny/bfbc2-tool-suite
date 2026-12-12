@@ -21,9 +21,9 @@
 //!   on across cells. Rounds R5 to GW1 stretched the whole tile over every cell: each cell repeated the block's
 //!   mask, and WW2 shores drew ragged at every cell's edge.
 //!
-//! **Not yet the engine's** (`EDITOR_ARCHITECTURE.md` 3.11, the capture asked for): the grid is one vertex per height
-//! sample (the game's terrain LOD is not known; the view's own: [`patch_lods`]); the dynamic (destruction) mask is
-//! empty.
+//! **Not yet the engine's** (`docs/dev/explanation/editor-architecture.md` 3.11, the capture asked for): the grid is
+//! one vertex per height sample (the game's terrain LOD is not known; the view's own: [`patch_lods`]); the dynamic
+//! (destruction) mask is empty.
 
 use std::collections::HashMap;
 use std::sync::Arc;

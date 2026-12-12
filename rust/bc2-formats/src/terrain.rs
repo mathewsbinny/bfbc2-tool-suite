@@ -2,7 +2,7 @@
 //! level's `terrain-00.fbrb`), ported from `core/bfbc2core/terrain.py`; the tail's layout from
 //! `bfbc2-console-convert/terrain.py`.
 //!
-//! Layout (little-endian; checked against the in-game terrain samples of 13 campaign levels, DESIGN.md section 7):
+//! Layout (little-endian; checked against the in-game terrain samples of 13 campaign levels, architecture.md section 7):
 //!
 //! | offset | | |
 //! |---|---|---|

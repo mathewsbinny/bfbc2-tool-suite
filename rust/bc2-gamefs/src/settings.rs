@@ -41,7 +41,7 @@ pub fn path() -> Option<PathBuf> {
 pub struct Settings {
     /// The game copy installs write into.
     pub game_folder: Option<PathBuf>,
-    /// The data root (round DA0, `docs/DATA_ARCHITECTURE.md`; `BFBC2_DATA` comes first). Kept by every save.
+    /// The data root (round DA0, `docs/dev/explanation/data-root.md`; `BFBC2_DATA` comes first). Kept by every save.
     pub data_root: Option<PathBuf>,
 }
 

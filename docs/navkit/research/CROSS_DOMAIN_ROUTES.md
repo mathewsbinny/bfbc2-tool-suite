@@ -1,6 +1,6 @@
 # Boats and routes across domains: research and design (2026-10-26)
 
-Companion to `KYNAPSE_SPEC.md` §2.1 and battlefield-opfor's `bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md` §11 (the WW2
+Companion to `docs/dev/reference/kynapse-navigation-data.md` §2.1 and battlefield-opfor's `bfo:docs/plans/opfor/STOCK_MP_AI_PLAN.md` §11 (the WW2
 follow-up: `bfo:docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md`). The research below was done offline: level
 and common data, DICE's path data and string tables of the executable. Nothing was run in the game. Tools (both
 prototypes, no other tool calls them): `tools\navwater_mesh.py` (boat meshes), `tools\navdomains.py` (domain graph and

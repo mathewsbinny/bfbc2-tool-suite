@@ -4,7 +4,7 @@
 //!
 //! **An approximation:** the game runs DICE's own post-process shaders (`Systems/PostProcess/ShaderContainer/
 //! psFilmicTonemap*_d3d11` and `psExposure_d3d11` in `async/startup-00.fbrb`); running those unchanged is phase 2 of
-//! `EDITOR_ARCHITECTURE.md` 3.11.
+//! `docs/dev/explanation/editor-architecture.md` 3.11.
 
 use rayon::prelude::*;
 

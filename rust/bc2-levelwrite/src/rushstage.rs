@@ -1,4 +1,4 @@
-//! Whole Rush stages added and taken out (round E4-rest, `EDITOR_ARCHITECTURE.md` 3.4, spec GAME-RUSH-11).
+//! Whole Rush stages added and taken out (round E4-rest, `editor-architecture.md` 3.4, spec GAME-RUSH-11).
 //!
 //! What DICE's data says (30 Rush and Squad Rush levels of every set; the Onslaught install's `ons_mp_005gr` is
 //! wired otherwise and is refused):

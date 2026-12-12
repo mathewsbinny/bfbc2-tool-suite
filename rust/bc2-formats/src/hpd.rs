@@ -1,6 +1,6 @@
 //! Kynapse path data (`pathdata.hpd`): the file's header, its sector table and each sector's route graph (nodes and
 //! edges) with the sector's runtime-mesh record left as bytes ([`crate::kymesh`] reads that). A port of NavKit's
-//! `bfbc2-auto-navkit/tools/hpdtool.py` (`parse` / `write`; layout in `research/KYNAPSE_SPEC.md`), round F0.
+//! `bfbc2-auto-navkit/tools/hpdtool.py` (`parse` / `write`; layout in `kynapse-navigation-data.md`), round F0.
 //!
 //! The same values as the reference, in the same order, with every float's bits. Where the reference raises (not a
 //! path-data file, a read past the end of the file or of a sector's block, a runtime mesh not where expected, blocks

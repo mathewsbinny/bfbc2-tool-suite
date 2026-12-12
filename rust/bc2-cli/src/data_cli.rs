@@ -1,4 +1,4 @@
-//! `bfbc2 data`: the data architecture's tools (round DA0, `docs/DATA_ARCHITECTURE.md`, [`bc2_gamefs::data`]).
+//! `bfbc2 data`: the data architecture's tools (round DA0, `docs/dev/explanation/data-root.md`, [`bc2_gamefs::data`]).
 //!
 //! ```text
 //! bfbc2 data where <kind> <name>         where a registered data set is (data_path(kind, name))
@@ -32,7 +32,7 @@ const USAGE: &str = "usage: bfbc2 data where <kind> <name>\n       \
                      bfbc2 data apply <plan.json> [--yes] [--done <ROUND>]... [--live <path>]... [--steps <n>] [--full]\n\
                      common: --data-root <folder> --projects <folder>\n\
                      The data root (BFBC2_DATA, settings data_root, else <projects>\\_data), its registry and the \
-                     migration to it (docs/DATA_ARCHITECTURE.md).\n";
+                     migration to it (docs/dev/explanation/data-root.md).\n";
 
 fn fail(msg: &str) -> ExitCode {
     eprintln!("data: {}", data::anonymise_str(msg));

@@ -1540,7 +1540,7 @@ raised = "2026-12-05"
 score = { d = 1, t = 2, h = 2.0 }
 est_h = 2.0
 body = "User decision A2 (2026-12-05): retire it. The only 'PC set' BF1943 has is the retired Pacific War menu; BF1943 now has full mouse support in its Xbox menu (MENU-06, bfo 96b8248), so no swap is needed for it."
-scope = "Remove the native_menu switch and its router branch, the PC-style mainmenu-00 bundle from BF1943's install and recipes, and their docs / tests; record it in RETIRED.md per the retired-tools policy; Setup repair removes it from existing installs. Proof: unit tests; a fresh BF1943 boot reaches the Xbox menu. Est 2 h."
+scope = "Remove the native_menu switch and its router branch, the PC-style mainmenu-00 bundle from BF1943's install and recipes, and their docs / tests; record it in docs/dev/reference/retired-tools.md per the retired-tools policy; Setup repair removes it from existing installs. Proof: unit tests; a fresh BF1943 boot reaches the Xbox menu. Est 2 h."
 source = "user decisions 2026-12-05 (coordinator session): menu swap A2-A6, bots B1-B5"
 
 [[task]]

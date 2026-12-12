@@ -123,7 +123,7 @@ objects share a slot and every slot names a leaf of the tree (CULL-SLOT-3). On t
 objects got slots 8,248 and 8,250 (leaves 4,612 -> 4,615) and no slot was shared.
 
 [code: rust/bc2-levelwrite/src/export.rs:2608-2654] [test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
-[doc: docs/editor/EDITOR_ARCHITECTURE.md:1176]
+[doc: docs/dev/explanation/editor-architecture.md:1176]
 
 Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 

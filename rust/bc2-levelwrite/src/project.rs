@@ -1,8 +1,8 @@
-//! The map project: `<name>.mapedit.json` in a folder of the user's choosing (`EDITOR_ARCHITECTURE.md` 3.1), after
-//! `navtune.json`'s pattern - the base (the level, its partition, the partition's sha1, the content profile), the
-//! operations each with `by` and `when`, undo and redo as the log plus a redo stack, and the base-changed report
-//! (operations whose target is gone are named, never dropped). The file is data only: guids, transforms, values and
-//! names; no game content (section 6, ruling 2).
+//! The map project: `<name>.mapedit.json` in a folder of the user's choosing
+//! (`docs/dev/explanation/editor-architecture.md` 3.1), after `navtune.json`'s pattern - the base (the level, its
+//! partition, the partition's sha1, the content profile), the operations each with `by` and `when`, undo and redo as
+//! the log plus a redo stack, and the base-changed report (operations whose target is gone are named, never dropped).
+//! The file is data only: guids, transforms, values and names; no game content (section 6, ruling 2).
 //!
 //! Crash recovery: every change is written at once to `<name>.mapedit.json.autosave` beside the project, since round
 //! OP1 as an append-only journal of the changes ([`crate::journal`]); a clean save removes it. A project opened with

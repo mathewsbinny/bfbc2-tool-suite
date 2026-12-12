@@ -1,5 +1,5 @@
-//! Round E3's first export (`EDITOR_ARCHITECTURE.md` 3.12, "First export"): a small scripted project on Operation
-//! Aurora (`SP_01`) and its export file, made from the game copy's data (nothing written there).
+//! Round E3's first export (`docs/dev/explanation/editor-architecture.md` 3.12, "First export"): a small scripted
+//! project on Operation Aurora (`SP_01`) and its export file, made from the game copy's data (nothing written there).
 //!
 //! `cargo run -p bc2-levelwrite --example aurora_export -- <game folder> <out folder>`
 //!

@@ -1,6 +1,6 @@
-//! The campaign-content checklist (round E3b, `EDITOR_ARCHITECTURE.md` 3.12): what an export of a campaign level
-//! keeps. Offered when a campaign level is opened as a project's base (a level with campaign scripting and no choice
-//! in its log yet) and from the Export window.
+//! The campaign-content checklist (round E3b, `docs/dev/explanation/editor-architecture.md` 3.12): what an export of a
+//! campaign level keeps. Offered when a campaign level is opened as a project's base (a level with campaign scripting
+//! and no choice in its log yet) and from the Export window.
 //!
 //! The kinds are `bc2_levelwrite::mpconvert::STRIP_GROUPS`: the 61 campaign types the user may keep, grouped (AI
 //! orders, squads, waypoints, cutscenes, objectives, triggers, screen texts, set pieces, campaign vehicles), and the

@@ -1,6 +1,6 @@
 //! Questions about the scene's surfaces, on the CPU: where a ray first meets the terrain or a placed object's
 //! collision (with the surface normal and the triangle there), the point a given sink depth below a surface, and
-//! placing an object on a surface (`EDITOR_ARCHITECTURE.md` 3.10, item 3).
+//! placing an object on a surface (`docs/dev/explanation/editor-architecture.md` 3.10, item 3).
 //!
 //! **Surface placement** ([`place`]): an object dropped on terrain or a mesh sits on it - its lowest point (the
 //! bottom of its collision in its own space, or its pivot for an object drawn as a marker) on the surface point -

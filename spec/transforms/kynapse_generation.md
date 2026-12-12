@@ -8,7 +8,7 @@ evidence measured on DICE's 35 files (`formats/kynapse.md`'s corpus), and **NavK
 
 The generator itself is licence-locked and never runs (AI-KY-2). Its stage names, settings and engine callbacks were
 seen in the executable, and its first two stages ran once on sp_009 / sp_01 before the licence check stopped it
-(KYNAPSE_SPEC.md section 3). Everything after stage 2 is known only from the output. So most rules here are
+(docs/dev/reference/kynapse-navigation-data.md section 3). Everything after stage 2 is known only from the output. So most rules here are
 **observed** (measured on the files) or **inferred**. A rule is **verified** when a corpus test checks it.
 
 **NavKit's measures.** `navparity` compares a NavKit build with DICE's file of the same level. Its columns are named
@@ -33,7 +33,7 @@ reads per-type settings (`PathfindingSettings`: pitch, step, hole, slope, entity
 sectors", "Generating seeds", "Generating maps", "Linking meshes", "Linking graphs", "Building hierarchical database".
 
 [exe: build driver 0x00F299A0 (no caller), step classes created by 0x00F194F0, map-builder callbacks installed by 0x00F13570 (+0x868 point 0x00EFE7F0, +0x870 ray 0x00EFE840, +0x874 capsule 0x00EFE920 or box 0x00EFE980)]
-[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:294-332] [doc: docs/navkit/research/KYNAPSE_SPEC.md:140-166]
+[doc: private:opfor-research/research/BFBC2_DECOMP_RESEARCH.md:294-332] [doc: docs/dev/reference/kynapse-navigation-data.md:140-166]
 
 NavKit today: samples the same queries in game (`[dev] navsample`) or offline from the level's Havok and height field
 (`formats/navsample.md`); `navparity:ground` 98.22 %.
@@ -49,8 +49,8 @@ seed too. Vehicle files seed from vehicle spawns and terrain splines (`VehicleSe
 unreachable from any seed is not in the data.
 
 [data: the run on sp_01 (1,044,900 point queries on the perimeter lines); DICE's isolated upper-floor islands of 5-8 nodes each hold `SoldierSpawnEntityData` positions; vehicle sectors with ground holding a spline control point or vehicle spawn: sp_04 63 of 65, sp_01 30 of 33, sp_006 75 of 77]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:205-222] [doc: docs/navkit/research/KYNAPSE_SPEC.md:362-366]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:108-118]
+[doc: docs/dev/reference/kynapse-navigation-data.md:205-222] [doc: docs/dev/reference/kynapse-navigation-data.md:362-366]
+[doc: docs/dev/reference/kynapse-navigation-data.md:108-118]
 
 NavKit today: seeds terrain perimeters, soldier spawns, and objects too. The object-top islands this makes are dropped
 afterwards by the shadow-island rule (NK2, `graphfile::shadow_islands`). Measures: `navparity:islands_candidate`
@@ -165,7 +165,7 @@ network. The 15 regression levels all have DICE path data, so their builds do no
 [data: round NKS-rest2 (`bc2-scene` example `kynapse_geom`, `rect` fit, 17 prepared levels): the infantry ground's sides against the spawns' box + 25 m, inset per side: sp_007 0.11 / 0.49 / 0.39 / 0.83 m, sp_02 0.20 / 0.50 / 0.41 / 0.19, sp_01 0.48 / 0.33 / 0.53 / 0.76, sp_003_b 0.63 / 0.80 / 0.79 / 0.22; the 45 sides at the box 0.110-0.908 m; vehicle sides at the box sp_003_b 2.33, sp_005_b 2.54, sp_007 2.33, sp_008 2.60 / 2.37, sp_008_b 3.09, sp_04 3.07]
 [data: round NKS-deep D, `rect` (scratch) on the 13 campaign levels, the infantry ground's box against the soldier and vehicle spawns' box + 24.5 m per side: without the alternate spawns all 52 sides within -0.39 .. +0.41 m (the band above), none passed; with them 45 of 52 (round NKS-rest2's); without team 1's spawns 37, the ground passing the box on 8 sides; the Onslaught files stay outside the rule (ons_mp_002's -z side 228.7 m past the box)]
 [data: round NKS-rest2, other boxes against the 68 infantry sides (17 levels): the ground lies more than 2 m outside the combat areas' box on 27 sides and outside the placed objects' box on 19; the height field's box ends more than 25 m beyond the ground on 66 sides and inside it on 2; with soldier spawns alone (+ 25 m) the ground passes the box (by more than 0.2 m) on 36 of the 132 sides of the 33 files, with vehicle spawns alone on 34, with both on 2 (Onslaught)]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:784-816]
+[doc: docs/dev/reference/kynapse-navigation-data.md:784-816]
 
 NavKit today: on a new map (no DICE path data) the build keeps the sample columns inside this rectangle, the spawns'
 box (alternate spawns left out since round NKS-deep D) grown by 24.5 m (`navregress.spawn_bounds`,
@@ -228,7 +228,7 @@ softer StepMax rule relative to the local ground plane. Areas are single-layer: 
 already holds starts a new area (KYM-AREA-4).
 
 [data: regrouping DICE's own cells by this rule reproduces 63-79 % of its areas exactly over 8 levels (sp_004_b 72.3 %), against 33-63 % for joining every neighbour; linked steps max 0.591 m, unlinked from 0.62 m]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:629-652]
+[doc: docs/dev/reference/kynapse-navigation-data.md:629-652]
 
 NavKit today: implements it (`navbuild.AREA_LINK`). Measure: `navparity:areas_same` 5.18 % (exact areas need
 KYG-AREA-2 as well), `outline` 97.99 %.
@@ -262,7 +262,7 @@ boundaries follow no grid.
 [data: round NKS-rest over all 35 files (`kynapse_fit`, groups of areas joined across a tile midline by B portals): cut groups coarse 1,064, detailed 106, vehicle 400; cut across the longer side of the joined box in 711 / 51 / 237 only; the joined ground meets across the midline in two or more separate stretches (it surrounds something that crosses the midline) in 928 / 22 / 6; areas that straddle a midline uncut 22,695 / 20,381 / 1,633]
 [data: features that do not separate cut from uncut (round NKS-rest): the cells' share of the tile (uncut areas from 0 to 100 %, 954 coarse at a full tile; cuts from 1 %), the record size (cut 1-32 KB, uncut 0-14 KB, overlapping), the outline points, the tile (574 uncut straddlers in the 787 coarse tiles with a cut), and a hole crossing the midline (2,635 such holes in uncut coarse areas)]
 [data: round NKS-rest2 (`kynapse_rules`, `midline` and `holes` fits): crossings of the midline (stretches where the ground lies on both sides, sampled every half pitch) for coarse cut groups 1 / 2 / 3 / 4 / 5+ = 148 / 241 / 228 / 164 / 283 and for uncut areas 24,108 / 5,409 / 2,656 / 1,231 / 1,050; the gaps between stretches: cut 2,743 without ground and 29 holding another area's ground, uncut 19,192 and 159; holes of single areas (sample points no area holds, enclosed): coarse 99,997 within a quarter tile, 1,492 across the x midline, 1,582 across z, 147 across both (98 % without ground); detailed 36,821 / 2,406 / 2,498 / 675; joined cut groups: 641 of 1,064 coarse hold a hole across a midline, 416 holes in quarters only, 7 none]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:517-531]
+[doc: docs/dev/reference/kynapse-navigation-data.md:517-531]
 
 NavKit today (probe): coarse 75,436 / 1,748 / 64,370 and detailed 155,194 / 2,404 / 237,972. It has no midline cut,
 and five to ten times DICE's off-grid portals: staircase boundaries between areas, which DICE mostly does not link.
@@ -327,7 +327,7 @@ The runtime selects areas by the item's pair (KYRT-AREA-1), so a range that reac
 points.
 
 [data: sp_004_b normal-pitch areas median +0.000 / +1.520 against the outline heights minus 0.95; vehicle files lowest ground .. highest + 3.2 m]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:690-696]
+[doc: docs/dev/reference/kynapse-navigation-data.md:690-696]
 
 NavKit today: implements it (`navbuild.AREA_Y_MIN` / `AREA_Y_MAX`); the item pair equals the header's on every
 NavKit area (probe: 214,318 of 214,318).
@@ -360,7 +360,7 @@ is the likely source, so DICE's own list is the record for DICE's levels.
 [data: round NKS-rest: the 571 detailed sectors form 42 blocks of side-adjacent sectors (1-6 per file); only 14 blocks (30 sectors) are rectangles of the file's sectors, the others hold coarse sectors inside their box; so the detailed ground is not one designer box per block]
 [data: round NKS-rest2 (`bc2-scene` example `kynapse_geom`, `detailed` fit; 544 detailed of 2,561 sectors, ONS_MP_005 not prepared): best single thresholds, share right: placed objects with collision >= 28 91.8 %, collision triangles >= 16,300 90.1 %, DICE ground on objects >= 1 sample 87.6 %, AI spawns >= 1 87.1 %, AI orders >= 1 86.5 %, stacked ground 84.8 %, vehicle spawns 84.5 %, objectives 81.5 %, ladders 81.3 %, capture points 79.7 %; best two-feature rule 92.2 % (objects in the 3 x 3 block >= 66 and in the sector >= 12); per level the best "ground on objects" threshold ranges from 1 to 2,757 m2]
 [inferred: no level-data rule reaches 93 % and the blocks are not rectangles, so the detailed sectors come from generator input that is not shipped (designer zones); a sector is detailed as a whole (KYN-SEC-4)]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:532-542] [doc: docs/navkit/research/KYNAPSE_SPEC.md:596-600]
+[doc: docs/dev/reference/kynapse-navigation-data.md:532-542] [doc: docs/dev/reference/kynapse-navigation-data.md:596-600]
 
 NavKit today (probe): 710 detailed sectors where DICE's infantry files of the same 15 levels have 502, and 129,219
 detailed areas (DICE: 51,461 over all 18 files). Measure: `navparity:detailed_candidate` / `detailed_reference`
@@ -406,7 +406,7 @@ whose nearest seen node it is) has its centroid a median 0.65 m (coarse), 0.55 m
 [data: round NKS-rest2 (`bc2-scene` example `kynapse_geom`, `clearance` fit, 17 prepared levels): ordinary nodes against the collision clipped to the height band, nearest distance: coarse 186,858 of 195,699 with none within 3 m (control 186,840), 0.35-0.45 m 162 (control 195); detailed 61,312 of 143,040 none within 3 m (control 61,553), 0.35-0.45 m 3,134 (control 2,714), 0.40-0.60 m 9,145 (control 4,980); vehicle 3,778 of 9,383 none (control 3,814)]
 [data: round NKS-rest2 (`kynapse_rules`, `cover` fit): the centroid of a node's share of the ground against the node, for ordinary nodes 10 m or more inside their square: median 0.65 m coarse (144,583 nodes), 0.55 m detailed (100,368), 1.5 m vehicle]
 [inferred: positions on no grid, no lattice, no outline feature and no collision feature point to the generator placing nodes from its own sample cloud by a procedure that leaves the KYG-NODE-4 / KYG-NODE-5 traces (axis steps of GraphAccuracy + 0.35 m; coverage within DistEdgeMax / 2), not from the stored outline or the Havok shapes]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:165] [doc: docs/navkit/research/KYNAPSE_SPEC.md:891-905]
+[doc: docs/dev/reference/kynapse-navigation-data.md:165] [doc: docs/dev/reference/kynapse-navigation-data.md:891-905]
 
 NavKit today (probe): every node on a cell centre (672,793 of 672,793). Measures: `navparity:nodes_same` 0.64 %,
 `nodes_near` 47.63 %. The placement rule (which outline corners, what offset, how open ground is filled) is the main
@@ -442,7 +442,7 @@ Every border id has edges in at least two of its sectors: a border node joins se
 
 [test: rust/bc2-formats/tests/kynapse_corpus.rs::border_ids_have_edges_in_two_sectors]
 [data: 113,874 border ids: 104,448 in 2 sectors, 5,570 in 3, 3,856 in 4; owners: 107,437 one (103,458 the holding sector), 3,623 none, 2,738 two, 76 three; 0 border ids with edges in fewer than two sectors in 35 of 35 files]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:897-901]
+[doc: docs/dev/reference/kynapse-navigation-data.md:897-901]
 
 NavKit today (probe): border nodes in a row 0.8 m from the line, inside the higher sector, about 10 m apart
 (`BORDER_NODE_SPACING`). 48,611 ids are in 2 sectors and only 288 in 3 or 4; 2,704 of 48,899 have edges in one sector
@@ -656,7 +656,7 @@ do not cross D lines on infantry files (1 of 24,514 on sp_004_b, 11 of 82,602 on
 
 [test: rust/bc2-formats/tests/kynapse_corpus.rs::edge_reach_is_dist_edge_max_across]
 [data: 219,500 of 1,694,066 edges one-way; border-to-border edges 425,545]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:982-985] [doc: docs/navkit/research/KYNAPSE_SPEC.md:1009-1016]
+[doc: docs/dev/reference/kynapse-navigation-data.md:982-985] [doc: docs/dev/reference/kynapse-navigation-data.md:1009-1016]
 
 NavKit today (probe, round NKG1): within the reach (0 over); one edge per (source, target) since NKG1 (KYN-EDGE-4;
 6,916 duplicates before, 1,894,046 edges now on the 15 regression builds); symmetric in every sector (0 one-way). By
@@ -811,7 +811,7 @@ that NavKit's areas do not have (61,026 of 491,869 normal D unit sides have a ce
 [data: round NKG3, `rust/bc2-navbuild/examples/kynapse_df.rs` on the 15 regression levels: the tables above]
 [code: rust/bc2-navbuild/src/stage.rs:796-803] [code: rust/bc2-navbuild/src/detail.rs:136-261]
 [test: rust/bc2-navbuild/src/stage_tests.rs::terrain_slope_across_a_side] [test: rust/bc2-navbuild/src/detail_tests.rs::a_side_test_decides_where_it_answers] [test: rust/bc2-navbuild/src/detail_tests.rs::split_rule_f_by_the_step_d_by_the_test]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:939-1008]
+[doc: docs/dev/reference/kynapse-navigation-data.md:939-1008]
 
 NavKit today: the split rule with corner cuts (`navdetail`, Rust since NK3); the detailed rule is implemented but off.
 Round NKG3 implemented the split rule (`Switches::df_slope`, `navwalk.DF_SLOPE`: D sides between terrain cells
@@ -843,7 +843,7 @@ with DICE's D lines and F records cell by cell, as KYG-DF-1 was fitted.
 
 [data: vehicle D 8,597 lines (1,612 with 3+ points; 2,746 of 10,515 segments diagonal), F 2,162 records (897 diagonal); 881 areas with F, 311 balanced]
 [data: round NKS-rest2, OPFOR's sample files (`work\navsample`, `work\navsample_offline`, `work\navkit`): pitch 0.8 or 0.2 with capsule radius 0.4 in all but 4 (radius 0.2, 0.25, 0.3); no vehicle-shaped run]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:1009-1016]
+[doc: docs/dev/reference/kynapse-navigation-data.md:1009-1016]
 
 NavKit today: no D / F in vehicle files (`navvehicle.DETAIL` off). The runtime uses D / F only in straight-move tests
 (KYRT-MOVE-1), so vehicles may cut corners where DICE's would not.
@@ -984,7 +984,7 @@ the area link step below 0.62 m (DICE's unlinked steps start there, so 0.622 m w
 [data: round NKS-deep B, `rust/bc2-navbuild/examples/kynapse_df.rs` (the rule "step > StepMax / StepLength x pitch"): detailed terrain true / false 14,616 / 824,630 against the 0.175 m step's 14,010 / 48,791, detailed objects 3,398 / 220,430 against 2,451 / 181,096, normal-pitch objects found 787 / false 2,180 against 865 / 2,331]
 
 [inferred: three independently measured thresholds (0.62 m link step at pitch 0.8, the 0.775-0.780 slope band, about 0.17 m at pitch 0.2) agree with 0.28 / 0.36 = 0.778 within their measurement steps; the code that applies StepMax / StepLength was not traced]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:629-652]
+[doc: docs/dev/reference/kynapse-navigation-data.md:629-652]
 
 Round NKS-deep D found the ratio computed (KYG-PAR-4): the map builder stores StepMax / StepLength and its downward
 twin; where the exploration reads them (through a copy of the parameter block) is still not traced.

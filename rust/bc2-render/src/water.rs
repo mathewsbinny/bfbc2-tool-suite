@@ -18,7 +18,7 @@
 //!   `DepthBuffer` (the water's thickness, its colour and alpha): so `DepthBuffer` holds view distances, as DICE's
 //!   `psUnprojectDepthBuffer` makes them, and the factors are the projection's ([`depth_factors`]).
 //!
-//! **Choices the capture checks** (`EDITOR_ARCHITECTURE.md` 3.11): the program is the first main-pass one without a
+//! **Choices the capture checks** (`editor-architecture.md` 3.11): the program is the first main-pass one without a
 //! point light (key byte 0x37 is a variant number - 0 reads `DepthBuffer`, 1 does not; variant 0 drawn), `time` 0.
 
 use std::collections::HashMap;

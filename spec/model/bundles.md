@@ -42,7 +42,7 @@ the animation sound map. A level under a new name needs its own copies of them. 
 all of them under its own name, with markers hiding MP_005's.
 
 [code: rust/bc2-levelwrite/src/export.rs:457-480] [test: rust/bc2-levelwrite/src/export.rs::root_files_and_names]
-[doc: docs/editor/EDITOR_ARCHITECTURE.md:1030-1034]
+[doc: docs/dev/explanation/editor-architecture.md:1030-1034]
 
 ### PART-EMPTY-1: An empty partition file is a marker
 
@@ -111,7 +111,7 @@ with them absent.
 
 [test: retired: core/tests/test_spec_probes.py::registries]
 [data: stock package.mft: 518 vo/lang sources with no file in Dist or Package; streaming_vo de, es, fr, it, pl, ru absent; OPFOR's English copy]
-[doc: docs/editor/EDITOR_ARCHITECTURE.md:1044-1045]
+[doc: docs/dev/explanation/editor-architecture.md:1044-1045]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -157,7 +157,7 @@ When a new level loads a base level's bundle, it inherits that bundle's markers.
 the base hid (SP_01's level bundle hides `mp_common`'s neutral flag and spawn camera) must be copied into the new
 level's own bundle, which comes before the base's in the stack.
 
-[code: rust/bc2-levelwrite/src/export.rs:1085-1101] [doc: docs/editor/EDITOR_ARCHITECTURE.md:1062-1063]
+[code: rust/bc2-levelwrite/src/export.rs:1085-1101] [doc: docs/dev/explanation/editor-architecture.md:1062-1063]
 [test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
 
 ## 4. Precedence

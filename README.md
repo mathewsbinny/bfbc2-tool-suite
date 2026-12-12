@@ -5,7 +5,7 @@ share one core: level loading, a 3D view, picking and the game's data formats.
 
 Version: see `VERSION` and `CHANGELOG.md`. What is being worked on and what comes next: `ROADMAP.md`, generated from
 the task registry `tasks/registry/`, one file per lane (`tasks/README.md`). How changes are merged and versions released:
-`RELEASING.md`. **Pure Rust (`PX1`–`PX7` complete):** all 404 legacy Python scripts and `bc2-py` have been retired;
+`CONTRIBUTING.md`. **Pure Rust (`PX1`–`PX7` complete):** all 404 legacy Python scripts and `bc2-py` have been retired;
 every CLI command, converter, navmesh builder, QA harness, and the 3D map editor runs natively in Rust (`cargo test`
 and `bfbc2 baseline` enforce zero Python files via `tests/suite_invariants.rs`).
 
@@ -78,25 +78,25 @@ OPFOR's scripts stop with `SystemExit(<message>)`, which is exit code 1 too.
 | `bfbc2-anim-tools/` | **Granny tools** (`granny.py`): the soldier skeleton and animations - bones, tracks and curves decoded; a bone's position track moved (constant, quantized, re-quantized ramp) with the Granny CRC recomputed; orientation curves written (`set_orientations`); tracks added from a donor (`add_tracks`); Xbox 360 resources read and converted to the PC's format (`topc`), DICE's bone table renumbered onto another skeleton; reading and `to_pc` in the Rust core when it is built, `to_pc_many` / `roots` for many files on all cores; generated aim poses (`aimanim.py`) |
 | `bfbc2-bf1943-import/` | **Battlefield 1943 import**: the user's BF1943 Xbox 360 resources into BFBC2's PC formats, from the user's own copy - animations, skeletons and textures (`bf1943import.py`, a record per resource in `import.json`; the 3p undeploys get the tracks DICE adds), models (`meshport.py`), physics (`havokport.py`, Havok 4.6.1 -> 5.5.0; `mopp.py` decodes and checks the MOPP trees), DBX partitions (`dbxport.py` on BFBC2's own schema from `dbxcatalogue.py`; `bfbc2 dbxparity` / `portparity` against DICE's own conversions, `dbxparitylib.py` their library), effects (`effectport.py`) and merged emitter atlases (`emitteratlas.py`) |
 | `core/` | the shared core (Python over the Rust core, `bc2_native`): `.dbx` (reader and writer), `.fbrb` bundles (read, pack, unpack), terrain height fields and water; the level loader (entities, teams, collision, areas and routes); the 3D view with picking; `paths.py`, the one place that finds Project OPFOR BFBC2, its game copy, the built tools and the sibling projects (every tool's own locator wraps it) |
-| `bfbc2-map-editor/` | the map editor's README (build, run, what it does) and design document (`EDITOR_ARCHITECTURE.md`); its code is in `rust/bc2-editor` and the crates it names. The Map Inspector it grew from was retired in round GR1 (2026-11-20; `RETIRED.md`) |
+| `bfbc2-map-editor/` | the map editor's README (build, run, what it does) and design document (`docs/dev/explanation/editor-architecture.md`); its code is in `rust/bc2-editor` and the crates it names. The Map Inspector it grew from was retired in round GR1 (2026-11-20; `docs/dev/reference/retired-tools.md`) |
 | `bfbc2-navigation-studio/` | `overlay.py`: a reference level's AI layer against a level's NavKit build, and the anomalies of a NavKit build, as JSON (headless). The Navigation Studio's window was retired in round GR2 (2026-11-20): its views and edits are the map editor's AI workspace ("The map editor") |
 | `bfbc2-stockmp-ai/` | **stock-MP AI layer**: gives a stock multiplayer level AI spawners, AI orders and their event wiring (HasAI, PathfindingTypes, SectorOffsets, AI template), proposed from the level's own objectives and spawns, built into its bundles and checked offline (`bfbc2 stockmp`; library `stockmplib.py`) |
 
-**Planned** (see [DESIGN.md](DESIGN.md)). The user's plan of 2026-11-19 (`ROADMAP.md`): the bot AI debugger, the
+**Planned** (see [docs/dev/explanation/architecture.md](docs/dev/explanation/architecture.md)). The user's plan of 2026-11-19 (`ROADMAP.md`): the bot AI debugger, the
 tactical map authoring tool and the AI behaviour simulator become workspaces of the map editor rather than tools of
-their own (their plans: `bfbc2-map-editor/EDITOR_ARCHITECTURE.md` section 10). Planned tools get no folders of their
-own until they are built (`RETIRED.md`).
+their own (their plans: `docs/dev/explanation/editor-architecture.md` section 10). Planned tools get no folders of their
+own until they are built (`docs/dev/reference/retired-tools.md`).
 
 | Folder | Tool | Milestone |
 |---|---|---|
 | `rust/bc2-editor` (AI workspace) | M4 step 7: an in-game check that the game's AI uses a hand-made link (steps 1-6 - path test, editing, side files, `navkit apply`, install - are done) | M4 |
 | `bfbc2-automated-map-and-bot-test-harness/` | in-game tests: `testrun.bat` per level (on hold: the user paused in-game tests on 2026-11-20), bot traversal, stuck detection, squads and vehicles from OPFOR's telemetry | M6, then growing |
-| `rust/bc2-editor` (bot AI debugger workspace) | live view of the AI while the game runs (through Project OPFOR BFBC2): `bfbc2-map-editor/EDITOR_ARCHITECTURE.md` 10.2 | M6 |
-| `rust/bc2-editor` (tactical authoring workspace) | tactical annotations above the navigation data for bots: `EDITOR_ARCHITECTURE.md` 10.1 | M7 |
-| `bfbc2-diff-workbench/` | ImHex patterns for BC2 formats, format coverage and structure-aware diffs (`DESIGN.md` 4.7; LevelDiff became `bfbc2.exe leveldiff` and the map editor's Diff panel in round EX1) | alongside |
-| `rust/bc2-editor` (AI behaviour simulator workspace) | runs OPFOR's bot decision code on simplified maps, without the game: `EDITOR_ARCHITECTURE.md` 10.3 | with Goal 3 |
+| `rust/bc2-editor` (bot AI debugger workspace) | live view of the AI while the game runs (through Project OPFOR BFBC2): `docs/dev/explanation/editor-architecture.md` 10.2 | M6 |
+| `rust/bc2-editor` (tactical authoring workspace) | tactical annotations above the navigation data for bots: `docs/dev/explanation/editor-architecture.md` 10.1 | M7 |
+| `bfbc2-diff-workbench/` | ImHex patterns for BC2 formats, format coverage and structure-aware diffs (`docs/dev/explanation/architecture.md` 4.7; LevelDiff became `bfbc2.exe leveldiff` and the map editor's Diff panel in round EX1) | alongside |
+| `rust/bc2-editor` (AI behaviour simulator workspace) | runs OPFOR's bot decision code on simplified maps, without the game: `docs/dev/explanation/editor-architecture.md` 10.3 | with Goal 3 |
 
-The asset builder & validator, `bfbc2-asset-builder`, is part of the Project OPFOR BFBC2 repository (DESIGN.md
+The asset builder & validator, `bfbc2-asset-builder`, is part of the Project OPFOR BFBC2 repository (docs/dev/explanation/architecture.md
 section 4.9).
 
 `texqa`, `renderqa`, dbxport's emitter-gradient converter and `mesh.relayout`, on branches on 2026-11-10, are on
@@ -104,7 +104,7 @@ section 4.9).
 
 How the code is laid out: every tool, module and test finds the suite root from its own file and names the folders it
 imports from with `suite_paths.use(...)` (`suite_paths.py`, the one `sys.path` bootstrap); paths to OPFOR, the game
-copy, the tools and the sibling projects come from `core/bfbc2core/paths.py` (DESIGN.md section 3.5).
+copy, the tools and the sibling projects come from `core/bfbc2core/paths.py` (docs/dev/explanation/architecture.md section 3.5).
 
 ## The 3D tools and your GPU
 
@@ -117,7 +117,7 @@ shows the GPU it uses. On a laptop with two GPUs, Windows may give it the slower
 The map editor (`bin\bfbc2-editor.exe`; its code in `rust/bc2-editor`, `bc2-levelwrite`, `bc2-render` and
 `bc2-scene`) has its own folder since round FM1: **[bfbc2-map-editor/README.md](bfbc2-map-editor/README.md)** (what
 it does, how to build and run it, its command-line switches, `mapexport.exe`, its tests) and its design document,
-[bfbc2-map-editor/EDITOR_ARCHITECTURE.md](bfbc2-map-editor/EDITOR_ARCHITECTURE.md).
+[docs/dev/explanation/editor-architecture.md](docs/dev/explanation/editor-architecture.md).
 
 In short: view any map of the game copy (BFBC1, BFBC2, Vietnam and WW2 levels, the Package-only ones too), read-only;
 edit a copy of it as a **map project** (objects, gameplay, the AI workspace's navigation, layers, undo; the project
@@ -125,7 +125,7 @@ holds only the edits, never game files); see it as the game draws it (the game-a
 shaders); and export it as a new multiplayer level for any era and mode, installed and uninstalled by the editor itself
 (`bc2_install::mapedit`, round OR6; `bfbc2 install mapedit` and Project OPFOR's `mapedit_install.py` run the same; since round OR15 into any game copy - `bfbc2 settings game-folder <folder>` - with no Python and no Project OPFOR needed). `bfbc2 doctor` checks the setup and says how to fix what it finds (an anonymised report to paste into a bug report); `bfbc2 project share` copies a map project to give to others with no PC name or path in it. The exports are built and checked offline; none has been tested in the game yet (the
 user paused in-game tests on 2026-11-20). The Map Inspector (GR1) and the Navigation Studio's window (GR2) were
-folded into it and retired (`RETIRED.md`).
+folded into it and retired (`docs/dev/reference/retired-tools.md`).
 
 Run it (Rust as in "The Rust core" below; the first build takes a few minutes):
 
@@ -173,7 +173,7 @@ The later rounds' tests sit beside them: `tests\e2b.rs` and `tests\asset_browser
 ## The Rust core (required for the core formats, the console converters and NavKit's builds)
 
 `rust/` is a Cargo workspace: the start of the shared Rust core the map editor is built on
-(`bfbc2-map-editor/EDITOR_ARCHITECTURE.md` 3.8). Today it holds the binary DBX reader and writer, the FBRB bundle
+(`docs/dev/explanation/editor-architecture.md` 3.8). Today it holds the binary DBX reader and writer, the FBRB bundle
 reader and packer, the terrain, water and Havok collision readers, the shader database reader / writer, the cull tree tool's element reader and level search, and the level loader (a Rust scene), ported from
 `core/bfbc2core/dbx.py`, `fbrb.py`, `terrain.py`, `water.py`, `level.py` and NavKit's `levelobjects.py` / `hkpack.py`
 and proven identical to them on every corpus file, every bundle of the game copy and, entity by entity, on 18
@@ -204,7 +204,7 @@ and PE readers, `navsample.load`, `hpdtool.mesh_layout` / `mesh_coverage`, `audi
 console converter, the BF1943 importer's textures, meshes and effects, OPFOR's WW2 and Onslaught pipelines) and
 **NavKit's grid walks** (`navwalk.py`, the build itself since NK5 - `navbuild.py` retired in NK5-rest: every NavKit build and apply, the AI workspace's
 rebuilds included). Their Python twins were retired after the full test tier had passed on the Rust (140 of 140,
-2026-11-17), as `EDITOR_ARCHITECTURE.md` 3.8 rules for ported logic. Since 2026-11-18 (the full tier 173 of 173)
+2026-11-17), as `docs/dev/explanation/editor-architecture.md` 3.8 rules for ported logic. Since 2026-11-18 (the full tier 173 of 173)
 also **the Xbox 360 shader translation** (`bfbc2-shader-tools/xenos_hlsl.py`'s `translate` / `translate_many`:
 OPFOR's WW2 shader translation, `xdiff.py`), **the console sound, mesh, physics and Granny conversions**
 (`audio.py`'s EA-XAS encoder and decoder - `audio.convert`, OPFOR's WW2 sounds -, `mesh.convert`'s vertex loop,
@@ -212,7 +212,7 @@ OPFOR's WW2 shader translation, `xdiff.py`), **the console sound, mesh, physics 
 builds - and `granny.to_pc`, animations and skeletons) and **the rest of NavKit's generator** (the walkability rules,
 areas, tracing, route graphs and floods: every NavKit build), **`bfbc2core.navdata`** and **`bfbc2core.navpath`** (the
 path data NavKit's parity measures and the harness read; the path test) and
-**`navdiff.area_cells`** (round R1). And since round F1a (2026-11-18, `EDITOR_ARCHITECTURE.md` 3.8: format readers and
+**`navdiff.area_cells`** (round R1). And since round F1a (2026-11-18, `docs/dev/explanation/editor-architecture.md` 3.8: format readers and
 writers are ported, proven and retired too) **the core formats**: `bfbc2core.dbx` (`parse`, `to_xml`, `parse_many`,
 `to_xml_many`, `write`), `bfbc2core.fbrb` (`entries`, `names`, `read`, `read_many`, the cache, `pack`, `pack_many`,
 `unpack`), `bfbc2core.terrain`, `bfbc2core.water`, `bfbc2core.collision`, `bfbc2core.level.load` and
@@ -802,7 +802,7 @@ nothing (no game copy, no graphics adapter) and counts as skipped. Each passed e
 **CI.** `.github/workflows/checks.yml` runs on every push and pull request (Windows): cargo fmt, clippy `-D warnings`
 (the workspace and each bc2-cli tool group alone), the workspace's cargo tests, `bfbc2.exe --version` (the tests' dev build),
 `bc2tools tasks --check` and `bc2tools spec --check` (the latter not yet a gate: task SPEC-CITES1). Merge a branch into `main` once its checks are green
-(`RELEASING.md`). The game tier runs only where the game copy is.
+(`CONTRIBUTING.md`). The game tier runs only where the game copy is.
 
 **The Rust tiers** (round TS1). A whole-level editor, levelwrite or renderer test (whole levels prepared, opened,
 exported or drawn) is marked `#[ignore = "game tier: <why>"]` and runs in the game tier's `rust-game`; the quick tier

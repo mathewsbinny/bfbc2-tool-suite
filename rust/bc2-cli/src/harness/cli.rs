@@ -1,7 +1,7 @@
 //! `bfbc2 harness show|compare|list|import-log|ingame ...`: the map and bot test harness's command line
 //! (`harness.py`). `run` (round PX1: `hrun`) tests path data offline and hands the command line to the Python only
-//! where the Python would record an error; the harness never starts the game in any command. Its stdout is line-buffered
-//! (`sys.stdout.reconfigure(line_buffering=True)`): each line leaves as it is printed.
+//! where the Python would record an error; the harness never starts the game in any command. Its stdout is
+//! line-buffered (`sys.stdout.reconfigure(line_buffering=True)`): each line leaves as it is printed.
 
 #![allow(
     clippy::indexing_slicing,
@@ -25,7 +25,7 @@ use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error};
 
 const SOURCE: &str = r#""""BFBC2 map and bot test harness: offline tests of levels and their path data, saved per named run and compared
-between runs (DESIGN.md section 4.5, milestone M5; this folder's README).
+between runs (docs/dev/explanation/architecture.md section 4.5, milestone M5; this folder's README).
 
   harness.py run [<name>] [--levels sp_004_b,sp_009] [--files dice,navkit,installed] [--navkit auto|regress|build|<path {lv}>]
                  [--tests structure,reachability,battery,orders,offsets,parity,level] [--pairs 200] [--level-pairs 100]

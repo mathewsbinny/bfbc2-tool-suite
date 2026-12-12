@@ -661,7 +661,7 @@ by that many u32 offsets at +0x10.
     no measured benefit yet - NavKit's extra sectors outside DICE's generation bounds give most edge sectors a
     low neighbour, so the rule rarely applies until those bounds are reproduced.)
   - **What the game requires of a found path (observed at runtime, 2026-10-19; Project OPFOR BFBC2's probes and a short
-    disassembly of the caller - diagnosis only, see DESIGN.md):** the soldier's path request returns true or false;
+    disassembly of the caller - diagnosis only, see docs/dev/explanation/architecture.md):** the soldier's path request returns true or false;
     on true, the caller records whether the path is empty, ends exactly on the requested destination (x, y and z
     compared for equality, no tolerance) or ends elsewhere; an empty path is not followed, a path ending elsewhere
     goes through a further check on its last point, and both kinds go through more checks before being followed

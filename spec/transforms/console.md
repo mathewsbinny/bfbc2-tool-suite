@@ -28,7 +28,7 @@ class the executable lacks, is refused.
 [code: xenolith:middleware/havok/src/convert.rs:577-645] [code: xenolith:middleware/havok/src/convert.rs:745]
 [test: retired: bfbc2-console-convert/tests/test_havok.py::main] [test: xenolith:middleware/havok/src/convert_tests.rs::a_byte_converted_as_two_widths_is_refused] [test: xenolith:middleware/havok/src/convert_tests.rs::refusals_and_the_reference]
 [data: 400 HavokPhysicsData shared by the four Onslaught builds and the PC: all equivalent; all 594 of the four console levels convert]
-[doc: docs/formats/console_convert.md:58-73]
+[doc: docs/dev/reference/formats/console-convert.md:58-73]
 
 ### XCONS-TEX-1: Textures: the layout's length, the twin's picture, the console's flags
 
@@ -42,7 +42,7 @@ flags (TEX-FLAG-1). Formats the converter does not know are refused with the ref
 [code: rust/bc2-convert/src/texture.rs:272-310]
 [test: retired: bfbc2-console-convert/tests/test_texture.py::main] [test: rust/bc2-convert/src/texture_tests.rs::conversions_as_the_reference] [test: rust/bc2-convert/src/texture_tests.rs::refusals_carry_the_reference_messages]
 [data: 420 console textures of the Onslaught builds convert; of their PC twins of the same size and format 4 byte-identical, 188 the same picture re-encoded, 1 different art]
-[doc: docs/formats/console_convert.md:118-134]
+[doc: docs/dev/reference/formats/console-convert.md:118-134]
 
 ### XCONS-MESH-1: Meshes and mesh sets: values swapped, strips unrolled
 

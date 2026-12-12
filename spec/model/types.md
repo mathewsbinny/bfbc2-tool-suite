@@ -73,7 +73,7 @@ A container element's value byte (`formats/dbx.md`) carries no meaning in game d
 Writers write 0.
 
 [test: rust/bc2-formats/tests/spec_corpus.rs::dbx_elements] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: the container byte 0 on all 8,222,821 containers of 124,458 files]
-[data: dbx-tools FORMAT.md section 6: 0 on all 43,289 game files of that count] [doc: docs/formats/dbx.md:134]
+[data: dbx-tools FORMAT.md section 6: 0 on all 43,289 game files of that count] [doc: docs/dev/reference/formats/dbx.md:134]
 
 ### TYPE-ELEM-6: Empty instances
 
@@ -180,7 +180,7 @@ level corpus.
 
 [test: rust/bc2-formats/tests/spec_corpus.rs::type_values] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: level corpus scalars: kind 6 with 01 00 5,828,726; 01 01 3,684,061; 01 02 1,874; 01 06 292; 01 04 2; no other]
 [data: level corpus scalars: kind 6 with bytes 01 00 3,542,382; 01 01 2,325,640; 01 02 1,169; 01 06 256; 01 04 2; no other kind or first byte]
-[doc: docs/formats/dbx.md:134]
+[doc: docs/dev/reference/formats/dbx.md:134]
 
 ### TYPE-VAL-3: Text values
 
@@ -237,7 +237,7 @@ point (1.0 as `1`). The XML cannot be turned back into bytes without the type: D
 kind and size from a reference file (DBX-XML import rules). A tool that needs exact values reads the binary.
 
 [code: xenolith:engines/frostbite-core/src/dbx/number.rs:189-200] [test: xenolith:engines/frostbite-core/src/dbx/number.rs::number_texts]
-[doc: docs/formats/dbx.md:126-137]
+[doc: docs/dev/reference/formats/dbx.md:126-137]
 
 ### TYPE-NUM-4: Sizes 2 and 8
 

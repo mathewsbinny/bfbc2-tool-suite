@@ -261,7 +261,7 @@ sectors are one node. Their flags slots join them at load (KYN-NODE-2). Only the
 KYRT-PATH-3 gives the instructions that read the bit.
 
 [exe: masked compares 0x0105C066-0x0105C085, 0x0105C148, 0x01079A90-0x01079A96]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:566-570]
+[doc: docs/dev/reference/kynapse-navigation-data.md:566-570]
 
 ### KYRT-PATH-3: Where the owner bit is read
 
@@ -296,7 +296,7 @@ of the same kind. So D and F shape which straight shortcuts a bot takes, and whi
 and the route graph decide whether a path exists (KYM-DF-1).
 
 [exe: segment test 0x01072A60 (D +0x38 / +0x3C, E +0x40 / +0x44, F +0x48; segment against polyline 0x01071900), variant 0x01072D00; reached from 0x0058EF90 via 0x00F2D170, 0x00F2CF90, 0x01070E60, 0x010756A0, 0x01074B30]
-[doc: docs/navkit/research/KYNAPSE_SPEC.md:917-935]
+[doc: docs/dev/reference/kynapse-navigation-data.md:917-935]
 
 ### KYRT-LINK-1: Joining neighbouring sectors
 

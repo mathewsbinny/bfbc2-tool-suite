@@ -1,11 +1,11 @@
 //! DICE's placement tendencies as editor warnings (round V1, from round L1's study of the stock maps:
-//! `bfo:docs/research/suite/L1_placement_report.md`).
+//! `docs/dev/reference/dice-gameplay-placement/report.md`).
 //!
 //! [`measure`] reads a level partition's gameplay layout as L1's `l1_measure.py` does - the same metrics, the same
 //! names (`cq.flag_nn_dist`, `rush.stage_step` ...), the same definitions - and [`check`] holds each measurement
 //! against L1's rules (`l1_rules.json`): outside a rule's warning band a [`Severity::Warning`], inside it but outside
 //! the stock band a [`Severity::Note`], each with the stock range and L1's ID. The rules come from DICE's own levels,
-//! where none raises a warning (L1's `l1_rules_check.md`; V1 runs the Rust port over every stock level again).
+//! where none raises a warning (L1's `rules-check.md`; V1 runs the Rust port over every stock level again).
 //!
 //! What is read (L1's report, "Method"; every point on the XZ ground plane unless a height is named):
 //! - capture points: `UnableToChangeTeam` true = a team's base (HQ), else a flag (Conquest) or a Rush spawn base;

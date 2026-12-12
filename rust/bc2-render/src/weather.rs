@@ -5,8 +5,8 @@
 //!
 //! **Not from the data:** the key light's direction. `renderqa`'s fixed high sun ([`NOON_DIR`]) is used: the formula
 //! Project OPFOR measured on Wake Island from the sun's theta / phi points below the horizon for `MP_005`'s states, so
-//! how the engine turns them into `outdoorLightDir` is still open (`EDITOR_ARCHITECTURE.md` 3.11, the capture asked
-//! for).
+//! how the engine turns them into `outdoorLightDir` is still open (`docs/dev/explanation/editor-architecture.md` 3.11,
+//! the capture asked for).
 
 use std::collections::HashMap;
 

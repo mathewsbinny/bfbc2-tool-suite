@@ -1,7 +1,7 @@
-//! Round E3b's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12): the campaign checklist, a Vietnam-profile export
-//! of Operation Aurora (`SP_01`) with its own name and picture, and the two shared bundles an install patches (the
-//! localization overlay, the on-demand awards). Reads bfo's game copy (`BFO_ROOT`, or found above the suite),
-//! writes only temporary folders; skipped where there is no game copy.
+//! Round E3b's proofs on real data (`docs/dev/explanation/editor-architecture.md` 3.12): the campaign checklist, a
+//! Vietnam-profile export of Operation Aurora (`SP_01`) with its own name and picture, and the two shared bundles an
+//! install patches (the localization overlay, the on-demand awards). Reads bfo's game copy (`BFO_ROOT`, or found above
+//! the suite), writes only temporary folders; skipped where there is no game copy.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

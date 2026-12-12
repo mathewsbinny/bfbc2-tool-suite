@@ -30,8 +30,8 @@ bc2tools tasks --check             the registry valid, the files current (CI; th
 bc2tools tasks --fmt               the registry in its canonical form again, after a hand edit (each task into its
                                    lane's file)
 bc2tools tasks show <code>         one task with its scope, decisions and links (a code, alias or old code)
-bc2tools tasks merge <code>        at a round's merge: done, its CHANGELOG fragment, its version (RELEASING.md)
-bc2tools tasks cut [--version V]   CHANGELOG's Unreleased released as a version (RELEASING.md)
+bc2tools tasks merge <code>        at a round's merge: done, its CHANGELOG fragment, its version (CONTRIBUTING.md)
+bc2tools tasks cut [--version V]   CHANGELOG's Unreleased released as a version (CONTRIBUTING.md)
 bc2tools tasks next [--top N]      the launchable rounds in priority order (default 5), with est_h and why
 bc2tools tasks stale [--minutes M] running rounds quiet for more than M minutes (default 45), orphaned slots and acquires
 bc2tools tasks budget              est_h against actual_h per round and per priority group, with totals
@@ -117,10 +117,10 @@ The check fails on:
    `bc2tools tasks` and commit the registry with the regenerated files.
 2. **User-visible changes:** write them in `tasks/changes/<id>.md`, Keep a Changelog style: an optional lead
    paragraph, then `### Added` / `### Changed` / `### Fixed` / `### Removed` lists. Do not edit `CHANGELOG.md` or
-   `VERSION` on the branch: the version is assigned at the merge (`RELEASING.md`).
+   `VERSION` on the branch: the version is assigned at the merge (`CONTRIBUTING.md`).
 3. **Evidence:** append the round's section at the end of `rust/BENCHMARKS.md` and name it in the task's
    `benchmarks`.
-4. **Ready:** lane `merge`. **At the merge:** `bc2tools tasks merge <code>` (`RELEASING.md`).
+4. **Ready:** lane `merge`. **At the merge:** `bc2tools tasks merge <code>` (`CONTRIBUTING.md`).
 
 ## Merge conflicts
 

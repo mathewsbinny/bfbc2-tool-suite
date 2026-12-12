@@ -1,4 +1,4 @@
-//! The data architecture (round DA0, `docs/DATA_ARCHITECTURE.md`): one data root outside every repository, with
+//! The data architecture (round DA0, `docs/dev/explanation/data-root.md`): one data root outside every repository, with
 //! fixed categories, a registry of what each data set is, and the tools that check, plan and carry out the move to it.
 //!
 //! ```text

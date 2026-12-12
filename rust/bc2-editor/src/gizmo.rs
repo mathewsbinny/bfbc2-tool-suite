@@ -1,4 +1,4 @@
-//! The move and rotate gizmo (`EDITOR_ARCHITECTURE.md` 3.2, item 2): its handles on screen, which one is under the
+//! The move and rotate gizmo (`editor-architecture.md` 3.2, item 2): its handles on screen, which one is under the
 //! pointer, and what a drag of it does, in world or local axes. Drawn by the view over the 3D image (egui's painter)
 //! in the axis colours, the dragged handle in `selection` (design/project/README.md, "Gizmo and axes").
 //!

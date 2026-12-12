@@ -1,4 +1,4 @@
-//! levelwrite: one mutation API for a level partition (`EDITOR_ARCHITECTURE.md` 3.2, item 4), on
+//! levelwrite: one mutation API for a level partition (`docs/dev/explanation/editor-architecture.md` 3.2, item 4), on
 //! [`EditDbx`] - the port of `bfbc2-stockmp-ai/dbxbin.py` - so whatever an edit does not touch is written back byte
 //! for byte (the string table as stored until a string is added, then new strings at its end, as DbxEdit and
 //! `dbxbin` add them).

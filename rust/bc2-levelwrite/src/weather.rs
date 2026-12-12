@@ -1,6 +1,6 @@
-//! The weather of an exported level (round VW2, `EDITOR_ARCHITECTURE.md` 3.12 "Round VW2"): the project's choice
-//! of a weather state ([`crate::Op::SetWeather`]) written into the exported level. Research round WX0 found nothing
-//! baked depends on the sun, so a state is data only: no re-bake.
+//! The weather of an exported level (round VW2, `docs/dev/explanation/editor-architecture.md` 3.12 "Round VW2"): the
+//! project's choice of a weather state ([`crate::Op::SetWeather`]) written into the exported level. Research round WX0
+//! found nothing baked depends on the sun, so a state is data only: no re-bake.
 //!
 //! **How a level finds its weather** (spec RNDR-WTHR-5, -6): its weather entity (`WeatherSystemEntityData`, an
 //! instance of the level partition or the object of a placed blueprint under `weather/`) names a `WeatherSystem`
@@ -21,10 +21,10 @@
 //! - **`VW2b`, the donor's whole system swapped in:** the donor's system, every state, its Setup and static data
 //!   renamed under the level's folder, its resource beside it, its settings copied as the level's: the donor's sky.
 //!   The panorama and cloud textures keep their names (the closure copies them from the donor's bundle).
-//! - **`VW2c`, night:** DICE's one night (`r_mp02/ons_mp_002_night`, `MP_002`'s system, in the Onslaught Package) appended
-//!   as the template, its values kept, the reflection cube's `ReflectionEnvmapScale` scaled down and the level's own
-//!   sky panorama darkened by the state's panoramic layer (its `Trancparency`, DICE's spelling); lamps are placed with the editor's
-//!   tool only, never by the export.
+//! - **`VW2c`, night:** DICE's one night (`r_mp02/ons_mp_002_night`, `MP_002`'s system, in the Onslaught Package)
+//! appended as the template, its values kept, the reflection cube's `ReflectionEnvmapScale` scaled down and the level's
+//! own sky panorama darkened by the state's panoramic layer (its `Trancparency`, DICE's spelling); lamps are placed
+//! with the editor's tool only, never by the export.
 //!
 //! Night and rain exports are **off by default** and marked "not yet seen in game": the build refuses them unless the
 //! choice says `unseen_ok` (in-game tests are paused, 2026-11-20).

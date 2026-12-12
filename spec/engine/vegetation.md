@@ -56,7 +56,7 @@ far form a billboard (`BillboardShader`, `BillboardResolutionX` / `Y`), with win
 conversion of 2026-11-08).
 
 [data: spec/probes/terrain.py, 2026-11-22: 92 TreeMeshSet resources, 737 TreeMeshEntityData; TreeMeshAsset's 50 fields as listed]
-[doc: docs/formats/console_convert.md:221-223]
+[doc: docs/dev/reference/formats/console-convert.md:221-223]
 
 ## 2. Undergrowth
 

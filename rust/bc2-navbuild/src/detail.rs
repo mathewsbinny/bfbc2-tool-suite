@@ -1,7 +1,7 @@
 //! NavKit's detail features of one area (round NK3): the **broken sides**, the **D lines** and the **F cells**
-//! (`KYNAPSE_SPEC.md` 4.5, "D lines and F cells - the generator rule"). The Python (`navdetail.py`'s
-//! `broken_sides`, `f_cell_sets`, `d_sides`, `corner_cuts`, `d_lines`, `_components`, `_quarters`, `_loops`,
-//! `_simplify`, `f_cells`, `_f_point`) was retired in round NK3 against every call of every regression build
+//! (`docs/dev/reference/kynapse-navigation-data.md` 4.5, "D lines and F cells - the generator rule"). The Python
+//! (`navdetail.py`'s `broken_sides`, `f_cell_sets`, `d_sides`, `corner_cuts`, `d_lines`, `_components`, `_quarters`,
+//! `_loops`, `_simplify`, `f_cells`, `_f_point`) was retired in round NK3 against every call of every regression build
 //! (`rust/BENCHMARKS.md` "NK3").
 //!
 //! DICE's rule, measured on its files:

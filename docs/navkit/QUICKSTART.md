@@ -5,7 +5,7 @@ way around a level. You choose a level, NavKit measures the level in the running
 file. This page shows how to do that from start to finish.
 
 To learn how it works inside, read [README.md](README.md) and the
-[specification](research/KYNAPSE_SPEC.md).
+[specification](docs/dev/reference/kynapse-navigation-data.md).
 
 ## What works today
 

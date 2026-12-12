@@ -1,4 +1,4 @@
-# The suite's Rust core (bfbc2-map-editor/EDITOR_ARCHITECTURE.md 3.8): pure-Rust format libraries, their Python
+# The suite's Rust core (docs/dev/explanation/editor-architecture.md 3.8): pure-Rust format libraries, their Python
 # bindings, the command-line binary and the map editor.
 #
 #   cargo test                                   every crate's unit, integration and doc tests (bc2-editor's,

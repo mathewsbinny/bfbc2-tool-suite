@@ -1,6 +1,6 @@
 //! The operations of a map project's log, and what the log says about each object besides its partition data: its
 //! layer, folder and group, and how it was last placed on a surface (the sink depth stays with it when it is moved
-//! again: `EDITOR_ARCHITECTURE.md` 3.10, item 3).
+//! again: `docs/dev/explanation/editor-architecture.md` 3.10, item 3).
 //!
 //! An operation names existing entities by their guid and new ones by the UUID v5 guid they were given when made
 //! ([`crate::new_guid`]). One operation is one undo step, however many objects it touches (a gizmo drag of five

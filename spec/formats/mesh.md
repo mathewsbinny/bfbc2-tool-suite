@@ -38,7 +38,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 
 The u32 and u16 fields are in the platform's byte order.
 
-Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:117-155] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip] [test: retired: bfbc2-console-convert/tests/test_meshdata_native.py::main] [data: 2,255 distinct PC MeshData resources of the game copy parsed with this grammar, 0 failures (2026-11-19); 7,276 game MeshData and 2,571 Xbox 360 Onslaught MeshData parse (doc)] [doc: docs/formats/console_convert.md:162-171] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3158]
+Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:117-155] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip] [test: retired: bfbc2-console-convert/tests/test_meshdata_native.py::main] [data: 2,255 distinct PC MeshData resources of the game copy parsed with this grammar, 0 failures (2026-11-19); 7,276 game MeshData and 2,571 Xbox 360 Onslaught MeshData parse (doc)] [doc: docs/dev/reference/formats/console-convert.md:162-171] [doc: rust/BENCHMARKS_ARCHIVE_1.md:3158]
 
 ### MESH-HDR-2: `h0` is the mesh kind
 
@@ -65,7 +65,7 @@ Status: **verified** · Variants: PC
 Every PC MeshData has wide indices 0 (16-bit, LE) and an even *I*. Xbox 360 MeshData may have wide indices 1
 (32-bit BE); the converter narrows them to 16 bits (MESH-CONV-3), and the PC writer always writes 0.
 
-Evidence: [data: wide = 0 and I even in 2,255 of 2,255 distinct PC MeshData (2026-11-19)] [code: xenolith:engines/frostbite/src/meshdata.rs:192-194] [doc: docs/formats/console_convert.md:197-198] [test: rust/bc2-formats/tests/spec_corpus.rs::meshes] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: wide = 0 and I even in 4,265 of 4,265 distinct PC MeshData]
+Evidence: [data: wide = 0 and I even in 2,255 of 2,255 distinct PC MeshData (2026-11-19)] [code: xenolith:engines/frostbite/src/meshdata.rs:192-194] [doc: docs/dev/reference/formats/console-convert.md:197-198] [test: rust/bc2-formats/tests/spec_corpus.rs::meshes] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: wide = 0 and I even in 4,265 of 4,265 distinct PC MeshData]
 
 ### MESH-PART-1: Part record
 
@@ -85,7 +85,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 | bone count | u16 | *b* |
 | bones | u16 x *b* | skeleton bone indices the part's vertices use |
 
-Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:123-135] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip] [doc: docs/formats/console_convert.md:166-167]
+Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:123-135] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_header_round_trip] [doc: docs/dev/reference/formats/console-convert.md:166-167]
 
 ### MESH-PART-2: `fb` equals the bone count
 
@@ -93,7 +93,7 @@ Status: **verified** · Variants: PC
 
 A part's `fb` byte equals its u16 bone count.
 
-Evidence: [data: 7,191 of 7,191 parts of 2,255 distinct PC MeshData (2026-11-19)] [doc: docs/formats/console_convert.md:167] [test: rust/bc2-formats/tests/spec_corpus.rs::meshes] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 13,355 of 13,355 parts of 4,265 distinct PC MeshData]
+Evidence: [data: 7,191 of 7,191 parts of 2,255 distinct PC MeshData (2026-11-19)] [doc: docs/dev/reference/formats/console-convert.md:167] [test: rust/bc2-formats/tests/spec_corpus.rs::meshes] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 13,355 of 13,355 parts of 4,265 distinct PC MeshData]
 
 ### MESH-PART-3: Vertex addressing
 
@@ -104,7 +104,7 @@ uses the vertices from its lowest to its highest index; parts may share a vertex
 other parts' vertices), and a depth-only part's index range may cover several parts' triangles. The vertex offset
 is usually, but not always, a whole number of the part's own strides.
 
-Evidence: [code: xenolith:engines/frostbite/src/skinmesh.rs:72] [code: xenolith:engines/frostbite/src/meshconv.rs:251] [data: vertex offset a multiple of the stride in 7,058 of 7,191 PC parts, not in 133 (2026-11-19)] [doc: docs/formats/console_convert.md:173-181]
+Evidence: [code: xenolith:engines/frostbite/src/skinmesh.rs:72] [code: xenolith:engines/frostbite/src/meshconv.rs:251] [data: vertex offset a multiple of the stride in 7,058 of 7,191 PC parts, not in 133 (2026-11-19)] [doc: docs/dev/reference/formats/console-convert.md:173-181]
 
 ### MESH-PART-4: Strides
 
@@ -124,7 +124,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 is no restart index. BFBC2's PC meshes are lists only (k = 3 in every part); BF1943 draws tree bark and some
 depth-only parts as strips (81 parts).
 
-Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:100-130] [test: xenolith:engines/frostbite/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::quick] [data: k = 3 in 7,191 of 7,191 PC parts (2026-11-19)] [doc: docs/formats/console_convert.md:173-181]
+Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:100-130] [test: xenolith:engines/frostbite/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::quick] [data: k = 3 in 7,191 of 7,191 PC parts (2026-11-19)] [doc: docs/dev/reference/formats/console-convert.md:173-181]
 
 ### MESH-PRIM-2: A strip as a list
 
@@ -135,7 +135,7 @@ equal (degenerate), and writing it as `(a, b, c)` for even `i` and `(b, a, c)` f
 needs lists (MESH-PRIM-1), so a ported strip part must be unrolled; the converter appends the unrolled indices after
 the existing ones so no other part's first index moves.
 
-Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:114-130] [test: xenolith:engines/frostbite/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::game] [doc: docs/formats/console_convert.md:177-180]
+Evidence: [code: xenolith:engines/frostbite/src/meshconv.rs:114-130] [test: xenolith:engines/frostbite/src/meshconv.rs::strips] [test: retired: bfbc2-console-convert/tests/test_trees.py::game] [doc: docs/dev/reference/formats/console-convert.md:177-180]
 
 ### MESH-LIST-1: The four part lists
 
@@ -180,7 +180,7 @@ A layout element's format byte (SHDB-LAY-1) gives its size:
 
 Any other format is refused by the converter.
 
-Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:37-47] [code: xenolith:engines/frostbite/src/meshconv.rs:161-173] [test: xenolith:engines/frostbite/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert] [doc: docs/formats/console_convert.md:185-187]
+Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:37-47] [code: xenolith:engines/frostbite/src/meshconv.rs:161-173] [test: xenolith:engines/frostbite/src/mesh_tests.rs::refuses_what_the_reference_does_not_convert] [doc: docs/dev/reference/formats/console-convert.md:185-187]
 
 ### MESH-VTX-2: Element usages
 
@@ -191,7 +191,7 @@ The usage byte: 0 texture coordinate, 1 position, 2 bone indices, 3 bone weights
 usage-0 stream-0 element of format half2 or float2, else the first usage-0 stream-0 element of another float
 format (soldiers start with a half4 that is not the texture's).
 
-Evidence: [code: xenolith:engines/frostbite/src/skinmesh.rs:40-54] [code: xenolith:engines/frostbite/src/meshconv.rs:132-150] [test: retired: tests/test_converter_units.py::texcoords] [doc: docs/formats/console_convert.md:187-190]
+Evidence: [code: xenolith:engines/frostbite/src/skinmesh.rs:40-54] [code: xenolith:engines/frostbite/src/meshconv.rs:132-150] [test: retired: tests/test_converter_units.py::texcoords] [doc: docs/dev/reference/formats/console-convert.md:187-190]
 
 ### MESH-VTX-3: PC weapons
 
@@ -200,7 +200,7 @@ Status: **observed** · Variants: PC
 PC weapon meshes bind one bone per vertex (all four indices equal, weights 255, 0, 0, 0); normal, tangent and
 binormal have w = 1; the binormal is -(normal x tangent), + where the texture is mirrored.
 
-Evidence: [data: DICE's PC weapon meshes, recorded in the converter's format notes] [doc: docs/formats/console_convert.md:191-192]
+Evidence: [data: DICE's PC weapon meshes, recorded in the converter's format notes] [doc: docs/dev/reference/formats/console-convert.md:191-192]
 
 ## Xbox 360 -> PC conversion
 
@@ -234,7 +234,7 @@ console region each get the window of vertices they use, at an offset that keeps
 vertex no element fills are zero. The index buffer is converted whole: byte-swapped, 32-bit console indices narrowed
 to 16 bits.
 
-Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:236] [test: xenolith:engines/frostbite/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_mesh_decode.py::bfbc2_xbox] [doc: docs/formats/console_convert.md:194-200] [doc: rust/BENCHMARKS_ARCHIVE_1.md:766-767]
+Evidence: [code: xenolith:engines/frostbite/src/mesh.rs:236] [test: xenolith:engines/frostbite/src/mesh_tests.rs::vertices_in_order_with_zeroed_gaps] [test: retired: bfbc2-console-convert/tests/test_mesh_decode.py::bfbc2_xbox] [doc: docs/dev/reference/formats/console-convert.md:194-200] [doc: rust/BENCHMARKS_ARCHIVE_1.md:766-767]
 
 ## Mesh sets
 
@@ -251,7 +251,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 
 The file ends exactly after the last LOD: a reader refuses bytes after it.
 
-Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:277-351] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip] [test: retired: bfbc2-console-convert/tests/test_meshdata_native.py::main] [data: 1,428 distinct PC mesh sets of the game copy (1,006 rigid, 196 composite, 176 skinned, 50 tree) read to their last byte; a = 42 and z = 0 in all (2026-11-19)] [doc: docs/formats/console_convert.md:206-216]
+Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:277-351] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip] [test: retired: bfbc2-console-convert/tests/test_meshdata_native.py::main] [data: 1,428 distinct PC mesh sets of the game copy (1,006 rigid, 196 composite, 176 skinned, 50 tree) read to their last byte; a = 42 and z = 0 in all (2026-11-19)] [doc: docs/dev/reference/formats/console-convert.md:206-216]
 
 ### MSET-LOD-1: LOD record
 
@@ -272,7 +272,7 @@ Status: **verified** · Variants: PC, Xbox 360, BF1943
 | billboard | cstr billboard shader ('' when none), u32 (0 or 1; meaning unknown) | Tree |
 | bones | u32 count *b*, *b* x u32 skeleton bones, *b* x u32 bone-name hashes | Skinned (no flag byte) |
 
-Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:285-345] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip] [data: PC LODs 2026-11-19: x = 0 and extra = 0 in all 2,246; rigid flag 0 x 1,431 / 1 x 20, composite 0 x 370 / 1 x 95, tree 0 x 83; tree value 0 x 79 / 1 x 4] [doc: docs/formats/console_convert.md:206-216]
+Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:285-345] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip] [data: PC LODs 2026-11-19: x = 0 and extra = 0 in all 2,246; rigid flag 0 x 1,431 / 1 x 20, composite 0 x 370 / 1 x 95, tree 0 x 83; tree value 0 x 79 / 1 x 4] [doc: docs/dev/reference/formats/console-convert.md:206-216]
 
 ### MSET-LOD-2: A LOD's size is its MeshData's buffers + 12
 
@@ -281,7 +281,7 @@ Status: **verified** · Variants: PC, Xbox 360
 A LOD's `size` is its MeshData's vertex bytes + index bytes + 12, not the MeshData file's length. A writer that
 changes a MeshData's buffers must update the set's `size`.
 
-Evidence: [data: game copy 2026-11-19: 2,426 of 2,440 PC LODs with their MeshData (rigid 1,505 / 1,505, composite 471 / 471, tree 86 / 86, skinned 364 / 378 - 14 skinned LODs differ); all 2,463 Xbox 360 and 619 PC mp_common LODs (doc)] [doc: docs/formats/console_convert.md:218-219] [test: rust/bc2-formats/tests/spec_corpus.rs::meshes] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 4,265 of 4,265 distinct mesh set LODs with their MeshData (rigid 2,610, composite 879, skinned 618, tree 158): no exception in DICE's files (the 14 skinned LODs of the 2026-11-19 count were not DICE's)]
+Evidence: [data: game copy 2026-11-19: 2,426 of 2,440 PC LODs with their MeshData (rigid 1,505 / 1,505, composite 471 / 471, tree 86 / 86, skinned 364 / 378 - 14 skinned LODs differ); all 2,463 Xbox 360 and 619 PC mp_common LODs (doc)] [doc: docs/dev/reference/formats/console-convert.md:218-219] [test: rust/bc2-formats/tests/spec_corpus.rs::meshes] [data: DICE's bundles of the game copy (dated before 2013: 1,021), round SPV1 2026-11-22: 4,265 of 4,265 distinct mesh set LODs with their MeshData (rigid 2,610, composite 879, skinned 618, tree 158): no exception in DICE's files (the 14 skinned LODs of the 2026-11-19 count were not DICE's)]
 
 ### MSET-LOD-3: The flag byte by game
 
@@ -291,7 +291,7 @@ BFBC2's rigid, composite and tree sets (PC and Xbox 360) have the flag byte in e
 BF1943's rigid sets do not (each LOD one byte shorter). A set read without it is written with flag 0 in BFBC2's
 form.
 
-Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:278] [code: xenolith:engines/frostbite/src/meshdata.rs:296-302] [test: retired: bfbc2-console-convert/tests/test_meshdata_native.py::main] [doc: docs/formats/console_convert.md:211]
+Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:278] [code: xenolith:engines/frostbite/src/meshdata.rs:296-302] [test: retired: bfbc2-console-convert/tests/test_meshdata_native.py::main] [doc: docs/dev/reference/formats/console-convert.md:211]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 
@@ -321,7 +321,7 @@ Status: **observed** · Variants: PC, BF1943
 A tree mesh set's parts are its levels (trunk, branches, fronds), named `lod<N>|<level name>`; the billboard
 shader names the card drawn far away.
 
-Evidence: [data: BFBC2's 92 PC tree mesh sets and BF1943's 13 (doc)] [doc: docs/formats/console_convert.md:221-223]
+Evidence: [data: BFBC2's 92 PC tree mesh sets and BF1943's 13 (doc)] [doc: docs/dev/reference/formats/console-convert.md:221-223]
 
 ### MSET-WRITE-1: The PC writer
 
@@ -331,7 +331,7 @@ A mesh set is written in little-endian in MSET-HDR-1 / MSET-LOD-1 order, the fla
 BFBC2's PC tree sets and the Garand / Type 5 PC sets read and write back byte-identical; every console rigid,
 composite and skinned set writes back at the same length.
 
-Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:366-420] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip] [test: retired: bfbc2-console-convert/tests/test_trees.py::game] [doc: docs/formats/console_convert.md:219-223]
+Evidence: [code: xenolith:engines/frostbite/src/meshdata.rs:366-420] [test: xenolith:engines/frostbite/src/meshdata.rs::mesh_sets_round_trip] [test: retired: bfbc2-console-convert/tests/test_trees.py::game] [doc: docs/dev/reference/formats/console-convert.md:219-223]
 
 ## Open questions
 

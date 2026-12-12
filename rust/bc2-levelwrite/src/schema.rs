@@ -2,7 +2,7 @@
 //! field path) the shapes the data has (`shape`), whether its 4-byte numbers read as whole numbers or as decimals
 //! (`looks_whole`, `is_whole`), and the texts it takes. A field is written only in the type this evidence shows: a
 //! 4-byte number whose values never say whole or decimal is refused unless the value is 0 (the same bits either way;
-//! `author.py`'s rule), where DbxEdit's import would guess a decimal (`EDITOR_ARCHITECTURE.md` 3.2, item 4).
+//! `author.py`'s rule), where DbxEdit's import would guess a decimal (`editor-architecture.md` 3.2, item 4).
 //!
 //! The catalogue itself walks every partition of the game copy (minutes, in Python); the editor scans the
 //! partitions it edits (the level partition, its static groups) the same way in milliseconds. Every instance is

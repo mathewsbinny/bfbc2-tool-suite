@@ -1,5 +1,5 @@
-//! Every name of an exported level, edited and checked together (round EX1, `EDITOR_ARCHITECTURE.md` 3.12 "The
-//! level's names").
+//! Every name of an exported level, edited and checked together (round EX1,
+//! `docs/dev/explanation/editor-architecture.md` 3.12 "The level's names").
 //!
 //! What the data says (OPFOR's game copy: 83 level descriptions, every level folder, `maps.ini`, OPFOR's server
 //! browser `src\dll\server_browser.cpp`, the loader movie's `initLoadingScreen`):

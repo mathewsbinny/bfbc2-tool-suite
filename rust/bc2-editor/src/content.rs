@@ -14,7 +14,7 @@
 //! Categories come from the blueprint's data where it was read ([`Category::of_blueprint`]: its object's type, its
 //! health states) and from its path otherwise. Thumbnails: a type icon until rendered ones exist; the renderer
 //! (round R5's `bc2-render`) writes them to [`thumbnail_file`] and the browser shows a file there instead of the
-//! icon - the hook for those rounds. The safety checks of `EDITOR_ARCHITECTURE.md` 3.3 (a cull shape somewhere,
+//! icon - the hook for those rounds. The safety checks of `editor-architecture.md` 3.3 (a cull shape somewhere,
 //! collision, references that resolve) belong to a later round; until then an entry the level does not place says so.
 
 use std::collections::{BTreeMap, HashMap, HashSet};

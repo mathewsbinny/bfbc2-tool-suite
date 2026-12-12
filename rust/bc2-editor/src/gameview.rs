@@ -1,4 +1,4 @@
-//! The 3D view's "Game-accurate" mode (rounds R5, R5b and R5c, `EDITOR_ARCHITECTURE.md` 3.11): the level drawn as
+//! The 3D view's "Game-accurate" mode (rounds R5, R5b and R5c, `editor-architecture.md` 3.11): the level drawn as
 //! BFBC2's Direct3D 11 renderer draws it - DICE's own compiled shaders, textures, material constants and render
 //! states from the level's `Dx11_Single.res`, under its weather's light, then DICE's own post-process (`bc2_render`).
 //!

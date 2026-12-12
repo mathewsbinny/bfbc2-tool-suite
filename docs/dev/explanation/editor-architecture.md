@@ -8,7 +8,7 @@ each round recorded here what it built and why, so the document now has three ki
   3.8's crates and measurements, 3.10's "Done in round" lists, 3.11 (the game-accurate view), 3.12 (the export) and
   section 9 (what each retired GUI had and where it went in the editor).
 - **The 2026-11-16 plan as written**, kept for its reasoning; where it differs from what was built, the built
-  part wins: section 2 (what existed then: much of it has since been ported to Rust or retired, `RETIRED.md`), 3.2,
+  part wins: section 2 (what existed then: much of it has since been ported to Rust or retired, `docs/dev/reference/retired-tools.md`), 3.2,
   3.3 and 3.5 (the Python `levelwrite.py`, `mapedit apply` and the Map Inspector's edit mode became the Rust
   crates, `mapexport` and the editor).
 - **Moved to battlefield-opfor's knowledge base** in round KB2 (2026-11-28), each section left with a pointer: the
@@ -27,13 +27,13 @@ WW2 mode.
 ## 2. What already exists to build on
 
 As surveyed on 2026-11-16, before the editor. Most of these pieces have since been ported to the Rust core or retired
-(the Python 3D view, `culltree.py`'s and `stockmp.py`'s command lines, DbxEdit: `RETIRED.md`); the installer is
+(the Python 3D view, `culltree.py`'s and `stockmp.py`'s command lines, DbxEdit: `docs/dev/reference/retired-tools.md`); the installer is
 `bc2_install` and the level writer `bc2_levelwrite`.
 
 | Need | Existing piece | Gap |
 |---|---|---|
 | Load a level: entities, transforms, blueprints, teams, areas, routes | `core/bfbc2core/level.py` (`load`, `Entity`, `resolve_blueprints`, `assign_teams`, `shapes_of`) | Loads only a NavKit-prepared level (`levels\<lv>\dist` in the prepared-levels folder, `<data root>\work\prepared-levels\bfo`); no save path |
-| 3D view, camera, picking | `core/bfbc2core/viewer.py` (moderngl + GLFW + imgui-bundle; `Viewer.pick`, `project`; retired in round RT3, `RETIRED.md`: the editor's own view replaced it) | Geometry is uploaded once (`_init`); no moving, adding or removing objects; no gizmo |
+| 3D view, camera, picking | `core/bfbc2core/viewer.py` (moderngl + GLFW + imgui-bundle; `Viewer.pick`, `project`; retired in round RT3, `docs/dev/reference/retired-tools.md`: the editor's own view replaced it) | Geometry is uploaded once (`_init`); no moving, adding or removing objects; no gizmo |
 | Edit log, undo, apply, install | Navigation Studio: `navtune.py` side file (operations, `by`/`when`, base sha1, undo/redo), `editing.py` (save, then `navkit apply`, then install/restore) | Built for navigation operations only |
 | Add an entity to a level partition | `bfbc2-stockmp-ai/author.py` + `dbxbin.py`: clones a prototype, UUIDv5 guids, transforms, `EventConnections`, `LevelData.Objects` | One of three DBX mutation codebases (also DbxEdit and `core/dbx.py`'s writer) |
 | Validate a built level offline | `bfbc2-stockmp-ai/validate.py` (9 checks); `culltree.py verify`; `renderqa.py`; the harness; OPFOR's `qa_checks.py` and `wake_install --plan` checks | Spread across tools, not one gate |
@@ -146,7 +146,7 @@ The 2026-11-16 plan, in Python terms. As built: the scene is `rust/bc2-scene`, t
 1. **Dynamic scene** (`viewer.py`): per-object transforms, so an object moves without uploading the level again,
    and add/remove of a batch. This is the largest change to the core.
 2. **Gizmo:** translate, rotate, snap to the terrain and to a grid, and local or world axes.
-3. **Selection:** box and polygon selection and a command log. These are planned in DESIGN.md 3.3 and today exist
+3. **Selection:** box and polygon selection and a command log. These are planned in docs/dev/explanation/architecture.md 3.3 and today exist
    only in the Navigation Studio.
 4. **`levelwrite.py`:** one DBX mutation API for the level partition. It clones a prototype, makes UUIDv5 guids,
    sets transforms and typed fields from `dbxcatalogue`'s schema, and wires `LevelData.Objects` and
@@ -402,7 +402,7 @@ The editor must be very fast and use parallelism. The user chose a **hybrid Rust
   173): DbxEdit.exe and FbrbTool.exe are retired, their answers recorded (`core/tests/*_golden*.json`); DbxEditGUI,
   built on DbxEdit.cs, was folded into this editor as the DBX inspector in round GR4 and retired with it (9.4).
 - The suite's GUIs (Map Inspector, Navigation Studio, NavKit's window, DbxEditGUI, the launcher) are rebuilt in Rust
-  (`egui`, the shared design language, `DESIGN.md`) inside the map editor application, as its views and workspaces.
+  (`egui`, the shared design language, `docs/dev/explanation/architecture.md`) inside the map editor application, as its views and workspaces.
   Each Python GUI stays until its replacement works. **Status (G2, 2026-11-18):** the editor application's shell and
   its read-only map view (`rust/bc2-editor`, the "View a map" of 3.9; round G1), with 3.10's decisions on it (round
   G2): faction team labels, the 3D view's own tokens and the third neutral, the Help menu, and levels prepared from
@@ -1750,7 +1750,7 @@ ONS_MP_004 - of every type the first, middle and last, every 50th group member, 
 referenced - 102,243 fields, 35,263 references, 1,939 referrers, all identical; the inspector's answers kept as
 digests in `rust/bc2-editor/tests/data/inspector_props_*.json.gz`). The folder kept this plan and a README saying
 where each feature went (this table) until round FM1 moved the plan to `bfbc2-map-editor/` and deleted the folder
-(`RETIRED.md`); nothing else in the suite or OPFOR used its code.
+(`docs/dev/reference/retired-tools.md`); nothing else in the suite or OPFOR used its code.
 
 ### 9.2 Navigation Studio (`bfbc2-navigation-studio`: `studio.py`, `editing.py`, `overlay.py`): retired in GR2
 
@@ -1796,7 +1796,7 @@ browser's **Meshes** mode, then retired the page. The picture command line stays
 | Several meshes side by side (`stack_models`) | **Added in GR3**: Shift+click in Place Objects or Meshes adds to the comparison (laid out by `stack_models`, identical offsets); Remove, Clear comparison | - |
 | The level of detail (`--lod`) | **Added in GR3**: the LOD list of the mesh's levels | - |
 | `--png` (side / top / front, size): a picture | Yes: the Side, Top and Front presets are `render`'s framing and drawing, pixel for pixel; Save picture writes `work\tools_out\meshview\<names>_<view>.png` (1200 px, the command line's grey) | The command line stays (the user's plan) |
-| The page itself (a file holding the models and textures, three.js from a CDN) | Not carried over: the preview draws in the editor, nothing to share or to fetch | `meshview.page()` retired in round OR4: Project OPFOR's WW2 tools (`attachments.py`, `scopes.py`) write their preview pages with `bc2_convert::meshview::page` (`RETIRED.md`) |
+| The page itself (a file holding the models and textures, three.js from a CDN) | Not carried over: the preview draws in the editor, nothing to share or to fetch | `meshview.page()` retired in round OR4: Project OPFOR's WW2 tools (`attachments.py`, `scopes.py`) write their preview pages with `bc2_convert::meshview::page` (`docs/dev/reference/retired-tools.md`) |
 
 Beyond the page (the round's brief): **destruction states** (a blueprint's health states pick its mesh parts, as the
 simplified view does: Intact, each stage, Destroyed, Every part); **textures per channel** (each part's shader entry
@@ -1861,7 +1861,7 @@ window headless (Apply gives `dbxedit edit setfield=`'s bytes) and the project r
 ## 10. Planned workspaces: tactical authoring, the bot AI debugger, the AI behaviour simulator (round FM1, 2026-11-20)
 
 Moved to battlefield-opfor's knowledge base in round KB2 (2026-11-28): `bfo:docs/plans/map-editor.md`, "Planned workspaces". Three tools
-of `DESIGN.md`'s first plan (2026-10-16), never built, became workspaces of the editor (round FM1, 2026-11-20);
+of `docs/dev/explanation/architecture.md`'s first plan (2026-10-16), never built, became workspaces of the editor (round FM1, 2026-11-20);
 nothing here is scheduled: each waits for Project OPFOR's bot layer (`ROADMAP.md`).
 
 ### 10.1 Tactical authoring (milestone M7, when OPFOR's bot layer takes shape)

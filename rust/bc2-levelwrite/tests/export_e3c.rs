@@ -1,7 +1,7 @@
-//! Round E3c's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12): each set's announcer voice-over as its stock
-//! levels have it, and a WW2-profile export of Operation Aurora (`SP_01`) whose mode layer's triggers resolve to the
-//! donor's own (BF1943's) banks. Reads bfo's game copy (`BFO_ROOT`, or found above the suite), writes only a
-//! temporary folder; skipped where there is no game copy.
+//! Round E3c's proofs on real data (`docs/dev/explanation/editor-architecture.md` 3.12): each set's announcer
+//! voice-over as its stock levels have it, and a WW2-profile export of Operation Aurora (`SP_01`) whose mode layer's
+//! triggers resolve to the donor's own (BF1943's) banks. Reads bfo's game copy (`BFO_ROOT`, or found above the suite),
+//! writes only a temporary folder; skipped where there is no game copy.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

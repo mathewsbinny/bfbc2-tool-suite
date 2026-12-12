@@ -75,7 +75,7 @@ A round that only adds or fixes leaves `VERSION` alone; its entries wait in **Un
 - **The game tier** still runs only on the development PC, because it needs the game copy. CI runs the quick tier's
   game-free checks (`bc2tools test quick --no-game` runs the same on a PC).
 
-A round that retires a tool or folder follows `RETIRED.md`'s checklist (proven equal on recorded data, nothing
+A round that retires a tool or folder follows `docs/dev/reference/retired-tools.md`'s checklist (proven equal on recorded data, nothing
 pointing at it, the hub and OPFOR updated, then deleted) and adds its row there.
 
 Branch protection (requiring the checks before a merge) is not switched on; that is the repository owner's choice.

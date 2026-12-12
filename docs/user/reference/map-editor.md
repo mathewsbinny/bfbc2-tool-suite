@@ -10,7 +10,7 @@ This folder holds the editor's documents; its code is in the suite's `rust\` wor
 
 | File or folder | What |
 |---|---|
-| [EDITOR_ARCHITECTURE.md](EDITOR_ARCHITECTURE.md) | the design record: rulings (sections 1 and 6), the architecture as each round built it (3.1 - 3.12), the 2026-11-16 plan's order of work (section 5, kept as written), known risks (8), the older GUIs folded in (section 9: the Map Inspector, the Navigation Studio, the mesh viewer, DbxEditGUI, LevelDiff), the planned AI workspaces (section 10: tactical authoring, the bot AI debugger, the AI behaviour simulator) |
+| [docs/dev/explanation/editor-architecture.md](docs/dev/explanation/editor-architecture.md) | the design record: rulings (sections 1 and 6), the architecture as each round built it (3.1 - 3.12), the 2026-11-16 plan's order of work (section 5, kept as written), known risks (8), the older GUIs folded in (section 9: the Map Inspector, the Navigation Studio, the mesh viewer, DbxEditGUI, LevelDiff), the planned AI workspaces (section 10: tactical authoring, the bot AI debugger, the AI behaviour simulator) |
 | [placement/](placement/README.md) | round L1's measurements of DICE's gameplay layouts: the rules the Problems panel checks and the auto layout's input |
 | `..\rust\bc2-editor` | the application, binary `bfbc2-editor.exe`: the window, the views, the workspaces, Help, the Export window |
 | `..\rust\bc2-levelwrite` | the level writer and the map project (`<name>.mapedit.json` and its operation log), the export, and the `mapexport.exe` command line |
@@ -21,8 +21,8 @@ This folder holds the editor's documents; its code is in the suite's `rust\` wor
 | `..\rust\bc2-terragen` | the terrain generator behind Create level's Generate |
 
 The editor grew out of the Python **Map Inspector**, retired in round GR1 (2026-11-20); the **Navigation Studio**
-became its AI workspace in round GR2 (2026-11-20). What each had and where it went: EDITOR_ARCHITECTURE.md 9.1 and
-9.2; when they went and how to get them back: [RETIRED.md](../RETIRED.md). Its rounds and their figures:
+became its AI workspace in round GR2 (2026-11-20). What each had and where it went: docs/dev/explanation/editor-architecture.md 9.1 and
+9.2; when they went and how to get them back: [docs/dev/reference/retired-tools.md](docs/dev/reference/retired-tools.md). Its rounds and their figures:
 [ROADMAP.md](../ROADMAP.md) (Done) and `..\rust\BENCHMARKS.md` (one section per round); what changed for users:
 [CHANGELOG.md](../CHANGELOG.md).
 
@@ -115,7 +115,7 @@ campaign levels included, whose campaign parts the export's checklist strips; or
 RAW of 1024 / 2048 samples a side, or 1025 / 2049, its size, height range, water level and the set its content
 comes from - or **Generate**, the terrain generator's settings (biome, size, seed, water, relief); either way on a
 base level whose terrain it replaces, with the base's vegetation placed again on the new ground. The project opens on
-the new terrain and the export writes it as the level's own (rounds E7-TG3 and TG4, EDITOR_ARCHITECTURE.md 3.10, "Done
+the new terrain and the export writes it as the level's own (rounds E7-TG3 and TG4, docs/dev/explanation/editor-architecture.md 3.10, "Done
 in round G4"). **Back** goes up a step.
 
 **Editing a map (rounds E2, E2b).**
@@ -194,7 +194,7 @@ Guadalcanal against DbxEdit and the Python `dbxbin` reference: `rust/BENCHMARKS.
 draws it: DICE's own Direct3D 11 shaders, textures and the level's light, pixel for pixel against the C++ render
 harness. Since R5c it is interactive and editable: edits show at once and picking works in it. Round R5d
 (2026-11-21) closed its visual gaps (Wake Island's black terrain cells, the sky pass, levels of detail) and R5e the
-WW2 open sea; what is left, with reasons, is in `rust/BENCHMARKS.md` "R5d" (EDITOR_ARCHITECTURE.md 3.11).
+WW2 open sea; what is left, with reasons, is in `rust/BENCHMARKS.md` "R5d" (docs/dev/explanation/editor-architecture.md 3.11).
 
 **Exporting a map (rounds E3 - E3d).** "Export as a multiplayer level" (command palette) opens the Export window:
 
@@ -249,7 +249,7 @@ edges, traversals, notes) are operations of the project's log, saved with it and
 (`navtune.json`); **Build with these edits** runs NavKit's apply in the editor itself (the code `bfbc2.exe navkit
 apply` runs: the same files and lines, shown as they come, with **Cancel the build**), and **Install into the game** /
 **Restore DICE's original** show what they write in the game copy's AI path data before they run. Placing AI
-spawners and orders, routes and the cross-domain links come later (EDITOR_ARCHITECTURE.md 3.4a, the old plan's step
+spawners and orders, routes and the cross-domain links come later (docs/dev/explanation/editor-architecture.md 3.4a, the old plan's step
 E5a; the export's AI layer is ROADMAP.md's A2-rest); the
 tactical authoring, bot AI debugger and AI behaviour simulator workspaces after that (section 10).
 

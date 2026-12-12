@@ -211,7 +211,7 @@ Objects that share a slot are shown and hidden together. A static placed object 
 and treated as indestructible (it is in no cull tree), which is why objects added to a level need leaves.
 
 [data: Napisal's ONS_MP_008 port left 14 console-only objects at slot 0, fixed by culltree add (slots 8,611..8,637)]
-[doc: retired: bfbc2-culltree/README.md:1-5] [doc: docs/formats/dbx.md:173-177]
+[doc: retired: bfbc2-culltree/README.md:1-5] [doc: docs/dev/reference/formats/dbx.md:173-177]
 
 ## 5. Adding objects
 

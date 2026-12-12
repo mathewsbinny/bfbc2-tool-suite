@@ -1,9 +1,9 @@
-//! The map editor's gameplay tools on real levels (`bc2_levelwrite::gameplay`, `EDITOR_ARCHITECTURE.md` 3.4): a flag
-//! added with its unit and deleted again on Valparaiso (`MP_001`), a spawn point added to a spawner, an M-COM added
-//! to and taken from a Rush stage, the round's rules; every operation from the project's log, the partition read
-//! back after it is written (a DBX round trip). The game-tier sweeps check the rules the tools rest on over every
-//! stock level of a mode: each flag's unit is its own (GAME-CQ-11) and each Rush stage counter counts its stage's
-//! M-COMs (GAME-RUSH-10).
+//! The map editor's gameplay tools on real levels (`bc2_levelwrite::gameplay`,
+//! `docs/dev/explanation/editor-architecture.md` 3.4): a flag added with its unit and deleted again on Valparaiso
+//! (`MP_001`), a spawn point added to a spawner, an M-COM added to and taken from a Rush stage, the round's rules;
+//! every operation from the project's log, the partition read back after it is written (a DBX round trip). The
+//! game-tier sweeps check the rules the tools rest on over every stock level of a mode: each flag's unit is its own
+//! (GAME-CQ-11) and each Rush stage counter counts its stage's M-COMs (GAME-RUSH-10).
 //!
 //! Reads bfo's game copy (`BFO_ROOT`, or above the suite); skipped without it. Writes nothing.
 #![allow(

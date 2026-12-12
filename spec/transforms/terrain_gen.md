@@ -460,7 +460,7 @@ study L1 (99 k m2 with the WW2 levels).
 [test: retired: core/tests/test_spec_probes.py::terrain_shapes]
 [code: retired: spec/probes/terrain_shape.py:286-344]
 [data: spec/probes/terrain_shape.py, 2026-11-23: 61 levels (modes from OPFOR's maps.ini); per mode as tabled; inside flatter than outside on 14 / 14 / 10 / 14 levels by mode; under-water share inside, median 0.17 / 0.17 / 0.12 / 0.15]
-[doc: docs/editor/placement/l1_distributions.md:42]
+[doc: docs/dev/reference/dice-gameplay-placement/distributions.md:42]
 
 Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited was retired with the Python and no Rust test or code replaces it yet.
 

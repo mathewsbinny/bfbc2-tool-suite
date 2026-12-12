@@ -1,10 +1,10 @@
-//! Whole Rush stages added and taken out (`bc2_levelwrite::rushstage`, `EDITOR_ARCHITECTURE.md` 3.4): on a synthetic
-//! Rush level (CI, no game data) and on Port Valdez Rush (`MP_012GR`) - a stage added after the last and played
-//! last with its copies as the last stage's objects were, taken out again; a stage taken out of the middle and the
-//! first; a stage inserted between every two stages and taken out again (round E4-rest2); every operation from the
-//! project's log, the partition read back after it is written (a DBX round trip).
-//! The game-tier sweep checks DICE's stage wiring (GAME-RUSH-11) on every stock Rush and Squad Rush level and the
-//! tools on each: a stage added and removed again, every stage taken out once.
+//! Whole Rush stages added and taken out (`bc2_levelwrite::rushstage`, `docs/dev/explanation/editor-architecture.md`
+//! 3.4): on a synthetic Rush level (CI, no game data) and on Port Valdez Rush (`MP_012GR`) - a stage added after the
+//! last and played last with its copies as the last stage's objects were, taken out again; a stage taken out of the
+//! middle and the first; a stage inserted between every two stages and taken out again (round E4-rest2); every
+//! operation from the project's log, the partition read back after it is written (a DBX round trip). The game-tier
+//! sweep checks DICE's stage wiring (GAME-RUSH-11) on every stock Rush and Squad Rush level and the tools on each: a
+//! stage added and removed again, every stage taken out once.
 //!
 //! The real-level cases read bfo's game copy (`BFO_ROOT`, or above the suite) and are skipped without it.
 //! Nothing is written.

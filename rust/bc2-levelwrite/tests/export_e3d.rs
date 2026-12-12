@@ -1,9 +1,9 @@
-//! Round E3d's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12, "Round E3d"): the modes each era offers, read
-//! from the stock levels; each mode's layer as the data has it (Rush's stages of M-COMs, Squad Deathmatch's squads);
-//! a mode choice as an operation of a project's log (the base's layer out, the donor's in, an undo takes it back);
-//! the completeness rules naming what is missing. The canary exports themselves are `examples/e3d_matrix.rs` (their
-//! builds take minutes). Reads bfo's game copy (`BFO_ROOT`, or found above the suite), writes nothing; skipped
-//! where there is no game copy.
+//! Round E3d's proofs on real data (`docs/dev/explanation/editor-architecture.md` 3.12, "Round E3d"): the modes each
+//! era offers, read from the stock levels; each mode's layer as the data has it (Rush's stages of M-COMs, Squad
+//! Deathmatch's squads); a mode choice as an operation of a project's log (the base's layer out, the donor's in, an
+//! undo takes it back); the completeness rules naming what is missing. The canary exports themselves are
+//! `examples/e3d_matrix.rs` (their builds take minutes). Reads bfo's game copy (`BFO_ROOT`, or found above the suite),
+//! writes nothing; skipped where there is no game copy.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

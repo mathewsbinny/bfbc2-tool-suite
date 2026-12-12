@@ -6,11 +6,11 @@
 //! unpacking its terrain bundle (they run tools and write files); [`LoadOptions`] names what they found. The Python
 //! loader keeps its own element trees for `Entity.element`; [`Source`] says where each entity's element is.
 //!
-//! For editing (`EDITOR_ARCHITECTURE.md` 3.2): entities are owned and mutable ([`Scene::set_transform`] marks an
-//! entity changed, [`Scene::changed`]), collision is kept once per blueprint in local space ([`Collision`]) and placed
-//! by each entity's transform ([`Scene::world_triangles`]), so moving an object never copies its triangles; the
-//! partitions' bytes are kept ([`Scene::file`]) so a partition can be re-read ([`Scene::tree`]) or converted to an
-//! editable `DbxFile` when it is written.
+//! For editing (`docs/dev/explanation/editor-architecture.md` 3.2): entities are owned and mutable
+//! ([`Scene::set_transform`] marks an entity changed, [`Scene::changed`]), collision is kept once per blueprint in
+//! local space ([`Collision`]) and placed by each entity's transform ([`Scene::world_triangles`]), so moving an object
+//! never copies its triangles; the partitions' bytes are kept ([`Scene::file`]) so a partition can be re-read
+//! ([`Scene::tree`]) or converted to an editable `DbxFile` when it is written.
 //!
 //! ```no_run
 //! use bc2_scene::scene::{self, LoadOptions};
@@ -37,7 +37,7 @@ use thiserror::Error;
 
 use crate::collision;
 
-/// Entity categories by type suffix (DESIGN.md open question 6), in `level.CATEGORIES`' order.
+/// Entity categories by type suffix (architecture.md open question 6), in `level.CATEGORIES`' order.
 const CATEGORIES: [(&str, &[&str]); 8] = [
     ("soldier spawn", &["SoldierSpawnEntityData", "AlternateSpawnEntityData"]),
     ("vehicle spawn", &["VehicleSpawnEntityData"]),

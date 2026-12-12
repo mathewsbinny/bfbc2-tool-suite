@@ -1,6 +1,6 @@
-//! Content profiles (round E3b, `EDITOR_ARCHITECTURE.md` 3.12): what an export takes from the set of maps it is made
-//! for - BFBC2, BFBC1, Vietnam or WW2 (Pacific War) - read from that set's stock levels in the game copy, never from
-//! a hand-kept list.
+//! Content profiles (round E3b, `docs/dev/explanation/editor-architecture.md` 3.12): what an export takes from the set
+//! of maps it is made for - BFBC2, BFBC1, Vietnam or WW2 (Pacific War) - read from that set's stock levels in the game
+//! copy, never from a hand-kept list.
 //!
 //! - **The set** of a level is what its bundles load ([`Profile::of_stack`], the editor's start-screen recognition,
 //!   round G3): `ww2_common` WW2, `nam_common` Vietnam, a `bc1_` level of `game\Package` BFBC1, else BFBC2. Its
