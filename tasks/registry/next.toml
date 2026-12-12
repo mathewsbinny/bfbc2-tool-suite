@@ -1641,8 +1641,25 @@ score = { d = 3, t = 3, h = 6.0 }
 needs_slot = true
 est_h = 6.0
 body = "User ruling 2026-12-12: 'mouse aim between all three games should be at bfbc2 settings. for controller lets stick with their console original values.' Facts (round AIM-XBOX-CHECK): BFBC2 PC's stock levels play DICE's patched DefaultHaloAimer (yaw = pitch = 5000, 42 of 56 Package/levels patch bundles, SHA-1 59602e7a); retail mp_common (50 / 105) only where no patch bundle stacks (13 bc1_* / mp_sp_* patch bundles, every BFBC1 level). Progress 2026-12-12 (round PAD-AIM-ERA, _rounds/pad-aim-era/results.json; bfo branch pad-aim-era on fix01-port04, unmerged): bfo patch-module-aimers gives ww2_common and the Onslaught levels the player's DICE-patched copy (replaces FIX-01's drop); extract-console-aimer --set / extract-console-aimers write one pad ini per console game (BF1943's knife aimer on PC instance CE2E9E89, BFBC1 without ZoomedInputPolynomial); the BF1943 / Onslaught / BFBC1 ports call it; the host picks the set by era and level; BF1943 Vanilla's era-tags point each weapon's HaloAimer at BF1943's own choice (bayonets and Japanese wrench on the knife slot). Live proof by the train (live-queue/pad-aim-era.json)."
-scope = "Proof: pad switch lines name each game's set with its console speeds (BFBC2 3.5 / 2.5, Onslaught 3.5 / 2.5, BF1943 3.5 / 1.5, BFBC1 4.5 / 1.5) and the mouse switch reads 5000 / 5000 in MP_005, Wake and ONS_MP_002. Open: BFBC1's mouse (retail 50 / 105), a Setup input for the BFBC2 Xbox disc."
+scope = "Proof: pad switch lines name each game's set with its console speeds (BFBC2 3.5 / 2.5, Onslaught 3.5 / 2.5, BF1943 3.5 / 1.5, BFBC1 4.5 / 1.5) and the mouse switch reads 5000 / 5000 in MP_005, Wake and ONS_MP_002. BFBC1's mouse and a Setup input for the BFBC2 Xbox disc moved to PAD-AIM-ERA-2."
 source = "user ruling 2026-12-12; rounds AIM-XBOX-CHECK and PAD-AIM-ERA"
+
+[[task]]
+id = "pad-aim-era-2"
+code = "PAD-AIM-ERA-2"
+title = "BFBC1's mouse aims as BFBC2 PC too (DICE's patched aimer on every BFBC1 level); Setup takes the BFBC2 Xbox 360 copy for BFBC2's pad aimer"
+lane = "next"
+repos = ["bfo"]
+category = "input"
+tags = ["input", "bfbc1", "setup"]
+raised = "2026-12-12"
+depends = ["pad-aim-era"]
+score = { d = 2, t = 2, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "User rulings 2026-12-12: 'Mouse on BFBC1 should use BFBC2's setting if it will be read and registered the same.' and 'Setup can ask for console copy'. Verified (static): BFBC1 runs in the same engine; its Xbox aimer partition is not installed, so its weapons' references (defaulthaloaimer/467d18bb, /bf54914a; 238 weapon partitions) resolve to BFBC2 PC's own DefaultHaloAimer instances; the aimer math 0x626540 (callers 0x629E10, 0x62A080) reads only the instance's fields, no mode / era check. So patch-module-aimers now gives every BFBC1 level (not its mp_common / sp_common HUD folders) DICE's patched copy, from port-bfbc1 and the BFBC1 era parity. Setup gains an optional 'BFBC2 Xbox 360 ISO' input: install --bfbc2-xbox and the install step console-aimers copy mp_common's level-00.fbrb from the disc image (or read an extracted folder / the bundle) into work and write config/opfor_console_aimer.ini; nothing from it is shipped; without it BFBC2's pads keep the PC aimer. Difference found: BFBC1's us_rif_xm8 (sp_01 only) carries an inline HaloAimerData with Xbox values (1.4 / 0.5) that neither the module copy nor the pad swap touches."
+scope = "Proof: MP_Harbour_Day1 reads patched 7, retail 0 and the mouse switch 5000 / 5000 (live-queue/pad-aim-era.json v2, plan padera_harbour_bfbc1). Open: whether BFBC1's XM8 should point at defaulthaloaimer (the user's call)."
+source = "user rulings 2026-12-12; round PAD-AIM-ERA-2"
 
 [[task]]
 id = "repo-06"

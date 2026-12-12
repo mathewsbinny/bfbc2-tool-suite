@@ -15797,6 +15797,33 @@
 "version": ""
 },
 {
+"category": "input",
+"code": "PAD-AIM-ERA-2",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [
+"pad-aim-era"
+],
+"id": "pad-aim-era-2",
+"lane": "next",
+"note": "User rulings 2026-12-12: 'Mouse on BFBC1 should use BFBC2's setting if it will be read and registered the same.' and 'Setup can ask for console copy'. Verified (static): BFBC1 runs in the same engine; its Xbox aimer partition is not installed, so its weapons' references (defaulthaloaimer/467d18bb, /bf54914a; 238 weapon partitions) resolve to BFBC2 PC's own DefaultHaloAimer instances; the aimer math 0x626540 (callers 0x629E10, 0x62A080) reads only the instance's fields, no mode / era check. So patch-module-aimers now gives every BFBC1 level (not its mp_common / sp_common HUD folders) DICE's patched copy, from port-bfbc1 and the BFBC1 era parity. Setup gains an optional 'BFBC2 Xbox 360 ISO' input: install --bfbc2-xbox and the install step console-aimers copy mp_common's level-00.fbrb from the disc image (or read an extracted folder / the bundle) into work and write config/opfor_console_aimer.ini; nothing from it is shipped; without it BFBC2's pads keep the PC aimer. Difference found: BFBC1's us_rif_xm8 (sp_01 only) carries an inline HaloAimerData with Xbox values (1.4 / 0.5) that neither the module copy nor the pad swap touches.",
+"onRoadmap": false,
+"repo": "bfo",
+"score": {
+"d": 2,
+"h": 3.0,
+"t": 2
+},
+"tags": [
+"input",
+"bfbc1",
+"setup"
+],
+"title": "BFBC1's mouse aims as BFBC2 PC too (DICE's patched aimer on every BFBC1 level); Setup takes the BFBC2 Xbox 360 copy for BFBC2's pad aimer",
+"version": ""
+},
+{
 "category": "navai",
 "code": "PHX0",
 "contention": false,
