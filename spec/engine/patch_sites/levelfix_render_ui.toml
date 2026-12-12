@@ -523,7 +523,6 @@ length = 7
 kind = "probe"
 family = "levelfix"
 status = "applied"
-pending = "applied by bfo's host (levelfix/ui.rs MOVIE_PART, FIX7a's diagnostic probe, every console-port start) and listed in bfo's patch_sites_check.rs PENDING_SUITE, but never in bfo's vendored patch_sites.rs (the table recorded it at aa13904e, after bfo last vendored at 729a1228). Held out of the generated module until a decision (PATCH-TABLE-SYNC 2026-12-12): vendor it and drop 0xF90CE0 from PENDING_SUITE, or retire it"
 era = "console"
 function = 0x00F90CE0
 function_size = 428
