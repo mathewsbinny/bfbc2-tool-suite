@@ -378,8 +378,8 @@ operation (a stale proposal - the project changed since - cannot be accepted).
 formats (bytes, and files read) and nothing else; `bc2-gamefs` is the game layer over it - which game a copy is
 (`game::Game`), every file written (`atomic`), the install ledger, process liveness, the bundle cache, the caches'
 budget, the mesh index and the one worker pool (`workers`, `BFBC2_WORKERS`); `bc2-tools` holds the format tools'
-command lines (FbrbTool, DbxEdit); `bc2-xma` decodes the Xbox 360's XMA2 sounds (FFmpeg's decoder ported, round
-PR1b-1c; under FFmpeg's LGPL); `bc2-terragen` generates a new terrain from a seed (round TG1: a biome-shaped main
+command lines (FbrbTool, DbxEdit); xenolith's `x360-xma` decodes the Xbox 360's XMA2 sounds (FFmpeg's decoder
+ported, round PR1b-1c; under FFmpeg's LGPL; the suite's `bc2-xma` shim retired in round LGPL-NOTICES); `bc2-terragen` generates a new terrain from a seed (round TG1: a biome-shaped main
 height field, its material map and water, written through `bc2_formats::terrain_codec`; round TG2: the sub-terrain
 ring and the visual side from a donor level, `visual::build`) - the library Create Level's "Generate" and the sculpt
 tools call (`Terrain::new`, `Terrain::resources`, `paint::paint`). Its game-accurate view: the generated files over

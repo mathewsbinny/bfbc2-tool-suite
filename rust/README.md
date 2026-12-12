@@ -55,7 +55,6 @@ Run these in `rust/`. The programs land in `target/release/`.
 | `bc2-stockmp` | the stock multiplayer AI layer: level model, authoring, offline checks |
 | `bc2-terragen` | a new terrain from a seed |
 | `bc2-tools` | the bundle and DBX command lines as a library |
-| `bc2-xma` | an XMA2 decoder (re-exports xenolith's); LGPL-2.1-or-later, see [its README](bc2-xma/README.md) |
 | `k-navbuild` | a navmesh builder that writes `.hpd` path data |
 | `bc2-causeway` | the causeway level adapter; its own workspace, outside `members`, see [its README](bc2-causeway/README.md) |
 

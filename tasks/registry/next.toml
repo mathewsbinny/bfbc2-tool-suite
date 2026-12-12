@@ -306,38 +306,6 @@ scope = "Read the minidumps: which animation / skeleton the exit sampling reads,
 source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
-id = "bf43-fix-15"
-code = "BF43-FIX-15"
-title = "BF1943 Wake with bots: the player is always put on the Japanese side and the deploy screen will not spawn them"
-lane = "next"
-repos = ["bfo"]
-category = "host"
-tags = ["bf1943", "spawn", "bots", "live"]
-raised = "2026-12-06"
-score = { d = 3, t = 4, h = 3.0 }
-needs_slot = true
-est_h = 3.0
-body = "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player. Progress 2026-12-07: bf43-wake a860af3 / d0404df / 2128e9c (round BF43-TR2, _rounds/bf43-tr2/results.json; unmerged). Root cause: bots were created with local-player slot 0x1000+i, so bot 1 (pid 2, team 2) held slot 1 and the client took it as its local player; the screen showed team 2 and the server spawn path (0x6422C0 -> 0x555990 -> 0x72D910) refused a spawner whose team differs from the player's (+0xA8). This is also the cause of RUSH-DEPLOY (every bot session of trains 2 and 3 failed the early deploy tries; b4 without bots deployed at once). Live train 2 (BF43-WAKE-T2): fail (T1 3 of 4 cells; T2 spawn place, T3 LCVP re-entry 5/5 when facing the boat, T4 0x00A50052 0 crashes in 5/5 runs pass; T5 partial: Type 97 / grenades / wrench fire, k98 not proven); one fix left, bots are dealt before the human joins (31 -> 16 / 15), so [dev] human_team is ignored and with 31 bots team 1 is full (BF43-TR2 addressed this; live re-test next train). Train 3 (FIX-SMALL): Rush attacker plans r1 / r2 / control still did not deploy because the fix is not in that build; fix-small-2 logs 'client local player team' per deploy try."
-scope = "Trace team assignment for the human when bots are on (host team balance vs BF1943's team ids) and why the Japanese deploy refuses the spawn (spawn points, kit set, team asset); fix; live: join each side on Wake with 16 and 32 bots and spawn 5 times. Est 3 h."
-source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
-
-[[task]]
-id = "bf43-fix-16"
-code = "BF43-FIX-16"
-title = "BF1943: Tab shows no scoreboard"
-lane = "next"
-repos = ["bfo"]
-category = "host"
-tags = ["bf1943", "ui", "live"]
-raised = "2026-12-06"
-score = { d = 3, t = 4, h = 2.0 }
-needs_slot = true
-est_h = 2.0
-body = "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works. Progress 2026-12-07: fix-small 0a1a204 + a6413b6 (unmerged). First fix: Tab -> Back (0x12C) in a BF1943 match (console_input.rs translate_hud_key; BF1943's hud_root_cq opens the scoreboard on start2_hold, key 300 = pad Back; BFBC2's hud_root reads Tab itself). Live train 3 (FIX-SMALL): fail: the board opened on release and stayed open; Escape closed it. Second fix (fix-small-2): AptPadEvent polarity was inverted host-wide (engine: state 0 = press, 1 = release, 0x7370A0 / 0x737290 send 0; APT_STATE_PRESS 0 / RELEASE 1 now), which also changes BFBC1 / BF1943 menus from acting on key-up to key-down. Open: whether pad Back is UI input 9 (the engine sends 300 for it), so pad Back might send two presses; the live plan checks open / close once. BFBC1 also uses console HUD movies; its Tab is BC1-UI-02."
-scope = "Find why BF1943's scoreboard movie does not open on ConceptScoreboard (input row, UI movie name or missing page in the converted UI); fix; live on Wake with keyboard and pad. Est 2 h."
-source = "FIX05-HOST02-LIVE hand-back (coordinator session, 2026-12-06)"
-
-[[task]]
 id = "bf43-host-02"
 code = "BF43-HOST-02"
 title = "BF1943 horn and landing gear: hard-coded H / G keys read even when the game is not focused, no pad binding, not rebindable"
@@ -1145,22 +1113,6 @@ parent = "docs-std0"
 depends = ["docs-std-suite"]
 body = "Left by DOCS-STD2: docs/dev/explanation/editor-architecture.md (170 KB) has front matter but still carries its plan-era history and pointers to deleted bfo pages (bfo:docs/plans/map-editor.md, moved-in-KB2 notes); rewrite it to the editor as built, keeping the section numbers code and 66 spec citations name (re-line or retire each). spec/COVERAGE.md still has Project OPFOR pipeline columns and SPG-era counts. spec/README.md, COVERAGE.md and glossary.md get front matter with re-lined citations."
 source = "DOCS-STD2 (2026-12-12)"
-
-[[task]]
-id = "fix-01"
-code = "FIX-01"
-title = "A ported DefaultHaloAimer with yaw = pitch = 5000 under DICE's own GUIDs in BF1943's ww2_common and every Onslaught level"
-lane = "next"
-repos = ["xenolith", "bfo"]
-category = "input"
-tags = ["input", "bf1943-vanilla"]
-raised = "2026-12-04"
-score = { d = 3, t = 3, h = 4.0 }
-needs_slot = true
-est_h = 4.0
-body = "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate. Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; unmerged): root cause: no step kept a module bundle from carrying a partition BFBC2 PC's mp_common owns, so the ported ww2_common carried the 5000 / 5000 DefaultHaloAimer (partition 1F8A5AB4, 7 instances) under DICE's GUIDs. Fix: xenolith bundle_port PC_OWNED_PARTITIONS / is_pc_owned_partition (port_archive leaves them out); bfo console_aimer::drop_pc_owned_partitions; the ww2_common recipe stays the byte-identity record. Offline proof on copies of the installed ww2_common (306 MB) and ons_mp_002 level-00. Decision for the user: Vietnam's own levels keep DICE's 5000 copy (stock nam_common, untouched). Live proof by the train."
-scope = "Remove the partition from the ported bundles (BFBC2 PC's mp_common copy then serves) or replace it with the console values per scheme; fix the porter so it never emits it. Proof: live mouse and pad turn rate in Wake and one Onslaught level match BFBC2. Est 3-5 h."
-source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
 
 [[task]]
 id = "gfx-04"
@@ -2162,5 +2114,5 @@ repos = ["suite", "xenolith"]
 category = "repos"
 raised = "2026-12-11"
 links = ["TEST-PRUNE2", "XM3", "XM4"]
-body = "TEST-PRUNE2 re-exported the bc2-convert / shaderdb / meshindex modules whose xenolith copy is equal or ahead. Still forked because the suite's copy is ahead or has no twin: bc2-formats::shaderdb::merge (SHDB-MRG-1 orphan programs, SHDB-MRG-2 mesh-part names, round CV1; xenolith's frostbite-shaders merge lacks both), shaderdb::levels and shaderdb::terrain, bc2-convert::texture (+ texture_tests; xenolith split it into x360-xenos-texture and engines/frostbite texture), pictures::loading (xenolith's ports/bf1943 made/loading differs), meshview::page, shadercmd, shaderlevels, texqa, dbxparity, assetview, havok's classes_of / convert glue. Port the suite-only parts to xenolith (one commit there, pushed by the train), pin the suite at that commit, re-export, and drop the suite's copies and tests. Also: bc2-cli's tool group `mods` now holds only `install mapedit` and `project`: rename it when CI-FAST1's tool groups change."
+body = "TEST-PRUNE2 re-exported the bc2-convert / shaderdb / meshindex modules whose xenolith copy is equal or ahead. Still forked because the suite's copy is ahead or has no twin: bc2-formats::shaderdb::merge (SHDB-MRG-1 orphan programs, SHDB-MRG-2 mesh-part names, round CV1; xenolith's frostbite-shaders merge lacks both), shaderdb::levels and shaderdb::terrain, bc2-convert::texture (+ texture_tests; xenolith split it into x360-xenos-texture and engines/frostbite texture), pictures::loading (xenolith's ports/bf1943 made/loading differs), meshview::page, shadercmd, shaderlevels, texqa, dbxparity, assetview, havok's classes_of / convert glue. Port the suite-only parts to xenolith (one commit there, pushed by the train), pin the suite at that commit, re-export, and drop the suite's copies and tests. Done in LGPL-NOTICES (2026-12-12): the unused bc2-xma shim of x360-xma is removed (its LGPL text is LICENSES/LGPL-2.1.txt). Also: bc2-cli's tool group `mods` now holds only `install mapedit` and `project`: rename it when CI-FAST1's tool groups change."
 source = "_rounds/test-prune2/results.json (round TEST-PRUNE2, 2026-12-11)"

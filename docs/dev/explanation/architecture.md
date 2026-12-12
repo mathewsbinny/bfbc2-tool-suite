@@ -39,7 +39,6 @@ crate depends only on crates above it.
 |---|---|
 | `bc2-pyrt` | text formatting the tools' recorded outputs rely on (exception texts, `repr`, `ntpath`) |
 | `bc2-shader` | the Xbox 360 (Xenos) shader translator; re-exports xenolith's `x360-xenos-shader` |
-| `bc2-xma` | an XMA2 decoder; re-exports xenolith's `x360-xma`; LGPL-2.1-or-later |
 | `bc2-formats` | the game's file formats (DBX, FBRB bundles and more), on xenolith's `frostbite-core` and `x360-*` readers |
 | `bc2-gamefs` | the game layer: finding and safely writing a game copy (atomic writes, the install ledger, process liveness), the bundle cache, the caches' budget, the mesh index, and the data root (`src/data/`) |
 | `bc2-tools` | the bundle and DBX command lines as a library, run in process |
@@ -65,7 +64,7 @@ navigation data with causeway. The one-line crate index is [`rust/README.md`](..
 ```text
 xenolith (git tag)                         causeway (git rev)
    |                                            |
-bc2-formats  bc2-shader  bc2-xma  bc2-pyrt      |
+bc2-formats  bc2-shader  bc2-pyrt               |
    |                                            |
 bc2-gamefs                                      |
    |                                            |
@@ -118,8 +117,8 @@ bc2-cli (xma)  ->  bc2-convert (xma)  ->  x360-frostbite (xma)  ->  x360-xma (xe
 `x360-xma` is xenolith's port of FFmpeg's XMA2 decoder and is LGPL-2.1-or-later. The workspace takes `bc2-convert`
 with `default-features = false`, so only `bc2-cli` turns the decoder on. The default `bc2tools.exe` links it.
 `bc2-cli` built with `--no-default-features` and a list of groups is MIT only, and an EA-XMA sound then does not
-decode. The editor and `mapexport.exe` do not ask for the feature. The suite's own `rust/bc2-xma` crate re-exports
-the same decoder, but no workspace crate depends on it. The decoding rule is `XMA-DEC-1` (`spec/formats/audio.md`).
+decode. The editor and `mapexport.exe` do not ask for the feature. The suite's own `rust/bc2-xma` re-export shim
+was retired in round LGPL-NOTICES (XM-DEDUPE2). The decoding rule is `XMA-DEC-1` (`spec/formats/audio.md`).
 
 ### Shared rules in the workspace
 
