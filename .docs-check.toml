@@ -1,0 +1,17 @@
+# docs-check configuration (battlefield-opfor's tools/docs-check; CONTRIBUTING.md, "Documentation").
+# Run: docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md
+
+# Markdown that follows the standard: front matter, one H1 equal to the title, kebab-case names, no forbidden folders.
+standard = ["docs", "rust/README.md", "tasks/README.md", "tools/exedb/README.md", "design/project/README.md", "design/icons/README.md", "rust/bc2-causeway/README.md", "rust/bc2-xma/README.md"]
+
+# Folders never allowed under docs/: plans and defects are tasks in the registry; research becomes reference or
+# explanation, or it is deleted.
+forbidden-dirs = ["research", "plans", "goals", "issues", "archive", "rounds", "procedures", "deliverables"]
+
+# Frozen output of the retired placement scripts (records): no front matter, never edited.
+exempt = ["docs/dev/reference/dice-gameplay-placement/distributions.md", "docs/dev/reference/dice-gameplay-placement/rules-check.md"]
+
+review-days = 180
+
+# The suite has no player pages: docs/user is for modders.
+player = []

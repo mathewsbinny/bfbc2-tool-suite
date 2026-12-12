@@ -9,7 +9,7 @@ last-reviewed: 2026-12-12
 # Map editor architecture
 
 This began as the plan (2026-11-16) to grow the Map Inspector into a map editor for BFBC2, Vietnam and Pacific War
-(WW2) maps. The editor is built (`rust/bc2-editor`, `bfbc2-editor.exe`; how to use it: [README.md](README.md)), and
+(WW2) maps. The editor is built (`rust/bc2-editor`, `bfbc2-editor.exe`; how to use it: [the map editor reference](../../user/reference/map-editor.md)), and
 each round recorded here what it built and why, so the document now has three kinds of part:
 
 - **The design as built**, round by round: 3.1, 3.4 and 3.4a's "Built in" paragraphs, 3.6's states, 3.7's V1 and A1,
@@ -20,7 +20,7 @@ each round recorded here what it built and why, so the document now has three ki
   3.3 and 3.5 (the Python `levelwrite.py`, `mapedit apply` and the Map Inspector's edit mode became the Rust
   crates, `mapexport` and the editor).
 - **Moved to battlefield-opfor's knowledge base** in round KB2 (2026-11-28), each section left with a pointer: the
-  user's rulings (sections 1 and 6, the G1 decisions in 3.10, the rulings of 3.12, E3b, E3c and E3d) to `bfo:docs/decisions/map-editor.md`;
+  user's rulings (sections 1 and 6, the G1 decisions in 3.10, the rulings of 3.12, E3b, E3c and E3d) to ADRs 0005-0008 (`docs/decisions/`);
   the plans (3.9, 3.10's "Later", sections 4, 5, 7 and 10) to `bfo:docs/plans/map-editor.md`.
 
 Code comments cite this document by section number, so the numbering stays. Items marked *(inferred)* were not
@@ -28,7 +28,7 @@ checked in code.
 
 ## 1. Rulings (the user, 2026-11-16)
 
-Moved to `bfo:docs/decisions/map-editor.md` in round KB2 (2026-11-28): stage 1 edits existing maps, stage 2 makes new ones; public
+Moved to ADRs 0005-0008 (`docs/decisions/`) in round KB2 (2026-11-28): stage 1 edits existing maps, stage 2 makes new ones; public
 modders are an audience; the Map Inspector grew an edit mode (now the editor); a hybrid Rust core; an explicit
 WW2 mode.
 
@@ -154,7 +154,7 @@ The 2026-11-16 plan, in Python terms. As built: the scene is `rust/bc2-scene`, t
 1. **Dynamic scene** (`viewer.py`): per-object transforms, so an object moves without uploading the level again,
    and add/remove of a batch. This is the largest change to the core.
 2. **Gizmo:** translate, rotate, snap to the terrain and to a grid, and local or world axes.
-3. **Selection:** box and polygon selection and a command log. These are planned in docs/dev/explanation/architecture.md 3.3 and today exist
+3. **Selection:** box and polygon selection and a command log. These are planned in the retired DESIGN.md 3.3 and today exist
    only in the Navigation Studio.
 4. **`levelwrite.py`:** one DBX mutation API for the level partition. It clones a prototype, makes UUIDv5 guids,
    sets transforms and typed fields from `dbxcatalogue`'s schema, and wires `LevelData.Objects` and
@@ -566,7 +566,7 @@ features, beyond 3.1 - 3.9, each in the operation log and undoable like any edit
 12. **Version control.** Project history with diffs between versions and branches, on top of the data-only project
     format (which is already friendly to `git`).
 
-**Decisions on G1's first version** (the user, 2026-11-18): `bfo:docs/decisions/map-editor.md` (moved in KB2).
+**Decisions on G1's first version** (the user, 2026-11-18): ADRs 0005-0008 (`docs/decisions/`) (moved in KB2).
 
 *Done in round G2 (2026-11-18; `rust/BENCHMARKS.md` "G2"):* the labels by faction (`LevelDescription`'s
 `FactionTeam1` / `FactionTeam2` read through the content profile: `FactionRUS` is RU, NVA or JP; T1 / T2 where the
@@ -988,7 +988,7 @@ The editor keeps wgpu for its own drawing (the editor's view, the overlays, coll
 
 ### 3.12 Exporting a level as a new multiplayer level (round E3, 2026-11-18: study and first export)
 
-The user's goal for the export: `bfo:docs/decisions/map-editor.md`. A campaign level is exported as a NEW multiplayer level; no
+The user's goal for the export: ADRs 0005-0008 (`docs/decisions/`). A campaign level is exported as a NEW multiplayer level; no
 original is ever written. Built in round E3:
 `bc2_levelwrite::{export, mpconvert, culltree}`, the `mapexport` binary, the editor's Export window
 (`bc2-editor/src/export_ui.rs`), and OPFOR's `src\tools\mapedit\mapedit_install.py` (the install moved into the
@@ -1202,7 +1202,7 @@ The results:
 
 #### Round E3b: profiles, the level's own name and picture, the campaign checklist (the user, 2026-11-19)
 
-The user's answers to E3's open points: `bfo:docs/decisions/map-editor.md`.
+The user's answers to E3's open points: ADRs 0005-0008 (`docs/decisions/`).
 
 **Content profiles** (`bc2_levelwrite::profile`). Nothing is a hand-kept list; each profile is read from the stock
 levels of its set in the game copy:
@@ -1276,7 +1276,7 @@ selected object stands (move any object with the gizmo, then take its place).
 E3b's open defect: a WW2 export (Aurora, donor `guadal_canal`) failed one reference check. The grafted layer's
 `guadal_canal_GameInfo` trigger set names `sound/vo/vo_common` lines that only the WW2 level's own copy of that bank
 has. The user's ruling (the announcer follows the profile's own conventions):
-`bfo:docs/decisions/map-editor.md`.
+ADRs 0005-0008 (`docs/decisions/`).
 **Each set's announcer, from the data** (`profile::Announcer`, read per donor from its own level bundles,
 `package.mft` and `bundleManifest`; `examples/profiles.rs` prints it):
 
@@ -1343,7 +1343,7 @@ The editor's Export window shows the donor's announcer (a row under Kits).
 #### Round E3d: any map, any era, any mode (the user, 2026-11-19)
 
 The user's goal and rulings for the round (the era and the mode are project settings, the mode layer is
-project data, every impossible combination fails in plain words, named canary conversions): `bfo:docs/decisions/map-editor.md`.
+project data, every impossible combination fails in plain words, named canary conversions): ADRs 0005-0008 (`docs/decisions/`).
 
 **Each era's modes, from the data** (`profile::modes`: every level's description's `GameMode`; `examples/modes.rs`
 prints it):
@@ -1697,7 +1697,7 @@ The rounds since, with the live queue, are in `ROADMAP.md`.
 ## 6. Rulings on the open questions (the user, 2026-11-16)
 
 The user's four rulings (stock maps never overwritten; projects data-only and shareable; the level installer
-in the suite; every game mode, custom modes included): `bfo:docs/decisions/map-editor.md` (moved in KB2).
+in the suite; every game mode, custom modes included): ADRs 0005-0008 (`docs/decisions/`) (moved in KB2).
 
 ## 7. Still open
 

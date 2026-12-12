@@ -37,7 +37,7 @@ use thiserror::Error;
 
 use crate::collision;
 
-/// Entity categories by type suffix (architecture.md open question 6), in `level.CATEGORIES`' order.
+/// Entity categories by type suffix (the retired DESIGN.md's open question 6), in `level.CATEGORIES`' order.
 const CATEGORIES: [(&str, &[&str]); 8] = [
     ("soldier spawn", &["SoldierSpawnEntityData", "AlternateSpawnEntityData"]),
     ("vehicle spawn", &["VehicleSpawnEntityData"]),

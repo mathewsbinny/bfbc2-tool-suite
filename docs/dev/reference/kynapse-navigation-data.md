@@ -510,7 +510,7 @@ by that many u32 offsets at +0x10.
 
 ### 4.5 Semantics (from statistics over all files and plots made with `tools\hpdview.py`)
 
-![SP_02 infantry, sector 0x0104](img/sp02_infantry_0104.png)
+![SP_02 infantry, sector 0x0104](../images/sp02_infantry_0104.png)
 
 - **Mesh object = one walkable area inside one tile.** Object header +0x04/+0x08 = the tile's
   x/z index in the sector (0–2, or 0–5 in detailed zones), +0x0C = 0 (possibly a layer index),
@@ -823,7 +823,7 @@ by that many u32 offsets at +0x10.
     The edge-sector rule ('grid_min' vs 'no_neighbour') gives identical builds on sp_004_b and sp_005 (neither has a
     hole along the grid minimum).
 
-![SP_02 infantry, sector 0x0705](img/sp02_infantry_0705.png)
+![SP_02 infantry, sector 0x0705](../images/sp02_infantry_0705.png)
 
 - **B: portals between areas of the same sector** – a segment (two 3-D points) on the shared
   border; +0x18 = offset of the area object on the other side (always another object of the same

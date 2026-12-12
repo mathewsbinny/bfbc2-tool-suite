@@ -1,3 +1,11 @@
+---
+title: The application icon
+type: readme
+audience: developer
+status: current
+owner: design
+last-reviewed: 2026-12-12
+---
 # The application icon
 
 The suite's executables (`bfbc2.exe`, `bfbc2-editor.exe`, `mapexport.exe`), the map editor's window and the hub

@@ -1,45 +1,75 @@
-# rust/: the suite's Rust core
+---
+title: rust
+type: readme
+audience: developer
+status: current
+owner: core
+last-reviewed: 2026-12-12
+---
+# rust
 
-The pure-Rust Cargo workspace (19 crates, zero Python after `PX1`–`PX7`) behind the suite's three binaries:
+This folder is the suite's Cargo workspace: every crate, the programs `bc2tools.exe`, `bfbc2.exe`,
+`bfbc2-editor.exe` and `mapexport.exe`, and the workspace's toolchain and style files. How the crates fit together
+is explained in [architecture of the suite](../docs/dev/explanation/architecture.md).
 
-- **`bin\bc2tools.exe`** (with forwarding `bin\bfbc2.exe` shim): all CLI tools, converters, NavKit, QA harness, and `bc2tools baseline` (crate `bc2-cli`).
-- **`bin\bfbc2-editor.exe`:** the map editor, DBX inspector, and AI navigation workspace (`bc2-editor`).
-- **`bin\mapexport.exe`:** the map export (`bc2-levelwrite`).
+## Usage
 
-(`bc2-py` / `bc2_native.pyd` and all legacy Python wrapper scripts were retired in `PX6`–`PX7`.)
+```powershell
+cargo build --release -p bc2-cli
+cargo build --release -p bc2-editor
+cargo build --release -p bc2-levelwrite --bin mapexport
+```
 
-How to build them and which environment variables steer them is in the suite's `README.md`. The map editor is in `bfbc2-map-editor/README.md`.
+Run these in `rust/`. The programs land in `target/release/`.
 
-This file is the crate index. The normative format and transform rules the crates implement are in `spec/`. Each round's measurements and parity proofs are in `BENCHMARKS.md`; the older rounds are in `BENCHMARKS_ARCHIVE_1.md`.
+## Layout
+
+| Path | What |
+|---|---|
+| `Cargo.toml` | the workspace: members, exact dependency versions, lints, profiles |
+| `Cargo.lock` | the lock file; CI builds with `--locked` |
+| `rust-toolchain.toml` | the pinned toolchain (Rust 1.100.0 with rustfmt and clippy) |
+| `rustfmt.toml`, `clippy.toml` | the house style |
+| `app_icon.rs` | the build-script helper that embeds the application icon |
+| `BENCHMARKS.md`, `BENCHMARKS_ARCHIVE_1.md` | records: measurements and proofs, cited by line; append only |
 
 ## The crates
 
-Listed bottom-up: a crate depends only on crates above it in its group's order. The descriptions are the crates' own `Cargo.toml` descriptions.
+| Crate | What it is |
+|---|---|
+| `bc2-cli` | `bc2tools`: every command-line tool as a subcommand; also the `bfbc2` forwarding shim |
+| `bc2-convert` | the converters: console textures, meshes, Havok, audio and pictures to PC; the BF1943 ports |
+| `bc2-devtools` | the suite's development tools: `bc2tools tasks`, `bc2tools spec`, `bc2tools test` |
+| `bc2-editor` | the map editor application (`bfbc2-editor`) |
+| `bc2-formats` | the game's file formats (DBX, FBRB bundles and more) |
+| `bc2-gamefs` | the game layer: game copies written safely, the bundle cache, the caches' budget, the mesh index, the data root |
+| `bc2-harness` | the map and bot test harness and the crash reader |
+| `bc2-install` | the map export's install on the install ledger |
+| `bc2-levelwrite` | the map project, its edits on a level, and the export (`mapexport`) |
+| `bc2-menu` | the menu tools' library: the APT model, grafting, menu art |
+| `bc2-navbuild` | the NavKit path-data generator for DICE AI (`.hpd`) |
+| `bc2-pyrt` | the text formats the tools' recorded outputs use (exception texts, `repr`, `ntpath`) |
+| `bc2-render` | the editor's game-accurate view with DICE's compiled shaders |
+| `bc2-scene` | a level as the tools see it: entities, collision, terrain, water |
+| `bc2-shader` | the Xbox 360 (Xenos) shader translator (re-exports xenolith's) |
+| `bc2-stockmp` | the stock multiplayer AI layer: level model, authoring, offline checks |
+| `bc2-terragen` | a new terrain from a seed |
+| `bc2-tools` | the bundle and DBX command lines as a library |
+| `bc2-xma` | an XMA2 decoder (re-exports xenolith's); LGPL-2.1-or-later, see [its README](bc2-xma/README.md) |
+| `k-navbuild` | a navmesh builder that writes `.hpd` path data |
+| `bc2-causeway` | the causeway level adapter; its own workspace, outside `members`, see [its README](bc2-causeway/README.md) |
 
-| Crate | Rust name | What it is | Depends on (workspace) |
-|---|---|---|---|
-| `bc2-formats` | `bc2_formats` | The game's file formats: DBX, FBRB, Granny, Havok, APT, HPD, shader databases, terrain and water, the Xbox containers, and more (`src/`, one module per format) | none |
-| `bc2-pyrt` | `bc2_pyrt` | What the Python command lines showed of the Python runtime: exception texts, `repr` / format, ntpath. It is kept only so the Rust ports answer byte for byte, and it goes once the Python exit (PX1-PX7) is done | none |
-| `bc2-shader` | `bc2_shader` | The Xbox 360 (Xenos) shader translator: microcode decoding, and HLSL for BFBC2's Dx10 / Dx11 (`bfbc2-shader-tools/XENOS.md`) | none |
-| `bc2-xma` | `bc2_xma` | The XMA2 sound decoder, FFmpeg's ported to Rust. **LGPL-2.1-or-later**; the rest of the suite is MIT (`bc2-xma/README.md`) | none |
-| `bc2-gamefs` | `bc2_gamefs` | The game layer over the formats: a game copy found and written safely (atomic writes, the install ledger), the bundle cache and the caches' budget, the mesh index | formats |
-| `bc2-tools` | `bc2_tools` | FbrbTool's and DbxEdit's commands in process (`fbrbtool.rs`, `dbxedit.rs`, `unpack.rs`, `leveldiff.rs`) | formats, gamefs |
-| `bc2-scene` | `bc2_scene` | A level as the tools see it: entities, collision, terrain, water | formats, gamefs |
-| `bc2-terragen` | `bc2_terragen` | A new terrain from a seed (`spec/transforms/terrain_gen.md`) | formats |
-| `bc2-harness` | `bc2_harness` | The map and bot test harness and the crash reader's tools | formats |
-| `bc2-stockmp` | `bc2_stockmp` | The stock-MP AI layer: the level model, the authoring, the offline checks | formats, gamefs |
-| `bc2-render` | `bc2_render` | The editor's game-accurate view, drawn with DICE's own Dx11 shaders; renderqa's drawing on Dx9 (Direct3D 9Ex), Dx10 and Dx11 (`bfbc2 renderqa ... --api`, round RQ-DX9) | formats, gamefs |
-| `bc2-convert` | `bc2_convert` | The converters: console to PC (textures, meshes, Havok, audio), the BF1943 ports, pictures | formats, gamefs, shader, xma |
-| `bc2-navbuild` | `bc2_navbuild` | NavKit's path-data generator: sampling, walks, areas, graphs, the file | formats, tools, gamefs, shader, scene |
-| `k-navbuild` | `k_navbuild` | End-to-end Rust reconstruction of Kynapse's `CMapBuilder` (`0x011460F0`) and Linker pipeline for BFBC2 `.hpd` path data (default infantry & vehicle navmesh builder) | formats, navbuild |
-| `bc2-menu` | `bc2_menu` | The menu tools' library: APT model, grafting, the menu art | formats, convert, gamefs, pyrt, tools |
-| `bc2-install` | `bc2_install` | The game-copy installer on the install ledger: Project OPFOR's WW2 install and the map export's install (`spec/transforms/install.md`) | formats, gamefs, tools, convert, menu, pyrt |
-| `bc2-levelwrite` | `bc2_levelwrite` | The level writer and the map project (the operation log, `spec/transforms/export.md`, `projectlog.md`); the `mapexport` binary | formats, tools, gamefs, install, pyrt, convert, scene, navbuild, terragen |
-| `bc2-editor` | `bc2_editor` | The map editor application (`bfbc2-map-editor/`) | formats, tools, gamefs, scene, levelwrite, install, terragen, navbuild, render, convert |
-| `bc2-cli` | `bc2_cli` | `bfbc2.exe`: one binary with all tools as subcommands (`bfbc2.exe` prints the list; `bfbc2 baseline` runs the pure-Rust baseline) | most of the above |
+## Tests
 
-## Tests and baseline
+```powershell
+cargo test --locked --workspace
+```
 
-Run the full workspace tests with `cargo test --manifest-path rust/Cargo.toml` (including `tests/suite_invariants.rs`,
-which enforces zero Python files in the repository, CLI `--help` coverage, and `bfbc2 baseline`).
-`rustfmt.toml`, `clippy.toml` and `rust-toolchain.toml` hold the house style and the toolchain the checks workflow uses.
+The whole-level tests are marked `#[ignore = "game tier: ..."]` and run with `bc2tools test game` on a machine
+with a game copy. `bc2-causeway` is tested on its own: `cargo test --locked` in `rust/bc2-causeway`.
+
+## See also
+
+- [Architecture of the suite](../docs/dev/explanation/architecture.md)
+- [Build and test](../docs/dev/tutorials/build-and-test.md)
+- [`spec/README.md`](../spec/README.md): the rules the crates implement

@@ -1,106 +1,183 @@
-# Releasing
+# Contributing to the BFBC2 Tool Suite
 
-How changes reach `main`, and how a version is released. The version scheme is in `CHANGELOG.md`'s header. The
-tasks and their lanes are in the task registry, `tasks/registry/<lane>.toml` (`tasks/README.md`); `ROADMAP.md` is generated
-from it.
+This page is for developers who change the suite (bfbc2-tool-suite). It says how to build and test, which checks a
+change must pass before it merges, how branches and merges work, how to write documentation, and how versions are
+released.
 
-## How a round reaches main
+In the commands below, `<suite>` is your clone of this repository. Commands are for PowerShell and run in
+`<suite>/rust` unless a step says otherwise.
 
-1. Work on a branch of its own (a worktree beside the main checkout: `bfbc2-tool-suite-<round>`, branch
-   `<kind>-<round>`), never on `main`. Its cargo builds go to `rust-targets\bfbc2-tool-suite-<round>` beside the
-   checkouts; after the worktree is removed, `python -m bfbc2core.caches --prune-targets --yes` (from `core\`) deletes
-   that build folder (README.md, "Where Rust builds").
-2. Before each commit: `bc2tools test quick`. Before pushing: `bc2tools test game` on the development
-   PC (it needs the game copy, which CI does not have). Since round TS1 the whole-level editor, levelwrite and
-   renderer tests run only in the game tier (`#[ignore = "game tier: ..."]`): a change to those crates is proven by
-   the game tier, not by the quick tier or CI's `cargo test` (which leaves ignored tests out).
-3. Push the branch. The **checks** workflow (`.github/workflows/checks.yml`) runs on every push and pull request:
-   cargo fmt, clippy with warnings as errors, the workspace's cargo tests, the task registry's check
-   (`bc2tools tasks --check`) and the specification's (`bc2tools spec --check`).
-4. Wait for the checks to be green, then merge the branch into `main` (a pull request, or a merge commit from the
-   branch). A red check is fixed on the branch, not on `main`.
-5. On `main`: once the checks workflow passed on the merge, the **native** workflow (`.github/workflows/native.yml`)
-   builds and publishes the prebuilt Rust module and `bfbc2.exe` (since round RT1) when the Rust sources (or
-   `VERSION`) changed; `python rust\build_native.py
-   --download` fetches both. The map editor and `mapexport.exe` are not published (built with `--editor`).
-   Both published binaries are built with the default `xma` feature (round XM2), so they combine the suite's MIT
-   code with `rust/bc2-xma`, the LGPL-2.1-or-later XMA2 decoder (README.md, "Licence"); the release notes say so and
-   name this repository as the source. The checks workflow proves the MIT-only build (`--no-default-features`, no
-   `bc2-xma` in `cargo tree`) on every push.
-6. In the merge, before committing it: `bc2tools tasks merge <code>` (below), then `bc2tools tasks --check`,
-   and commit the registry, `CHANGELOG.md`, `VERSION` and the regenerated files with the merge. Then
-   `bc2tools tasks --bfo <battlefield-opfor checkout>` writes battlefield-opfor's `docs/tasks/TASKS.md`,
-   committed there with its next change.
+## Build and test
 
-### On the branch: no versions, no CHANGELOG edits
+`rust/rust-toolchain.toml` pins the toolchain (Rust 1.100.0 with rustfmt and clippy). rustup installs it on the
+first `cargo` command.
 
-A branch does not edit `VERSION` or `CHANGELOG.md`, and does not number its own version. Until round TK0 each branch
-picked "the next version" itself, so two open branches claimed the same number (OR13 and OR16 both wrote 0.38.0 /
-0.39.0 against main's 0.37.0). Instead:
+```powershell
+cargo build --locked --workspace
+cargo test --locked --workspace
+```
 
-- the round's user-visible changes go in `tasks/changes/<task id>.md` (Keep a Changelog lists; `tasks/README.md`);
-- its measurements are a section appended at the end of `rust/BENCHMARKS.md`, named in its task's `benchmarks`;
-- its task's lane and dates are in `tasks/registry/`. `ROADMAP.md`'s generated part is regenerated, never
-  edited, and on a merge conflict it is regenerated, not merged by hand (`tasks/README.md`, "Merge conflicts").
+The step-by-step version, with the expected output, is the tutorial
+[build and test](docs/dev/tutorials/build-and-test.md). The crates are listed in [`rust/README.md`](rust/README.md),
+and [architecture of the suite](docs/dev/explanation/architecture.md) explains how they fit together.
 
-### At the merge: the version is assigned (round QW2, audit AU3 AR-9; since TK0 by the registry)
+`bc2tools test` runs the checks in tiers:
 
-`bc2tools tasks merge <code>` marks the task done with the merge's date and appends its fragment to
-**Unreleased**, setting the task's `version` to `unreleased`. If the fragment has a **Removed** list it also releases
-the next minor version at once. Removed means: a command line, a subcommand or option, a Python function or module
-another project imports, a Rust public API, or a file format or folder a tool reads or writes. The release step is
-`cut`: `VERSION` is set, **Unreleased** becomes `[X.Y.0] - <date>` with the repeated Added / Changed / Fixed / Removed
-lists folded into one each, and every task released in it gets that version. That way Project OPFOR's pin of the
-suite (`opforcore.paths.SUITE_REQUIRES`: at least one version, below the next minor) can tell the suite it was
-written against from one that broke it. Then:
+| Tier | Runs | Needs |
+|---|---|---|
+| `bc2tools test quick` (the default) | cargo fmt, clippy `-D warnings`, the workspace's tests, `bc2tools tasks --check`, `bc2tools spec --check` | the checkout |
+| `bc2tools test game` | the quick tier, plus the tests marked `#[ignore = "game tier: ..."]` and the DBX and FBRB corpus tests (release) | a game copy: bfo's checkout (`BFO_ROOT`, else beside the suite) |
+| `bc2tools test full` | the same as `game` | the same |
 
-1. If Project OPFOR uses what was removed, OPFOR's change that follows moves `SUITE_REQUIRES` to the new range
-   (`('0.11.0', '0.12.0')`) in the same sitting, and OPFOR's tests run against the merged suite.
-2. Tag the merge on `main` (`git tag -a vX.Y.Z -m "Version X.Y.Z"`; "Releasing a version" step 6). Pushing the tag
-   is the repository owner's call, like every push.
+`bc2tools test quick --no-game` runs the quick tier's entries that need nothing but the checkout. A test ignored for
+another reason runs in no tier: `#[ignore = "blocked: <TASK>: ..."]` waits for that task, and
+`#[ignore = "tool: ..."]` is a recorder or measurement run by hand.
 
-A branch begun before TK0 that already wrote its version into `CHANGELOG.md` / `VERSION` keeps it if no other merge
-took that number first (otherwise its heading and `VERSION` move to the next free minor), and is merged with
-`bc2tools tasks merge <code> --version X.Y.Z`. That sets its version, and that of the Unreleased entries its
-heading took in.
+A change to the editor, `bc2-levelwrite` or `bc2-render` is proven by the game tier: CI's `cargo test` leaves the
+ignored whole-level tests out.
 
-A round that only adds or fixes leaves `VERSION` alone; its entries wait in **Unreleased** for the next release
-(`bc2tools tasks cut`). A round with nothing a user notices has no fragment.
+## Checks before a merge
 
-### Standing rules
+`.github/workflows/checks.yml` runs on every push to any branch and on every pull request, on Windows. Every cargo
+command except fmt runs with `--locked`, so a stale `Cargo.lock` fails. Run the same commands before you ask for a
+merge.
 
-- **Spec rules:** each porting round adds the spec rules of what it ports (`spec/`, checked by `bc2tools spec
-  --check`). This replaces the queued "spec layers 3-4" task: the layers exist since SP2, and growing them is part of
-  every round (the user, 2026-11-28).
-- **The game tier** still runs only on the development PC, because it needs the game copy. CI runs the quick tier's
-  game-free checks (`bc2tools test quick --no-game` runs the same on a PC).
+| Check | Command | Job |
+|---|---|---|
+| Formatting | `cargo fmt --all --check` | `checks` |
+| Clippy | `cargo clippy --locked --all-targets -- -D warnings` | `checks` |
+| Each tool group alone | `cargo clippy --locked -p bc2-cli --no-default-features --features <group> -- -D warnings`, for every default feature of `bc2-cli` except `xma` | `checks` |
+| Tests | `cargo test --locked --workspace` | `checks` |
+| Version | `bfbc2.exe --version` from the test build | `checks` |
+| Task registry | `bc2tools tasks --check` | `checks` |
+| Spec | `bc2tools spec --check` | `checks` |
+| MIT-only build | `bc2-cli` built, linted and `bc2-convert` tested with `--no-default-features` (no `xma`) | `mit-only` |
+| causeway adapter | `cargo metadata --locked`, fmt, clippy `-D warnings` and `cargo test --locked` in `rust/bc2-causeway` | `bc2-causeway` |
+| Documentation | `docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md` (from `<suite>`) | CI (`checks.yml`, job `docs`, docs-check pinned by `DOCS_CHECK_REV`) |
 
-A round that retires a tool or folder follows `docs/dev/reference/retired-tools.md`'s checklist (proven equal on recorded data, nothing
-pointing at it, the hub and OPFOR updated, then deleted) and adds its row there.
+The workflow file is the source of truth: if this table and `checks.yml` disagree, `checks.yml` wins, and this table
+needs a fix.
 
-Branch protection (requiring the checks before a merge) is not switched on; that is the repository owner's choice.
-`v0.9.0` to `v0.24.0` are tagged and the versions before 0.9.0 stay untagged. 0.25.0 to 0.37.0 were merged without
-the tag step (found by round TK0; the task `TAG-BACKFILL`).
+`bc2tools spec --check` skips citations into checkouts CI does not have (`private:`, `bfo:`, `xenolith:`) and warns
+about the archived ones. Run it locally with bfo and xenolith beside the suite before you merge a spec change.
 
-## Releasing a version
+## Branches and merging
 
-1. Decide the number (`CHANGELOG.md`'s header): a batch of user-visible features is a minor bump (`0.9.0` ->
-   `0.10.0`), fixes only a patch (`0.9.0` -> `0.9.1`).
-2. `bc2tools tasks cut --version X.Y.Z`: it writes `VERSION` (one line, `0.MINOR.PATCH`), renames
-   **Unreleased** to `[X.Y.Z] - YYYY-MM-DD` with one Added / Changed / Fixed / Removed list each, and sets the version of
-   every task released in it. Nothing else holds the number: `bfbc2core.__version__`, `bfbc2.exe --version`,
-   `bfbc2-editor --version`, the editor's Help and the hub's title all read the file.
-3. Check that the lists say what a user notices (the measurements are BENCHMARKS', the round narrative the commit
-   messages').
-4. `python rust\build_native.py` (the new `VERSION` is part of the sources' fingerprint, so `bfbc2.exe` is built
-   again), then check `bin\bfbc2.exe --version` and `bc2tools test quick`.
-5. Commit (`Version X.Y.Z`) on a branch, push, wait for the checks, merge into `main`.
-6. Tag the merge on `main` and push the tag:
+- **Work on a branch, never on `main`.** Each task (a round) gets its own branch and worktree, named after its task
+  code in lower case.
+- **The merge train merges.** A branch whose checks pass is set to the registry lane `merge`; the coordinator merges
+  ready branches into `main` in batches. A red check is fixed on the branch, not on `main`.
+- **Merge `main` into your branch** before you ask for a merge, and run the checks again.
+- **A branch never edits `VERSION` or `CHANGELOG.md`.** Its user-visible changes go in a fragment,
+  `tasks/changes/<task id>.md` (see [add a CHANGELOG fragment](docs/dev/how-to/add-a-changelog-fragment.md)). Its
+  measurements go in a new section at the end of `rust/BENCHMARKS.md`, named in its task's `benchmarks` field.
+- **The registry tracks the work.** Set the task's lane, owner and dates in `tasks/registry/<lane>.toml` and run
+  `bc2tools tasks` (see [register a task](docs/dev/how-to/register-a-task.md)). The generated files (`ROADMAP.md`'s
+  generated part, `tasks/board.json`) are never merged by hand: on a conflict, run `bc2tools tasks --fmt` and
+  `bc2tools tasks` on the merged registry.
+- **At the merge**, before committing it:
+  1. `bc2tools tasks merge <code>`: marks the task done, moves its fragment into `CHANGELOG.md` under
+     **Unreleased**, and sets the task's version.
+  2. `bc2tools tasks --check`.
+  3. Commit the registry, `CHANGELOG.md`, `VERSION` and the regenerated files with the merge.
+  4. `bc2tools tasks --bfo <bfo>` writes bfo's `docs/tasks/TASKS.md`, committed there with its next change.
+- **A spec change** follows [add a spec rule](docs/dev/how-to/add-a-spec-rule.md): `bc2tools spec --emit`, then
+  `--check`.
+- **A retired tool or folder** follows the checklist in [retired tools](docs/dev/reference/retired-tools.md) and adds
+  its row there.
+- **Commit messages:** a short summary line, a blank line, then what changed and why. The repository owner is the
+  sole author of every commit: add no co-author or tool attribution lines.
 
+Branch protection is not switched on; requiring the checks before a merge is the repository owner's choice.
+
+## Documentation
+
+Docs live under `docs/` and follow one standard: the Diátaxis types (tutorial, how-to, reference, explanation).
+Pages for modders go in `docs/user/`, pages for contributors in `docs/dev/`, each split by type. The docs home is
+[`docs/README.md`](docs/README.md).
+
+- Every page under `docs/`, and every README of a code folder, starts with YAML front matter: `title`, `type`,
+  `audience`, `status`, `owner` and `last-reviewed`. The root `README.md`, `CHANGELOG.md` and this file have none.
+- File names are lower case with hyphens. A how-to starts with a verb; a reference page is a noun.
+- A page states what is true now. History belongs in commit messages, not in pages.
+- Cite a spec rule by its id and chapter path, for example `XMA-DEC-1` (`spec/formats/audio.md`). The spec is the
+  source of truth; a page summarises it.
+- Use forward slashes for repository paths, and placeholders (`<suite>`, `<data>`, `<bfo>`) instead of absolute
+  paths. Write docs with an editor, never with shell heredocs or `echo`, which mangle backslashes.
+- Private decompilation material is cited only as `private:<path>` in a code span, and never linked.
+- Never document `--help`. The reference page is the usage text.
+
+Run the docs checker from `<suite>` before every docs change:
+
+```powershell
+docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md
+```
+
+It checks relative links and anchors, front matter, file names and hygiene (no decompiler auto-names, profile paths
+or e-mail addresses). It must report no errors.
+
+The spec (`spec/`) keeps its own format, described in [`spec/README.md`](spec/README.md). Its chapters have no front
+matter, because other chapters cite them by line. `rust/BENCHMARKS.md` and `rust/BENCHMARKS_ARCHIVE_1.md` are
+records, cited by line: append to them, never rewrite them.
+
+## Releases and versions
+
+### The version scheme
+
+The suite uses [Semantic Versioning](https://semver.org/) and is before 1.0, so a version is `0.MINOR.PATCH`.
+
+- **MINOR** goes up for a batch of features a user can see: a new tool, command, editor workspace or format.
+- **PATCH** goes up for fixes only.
+- **A merge that removes something bumps MINOR at once.** "Removed" means a command line, a subcommand or option, a
+  Rust public API, or a file format or folder a tool reads or writes. bfo checks a minimum suite version
+  (`MIN_SUITE_VERSION` in its `crates/opfor-cli/src/suite_cli.rs`), so every breaking change must carry a new minor
+  version that bfo can require.
+- 1.0 is the full suite release.
+
+The version lives in one file, `VERSION` at the root. `bc2tools` and `bfbc2-editor` read it at compile time
+and print it with `--version`.
+
+### At the merge: the version is assigned
+
+`bc2tools tasks merge <code>` appends the task's fragment to **Unreleased** and sets the task's `version` to
+`unreleased`. If the fragment has a `### Removed` list, it releases the next minor version at once: it writes
+`VERSION`, turns **Unreleased** into `## [X.Y.0] - <date>` with one Added / Changed / Fixed / Removed list each, and
+sets that version on every task released in it. If bfo uses what was removed, bfo's next change raises its minimum
+suite version.
+
+A task with nothing a user notices has no fragment, and its merge leaves `VERSION` alone. A merge that only adds or
+fixes also leaves `VERSION` alone: its entries wait in **Unreleased** for the next release.
+
+### Releasing a version
+
+1. Decide the number: a batch of user-visible features is a minor bump (`0.41.0` to `0.42.0`), fixes only a patch
+   (`0.41.0` to `0.41.1`).
+2. Release it:
+
+   ```powershell
+   bc2tools tasks cut --version X.Y.Z
    ```
+
+   It writes `VERSION`, renames **Unreleased** to `## [X.Y.Z] - YYYY-MM-DD` with one list per kind, and sets the
+   version of every task released in it. Without `--version` it takes the next minor version.
+3. Check that the lists say what a user notices. Measurements belong in `rust/BENCHMARKS.md`, the story of the work
+   in the commit messages.
+4. Build `bc2-cli` again (`VERSION` is compiled in), then check `bc2tools --version` and run `bc2tools test quick`.
+5. Commit (`Version X.Y.Z`) on a branch, wait for the checks, and merge into `main`.
+6. Tag the merge on `main`:
+
+   ```powershell
    git tag -a vX.Y.Z -m "Version X.Y.Z"
-   git push origin vX.Y.Z
    ```
 
-The versions before 0.9.0 were back-filled from the history and never tagged; `CHANGELOG.md` lists the commit each
-one ends at.
+   Pushing the tag, like every push, is the repository owner's call.
+
+Versions before 0.9.0 were assigned afterwards from the history and are not tagged.
+
+### Prebuilt binary
+
+`.github/workflows/native.yml` runs after the checks workflow succeeds on a push to `main` (or by hand, for a commit
+whose checks passed). It builds `bfbc2.exe` in release and publishes it with its SHA-256 as a GitHub release tagged
+`native-<fingerprint>`, where the fingerprint covers the Rust sources and `VERSION`. A fingerprint is published once,
+and only the newest `native-*` release is kept. The binary is built with the default `xma` feature, so the release
+notes state the LGPL-2.1-or-later decoder it links and name this repository as the source.

@@ -1,3 +1,13 @@
+---
+title: Design system
+type: readme
+audience: developer
+status: current
+owner: design
+last-reviewed: 2026-12-12
+---
+# Design system
+
 The shared look of every BFBC2 Tool Suite window: the map editor (the Map Inspector's and the Navigation Studio's successor), NavKit's
 window, the suite launcher and every GUI to come. It follows the conventions modders already know from
 game-engine editors such as Unity and Unreal Engine: neutral grey docked panels around a 3D viewport, a blue

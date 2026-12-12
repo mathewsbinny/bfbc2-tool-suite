@@ -1,3 +1,11 @@
+---
+title: "bc2-xma: an XMA2 decoder"
+type: readme
+audience: developer
+status: current
+owner: convert
+last-reviewed: 2026-12-12
+---
 # bc2-xma: an XMA2 decoder
 
 FFmpeg's `xma2` decoder (`libavcodec/wmaprodec.c`, FFmpeg 9.0) ported to Rust, so the suite decodes the Xbox 360's

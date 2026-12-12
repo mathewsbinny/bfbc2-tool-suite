@@ -25,7 +25,7 @@ use crate::pyos;
 use crate::pyproc::{Fail, Py, PyErr, PyResult, os_error};
 
 const SOURCE: &str = r#""""BFBC2 map and bot test harness: offline tests of levels and their path data, saved per named run and compared
-between runs (docs/dev/explanation/architecture.md section 4.5, milestone M5; this folder's README).
+between runs (DESIGN.md section 4.5, milestone M5; this folder's README).
 
   harness.py run [<name>] [--levels sp_004_b,sp_009] [--files dice,navkit,installed] [--navkit auto|regress|build|<path {lv}>]
                  [--tests structure,reachability,battery,orders,offsets,parity,level] [--pairs 200] [--level-pairs 100]

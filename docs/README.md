@@ -1,86 +1,83 @@
-# The suite's documentation: where everything lives
+---
+title: Suite documentation
+type: readme
+audience: modder, developer
+status: current
+owner: docs
+last-reviewed: 2026-12-12
+---
+# Suite documentation
 
-This page indexes every document in the repository: what kind of document lives where, and the rules that keep them from overlapping.
+Every page of the suite's documentation, by reader and by type. Modders start under "Use the suite"; contributors start
+under "Develop".
 
-## Two homes
+## Use the suite
 
-- **This repository** holds documents about the suite itself: how to use each tool, how the code is built, and the normative rules the code implements (`spec/`).
-- **battlefield-opfor's knowledge base** (`docs/`) holds the narrative: plans, goals, decisions, research write-ups and task lists. The suite cites it as `bfo:docs/...` and it cites the spec by rule id.
-- **Decompiler-derived research is private.** It lives in the private decompilation repository, which the suite cites as `private:...` (`spec/README.md`, "The decompiled database"; `tools/exedb/README.md`).
+### Tutorials
+- [Get started with the suite](user/tutorials/getting-started.md): build the programs and open a level.
+- [Edit your first map](user/tutorials/edit-your-first-map.md): change a stock map and export it as a new level.
 
-A plan, a decision or a research narrative written here belongs in the knowledge base. Leave a one-line pointer here.
-Round KB2 (2026-11-28) moved the editor record's rulings and plans, the L1 report, NavKit's research sections, the
-specification's history, plans, task lists and its network study there; each place keeps a pointer.
+### How-to guides
+- [Prepare levels](user/how-to/prepare-levels.md)
+- [Export a map](user/how-to/export-a-map.md)
+- [Read the logs](user/how-to/read-logs.md)
 
-## Where each kind of document lives
+### Reference
+- [bc2tools commands](user/reference/bc2tools-commands.md)
+- [Map editor](user/reference/map-editor.md)
+- [Settings and caches](user/reference/settings-and-caches.md)
+- [Exit codes](user/reference/exit-codes.md)
 
-| Kind | Where | Notes |
-|---|---|---|
-| The user's manual | `README.md` | Getting started, the hub, the Rust core, `bfbc2.exe`, caches and tests |
-| A tool's manual | `<tool folder>/README.md`, plus `QUICKSTART.md` where a tool has one | What the tool does, its commands, options, tests and where its code is |
-| Normative rules | `spec/` | Formats, the engine, the data model and the suite's transforms, with DICE evidence and rule ids. Its index is `spec/README.md`; checked by `python spec\trace.py --check` |
-| Evidence records | `<tool folder>/FORMAT.md`, `bfbc2-shader-tools/XENOS.md`, `bfbc2-auto-navkit/research/` | The measurements behind spec rules. The spec cites them **by line**, so edit them line-neutrally, or re-line the citations in the same commit |
-| The Rust crates | `rust/README.md` | The crate index; per-crate details are in its doc comments |
-| Architecture | `docs/dev/explanation/architecture.md` (the suite), `docs/dev/explanation/editor-architecture.md` (the editor) | Code cites both by section number, so keep the numbering |
-| The design system | `design/project/README.md` (tokens, components), `design/icons/README.md` (the application icon) | |
-| Process | `CONTRIBUTING.md` (merging and versions), `docs/dev/reference/retired-tools.md` (every retired tool) | |
-| Tasks and trackers | `tasks/registry/` (every task of every repository, one file per lane; `tasks/README.md`), `ROADMAP.md` (generated from it), `CHANGELOG.md` (user-visible changes per version), `rust/BENCHMARKS.md` with `rust/BENCHMARKS_ARCHIVE_1.md` (measurements per round) | One home each since round TK0: a task's status and dates are the registry's, and the trackers are generated or keep only their own kind of record. battlefield-opfor's `docs/tasks/TASKS.md` is generated from the same registry. (`PYTHON_STATUS.md` was retired with the zero-Python exit `PX7`.) |
-| Finished audits and scans | `docs/archive/` | Each with a one-line outcome in `docs/archive/README.md` |
-| Licences | `LICENSE` (MIT), `rust/bc2-xma/LICENSE` (LGPL-2.1-or-later), `rust/bc2-editor/fonts/OFL.txt` | |
+### Explanation
+- [The data root](user/explanation/data-root.md): where prepared levels, caches and logs go.
 
-## Every document
+## Develop
 
-**At the root:**
-- `README.md` (the manual), `docs/dev/explanation/architecture.md`, `CONTRIBUTING.md`, `docs/dev/reference/retired-tools.md`;
-- the trackers: `ROADMAP.md`, `CHANGELOG.md`;
-- the task registry: `tasks/README.md` (with `tasks/registry/`, `tasks/changes/README.md`).
+### Tutorials
+- [Build and test the suite](dev/tutorials/build-and-test.md)
 
-**In `docs/`:**
-- this index;
-- `archive/README.md`, `archive/QUALITY_AUDIT.md`, `archive/ARCHITECTURE_AUDIT.md`, `archive/DEEP_SCAN_2026-11-15.md`,
-  `archive/ROADMAP_DONE_2026-11-28.md`.
+### How-to guides
+- [Add a spec rule](dev/how-to/add-a-spec-rule.md)
+- [Register a task](dev/how-to/register-a-task.md)
+- [Add a CHANGELOG fragment](dev/how-to/add-a-changelog-fragment.md)
 
-**The tool folders:**
+### Reference
+- [Retired tools](dev/reference/retired-tools.md)
+- [Kynapse navigation data](dev/reference/kynapse-navigation-data.md): DICE's `.hpd` path data.
+- Formats, the evidence behind the spec's format chapters:
+  [Xbox 360 and PC resource formats](dev/reference/formats/console-convert.md),
+  [binary DBX](dev/reference/formats/dbx.md), [shader databases](dev/reference/formats/shaderdb.md),
+  [Xenos shaders](dev/reference/formats/xenos.md).
+- [DICE's gameplay placement](dev/reference/dice-gameplay-placement/README.md): the study behind the map editor's
+  layout warnings.
+- The crates: [rust/README.md](../rust/README.md); the decompiled-database tool: [tools/exedb](../tools/exedb/README.md);
+  the design system: [design/project](../design/project/README.md).
 
-| Folder | Documents |
-|---|---|
-| `bfbc2-anim-tools/` | `README.md` |
-| `bfbc2-auto-navkit/` | `README.md`, `QUICKSTART.md`, `docs/dev/reference/kynapse-navigation-data.md`, `research/CROSS_DOMAIN_ROUTES.md` (sections 1 - 2; the README's research sections and sections 3 - 8 are in `bfo:docs/research/navigation/` since KB2) |
-| `bfbc2-automated-map-and-bot-test-harness/` | `README.md`, `crash-reader/README.md` |
-| `bfbc2-bf1943-import/` | `README.md` |
-| `bfbc2-console-convert/` | `README.md`, `FORMAT.md` |
-| `bfbc2-console-readers/` | `README.md` |
-| `bfbc2-culltree/` | `README.md` |
-| `bfbc2-dbx-tools/` | `README.md`, `FORMAT.md` |
-| `bfbc2-fbrb-tool/` | `README.md` |
-| `bfbc2-map-editor/` | `README.md`, `docs/dev/explanation/editor-architecture.md`, `placement/README.md`, `docs/dev/reference/dice-gameplay-placement/report.md` (a pointer: the report is `docs/dev/reference/dice-gameplay-placement/report.md` since KB2); `docs/dev/reference/dice-gameplay-placement/distributions.md` and `docs/dev/reference/dice-gameplay-placement/rules-check.md` are generated by `placement/scripts/` |
-| `bfbc2-menu-tools/` | `README.md` |
-| `bfbc2-mesh-viewer/` | `README.md` |
-| `bfbc2-model-tools/` | `README.md` |
-| `bfbc2-navigation-studio/` | `README.md` (`overlay.py`, all that is left of the Navigation Studio) |
-| `bfbc2-shader-tools/` | `README.md`, `FORMAT.md`, `XENOS.md` |
-| `bfbc2-stockmp-ai/` | `README.md` |
-| `core/` | `README.md` (the `bfbc2core` package) |
-| `tools/exedb/` | `README.md` |
+### Explanation
+- [Architecture of the suite](dev/explanation/architecture.md)
+- [The data root and its registry](dev/explanation/data-root.md)
+- [Map editor architecture](dev/explanation/editor-architecture.md): code and the spec cite its section numbers, so they
+  stay.
 
-**`rust/`:** `README.md`, `bc2-xma/README.md`, `BENCHMARKS.md`, `BENCHMARKS_ARCHIVE_1.md`.
+### Decisions
+- [Decision records](decisions/README.md)
 
-**`design/`:** `project/README.md` with `project/components/*/README.md` (one per component), `icons/README.md`.
+## The specification
+`spec/` is the normative rule corpus: formats, the engine, the data model and the suite's transforms, each rule with
+its DICE evidence. Its index and grammar are [spec/README.md](../spec/README.md); `bc2tools spec --check` checks it.
+The format pages above are evidence records the spec cites by line: edit them line-neutrally, or re-line the citations
+in the same commit.
 
-**`spec/`:**
-- the index and the tools that check it: `README.md`, `COVERAGE.md`, `CENSUS.md` (generated), `glossary.md`;
-- the chapters, in `engine/` (with `typeinfo/`, generated), `formats/`, `model/` and `transforms/`.
+## Generated and records
+Written by tools or appended only; never edit them by hand.
+- `ROADMAP.md` below its marker and `tasks/board.json`: `bc2tools tasks`, from `tasks/registry/`.
+- `CHANGELOG.md`: `bc2tools tasks merge`, from the fragments in `tasks/changes/`.
+- `spec/rules/`: `bc2tools spec --emit`. `spec/CENSUS.md` and `spec/engine/typeinfo/` are frozen until a Rust
+  generator exists.
+- `docs/dev/reference/dice-gameplay-placement/distributions.md` and `rules-check.md`: frozen output of retired scripts.
+- `rust/BENCHMARKS.md` and `rust/BENCHMARKS_ARCHIVE_1.md`: the measurement and proof log, appended per round.
 
-## Rules for the documents
-
-1. **One canonical place per fact.** A second document that needs it links to the first, and doesn't copy it. Normative statements go in `spec/`, with a rule id; a tool's README says what the tool does and points at the rule.
-2. **Names.**
-   - Every folder's main document is `README.md`.
-   - `FORMAT.md` only for an evidence record behind a spec chapter.
-   - A dated document carries its date in its title, and in its file name when the name would otherwise clash.
-3. **Current truth or clearly history.**
-   - A tool's README describes the tool as it is. What changed and when is the CHANGELOG's job; the measurements are BENCHMARKS'.
-   - A retired tool is described only in `docs/dev/reference/retired-tools.md` and dated history.
-   - A finished audit moves to `docs/archive/` with its outcome.
-4. **Citations.** Write `bfo:docs/...` for the knowledge base, `private:...` for the private repository, and repository-relative paths for the suite. Never write an absolute path from someone's machine.
-5. **Cited documents.** `spec/trace.py --check` resolves every `[doc: path:lines]` citation. It does not see a line that moved and still exists, so an edit to a cited document stays line-neutral, or re-lines its citations in the same commit.
+## Conventions
+The pages follow the documentation standard: Diátaxis types, YAML front matter, kebab-case names
+(`CONTRIBUTING.md`, "Documentation"). Decompiler-derived research is private and is cited only as `private:...`
+(`tools/exedb/README.md`). battlefield-opfor documents the product; the suite cites it as `bfo:docs/...`.
