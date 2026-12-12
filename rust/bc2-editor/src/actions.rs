@@ -1,7 +1,7 @@
 //! The editor's actions, in one registry: each has a name in the suite's voice, an optional fixed shortcut and a
 //! line of help. The top bar, the keyboard and the command palette (Ctrl+Shift+P) all run actions from here, so a
-//! new action is added once and appears everywhere (`EDITOR_ARCHITECTURE.md` 3.10, item 8; customisable shortcuts
-//! are later: the shortcuts are fixed and shown until then).
+//! new action is added once and appears everywhere (`docs/dev/explanation/editor-architecture.md` 3.10, item 8;
+//! customisable shortcuts are later: the shortcuts are fixed and shown until then).
 //!
 //! What an action does, and whether it can run now (with the reason when it cannot, for the disabled control's
 //! tooltip), is the app's: `app::EditorApp::run` and `app::EditorApp::why_not`.

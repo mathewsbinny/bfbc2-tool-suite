@@ -34,7 +34,7 @@ confidence = "high"
 issues = []
 added = "2026-10-24 2371633 (OPFOR, Controllers Goal 2)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-pad_update"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-pad_update"
 
 [[site]]
 id = "opfor.input.set_joy_yaw"
@@ -68,7 +68,7 @@ confidence = "high"
 issues = []
 added = "2026-10-24 2371633 (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-set_joy_yaw"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/sites-to-port.md#opfor-input-set_joy_yaw"
 
 [[site]]
 id = "opfor.input.set_joy_pitch"
@@ -100,7 +100,7 @@ issues = [
 ]
 added = "2026-10-24 2371633 (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-set_joy_pitch"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/sites-to-port.md#opfor-input-set_joy_pitch"
 
 [[site]]
 id = "opfor.input.concept_key_name"
@@ -134,7 +134,7 @@ issues = [
 ]
 added = "2026-10-26 c094e5e (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-concept_key_name"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/sites-to-port.md#opfor-input-concept_key_name"
 
 [[site]]
 id = "opfor.input.bindings_key_name"
@@ -166,7 +166,7 @@ confidence = "high"
 issues = []
 added = "2026-10-26 c094e5e (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-input-bindings_key_name"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/sites-to-port.md#opfor-input-bindings_key_name"
 
 [[site]]
 id = "opfor.era-menus.build_mp_maps"
@@ -212,7 +212,7 @@ changed = [
   "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the detour at the function start (BUILD_MP_MAPS / BUILD_MP_MAPS_PROLOGUE); the panel's startFindServer of an ONSLAUGHT record starts the level offline",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-build_mp_maps"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-build_mp_maps"
 
 [[site]]
 id = "opfor.era-menus.catalog_base_call"
@@ -254,7 +254,7 @@ changed = [
   "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the call rel32 redirected to catalog_base_level (CATALOG_BASE_CALL / CATALOG_BASE_CALL_BYTES); verdict port to keep",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-catalog_base_call"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-catalog_base_call"
 
 [[site]]
 id = "opfor.era-menus.row_mode_name_call"
@@ -294,7 +294,7 @@ changed = [
   "2026-11-28 SP-2: ported to battlefield-opfor (fadd8c5, MV0-9) - status opfor-only to applied; the call rel32 redirected to row_mode_name (ROW_MODE_NAME_CALL / ROW_MODE_NAME_CALL_BYTES); verdict port to keep",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-row_mode_name_call"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-era-menus-row_mode_name_call"
 
 [[site]]
 id = "opfor.probes.icon_lookup"
@@ -329,7 +329,7 @@ confidence = "high"
 issues = []
 added = "2026-11-14 279c6e0 (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-icon_lookup"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-icon_lookup"
 
 [[site]]
 id = "opfor.probes.icon_set_load"
@@ -366,7 +366,7 @@ issues = [
 ]
 added = "2026-11-14 279c6e0 (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-icon_set_load"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-icon_set_load"
 
 [[site]]
 id = "opfor.probes.ky_file_open"
@@ -399,7 +399,7 @@ confidence = "high"
 issues = []
 added = "2026-10-14 cf2337d (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_file_open"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_file_open"
 
 [[site]]
 id = "opfor.probes.ky_file_write"
@@ -430,7 +430,7 @@ issues = [
 ]
 added = "2026-10-14 cf2337d (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_file_write"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_file_write"
 
 [[site]]
 id = "opfor.probes.ky_max_worlds"
@@ -463,7 +463,7 @@ confidence = "high"
 issues = []
 added = "2026-10-14 cf2337d (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_max_worlds"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_max_worlds"
 
 [[site]]
 id = "opfor.probes.ky_autoseed_slot7"
@@ -493,7 +493,7 @@ issues = [
 ]
 added = "2026-10-14 cf2337d (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_autoseed_slot7"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_autoseed_slot7"
 
 [[site]]
 id = "opfor.probes.ky_logger_global"
@@ -520,7 +520,7 @@ confidence = "high"
 issues = []
 added = "2026-10-14 cf2337d (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_logger_global"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ky_logger_global"
 
 [[site]]
 id = "opfor.probes.nav_add_hit"
@@ -554,7 +554,7 @@ confidence = "high"
 issues = []
 added = "2026-10-14 d5b7fd7 (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-nav_add_hit"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-nav_add_hit"
 
 [[site]]
 id = "opfor.userdata.trace_imports"
@@ -580,7 +580,7 @@ confidence = "high"
 issues = []
 added = "2026-10-14 (OPFOR userdata.cpp)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-userdata-trace_imports"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-userdata-trace_imports"
 
 [[site]]
 id = "opfor.host-core.signatures"
@@ -609,7 +609,7 @@ confidence = "high"
 issues = []
 added = "2026-10-12 (OPFOR)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-host-core-signatures"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-host-core-signatures"
 
 [[site]]
 id = "opfor.probes.hostgamemessage_ctor_consumer_posted_host_msg_0x13"
@@ -638,7 +638,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-hostgamemessage_ctor_consumer_posted_host_msg_0x13"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-hostgamemessage_ctor_consumer_posted_host_msg_0x13"
 
 [[site]]
 id = "opfor.probes.session_onmessage_arg1_type"
@@ -663,7 +663,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_onmessage_arg1_type"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_onmessage_arg1_type"
 
 [[site]]
 id = "opfor.probes.session_updatestate_arg1_state"
@@ -692,7 +692,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_updatestate_arg1_state"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_updatestate_arg1_state"
 
 [[site]]
 id = "opfor.probes.session_setstate_arg1_new_state"
@@ -721,7 +721,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_setstate_arg1_new_state"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_setstate_arg1_new_state"
 
 [[site]]
 id = "opfor.probes.session_startlocalsession"
@@ -750,7 +750,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_startlocalsession"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-session_startlocalsession"
 
 [[site]]
 id = "opfor.probes.gm_onjoinrequest"
@@ -779,7 +779,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_onjoinrequest"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_onjoinrequest"
 
 [[site]]
 id = "opfor.probes.gm_player_dropped_not_approved"
@@ -807,7 +807,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_player_dropped_not_approved"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_player_dropped_not_approved"
 
 [[site]]
 id = "opfor.probes.gm_player_dropped_ticket_mismatch"
@@ -835,7 +835,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_player_dropped_ticket_mismatch"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-gm_player_dropped_ticket_mismatch"
 
 [[site]]
 id = "opfor.probes.ui_cmd_generic"
@@ -864,7 +864,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ui_cmd_generic"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ui_cmd_generic"
 
 [[site]]
 id = "opfor.probes.ui_cmd_lookup"
@@ -893,7 +893,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ui_cmd_lookup"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ui_cmd_lookup"
 
 [[site]]
 id = "opfor.probes.stats_get"
@@ -922,7 +922,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-stats_get"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-stats_get"
 
 [[site]]
 id = "opfor.probes.stats_set"
@@ -951,7 +951,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-stats_set"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-stats_set"
 
 [[site]]
 id = "opfor.probes.ai_server_level_load"
@@ -980,7 +980,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_server_level_load"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_server_level_load"
 
 [[site]]
 id = "opfor.probes.ai_init_arg1_difficulty"
@@ -1009,7 +1009,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_init_arg1_difficulty"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_init_arg1_difficulty"
 
 [[site]]
 id = "opfor.probes.ai_path_data_world"
@@ -1038,7 +1038,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_data_world"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_data_world"
 
 [[site]]
 id = "opfor.probes.ai_kynapse_wait_ready"
@@ -1067,7 +1067,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_wait_ready"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_wait_ready"
 
 [[site]]
 id = "opfor.probes.ai_kynapse_memory_release"
@@ -1096,7 +1096,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_memory_release"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_memory_release"
 
 [[site]]
 id = "opfor.probes.quit_flag_writer_a"
@@ -1125,7 +1125,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-quit_flag_writer_a"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-quit_flag_writer_a"
 
 [[site]]
 id = "opfor.probes.quit_flag_writer_b"
@@ -1154,7 +1154,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-quit_flag_writer_b"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-quit_flag_writer_b"
 
 [[site]]
 id = "opfor.probes.ai_kynapse_world"
@@ -1183,7 +1183,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_world"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_world"
 
 [[site]]
 id = "opfor.probes.ai_path_end_vs_destination"
@@ -1211,7 +1211,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_end_vs_destination"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_end_vs_destination"
 
 [[site]]
 id = "opfor.probes.ai_follow_branch"
@@ -1239,7 +1239,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_follow_branch"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_follow_branch"
 
 [[site]]
 id = "opfor.probes.ai_path_compute_flat_mode"
@@ -1268,7 +1268,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_compute_flat_mode"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_path_compute_flat_mode"
 
 [[site]]
 id = "opfor.probes.ai_kynapse_container_dtor"
@@ -1296,7 +1296,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_container_dtor"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_kynapse_container_dtor"
 
 [[site]]
 id = "opfor.probes.ai_node_gather"
@@ -1325,7 +1325,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_gather"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_gather"
 
 [[site]]
 id = "opfor.probes.ai_node_candidate"
@@ -1354,7 +1354,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_candidate"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_candidate"
 
 [[site]]
 id = "opfor.probes.ai_node_accept_no_checks"
@@ -1383,7 +1383,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_no_checks"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_no_checks"
 
 [[site]]
 id = "opfor.probes.ai_node_accept_checked"
@@ -1412,7 +1412,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_checked"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_checked"
 
 [[site]]
 id = "opfor.probes.ai_node_accept_fallback"
@@ -1441,7 +1441,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_fallback"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_accept_fallback"
 
 [[site]]
 id = "opfor.probes.ai_point_query"
@@ -1470,7 +1470,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_query"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_query"
 
 [[site]]
 id = "opfor.probes.ai_point_snap"
@@ -1499,7 +1499,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_snap"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_snap"
 
 [[site]]
 id = "opfor.probes.ai_point_snap_result"
@@ -1528,7 +1528,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_snap_result"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_point_snap_result"
 
 [[site]]
 id = "opfor.probes.ai_node_lookup"
@@ -1557,7 +1557,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup"
 
 [[site]]
 id = "opfor.probes.ai_node_lookup_cached_id"
@@ -1586,7 +1586,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_cached_id"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_cached_id"
 
 [[site]]
 id = "opfor.probes.ai_node_lookup_found"
@@ -1615,7 +1615,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_found"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_found"
 
 [[site]]
 id = "opfor.probes.ai_node_lookup_failed"
@@ -1644,7 +1644,7 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_failed"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_node_lookup_failed"
 
 [[site]]
 id = "opfor.probes.ai_sector_offsets_load"
@@ -1673,4 +1673,4 @@ verdict = "dev-only"
 confidence = "high"
 issues = []
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_sector_offsets_load"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_sector_offsets_load"

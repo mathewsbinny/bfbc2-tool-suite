@@ -551,7 +551,7 @@ Status: **implemented** · Variants: PC
 
 ## Pending playtests (in-game tests are paused)
 
-The list (each rule with the playtest that would prove it) moved to `bfo:docs/tasks/spec-task-notes.md` in round KB2.
+The list (each rule with the playtest that would prove it) moved to task `LIVE-02` in round KB2.
 
 ## What the UI rounds (UI0 - UI7) need from this file
 

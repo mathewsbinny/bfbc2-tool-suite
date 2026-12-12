@@ -1,3 +1,11 @@
+---
+title: "tools/exedb: the decompiled database of BFBC2Game.exe (`bc2tools exedb`)"
+type: readme
+audience: developer
+status: current
+owner: tools
+last-reviewed: 2026-12-12
+---
 # tools/exedb: the decompiled database of BFBC2Game.exe (`bc2tools exedb`)
 
 Round DC0 (2026-11-27). A Ghidra database of `BFBC2Game.exe` (PC, build 795745, 32-bit x86, 19,322,816 bytes),

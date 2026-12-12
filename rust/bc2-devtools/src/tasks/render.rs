@@ -408,7 +408,7 @@ pub fn roadmap(reg: &Registry, version: &str, root: &Path) -> String {
         format!(
             "One line per round, most recent first: the date it was merged, the version that released it, its \
              evidence. The rows this section had until 2026-11-28 (each round's result in a sentence or a \
-             paragraph) are in [{ARCHIVE}]({ARCHIVE}); the commit messages and CHANGELOG.md have the rest."
+             paragraph) are in git history, in `{ARCHIVE}`; the commit messages and CHANGELOG.md have the rest."
         ),
         String::new(),
     ]);

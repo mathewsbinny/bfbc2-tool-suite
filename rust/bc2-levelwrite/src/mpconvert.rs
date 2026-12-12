@@ -1,6 +1,6 @@
-//! A level partition made a multiplayer level (`EDITOR_ARCHITECTURE.md` 3.12): the campaign's scripting taken out,
-//! a game mode's layer grafted from a donor multiplayer level, the layer's bases and flags placed on the map, the
-//! level's fields set as a multiplayer level's, and the partition renamed.
+//! A level partition made a multiplayer level (`docs/dev/explanation/editor-architecture.md` 3.12): the campaign's
+//! scripting taken out, a game mode's layer grafted from a donor multiplayer level, the layer's bases and flags placed
+//! on the map, the level's fields set as a multiplayer level's, and the partition renamed.
 //!
 //! The lists below come from the data (3.12, "What a campaign level lacks"): DICE's own conversion of a campaign
 //! level (`SP_005` -> `MP_SP_005CQ`, Heavy Metal) removed every instance of these types and kept the world (objects,

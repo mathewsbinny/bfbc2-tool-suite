@@ -35,7 +35,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-transport_select"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-transport_select"
 
 [[site]]
 id = "core.hooks.min_player_checks"
@@ -75,7 +75,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-min_player_checks"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-min_player_checks"
 
 [[site]]
 id = "core.hooks.ui_flags"
@@ -115,7 +115,7 @@ changed = [
   "2026-11-28 HK1a: every call into the main-menu screen (the era switch, the held changeResolution, the intro watchdog, the dev command, autostart) goes through hooks::live_menu_self (hooks.rs:321): [[0x19A4CA8] + 0x82B24] with the vtable 0x142B4E8, read under levelfix::seh, and MENU_SELF is dropped when the level load frees the screen; Exit Game saves the stats (persistence::flush_stats) and raises the engine's quit flag 0x155CFEC instead of process::exit mid-frame, so the frame posts WM_CLOSE (0x56FB97) and the engine shuts down",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-ui_flags"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-ui_flags"
 
 [[site]]
 id = "core.hooks.main_menu_dispatcher"
@@ -160,7 +160,7 @@ changed = [
   "2026-11-28 HK1a: requestLBList / requestFLList with fewer than two non-empty fields (strtok 0x5175F0 drops empty ones; an empty argument gives none) are padded to two ('0' for a missing field) before the original reads [v] and [v + 0xC] (hooks::pad_list_request, hooks.rs:969); after BFBC1's era_ui shim, which still drops them there",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-main_menu_dispatcher"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-main_menu_dispatcher"
 
 [[site]]
 id = "core.hooks.engine_call_stop_movies_a"
@@ -197,7 +197,7 @@ changed = [
   "2026-11-28 HK1a: called with hooks::live_menu_self (the live screen or none)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_stop_movies_a"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-engine_call_stop_movies_a"
 
 [[site]]
 id = "core.hooks.engine_call_attraction_end"
@@ -235,7 +235,7 @@ changed = [
   "2026-11-28 HK1a: called with hooks::live_menu_self",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_attraction_end"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-engine_call_attraction_end"
 
 [[site]]
 id = "core.hooks.engine_call_send_menu_event"
@@ -270,7 +270,7 @@ confidence = "high"
 issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_send_menu_event"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-engine_call_send_menu_event"
 
 [[site]]
 id = "core.hooks.engine_call_make_int"
@@ -304,7 +304,7 @@ confidence = "high"
 issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-engine_call_make_int"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-engine_call_make_int"
 
 [[site]]
 id = "core.start_queue.process_start_requests"
@@ -344,7 +344,7 @@ issues = [
 ]
 added = "2026-11-27 18058ba (start-queue hook)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-start_queue-process_start_requests"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-start_queue-process_start_requests"
 
 [[site]]
 id = "core.stats_screens.value_builders"
@@ -381,7 +381,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-stats_screens-value_builders"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-stats_screens-value_builders"
 
 [[site]]
 id = "core.display_mode.adapter_modes"
@@ -409,7 +409,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 1a87039"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-display_mode-adapter_modes"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-display_mode-adapter_modes"
 
 [[site]]
 id = "core.wndthread.switch_to_thread"
@@ -437,7 +437,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 f121e1c"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-wndthread-switch_to_thread"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-wndthread-switch_to_thread"
 
 [[site]]
 id = "core.dx_overlay.present_slot"
@@ -469,7 +469,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-dx_overlay-present_slot"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-dx_overlay-present_slot"
 
 [[site]]
 id = "core.main.tls_index"
@@ -504,7 +504,7 @@ changed = [
   "2026-11-28 HK1a: the write (0 over 0) and the FROSTBITE_TLS_SLOT0 thread local are removed; the index stays as mapped and the exe's one TLS reader 0x5185F0 is replaced (core.hooks.exe_tls_user), so no exe code reads the host's TLS block",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-main-tls_index"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-main-tls_index"
 
 [[site]]
 id = "core.hooks.exe_tls_user"
@@ -534,7 +534,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-28 HK1a"
 audited = "2026-11-28 HK1a"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-hooks-exe_tls_user"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-hooks-exe_tls_user"
 
 [[site]]
 id = "core.pe_loader.map"
@@ -569,7 +569,7 @@ changed = [
   "2026-11-28 HK1a: the exe's DINPUT8 import is loaded with LOAD_LIBRARY_SEARCH_SYSTEM32 (pe_loader::loads_from_system32), so a dinput8.dll beside the host (the retired opfor-dll proxy, a wrapper) never loads; main.rs logs a note when one is present",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#core-pe_loader-map"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-pe_loader-map"
 
 [[site]]
 id = "in.imports.createfilea"
@@ -600,7 +600,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createfilea"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-createfilea"
 
 [[site]]
 id = "in.imports.createfilew"
@@ -628,7 +628,7 @@ confidence = "high"
 issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createfilew"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-createfilew"
 
 [[site]]
 id = "in.imports.getfileattributesa"
@@ -658,7 +658,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-getfileattributesa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-getfileattributesa"
 
 [[site]]
 id = "in.imports.getfileattributesw"
@@ -688,7 +688,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-getfileattributesw"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-getfileattributesw"
 
 [[site]]
 id = "in.imports.getfileattributesexw"
@@ -718,7 +718,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-getfileattributesexw"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-getfileattributesexw"
 
 [[site]]
 id = "in.imports.outputdebugstringa"
@@ -748,7 +748,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-outputdebugstringa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-outputdebugstringa"
 
 [[site]]
 id = "in.imports.switchtothread"
@@ -776,7 +776,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 f121e1c"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-switchtothread"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-switchtothread"
 
 [[site]]
 id = "in.imports.binkopen"
@@ -806,7 +806,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-binkopen"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-binkopen"
 
 [[site]]
 id = "in.imports.createwindowexa"
@@ -834,7 +834,7 @@ confidence = "high"
 issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createwindowexa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-createwindowexa"
 
 [[site]]
 id = "in.imports.createwindowexw"
@@ -864,7 +864,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/host-core.md#in-imports-createwindowexw"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#in-imports-createwindowexw"
 
 [[site]]
 id = "hc.crash_record.engine_frame_filter_call"

@@ -1,5 +1,5 @@
-//! Round EX1's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12, "The level's names"): every name of an export
-//! edited and checked together, and landing consistently.
+//! Round EX1's proofs on real data (`docs/dev/explanation/editor-architecture.md` 3.12, "The level's names"): every
+//! name of an export edited and checked together, and landing consistently.
 //!
 //! - The rules against the game copy: a stock level's id, another project's install, an id holding `_NAME` (the black
 //!   loading screen), a localisation key or loading picture the game already has, a folder that is not the id, a

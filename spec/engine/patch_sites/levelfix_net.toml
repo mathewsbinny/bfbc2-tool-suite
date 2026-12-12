@@ -37,7 +37,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_ref_obj_fact"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_ref_obj_fact"
 
 [[site]]
 id = "lf.net.client_tick_guard"
@@ -75,7 +75,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_tick_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_tick_guard"
 
 [[site]]
 id = "lf.net.client_mesh_guard"
@@ -113,7 +113,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_mesh_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_mesh_guard"
 
 [[site]]
 id = "lf.net.ent_parent_guard"
@@ -152,7 +152,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_parent_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_parent_guard"
 
 [[site]]
 id = "lf.net.ent_walk_guard"
@@ -190,7 +190,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_walk_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_walk_guard"
 
 [[site]]
 id = "lf.net.ent_owner_guard"
@@ -226,7 +226,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_owner_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_owner_guard"
 
 [[site]]
 id = "lf.net.ent_get_float90_guard"
@@ -264,7 +264,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_get_float90_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_get_float90_guard"
 
 [[site]]
 id = "lf.net.ent_get_u32_4c_guard"
@@ -302,7 +302,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_get_u32_4c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_get_u32_4c_guard"
 
 [[site]]
 id = "lf.net.spawn_ent_null_guard"
@@ -340,7 +340,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-spawn_ent_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-spawn_ent_null_guard"
 
 [[site]]
 id = "lf.net.ent_flags_null_guard"
@@ -376,7 +376,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_flags_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_flags_null_guard"
 
 [[site]]
 id = "lf.net.ent_flags2_null_guard"
@@ -414,7 +414,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_flags2_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_flags2_null_guard"
 
 [[site]]
 id = "lf.net.ent_data_null_guard"
@@ -450,7 +450,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_data_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_data_null_guard"
 
 [[site]]
 id = "lf.net.ent_comp2c_null_guard"
@@ -486,7 +486,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp2c_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp2c_null_guard"
 
 [[site]]
 id = "lf.net.ent_comp3c_null_guard"
@@ -522,7 +522,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp3c_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp3c_null_guard"
 
 [[site]]
 id = "lf.net.ent_upd_data_guard"
@@ -560,7 +560,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_upd_data_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_upd_data_guard"
 
 [[site]]
 id = "lf.net.client_ent_f10_guard"
@@ -598,7 +598,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_ent_f10_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_ent_f10_guard"
 
 [[site]]
 id = "lf.net.ent_tick2c_null_guard"
@@ -634,7 +634,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_tick2c_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_tick2c_null_guard"
 
 [[site]]
 id = "lf.net.client_ent_f10b_guard"
@@ -670,7 +670,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_ent_f10b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_ent_f10b_guard"
 
 [[site]]
 id = "lf.net.ent_comp08_guard"
@@ -708,7 +708,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp08_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp08_guard"
 
 [[site]]
 id = "lf.net.ent_comp08_b_guard"
@@ -744,7 +744,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp08_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp08_b_guard"
 
 [[site]]
 id = "lf.net.ent_comp08_c_guard"
@@ -780,7 +780,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp08_c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp08_c_guard"
 
 [[site]]
 id = "lf.net.client_ent3c_guard"
@@ -816,7 +816,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_ent3c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_ent3c_guard"
 
 [[site]]
 id = "lf.net.client_ent04_guard"
@@ -852,7 +852,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_ent04_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_ent04_guard"
 
 [[site]]
 id = "lf.net.client_ent3c_b_guard"
@@ -888,7 +888,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-client_ent3c_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-client_ent3c_b_guard"
 
 [[site]]
 id = "lf.net.ent_comp3c_b_guard"
@@ -924,7 +924,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp3c_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp3c_b_guard"
 
 [[site]]
 id = "lf.net.ent_comp3c_c_guard"
@@ -960,7 +960,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp3c_c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp3c_c_guard"
 
 [[site]]
 id = "lf.net.sp_ent_edi3c_guard"
@@ -998,7 +998,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-sp_ent_edi3c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-sp_ent_edi3c_guard"
 
 [[site]]
 id = "lf.net.sp_69f302_guard"
@@ -1036,7 +1036,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-sp_69f302_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-sp_69f302_guard"
 
 [[site]]
 id = "lf.net.sp_69f256_guard"
@@ -1074,7 +1074,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-sp_69f256_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-sp_69f256_guard"
 
 [[site]]
 id = "lf.net.sp_packet_proc"
@@ -1115,7 +1115,7 @@ changed = [
   "2026-11-28 HK1b: every failure is counted (levelfix::hits) and logged (the first 8, then each power of two, with the running count); the loopback is still kept alive on purpose (a 0 closes an offline match's only connection): the desync's fix is BFBC1's ghost data, which the counts now measure",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-sp_packet_proc"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-sp_packet_proc"
 
 [[site]]
 id = "lf.net.ent_comp14_guard"
@@ -1153,7 +1153,7 @@ changed = [
   "2026-11-28 HK1b: removed (dead: never executed) - its consts, naked entry and install block are gone; levelfix::install's expected counts are 274 (BFBC1) and 37 (BF1943) (BFBC1 only)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp14_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp14_guard"
 
 [[site]]
 id = "lf.net.ent_comp14_b_guard"
@@ -1191,4 +1191,4 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-net.md#lf-net-ent_comp14_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-net.md#lf-net-ent_comp14_b_guard"

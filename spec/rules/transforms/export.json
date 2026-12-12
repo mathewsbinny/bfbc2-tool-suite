@@ -113,7 +113,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1391-1414"
+     "ref": "docs/dev/explanation/editor-architecture.md:1399-1422"
     }
    ],
    "file": "spec/transforms/export.md",
@@ -141,7 +141,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1309-1330"
+     "ref": "docs/dev/explanation/editor-architecture.md:1317-1338"
     }
    ],
    "file": "spec/transforms/export.md",
@@ -221,7 +221,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/editor/EDITOR_ARCHITECTURE.md:1177-1179"
+     "ref": "docs/dev/explanation/editor-architecture.md:1185-1187"
     },
     {
      "kind": "inferred",

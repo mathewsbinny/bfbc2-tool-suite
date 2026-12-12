@@ -48,12 +48,11 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 parent = "ais-rest2"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-CTL-2", "BOT-CTL-3", "BOT-CTL-4", "BOT-CTL-7"]
 score = { d = 3, t = 2, h = 1.8 }
 est_h = 0.2
 reason = "Folded into INGAME (bot AI playtest steps 1-7 already tracked in INGAME)"
-body = "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
+body = "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: task RE-01."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -67,12 +66,11 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 parent = "ais-rest2"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-GS-5", "BOT-GS-6", "BOT-GS-7", "BOT-GS-8"]
 score = { d = 3, t = 2, h = 1.8 }
 est_h = 0.2
 reason = "Folded into INGAME (bot AI playtest steps 8-9 already tracked in INGAME)"
-body = "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
+body = "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: task RE-01."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -86,12 +84,11 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 parent = "ais-rest2"
 merged_into = ["ais-rest2"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-CTL-8"]
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
 reason = "Obsolete for MP: it finds how DICE's AI code sets the proxy's seat-entry request (BOT-CTL-8); Nemesis virtual players enter seats through player input (the user, 2026-12-03)"
-body = "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\"."
+body = "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: task RE-01."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 decisions = [
     { date = "2026-12-03", by = "the user", source = "TREV1 review of the 2026-12-03 rulings", choice = "AIS-rest2-RE6 dropped: seat entry for MP bots is Nemesis player input, not DICE's AI proxy. (rulings of 2026-12-03: Nemesis bots for MP; navmeshing on causeway, NavKit frozen.)" },
@@ -1600,12 +1597,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["ERA-NAT-3", "ERA-NAT-4", "ERA-NAT-5", "ERA-SITE-2", "ERA-SITE-3", "ERA-SITE-4", "ERA-UI-2", "ERA-RISK-3"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]
@@ -1619,12 +1615,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["ERA-N-2", "ERA-N-11", "ERA-N-12", "ERA-N-13"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]
@@ -1638,12 +1633,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["ERA-MOD-2", "ERA-OPF-1", "ERA-OPF-2", "GMD-SW-2", "GMD-CAT-1", "GMD-NEW-2"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]
@@ -1657,12 +1651,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["SCR-CMD-2"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]
@@ -1676,12 +1669,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["SET-BIN-1"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]
@@ -1695,12 +1687,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["SQD-PLAY-2"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]
@@ -1714,12 +1705,11 @@ tags = ["playtest"]
 raised = "2026-11-28"
 parent = "ingame"
 merged_into = ["ingame"]
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["VEG-UG-8", "VEG-UG-11", "SET-CLI-1"]
 score = { d = 2, t = 1, h = 0.5 }
 est_h = 0.2
-reason = "Folded into INGAME (paused playtest backlog in spec-task-notes.md)"
-body = "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md."
+reason = "Folded into INGAME (paused playtest backlog in task LIVE-02)"
+body = "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md"
 
 [[task]]

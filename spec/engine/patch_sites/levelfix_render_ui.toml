@@ -42,7 +42,7 @@ changed = [
   "2026-11-28 HK1b: hit counters - not counted: a view check (opfor_check_views) with no single reject path; a cleared view is not a data fault",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-ps_bind"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-ps_bind"
 
 [[site]]
 id = "lf.render.vs_bind"
@@ -83,7 +83,7 @@ changed = [
   "2026-11-28 HK1b: hit counters - not counted: as lf.render.ps_bind",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-vs_bind"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-vs_bind"
 
 [[site]]
 id = "lf.render.mesh_model_init"
@@ -121,7 +121,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_model_init"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-mesh_model_init"
 
 [[site]]
 id = "lf.render.mesh_model_res_null"
@@ -157,7 +157,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_model_res_null"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-mesh_model_res_null"
 
 [[site]]
 id = "lf.render.render_param_guard"
@@ -199,7 +199,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-render_param_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-render_param_guard"
 
 [[site]]
 id = "lf.render.shader_db_lookup_guard"
@@ -234,7 +234,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-shader_db_lookup_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-shader_db_lookup_guard"
 
 [[site]]
 id = "lf.render.postfx_tex_size_guard"
@@ -270,7 +270,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-postfx_tex_size_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-postfx_tex_size_guard"
 
 [[site]]
 id = "lf.render.mesh_lod_select_guard"
@@ -308,7 +308,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_lod_select_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-mesh_lod_select_guard"
 
 [[site]]
 id = "lf.render.render_bucket_guard"
@@ -346,7 +346,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-render_bucket_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-render_bucket_guard"
 
 [[site]]
 id = "lf.render.mesh_set_lod_guard"
@@ -382,7 +382,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-render-mesh_set_lod_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-render-mesh_set_lod_guard"
 
 [[site]]
 id = "lf.ui.str_eq"
@@ -426,7 +426,7 @@ changed = [
   "2026-11-28 HK1b: hit counters - not counted: an extension (Onslaught / Air Superiority compare as Conquest), not a guard",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-str_eq"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-ui-str_eq"
 
 [[site]]
 id = "lf.ui.sp_alloc_guard"
@@ -469,7 +469,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-ui-sp_alloc_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-ui-sp_alloc_guard"
 
 [[site]]
 id = "lf.ui.sp_f9caa0_guard"
@@ -505,7 +505,7 @@ issues = [
 ]
 added = "FIX6 2026-11-28 (battlefield-opfor branch fix6, V3)"
 audited = "2026-11-28 APT-FN2 (registered from FIX6's results); merge train: function_size and dc0 from DC0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md"
 
 [[site]]
 id = "lf.ui.movie_part_probe"
@@ -540,7 +540,7 @@ confidence = "high"
 issues = []
 added = "FIX7a 2026-11-28 (battlefield-opfor branch fix7a), registered by the merge train"
 audited = "2026-11-28 merge train (registered from FIX7a's results)"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md"
 
 [[site]]
 id = "lf.seh.seh"
@@ -575,7 +575,7 @@ changed = [
   "2026-11-28 HK1b: the vectored handler is registered last (just before the engine's entry) and only counts first-chance faults into atomics (no formatting, no file); the crash is reported by the top-level filter (SetUnhandledExceptionFilter; the exe's own call is routed to hook_set_unhandled_filter so the host's stays first and calls the engine's), which formats outside the vectored handler and hands the line to the logger thread (opfor_host.log and opfor_crash.log), waiting at most 1.5 s for it to be written",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-seh-seh"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-seh-seh"
 
 [[site]]
 id = "lf.mod.opfor_is_bad_ptrs"
@@ -612,4 +612,4 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-render-ui.md#lf-mod-opfor_is_bad_ptrs"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-render-ui.md#lf-mod-opfor_is_bad_ptrs"

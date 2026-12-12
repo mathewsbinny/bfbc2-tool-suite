@@ -13,7 +13,7 @@ contains no EA game data**: no extracted strings, textures or bytes. It describe
 ranges; worked examples use data the suite's tests build.
 
 The suite's other documents (tool manuals, design, release process, audits) are indexed in `docs/README.md`; the
-narrative, plans and decisions behind the rules live in battlefield-opfor's knowledge base, which cites rules by ID.
+decisions behind the rules are the ADRs in `docs/decisions/` and battlefield-opfor's, and open work is in the task registry.
 
 ## Scope
 
@@ -330,14 +330,8 @@ campaign levels).
 Round AIS's specification of what a bot AI decision-and-control implementation needs (2026-11-22):
 [engine/bot_ai.md](engine/bot_ai.md) (`BOT-*`: the runtime, the control boundary, perception, combat, movement,
 vehicles, squads, game state, difficulty; its last sections are the implementation interface for OPFOR's bot module
-and a pointer to the reverse engineering still needed, `bfo:docs/tasks/spec-task-notes.md`) and [model/ai_orders.md](model/ai_orders.md) (`AIO-*`:
+and a pointer to the reverse engineering still needed, tasks `RE-01` and `LIVE-02`) and [model/ai_orders.md](model/ai_orders.md) (`AIO-*`:
 the order data). DICE's campaign is the ground truth; the data rules are measured by
 `rust/bc2-formats/examples/ai_probe.rs` and checked by `rust/bc2-formats/tests/ai_corpus.rs` (game tier). The AI's
 start and what a level needs stay in [engine/ai.md](engine/ai.md).
 
-## The plan, and what remained
-
-The layer plan of round SP1 (layers 1 and 2, layer 3's engine subsystems, layer 4's transformations) and the
-"Remaining" list each round filled in at its end moved to battlefield-opfor's knowledge base in round KB2 (2026-11-28)
-as history: `bfo:docs/research/suite/spec-history.md`, part 1. What is open now is each chapter's "Open questions"
-section and the suite's `ROADMAP.md`.

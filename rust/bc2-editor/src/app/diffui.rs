@@ -1,5 +1,5 @@
-//! The Diff panel, the differences in the 3D view and the export preview (round EX1; `EDITOR_ARCHITECTURE.md` 9.5
-//! and 3.12 "Preview").
+//! The Diff panel, the differences in the 3D view and the export preview (round EX1;
+//! `docs/dev/explanation/editor-architecture.md` 9.5 and 3.12 "Preview").
 //!
 //! - **Compare with base**: the project (B) against its base level (A), LevelDiff's comparison on a worker
 //!   ([`crate::compare`]); again by itself while the Diff panel shows it and the project changes.

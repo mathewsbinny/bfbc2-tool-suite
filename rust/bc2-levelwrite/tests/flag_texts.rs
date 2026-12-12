@@ -1,4 +1,4 @@
-//! A new flag's own texts and soldier spawners added to a flag (`bc2_levelwrite::gameplay`, `EDITOR_ARCHITECTURE.md`
+//! A new flag's own texts and soldier spawners added to a flag (`bc2_levelwrite::gameplay`, `editor-architecture.md`
 //! 3.4): a flag added takes its letter's capture messages (`HUD_MP_CQ_TOOK_BASE_<letter>`) and spawn-name key; the
 //! export words the keys the game has no text for (GAME-CQ-12); a flag renamed; a spawner added to a flag with its
 //! spawn points, wired as the flag's own, and deleted again. On a synthetic level (CI) and on Valparaiso (`MP_001`,

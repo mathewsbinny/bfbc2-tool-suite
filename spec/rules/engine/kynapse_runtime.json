@@ -197,7 +197,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:566-570"
+     "ref": "docs/dev/reference/kynapse-navigation-data.md:574-578"
     }
    ],
    "file": "spec/engine/kynapse_runtime.md",
@@ -227,7 +227,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/navkit/research/KYNAPSE_SPEC.md:917-935"
+     "ref": "docs/dev/reference/kynapse-navigation-data.md:925-943"
     }
    ],
    "file": "spec/engine/kynapse_runtime.md",

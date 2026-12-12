@@ -1,4 +1,4 @@
-//! The Help window (the top bar's Help menu, F1; `EDITOR_ARCHITECTURE.md` 3.10, "Decisions on G1's first version"):
+//! The Help window (the top bar's Help menu, F1; `editor-architecture.md` 3.10, "Decisions on G1's first version"):
 //! controls and shortcuts, a getting-started guide for new users, and what each workspace is for; searchable.
 //!
 //! Nothing here is written twice. The shortcuts come from the action registry ([`crate::actions::registry`]: its
@@ -185,7 +185,7 @@ pub struct Workspace {
     pub when: &'static str,
 }
 
-/// The workspaces, in the switcher's order (`EDITOR_ARCHITECTURE.md` 3.9).
+/// The workspaces, in the switcher's order (`docs/dev/explanation/editor-architecture.md` 3.9).
 pub const WORKSPACES: [Workspace; 6] = [
     Workspace {
         name: "View",

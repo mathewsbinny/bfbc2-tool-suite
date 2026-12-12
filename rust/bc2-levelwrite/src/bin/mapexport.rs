@@ -1,5 +1,5 @@
 //! `mapexport`: a map project exported as a NEW multiplayer level, staged; never writes the game copy
-//! (`EDITOR_ARCHITECTURE.md` 3.12). The install of a stage is `bfbc2 install mapedit` (`bc2_install::mapedit`, round
+//! (`editor-architecture.md` 3.12). The install of a stage is `bfbc2 install mapedit` (`bc2_install::mapedit`, round
 //! OR6), which builds the shared bundles with the same library calls as `startup`, `overlay` and `awards` here.
 //!
 //! ```text
@@ -10,10 +10,10 @@
 //! mapexport names   <export.json> --game <game folder> [--project <project.mapedit.json>]
 //! mapexport startup <startup-00.fbrb> --out <file> --work <temp folder> [--add <LEVEL> <description.dbx>]...
 //!                   [--remove <LEVEL>]...
-//! mapexport overlay <overlay-00.fbrb> --out <file> --work <temp folder> [--add <stage folder>]... [--remove <LEVEL>]...
-//! mapexport awards  <ondemand_awards-00.fbrb> --out <file> --work <temp folder> [--add <stage folder>]...
-//!                   [--remove <LEVEL>]...
-//! mapexport --source-hash   the Rust sources' fingerprint it was built from (bfbc2core.native, round QW1)
+//! mapexport overlay <overlay-00.fbrb> --out <file> --work <temp folder> [--add <stage folder>]... [--remove
+//! <LEVEL>]... mapexport awards <ondemand_awards-00.fbrb> --out <file> --work <temp folder> [--add <stage folder>]...
+//! [--remove <LEVEL>]... mapexport --source-hash the Rust sources' fingerprint it was built from (bfbc2core.native,
+//! round QW1)
 //! ```
 //!
 //! `overlay` puts each added stage's texts (its own name and description: `stage.json`'s `strings`) in every

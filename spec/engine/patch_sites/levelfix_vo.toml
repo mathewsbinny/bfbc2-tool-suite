@@ -41,7 +41,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-vo_walk"
 
 [[site]]
 id = "lf.vo.vo_walk_list"
@@ -80,7 +80,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_list"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-vo_walk_list"
 
 [[site]]
 id = "lf.vo.ref_obj_bp"
@@ -122,7 +122,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ref_obj_bp"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ref_obj_bp"
 
 [[site]]
 id = "lf.vo.ref_obj_bp2"
@@ -163,7 +163,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ref_obj_bp2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ref_obj_bp2"
 
 [[site]]
 id = "lf.vo.vo_walk_child"
@@ -202,7 +202,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_child"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-vo_walk_child"
 
 [[site]]
 id = "lf.vo.vo_walk_sub"
@@ -241,7 +241,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_sub"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-vo_walk_sub"
 
 [[site]]
 id = "lf.vo.ref_obj_fact"
@@ -279,7 +279,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ref_obj_fact"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ref_obj_fact"
 
 [[site]]
 id = "lf.vo.level_list_walk"
@@ -318,7 +318,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-level_list_walk"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-level_list_walk"
 
 [[site]]
 id = "lf.vo.get_array_18"
@@ -358,7 +358,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-get_array_18"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-get_array_18"
 
 [[site]]
 id = "lf.vo.world_entry_guard"
@@ -397,7 +397,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-world_entry_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-world_entry_guard"
 
 [[site]]
 id = "lf.vo.res_proxy_load"
@@ -435,7 +435,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-res_proxy_load"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-res_proxy_load"
 
 [[site]]
 id = "lf.vo.bp_lookup_guard"
@@ -474,7 +474,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-bp_lookup_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-bp_lookup_guard"
 
 [[site]]
 id = "lf.vo.ingame_comp_init"
@@ -514,7 +514,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_init"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ingame_comp_init"
 
 [[site]]
 id = "lf.vo.ingame_comp_init2"
@@ -552,7 +552,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_init2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ingame_comp_init2"
 
 [[site]]
 id = "lf.vo.ingame_comp_update"
@@ -590,7 +590,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_update"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ingame_comp_update"
 
 [[site]]
 id = "lf.vo.ingame_comp_query"
@@ -628,7 +628,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-ingame_comp_query"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-ingame_comp_query"
 
 [[site]]
 id = "lf.vo.vo_walk_arr_guard"
@@ -666,7 +666,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-vo_walk_arr_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-vo_walk_arr_guard"
 
 [[site]]
 id = "lf.vo.sound_bank_item_guard"
@@ -706,7 +706,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sound_bank_item_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sound_bank_item_guard"
 
 [[site]]
 id = "lf.vo.sound_bank_select_guard"
@@ -745,7 +745,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sound_bank_select_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sound_bank_select_guard"
 
 [[site]]
 id = "lf.vo.audio_mix_item_guard"
@@ -784,7 +784,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-audio_mix_item_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-audio_mix_item_guard"
 
 [[site]]
 id = "lf.vo.sound_node_update"
@@ -822,7 +822,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sound_node_update"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sound_node_update"
 
 [[site]]
 id = "lf.vo.comp_attach_null_guard"
@@ -861,7 +861,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-comp_attach_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-comp_attach_null_guard"
 
 [[site]]
 id = "lf.vo.dbx_null_attr_guard"
@@ -901,7 +901,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-dbx_null_attr_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-dbx_null_attr_guard"
 
 [[site]]
 id = "lf.vo.sp_bp_entry_guard"
@@ -939,7 +939,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_bp_entry_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_bp_entry_guard"
 
 [[site]]
 id = "lf.vo.sp_bp_esi_guard"
@@ -976,7 +976,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_bp_esi_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_bp_esi_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr_guard"
@@ -1017,7 +1017,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr2_guard"
@@ -1058,7 +1058,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr2_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr3_guard"
@@ -1099,7 +1099,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr3_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr3_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr4_guard"
@@ -1140,7 +1140,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr4_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr4_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr5_guard"
@@ -1179,7 +1179,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr5_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr5_guard"
 
 [[site]]
 id = "lf.vo.sp_list2_null_guard"
@@ -1217,7 +1217,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_list2_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_list2_null_guard"
 
 [[site]]
 id = "lf.vo.sp_anim_res_guard"
@@ -1255,7 +1255,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_res_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_anim_res_guard"
 
 [[site]]
 id = "lf.vo.sp_anim_ctor_guard"
@@ -1293,7 +1293,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_ctor_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_anim_ctor_guard"
 
 [[site]]
 id = "lf.vo.sp_list3_null_guard"
@@ -1331,7 +1331,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_list3_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_list3_null_guard"
 
 [[site]]
 id = "lf.vo.sp_anim_data_guard"
@@ -1370,7 +1370,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_data_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_anim_data_guard"
 
 [[site]]
 id = "lf.vo.sp_anim_init1_guard"
@@ -1408,7 +1408,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_init1_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_anim_init1_guard"
 
 [[site]]
 id = "lf.vo.sp_anim_init2_guard"
@@ -1447,7 +1447,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_init2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_anim_init2_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr6_guard"
@@ -1489,7 +1489,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr6_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr6_guard"
 
 [[site]]
 id = "lf.vo.sp_terr_b14_guard"
@@ -1528,7 +1528,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_terr_b14_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_terr_b14_guard"
 
 [[site]]
 id = "lf.vo.sp_ent44_flag_guard"
@@ -1566,7 +1566,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_flag_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent44_flag_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr7_guard"
@@ -1607,7 +1607,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr7_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr7_guard"
 
 [[site]]
 id = "lf.vo.sp_ent44_c0_guard"
@@ -1645,7 +1645,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_c0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent44_c0_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr8_guard"
@@ -1686,7 +1686,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr8_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr8_guard"
 
 [[site]]
 id = "lf.vo.sp_ent44_flag2_guard"
@@ -1722,7 +1722,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_flag2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent44_flag2_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr9_guard"
@@ -1764,7 +1764,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr9_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr9_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr10_guard"
@@ -1807,7 +1807,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr10_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr10_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr11_guard"
@@ -1850,7 +1850,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr11_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr11_guard"
 
 [[site]]
 id = "lf.vo.sp_ent44_c0_b_guard"
@@ -1888,7 +1888,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent44_c0_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent44_c0_b_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr12_guard"
@@ -1929,7 +1929,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr12_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr12_guard"
 
 [[site]]
 id = "lf.vo.sp_vec_last_guard"
@@ -1967,7 +1967,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_vec_last_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_vec_last_guard"
 
 [[site]]
 id = "lf.vo.sp_ent08_e0_guard"
@@ -2005,7 +2005,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent08_e0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent08_e0_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr13_guard"
@@ -2045,7 +2045,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr13_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr13_guard"
 
 [[site]]
 id = "lf.vo.sp_ent08_c4_guard"
@@ -2084,7 +2084,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent08_c4_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent08_c4_guard"
 
 [[site]]
 id = "lf.vo.sp_ent80_68_guard"
@@ -2122,7 +2122,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ent80_68_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ent80_68_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr14_guard"
@@ -2162,7 +2162,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr14_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr14_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr15_guard"
@@ -2202,7 +2202,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr15_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr15_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr16_guard"
@@ -2243,7 +2243,7 @@ changed = [
   "2026-11-28 HK1b: the null path returns eax = 0 (xor eax, eax before ret 4) and is counted",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr16_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr16_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr17_guard"
@@ -2285,7 +2285,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr17_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr17_guard"
 
 [[site]]
 id = "lf.vo.sp_type_idx_guard"
@@ -2322,7 +2322,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_type_idx_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_type_idx_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_mgr18_guard"
@@ -2363,7 +2363,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_mgr18_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_mgr18_guard"
 
 [[site]]
 id = "lf.vo.sp_arr10_guard"
@@ -2402,7 +2402,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_arr10_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_arr10_guard"
 
 [[site]]
 id = "lf.vo.sp_veh_slot_guard"
@@ -2441,7 +2441,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_veh_slot_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_veh_slot_guard"
 
 [[site]]
 id = "lf.vo.sp_veh_slot2_guard"
@@ -2479,7 +2479,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_veh_slot2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_veh_slot2_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_obj20_guard"
@@ -2520,7 +2520,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_obj20_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_obj20_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_esi14_guard"
@@ -2558,7 +2558,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_esi14_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_esi14_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_matcpy_guard"
@@ -2596,7 +2596,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_matcpy_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_matcpy_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_getac_guard"
@@ -2636,7 +2636,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_getac_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_getac_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_arr1c_guard"
@@ -2674,7 +2674,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_arr1c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_arr1c_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_nav_guard"
@@ -2712,7 +2712,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_nav_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_nav_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_sub14_guard"
@@ -2751,7 +2751,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_sub14_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_sub14_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_ebx24_guard"
@@ -2789,7 +2789,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_ebx24_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_ebx24_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_pathdata_guard"
@@ -2830,7 +2830,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_pathdata_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_pathdata_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_eb86_guard"
@@ -2868,7 +2868,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_eb86_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_eb86_guard"
 
 [[site]]
 id = "lf.vo.sp_ai_ebd2_guard"
@@ -2907,7 +2907,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ai_ebd2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ai_ebd2_guard"
 
 [[site]]
 id = "lf.vo.sp_fda3_guard"
@@ -2949,7 +2949,7 @@ changed = [
   "2026-11-28 HK1b: the out pointer (a stack local) is no longer tested; the value it holds is checked by the large-address-aware rule and the readable check",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_fda3_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_fda3_guard"
 
 [[site]]
 id = "lf.vo.sp_6b697b_guard"
@@ -2985,7 +2985,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6b697b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_6b697b_guard"
 
 [[site]]
 id = "lf.vo.sp_b025d1_guard"
@@ -3022,7 +3022,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b025d1_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b025d1_guard"
 
 [[site]]
 id = "lf.vo.sp_b025ee_guard"
@@ -3059,7 +3059,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b025ee_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b025ee_guard"
 
 [[site]]
 id = "lf.vo.sp_b02651_guard"
@@ -3096,7 +3096,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b02651_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b02651_guard"
 
 [[site]]
 id = "lf.vo.sp_anim_init0_guard"
@@ -3135,7 +3135,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_anim_init0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_anim_init0_guard"
 
 [[site]]
 id = "lf.vo.sp_a4f800_guard"
@@ -3171,7 +3171,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4f800_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_a4f800_guard"
 
 [[site]]
 id = "lf.vo.sp_free_41b8b0_guard"
@@ -3213,7 +3213,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_free_41b8b0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_free_41b8b0_guard"
 
 [[site]]
 id = "lf.vo.sp_f36b80_guard"
@@ -3249,7 +3249,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f36b80_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f36b80_guard"
 
 [[site]]
 id = "lf.vo.sp_a4ef90_guard"
@@ -3285,7 +3285,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4ef90_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_a4ef90_guard"
 
 [[site]]
 id = "lf.vo.sp_a4efb0_guard"
@@ -3321,7 +3321,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4efb0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_a4efb0_guard"
 
 [[site]]
 id = "lf.vo.sp_f6c449_guard"
@@ -3357,7 +3357,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f6c449_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f6c449_guard"
 
 [[site]]
 id = "lf.vo.sp_strbuf_7f80_guard"
@@ -3392,7 +3392,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_strbuf_7f80_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_strbuf_7f80_guard"
 
 [[site]]
 id = "lf.vo.sp_strbuf_7fb0_guard"
@@ -3429,7 +3429,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_strbuf_7fb0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_strbuf_7fb0_guard"
 
 [[site]]
 id = "lf.vo.sp_strbuf_7fd0_guard"
@@ -3467,7 +3467,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_strbuf_7fd0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_strbuf_7fd0_guard"
 
 [[site]]
 id = "lf.vo.sp_f5cc10_guard"
@@ -3503,7 +3503,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f5cc10_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f5cc10_guard"
 
 [[site]]
 id = "lf.vo.sp_f62ba1_guard"
@@ -3539,7 +3539,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f62ba1_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f62ba1_guard"
 
 [[site]]
 id = "lf.vo.sp_f6b52b_guard"
@@ -3575,7 +3575,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f6b52b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f6b52b_guard"
 
 [[site]]
 id = "lf.vo.sp_f689f9_guard"
@@ -3611,7 +3611,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f689f9_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f689f9_guard"
 
 [[site]]
 id = "lf.vo.sp_a4f020_guard"
@@ -3647,7 +3647,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_a4f020_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_a4f020_guard"
 
 [[site]]
 id = "lf.vo.sp_f68cc4_guard"
@@ -3683,7 +3683,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68cc4_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f68cc4_guard"
 
 [[site]]
 id = "lf.vo.sp_f42eea_guard"
@@ -3719,7 +3719,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f42eea_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f42eea_guard"
 
 [[site]]
 id = "lf.vo.sp_4b2ed3_guard"
@@ -3761,7 +3761,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b2ed3_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_4b2ed3_guard"
 
 [[site]]
 id = "lf.vo.sp_f68d8c_guard"
@@ -3799,7 +3799,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68d8c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f68d8c_guard"
 
 [[site]]
 id = "lf.vo.sp_f68e90_guard"
@@ -3835,7 +3835,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68e90_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f68e90_guard"
 
 [[site]]
 id = "lf.vo.sp_eastr_401340_guard"
@@ -3874,7 +3874,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_eastr_401340_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_eastr_401340_guard"
 
 [[site]]
 id = "lf.vo.sp_f68d40_guard"
@@ -3910,7 +3910,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f68d40_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f68d40_guard"
 
 [[site]]
 id = "lf.vo.sp_f691cc_guard"
@@ -3948,7 +3948,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f691cc_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f691cc_guard"
 
 [[site]]
 id = "lf.vo.sp_f5d230_guard"
@@ -3984,7 +3984,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f5d230_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f5d230_guard"
 
 [[site]]
 id = "lf.vo.sp_free_41b7f0_guard"
@@ -4025,7 +4025,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_free_41b7f0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_free_41b7f0_guard"
 
 [[site]]
 id = "lf.vo.sp_1016679_guard"
@@ -4061,7 +4061,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_1016679_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_1016679_guard"
 
 [[site]]
 id = "lf.vo.sp_45ae5d_guard"
@@ -4102,7 +4102,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_45ae5d_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_45ae5d_guard"
 
 [[site]]
 id = "lf.vo.sp_465311_guard"
@@ -4143,7 +4143,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_465311_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_465311_guard"
 
 [[site]]
 id = "lf.vo.sp_8745d6_guard"
@@ -4179,7 +4179,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_8745d6_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_8745d6_guard"
 
 [[site]]
 id = "lf.vo.sp_6c9e40_guard"
@@ -4215,7 +4215,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6c9e40_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_6c9e40_guard"
 
 [[site]]
 id = "lf.vo.sp_4b8341_guard"
@@ -4256,7 +4256,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b8341_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_4b8341_guard"
 
 [[site]]
 id = "lf.vo.sp_490ab0_guard"
@@ -4298,7 +4298,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_490ab0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_490ab0_guard"
 
 [[site]]
 id = "lf.vo.sp_8be75d_guard"
@@ -4334,7 +4334,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_8be75d_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_8be75d_guard"
 
 [[site]]
 id = "lf.vo.sp_6c370a_guard"
@@ -4370,7 +4370,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6c370a_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_6c370a_guard"
 
 [[site]]
 id = "lf.vo.sp_b0380d_guard"
@@ -4406,7 +4406,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b0380d_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b0380d_guard"
 
 [[site]]
 id = "lf.vo.sp_ccc220_guard"
@@ -4442,7 +4442,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_ccc220_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_ccc220_guard"
 
 [[site]]
 id = "lf.vo.sp_b040f8_guard"
@@ -4478,7 +4478,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b040f8_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b040f8_guard"
 
 [[site]]
 id = "lf.vo.sp_5afa4a_guard"
@@ -4515,7 +4515,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_5afa4a_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_5afa4a_guard"
 
 [[site]]
 id = "lf.vo.sp_78fa37_guard"
@@ -4550,7 +4550,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_78fa37_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_78fa37_guard"
 
 [[site]]
 id = "lf.vo.sp_78edc0_guard"
@@ -4585,7 +4585,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_78edc0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_78edc0_guard"
 
 [[site]]
 id = "lf.vo.sp_af82b0_guard"
@@ -4621,7 +4621,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_af82b0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_af82b0_guard"
 
 [[site]]
 id = "lf.vo.sp_b11870_guard"
@@ -4659,7 +4659,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b11870_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b11870_guard"
 
 [[site]]
 id = "lf.vo.sp_b11951_guard"
@@ -4695,7 +4695,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b11951_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b11951_guard"
 
 [[site]]
 id = "lf.vo.sp_b11970_guard"
@@ -4731,7 +4731,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_b11970_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_b11970_guard"
 
 [[site]]
 id = "lf.vo.sp_f2cc2d_guard"
@@ -4766,7 +4766,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f2cc2d_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f2cc2d_guard"
 
 [[site]]
 id = "lf.vo.sp_eae270_guard"
@@ -4801,7 +4801,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_eae270_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_eae270_guard"
 
 [[site]]
 id = "lf.vo.sp_74d885_guard"
@@ -4840,7 +4840,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_74d885_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_74d885_guard"
 
 [[site]]
 id = "lf.vo.sp_74eab3_guard"
@@ -4911,7 +4911,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_fa8a4e_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_fa8a4e_guard"
 
 [[site]]
 id = "lf.vo.sp_448fb3_guard"
@@ -4951,7 +4951,7 @@ changed = [
   "2026-11-28 HK1b: a resource with a bad vtable leaves through the engine's failure label 0x449001 (marked resolved, not retried); no resource leaves past it (0x449005); the image ranges are gone: the resource and its vtable are checked by the large-address-aware rule and the readable check",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_448fb3_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_448fb3_guard"
 
 [[site]]
 id = "lf.vo.sp_4b869c_guard"
@@ -4991,7 +4991,7 @@ changed = [
   "2026-11-28 HK1b: the reject path undoes the thread's load depth (TlsGetValue / TlsSetValue on [0x154C474], as 0x4B86D9 - 0x4B86F2 does) before it leaves through 0x4B885B",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b869c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_4b869c_guard"
 
 [[site]]
 id = "lf.vo.sp_449871_guard"
@@ -5027,7 +5027,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_449871_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_449871_guard"
 
 [[site]]
 id = "lf.vo.sp_487bc0_guard"
@@ -5066,7 +5066,7 @@ changed = [
   "2026-11-28 HK1b: a null subscriber is passed over: the walk goes on at the tree successor 0x487C55 instead of ending at 0x487CA3",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_487bc0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_487bc0_guard"
 
 [[site]]
 id = "lf.vo.sp_43d5c5_guard"
@@ -5104,7 +5104,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_43d5c5_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_43d5c5_guard"
 
 [[site]]
 id = "lf.vo.sp_508220_guard"
@@ -5144,7 +5144,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_508220_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_508220_guard"
 
 [[site]]
 id = "lf.vo.sp_6ca0b0_guard"
@@ -5180,7 +5180,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_6ca0b0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_6ca0b0_guard"
 
 [[site]]
 id = "lf.vo.sp_af8560_guard"
@@ -5216,7 +5216,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_af8560_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_af8560_guard"
 
 [[site]]
 id = "lf.vo.sp_40a3c0_guard"
@@ -5257,7 +5257,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_40a3c0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_40a3c0_guard"
 
 [[site]]
 id = "lf.vo.sp_f67ad6_guard"
@@ -5293,7 +5293,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f67ad6_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f67ad6_guard"
 
 [[site]]
 id = "lf.vo.sp_aec8c0_guard"
@@ -5329,7 +5329,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_aec8c0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_aec8c0_guard"
 
 [[site]]
 id = "lf.vo.sp_4b86b3_guard"
@@ -5370,7 +5370,7 @@ changed = [
   "2026-11-28 HK1b: the wait is bounded at 1000 yields (0x509140 = SleepEx(1, 1)) instead of 15, and a time-out is counted",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4b86b3_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_4b86b3_guard"
 
 [[site]]
 id = "lf.vo.sp_f632db_guard"
@@ -5408,7 +5408,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f632db_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f632db_guard"
 
 [[site]]
 id = "lf.vo.sp_f69b84_guard"
@@ -5444,7 +5444,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_f69b84_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_f69b84_guard"
 
 [[site]]
 id = "lf.vo.sp_95666e_guard"
@@ -5484,7 +5484,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_95666e_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_95666e_guard"
 
 [[site]]
 id = "lf.vo.sp_e6a710_guard"
@@ -5520,7 +5520,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_e6a710_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_e6a710_guard"
 
 [[site]]
 id = "lf.vo.sp_4495e0_guard"
@@ -5561,7 +5561,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4495e0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_4495e0_guard"
 
 [[site]]
 id = "lf.vo.sp_9c4055_guard"
@@ -5599,7 +5599,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_9c4055_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_9c4055_guard"
 
 [[site]]
 id = "lf.vo.sp_4493a3_guard"
@@ -5638,7 +5638,7 @@ changed = [
   "2026-11-28 HK1b: a bad node ends the walk at its exit 0x4493E2 (the lock release) instead of calling the successor 0x4BCB90 with an unset ecx",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_4493a3_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_4493a3_guard"
 
 [[site]]
 id = "lf.vo.sp_list_null_guard"
@@ -5674,7 +5674,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_list_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_list_null_guard"
 
 [[site]]
 id = "lf.vo.sp_level_walk_guard"
@@ -5716,4 +5716,4 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-vo.md#lf-vo-sp_level_walk_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_level_walk_guard"

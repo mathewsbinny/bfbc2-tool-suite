@@ -1,5 +1,5 @@
 //! NavKit's reader of the `KynogonRuntimeMesh` record inside `pathdata.hpd` sector blocks
-//! (`bfbc2-auto-navkit/tools/kymesh.py`, `parse_mesh`; layout in `research/KYNAPSE_SPEC.md` 4.4 / 4.5).
+//! (`bfbc2-auto-navkit/tools/kymesh.py`, `parse_mesh`; layout in `kynapse-navigation-data.md` 4.4 / 4.5).
 //!
 //! Round E3o: the same structure as the reference, value for value: the record's offsets replaced by references
 //! (an area by its index in the order the tiles first name it, a portal's target by that index, a neighbour link's

@@ -1,8 +1,8 @@
-//! The Problems panel (round V1, `EDITOR_ARCHITECTURE.md` 9.1): the project's own problems (OP1's typed problems:
-//! operations that do not apply, the base changed) and the export's rules checked live after every change
-//! ([`crate::validation`]: the edit phase of `bc2_levelwrite::rules` and DICE's placement tendencies from round L1),
-//! errors first. Each row shows its severity, its rule's code and what was found; a row naming objects has a "Go to"
-//! link that selects the first one the scene has and moves every view to it, as F does. The loading notes and an
+//! The Problems panel (round V1, `docs/dev/explanation/editor-architecture.md` 9.1): the project's own problems (OP1's
+//! typed problems: operations that do not apply, the base changed) and the export's rules checked live after every
+//! change ([`crate::validation`]: the edit phase of `bc2_levelwrite::rules` and DICE's placement tendencies from round
+//! L1), errors first. Each row shows its severity, its rule's code and what was found; a row naming objects has a "Go
+//! to" link that selects the first one the scene has and moves every view to it, as F does. The loading notes and an
 //! autosave failure stay below.
 
 use super::{Margin, RichText, Sense, Tabs, Vec2, egui, status_line, status_shape, style};

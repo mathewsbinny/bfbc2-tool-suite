@@ -21,7 +21,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:20-24"
+     "ref": "docs/dev/reference/formats/shaderdb.md:28-32"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -46,7 +46,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:26-39"
+     "ref": "docs/dev/reference/formats/shaderdb.md:34-47"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -83,7 +83,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:276-283"
+     "ref": "docs/dev/reference/formats/shaderdb.md:284-291"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -116,7 +116,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:41-91"
+     "ref": "docs/dev/reference/formats/shaderdb.md:49-99"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -133,7 +133,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:72-73"
+     "ref": "docs/dev/reference/formats/shaderdb.md:80-81"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -158,7 +158,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:93-110"
+     "ref": "docs/dev/reference/formats/shaderdb.md:101-118"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -179,7 +179,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:112-124"
+     "ref": "docs/dev/reference/formats/shaderdb.md:120-132"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -204,7 +204,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:127-150"
+     "ref": "docs/dev/reference/formats/shaderdb.md:135-158"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -229,7 +229,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:139-145"
+     "ref": "docs/dev/reference/formats/shaderdb.md:147-153"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -258,7 +258,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:152-164"
+     "ref": "docs/dev/reference/formats/shaderdb.md:160-172"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -291,7 +291,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:166-175"
+     "ref": "docs/dev/reference/formats/shaderdb.md:174-183"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -320,11 +320,11 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:218-221"
+     "ref": "docs/dev/reference/formats/shaderdb.md:226-229"
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:183-185"
+     "ref": "docs/dev/reference/formats/console-convert.md:191-193"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -341,7 +341,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:345-351"
+     "ref": "docs/dev/reference/formats/shaderdb.md:353-359"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -399,7 +399,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:225-232"
+     "ref": "docs/dev/reference/formats/shaderdb.md:233-240"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -420,7 +420,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:233-234"
+     "ref": "docs/dev/reference/formats/shaderdb.md:241-242"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -441,11 +441,11 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:235-238"
+     "ref": "docs/dev/reference/formats/shaderdb.md:243-246"
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:345-351"
+     "ref": "docs/dev/reference/formats/shaderdb.md:353-359"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -474,7 +474,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:240-242"
+     "ref": "docs/dev/reference/formats/shaderdb.md:248-250"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -503,7 +503,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:259-274"
+     "ref": "docs/dev/reference/formats/shaderdb.md:267-282"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -532,7 +532,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:9-13"
+     "ref": "docs/dev/reference/formats/shaderdb.md:17-21"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -731,7 +731,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:177-216"
+     "ref": "docs/dev/reference/formats/shaderdb.md:185-224"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -756,7 +756,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:188"
+     "ref": "docs/dev/reference/formats/shaderdb.md:196"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -818,7 +818,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:318-333"
+     "ref": "docs/dev/reference/formats/shaderdb.md:326-341"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -843,7 +843,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/shaderdb.md:324-327"
+     "ref": "docs/dev/reference/formats/shaderdb.md:332-335"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -872,7 +872,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/xenos.md:11-23"
+     "ref": "docs/dev/reference/formats/xenos.md:19-31"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -889,7 +889,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/xenos.md:25-50"
+     "ref": "docs/dev/reference/formats/xenos.md:33-58"
     },
     {
      "kind": "inferred",
@@ -918,11 +918,11 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/xenos.md:52-80"
+     "ref": "docs/dev/reference/formats/xenos.md:60-88"
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/xenos.md:178-187"
+     "ref": "docs/dev/reference/formats/xenos.md:186-195"
     }
    ],
    "file": "spec/formats/shaderdb.md",
@@ -947,7 +947,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/xenos.md:82-110"
+     "ref": "docs/dev/reference/formats/xenos.md:90-118"
     }
    ],
    "file": "spec/formats/shaderdb.md",

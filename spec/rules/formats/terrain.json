@@ -110,7 +110,7 @@
      "ref": "core/tests/test_terrain.py::check"
     },
     {
-     "kind": "doc",
+     "kind": "retired-doc",
      "ref": "DESIGN.md:511"
     }
    ],

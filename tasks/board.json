@@ -316,7 +316,7 @@
 "depends": [],
 "id": "ais-rest2",
 "lane": "later",
-"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (documented in bfo:docs/tasks/spec-task-notes.md). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (the facts are at the end of this body). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Static facts from the DC0 pass (2026-12-02), formerly in bfo's spec-task-notes: RE4: the bot constructor 0xE6C0B0 allocates all 11 sub-objects up front (0xB0, 0x160, 0x80, 0x1C, 4, 0x1430, 0x38, 0x50, 0x48, 0x48, 0x58); Senses::isVisible 0xE82D70 reads the bot's soldier-interface handle at the bot's +0x8C and is called by BehaviourFire's score 0xECD970 and by 0xE50100. RE5: ServerOrderEntity::IssueOrder 0x5A5490 walks its listener list (0x013C0800 / 0x013C0820) and dispatches through 0x599A30 / 0x5A1D60 / 0x547BF0; the decision pass 0xE6D8B0 (DecisionPriorities) scores per-bot goals into a 192-entry stack buffer. RE7: 0x68E620 returns the soldier's 16-bit replicated aim-state word at +0x28D; 0x68E5E0 writes it and sets replication dirty bit 0x400; 0x6ABC30 (called by input slot 16 0x58E050 and by 0x58EF90) reads the aim target through 0x610A20 and writes pitch and yaw through 0x6A6460. RE8: BehaviourFire's slot 5 0xEC4FE0 checks the target and calls 0xE90F50; slot 13 0xECAA90 (stop) calls the action object's +0x30 and releases its +0x20. RE9: the kill scoring 0x86C070 (called by 0x86DC90) counts deaths, skips AI killers at 0x86C12D, records kills, Melee Kill, MarksmanHeadshot and teamkills, and awards through 0x86BE20 then 0x86A7E0; the stats finalize 0x84CB90 is driven by 0x687EC0 (save), 0x86FAD0 (round end), 0x84F2E0, 0x853AA0, 0x858560 and 0x858590. Still open statically: the bot's parts +0x80, +0x94 and +0xA0 - +0xB0 and the senses' target records (+0xB0 - +0x10B0, BOT-PER-4); who stores BehaviourFire's action object at +0x10.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -341,7 +341,7 @@
 "depends": [],
 "id": "ais-rest2-re1",
 "lane": "dropped",
-"note": "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: task RE-01.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -365,7 +365,7 @@
 "depends": [],
 "id": "ais-rest2-re2",
 "lane": "dropped",
-"note": "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: task RE-01.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -389,7 +389,7 @@
 "depends": [],
 "id": "ais-rest2-re3",
 "lane": "later",
-"note": "Bot RE item 3: the M-COM's arming interaction (BOT-GS-9), its armed state and timer, and the event graph from OnInteraction to onDestroyed; static first, step 9 of the play test as the check. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\". User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "Bot RE item 3: the M-COM's arming interaction (BOT-GS-9), its armed state and timer, and the event graph from OnInteraction to onDestroyed; static first, step 9 of the play test as the check. Known: the Rush stage is the defenders' life counter +0x9C (BOT-GS-8); arming is a ServerInteractionEntity (BOT-GS-9) whose armed state and timer were not found, nor any reader of IsHumanAllowed. Next: the soldier's interaction component (ServerWorldInteractionComponent, 0x1421314) and the M-COM blueprint's event graph from OnInteraction to onDestroyed; in game, log the slots 33 and 34 of 0x68FA70's class while a human arms an M-COM. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -414,7 +414,7 @@
 "depends": [],
 "id": "ais-rest2-re4",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -438,7 +438,7 @@
 "depends": [],
 "id": "ais-rest2-re5",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -462,7 +462,7 @@
 "depends": [],
 "id": "ais-rest2-re6",
 "lane": "dropped",
-"note": "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: task RE-01.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -486,7 +486,7 @@
 "depends": [],
 "id": "ais-rest2-re7",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -510,7 +510,7 @@
 "depends": [],
 "id": "ais-rest2-re8",
 "lane": "done",
-"note": "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in bfo:docs/tasks/spec-task-notes.md; live playtest step 10 tracked under AIS-rest2 / INGAME.",
+"note": "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in task RE-01's body; live playtest step 10 tracked under AIS-rest2 / INGAME.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -534,7 +534,7 @@
 "depends": [],
 "id": "ais-rest2-re9",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -2778,11 +2778,11 @@
 "category": "host",
 "code": "BF43-FIX-15",
 "contention": false,
-"date": "2026-12-06",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "bf43-fix-15",
-"lane": "next",
+"lane": "done",
 "note": "FIX05-HOST02-LIVE (2026-12-06): seen on every bots session on Wake, also without HOST-02. Blocks playing Wake against bots as the player. Progress 2026-12-07: bf43-wake a860af3 / d0404df / 2128e9c (round BF43-TR2, _rounds/bf43-tr2/results.json; unmerged). Root cause: bots were created with local-player slot 0x1000+i, so bot 1 (pid 2, team 2) held slot 1 and the client took it as its local player; the screen showed team 2 and the server spawn path (0x6422C0 -> 0x555990 -> 0x72D910) refused a spawner whose team differs from the player's (+0xA8). This is also the cause of RUSH-DEPLOY (every bot session of trains 2 and 3 failed the early deploy tries; b4 without bots deployed at once). Live train 2 (BF43-WAKE-T2): fail (T1 3 of 4 cells; T2 spawn place, T3 LCVP re-entry 5/5 when facing the boat, T4 0x00A50052 0 crashes in 5/5 runs pass; T5 partial: Type 97 / grenades / wrench fire, k98 not proven); one fix left, bots are dealt before the human joins (31 -> 16 / 15), so [dev] human_team is ignored and with 31 bots team 1 is full (BF43-TR2 addressed this; live re-test next train). Train 3 (FIX-SMALL): Rush attacker plans r1 / r2 / control still did not deploy because the fix is not in that build; fix-small-2 logs 'client local player team' per deploy try.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -2804,11 +2804,11 @@
 "category": "host",
 "code": "BF43-FIX-16",
 "contention": false,
-"date": "2026-12-06",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "bf43-fix-16",
-"lane": "next",
+"lane": "done",
 "note": "FIX05-HOST02-LIVE (2026-12-06): also on a build without HOST-02; BFBC2's Tab scoreboard works. Progress 2026-12-07: fix-small 0a1a204 + a6413b6 (unmerged). First fix: Tab -> Back (0x12C) in a BF1943 match (console_input.rs translate_hud_key; BF1943's hud_root_cq opens the scoreboard on start2_hold, key 300 = pad Back; BFBC2's hud_root reads Tab itself). Live train 3 (FIX-SMALL): fail: the board opened on release and stayed open; Escape closed it. Second fix (fix-small-2): AptPadEvent polarity was inverted host-wide (engine: state 0 = press, 1 = release, 0x7370A0 / 0x737290 send 0; APT_STATE_PRESS 0 / RELEASE 1 now), which also changes BFBC1 / BF1943 menus from acting on key-up to key-down. Open: whether pad Back is UI input 9 (the engine sends 300 for it), so pad Back might send two presses; the live plan checks open / close once. BFBC1 also uses console HUD movies; its Tab is BC1-UI-02.",
 "onRoadmap": false,
 "repo": "bfo",
@@ -5854,6 +5854,23 @@
 },
 {
 "category": "tooling",
+"code": "CI-MIT-XMA",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [],
+"id": "ci-mit-xma",
+"lane": "done",
+"note": "Since TEST-PRUNE2, bc2-convert's xma feature links xenolith's x360-xma (via x360-frostbite/xma); no crate uses the suite's bc2-xma, so the mit-only job's no-bc2-xma check passed vacuously and its default-build check (bc2-xma must be listed) cannot pass. The job now checks x360-xma by name and every linked crate's licence (no GPL-family licence without a non-GPL alternative) in the MIT-only build, and that the default build links x360-xma (LGPL-2.1-or-later) and no other such crate; bc2-cli/tests/licence_mit_only.rs runs the same rule in cargo test. Licence notices (README, native.yml naming rust/bc2-xma as the decoder's source; bfo's release bundling bfbc2.exe without the LGPL text) are reported to the user, not changed here (fixed by LGPL-NOTICES).",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "checks.yml's mit-only job aimed at the decoder bfbc2.exe links (x360-xma), by name and by licence, plus a test",
+"version": "0.42.0"
+},
+{
+"category": "tooling",
 "code": "CI-TEST-AUDIT",
 "contention": false,
 "date": "2026-12-11",
@@ -6102,7 +6119,7 @@
 "causeway"
 ],
 "title": "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair",
-"version": "unreleased"
+"version": "0.42.0"
 },
 {
 "category": "host",
@@ -7367,7 +7384,7 @@
 ],
 "id": "cw15",
 "lane": "later",
-"note": "Once causeway can replace them on every path, NavKit (bc2-navbuild's builder and the .hpd tools) and k-navbuild retire altogether, by the user's ruling of 2026-12-04 (it overrides the 2026-12-03 freeze for DICE's campaign and Onslaught AI): bfo's HPD and traversal-v3 loaders and the stock-MP Kynapse layers leave the bot path, Setup's .hpd steps go, and the tools are archived inside bfbc2-tool-suite (retired-tools policy: a RETIRED.md record), not deleted. The MP bot path can go once CW14 / CW13 pass; how DICE's own campaign and Onslaught AI (which read .hpd) are served without NavKit is still to be decided (a question to the user, TASKS-TIDY1).",
+"note": "Once causeway can replace them on every path, NavKit (bc2-navbuild's builder and the .hpd tools) and k-navbuild retire altogether, by the user's ruling of 2026-12-04 (it overrides the 2026-12-03 freeze for DICE's campaign and Onslaught AI): bfo's HPD and traversal-v3 loaders and the stock-MP Kynapse layers leave the bot path, Setup's .hpd steps go, and the tools are archived inside bfbc2-tool-suite (retired-tools policy: a docs/dev/reference/retired-tools.md record), not deleted. The MP bot path can go once CW14 / CW13 pass; how DICE's own campaign and Onslaught AI (which read .hpd) are served without NavKit is still to be decided (a question to the user, TASKS-TIDY1).",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -8097,20 +8114,20 @@
 "category": "docs",
 "code": "DOCS-STD-SUITE",
 "contention": false,
-"date": "2026-12-11",
+"date": "2026-12-12",
 "decided": false,
 "depends": [
 "docs-std-bfo"
 ],
 "id": "docs-std-suite",
-"lane": "next",
-"note": "A rewrite round after DOCS-STD-BFO: the suite's docs (READMEs, docs/, tools' docs; the spec keeps its own rule format) per DOCS-STD0's mapping table, links valid. Queued.",
+"lane": "done",
+"note": "Round DOCS-STD2 (_rounds/docs-std2/results.json): the suite's docs per DOCS-STD0's mapping table: Diataxis folders with the docs/user and docs/dev split, YAML front matter, ADRs 0001-0008 (bfo's map-editor rulings among them), docs/README.md as the home, CONTRIBUTING.md from RELEASING.md, the README as a landing page with the manual split into user pages and the port history deleted, docs/archive and docs/navkit deleted, .docs-check.toml and a docs job in checks.yml (docs-check pinned c59c491): 0 errors (50 before). Spec citations repointed and re-lined (230 checked line by line), the patch_sites trails at bfo's docs/dev/reference/host-patches (398, 76 retired), bfo's L1 report and spec-task-notes brought home (tasks RE-01, RE-02, LIVE-02). bfo branch docs-std2-bfo deletes the three pages and its pending entries. Merge the suite branch first, or together.",
 "onRoadmap": true,
-"repo": "suite",
+"repo": "suite · bfo",
 "score": null,
 "tags": [],
 "title": "bfbc2-tool-suite's docs rewritten to the DOCS-STD0 standard",
-"version": ""
+"version": "0.42.0"
 },
 {
 "category": "docs",
@@ -8146,6 +8163,25 @@
 "score": null,
 "tags": [],
 "title": "One documentation standard for every repository: inventory every doc, choose the standard, a style guide, a doc template and an old-to-new mapping table (read-only plan)",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD2B",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [
+"docs-std-suite"
+],
+"id": "docs-std2b",
+"lane": "next",
+"note": "Left by DOCS-STD2: docs/dev/explanation/editor-architecture.md (170 KB) has front matter but still carries its plan-era history and pointers to deleted bfo pages (bfo:docs/plans/map-editor.md, moved-in-KB2 notes); rewrite it to the editor as built, keeping the section numbers code and 66 spec citations name (re-line or retire each). spec/COVERAGE.md still has Project OPFOR pipeline columns and SPG-era counts. spec/README.md, COVERAGE.md and glossary.md get front matter with re-lined citations.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "The suite's editor-architecture.md and spec/COVERAGE.md rewritten as built",
 "version": ""
 },
 {
@@ -9377,11 +9413,11 @@
 "category": "input",
 "code": "FIX-01",
 "contention": false,
-"date": "2026-12-04",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "fix-01",
-"lane": "next",
+"lane": "done",
 "note": "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate. Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; unmerged): root cause: no step kept a module bundle from carrying a partition BFBC2 PC's mp_common owns, so the ported ww2_common carried the 5000 / 5000 DefaultHaloAimer (partition 1F8A5AB4, 7 instances) under DICE's GUIDs. Fix: xenolith bundle_port PC_OWNED_PARTITIONS / is_pc_owned_partition (port_archive leaves them out); bfo console_aimer::drop_pc_owned_partitions; the ww2_common recipe stays the byte-identity record. Offline proof on copies of the installed ww2_common (306 MB) and ons_mp_002 level-00. Decision for the user: Vietnam's own levels keep DICE's 5000 copy (stock nam_common, untouched). Live proof by the train.",
 "onRoadmap": true,
 "repo": "xenolith · bfo",
@@ -10713,7 +10749,7 @@
 "depends": [],
 "id": "ingame",
 "lane": "hold",
-"note": "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with RE-01's retarget; Nemesis bot live runs are CW13 / BF43-LIVE-02.",
+"note": "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (listed at the end): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with RE-01's retarget; Nemesis bot live runs are CW13 / BF43-LIVE-02. The playtests the spec chapters list: eras.md: ERA-NAT-3 (a BFBC2, a Vietnam and a Pacific level in one session, each loading in its own era), ERA-NAT-4 (switching to eras 2 and 3 offline with no session; era 1 with and without [patches] vietnam), ERA-NAT-5 (the gameModChange labels reach DICE's BFBC2143 and BFBC2Beach frames; no redeem pop-up outside era 1), ERA-SITE-2 (each era's menu music, HUD stings, tips and icons from its own table entry), ERA-SITE-3 (an era asset's stats page, unlock grid and weapon names; a miss falls back to BFBC2's), ERA-SITE-4 (the offline level list filtered by PACIFIC and BC1), ERA-UI-2 (the main menu after a level of each era), ERA-RISK-3 (whether the in-process server's level list drops an era's levels when +0xB8 is BC2). eras_n.md: ERA-N-2 (a page above 3 written to GameSettings.bin by 0x932CB0 and read back by the patched loader), ERA-N-11 (gotoAndStop with an unknown and with a numeric-looking label), ERA-N-12 (a fifth era's frames in each of the four movies; the load-time picks after a level), ERA-N-13 (the server's level list with an era tag in +0xB8). gamemodes.md: ERA-MOD-2 (after a Vietnam match the menu stays in Vietnam's era; a fresh start is BFBC2), ERA-OPF-2 (an era session hosting a level of another era), ERA-OPF-1 (a Pacific level's victory stings and vignettes), GMD-SW-2 (a new ModeID's team and squad behaviour on a Squad-style layer), GMD-CAT-1 (the menus' mode names for Air Superiority and Onslaught), GMD-NEW-2 (a mode reusing conquest as its ModeID). squads.md: SQD-PLAY-2 (spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row). scripting.md: a ChangeSetting playtest; what DICE's debug-menu entities do with IsMenuDevOptsEnabled forced. settings.md: a test start with copies of the files for SelectedRenderer_None and for a damaged GameSettings.bin. vegetation.md: the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight (a settings dump); whether engine settings can be set from the command line (SET-CLI-1, VEG-UG-8).",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -10859,7 +10895,7 @@
 "depends": [],
 "id": "kb2-kb4",
 "lane": "done",
-"note": "Verified complete on disk: KB2 (bfo:docs/tasks/spec-task-notes.md), KB3 (bfo:docs/issues/README.md reconciled), and KB4 (9 cleaned public copies under bfo:docs/research/opfor/clean/).",
+"note": "Verified complete on disk: KB2 (its notes since folded into tasks RE-01 and LIVE-02), KB3 (bfo:docs/issues/README.md reconciled), and KB4 (9 cleaned public copies under bfo:docs/research/opfor/clean/).",
 "onRoadmap": true,
 "repo": "bfo · suite · xenolith",
 "score": {
@@ -10894,6 +10930,23 @@
 "tags": [],
 "title": "Merge bfo-fix4's and HK1's level-fix counts (274 / 36)",
 "version": ""
+},
+{
+"category": "tooling",
+"code": "LGPL-NOTICES",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [],
+"id": "lgpl-notices",
+"lane": "done",
+"note": "The XMA2 decoder is xenolith's x360-xma (tag v0.3.1, LGPL-2.1-or-later); everything else is MIT, and bfbc2.exe / xenolith.exe link the decoder statically. Suite: README, RELEASING and native.yml name x360-xma at v0.3.1 (commit 21e6c93) as the decoder's source instead of rust/bc2-xma; each native release ships LGPL-2.1.txt (LICENSES/) and THIRD-PARTY-NOTICES.txt (source URL, tag and commit read from Cargo.lock, the suite's commit, how to relink); the unused rust/bc2-xma re-export shim is removed (XM-DEDUPE2's part). bfo (branch lgpl-notices): release.yml stages the LGPL text, a THIRD-PARTY notice naming x360-xma, its licence, the exact source URL and commit and the relinking note whenever it bundles utility/bfbc2.exe, and a CI check fails the release if bfbc2.exe is bundled without them. xenolith (branch lgpl-ci): the mit-only job also covers crates that pull x360-xma through x360-frostbite's default features (xenolith-port-bfbc1 and the like), by name and by licence. No licence changes.",
+"onRoadmap": true,
+"repo": "suite · bfo · xenolith",
+"score": null,
+"tags": [],
+"title": "Licence notices and release packaging for the statically linked LGPL decoder (x360-xma): suite, bfo, xenolith",
+"version": "0.42.0"
 },
 {
 "category": "release",
@@ -12326,7 +12379,7 @@
 "causeway"
 ],
 "title": "causeway bakes (.cwnav) for every BF1943 and BFBC1 MP level, so console-era bots get walls in sight lines, cover and vehicle domains like BFBC2",
-"version": "unreleased"
+"version": "0.42.0"
 },
 {
 "category": "navai",
@@ -16029,7 +16082,7 @@
 "depends": [],
 "id": "pt-eras",
 "lane": "dropped",
-"note": "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16052,7 +16105,7 @@
 "depends": [],
 "id": "pt-eras-n",
 "lane": "dropped",
-"note": "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16075,7 +16128,7 @@
 "depends": [],
 "id": "pt-gamemodes",
 "lane": "dropped",
-"note": "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16098,7 +16151,7 @@
 "depends": [],
 "id": "pt-scripting",
 "lane": "dropped",
-"note": "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16121,7 +16174,7 @@
 "depends": [],
 "id": "pt-settings",
 "lane": "dropped",
-"note": "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16144,7 +16197,7 @@
 "depends": [],
 "id": "pt-squads",
 "lane": "dropped",
-"note": "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16167,7 +16220,7 @@
 "depends": [],
 "id": "pt-vegetation",
 "lane": "dropped",
-"note": "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -23646,7 +23699,7 @@
 "depends": [],
 "id": "xm-dedupe2",
 "lane": "next",
-"note": "TEST-PRUNE2 re-exported the bc2-convert / shaderdb / meshindex modules whose xenolith copy is equal or ahead. Still forked because the suite's copy is ahead or has no twin: bc2-formats::shaderdb::merge (SHDB-MRG-1 orphan programs, SHDB-MRG-2 mesh-part names, round CV1; xenolith's frostbite-shaders merge lacks both), shaderdb::levels and shaderdb::terrain, bc2-convert::texture (+ texture_tests; xenolith split it into x360-xenos-texture and engines/frostbite texture), pictures::loading (xenolith's ports/bf1943 made/loading differs), meshview::page, shadercmd, shaderlevels, texqa, dbxparity, assetview, havok's classes_of / convert glue. Port the suite-only parts to xenolith (one commit there, pushed by the train), pin the suite at that commit, re-export, and drop the suite's copies and tests. Also: bc2-cli's tool group `mods` now holds only `install mapedit` and `project`: rename it when CI-FAST1's tool groups change.",
+"note": "TEST-PRUNE2 re-exported the bc2-convert / shaderdb / meshindex modules whose xenolith copy is equal or ahead. Still forked because the suite's copy is ahead or has no twin: bc2-formats::shaderdb::merge (SHDB-MRG-1 orphan programs, SHDB-MRG-2 mesh-part names, round CV1; xenolith's frostbite-shaders merge lacks both), shaderdb::levels and shaderdb::terrain, bc2-convert::texture (+ texture_tests; xenolith split it into x360-xenos-texture and engines/frostbite texture), pictures::loading (xenolith's ports/bf1943 made/loading differs), meshview::page, shadercmd, shaderlevels, texqa, dbxparity, assetview, havok's classes_of / convert glue. Port the suite-only parts to xenolith (one commit there, pushed by the train), pin the suite at that commit, re-export, and drop the suite's copies and tests. Done in LGPL-NOTICES (2026-12-12): the unused bc2-xma shim of x360-xma is removed (its LGPL text is LICENSES/LGPL-2.1.txt). Also: bc2-cli's tool group `mods` now holds only `install mapedit` and `project`: rename it when CI-FAST1's tool groups change.",
 "onRoadmap": true,
 "repo": "suite · xenolith",
 "score": null,
