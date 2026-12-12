@@ -590,6 +590,14 @@
   {
    "evidence": [
     {
+     "kind": "code",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs:91-135"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs::the_module_is_the_retired_probe_s_output"
+    },
+    {
      "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:339-395"
     },

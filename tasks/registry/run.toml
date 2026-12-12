@@ -1,4 +1,18 @@
 [[task]]
+id = "code-bugs1"
+code = "CODE-BUGS1"
+title = "Five code bugs DOCS-STD1b found: the patch-site regenerator, controller_prompts with spaces, the CLI banner's encoding, the host's /BASE stated three ways, bot kills never in the career save (C10)"
+lane = "run"
+repos = ["bfo", "suite"]
+category = "repos"
+raised = "2026-12-12"
+started = "2026-12-12"
+owner = "code-bugs1"
+links = ["DOCS-STD1b", "HK1c", "PERS-SCORE-2"]
+body = "1. bfo's regen_patch_sites.ps1 called the deleted spec/probes/patch_sites.py: the suite gets bc2tools patch-sites --rust (bc2-devtools::patch_sites, the probe's --rust output line for line), the script calls it. 2. controller_prompts was read with strip_prefix(\"controller_prompts=\"): now read like every other ini key (no other key had the bug). 3. opfor-cli's usage banner and ledger header held UTF-8 read as cp1252: fixed, and a test scans the workspace. 4. The host's /BASE: build.rs 0x00100000 (true; every link map says so), host_headroom.ps1 0x00010000, pe_loader.rs 0x10000000: one source, crates/opfor-host/src/image_layout.rs, included by build.rs and read by the script, with a test that fails on divergence. 5. PERS-SCORE-2 (C10): the host now attaches the seeded local stats to the player's scoring record (0x866240 on [server+0x24]) as EA's answer did, so a human's kills of bots reach stats.txt (live check in the next train)."
+source = "_rounds/docs-std1b/results.json code_bugs_for_a_separate_round; _rounds/code-bugs1/results.json"
+
+[[task]]
 id = "hk-1211"
 code = "HK-1211"
 title = "Housekeeping queue of 2026-12-11: registry sync, Task Board, local mains, memory, branch sweep, causeway pin, bfo lints, JSON order, spec check, build-cache budget, old worktrees, OPFOR retirement, docs standard"
