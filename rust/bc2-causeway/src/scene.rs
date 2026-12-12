@@ -138,6 +138,11 @@ pub struct Counts {
     pub ground_cells: usize,
     /// Of them with a type at least 0.3 m tall.
     pub ground_tall_cells: usize,
+    /// Why the scene has no ground cover (round CONC-ALL; empty when it has some): the `ground_cover` META line
+    /// says it too, and causeway's empty `CONC` carries it into the `.cwnav`.
+    pub ground_none: String,
+    /// Where the ground cover was read from (round CONC-ALL, `GroundSource::sources`).
+    pub ground_sources: String,
 }
 
 impl Counts {
@@ -676,13 +681,40 @@ pub fn build_scene(lv: &Level, opts: &Options) -> (Scene, Counts) {
         }
     }
 
-    // ground cover (round BOT-18a): the terrain's undergrowth as the game draws it, `GCOV`; written only when there
-    // is any, so a level without undergrowth keeps its scene bytes
-    let mut ground_meta: Option<String> = None;
+    // ground cover (round BOT-18a): the terrain's undergrowth as the game draws it, `GCOV`, written only when there
+    // is any; the META `ground_cover` line is always written (round CONC-ALL), starting `none: <why>` when the scene
+    // has none, so causeway's empty `CONC` says why and missing input is never mistaken for bare ground
+    let ground_meta: String;
     if let Some(g) = &lv.ground {
         let mesh = |m: &str| g.meshes.get(&m.to_ascii_lowercase()).copied();
-        let (types, rasters, rep) = crate::ground::ground_cover(&g.visual, g.atlas.as_deref(), &mesh, bx);
-        if !rasters.is_empty() {
+        b.c.ground_sources.clone_from(&g.sources);
+        let (types, rasters, rep) = crate::ground::ground_cover(
+            &g.visual,
+            g.atlas.as_deref(),
+            &mesh,
+            bx,
+            g.ug.as_ref().ok().zip(lv.terrain.as_ref()),
+        );
+        let line = format!(
+            "BFBC2 undergrowth (VisualTerrain types, UgMaskShaders layer weights, MinMask/MaxMask keep share; \
+             1 m cells): types={} cells={} tall_cells={} blocks={} unresolved_shaders={} no_atlas={} \
+             missing_meshes=[{}] rule_layer_types=[{}] run_shaders={} unrun_shaders=[{}] {}",
+            rep.types,
+            rep.cells,
+            rep.tall_cells,
+            rep.blocks,
+            rep.unresolved_shaders,
+            rep.no_atlas,
+            rep.missing_meshes.join(" "),
+            rep.rule_layer_types.join(" "),
+            rep.run_shaders,
+            rep.unrun_shaders.join("; "),
+            g.sources
+        );
+        if rasters.is_empty() {
+            b.c.ground_none = rep.empty_reason(&g.visual);
+            ground_meta = format!("none: {}; {line}", b.c.ground_none);
+        } else {
             let gc = &mut b.s.ground_cover;
             gc.layers = types
                 .iter()
@@ -713,20 +745,14 @@ pub fn build_scene(lv: &Level, opts: &Options) -> (Scene, Counts) {
             b.c.ground_types = types.len();
             b.c.ground_cells = rep.cells;
             b.c.ground_tall_cells = rep.tall_cells;
-            ground_meta = Some(format!(
-                "BFBC2 undergrowth (VisualTerrain types, UgMaskShaders layer weights, MinMask/MaxMask keep share; \
-                 1 m cells): types={} cells={} tall_cells={} blocks={} unresolved_shaders={} no_atlas={} \
-                 missing_meshes=[{}] rule_layer_types=[{}]",
-                rep.types,
-                rep.cells,
-                rep.tall_cells,
-                rep.blocks,
-                rep.unresolved_shaders,
-                rep.no_atlas,
-                rep.missing_meshes.join(" "),
-                rep.rule_layer_types.join(" ")
-            ));
+            ground_meta = line;
         }
+    } else {
+        b.c.ground_none = lv
+            .ground_missing
+            .clone()
+            .unwrap_or_else(|| "no ground-cover source".into());
+        ground_meta = format!("none: {}", b.c.ground_none);
     }
 
     // water: connected surfaces of the mesh, in the box
@@ -988,9 +1014,7 @@ pub fn build_scene(lv: &Level, opts: &Options) -> (Scene, Counts) {
         ("class_source".into(), "infantry and heavy_vehicle size: DICE PathfindingSettings (KYG-PAR-2); others estimates".into()),
         ("counts".into(), b.c.line()),
     ];
-    if let Some(g) = ground_meta {
-        b.s.meta.push(("ground_cover".into(), g));
-    }
+    b.s.meta.push(("ground_cover".into(), ground_meta));
     for (k, n) in lv.notes.iter().enumerate() {
         b.s.meta.push((format!("note{k}"), n.replace('\n', " ")));
     }

@@ -238,6 +238,13 @@ pub fn run_level(
         let (nav, report) = causeway_build::bake(&bytes, causeway_build::BakeOptions { threads })
             .map_err(|e| format!("{level}: bake: {e}"))?;
         run.bake_s = t2.elapsed().as_secs_f64();
+        // the gate (round CONC-ALL): every bake carries the concealment layer, empty with its reason when the level
+        // has no ground cover; a bake without it is never written
+        let v = causeway_format::NavView::open(&nav).map_err(|e| format!("{level}: bake: {e}"))?;
+        if let Some(why) = v.stale_reason() {
+            return Err(format!("{level}: bake: {why}"));
+        }
+        drop(v);
         write(nav_path, &nav)?;
         run.bake = Some((nav.len(), report.line()));
     }
@@ -256,7 +263,7 @@ fn run_json(r: &Run) -> Value {
         "water_dm_m2": r.counts.water,
         "pieces_volume_pos_neg": [r.counts.winding.0, r.counts.winding.1],
         "ground_cover": {"types": r.counts.ground_types, "cells": r.counts.ground_cells,
-            "tall_cells": r.counts.ground_tall_cells},
+            "tall_cells": r.counts.ground_tall_cells, "none": (!r.counts.ground_none.is_empty()).then_some(&r.counts.ground_none)},
         "notes": r.notes,
         "level_stats": r.level_stats,
     })
@@ -311,6 +318,17 @@ fn run(args: &[String]) -> Result<(), String> {
             );
             if let (Some(p), Some((n, line))) = (&nav_out, &r.bake) {
                 println!("{}: {n} bytes ({line}), bake {:.2} s", p.display(), r.bake_s);
+            }
+            if r.counts.ground_none.is_empty() {
+                println!(
+                    "  ground cover: types={} cells={} tall_cells={}",
+                    r.counts.ground_types, r.counts.ground_cells, r.counts.ground_tall_cells
+                );
+            } else {
+                println!("  ground cover: none: {}", r.counts.ground_none);
+            }
+            if !r.counts.ground_sources.is_empty() {
+                println!("  ground cover from: {}", r.counts.ground_sources);
             }
             for n in &r.notes {
                 println!("  note: {n}");
