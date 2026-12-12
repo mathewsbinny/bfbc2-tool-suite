@@ -56,13 +56,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Licence
 The suite is under the MIT licence ([LICENSE](LICENSE)), with these exceptions:
 
-- `rust/bc2-xma`, an XMA2 sound decoder translated from FFmpeg, is under the GNU Lesser General Public License 2.1
-  or later (`rust/bc2-xma/LICENSE`). No program of the suite links it today.
-- `bc2tools.exe` built with its default features links an XMA2 decoder under the same LGPL-2.1-or-later licence: the
-  `x360-xma` crate of the xenolith library, through the `xma` Cargo feature of `bc2-cli`. It decodes the Xbox 360's
-  EA-XMA sounds.
+- `bc2tools.exe` built with its default features statically links an XMA2 decoder under the GNU Lesser General
+  Public License 2.1 or later ([LICENSES/LGPL-2.1.txt](LICENSES/LGPL-2.1.txt)): the `x360-xma` crate of the xenolith
+  library (a translation of FFmpeg's decoder), through the `xma` Cargo feature of `bc2-cli`. It decodes the Xbox
+  360's EA-XMA sounds. Its source is xenolith at tag `v0.3.1`, commit `21e6c9336a75337744303aea0b3c1d932531cf66`
+  (`platform/x360-xma`; the URL is in `rust/Cargo.toml`, the commit pinned by `rust/Cargo.lock`), so the decoder can
+  be changed and the program relinked with `cargo build`. Each published binary comes with the LGPL's text and a
+  `THIRD-PARTY-NOTICES.txt` naming both commits (`native.yml`).
 - Building `bc2-cli` with `--no-default-features` gives MIT-only binaries without the decoder. That also turns off
   the tool groups, so name the ones you need with `--features` (every default group of `rust/bc2-cli/Cargo.toml`
-  except `xma`). An EA-XMA sound then does not convert.
+  except `xma`). An EA-XMA sound then does not convert. The checks workflow proves that build on every push (`cargo
+  tree` lists no `x360-xma` and no crate under a GPL-family licence: `rust/bc2-cli/tests/licence_mit_only.rs`).
 
 The map editor (`bfbc2-editor.exe`) and `mapexport.exe` do not link the decoder.

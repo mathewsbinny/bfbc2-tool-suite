@@ -53,7 +53,7 @@ merge.
 | Spec | `bc2tools spec --check` | `checks` |
 | MIT-only build | `bc2-cli` built, linted and `bc2-convert` tested with `--no-default-features` (no `xma`) | `mit-only` |
 | causeway adapter | `cargo metadata --locked`, fmt, clippy `-D warnings` and `cargo test --locked` in `rust/bc2-causeway` | `bc2-causeway` |
-| Documentation | `docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md` (from `<suite>`) | CI (`checks.yml`, job `docs`, docs-check pinned by `DOCS_CHECK_REV`) |
+| Documentation | `docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md` (from `<suite>`) | CI (`checks.yml`, job `docs`, docs-check pinned by `DOCS_CHECK_REV`) |
 
 The workflow file is the source of truth: if this table and `checks.yml` disagree, `checks.yml` wins, and this table
 needs a fix.
@@ -110,7 +110,7 @@ Pages for modders go in `docs/user/`, pages for contributors in `docs/dev/`, eac
 Run the docs checker from `<suite>` before every docs change:
 
 ```powershell
-docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md
+docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md
 ```
 
 It checks relative links and anchors, front matter, file names and hygiene (no decompiler auto-names, profile paths
@@ -179,5 +179,8 @@ Versions before 0.9.0 were assigned afterwards from the history and are not tagg
 `.github/workflows/native.yml` runs after the checks workflow succeeds on a push to `main` (or by hand, for a commit
 whose checks passed). It builds `bfbc2.exe` in release and publishes it with its SHA-256 as a GitHub release tagged
 `native-<fingerprint>`, where the fingerprint covers the Rust sources and `VERSION`. A fingerprint is published once,
-and only the newest `native-*` release is kept. The binary is built with the default `xma` feature, so the release
-notes state the LGPL-2.1-or-later decoder it links and name this repository as the source.
+and only the newest `native-*` release is kept. The binary is built with the default `xma` feature, so it statically
+links xenolith's `x360-xma`, the LGPL-2.1-or-later XMA2 decoder. The release ships `LGPL-2.1.txt` and
+`THIRD-PARTY-NOTICES.txt` (the decoder's source URL, tag and commit from `rust/Cargo.lock`, the suite's commit, how
+to relink; round LGPL-NOTICES) beside `bfbc2.exe`, and its notes say the same. The checks workflow's `mit-only` job
+proves the build without the feature (no `x360-xma` and no GPL-family licence in `cargo tree`) on every push.

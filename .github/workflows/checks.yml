@@ -14,8 +14,9 @@
 #
 # The mit-only job (round XM2) runs beside it: bfbc2.exe (bc2-cli, every tool group) built with
 # --no-default-features, so without the xma feature, built and linted with warnings as errors, and
-# `cargo tree` must list no bc2-xma (the LGPL-2.1-or-later decoder) among what it links; the default
-# build must list it.
+# `cargo tree` must list neither x360-xma (xenolith's LGPL-2.1-or-later decoder, linked through bc2-convert's xma
+# feature since round TEST-PRUNE2) nor any other crate under a GPL-family licence among what it links; the default
+# build must list x360-xma and no other such crate (round CI-MIT-XMA; it used to look for bc2-xma by name only).
 name: checks
 
 on:
@@ -58,7 +59,7 @@ jobs:
         run: cargo install --locked --git https://github.com/mathewsbinny/battlefield-opfor --rev $env:DOCS_CHECK_REV docs-check
 
       - name: docs-check (links, hygiene, the documentation standard)
-        run: docs-check --hygiene --deny-warnings docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md
+        run: docs-check --hygiene --deny-warnings docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md
 
   checks:
     runs-on: windows-latest
@@ -181,22 +182,35 @@ jobs:
           shared-key: mit-only
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - name: bc2-xma only in the default build (cargo tree)
+      - name: x360-xma and no other copyleft crate only in the default build (cargo tree, by name and licence)
         # the linked dependencies only (-e normal); bfbc2.exe's tool groups are its default features but xma, read
-        # from cargo metadata so a new group joins without an edit here
+        # from cargo metadata so a new group joins without an edit here. The decoder is xenolith's x360-xma (through
+        # bc2-convert's xma feature) since round TEST-PRUNE2, no longer bc2-xma (round CI-MIT-XMA). A licence is
+        # copyleft when it names a GPL-family licence with no non-GPL alternative in a plain OR list; the same rule
+        # is the test bc2-cli/tests/licence_mit_only.rs, run by the checks job's cargo test.
         run: |
           $cli = (cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq 'bc2-cli'
           $groups = @($cli.features.default | Where-Object { $_ -ne 'xma' }) -join ','
           "groups=$groups" >> $env:GITHUB_ENV
+          function Get-Copyleft($fmtTree) {
+            @($fmtTree | ForEach-Object { $_ -replace ' \(\*\)$', '' } | Sort-Object -Unique | Where-Object {
+              $lic = ($_ -split '\|', 2)[1]
+              $lic -match 'GPL' -and ($lic -match ' AND | WITH |\(' -or -not (@($lic -split ' OR ') | Where-Object { $_ -notmatch 'GPL' }))
+            })
+          }
           $g = @('-p', 'bc2-cli', '--no-default-features', '--features', $groups)
-          $tree = cargo tree --locked @g -e normal --prefix none
+          $tree = cargo tree --locked @g -e normal --prefix none -f '{p}|{l}'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if ($tree | Where-Object { $_ -match '^bc2-xma ' }) { Write-Error "bc2-xma is linked: cargo tree $g"; exit 1 }
-          Write-Output "ok   no bc2-xma: cargo tree $g"
-          $tree = cargo tree --locked -p bc2-cli -e normal --prefix none
+          $bad = @(Get-Copyleft $tree) + @($tree | Where-Object { $_ -match '^(x360-xma|bc2-xma) ' })
+          if ($bad) { Write-Error "copyleft linked without xma: cargo tree $g`n$($bad -join "`n")"; exit 1 }
+          Write-Output "ok   no x360-xma and no copyleft licence: cargo tree $g"
+          $tree = cargo tree --locked -p bc2-cli -e normal --prefix none -f '{p}|{l}'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (-not ($tree | Where-Object { $_ -match '^bc2-xma ' })) { Write-Error "the default bc2-cli does not link bc2-xma"; exit 1 }
-          Write-Output "ok   bc2-xma linked by the default bc2-cli"
+          $cl = @(Get-Copyleft $tree)
+          if (-not ($cl | Where-Object { $_ -match '^x360-xma .*\|LGPL-2\.1-or-later$' })) { Write-Error "the default bc2-cli does not link x360-xma (LGPL-2.1-or-later)"; exit 1 }
+          $other = @($cl | Where-Object { $_ -notmatch '^x360-xma ' })
+          if ($other) { Write-Error "copyleft crates other than x360-xma in the default bc2-cli:`n$($other -join "`n")"; exit 1 }
+          Write-Output "ok   x360-xma (LGPL-2.1-or-later) linked by the default bc2-cli, no other copyleft crate"
 
       - name: Build bfbc2.exe without xma
         run: cargo build --locked -p bc2-cli --no-default-features --features "$($env:groups)"

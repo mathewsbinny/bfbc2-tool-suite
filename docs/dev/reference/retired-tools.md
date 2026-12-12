@@ -28,6 +28,7 @@ Newest first.
 
 | Tool | Retired | Replaced by | Last commit with it |
 |---|---|---|---|
+| `rust/bc2-xma` (a re-export shim of xenolith's `x360-xma` since round XM4, with its example, README and LICENSE) | 2026-12-12 | xenolith's `x360-xma` (tag `v0.3.1`), which `bc2-convert`'s `xma` feature links; the LGPL-2.1 text moved to `LICENSES/LGPL-2.1.txt` | `9aac273c` |
 | The sibling repository `project-opfor-bfbc2` (Project OPFOR BFBC2) | 2026-12-11 | battlefield-opfor and xenolith; the spec reads its pinned `opfor@5d0feba` citations from an archived mirror in the data root | `5d0feba` (its own main) |
 | `hpdview.py` and `bfbc2.exe hpdview` | 2026-11-28 | the map editor's navmesh view (`bfbc2-editor.exe <level> --navmesh`) | `7bc21794` |
 | the shader cover index's Python and its pickles; `retexture`'s Python | 2026-11-23 | `bc2_convert::shaderlevels`; `bc2_formats::shaderdb::merge::retexture` | `4534f26` |

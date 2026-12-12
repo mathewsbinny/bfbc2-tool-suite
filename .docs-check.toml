@@ -1,8 +1,8 @@
 # docs-check configuration (battlefield-opfor's tools/docs-check; CONTRIBUTING.md, "Documentation").
-# Run: docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md rust/bc2-xma/README.md
+# Run: docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md
 
 # Markdown that follows the standard: front matter, one H1 equal to the title, kebab-case names, no forbidden folders.
-standard = ["docs", "rust/README.md", "tasks/README.md", "tools/exedb/README.md", "design/project/README.md", "design/icons/README.md", "rust/bc2-causeway/README.md", "rust/bc2-xma/README.md"]
+standard = ["docs", "rust/README.md", "tasks/README.md", "tools/exedb/README.md", "design/project/README.md", "design/icons/README.md", "rust/bc2-causeway/README.md"]
 
 # Folders never allowed under docs/: plans and defects are tasks in the registry; research becomes reference or
 # explanation, or it is deleted.
