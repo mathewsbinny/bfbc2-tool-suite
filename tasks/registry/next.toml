@@ -1104,19 +1104,6 @@ body = "The first rewrite round after the user approves DOCS-STD0's plan: bfo's 
 source = "the user, 2026-12-11 (housekeeping item 14)"
 
 [[task]]
-id = "docs-std-suite"
-code = "DOCS-STD-SUITE"
-title = "bfbc2-tool-suite's docs rewritten to the DOCS-STD0 standard"
-lane = "next"
-repos = ["suite"]
-category = "docs"
-raised = "2026-12-11"
-parent = "docs-std0"
-depends = ["docs-std-bfo"]
-body = "A rewrite round after DOCS-STD-BFO: the suite's docs (READMEs, docs/, tools' docs; the spec keeps its own rule format) per DOCS-STD0's mapping table, links valid. Queued."
-source = "the user, 2026-12-11 (housekeeping item 14)"
-
-[[task]]
 id = "docs-std-xenolith"
 code = "DOCS-STD-XENOLITH"
 title = "xenolith's docs rewritten to the DOCS-STD0 standard"
@@ -1145,6 +1132,19 @@ decisions = [
     { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11", choice = "one documentation standard in every repository, engineer-written and junior-followable; DOCS-STD0 plan first, the user approves it, then one rewrite round per repository, bfo first" },
     { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11", choice = "relevance rule: docs hold only current material; delete stale and superseded history outright instead of archiving it in the docs; end-user docs carry no internal history" },
 ]
+
+[[task]]
+id = "docs-std2b"
+code = "DOCS-STD2B"
+title = "The suite's editor-architecture.md and spec/COVERAGE.md rewritten as built"
+lane = "next"
+repos = ["suite"]
+category = "docs"
+raised = "2026-12-12"
+parent = "docs-std0"
+depends = ["docs-std-suite"]
+body = "Left by DOCS-STD2: docs/dev/explanation/editor-architecture.md (170 KB) has front matter but still carries its plan-era history and pointers to deleted bfo pages (bfo:docs/plans/map-editor.md, moved-in-KB2 notes); rewrite it to the editor as built, keeping the section numbers code and 66 spec citations name (re-line or retire each). spec/COVERAGE.md still has Project OPFOR pipeline columns and SPG-era counts. spec/README.md, COVERAGE.md and glossary.md get front matter with re-lined citations."
+source = "DOCS-STD2 (2026-12-12)"
 
 [[task]]
 id = "fix-01"

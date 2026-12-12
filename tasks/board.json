@@ -8080,16 +8080,16 @@
 "category": "docs",
 "code": "DOCS-STD-SUITE",
 "contention": false,
-"date": "2026-12-11",
+"date": "2026-12-12",
 "decided": false,
 "depends": [
 "docs-std-bfo"
 ],
 "id": "docs-std-suite",
-"lane": "next",
-"note": "A rewrite round after DOCS-STD-BFO: the suite's docs (READMEs, docs/, tools' docs; the spec keeps its own rule format) per DOCS-STD0's mapping table, links valid. Queued.",
+"lane": "merge",
+"note": "Round DOCS-STD2 (_rounds/docs-std2/results.json): the suite's docs per DOCS-STD0's mapping table: Diataxis folders with the docs/user and docs/dev split, YAML front matter, ADRs 0001-0008 (bfo's map-editor rulings among them), docs/README.md as the home, CONTRIBUTING.md from RELEASING.md, the README as a landing page with the manual split into user pages and the port history deleted, docs/archive and docs/navkit deleted, .docs-check.toml and a docs job in checks.yml (docs-check pinned c59c491): 0 errors (50 before). Spec citations repointed and re-lined (230 checked line by line), the patch_sites trails at bfo's docs/dev/reference/host-patches (398, 76 retired), bfo's L1 report and spec-task-notes brought home (tasks RE-01, RE-02, LIVE-02). bfo branch docs-std2-bfo deletes the three pages and its pending entries. Merge the suite branch first, or together.",
 "onRoadmap": true,
-"repo": "suite",
+"repo": "suite · bfo",
 "score": null,
 "tags": [],
 "title": "bfbc2-tool-suite's docs rewritten to the DOCS-STD0 standard",
@@ -8129,6 +8129,25 @@
 "score": null,
 "tags": [],
 "title": "One documentation standard for every repository: inventory every doc, choose the standard, a style guide, a doc template and an old-to-new mapping table (read-only plan)",
+"version": ""
+},
+{
+"category": "docs",
+"code": "DOCS-STD2B",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [
+"docs-std-suite"
+],
+"id": "docs-std2b",
+"lane": "next",
+"note": "Left by DOCS-STD2: docs/dev/explanation/editor-architecture.md (170 KB) has front matter but still carries its plan-era history and pointers to deleted bfo pages (bfo:docs/plans/map-editor.md, moved-in-KB2 notes); rewrite it to the editor as built, keeping the section numbers code and 66 spec citations name (re-line or retire each). spec/COVERAGE.md still has Project OPFOR pipeline columns and SPG-era counts. spec/README.md, COVERAGE.md and glossary.md get front matter with re-lined citations.",
+"onRoadmap": true,
+"repo": "suite",
+"score": null,
+"tags": [],
+"title": "The suite's editor-architecture.md and spec/COVERAGE.md rewritten as built",
 "version": ""
 },
 {
