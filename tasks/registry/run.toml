@@ -1,4 +1,18 @@
 [[task]]
+id = "ci-mit-xma"
+code = "CI-MIT-XMA"
+title = "checks.yml's mit-only job aimed at the decoder bfbc2.exe links (x360-xma), by name and by licence, plus a test"
+lane = "run"
+repos = ["suite"]
+category = "tooling"
+raised = "2026-12-12"
+started = "2026-12-12"
+owner = "ci-mit-xma"
+links = ["XM2", "TEST-PRUNE2", "XM-DEDUPE2", "DOCS-STD2"]
+body = "Since TEST-PRUNE2, bc2-convert's xma feature links xenolith's x360-xma (via x360-frostbite/xma); no crate uses the suite's bc2-xma, so the mit-only job's no-bc2-xma check passed vacuously and its default-build check (bc2-xma must be listed) cannot pass. The job now checks x360-xma by name and every linked crate's licence (no GPL-family licence without a non-GPL alternative) in the MIT-only build, and that the default build links x360-xma (LGPL-2.1-or-later) and no other such crate; bc2-cli/tests/licence_mit_only.rs runs the same rule in cargo test. Licence notices (README, native.yml naming rust/bc2-xma as the decoder's source; bfo's release bundling bfbc2.exe without the LGPL text) are reported to the user, not changed here."
+source = "_rounds/ci-mit-xma/results.json (round CI-MIT-XMA, 2026-12-12; raised by DOCS-STD2)"
+
+[[task]]
 id = "hk-1211"
 code = "HK-1211"
 title = "Housekeeping queue of 2026-12-11: registry sync, Task Board, local mains, memory, branch sweep, causeway pin, bfo lints, JSON order, spec check, build-cache budget, old worktrees, OPFOR retirement, docs standard"

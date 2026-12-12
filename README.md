@@ -17,7 +17,8 @@ default** for `bfbc2.exe`: `bfbc2.exe` is therefore MIT code combined with the L
 decoder; the map editor (`bfbc2-editor.exe`) and `mapexport.exe` do not link it. The complete source of those binaries, the MIT parts and
 the LGPL decoder's, is this public repository (the decoder's is `rust/bc2-xma`), so the decoder can be changed and
 the binaries rebuilt from it. `--no-default-features` builds MIT-only binaries without it (an EA-XMA sound then does
-not convert), and the checks workflow proves that build on every push (`cargo tree` lists no `bc2-xma`).
+not convert), and the checks workflow proves that build on every push (`cargo tree` lists no `x360-xma`, the decoder linked since round TEST-PRUNE2, and no crate under a GPL-family
+licence: `rust/bc2-cli/tests/licence_mit_only.rs`).
 
 ## Getting started
 
