@@ -11,5 +11,5 @@ Round PATCH-TABLE-SYNC (the patch-site table against battlefield-opfor's vendore
 ### Changed
 
 - The patch-site table: 256 records bfo retired by hand are `retired` with the reason (`retired`, `superseded_by`);
-  `lf.ui.movie_part_probe` holds a `pending` note and stays out of the generated module until a decision.
+  `lf.ui.movie_part_probe` (applied by the host, never vendored) is now in bfo's module.
 - levelcheck names the guards bfo still applies (levelfix_bfo.toml in, the retired ones out).

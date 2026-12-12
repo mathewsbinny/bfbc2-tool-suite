@@ -354,7 +354,7 @@ PATCH-TABLE-SYNC). A `pending` line marks an applied site held out of bfo's vend
 
 HK0's table: 471 records in 16 files, 452 exe addresses. 416 are battlefield-opfor's (398 applied; 18 inert: the
 legacy proxy `opfor-dll`'s code and network patches, which find nothing to patch under the host), 55 OPFOR-only.
-PATCH-TABLE-SYNC (2026-12-12): 497 records in 17 files, 158 applied (one pending), 287 retired; 254 records bfo
+PATCH-TABLE-SYNC (2026-12-12): 497 records in 17 files, 158 applied (none pending), 287 retired; 254 records bfo
 retired by hand (2ce86a9, 753b270, badf9ee) and 2 it superseded under new ids became retired, and
 `levelfix_bfo.toml` records the 21 level-fix sites bfo's host applies that HK0 never audited.
 

@@ -15742,7 +15742,7 @@
 "depends": [],
 "id": "patch-table-sync",
 "lane": "run",
-"note": "The table applied 393 records (325 SITES lines) while bfo's vendored patch_sites.rs held 89: bfo retired 254 guards by hand (2ce86a9, 753b270, badf9ee) and added 21 (2ce86a9, 7fce269) without the table. Now each retired record says when and why (retired / superseded_by), the 21 are recorded in levelfix_bfo.toml (not yet audited), and lf.ui.movie_part_probe holds a pending note (bfo's host applies it; its vendored file never had it: a decision). bc2tools patch-sites --check ports the retired probe's --check (MOD-SITE-1) and --bfo (the vendored module must be the table's; code locations as notes, failures with --strict); CI runs it against bfo's main. bfo's patch_sites.rs regenerated: the same 89 + 26 entries, only its header changes.",
+"note": "The table applied 393 records (325 SITES lines) while bfo's vendored patch_sites.rs held 89: bfo retired 254 guards by hand (2ce86a9, 753b270, badf9ee) and added 21 (2ce86a9, 7fce269) without the table. Now each retired record says when and why (retired / superseded_by), the 21 are recorded in levelfix_bfo.toml (not yet audited), and lf.ui.movie_part_probe, which bfo's host applies but its vendored file never had, is vendored (decision of the main session). bc2tools patch-sites --check ports the retired probe's --check (MOD-SITE-1) and --bfo (the vendored module must be the table's; code locations as notes, failures with --strict); CI runs it against bfo's main. bfo's patch_sites.rs regenerated: the same entries plus 0xF90CE0, one moved back into address order; PENDING_SUITE loses 0xF90CE0 and the retired 0xF9CAA0.",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": null,
