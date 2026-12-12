@@ -1,19 +1,4 @@
 [[task]]
-id = "conc-all"
-code = "CONC-ALL"
-title = "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair"
-lane = "run"
-repos = ["causeway", "suite", "bfo"]
-category = "navai"
-tags = ["bots", "causeway"]
-raised = "2026-12-11"
-started = "2026-12-11"
-owner = "conc-all"
-links = ["BOT-17", "BOT-18", "BOT-CONTRACT1", "NAV-CONSOLE-01"]
-body = "The user, 2026-12-11: 22 of the 73 NAV-BAKE .cwnav files have no CONC (concealment) layer, and the 3 install bakes (mp_004, mp_005, mp_012gr) predate it (BOT-CONTRACT1), so bots get no grass concealment there. Round CONC-ALL: find the cause, write CONC in every bake (an empty layer where a level has no undergrowth), treat a bake without CONC as stale and rebake it on install or repair, then LIVE-TRAIN-5."
-source = "the user, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
-
-[[task]]
 id = "hk-1211"
 code = "HK-1211"
 title = "Housekeeping queue of 2026-12-11: registry sync, Task Board, local mains, memory, branch sweep, causeway pin, bfo lints, JSON order, spec check, build-cache budget, old worktrees, OPFOR retirement, docs standard"

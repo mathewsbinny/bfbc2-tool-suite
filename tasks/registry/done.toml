@@ -1877,6 +1877,23 @@ decisions = [
 ]
 
 [[task]]
+id = "conc-all"
+code = "CONC-ALL"
+title = "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair"
+lane = "done"
+repos = ["causeway", "suite", "bfo"]
+category = "navai"
+tags = ["bots", "causeway"]
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-12"
+owner = "conc-all"
+version = "unreleased"
+links = ["BOT-17", "BOT-18", "BOT-CONTRACT1", "NAV-CONSOLE-01"]
+body = "The user, 2026-12-11: 22 of the 73 NAV-BAKE .cwnav files have no CONC (concealment) layer, and the 3 install bakes (mp_004, mp_005, mp_012gr) predate it (BOT-CONTRACT1), so bots get no grass concealment there. Round CONC-ALL: find the cause, write CONC in every bake (an empty layer where a level has no undergrowth), treat a bake without CONC as stale and rebake it on install or repair, then LIVE-TRAIN-5."
+source = "the user, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
+
+[[task]]
 id = "ct1"
 code = "CT1"
 title = "Culltree add streamed"
@@ -2878,6 +2895,36 @@ tags = ["editor", "release", "formats"]
 done = "2026-11-20"
 body = "The suite's README (map editor, bfbc2.exe subcommands, export / install) and OPFOR's docs refreshed; named DOC1 at the time, not the 11-27 DOC1."
 source = "suite merge docs-doc1 (2026-11-20); OPFOR round DOC1 (2026-11-20); TR0 group PROCESS; OPFOR git b869f4a"
+
+[[task]]
+id = "docs-std-causeway"
+code = "DOCS-STD-CAUSEWAY"
+title = "causeway's docs rewritten to the DOCS-STD0 standard"
+lane = "done"
+repos = ["causeway"]
+category = "docs"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-12"
+parent = "docs-std0"
+depends = ["docs-std-bfo"]
+body = "A rewrite round after DOCS-STD-BFO: causeway's docs (its numbered docs/ plan and design pages) per DOCS-STD0's mapping table, links valid. Queued."
+source = "the user, 2026-12-11 (housekeeping item 14)"
+
+[[task]]
+id = "docs-std-nemesis"
+code = "DOCS-STD-NEMESIS"
+title = "nemesis' docs rewritten to the DOCS-STD0 standard"
+lane = "done"
+repos = ["nemesis"]
+category = "docs"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-12"
+parent = "docs-std0"
+depends = ["docs-std-bfo"]
+body = "A rewrite round after DOCS-STD-BFO: nemesis' docs (README, INTEGRATION.md, ROADMAP, CHANGELOG) per DOCS-STD0's mapping table, links valid. Queued."
+source = "the user, 2026-12-11 (housekeeping item 14)"
 
 [[task]]
 id = "dp1"
@@ -4697,6 +4744,26 @@ body = "_rounds/nap0/recipe.json: 97.3% of the 20.2 GB is class a (pure copies /
 source = "TK1 (2026-11-28) from _rounds/nap0/recipe.json"
 
 [[task]]
+id = "nav-console-01"
+code = "NAV-CONSOLE-01"
+title = "causeway bakes (.cwnav) for every BF1943 and BFBC1 MP level, so console-era bots get walls in sight lines, cover and vehicle domains like BFBC2"
+lane = "done"
+repos = ["causeway", "bfo"]
+category = "navai"
+tags = ["bots", "bf1943", "bfbc1", "causeway"]
+raised = "2026-12-06"
+started = "2026-12-06"
+done = "2026-12-12"
+depends = ["live-train-5"]
+version = "unreleased"
+score = { d = 3, t = 4, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only). Round NAV-BAKE (2026-12-07, _rounds/nav-bake/results.json; suite nav-bake 34f29517, bfo nav-bake ed5fea3; unmerged): causeway bakes for every MP level, made at Setup from the user's data (install step causeway-navmeshes; the host loads modules/<era>/ai/levels/<lv>/<lv>.cwnav, else the .hpd): 73 levels, 71 pass (BFBC2 41 / 41, Vietnam 20 / 20, BF1943 4 / 4 with Wake's foot, ground, boat, heli and plane classes, BFBC1 6 / 8). Live package live-queue/nav-bake.json rides LIVE-TRAIN-5. Follow-ups: mp_harbour_day1 (five attacker spawns on their own island, 84 / 104 routes against the .hpd's 92) and mp_beachhead_day1 (an M-COM crate on its own island, 125 / 140 against 138) need a fix; bake peak memory reaches 4.1 GB; CONC-ALL owns the bakes without a concealment layer; SETUP-03 (pre-built navmeshes, no suite at install) would replace the install step."
+scope = "Bake causeway for the 4 BF1943 levels and each BFBC1 MP level from installed data (no EA data committed; bakes made at install), wire bfo to prefer them over hpd_world; live: Wake and Harbour bots path and see as on MP_005. Est 6 h."
+source = "BOT-39 hand-back (coordinator session, 2026-12-06)"
+
+[[task]]
 id = "nav-feat"
 code = "NAV-FEAT"
 title = "NavKit's optional OPFOR features: ladder links, floors of buildings and towers joined, interiors and doorways"
@@ -4923,6 +4990,25 @@ est_h = 4.0
 body = "User ruling 2026-12-05: the OPFOR Hub (OPFOR.exe, opfor-launcher) may access the internet; OPFOREngine.exe (the game, opfor-host) must not. Every new OPFOREngine.exe path shows the Windows Firewall 'allow public and private networks' prompt and steals focus (hung BC1-FIX-06's SP_08 session), although net_guard rewrites bind(INADDR_ANY / ::) to loopback and limits connect / sendto / DNS to loopback. The prompt fires on a non-loopback listen / bind, so something escapes: a bind to a specific interface address (only 0.0.0.0 / :: are rewritten), a socket made by another loaded module not routed by pe_loader, a call before the guard initialises, or an unguarded API (e.g. WSAIoctl / AcceptEx / WSASocket paths). No firewall rules: the fix is in the guard. Done 2026-12-05 (bfo 1b96294): the escaping listener was renderdoc.dll (injected by renderdoccmd; bind 0.0.0.0:38920 + listen through its own imports), not the game. net_guard now hooks the guarded WS2_32 / WinHTTP / IPHLPAPI / NETAPI32 exports in place (WS2_32 from a TLS callback before the entry point), rewrites every non-loopback local bind to loopback, binds unbound sockets to loopback before connect / sendto, refuses listen on a non-loopback socket, guards WSASocketA/W and GetAddrInfoW, logs the caller module. Proof: fresh exe paths under RenderDoc, BFBC2 MP_001 / BFBC1 MP_Beachhead_Day1 / BF1943 WAKE_ISLAND_S, no prompt, only 127.0.0.1:38920. Remote RenderDoc from another PC no longer works (loopback only)."
 scope = "Live (LIVE.lock): a session from a fresh exe path with net logging kept (socket / bind / listen per module, with caller module); identify the escaping call; fix in net_guard (any non-loopback local bind -> loopback, route every loaded module's network imports, init before the first socket) with unit tests on the rules; keep the Hub (opfor-launcher) unguarded and allowed online. Proof: a brand-new exe path in a new folder starts BFBC2, BFBC1 and BF1943 sessions with no firewall prompt and only loopback binds in the log. Est 4 h."
 source = "user ruling 2026-12-05 (coordinator session); round BC1-FIX-06 session 006"
+
+[[task]]
+id = "net-02"
+code = "NET-02"
+title = "The network guard hooks all 26 network functions TEST-GAPS1 found unguarded, plus any guarded module loaded later"
+lane = "done"
+repos = ["bfo"]
+category = "host"
+tags = ["baseline", "offline", "host"]
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-12"
+depends = ["live-train-5", "test-gaps1"]
+links = ["NET-01", "TEST-GAPS1"]
+body = "Round NET-02 (2026-12-11, _rounds/net-02/results.json): bfo branch net-02 75500ae, based on test-gaps1 9c4f029 (merge test-gaps1 first). net_guard hooks the 26 functions in place (WSAConnectByName / ByList, WSAJoinLeaf, GetAddrInfoEx, getnameinfo, the dnsapi and wininet entries and the rest: local names only, loopback only), and an LdrRegisterDllNotification watch hooks a guarded module when it loads later (exports read from the mapped image, no loader call under the loader lock; unload frees the slots). The coverage table has no gap left: 53 guarded entries, with a test that every network function is guarded. Checks: 64-bit 602 tests, i686 host tests pass, release headroom 1,894,095 bytes. Live package live-queue/net-02.json rides LIVE-TRAIN-5; watch the loader-notification callback live."
+source = "the user's ruling, 2026-12-11; _rounds/net-02/results.json"
+decisions = [
+    { date = "2026-12-11", by = "the user", source = "coordinator session, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)", choice = "yes: hook all 26 network-guard gaps", note = "rather than accept them as allowed (none is imported by the game; another module could use them)" },
+]
 
 [[task]]
 id = "net2"

@@ -39,6 +39,45 @@ landed on `main`.
 
 ## [Unreleased]
 
+Round NAV-BAKE: causeway bakes for the console eras' MP levels (task nav-console-01).
+
+### Fixed
+
+- NavKit's prepare (`prepare_level`, `navkit prepare`) of a battlefield-opfor module level now unpacks the era's own
+  common bundles (BF1943's `ww2_common` and `mp_common` overlay, BFBC1's `mp_common` overlay, Vietnam's
+  `nam_common`) into `work\navkit\common\<era>\<name>`, in the order the level's stack in `cache\package.mft` loads
+  them, and names them in the prepared level's `era_commons.json`. Before, only BFBC2's `sp_common` / `mp_common`
+  were searched, so blueprints only an era's common holds lost their collision and destruction parts.
+- `bc2-causeway` reads a level's era commons first (`bc2_navbuild::inputs::level_common_dirs`); BFBC2's own levels
+  are unchanged.
+- A level's terrain is found when its own `terrain-00.fbrb` lacks the height field (`bc2_navbuild::inputs::heightfield_of`):
+  the bundle of the level its terrain is named after (mp_001sdm: mp_001's Dist terrain), that level's other modes
+  (mp_009sr: mp_009cq's), then the `*_common` bundles beside the level first (BFBC1's terrains in `mp2_common`,
+  nam_mp_002r's in `nam_common`). Before, 14 Package-only or rush levels were prepared and baked with no terrain.
+
+Round CONC-ALL: every causeway bake carries its concealment layer.
+
+### Fixed
+
+- `bc2-causeway` ground cover on the Package levels (the `bc1_*`, `mp_sp_*` maps and the Package modes of the `mp_*`
+  levels): their bundles are deltas over the registry's targets, so the visual terrain, the mask-tile atlas and the
+  undergrowth meshes are now read through the level's terrain and level stacks (`bc2_scene::levelprep::Stack`), as
+  the game resolves them, not from the level's own bundle unpack alone. `BC2_CAUSEWAY_GROUND_FROM=unpack` gives the
+  old reading for comparison.
+- `bc2-causeway` ground cover on rule layers (Battlefield 1943's grass: Guadalcanal's `CG_Grass1`, Wake's
+  `Wake_Grass`): the patch shader's `UgMaskShaders` pixel shader is read from the level's `Shaders/Dx9_Single.res`
+  and run per cell (`src/ugmask.rs`, a shader model 3 interpreter over the heightfield and the mask-tile atlas), so
+  the slope rule compiled into it gives the weight. Shaders whose layers all resolve keep the layer walk
+  (`BC2_CAUSEWAY_UGMASK=all` runs every shader, to compare). `GC_Destr` / `Wake_Destr` are destruction layers.
+
+### Changed
+
+- The scene's META `ground_cover` line is always written: `none: <why>; ...` when the scene has no ground cover, so
+  causeway's empty `CONC` says why; it also names where each input came from. `bc2tools causeway scene --json` gains
+  `ground_cover.none`.
+- `bc2tools causeway bake` fails when the written `.cwnav` is a stale bake (no `CONC`).
+- `bc2-causeway` pins causeway 261123d (`.cwnav` 1.6: `CONC` in every file; the planner's island crossings).
+
 ## [0.41.0] - 2026-12-11
 
 Round BOT-PROTO-04 (bot protocol 0.4: the action flags FIRE_COUNTERMEASURE, GEAR_UP and MELEE in nemesis-proto).

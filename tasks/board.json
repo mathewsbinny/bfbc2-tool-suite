@@ -6071,11 +6071,11 @@
 "category": "navai",
 "code": "CONC-ALL",
 "contention": false,
-"date": "2026-12-11",
+"date": "2026-12-12",
 "decided": false,
 "depends": [],
 "id": "conc-all",
-"lane": "run",
+"lane": "done",
 "note": "The user, 2026-12-11: 22 of the 73 NAV-BAKE .cwnav files have no CONC (concealment) layer, and the 3 install bakes (mp_004, mp_005, mp_012gr) predate it (BOT-CONTRACT1), so bots get no grass concealment there. Round CONC-ALL: find the cause, write CONC in every bake (an empty layer where a level has no undergrowth), treat a bake without CONC as stale and rebake it on install or repair, then LIVE-TRAIN-5.",
 "onRoadmap": true,
 "repo": "causeway · suite · bfo",
@@ -6085,7 +6085,7 @@
 "causeway"
 ],
 "title": "Every causeway bake carries the concealment layer (CONC): find why 22 of 73 bakes have none, write it in every bake, rebake a bake without CONC on install or repair",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "host",
@@ -7377,7 +7377,7 @@
 ],
 "id": "cw16",
 "lane": "later",
-"note": "CW14 measured 20 of 73 levels (those prepared in NavKit's format): 2,379 of 2,396 routes, NavKit 2,372; 1 level better, 20 equal, mp_012gr 176/178. Left: (1) measure the other 53 editor-format levels (BFO-DATA1/4 now give bc2-causeway the data root's prepared levels; how to measure is the user's call); (2) mp_012gr: one spawn on an upper floor of a destructible building forms an island with no walkable way down, cause not found; (3) the user's call on a .cwnav size ratchet of +10 % over CW14's sizes (35-77 MB); (4) diagonal polygon edges with no grid point get no detail-height samples (needs a format change). Also: bc2-causeway could depend on causeway by git rev and join the suite's CI. Since 2026-12-04 NavKit / DICE parity is retired: the NavKit route counts are a reference, not a target; the gate's pass lines follow NAV-04's industry-standard quality bar.",
+"note": "CW14 measured 20 of 73 levels (those prepared in NavKit's format): 2,379 of 2,396 routes, NavKit 2,372; 1 level better, 20 equal, mp_012gr 176/178. Left: (1) measure the other 53 editor-format levels (BFO-DATA1/4 now give bc2-causeway the data root's prepared levels; how to measure is the user's call); (2) mp_012gr: one spawn on an upper floor of a destructible building forms an island with no walkable way down, cause not found; (3) the user's call on a .cwnav size ratchet of +10 % over CW14's sizes (35-77 MB); (4) diagonal polygon edges with no grid point get no detail-height samples (needs a format change). Also: bc2-causeway could depend on causeway by git rev and join the suite's CI. Since 2026-12-04 NavKit / DICE parity is retired: the NavKit route counts are a reference, not a target; the gate's pass lines follow NAV-04's industry-standard quality bar. Round NAV-BAKE (2026-12-07, _rounds/nav-bake/results.json) baked and measured all 73 MP levels of the bfo install (BFBC2, Vietnam, BFBC1, BF1943): 71 pass the gate; mp_harbour_day1 (84/104 vs the .hpd's 92: five attacker spawns on their own island) and mp_beachhead_day1 (125/140 vs 138: crate MCOM_A048A090 on its own island, like mp_012gr's) do not. mp_012gr re-baked with CONC and passes.",
 "onRoadmap": true,
 "repo": "suite · causeway",
 "score": {
@@ -8042,13 +8042,13 @@
 "category": "docs",
 "code": "DOCS-STD-CAUSEWAY",
 "contention": false,
-"date": "2026-12-11",
+"date": "2026-12-12",
 "decided": false,
 "depends": [
 "docs-std-bfo"
 ],
 "id": "docs-std-causeway",
-"lane": "next",
+"lane": "done",
 "note": "A rewrite round after DOCS-STD-BFO: causeway's docs (its numbered docs/ plan and design pages) per DOCS-STD0's mapping table, links valid. Queued.",
 "onRoadmap": false,
 "repo": "causeway",
@@ -8061,13 +8061,13 @@
 "category": "docs",
 "code": "DOCS-STD-NEMESIS",
 "contention": false,
-"date": "2026-12-11",
+"date": "2026-12-12",
 "decided": false,
 "depends": [
 "docs-std-bfo"
 ],
 "id": "docs-std-nemesis",
-"lane": "next",
+"lane": "done",
 "note": "A rewrite round after DOCS-STD-BFO: nemesis' docs (README, INTEGRATION.md, ROADMAP, CHANGELOG) per DOCS-STD0's mapping table, links valid. Queued.",
 "onRoadmap": false,
 "repo": "nemesis",
@@ -12287,13 +12287,13 @@
 "category": "navai",
 "code": "NAV-CONSOLE-01",
 "contention": false,
-"date": "2026-12-06",
+"date": "2026-12-12",
 "decided": false,
 "depends": [
 "live-train-5"
 ],
 "id": "nav-console-01",
-"lane": "next",
+"lane": "done",
 "note": "BOT-39 (2026-12-06): console levels have no causeway bake, so Nemesis runs on the HPD infantry graph and sight ignores walls (terrain only). Round NAV-BAKE (2026-12-07, _rounds/nav-bake/results.json; suite nav-bake 34f29517, bfo nav-bake ed5fea3; unmerged): causeway bakes for every MP level, made at Setup from the user's data (install step causeway-navmeshes; the host loads modules/<era>/ai/levels/<lv>/<lv>.cwnav, else the .hpd): 73 levels, 71 pass (BFBC2 41 / 41, Vietnam 20 / 20, BF1943 4 / 4 with Wake's foot, ground, boat, heli and plane classes, BFBC1 6 / 8). Live package live-queue/nav-bake.json rides LIVE-TRAIN-5. Follow-ups: mp_harbour_day1 (five attacker spawns on their own island, 84 / 104 routes against the .hpd's 92) and mp_beachhead_day1 (an M-COM crate on its own island, 125 / 140 against 138) need a fix; bake peak memory reaches 4.1 GB; CONC-ALL owns the bakes without a concealment layer; SETUP-03 (pre-built navmeshes, no suite at install) would replace the install step.",
 "onRoadmap": false,
 "repo": "causeway · bfo",
@@ -12309,7 +12309,7 @@
 "causeway"
 ],
 "title": "causeway bakes (.cwnav) for every BF1943 and BFBC1 MP level, so console-era bots get walls in sight lines, cover and vehicle domains like BFBC2",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "navai",
@@ -12826,14 +12826,14 @@
 "category": "host",
 "code": "NET-02",
 "contention": false,
-"date": "2026-12-11",
+"date": "2026-12-12",
 "decided": true,
 "depends": [
 "live-train-5",
 "test-gaps1"
 ],
 "id": "net-02",
-"lane": "next",
+"lane": "done",
 "note": "Round NET-02 (2026-12-11, _rounds/net-02/results.json): bfo branch net-02 75500ae, based on test-gaps1 9c4f029 (merge test-gaps1 first). net_guard hooks the 26 functions in place (WSAConnectByName / ByList, WSAJoinLeaf, GetAddrInfoEx, getnameinfo, the dnsapi and wininet entries and the rest: local names only, loopback only), and an LdrRegisterDllNotification watch hooks a guarded module when it loads later (exports read from the mapped image, no loader call under the loader lock; unload frees the slots). The coverage table has no gap left: 53 guarded entries, with a test that every network function is guarded. Checks: 64-bit 602 tests, i686 host tests pass, release headroom 1,894,095 bytes. Live package live-queue/net-02.json rides LIVE-TRAIN-5; watch the loader-notification callback live.",
 "onRoadmap": false,
 "repo": "bfo",
