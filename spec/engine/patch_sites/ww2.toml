@@ -42,7 +42,7 @@ changed = [
   "2026-11-28 HK1a: every read (player +0xC74 state, +0xC68 entity, +0x0C data, +0x210 NameSid, +0x208 HUD type, the throttle) goes through levelfix::seh (bf1943::rd / rd_ptr / name_sid, printable NameSid only) and SetEntryInput (0x612A00) and the transform (0x610A20) run guarded; a missing NameSid no longer skips the bunker tick; no controlled entity clears the plane state and the ground-probe request",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-restrict_call"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-bf1943-restrict_call"
 
 [[site]]
 id = "ww2.bf1943.spawner_update_slot"
@@ -78,7 +78,7 @@ changed = [
   "2026-11-28 HK1a: the spawner's transform (0x610A20) and the raise (0x1002950) run under levelfix::seh; a faulted raise is logged",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-spawner_update_slot"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-bf1943-spawner_update_slot"
 
 [[site]]
 id = "ww2.bf1943.repair_handler"
@@ -118,7 +118,7 @@ changed = [
   "2026-11-28 HK1a: the event hash (+0x0C) and station_dps (+0x0C, +0x94) are read under levelfix::seh",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-repair_handler"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-bf1943-repair_handler"
 
 [[site]]
 id = "ww2.bf1943.repair_area_call"
@@ -156,7 +156,7 @@ changed = [
   "2026-11-28 HK1a: station_area_test reads the team (+0x40) and the NameSid under levelfix::seh (printable only); an unreadable team keeps the stock answer",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-repair_area_call"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-bf1943-repair_area_call"
 
 [[site]]
 id = "ww2.bf1943.ai_update"
@@ -197,7 +197,7 @@ changed = [
   "2026-11-28 HK1a: the [0x189037C] +0x130 holder reads and the sphere cast 0xB145C0 run under levelfix::seh; a faulted cast is logged once and ends the probe step",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-ai_update"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-bf1943-ai_update"
 
 [[site]]
 id = "ww2.bf1943.engine_calls"
@@ -228,7 +228,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-bf1943-engine_calls"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-bf1943-engine_calls"
 
 [[site]]
 id = "ww2.airraid.type_map_build"
@@ -264,7 +264,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-airraid-type_map_build"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-airraid-type_map_build"
 
 [[site]]
 id = "ww2.airraid.minimap_selector"
@@ -302,7 +302,7 @@ changed = [
   "2026-11-28 HK1a: the entity's data-slot call and the +0x208 HUD type read run under levelfix::seh; a fault falls through to DICE's selector",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-airraid-minimap_selector"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-airraid-minimap_selector"
 
 [[site]]
 id = "ww2.voprobe.vo_raise"
@@ -338,4 +338,4 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/ww2.md#ww2-voprobe-vo_raise"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/ww2.md#ww2-voprobe-vo_raise"

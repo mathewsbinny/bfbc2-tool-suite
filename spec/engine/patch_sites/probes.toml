@@ -35,7 +35,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-voprobe-vo_match"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-voprobe-vo_match"
 
 [[site]]
 id = "probe.probes.kp_dispatch"
@@ -70,7 +70,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_dispatch"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-probes-kp_dispatch"
 
 [[site]]
 id = "probe.probes.kp_killed"
@@ -109,7 +109,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_killed"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-probes-kp_killed"
 
 [[site]]
 id = "probe.probes.kp_score_kill"
@@ -147,7 +147,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_score_kill"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-probes-kp_score_kill"
 
 [[site]]
 id = "probe.probes.kp_award"
@@ -186,7 +186,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-probes-kp_award"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-probes-kp_award"
 
 [[site]]
 id = "probe.ai_runtime.has_ai_test"
@@ -220,7 +220,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-has_ai_test"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-has_ai_test"
 
 [[site]]
 id = "probe.ai_runtime.set_ai_active"
@@ -252,7 +252,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-set_ai_active"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-set_ai_active"
 
 [[site]]
 id = "probe.ai_runtime.take_sector_x"
@@ -283,7 +283,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-take_sector_x"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-take_sector_x"
 
 [[site]]
 id = "probe.ai_runtime.take_sector_z"
@@ -314,7 +314,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-take_sector_z"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-take_sector_z"
 
 [[site]]
 id = "probe.ai_runtime.pf_goto"
@@ -350,7 +350,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_goto"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_goto"
 
 [[site]]
 id = "probe.ai_runtime.pf_goto_result"
@@ -383,7 +383,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_goto_result"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_goto_result"
 
 [[site]]
 id = "probe.ai_runtime.pf_compute_false"
@@ -416,7 +416,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_compute_false"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_compute_false"
 
 [[site]]
 id = "probe.ai_runtime.pf_resolve_false"
@@ -449,7 +449,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_resolve_false"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_resolve_false"
 
 [[site]]
 id = "probe.ai_runtime.pf_start_not_in"
@@ -482,7 +482,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_start_not_in"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_start_not_in"
 
 [[site]]
 id = "probe.ai_runtime.pf_dest_not_in"
@@ -517,7 +517,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_dest_not_in"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_dest_not_in"
 
 [[site]]
 id = "probe.ai_runtime.pf_equal_a"
@@ -550,7 +550,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_equal_a"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_equal_a"
 
 [[site]]
 id = "probe.ai_runtime.pf_equal_b"
@@ -583,7 +583,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_equal_b"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_equal_b"
 
 [[site]]
 id = "probe.ai_runtime.pf_stage2"
@@ -616,7 +616,7 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 911dea4"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-ai_runtime-pf_stage2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-ai_runtime-pf_stage2"
 
 [[site]]
 id = "probe.diag.sphere_query"
@@ -656,7 +656,7 @@ issues = [
 ]
 added = "2026-11-27 70e84e2"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-sphere_query"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-diag-sphere_query"
 
 [[site]]
 id = "probe.diag.ref_read"
@@ -694,7 +694,7 @@ issues = [
 ]
 added = "2026-11-27 70e84e2"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-ref_read"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-diag-ref_read"
 
 [[site]]
 id = "probe.diag.asset_user"
@@ -733,7 +733,7 @@ issues = [
 ]
 added = "2026-11-27 70e84e2"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-asset_user"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-diag-asset_user"
 
 [[site]]
 id = "probe.diag.partition_load"
@@ -770,7 +770,7 @@ issues = [
 ]
 added = "2026-11-27 70e84e2"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-partition_load"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-diag-partition_load"
 
 [[site]]
 id = "probe.diag.kit_lookup"
@@ -806,7 +806,7 @@ issues = [
 ]
 added = "2026-11-27 70e84e2"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-kit_lookup"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-diag-kit_lookup"
 
 [[site]]
 id = "probe.diag.team_kit"
@@ -839,4 +839,4 @@ confidence = "medium"
 issues = []
 added = "2026-11-27 70e84e2"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/probes.md#probe-diag-team_kit"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/probes.md#probe-diag-team_kit"

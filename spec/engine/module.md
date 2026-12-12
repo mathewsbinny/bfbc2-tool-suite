@@ -325,7 +325,7 @@ maps the exe itself as `engine\frostbite.bin`) applies, and every OPFOR site it 
 private decompiled database DC0. The result is one table, [patch_sites/](patch_sites/): a TOML file per family, one
 `[[site]]` record per site. It is the single source of truth for where the host patches the engine: the host's
 constants are checked against it (MOD-SITE-4), and each record links its trail article in battlefield-opfor's
-knowledge base (`docs/engine/host-patching/`). Addresses and plain-language facts only, never decompiled code.
+developer reference (`docs/dev/reference/host-patches/`; a deleted page's trail reads `retired: <old trail>`). Addresses and plain facts only, never decompiled code.
 
 ### MOD-SITE-1: One record per patch site, with its bytes, function, owner, gate and verdict
 

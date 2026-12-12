@@ -37,7 +37,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-set_game_mod"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-set_game_mod"
 
 [[site]]
 id = "dll.gamemode.mod_switch_gate"
@@ -75,7 +75,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-mod_switch_gate"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-mod_switch_gate"
 
 [[site]]
 id = "dll.gamemode.nam_redeem_event"
@@ -113,7 +113,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_redeem_event"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_redeem_event"
 
 [[site]]
 id = "dll.gamemode.nam_label_pushes"
@@ -151,7 +151,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_label_pushes"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-nam_label_pushes"
 
 [[site]]
 id = "dll.gamemode.transport_select"
@@ -189,7 +189,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-transport_select"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-transport_select"
 
 [[site]]
 id = "dll.gamemode.menu_extern_getter"
@@ -227,7 +227,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_extern_getter"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_extern_getter"
 
 [[site]]
 id = "dll.gamemode.min_player_checks"
@@ -265,7 +265,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-min_player_checks"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-min_player_checks"
 
 [[site]]
 id = "dll.gamemode.parse_game_mod"
@@ -303,7 +303,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-parse_game_mod"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-parse_game_mod"
 
 [[site]]
 id = "dll.gamemode.menu_config_pick"
@@ -340,7 +340,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_config_pick"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-menu_config_pick"
 
 [[site]]
 id = "dll.gamemode.ui_flags"
@@ -378,7 +378,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-ui_flags"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-ui_flags"
 
 [[site]]
 id = "dll.gamemode.main_menu_dispatcher"
@@ -416,7 +416,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-main_menu_dispatcher"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-gamemode-main_menu_dispatcher"
 
 [[site]]
 id = "dll.iat_vfs.createfilea"
@@ -449,7 +449,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilea"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilea"
 
 [[site]]
 id = "dll.iat_vfs.createfilew"
@@ -482,7 +482,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilew"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-createfilew"
 
 [[site]]
 id = "dll.iat_vfs.getfileattributesa"
@@ -515,7 +515,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesa"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesa"
 
 [[site]]
 id = "dll.iat_vfs.getfileattributesw"
@@ -548,7 +548,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesw"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesw"
 
 [[site]]
 id = "dll.iat_vfs.getfileattributesexw"
@@ -581,7 +581,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesexw"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-iat_vfs-getfileattributesexw"
 
 [[site]]
 id = "dll.net_guard.connect"
@@ -614,7 +614,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-connect"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-connect"
 
 [[site]]
 id = "dll.net_guard.sendto"
@@ -647,7 +647,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-sendto"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-sendto"
 
 [[site]]
 id = "dll.net_guard.bind"
@@ -680,7 +680,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-bind"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-bind"
 
 [[site]]
 id = "dll.net_guard.gethostbyname"
@@ -713,7 +713,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-gethostbyname"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-gethostbyname"
 
 [[site]]
 id = "dll.net_guard.getaddrinfo"
@@ -746,7 +746,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-getaddrinfo"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-getaddrinfo"
 
 [[site]]
 id = "dll.net_guard.winhttpconnect"
@@ -779,7 +779,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpconnect"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpconnect"
 
 [[site]]
 id = "dll.net_guard.winhttpsendrequest"
@@ -812,7 +812,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpsendrequest"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-net_guard-winhttpsendrequest"
 
 [[site]]
 id = "dll.window_brand.createwindowexa"
@@ -845,7 +845,7 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexa"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexa"
 
 [[site]]
 id = "dll.window_brand.createwindowexw"
@@ -878,4 +878,4 @@ changed = [
   "2026-11-28 HK1a: retired with the crate (removed from the workspace and from engine_stage / setup-bfbc2 / setup-engine; Setup deletes a deployed engine\\dinput8.dll that is ours by SHA-256 or build identity; the host loads DINPUT8 from System32 only, pe_loader::loads_from_system32)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexw"
+trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-dll.md#dll-window_brand-createwindowexw"
