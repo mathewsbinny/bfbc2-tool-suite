@@ -77,11 +77,10 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 done = "2026-12-02"
 parent = "ais-rest2"
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-RT-6", "BOT-PER-4"]
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
-body = "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in bfo:docs/tasks/spec-task-notes.md."
+body = "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in task RE-01's body."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -95,11 +94,10 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 done = "2026-12-02"
 parent = "ais-rest2"
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["AIO-RDY-2", "BOT-RT-8"]
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
-body = "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in bfo:docs/tasks/spec-task-notes.md."
+body = "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in task RE-01's body."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -113,11 +111,10 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 done = "2026-12-02"
 parent = "ais-rest2"
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-CTL-8"]
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
-body = "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in bfo:docs/tasks/spec-task-notes.md."
+body = "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in task RE-01's body."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -131,11 +128,10 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 done = "2026-12-02"
 parent = "ais-rest2"
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["BOT-CTL-7"]
 score = { d = 4, t = 3, h = 6.4 }
 est_h = 0.6
-body = "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in bfo:docs/tasks/spec-task-notes.md; live playtest step 10 tracked under AIS-rest2 / INGAME."
+body = "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in task RE-01's body; live playtest step 10 tracked under AIS-rest2 / INGAME."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -149,11 +145,10 @@ tags = ["re", "bots"]
 raised = "2026-11-28"
 done = "2026-12-02"
 parent = "ais-rest2"
-kb = ["docs/tasks/spec-task-notes.md"]
 spec = ["PERS-AWD-4", "PERS-SCORE-1"]
 score = { d = 3, t = 3, h = 4.8 }
 est_h = 0.5
-body = "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in bfo:docs/tasks/spec-task-notes.md."
+body = "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in task RE-01's body."
 source = "KB2 (2026-11-28): moved from the spec chapter to bfo:docs/tasks/spec-task-notes.md (spec/engine/bot_ai.md, \"Reverse engineering still needed\")"
 
 [[task]]
@@ -4351,7 +4346,7 @@ raised = "2026-11-27"
 done = "2026-12-01"
 aliases = ["KB1-KB4"]
 score = { d = 2, t = 2, h = 1.5 }
-body = "Verified complete on disk: KB2 (bfo:docs/tasks/spec-task-notes.md), KB3 (bfo:docs/issues/README.md reconciled), and KB4 (9 cleaned public copies under bfo:docs/research/opfor/clean/)."
+body = "Verified complete on disk: KB2 (its notes since folded into tasks RE-01 and LIVE-02), KB3 (bfo:docs/issues/README.md reconciled), and KB4 (9 cleaned public copies under bfo:docs/research/opfor/clean/)."
 source = "TR0; KB TASKS ('KB1 and later'); session; bfo branch kb1b (48a4e8b), suite kb1s (36b869c6)"
 
 [[task]]

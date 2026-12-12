@@ -113,4 +113,4 @@ Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited
 
 - The squad manager's code beyond the spawn: squad size (`MaxPlayersPerSquad`'s reader), the a != b spawn form, the
   anti-spam timer's length, the player flag `[+0xBC8] & 4`.
-- Playtests (paused): four spawn cases for SQD-PLAY-2, `bfo:docs/tasks/spec-task-notes.md`.
+- Playtests (paused): four spawn cases for SQD-PLAY-2, task `LIVE-02`.

@@ -98,7 +98,7 @@ internals, every DBX class). The game tier gained `resources.py`'s and `census.p
 The lists of what was left after each gap pass (sections 2, 2c, 2b, 2a and 3 until round KB2: SPG, SPG2 and its
 rests, SPG3, SPG4 and the later research rounds, each kept as written) moved to battlefield-opfor's knowledge base in
 round KB2 (2026-11-28) as history: `bfo:docs/research/suite/spec-history.md`, part 2. Each chapter's own "Open
-questions" section is what is open now; the playtests and reverse engineering the chapters listed are `bfo:docs/tasks/spec-task-notes.md`, which
+questions" section is what is open now; the playtests and reverse engineering the chapters listed are tasks `RE-01` and `LIVE-02`, which
 round TK0 registers as tasks.
 
 ## 4. The verification census (round SPV1, 2026-11-22)

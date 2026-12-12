@@ -7,7 +7,7 @@ level requirements are [ai.md](ai.md) (AI-START-*, AI-KY-*, AI-NEED-*); the Kyna
 [kynapse_runtime.md](kynapse_runtime.md); the order entities of the level data are
 [../model/ai_orders.md](../model/ai_orders.md) (AIO-*); the in-process host is [network.md](network.md) (NET-SES-*).
 The section **Implementation interface** at the end lists what OPFOR's bot module must hook, call or replace, and
-**Reverse engineering still needed** a pointer to the open items in priority order (`bfo:docs/tasks/spec-task-notes.md`).
+**Reverse engineering still needed** a pointer to the open items in priority order (task `RE-01`).
 
 **Sources.** Round AIS (2026-11-22): static reading of `BFBC2Game.exe` (PC, build 795745, image base 0x400000, no
 RTTI) with the analysed Ghidra project of OPFOR's research (a scratch copy, read only); DICE's AI data through the
@@ -1119,12 +1119,12 @@ the shared AI partitions (a Package overlay of `AI/*`). The limits are BOT-CMB-4
 ## Reverse engineering still needed
 
 The list (nine items in priority order, what blocks OPFOR's bots first, each with how to settle it) and the
-play-test plan for its item 1 moved to battlefield-opfor's knowledge base in round KB2: `bfo:docs/tasks/spec-task-notes.md`, "Bot AI". "RE item
+play-test plan for its item 1 is in task `RE-01`. "RE item
 n" in this chapter means its items, numbered as there.
 
 ## Open questions
 
-The reverse-engineering list (`bfo:docs/tasks/spec-task-notes.md`, "Bot AI"); besides:
+The reverse-engineering list (task `RE-01`); besides:
 
 - Whether DICE's AI ever sends `EiaInteract` (action 10) and what for (M-COM arming is interact for humans); BOT-CTL-7
   found no site.

@@ -316,7 +316,7 @@
 "depends": [],
 "id": "ais-rest2",
 "lane": "later",
-"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (documented in bfo:docs/tasks/spec-task-notes.md). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "2026-12-02: DC0 static pass completed for RE4, RE5, RE7, RE8 and RE9 (the facts are at the end of this body). Since 2026-12-03 MP bots are Nemesis players, so the play-test of driving DICE's AI (steps 1-10: AI input slots, a held-EIA write, a seated driver, the fire behaviour's action object) is dropped; remaining: RE3 (the M-COM's armed and destroyed state) and the kill / score probe, which a Nemesis bot's objective and score handling need. RE6 dropped. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. Static facts from the DC0 pass (2026-12-02), formerly in bfo's spec-task-notes: RE4: the bot constructor 0xE6C0B0 allocates all 11 sub-objects up front (0xB0, 0x160, 0x80, 0x1C, 4, 0x1430, 0x38, 0x50, 0x48, 0x48, 0x58); Senses::isVisible 0xE82D70 reads the bot's soldier-interface handle at the bot's +0x8C and is called by BehaviourFire's score 0xECD970 and by 0xE50100. RE5: ServerOrderEntity::IssueOrder 0x5A5490 walks its listener list (0x013C0800 / 0x013C0820) and dispatches through 0x599A30 / 0x5A1D60 / 0x547BF0; the decision pass 0xE6D8B0 (DecisionPriorities) scores per-bot goals into a 192-entry stack buffer. RE7: 0x68E620 returns the soldier's 16-bit replicated aim-state word at +0x28D; 0x68E5E0 writes it and sets replication dirty bit 0x400; 0x6ABC30 (called by input slot 16 0x58E050 and by 0x58EF90) reads the aim target through 0x610A20 and writes pitch and yaw through 0x6A6460. RE8: BehaviourFire's slot 5 0xEC4FE0 checks the target and calls 0xE90F50; slot 13 0xECAA90 (stop) calls the action object's +0x30 and releases its +0x20. RE9: the kill scoring 0x86C070 (called by 0x86DC90) counts deaths, skips AI killers at 0x86C12D, records kills, Melee Kill, MarksmanHeadshot and teamkills, and awards through 0x86BE20 then 0x86A7E0; the stats finalize 0x84CB90 is driven by 0x687EC0 (save), 0x86FAD0 (round end), 0x84F2E0, 0x853AA0, 0x858560 and 0x858590. Still open statically: the bot's parts +0x80, +0x94 and +0xA0 - +0xB0 and the senses' target records (+0xB0 - +0x10B0, BOT-PER-4); who stores BehaviourFire's action object at +0x10.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -341,7 +341,7 @@
 "depends": [],
 "id": "ais-rest2-re1",
 "lane": "dropped",
-"note": "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 1: the play test (steps 1 - 7 of the plan) that proves BOT-CTL-2, BOT-CTL-3 and BOT-CTL-7 and decides between the two ways of BOT-CTL-4. Waits for in-game tests. Details: task RE-01.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -365,7 +365,7 @@
 "depends": [],
 "id": "ais-rest2-re2",
 "lane": "dropped",
-"note": "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 2: settled statically (captures BOT-GS-5; tickets and Rush lives BOT-GS-6 - 8); steps 8 and 9 of the play-test plan confirm it in game. Details: task RE-01.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -389,7 +389,7 @@
 "depends": [],
 "id": "ais-rest2-re3",
 "lane": "later",
-"note": "Bot RE item 3: the M-COM's arming interaction (BOT-GS-9), its armed state and timer, and the event graph from OnInteraction to onDestroyed; static first, step 9 of the play test as the check. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\". User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
+"note": "Bot RE item 3: the M-COM's arming interaction (BOT-GS-9), its armed state and timer, and the event graph from OnInteraction to onDestroyed; static first, step 9 of the play test as the check. Known: the Rush stage is the defenders' life counter +0x9C (BOT-GS-8); arming is a ServerInteractionEntity (BOT-GS-9) whose armed state and timer were not found, nor any reader of IsHumanAllowed. Next: the soldier's interaction component (ServerWorldInteractionComponent, 0x1421314) and the M-COM blueprint's event graph from OnInteraction to onDestroyed; in game, log the slots 33 and 34 of 0x68FA70's class while a human arms an M-COM. User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -414,7 +414,7 @@
 "depends": [],
 "id": "ais-rest2-re4",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): NoNavigation::spec_bot_constructor (0xE6C0B0) and Senses::isVisible (0xE82D70) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -438,7 +438,7 @@
 "depends": [],
 "id": "ais-rest2-re5",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): ServerOrderEntity::IssueOrder (0x5A5490) and spec_decision_pass (0xE6D8B0) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -462,7 +462,7 @@
 "depends": [],
 "id": "ais-rest2-re6",
 "lane": "dropped",
-"note": "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: bfo:docs/tasks/spec-task-notes.md, \"Bot AI\".",
+"note": "Bot RE item 6: a scan for writes of the proxy's +0x24 from DICE's AI code (BOT-CTL-8); static. Details: task RE-01.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -486,7 +486,7 @@
 "depends": [],
 "id": "ais-rest2-re7",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): soldier aim-state word (0x68E620/0x68E5E0 +0x28D + dirty bit 0x400) and spec_soldier_s_own_aim (0x6ABC30) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -510,7 +510,7 @@
 "depends": [],
 "id": "ais-rest2-re8",
 "lane": "done",
-"note": "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in bfo:docs/tasks/spec-task-notes.md; live playtest step 10 tracked under AIS-rest2 / INGAME.",
+"note": "Completed static RE (2026-12-02, DC0 static pass): BehaviourFire slots 5/13 (0xEC4FE0/0xECAA90) documented in task RE-01's body; live playtest step 10 tracked under AIS-rest2 / INGAME.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -534,7 +534,7 @@
 "depends": [],
 "id": "ais-rest2-re9",
 "lane": "done",
-"note": "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in bfo:docs/tasks/spec-task-notes.md.",
+"note": "Completed (2026-12-02, DC0 static pass): spec_kill_scoring (0x86C070) -> spec_score_award (0x86BE20) and stats finalize (0x84CB90) documented in task RE-01's body.",
 "onRoadmap": true,
 "repo": "suite",
 "score": {
@@ -7350,7 +7350,7 @@
 ],
 "id": "cw15",
 "lane": "later",
-"note": "Once causeway can replace them on every path, NavKit (bc2-navbuild's builder and the .hpd tools) and k-navbuild retire altogether, by the user's ruling of 2026-12-04 (it overrides the 2026-12-03 freeze for DICE's campaign and Onslaught AI): bfo's HPD and traversal-v3 loaders and the stock-MP Kynapse layers leave the bot path, Setup's .hpd steps go, and the tools are archived inside bfbc2-tool-suite (retired-tools policy: a RETIRED.md record), not deleted. The MP bot path can go once CW14 / CW13 pass; how DICE's own campaign and Onslaught AI (which read .hpd) are served without NavKit is still to be decided (a question to the user, TASKS-TIDY1).",
+"note": "Once causeway can replace them on every path, NavKit (bc2-navbuild's builder and the .hpd tools) and k-navbuild retire altogether, by the user's ruling of 2026-12-04 (it overrides the 2026-12-03 freeze for DICE's campaign and Onslaught AI): bfo's HPD and traversal-v3 loaders and the stock-MP Kynapse layers leave the bot path, Setup's .hpd steps go, and the tools are archived inside bfbc2-tool-suite (retired-tools policy: a docs/dev/reference/retired-tools.md record), not deleted. The MP bot path can go once CW14 / CW13 pass; how DICE's own campaign and Onslaught AI (which read .hpd) are served without NavKit is still to be decided (a question to the user, TASKS-TIDY1).",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -10696,7 +10696,7 @@
 "depends": [],
 "id": "ingame",
 "lane": "hold",
-"note": "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (spec-task-notes.md): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with RE-01's retarget; Nemesis bot live runs are CW13 / BF43-LIVE-02.",
+"note": "Paused 2026-11-20; approved verification runs only. Consolidated playtest backlog (listed at the end): terrain_edit section 5 (E5/E7/TG), E4 gameplay edits, SPG2-rest7 probes, stock-MP AI playtest & experiment 0 (campaign / Onslaught path only), era/N-era/gamemode/scripting/settings/squads/vegetation playtests (absorbs PT-ERAS, PT-ERAS-N, PT-GAMEMODES, PT-SCRIPTING, PT-SETTINGS, PT-SQUADS, PT-VEGETATION), and absent-level startup probe (absorbs REG-PROBE1). The bot AI playtest steps 1-10 (DICE's AI for MP bots) were dropped on 2026-12-03 with RE-01's retarget; Nemesis bot live runs are CW13 / BF43-LIVE-02. The playtests the spec chapters list: eras.md: ERA-NAT-3 (a BFBC2, a Vietnam and a Pacific level in one session, each loading in its own era), ERA-NAT-4 (switching to eras 2 and 3 offline with no session; era 1 with and without [patches] vietnam), ERA-NAT-5 (the gameModChange labels reach DICE's BFBC2143 and BFBC2Beach frames; no redeem pop-up outside era 1), ERA-SITE-2 (each era's menu music, HUD stings, tips and icons from its own table entry), ERA-SITE-3 (an era asset's stats page, unlock grid and weapon names; a miss falls back to BFBC2's), ERA-SITE-4 (the offline level list filtered by PACIFIC and BC1), ERA-UI-2 (the main menu after a level of each era), ERA-RISK-3 (whether the in-process server's level list drops an era's levels when +0xB8 is BC2). eras_n.md: ERA-N-2 (a page above 3 written to GameSettings.bin by 0x932CB0 and read back by the patched loader), ERA-N-11 (gotoAndStop with an unknown and with a numeric-looking label), ERA-N-12 (a fifth era's frames in each of the four movies; the load-time picks after a level), ERA-N-13 (the server's level list with an era tag in +0xB8). gamemodes.md: ERA-MOD-2 (after a Vietnam match the menu stays in Vietnam's era; a fresh start is BFBC2), ERA-OPF-2 (an era session hosting a level of another era), ERA-OPF-1 (a Pacific level's victory stings and vignettes), GMD-SW-2 (a new ModeID's team and squad behaviour on a Squad-style layer), GMD-CAT-1 (the menus' mode names for Air Superiority and Onslaught), GMD-NEW-2 (a mode reusing conquest as its ModeID). squads.md: SQD-PLAY-2 (spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row). scripting.md: a ChangeSetting playtest; what DICE's debug-menu entities do with IsMenuDevOptsEnabled forced. settings.md: a test start with copies of the files for SelectedRenderer_None and for a damaged GameSettings.bin. vegetation.md: the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight (a settings dump); whether engine settings can be set from the command line (SET-CLI-1, VEG-UG-8).",
 "onRoadmap": true,
 "repo": "bfo · suite",
 "score": {
@@ -10842,7 +10842,7 @@
 "depends": [],
 "id": "kb2-kb4",
 "lane": "done",
-"note": "Verified complete on disk: KB2 (bfo:docs/tasks/spec-task-notes.md), KB3 (bfo:docs/issues/README.md reconciled), and KB4 (9 cleaned public copies under bfo:docs/research/opfor/clean/).",
+"note": "Verified complete on disk: KB2 (its notes since folded into tasks RE-01 and LIVE-02), KB3 (bfo:docs/issues/README.md reconciled), and KB4 (9 cleaned public copies under bfo:docs/research/opfor/clean/).",
 "onRoadmap": true,
 "repo": "bfo · suite · xenolith",
 "score": {
@@ -16012,7 +16012,7 @@
 "depends": [],
 "id": "pt-eras",
 "lane": "dropped",
-"note": "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "eras.md's eight playtests: each era loading in its own era in one session, switching to eras 2 and 3 offline, the gameModChange labels, each era's table entries, the era asset's pages, the offline level list's filter, the main menu after each era, the in-process server's level list. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16035,7 +16035,7 @@
 "depends": [],
 "id": "pt-eras-n",
 "lane": "dropped",
-"note": "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "eras_n.md's four playtests: a page above 3 in GameSettings.bin, gotoAndStop with an unknown label, a fifth era's frames, the server's level list with an era tag. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16058,7 +16058,7 @@
 "depends": [],
 "id": "pt-gamemodes",
 "lane": "dropped",
-"note": "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "gamemodes.md's six playtests: the menu era after a Vietnam match, a level of another era in an era session, a Pacific level's stings, a new ModeID's squad behaviour, the mode names of Air Superiority and Onslaught, a mode reusing conquest. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16081,7 +16081,7 @@
 "depends": [],
 "id": "pt-scripting",
 "lane": "dropped",
-"note": "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "scripting.md: a playtest of ChangeSetting (a level with a game setting entity) and a test start with IsMenuDevOptsEnabled forced (what DICE's debug-menu entities do). On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16104,7 +16104,7 @@
 "depends": [],
 "id": "pt-settings",
 "lane": "dropped",
-"note": "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "settings.md: a test start with copies of the files: what the renderer does with SelectedRenderer_None, and what a damaged GameSettings.bin does. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16127,7 +16127,7 @@
 "depends": [],
 "id": "pt-squads",
 "lane": "dropped",
-"note": "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "squads.md: spawning on a mate prone on a ledge, in a full vehicle, outside the combat area, and twice in a row. On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
@@ -16150,7 +16150,7 @@
 "depends": [],
 "id": "pt-vegetation",
 "lane": "dropped",
-"note": "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: bfo:docs/tasks/spec-task-notes.md.",
+"note": "vegetation.md: a settings dump for the engine's default UndergrowthWindSpeed and UndergrowthMaxHeight, and a test start setting the engine settings from the command line (SET-CLI-1, VEG-UG-8). On hold with the in-game tests (paused 2026-11-20). Details: task LIVE-02.",
 "onRoadmap": true,
 "repo": "suite · bfo",
 "score": {
