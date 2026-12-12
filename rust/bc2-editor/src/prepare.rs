@@ -1,12 +1,12 @@
-//! Preparing a level from the editor (`EDITOR_ARCHITECTURE.md` 3.10, "Decisions on G1's first version"): a level
-//! NavKit has not prepared, or whose terrain unpack is missing or stale, is prepared when it is opened - open, then
-//! "Preparing `MP_001` (step 2 of 4)", then the map - without sending the user to another tool.
+//! Preparing a level from the editor (`docs/dev/explanation/editor-architecture.md` 3.10, "Decisions on G1's first
+//! version"): a level NavKit has not prepared, or whose terrain unpack is missing or stale, is prepared when it is
+//! opened - open, then "Preparing `MP_001` (step 2 of 4)", then the map - without sending the user to another tool.
 //!
 //! The work is the suite's own, run as a child process: `bfbc2.exe prepare_level` (round O4's Rust port, the
 //! suite's `bin\bfbc2.exe` - [`binary`]; the Python script it ported, `prepare_level.py`, was retired in round RT1):
-//! NavKit's prepare and the Map Inspector's terrain unpack. It reports steps and log lines on its output ([`parse`]); the
-//! editor shows them ([`Job::poll`]) and can cancel ([`Job::cancel`]). The child writes only where those steps write:
-//! Project OPFOR BFBC2's `work\levels\<level>` and `work\navkit`, never the game copy.
+//! NavKit's prepare and the Map Inspector's terrain unpack. It reports steps and log lines on its output ([`parse`]);
+//! the editor shows them ([`Job::poll`]) and can cancel ([`Job::cancel`]). The child writes only where those steps
+//! write: Project OPFOR BFBC2's `work\levels\<level>` and `work\navkit`, never the game copy.
 
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};

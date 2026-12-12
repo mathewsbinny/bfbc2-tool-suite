@@ -36,7 +36,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-persistence-unlocks_compute"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/persistence.md#pers-persistence-unlocks_compute"
 
 [[site]]
 id = "pers.persistence.apply_licenses"
@@ -77,7 +77,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-persistence-apply_licenses"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/persistence.md#pers-persistence-apply_licenses"
 
 [[site]]
 id = "pers.persistence.listener_commit_slot"
@@ -112,7 +112,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-persistence-listener_commit_slot"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/persistence.md#pers-persistence-listener_commit_slot"
 
 [[site]]
 id = "pers.profile.client_send_join"
@@ -149,7 +149,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-profile-client_send_join"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/persistence.md#pers-profile-client_send_join"
 
 [[site]]
 id = "pers.profile.identity_slot"
@@ -181,4 +181,4 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/persistence.md#pers-profile-identity_slot"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/persistence.md#pers-profile-identity_slot"

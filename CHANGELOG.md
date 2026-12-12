@@ -4,14 +4,14 @@ What changed for the suite's users, version by version. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): each version lists what was **Added**, **Changed**,
 **Fixed** and **Removed**, newest first.
 
-**Only what a user notices** (round TK0, 2026-11-28). The other records each have one home:
-- which rounds ran, when, and in which version: the task registry, `tasks/registry.toml`, and `ROADMAP.md`'s Done
+**Only what a user notices.** The other records each have one home:
+- which rounds ran, when, and in which version: the task registry, `tasks/registry/`, and `ROADMAP.md`'s Done
   list generated from it;
 - the measurements and proofs: `rust/BENCHMARKS.md`;
 - how the work was done: the commit messages.
 
 A round does not edit this file on its branch. Its entries are a fragment, `tasks/changes/<task id>.md`, and
-`bc2tools tasks merge <code>` adds them under **Unreleased** at the merge (`RELEASING.md`). The entries of
+`bc2tools tasks merge <code>` adds them under **Unreleased** at the merge (`CONTRIBUTING.md`). The entries of
 versions up to 0.37.0 were written before this rule, and are kept as they were.
 
 **Versions.** The suite uses [Semantic Versioning](https://semver.org/) and is before 1.0, so a version is
@@ -21,17 +21,14 @@ versions up to 0.37.0 were written before this rule, and are kept as they were.
   Before 1.0 a minor version may also change how a tool is called or what it writes; such changes are listed under
   **Changed** or **Removed**.
 - **PATCH** goes up for fixes only.
-- **A merge that removes something bumps MINOR at once** (round QW2, audit AU3 AR-9): a command line, a subcommand
-  or option, a Python function or module another project imports (Project OPFOR's), a Rust public API, or a file
-  format or folder a tool reads or writes. The merge's `bc2tools tasks merge` writes the new `VERSION` and
-  turns **Unreleased** into that version (`RELEASING.md`, "At the merge: the version is assigned"), so Project
-  OPFOR's version pin (`opforcore.paths.SUITE_REQUIRES`, at least one version and below the next minor) sees every
-  breaking change. A branch never numbers its own version.
+- **A merge that removes something bumps MINOR at once:** a command line, a subcommand or option, a Rust public API,
+  or a file format or folder a tool reads or writes. The merge's `bc2tools tasks merge` writes the new `VERSION` and
+  turns **Unreleased** into that version, so a consumer's version pin sees every breaking change. A branch never
+  numbers its own version.
 - 1.0 is the full suite release (the task `Release`, the last priority group in `ROADMAP.md`).
 
-The version lives in one place, the `VERSION` file at the repository's root. `bfbc2core.__version__`,
-`bfbc2.exe --version`, `bfbc2-editor --version`, the editor's Help window and the hub's title all read it. How to
-release a version: `RELEASING.md`.
+The version lives in one place, the `VERSION` file at the repository's root. `bfbc2.exe --version`,
+`bfbc2-editor --version` and the editor's Help window read it. How to release a version: `CONTRIBUTING.md`.
 
 Versions 0.1.0 to 0.8.0 were assigned afterwards (round P1, 2026-11-19), from the commit history and
 `rust/BENCHMARKS.md`; they were not tagged at the time. Each date is the day the last change of that version
@@ -39,9 +36,38 @@ landed on `main`.
 
 ## [Unreleased]
 
-Round NAV-BAKE: causeway bakes for the console eras' MP levels (task nav-console-01).
+## [0.42.0] - 2026-12-12
+
+### Added
+
+Round CI-MIT-XMA (the MIT-only check aimed at the decoder bfbc2.exe really links).
+
+- `rust/bc2-cli/tests/licence_mit_only.rs`: the same rule in `cargo test` (`cargo tree` with and without the `xma` feature).
+
+### Changed
+
+Round CONC-ALL: every causeway bake carries its concealment layer.
+
+- The scene's META `ground_cover` line is always written: `none: <why>; ...` when the scene has no ground cover, so
+  causeway's empty `CONC` says why; it also names where each input came from. `bc2tools causeway scene --json` gains
+  `ground_cover.none`.
+- `bc2tools causeway bake` fails when the written `.cwnav` is a stale bake (no `CONC`).
+- `bc2-causeway` pins causeway 261123d (`.cwnav` 1.6: `CONC` in every file; the planner's island crossings).
+
+Round DOCS-STD2 (the suite's docs under the documentation standard).
+
+- The README is a short landing page; the manual is now `docs/user/` (getting started, edit your first map, prepare levels, export a map, read the logs, the `bc2tools` commands, the map editor, settings and caches, exit codes, the data root) and `docs/dev/` (architecture, the data root, build and test, adding spec rules, tasks and CHANGELOG fragments). `RELEASING.md` is now `CONTRIBUTING.md`.
+- Decision records in `docs/decisions/` (0001-0008), the map editor's rulings among them.
+- Deleted `docs/archive/` and `docs/navkit/` (the Python-era audits, the NavKit quick start and the cross-domain routes study; git history keeps them).
+
+Round LGPL-NOTICES (the licence notices name the XMA2 decoder bfbc2.exe really links).
+
+- The README's "Licence", CONTRIBUTING.md ("Prebuilt binary") and the native release notes name the decoder's source as xenolith's `x360-xma` at tag `v0.3.1` (commit `21e6c93`), not `rust/bc2-xma`.
+- Each published `bfbc2.exe` comes with `LGPL-2.1.txt` and `THIRD-PARTY-NOTICES.txt`: the decoder's licence, its source URL, tag and commit (read from `rust/Cargo.lock`), the suite's commit and how to relink. A release without them is published again.
 
 ### Fixed
+
+Round NAV-BAKE: causeway bakes for the console eras' MP levels (task nav-console-01).
 
 - NavKit's prepare (`prepare_level`, `navkit prepare`) of a battlefield-opfor module level now unpacks the era's own
   common bundles (BF1943's `ww2_common` and `mp_common` overlay, BFBC1's `mp_common` overlay, Vietnam's
@@ -57,8 +83,6 @@ Round NAV-BAKE: causeway bakes for the console eras' MP levels (task nav-console
 
 Round CONC-ALL: every causeway bake carries its concealment layer.
 
-### Fixed
-
 - `bc2-causeway` ground cover on the Package levels (the `bc1_*`, `mp_sp_*` maps and the Package modes of the `mp_*`
   levels): their bundles are deltas over the registry's targets, so the visual terrain, the mask-tile atlas and the
   undergrowth meshes are now read through the level's terrain and level stacks (`bc2_scene::levelprep::Stack`), as
@@ -70,13 +94,15 @@ Round CONC-ALL: every causeway bake carries its concealment layer.
   the slope rule compiled into it gives the weight. Shaders whose layers all resolve keep the layer walk
   (`BC2_CAUSEWAY_UGMASK=all` runs every shader, to compare). `GC_Destr` / `Wake_Destr` are destruction layers.
 
-### Changed
+Round CI-MIT-XMA (the MIT-only check aimed at the decoder bfbc2.exe really links).
 
-- The scene's META `ground_cover` line is always written: `none: <why>; ...` when the scene has no ground cover, so
-  causeway's empty `CONC` says why; it also names where each input came from. `bc2tools causeway scene --json` gains
-  `ground_cover.none`.
-- `bc2tools causeway bake` fails when the written `.cwnav` is a stale bake (no `CONC`).
-- `bc2-causeway` pins causeway 261123d (`.cwnav` 1.6: `CONC` in every file; the planner's island crossings).
+- checks.yml's mit-only job looked for `bc2-xma`, which no crate has linked since TEST-PRUNE2 (bc2-convert's `xma` feature links xenolith's `x360-xma`). It now checks `x360-xma` by name and every linked crate's declared licence: the MIT-only bfbc2.exe links no GPL-family licence without a non-GPL alternative, and the default one links `x360-xma` (LGPL-2.1-or-later) and no other.
+
+### Removed
+
+Round LGPL-NOTICES (the licence notices name the XMA2 decoder bfbc2.exe really links).
+
+- `rust/bc2-xma`, the re-export shim of xenolith's `x360-xma` no crate used (XM-DEDUPE2); the LGPL's text is now `LICENSES/LGPL-2.1.txt`.
 
 ## [0.41.0] - 2026-12-11
 

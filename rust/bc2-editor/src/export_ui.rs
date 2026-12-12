@@ -1,8 +1,8 @@
-//! The Export window (`EDITOR_ARCHITECTURE.md` 3.12, "The editor"; round E3b): the project exported as a NEW
-//! multiplayer level, staged in OPFOR's `work\mapedit\<level>\stage` and checked offline (`bc2_levelwrite::export`).
-//! The window never writes the game copy itself: Install runs the map export's install (`bc2_install::mapedit`, round
-//! OR6: in process, what Project OPFOR's `mapedit_install.py` ran in Python), shown with the `bfbc2 install mapedit`
-//! command that does the same.
+//! The Export window (`docs/dev/explanation/editor-architecture.md` 3.12, "The editor"; round E3b): the project
+//! exported as a NEW multiplayer level, staged in OPFOR's `work\mapedit\<level>\stage` and checked offline
+//! (`bc2_levelwrite::export`). The window never writes the game copy itself: Install runs the map export's install
+//! (`bc2_install::mapedit`, round OR6: in process, what Project OPFOR's `mapedit_install.py` ran in Python), shown with
+//! the `bfbc2 install mapedit` command that does the same.
 //!
 //! The form:
 //! - **the name** (what the launcher, the server browser, the menus and the loading screen show), with a description

@@ -56,7 +56,7 @@ far form a billboard (`BillboardShader`, `BillboardResolutionX` / `Y`), with win
 conversion of 2026-11-08).
 
 [data: spec/probes/terrain.py, 2026-11-22: 92 TreeMeshSet resources, 737 TreeMeshEntityData; TreeMeshAsset's 50 fields as listed]
-[doc: docs/formats/console_convert.md:221-223]
+[doc: docs/dev/reference/formats/console-convert.md:229-231]
 
 ## 2. Undergrowth
 
@@ -328,9 +328,9 @@ Status note (2026-12-11, TEST-PRUNE2): lowered from implemented; the code it cit
 
 - Answered by round SPG2-rest6: the undergrowth shaders' sway (VEG-UG-10) and `UndergrowthMaxHeight` (VEG-UG-11).
   Still open: the Dx9 programs' sway was counted, not read (the Dx11 ones were); what the engine's default
-  `UndergrowthWindSpeed` and `UndergrowthMaxHeight` are (a settings dump in a playtest: `bfo:docs/tasks/spec-task-notes.md`).
+  `UndergrowthWindSpeed` and `UndergrowthMaxHeight` are (a settings dump in a playtest: task `LIVE-02`).
 - Whether the engine settings can be set from the command line (SET-CLI-1) and so raise the undergrowth's density
-  and reach for every level (VEG-UG-8): a test start (`bfo:docs/tasks/spec-task-notes.md`).
+  and reach for every level (VEG-UG-8): a test start (task `LIVE-02`).
 - How the undergrowth mask shader fills the mask the generator reads (VEG-UG-7: per layer weight, a noise, the mask
   tiles) and what the per-entry shader name changes.
 - The undergrowth cache: the generator (VEG-UG-7) runs per cell from the terrain's jobs; whether its output is kept in

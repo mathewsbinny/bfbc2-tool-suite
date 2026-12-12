@@ -39,7 +39,7 @@ overlaps = [
 code_literal = false
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-prompts-platform_push"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/input.md#in-prompts-platform_push"
 
 [[site]]
 id = "in.prompts.platform_push_runtime"
@@ -82,7 +82,7 @@ overlaps = [
 code_literal = false
 added = "2026-11-26 68d3323 (initial Rust workspace)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-prompts-platform_push_runtime"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/input.md#in-prompts-platform_push_runtime"
 
 [[site]]
 id = "in.padaimer.scan_heap"
@@ -118,7 +118,7 @@ issues = [
 ]
 added = "2026-11-27 911dea4 (port runtime features)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-padaimer-scan_heap"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/input.md#in-padaimer-scan_heap"
 
 [[site]]
 id = "in.controller.raw_input"
@@ -148,7 +148,7 @@ issues = [
 ]
 added = "2026-11-27 0838b42"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-controller-raw_input"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/input.md#in-controller-raw_input"
 
 [[site]]
 id = "in.imports.xinputgetstate"
@@ -179,4 +179,4 @@ issues = [
 ]
 added = "2026-11-27 0838b42"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/input.md#in-imports-xinputgetstate"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/input.md#in-imports-xinputgetstate"

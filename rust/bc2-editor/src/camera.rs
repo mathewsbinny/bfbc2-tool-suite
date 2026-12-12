@@ -51,7 +51,7 @@ pub struct Camera {
 }
 
 /// How a viewport projects: the 3D view in perspective, or a top, front or side view in orthographic projection
-/// (`EDITOR_ARCHITECTURE.md` 3.10, item 4: each viewport has its own camera).
+/// (`docs/dev/explanation/editor-architecture.md` 3.10, item 4: each viewport has its own camera).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, serde::Serialize, serde::Deserialize)]
 pub enum Projection {
     /// The 3D view: orbit, fly.

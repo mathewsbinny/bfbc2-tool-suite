@@ -1,8 +1,8 @@
-//! The 3D view's game-accurate mode (round R5, `EDITOR_ARCHITECTURE.md` 3.11) on MP_005: the level opened headless,
-//! the camera on the harbour's warehouses, the view switched to "Game-accurate" - the placed objects and the terrain
-//! patches drawn with DICE's own Direct3D 11 shaders off screen - and back. The frame is drawn, it is not one flat
-//! colour, the editor's view differs from it, and switching back shows the editor's view again. Per-frame costs are
-//! printed (`--nocapture`).
+//! The 3D view's game-accurate mode (round R5, `docs/dev/explanation/editor-architecture.md` 3.11) on MP_005: the level
+//! opened headless, the camera on the harbour's warehouses, the view switched to "Game-accurate" - the placed objects
+//! and the terrain patches drawn with DICE's own Direct3D 11 shaders off screen - and back. The frame is drawn, it is
+//! not one flat colour, the editor's view differs from it, and switching back shows the editor's view again. Per-frame
+//! costs are printed (`--nocapture`).
 //!
 //! Skipped (with a note) without the game copy, MP_005 prepared, a graphics adapter or Direct3D 11.
 //! `BC2_EDITOR_SHOTS=<folder>` saves the editor's and the game-accurate view in both themes.

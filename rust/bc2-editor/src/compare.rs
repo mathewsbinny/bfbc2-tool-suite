@@ -1,5 +1,5 @@
 //! What differs between two levels, for the Diff panel and the 3D view (round EX1: LevelDiff folded into the editor;
-//! `EDITOR_ARCHITECTURE.md` 9.5).
+//! `docs/dev/explanation/editor-architecture.md` 9.5).
 //!
 //! The comparison is LevelDiff's own ([`bc2_formats::dbxedit::leveldiff`], the code behind `bfbc2.exe leveldiff`):
 //! instances matched by GUID, each changed one with its fields (`path: old -> new`) and its reference lists as sets.

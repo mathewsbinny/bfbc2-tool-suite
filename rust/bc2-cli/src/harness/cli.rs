@@ -1,7 +1,7 @@
 //! `bfbc2 harness show|compare|list|import-log|ingame ...`: the map and bot test harness's command line
 //! (`harness.py`). `run` (round PX1: `hrun`) tests path data offline and hands the command line to the Python only
-//! where the Python would record an error; the harness never starts the game in any command. Its stdout is line-buffered
-//! (`sys.stdout.reconfigure(line_buffering=True)`): each line leaves as it is printed.
+//! where the Python would record an error; the harness never starts the game in any command. Its stdout is
+//! line-buffered (`sys.stdout.reconfigure(line_buffering=True)`): each line leaves as it is printed.
 
 #![allow(
     clippy::indexing_slicing,

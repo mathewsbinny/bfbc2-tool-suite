@@ -690,13 +690,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bc2-xma"
-version = "0.1.0"
-dependencies = [
- "x360-xma",
-]
-
-[[package]]
 name = "bit-set"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

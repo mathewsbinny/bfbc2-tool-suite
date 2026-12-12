@@ -27,7 +27,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-socket"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-socket"
 
 [[site]]
 id = "net.net_guard.bind"
@@ -57,7 +57,7 @@ issues = [
 ]
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-bind"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-bind"
 
 [[site]]
 id = "net.net_guard.connect"
@@ -85,7 +85,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-connect"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-connect"
 
 [[site]]
 id = "net.net_guard.wsaconnect"
@@ -113,7 +113,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-wsaconnect"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-wsaconnect"
 
 [[site]]
 id = "net.net_guard.listen"
@@ -141,7 +141,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-listen"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-listen"
 
 [[site]]
 id = "net.net_guard.accept"
@@ -169,7 +169,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-accept"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-accept"
 
 [[site]]
 id = "net.net_guard.send"
@@ -197,7 +197,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-send"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-send"
 
 [[site]]
 id = "net.net_guard.recv"
@@ -225,7 +225,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-recv"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-recv"
 
 [[site]]
 id = "net.net_guard.sendto"
@@ -253,7 +253,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-sendto"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-sendto"
 
 [[site]]
 id = "net.net_guard.wsasendto"
@@ -281,7 +281,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-wsasendto"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-wsasendto"
 
 [[site]]
 id = "net.net_guard.recvfrom"
@@ -309,7 +309,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-recvfrom"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-recvfrom"
 
 [[site]]
 id = "net.net_guard.closesocket"
@@ -337,7 +337,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-closesocket"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-closesocket"
 
 [[site]]
 id = "net.net_guard.gethostbyname"
@@ -365,7 +365,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-gethostbyname"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-gethostbyname"
 
 [[site]]
 id = "net.net_guard.gethostbyaddr"
@@ -393,7 +393,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-gethostbyaddr"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-gethostbyaddr"
 
 [[site]]
 id = "net.net_guard.getaddrinfo"
@@ -421,7 +421,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-getaddrinfo"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-getaddrinfo"
 
 [[site]]
 id = "net.net_guard.winhttpconnect"
@@ -449,7 +449,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-winhttpconnect"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-winhttpconnect"
 
 [[site]]
 id = "net.net_guard.winhttpsendrequest"
@@ -477,7 +477,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-winhttpsendrequest"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-winhttpsendrequest"
 
 [[site]]
 id = "net.net_guard.icmpsendecho2"
@@ -507,7 +507,7 @@ issues = [
 ]
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-icmpsendecho2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-icmpsendecho2"
 
 [[site]]
 id = "net.net_guard.netbios"
@@ -535,7 +535,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-netbios"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-netbios"
 
 [[site]]
 id = "net.net_guard.getprocaddress"
@@ -563,4 +563,4 @@ confidence = "high"
 issues = []
 added = "2026-11-27 5c978fd"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/network.md#net-net_guard-getprocaddress"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/network.md#net-net_guard-getprocaddress"

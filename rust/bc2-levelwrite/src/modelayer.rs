@@ -1,4 +1,4 @@
-//! A game mode's layer as project data (round E3d, `EDITOR_ARCHITECTURE.md` 3.12 "Round E3d").
+//! A game mode's layer as project data (round E3d, `docs/dev/explanation/editor-architecture.md` 3.12 "Round E3d").
 //!
 //! The project's target - its era (the content profile) and its multiplayer mode - is a setting of the project, an
 //! operation of its log ([`crate::Op::SetMode`]): choosing it brings a stock level's mode layer INTO the level as
@@ -584,7 +584,7 @@ pub struct RushStage {
 }
 
 /// The Rush stages in play order, each with the state while it is played, and whether the order was ambiguous
-/// (round VW2; L1's `simulate`, `bfo:docs/research/suite/L1_placement_report.md` 3.2). The play starts from every
+/// (round VW2; L1's `simulate`, `docs/dev/reference/dice-gameplay-placement/report.md` 3.2). The play starts from every
 /// instance's `Enabled`; a stage is played while all of its counters (`MultipleTriggerEntityData`) are enabled;
 /// its M-COMs' `onDestroyed` events are followed through the event glue, applying `Enable` / `Disable` (and the
 /// target's `OnEnabled` / `OnDisabled`), never through another stage's counters. Trigger counts are not modelled

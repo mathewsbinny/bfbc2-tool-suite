@@ -149,7 +149,7 @@ Status note (2026-12-03, SPEC-CITES1): lowered from verified; the proof it cited
 
 Status: **inferred** · Variants: PC, Xbox 360, BF1943
 
-Sound assets (`Wave`) use EA's audio codec stack: EA-XMA (Xbox 360 hardware XMA2, decoded in `bc2-xma`;
+Sound assets (`Wave`) use EA's audio codec stack: EA-XMA (Xbox 360 hardware XMA2, decoded in xenolith's `x360-xma`;
 XMA-DEC-1) and EA-XAS (PC ADPCM, 128 samples/channel per 76-byte frame; XAS-FRM-1), packaged in `SNR`/`SNS` v0
 streams (BFBC1/BF1943) or `SPS` v1 streams (BFBC2), driven by DICE's sound graph (`engine/sound_graph.md`,
 `engine/audio.md`).

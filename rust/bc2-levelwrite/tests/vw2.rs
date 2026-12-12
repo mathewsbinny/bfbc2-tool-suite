@@ -1,4 +1,4 @@
-//! Round VW2's proofs on real data (`EDITOR_ARCHITECTURE.md` 3.12, "Round VW2"): the mode view layer's Rush stages
+//! Round VW2's proofs on real data (`editor-architecture.md` 3.12, "Round VW2"): the mode view layer's Rush stages
 //! as they are played, against L1's own simulation (`bfbc2-map-editor/placement/scripts/l1_measure.py` `simulate`,
 //! run on the same game copy: each stage's M-COMs and the bases and combat areas enabled while it is played); the
 //! weather states of a level and the export's weather choice. Reads bfo's game copy (`BFO_ROOT`, or found above the

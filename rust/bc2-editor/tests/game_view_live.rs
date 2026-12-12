@@ -1,4 +1,4 @@
-//! The game-accurate view made interactive (round R5c, `EDITOR_ARCHITECTURE.md` 3.11 phase 3) on MP_005, headless:
+//! The game-accurate view made interactive (round R5c, `editor-architecture.md` 3.11 phase 3) on MP_005, headless:
 //!
 //! - the frame reaches egui through the shared texture, and the window's picture is the same as with the copy
 //!   fallback (read back and uploaded), pixel for pixel;

@@ -1,4 +1,4 @@
-//! Export: a map project built into a NEW multiplayer level, staged (`EDITOR_ARCHITECTURE.md` 3.12, round E3).
+//! Export: a map project built into a NEW multiplayer level, staged (`editor-architecture.md` 3.12, round E3).
 //!
 //! [`build`] reads the game copy (never writes it): the base level's partition with the project's operations
 //! ([`crate::apply`]), made a multiplayer level ([`crate::mpconvert`]), renamed, its moved objects given new cull
@@ -445,9 +445,9 @@ pub fn parse_mft(text: &str) -> Vec<(String, Vec<String>)> {
     }
     out
 }
-/// Reads entries (by their [`Found`]) grouped by bundle, through the bundle cache (round E3d: the closure reads the same
-/// large bundles round after round; the disk cache keeps their payloads decompressed once).
-/// Reads entries (by their [`Found`]) grouped by bundle, uncached (an export reads each bundle once).
+/// Reads entries (by their [`Found`]) grouped by bundle, through the bundle cache (round E3d: the closure reads the
+/// same large bundles round after round; the disk cache keeps their payloads decompressed once). Reads entries (by
+/// their [`Found`]) grouped by bundle, uncached (an export reads each bundle once).
 ///
 /// # Errors
 /// A bundle that does not read.
@@ -2703,10 +2703,10 @@ struct Closure {
 ///
 /// Every partition it walks is parsed once, and what the shader reach takes of it kept in `memo` (round PR1b-1c,
 /// ALG-5): the reach after it then reads and parses only the partitions the closure does not walk (the shared
-/// bundles'), so the level's partitions are walked once for both. A partition that only the base's own partitions name and that the base's own
-/// bundles (`base_loaded`: what the stock base level loads) lack too is DICE's dangling reference: the stock level
-/// loads with it, so it is listed with the others in no bundle, never copied from an unrelated level. A copy's own
-/// references are looked for first in the bundle it came from.
+/// bundles'), so the level's partitions are walked once for both. A partition that only the base's own partitions name
+/// and that the base's own bundles (`base_loaded`: what the stock base level loads) lack too is DICE's dangling
+/// reference: the stock level loads with it, so it is listed with the others in no bundle, never copied from an
+/// unrelated level. A copy's own references are looked for first in the bundle it came from.
 ///
 /// # Errors
 /// A bundle does not read.
@@ -5396,8 +5396,8 @@ pub fn patch_overlay(
 }
 
 /// [`patch_overlay`] with texts per language (round EX1): `by_language`'s texts replace `add`'s of the same key in
-/// their language. Each text is stored in its language's encoding (its histogram's codes: [`bc2_formats::loc::encode`]),
-/// so a name may hold the letters that language's texts have.
+/// their language. Each text is stored in its language's encoding (its histogram's codes:
+/// [`bc2_formats::loc::encode`]), so a name may hold the letters that language's texts have.
 ///
 /// # Errors
 /// As [`patch_overlay`], or a text a language cannot store.

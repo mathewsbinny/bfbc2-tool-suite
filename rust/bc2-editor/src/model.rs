@@ -4,8 +4,8 @@
 //! The outliner lists every entity of the scene, as the Map Inspector does: the level partition's instances, then
 //! the static groups' members. Each entity sits in a group by its category (`bc2_scene::scene::category_of`, refined
 //! by the blueprint for placed objects) and each group in a kind (gameplay, vehicles, AI, areas, objects, other:
-//! `EDITOR_ARCHITECTURE.md` 3.9). [`inspector_layer`] is the Map Inspector's layer of an entity (`layer_name`), kept
-//! so the lists can be compared with the inspector's (`tests/inspector_parity.rs`).
+//! `docs/dev/explanation/editor-architecture.md` 3.9). [`inspector_layer`] is the Map Inspector's layer of an entity
+//! (`layer_name`), kept so the lists can be compared with the inspector's (`tests/inspector_parity.rs`).
 
 use bc2_scene::scene::{Entity, Scene};
 

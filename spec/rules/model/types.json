@@ -97,7 +97,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:134"
+     "ref": "docs/dev/reference/formats/dbx.md:142"
     }
    ],
    "file": "spec/model/types.md",
@@ -249,7 +249,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:134"
+     "ref": "docs/dev/reference/formats/dbx.md:142"
     }
    ],
    "file": "spec/model/types.md",
@@ -341,7 +341,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:126-137"
+     "ref": "docs/dev/reference/formats/dbx.md:134-145"
     }
    ],
    "file": "spec/model/types.md",

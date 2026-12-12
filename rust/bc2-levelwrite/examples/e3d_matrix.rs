@@ -1,8 +1,8 @@
-//! Round E3d's offline proof (`EDITOR_ARCHITECTURE.md` 3.12, "Round E3d"): any base, any era, any mode. Each case
-//! makes a project the way the editor does - a new project on a stock level, its target (era and mode) chosen as
-//! the first operation of the log, which brings the donor's mode layer in and takes the base's out - then a small
-//! scripted edit, exports it into `<stages>\<level>\stage` and runs `mapexport check` on it. Nothing in the game copy
-//! is written.
+//! Round E3d's offline proof (`docs/dev/explanation/editor-architecture.md` 3.12, "Round E3d"): any base, any era, any
+//! mode. Each case makes a project the way the editor does - a new project on a stock level, its target (era and mode)
+//! chosen as the first operation of the log, which brings the donor's mode layer in and takes the base's out - then a
+//! small scripted edit, exports it into `<stages>\<level>\stage` and runs `mapexport check` on it. Nothing in the game
+//! copy is written.
 //!
 //! `cargo run -p bc2-levelwrite --example e3d_matrix -- <game folder> <projects folder> <stages folder> [case ...]`
 //!

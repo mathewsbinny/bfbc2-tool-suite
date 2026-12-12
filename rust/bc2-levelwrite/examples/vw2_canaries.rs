@@ -1,12 +1,12 @@
-//! Round VW2's export canaries (`EDITOR_ARCHITECTURE.md` 3.12, "Round VW2"): a project per case made as the editor
-//! makes one - its target (era and mode) the first operation, its weather (`Op::SetWeather`) the second - built
-//! into `<stages>\<level>\stage` and checked with `mapexport check`. Each case is also built WITHOUT its weather
-//! operation (the baseline), and the two stages are compared: every entry of the baseline's bundles is in the
+//! Round VW2's export canaries (`docs/dev/explanation/editor-architecture.md` 3.12, "Round VW2"): a project per case
+//! made as the editor makes one - its target (era and mode) the first operation, its weather (`Op::SetWeather`) the
+//! second - built into `<stages>\<level>\stage` and checked with `mapexport check`. Each case is also built WITHOUT its
+//! weather operation (the baseline), and the two stages are compared: every entry of the baseline's bundles is in the
 //! weather stage byte for byte, the level partition differs only in the fields the weather sets (the spawn switch's
-//! `State`, the weather entity's references or its placement's `ReferencedObject`), and every other entry is one of
-//! the weather's new partitions under `weather/<level>/`, each of which is its source partition with only the
-//! intended changes (guids, names, `ActiveState`, the appended state, the night's two values). Nothing in the game
-//! copy is written.
+//! `State`, the weather entity's references or its placement's `ReferencedObject`), and every other entry is one of the
+//! weather's new partitions under `weather/<level>/`, each of which is its source partition with only the intended
+//! changes (guids, names, `ActiveState`, the appended state, the night's two values). Nothing in the game copy is
+//! written.
 //!
 //! `cargo run --release -p bc2-levelwrite --example vw2_canaries -- <game> <projects> <stages> [case ...]`
 #![allow(

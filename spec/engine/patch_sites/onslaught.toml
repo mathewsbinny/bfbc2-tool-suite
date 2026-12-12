@@ -37,7 +37,7 @@ changed = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/onslaught.md#ons-server_browser-row_mode_text"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/onslaught.md#ons-server_browser-row_mode_text"
 
 [[site]]
 id = "ons.server_browser.engine_calls"
@@ -73,7 +73,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/onslaught.md#ons-server_browser-engine_calls"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/onslaught.md#ons-server_browser-engine_calls"
 
 [[site]]
 id = "ons.onslaught_hud.mode_owner"
@@ -109,4 +109,4 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/onslaught.md#ons-onslaught_hud-mode_owner"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/onslaught.md#ons-onslaught_hud-mode_owner"

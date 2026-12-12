@@ -38,7 +38,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-mod_switch_gate"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-mod_switch_gate"
 
 [[site]]
 id = "era.hooks.nam_redeem_event"
@@ -77,7 +77,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-nam_redeem_event"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-nam_redeem_event"
 
 [[site]]
 id = "era.hooks.nam_label_pushes"
@@ -116,7 +116,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-nam_label_pushes"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-nam_label_pushes"
 
 [[site]]
 id = "era.hooks.set_game_mod"
@@ -161,7 +161,7 @@ changed = [
   "2026-11-28 HK1a: the naked entry set_game_mod_entry passes the caller's return address; only the menu's changeGameMod (return 0x77D87F, OPFOR's kMenuSetterReturn) is read as a menu code; a replay (presence re-apply 0x94EB3F, UI message 0x964E4A) carries the engine mod, which keeps an era that rides it and otherwise moves the era to base 0 / 1 (hooks::setter_request); the log line names menu / replay and the caller",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-set_game_mod"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-set_game_mod"
 
 [[site]]
 id = "era.hooks.menu_extern_getter"
@@ -201,7 +201,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-menu_extern_getter"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-menu_extern_getter"
 
 [[site]]
 id = "era.hooks.parse_game_mod"
@@ -246,7 +246,7 @@ changed = [
   "2026-11-28 HK1a: parses the level's own MatchmakingModID (the eastl::string read under levelfix::seh): BC2 0, VIETNAM 1, PACIFIC (BF1943) and BC1 / BFBC1 (BFBC1) on their base (1 today), anything else 0 (ModeId::from_level_tag, hooks::level_era); measured exception: the console eras' converted level-00 descriptions carry the donor's BC2 (15 BFBC1, 4 BF1943), so in a BF1943 / BFBC1 session a BC2 or unknown tag is read as the session's era until the conversions write BC1 / PACIFIC; the mode-1 name buffers are refilled for the level's era only when it changes; one log line per change",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-parse_game_mod"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-parse_game_mod"
 
 [[site]]
 id = "era.hooks.menu_config_pick"
@@ -283,7 +283,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-hooks-menu_config_pick"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-hooks-menu_config_pick"
 
 [[site]]
 id = "era.intro_watchdog.intro_list"
@@ -315,7 +315,7 @@ issues = [
 ]
 added = "2026-11-27 2c46139"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-intro_watchdog-intro_list"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-intro_watchdog-intro_list"
 
 [[site]]
 id = "era.era_ui.ingame_fscommand_dispatcher"
@@ -355,7 +355,7 @@ issues = [
 ]
 added = "2026-11-27 0838b42"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-era_ui-ingame_fscommand_dispatcher"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-era_ui-ingame_fscommand_dispatcher"
 
 [[site]]
 id = "era.era_names.hud_push"
@@ -390,7 +390,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 c85202f (CA0 leftovers)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-era_names-hud_push"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-era_names-hud_push"
 
 [[site]]
 id = "era.era_names.icons_load"
@@ -425,7 +425,7 @@ issues = [
 ]
 added = "2026-11-27 c85202f"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-era_names-icons_load"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-era_names-icons_load"
 
 [[site]]
 id = "era.pacific.tips_sites"
@@ -462,7 +462,7 @@ issues = [
 code_literal = false
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-tips_sites"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-pacific-tips_sites"
 
 [[site]]
 id = "era.pacific.map_overlay_start"
@@ -497,7 +497,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-map_overlay_start"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-pacific-map_overlay_start"
 
 [[site]]
 id = "era.pacific.map_image_start"
@@ -533,7 +533,7 @@ issues = [
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-map_image_start"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-pacific-map_image_start"
 
 [[site]]
 id = "era.pacific.play_ui_sound"
@@ -570,7 +570,7 @@ confidence = "high"
 issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-play_ui_sound"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-pacific-play_ui_sound"
 
 [[site]]
 id = "era.pacific.hud_rank_slot"
@@ -602,4 +602,4 @@ confidence = "high"
 issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/era-menus.md#era-pacific-hud_rank_slot"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-pacific-hud_rank_slot"

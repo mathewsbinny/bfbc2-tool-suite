@@ -1,5 +1,5 @@
-//! Which faction each team is, as the level's own data says (`EDITOR_ARCHITECTURE.md` 3.10, "Decisions on G1's first
-//! version": team labels name the side's faction per level and content profile, not T1 / T2).
+//! Which faction each team is, as the level's own data says (`docs/dev/explanation/editor-architecture.md` 3.10,
+//! "Decisions on G1's first version": team labels name the side's faction per level and content profile, not T1 / T2).
 //!
 //! The source is the level partition's `LevelData.LevelDescription`: `FactionTeam1`, `FactionTeam2` (the game's
 //! `Faction` enum: `FactionUS`, `FactionRUS`, `FactionNeutral`) and `AttackerTeam` - the fields the stock-MP AI tool

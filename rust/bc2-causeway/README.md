@@ -1,3 +1,11 @@
+---
+title: bc2-causeway
+type: readme
+audience: developer
+status: current
+owner: nav
+last-reviewed: 2026-12-12
+---
 # bc2-causeway
 
 The Battlefield: Bad Company 2 level adapter for causeway (round CW4; causeway's `docs/02-integration.md` 2.5 and

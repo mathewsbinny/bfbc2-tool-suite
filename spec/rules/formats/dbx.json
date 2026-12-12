@@ -570,7 +570,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:126-137"
+     "ref": "docs/dev/reference/formats/dbx.md:134-145"
     }
    ],
    "file": "spec/formats/dbx.md",
@@ -642,7 +642,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:73-84"
+     "ref": "docs/dev/reference/formats/dbx.md:81-92"
     }
    ],
    "file": "spec/formats/dbx.md",
@@ -682,7 +682,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:124-159"
+     "ref": "docs/dev/reference/formats/dbx.md:132-167"
     }
    ],
    "file": "spec/formats/dbx.md",
@@ -702,7 +702,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/dbx.md:157"
+     "ref": "docs/dev/reference/formats/dbx.md:165"
     }
    ],
    "file": "spec/formats/dbx.md",

@@ -29,7 +29,7 @@ issues = [
 ]
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-shgetspecialfolderpatha"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-shgetspecialfolderpatha"
 
 [[site]]
 id = "ud.userdata.shgetfolderpathw"
@@ -57,7 +57,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-shgetfolderpathw"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-shgetfolderpathw"
 
 [[site]]
 id = "ud.userdata.regopenkeyexa"
@@ -85,7 +85,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-regopenkeyexa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-regopenkeyexa"
 
 [[site]]
 id = "ud.userdata.regcreatekeyexa"
@@ -113,7 +113,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-regcreatekeyexa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-regcreatekeyexa"
 
 [[site]]
 id = "ud.userdata.createmutexa"
@@ -141,7 +141,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-createmutexa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-createmutexa"
 
 [[site]]
 id = "ud.userdata.createeventa"
@@ -169,7 +169,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-createeventa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-createeventa"
 
 [[site]]
 id = "ud.userdata.createsemaphorea"
@@ -197,7 +197,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-createsemaphorea"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-createsemaphorea"
 
 [[site]]
 id = "ud.userdata.opensemaphorea"
@@ -225,7 +225,7 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-opensemaphorea"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-opensemaphorea"
 
 [[site]]
 id = "ud.userdata.findwindowa"
@@ -253,4 +253,4 @@ confidence = "high"
 issues = []
 added = "2026-11-27 7de94c9"
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/userdata.md#ud-userdata-findwindowa"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/userdata.md#ud-userdata-findwindowa"

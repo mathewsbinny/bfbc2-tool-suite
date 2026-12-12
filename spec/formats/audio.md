@@ -198,7 +198,7 @@ Each XMA stream's packets are decoded as `ffmpeg -cpuflags 0 -f wav` decodes the
 samples: the WAV demuxer's packets (2,048-byte XMA packets grouped by the PCM packet-size rule), the XMA wrapper
 (the first 64 samples dropped, the last frame's trims at the end), WMA Pro frames of 512 samples (FFmpeg's
 `wmaprodec.c`, decode flags 0x10d6), its C inverse MDCT, and libswresample's float-to-16-bit rounding. The suite's
-decoder (`rust/bc2-xma`, round PR1b-1c) is that code ported and gives its samples to the bit. FFmpeg's default run
+decoder (round PR1b-1c; xenolith's `x360-xma` since XM4) is that code ported and gives its samples to the bit. FFmpeg's default run
 replaces the C transforms with SIMD ones chosen by the CPU, which add in another order: its samples differ from the
 C path's in the last bit, by PC, so the C path is the reference. The game itself decodes in the Xbox 360's XMA
 hardware, which no tool reproduces; a difference of one in the last bit is far below EA-XAS's own error (XAS-ENC-1)

@@ -29,7 +29,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:77-81"
+     "ref": "docs/dev/reference/formats/console-convert.md:85-89"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -141,7 +141,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:93-100"
+     "ref": "docs/dev/reference/formats/console-convert.md:101-108"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -162,7 +162,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:147-149"
+     "ref": "docs/dev/reference/formats/console-convert.md:155-157"
     },
     {
      "kind": "test",
@@ -195,7 +195,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:83-91"
+     "ref": "docs/dev/reference/formats/console-convert.md:91-99"
     },
     {
      "kind": "test",
@@ -232,7 +232,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:104-105"
+     "ref": "docs/dev/reference/formats/console-convert.md:112-113"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -303,7 +303,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:79-81"
+     "ref": "docs/dev/reference/formats/console-convert.md:87-89"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -332,7 +332,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:105-106"
+     "ref": "docs/dev/reference/formats/console-convert.md:113-114"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -353,7 +353,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:107-115"
+     "ref": "docs/dev/reference/formats/console-convert.md:115-123"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -403,7 +403,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:110-114"
+     "ref": "docs/dev/reference/formats/console-convert.md:118-122"
     }
    ],
    "file": "spec/formats/texture.md",
@@ -478,7 +478,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/formats/console_convert.md:120-133"
+     "ref": "docs/dev/reference/formats/console-convert.md:128-141"
     }
    ],
    "file": "spec/formats/texture.md",

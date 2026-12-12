@@ -43,7 +43,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-part_setup"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-part_setup"
 
 [[site]]
 id = "lf.havok.havok.smg_mesh_guard"
@@ -84,7 +84,7 @@ changed = [
   "2026-11-28 HK1b: a null element skips its set-up call 0x5D2070 and goes on with the next (0x8F936C) instead of passing eax = 0 into it",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_mesh_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_mesh_guard"
 
 [[site]]
 id = "lf.havok.havok.smg_bbox_guard"
@@ -121,7 +121,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_bbox_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_bbox_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_set_part_guard"
@@ -161,7 +161,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_set_part_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_set_part_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_create_guard"
@@ -200,7 +200,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_create_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_create_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_userdata_guard"
@@ -240,7 +240,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_userdata_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_userdata_guard"
 
 [[site]]
 id = "lf.havok.havok.smg_client_guard"
@@ -280,7 +280,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_client_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_client_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_query_guard"
@@ -317,7 +317,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_query_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_query_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_get_xform"
@@ -358,7 +358,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_get_xform"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_get_xform"
 
 [[site]]
 id = "lf.havok.havok.smg_bbox2_guard"
@@ -395,7 +395,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_bbox2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_bbox2_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_part_bounds"
@@ -435,7 +435,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_part_bounds"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_part_bounds"
 
 [[site]]
 id = "lf.havok.havok.smg_render_member_guard"
@@ -475,7 +475,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_render_member_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_render_member_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_ent_init_guard"
@@ -513,7 +513,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_ent_init_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_ent_init_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_ent_init2_guard"
@@ -550,7 +550,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_ent_init2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_ent_init2_guard"
 
 [[site]]
 id = "lf.havok.havok.smg_occluder_guard"
@@ -587,7 +587,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_occluder_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_occluder_guard"
 
 [[site]]
 id = "lf.havok.havok.smg_render_member2_guard"
@@ -624,7 +624,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-smg_render_member2_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-smg_render_member2_guard"
 
 [[site]]
 id = "lf.havok.havok.destr_mesh_guard1"
@@ -664,7 +664,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_mesh_guard1"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_mesh_guard1"
 
 [[site]]
 id = "lf.havok.havok.destr_mesh_guard2"
@@ -701,7 +701,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_mesh_guard2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_mesh_guard2"
 
 [[site]]
 id = "lf.havok.havok.destr_radius_guard1"
@@ -739,7 +739,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard1"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_radius_guard1"
 
 [[site]]
 id = "lf.havok.havok.destr_radius_guard2"
@@ -777,7 +777,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_radius_guard2"
 
 [[site]]
 id = "lf.havok.havok.destr_radius_guard3"
@@ -817,7 +817,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard3"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_radius_guard3"
 
 [[site]]
 id = "lf.havok.havok.destr_bbox_guard1"
@@ -857,7 +857,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_bbox_guard1"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_bbox_guard1"
 
 [[site]]
 id = "lf.havok.havok.destr_bbox_guard2"
@@ -897,7 +897,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_bbox_guard2"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_bbox_guard2"
 
 [[site]]
 id = "lf.havok.havok.phys_get_vel_guard"
@@ -936,7 +936,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_get_vel_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_get_vel_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_slot_null_guard"
@@ -978,7 +978,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_slot_null_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_slot_null_guard"
 
 [[site]]
 id = "lf.havok.havok.ent_bbox_merge_guard"
@@ -1015,7 +1015,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-ent_bbox_merge_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-ent_bbox_merge_guard"
 
 [[site]]
 id = "lf.havok.havok.client_impulse_guard"
@@ -1054,7 +1054,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-client_impulse_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-client_impulse_guard"
 
 [[site]]
 id = "lf.havok.havok.destr_radius_guard4"
@@ -1093,7 +1093,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-destr_radius_guard4"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-destr_radius_guard4"
 
 [[site]]
 id = "lf.havok.havok.phys_slot_esi_guard"
@@ -1132,7 +1132,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_slot_esi_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_slot_esi_guard"
 
 [[site]]
 id = "lf.havok.havok.client_phys_cb_guard"
@@ -1172,7 +1172,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-client_phys_cb_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-client_phys_cb_guard"
 
 [[site]]
 id = "lf.havok.havok.phys_body_a0_guard"
@@ -1211,7 +1211,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-phys_body_a0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-phys_body_a0_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_f8c_guard"
@@ -1251,7 +1251,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_f8c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_f8c_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_add_guard"
@@ -1289,7 +1289,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_add_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_add_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_9c_guard"
@@ -1327,7 +1327,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_9c_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_80_guard"
@@ -1365,7 +1365,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_80_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_80_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_4c_guard"
@@ -1403,7 +1403,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_4c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_4c_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_10_guard"
@@ -1443,7 +1443,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_10_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_10_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_9c_b_guard"
@@ -1482,7 +1482,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_9c_b_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_44_guard"
@@ -1520,7 +1520,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_44_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_c290_guard"
@@ -1558,7 +1558,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c290_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_c290_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_f80_guard"
@@ -1596,7 +1596,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_f80_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_f80_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_c250_guard"
@@ -1634,7 +1634,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c250_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_c250_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_9c_c_guard"
@@ -1674,7 +1674,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_9c_c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_9c_c_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_44_b_guard"
@@ -1712,7 +1712,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_b_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_44_b_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_cb24_guard"
@@ -1750,7 +1750,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_cb24_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_cb24_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_a0_guard"
@@ -1788,7 +1788,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_a0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_a0_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_44_c_guard"
@@ -1828,7 +1828,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_44_c_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_44_c_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_bd80_guard"
@@ -1869,7 +1869,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_bd80_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_bd80_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_bd0a_guard"
@@ -1911,7 +1911,7 @@ changed = [
   "2026-11-28 HK1b: the pointer test is levelfix::ptr's large-address-aware rule (PTR_MIN 0x10000 .. PTR_END 0xFFFE0000): the old 0x7FFF0000 cap and the 0x400000 / 0x01000000 / 0x02000000 floors are gone, and no range below 0x60000000 is trusted without the readable check (opfor_is_bad_* or, where the guard had none, opfor_ptr_bad_slot)",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_bd0a_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_bd0a_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_190_guard"
@@ -1951,7 +1951,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_190_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_190_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_phys_c970_guard"
@@ -1988,7 +1988,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_phys_c970_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_phys_c970_guard"
 
 [[site]]
 id = "lf.havok.havok.sp_cb22b0_guard"
@@ -2028,7 +2028,7 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-sp_cb22b0_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-sp_cb22b0_guard"
 
 [[site]]
 id = "lf.havok.havok.ent_bbox_mesh_guard"
@@ -2065,4 +2065,4 @@ changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
 ]
 audited = "2026-11-27 HK0"
-trail = "battlefield-opfor:docs/engine/host-patching/levelfix-havok.md#lf-havok-havok-ent_bbox_mesh_guard"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-havok.md#lf-havok-havok-ent_bbox_mesh_guard"
