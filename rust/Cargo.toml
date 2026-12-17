@@ -42,17 +42,17 @@ repository = "https://github.com/mathewsbinny/bfbc2-tool-suite"
 
 # Exact versions: a format reader's output must not change under a dependency update nobody chose.
 [workspace.dependencies]
-# xenolith at tag v0.3.1 (21e6c93; round TEST-PRUNE2: the modules bc2-convert re-exports landed after v0.3.0)
-frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
-xenolith-ledger = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
-x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
-x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
-x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
-x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1", default-features = false }
-x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
+# xenolith at tag v0.3.2 (99d36ad; round SUITE-NIGHT; v0.3.1 brought the modules bc2-convert re-exports, round TEST-PRUNE2)
+frostbite-core = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
+xenolith-ledger = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
+x360-containers = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
+x360-granny = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
+x360-havok = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
+x360-frostbite = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2", default-features = false }
+x360-xenos-shader = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
 # the shader databases, the mesh index, the mesh port and viewer, the translation plan: bc2-convert / bc2-formats /
 # bc2-gamefs re-export them (round TEST-PRUNE2: one copy, xenolith's)
-x360-frostbite-shaders = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.1" }
+x360-frostbite-shaders = { git = "https://github.com/mathewsbinny/xenolith.git", tag = "v0.3.2" }
 bc2-formats = { path = "bc2-formats" }
 bc2-scene = { path = "bc2-scene" }
 # without its xma feature (the LGPL decoder): bc2-cli and bc2-py ask for it (round XM2)

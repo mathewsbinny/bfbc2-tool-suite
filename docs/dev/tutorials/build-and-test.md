@@ -129,8 +129,11 @@ With a game copy (bfo's checkout, found from `BFO_ROOT` or beside the suite), ru
 .\target\release\bc2tools.exe test game
 ```
 
-It adds the whole-level, editor, levelwrite and renderer tests, and the DBX and FBRB corpus tests in release. An
-entry with no game copy prints a line starting with "skipped" and counts as skipped, not failed.
+It adds the whole-level, editor, levelwrite and renderer tests, and the DBX and FBRB corpus tests in release. It
+also runs bfo's own game tier (`tools/game_tier.ps1` in the game copy) and xenolith's bundle round trip on the retail
+BFBC2's `menu` and `mp_005` bundles, in a xenolith checkout beside the suite (`XENOLITH_ROOT` names another). An
+entry with no game copy prints a line starting with "skipped" and counts as skipped, not failed. A bfo or xenolith
+test with no data prints `game tier: SKIPPED: <why>`; add `--strict` to make that a failure.
 
 ## 8. Check the docs
 

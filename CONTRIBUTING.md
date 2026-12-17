@@ -26,10 +26,12 @@ and [architecture of the suite](docs/dev/explanation/architecture.md) explains h
 | Tier | Runs | Needs |
 |---|---|---|
 | `bc2tools test quick` (the default) | cargo fmt, clippy `-D warnings`, the workspace's tests, `bc2tools tasks --check`, `bc2tools spec --check` | the checkout |
-| `bc2tools test game` | the quick tier, plus the tests marked `#[ignore = "game tier: ..."]` and the DBX and FBRB corpus tests (release) | a game copy: bfo's checkout (`BFO_ROOT`, else beside the suite) |
+| `bc2tools test game` | the quick tier, plus the tests marked `#[ignore = "game tier: ..."]`, the DBX and FBRB corpus tests (release), bfo's own game tier (its `tools/game_tier.ps1`) and xenolith's `frostbite-core` bundle round trip (release) | a game copy: bfo's checkout (`BFO_ROOT`, else beside the suite); for the round trip a xenolith checkout (`XENOLITH_ROOT`, else beside the suite) and the retail BFBC2 install (`BFBC2_RETAIL`, else the data registry's `bfbc2-retail`) |
 | `bc2tools test full` | the same as `game` | the same |
 
-`bc2tools test quick --no-game` runs the quick tier's entries that need nothing but the checkout. A test ignored for
+`bc2tools test quick --no-game` runs the quick tier's entries that need nothing but the checkout. A bfo or xenolith
+test whose data is missing prints `game tier: SKIPPED: <why>` and passes; `bc2tools test game --strict` makes it fail
+instead, to prove nothing was skipped. A test ignored for
 another reason runs in no tier: `#[ignore = "blocked: <TASK>: ..."]` waits for that task, and
 `#[ignore = "tool: ..."]` is a recorder or measurement run by hand.
 

@@ -3,7 +3,7 @@
 //! ```text
 //! bc2tools tasks [--check | --fmt | show | merge | cut | next | stale | budget] ...   the task registry
 //! bc2tools spec --check | --emit | --lint [FILE ...] | --coverage | --json            the specification's index
-//! bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game]   the tiered tests
+//! bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game] [--strict]   the tiered tests
 //! ```
 //! Each takes `--suite <folder>` (default: the checkout holding the current folder, else the binary's).
 
@@ -79,7 +79,9 @@ pub fn spec_main(args: &[String]) -> ExitCode {
     code(o.code)
 }
 
-/// `bc2tools test ...`: the game tier's game copy is battlefield-opfor (`bc2_gamefs::game::find_opfor`).
+/// `bc2tools test ...`: the game tier's game copy is battlefield-opfor (`bc2_gamefs::game::find_opfor`); the retail
+/// install (`bc2_gamefs::game::retail_install`) and a xenolith checkout feed xenolith's bundle round trip (round
+/// SUITE-NIGHT, TEST-DATA2).
 pub fn test_main(args: &[String]) -> ExitCode {
     let (given, rest) = split_suite(args);
     let root = match suite(given.as_deref(), "test") {
@@ -87,6 +89,10 @@ pub fn test_main(args: &[String]) -> ExitCode {
         Err(c) => return c,
     };
     let starts = [root.as_path()];
-    let game = bc2_gamefs::game::find_opfor(None, true, bc2_gamefs::game::Beside::Above(&starts)).ok();
-    code(testrun::run(&rest, &root, game.as_deref()))
+    let places = testrun::Places {
+        game: bc2_gamefs::game::find_opfor(None, true, bc2_gamefs::game::Beside::Above(&starts)).ok(),
+        retail: bc2_gamefs::game::retail_install(),
+        xenolith: testrun::find_xenolith(&root),
+    };
+    code(testrun::run(&rest, &root, &places))
 }
