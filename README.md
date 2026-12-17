@@ -59,7 +59,7 @@ The suite is under the MIT licence ([LICENSE](LICENSE)), with these exceptions:
 - `bc2tools.exe` built with its default features statically links an XMA2 decoder under the GNU Lesser General
   Public License 2.1 or later ([LICENSES/LGPL-2.1.txt](LICENSES/LGPL-2.1.txt)): the `x360-xma` crate of the xenolith
   library (a translation of FFmpeg's decoder), through the `xma` Cargo feature of `bc2-cli`. It decodes the Xbox
-  360's EA-XMA sounds. Its source is xenolith at tag `v0.3.1`, commit `21e6c9336a75337744303aea0b3c1d932531cf66`
+  360's EA-XMA sounds. Its source is xenolith at tag `v0.3.2`, commit `99d36add1a5d4aa58fd788dc69e8c86620f903a2`
   (`platform/x360-xma`; the URL is in `rust/Cargo.toml`, the commit pinned by `rust/Cargo.lock`), so the decoder can
   be changed and the program relinked with `cargo build`. Each published binary comes with the LGPL's text and a
   `THIRD-PARTY-NOTICES.txt` naming both commits (`native.yml`).
