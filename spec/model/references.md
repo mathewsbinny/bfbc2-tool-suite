@@ -169,7 +169,7 @@ a new level (8,578 references into 777 partitions on SP_01).
 
 [code: rust/bc2-levelwrite/src/export.rs:1572-1631] [code: rust/bc2-levelwrite/src/export.rs:254-273]
 [test: retired: rust/bc2-levelwrite/tests/export_sp01.rs::sp_01_exports_as_a_new_conquest_level]
-[doc: docs/dev/explanation/editor-architecture.md:1116-1120]
+[doc: docs/dev/explanation/editor-architecture.md:978-979]
 
 Status note (2026-12-11, TEST-PRUNE2): lowered from verified; the test it cited was retired in round TEST-PRUNE2 (the mod manager, the WW2 in-place install, the Onslaught install or a cut whole-export test) and nothing replaces it yet.
 
@@ -182,7 +182,7 @@ DICE's own partitions contain external references to partitions that no bundle o
 the stock source partition has the same reference.
 
 [data: level corpus: 89,974 external references name a partition path outside the 41 level bundles (they may resolve in ingame, loader, startup or async bundles, or nowhere); SP_01 export: 2 partitions no bundle of the game copy has, both named by DICE's own source]
-[code: rust/bc2-levelwrite/src/export.rs:1631-1671] [doc: docs/dev/explanation/editor-architecture.md:1118-1120]
+[code: rust/bc2-levelwrite/src/export.rs:1631-1671] [doc: docs/dev/explanation/editor-architecture.md:980-982]
 
 ### REF-RES-4: Two-step blueprint references
 
@@ -205,7 +205,7 @@ does not create it, and the placement reads a null blueprint during the level ch
 Island's first load).
 
 [exe: BFBC2Game.exe 0x6EFCA4, null blueprint read in the level checksum]
-[code: retired: rust/bc2-install/src/levelbuild/closure.rs:167-177] [doc: docs/dev/explanation/editor-architecture.md:179-180]
+[code: retired: rust/bc2-install/src/levelbuild/closure.rs:167-177] [doc: docs/dev/explanation/editor-architecture.md:184-185]
 
 ## 5. Removing a target
 

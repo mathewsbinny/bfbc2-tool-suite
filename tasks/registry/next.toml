@@ -1102,19 +1102,6 @@ decisions = [
 ]
 
 [[task]]
-id = "docs-std2b"
-code = "DOCS-STD2B"
-title = "The suite's editor-architecture.md and spec/COVERAGE.md rewritten as built"
-lane = "next"
-repos = ["suite"]
-category = "docs"
-raised = "2026-12-12"
-parent = "docs-std0"
-depends = ["docs-std-suite"]
-body = "Left by DOCS-STD2: docs/dev/explanation/editor-architecture.md (170 KB) has front matter but still carries its plan-era history and pointers to deleted bfo pages (bfo:docs/plans/map-editor.md, moved-in-KB2 notes); rewrite it to the editor as built, keeping the section numbers code and 66 spec citations name (re-line or retire each). spec/COVERAGE.md still has Project OPFOR pipeline columns and SPG-era counts. spec/README.md, COVERAGE.md and glossary.md get front matter with re-lined citations."
-source = "DOCS-STD2 (2026-12-12)"
-
-[[task]]
 id = "gfx-04"
 code = "GFX-04"
 title = "Opt-in Enhanced graphics for BFBC2, BFBC1 and BF1943 (Dx10 / Dx11): longer view distances, sharper and longer shadows, alpha-to-coverage on foliage, an SMAA pass, HBAO for the ported eras"

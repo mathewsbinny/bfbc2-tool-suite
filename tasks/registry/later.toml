@@ -527,6 +527,19 @@ scope = "Study only: (1) every era on Dx11 through DXVK: loads, our translated s
 source = "user ruling 2026-12-04 (coordinator session): Dx9 to medium term"
 
 [[task]]
+id = "host-patch-docs-gen"
+code = "HOST-PATCH-DOCS-GEN"
+title = "Generate battlefield-opfor's host-patches pages from the suite's patch-site table"
+lane = "later"
+repos = ["suite", "bfo"]
+category = "docs"
+raised = "2026-12-12"
+parent = "docs-std0"
+est_h = 10.0
+body = "Proposed by DOCS-STD1b (_rounds/docs-std1b/results.json): bfo's docs/dev/reference/host-patches/*.md (18 pages, about 1 MB) are still hand-written per-site sections from the HK0 static audit (history lines, verdicts, counts), while the facts live in the suite's spec/engine/patch_sites/*.toml (16 tables) and bfo's crates/opfor-host/src/patch_sites.rs. Generate the per-site sections from the table (address, bytes, owner, purpose, spec rules, status) between generated-file markers, keep hand-written explanation outside them, and check them in CI so the pages cannot drift; the 398 patch_sites trails DOCS-STD2 pointed at the pages need stable anchors. Left registered by DOCS-STD2B (2026-12-16): not small - a renderer, a page split and anchor plan, a CI check, and a review of 1 MB of prose against the table."
+source = "DOCS-STD1b (2026-12-12); left by DOCS-STD2B (2026-12-16)"
+
+[[task]]
 id = "mm-pkg1"
 code = "TOOL-09"
 title = "Conflict resolution for mod packages and editor exports; third-party packages and a load order"

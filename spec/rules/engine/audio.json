@@ -51,7 +51,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1712"
+     "ref": "docs/dev/explanation/editor-architecture.md:1578"
     },
     {
      "kind": "code",
@@ -130,7 +130,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1712"
+     "ref": "docs/dev/explanation/editor-architecture.md:1579"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -176,7 +176,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1277-1285"
+     "ref": "docs/dev/explanation/editor-architecture.md:1139-1147"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -201,7 +201,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1294-1305"
+     "ref": "docs/dev/explanation/editor-architecture.md:1161-1165"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -226,7 +226,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1424-1428"
+     "ref": "docs/dev/explanation/editor-architecture.md:1286-1290"
     }
    ],
    "file": "spec/engine/audio.md",
@@ -243,7 +243,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1287-1292"
+     "ref": "docs/dev/explanation/editor-architecture.md:1149-1151"
     }
    ],
    "file": "spec/engine/audio.md",

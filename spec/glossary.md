@@ -1,3 +1,11 @@
+---
+title: Glossary
+type: reference
+audience: developer
+status: current
+owner: spec
+last-reviewed: 2026-12-16
+---
 # Glossary
 
 Terms as the specification uses them. The rule that defines a term in full is named where there is one.

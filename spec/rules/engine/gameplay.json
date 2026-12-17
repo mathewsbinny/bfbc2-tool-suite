@@ -33,7 +33,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1345-1358"
+     "ref": "docs/dev/explanation/editor-architecture.md:1207-1215"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -149,7 +149,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1355-1358"
+     "ref": "docs/dev/explanation/editor-architecture.md:1217-1220"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -201,7 +201,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1375-1383"
+     "ref": "docs/dev/explanation/editor-architecture.md:1237-1244"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -217,7 +217,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1015-1026"
+     "ref": "docs/dev/explanation/editor-architecture.md:877-885"
     }
    ],
    "file": "spec/engine/gameplay.md",
@@ -622,7 +622,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1385-1387"
+     "ref": "docs/dev/explanation/editor-architecture.md:1240-1249"
     }
    ],
    "file": "spec/engine/gameplay.md",

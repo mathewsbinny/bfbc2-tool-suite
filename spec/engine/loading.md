@@ -55,7 +55,7 @@ kept sorted as DICE keeps them). A tool that adds a level patches this bundle: t
 description and its two list items and leaves every other entry as it was.
 
 [code: rust/bc2-levelwrite/src/export.rs:351-358] [code: rust/bc2-levelwrite/src/export.rs:3111-3470]
-[doc: docs/dev/explanation/editor-architecture.md:1045-1049] [doc: docs/dev/explanation/editor-architecture.md:827-831]
+[doc: docs/dev/explanation/editor-architecture.md:907-909] [doc: docs/dev/explanation/editor-architecture.md:690-692]
 
 ### LOAD-START-2: A game mode the description names must be in the startup bundle
 

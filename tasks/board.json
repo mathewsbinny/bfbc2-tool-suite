@@ -8152,19 +8152,19 @@
 "category": "docs",
 "code": "DOCS-STD2B",
 "contention": false,
-"date": "2026-12-12",
+"date": "2026-12-16",
 "decided": false,
 "depends": [
 "docs-std-suite"
 ],
 "id": "docs-std2b",
-"lane": "next",
-"note": "Left by DOCS-STD2: docs/dev/explanation/editor-architecture.md (170 KB) has front matter but still carries its plan-era history and pointers to deleted bfo pages (bfo:docs/plans/map-editor.md, moved-in-KB2 notes); rewrite it to the editor as built, keeping the section numbers code and 66 spec citations name (re-line or retire each). spec/COVERAGE.md still has Project OPFOR pipeline columns and SPG-era counts. spec/README.md, COVERAGE.md and glossary.md get front matter with re-lined citations.",
+"lane": "merge",
+"note": "Round DOCS-STD2B (_rounds/docs-std2b/results.json): docs/dev/explanation/editor-architecture.md rewritten to the editor as built (173 KB to 157 KB): the plan-era parts (sections 2, 3.2, 3.3, 3.5, 3.8's Python history, 3.9, 3.10's list) now say what the code does and name the EDIT-* tasks for what is not built; every pointer to deleted bfo pages and KB2 notes gone; section 8's risks name their spec rules; section numbers and the subsection names code cites kept. The 66 spec citations of the page re-lined by the passage each rule cites (most were 2 to 5 lines off before). spec/COVERAGE.md renamed spec/coverage.md and rewritten: the matrix names the suite's crates, battlefield-opfor's host and xenolith's ports (no Project OPFOR pipeline columns, no SPG-era history columns), a per-chapter status table at 1,813 rules, how an observed rule is verified. spec/README.md, glossary.md and coverage.md carry front matter and are under docs-check's standard (.docs-check.toml, checks.yml, CONTRIBUTING.md, build-and-test.md). HOST-PATCH-DOCS-GEN registered (later), not small.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
 "tags": [],
-"title": "The suite's editor-architecture.md and spec/COVERAGE.md rewritten as built",
+"title": "The suite's editor-architecture.md and spec/coverage.md rewritten as built",
 "version": ""
 },
 {
@@ -10672,6 +10672,23 @@
 "crash"
 ],
 "title": "The 0x00AF82B0 soldier-teardown guard is needed in every era, root cause unknown: the suite's patch-site record lf.vo.sp_af82b0_guard wrongly says era bfbc1, verdict retire",
+"version": ""
+},
+{
+"category": "docs",
+"code": "HOST-PATCH-DOCS-GEN",
+"contention": false,
+"date": "2026-12-12",
+"decided": false,
+"depends": [],
+"id": "host-patch-docs-gen",
+"lane": "later",
+"note": "Proposed by DOCS-STD1b (_rounds/docs-std1b/results.json): bfo's docs/dev/reference/host-patches/*.md (18 pages, about 1 MB) are still hand-written per-site sections from the HK0 static audit (history lines, verdicts, counts), while the facts live in the suite's spec/engine/patch_sites/*.toml (16 tables) and bfo's crates/opfor-host/src/patch_sites.rs. Generate the per-site sections from the table (address, bytes, owner, purpose, spec rules, status) between generated-file markers, keep hand-written explanation outside them, and check them in CI so the pages cannot drift; the 398 patch_sites trails DOCS-STD2 pointed at the pages need stable anchors. Left registered by DOCS-STD2B (2026-12-16): not small - a renderer, a page split and anchor plan, a CI check, and a review of 1 MB of prose against the table.",
+"onRoadmap": true,
+"repo": "suite · bfo",
+"score": null,
+"tags": [],
+"title": "Generate battlefield-opfor's host-patches pages from the suite's patch-site table",
 "version": ""
 },
 {

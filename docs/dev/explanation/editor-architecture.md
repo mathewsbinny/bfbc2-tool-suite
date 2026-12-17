@@ -4,65 +4,67 @@ type: explanation
 audience: developer
 status: current
 owner: editor
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-16
 ---
 # Map editor architecture
 
-This began as the plan (2026-11-16) to grow the Map Inspector into a map editor for BFBC2, Vietnam and Pacific War
-(WW2) maps. The editor is built (`rust/bc2-editor`, `bfbc2-editor.exe`; how to use it: [the map editor reference](../../user/reference/map-editor.md)), and
-each round recorded here what it built and why, so the document now has three kinds of part:
+This page explains how the suite's map editor is built: the map project and its operation log, the level writer, the
+views and workspaces, the game-accurate view, and the export of an edited level as a new multiplayer level with its
+install. The editor's planned name is Sandtable; today it is the crate `rust/bc2-editor` and the program
+`bfbc2-editor.exe`. How to use it is in [the map editor reference](../../user/reference/map-editor.md); the decisions
+behind it are the decision records [0005](../../decisions/0005-the-map-editor-edits-existing-maps-first.md) to
+[0008](../../decisions/0008-game-modes-are-data.md).
 
-- **The design as built**, round by round: 3.1, 3.4 and 3.4a's "Built in" paragraphs, 3.6's states, 3.7's V1 and A1,
-  3.8's crates and measurements, 3.10's "Done in round" lists, 3.11 (the game-accurate view), 3.12 (the export) and
-  section 9 (what each retired GUI had and where it went in the editor).
-- **The 2026-11-16 plan as written**, kept for its reasoning; where it differs from what was built, the built
-  part wins: section 2 (what existed then: much of it has since been ported to Rust or retired, `docs/dev/reference/retired-tools.md`), 3.2,
-  3.3 and 3.5 (the Python `levelwrite.py`, `mapedit apply` and the Map Inspector's edit mode became the Rust
-  crates, `mapexport` and the editor).
-- **Moved to battlefield-opfor's knowledge base** in round KB2 (2026-11-28), each section left with a pointer: the
-  user's rulings (sections 1 and 6, the G1 decisions in 3.10, the rulings of 3.12, E3b, E3c and E3d) to ADRs 0005-0008 (`docs/decisions/`);
-  the plans (3.9, 3.10's "Later", sections 4, 5, 7 and 10) to `bfo:docs/plans/map-editor.md`.
+Each part says what the code does today, the module that does it, and its proof (a test, or a section of
+`rust/BENCHMARKS.md`). A round name (E3, XF1, VW2 ...) names the round that built a part; the task registry
+(`tasks/registry/done.toml`) holds each round's record. Work that is not built is named by its registry task (the
+`EDIT-*` tasks), never planned here.
 
-Code comments cite this document by section number, so the numbering stays. Items marked *(inferred)* were not
-checked in code.
+Code comments cite this page by section number and subsection name (3.10, item 3; 3.12, "Round E3d"), and spec rules
+cite it by line. Keep the numbers and names when you edit it, and re-line the spec citations of any passage you move:
+`bc2tools spec --check` checks only that a cited line exists. Items marked *(inferred)* were not checked in code.
 
-## 1. Rulings (the user, 2026-11-16)
+## 1. Rulings
 
-Moved to ADRs 0005-0008 (`docs/decisions/`) in round KB2 (2026-11-28): stage 1 edits existing maps, stage 2 makes new ones; public
-modders are an audience; the Map Inspector grew an edit mode (now the editor); a hybrid Rust core; an explicit
-WW2 mode.
+The user's rulings on the editor are decision records:
 
-## 2. What already exists to build on
+- [0005](../../decisions/0005-the-map-editor-edits-existing-maps-first.md): stage 1 edits existing maps, stage 2 makes
+  new ones (section 4); public modders are an audience.
+- [0006](../../decisions/0006-stock-maps-are-never-overwritten.md): stock maps are never overwritten; an edit exports as
+  a new level.
+- [0007](../../decisions/0007-a-map-project-holds-data-only.md): a map project holds data only, never game content.
+- [0008](../../decisions/0008-game-modes-are-data.md): game modes are data; the era and the mode are project settings.
 
-As surveyed on 2026-11-16, before the editor. Most of these pieces have since been ported to the Rust core or retired
-(the Python 3D view, `culltree.py`'s and `stockmp.py`'s command lines, DbxEdit: `docs/dev/reference/retired-tools.md`); the installer is
-`bc2_install` and the level writer `bc2_levelwrite`.
+## 2. The crates the editor is built on
 
-| Need | Existing piece | Gap |
-|---|---|---|
-| Load a level: entities, transforms, blueprints, teams, areas, routes | `core/bfbc2core/level.py` (`load`, `Entity`, `resolve_blueprints`, `assign_teams`, `shapes_of`) | Loads only a NavKit-prepared level (`levels\<lv>\dist` in the prepared-levels folder, `<data root>\work\prepared-levels\bfo`); no save path |
-| 3D view, camera, picking | `core/bfbc2core/viewer.py` (moderngl + GLFW + imgui-bundle; `Viewer.pick`, `project`; retired in round RT3, `docs/dev/reference/retired-tools.md`: the editor's own view replaced it) | Geometry is uploaded once (`_init`); no moving, adding or removing objects; no gizmo |
-| Edit log, undo, apply, install | Navigation Studio: `navtune.py` side file (operations, `by`/`when`, base sha1, undo/redo), `editing.py` (save, then `navkit apply`, then install/restore) | Built for navigation operations only |
-| Add an entity to a level partition | `bfbc2-stockmp-ai/author.py` + `dbxbin.py`: clones a prototype, UUIDv5 guids, transforms, `EventConnections`, `LevelData.Objects` | One of three DBX mutation codebases (also DbxEdit and `core/dbx.py`'s writer) |
-| Validate a built level offline | `bfbc2-stockmp-ai/validate.py` (9 checks); `culltree.py verify`; `renderqa.py`; the harness; OPFOR's `qa_checks.py` and `wake_install --plan` checks | Spread across tools, not one gate |
-| Build and register a level | OPFOR `src/tools/ww2/wake_install.py`: closure, shader entries, bundles, `package.mft` / `bundleManifest` last, description, LevelListQuery, localization, pictures, backups and revert | WW2-specific and very large; not a library |
-| Shader entries for placed meshes | `bfbc2-shader-tools/shaderdb.py` (merge, clone, add parts) | — |
-| Cull tree for new placements | `bfbc2-culltree/culltree.py add` (blueprints with an existing cull shape) | A blueprint with no stock cull shape anywhere |
-| AI on the edited map | NavKit (path data from collision), `bfbc2-stockmp-ai` (spawners, orders) | WW2 AI: planning only |
-| Terrain | `terrain.py` reads the heightfield; `console-convert/terrain.py` writes converted terrain | No writer from new data (stage 2) |
-| Collision | `havokport.py` ports existing Havok; `mopp.py` decodes and checks MOPP | No shape / MOPP builder for new geometry (stage 3) |
+| Need | Crate and module |
+|---|---|
+| Read and write the game's formats: DBX (`dbx::edit::EditDbx`, `dbxedit`), FBRB, terrain (`terrain_codec`), water, shader databases, cull trees, Havok, localisation | `bc2-formats` |
+| The game copy, the bundle cache, the install ledger, the worker pool, the mesh index | `bc2-gamefs` |
+| A level loaded as a scene: entities, blueprints, teams, outlines, collision, terrain, water | `bc2-scene` (`scene::load`) |
+| The map project and its log, the level writer, the export, its checks and the rule registry | `bc2-levelwrite` (`project`, `write`, `files`, `export`, `mpconvert`, `modelayer`, `culltree`, `shaders`, `rules`, `validate`; the `mapexport` program) |
+| Install and revert an export | `bc2-install` (`mapedit`) |
+| The game-accurate view: DICE's Direct3D 11 shaders on DICE's data | `bc2-render` |
+| Navigation data, NavKit's build in process, the path test | `bc2-navbuild` (`apply`, `astar`) |
+| A new terrain from a seed or a height map | `bc2-terragen` |
+| Texture and mesh conversion, the mesh preview | `bc2-convert` (`meshview`) |
+| The editor application (egui on wgpu, docked with `egui_dock`) | `bc2-editor` |
+| The command lines (`bfbc2.exe install mapedit`, `leveldiff`, `navkit`, `dbxedit`) | `bc2-cli` |
+
+NavKit is being replaced by causeway (`rust/bc2-causeway`, its own README).
 
 ## 3. Architecture
 
 ```
- Map Inspector + edit mode (GUI)            mapedit CLI (same operations, scriptable)
-        |                                            |
-        +------------- map project -----------------+
-                 <name>.mapedit.json  (operation log on a base level)
+ bfbc2-editor (views, workspaces, panels)        mapexport (build, check, names, rules)
+        |                                                 |
+        +----------------- map project -------------------+
+             <name>.mapedit.json: the operation log on a base level
+             (beside it: .tiles, the autosave journal, .lock, <name>.export.json)
                         |
-                 apply: level writer --> build --> validate --> stage
-                        |                                         |
-                 core: levelwrite.py, content profiles      install / revert (registration last)
+   bc2_levelwrite: replay the log --> export::build --> mapexport check --> stage
+                                                                              |
+                           bc2_install::mapedit: plan / apply / revert (registration last)
 ```
 
 ### 3.1 The map project and its operation log
@@ -146,46 +148,48 @@ editor runs on it (rounds PR1b-0, PR1b-2, E4-rest2: the last, a Package level's 
 the pipe readers keep bare threads: a child's stdout and stderr read line by line while it runs (`prepare`'s two,
 NavKit's two in `nav::start_navkit`); see rust/BENCHMARKS.md "PR1b-0" and "E4-rest2".
 
-### 3.2 The core additions
+### 3.2 The core pieces
 
-The 2026-11-16 plan, in Python terms. As built: the scene is `rust/bc2-scene`, the level writer and the map project
-`rust/bc2-levelwrite` (no `levelwrite.py`), the content profiles `bc2_levelwrite::profile` (3.12, "Round E3b").
-
-1. **Dynamic scene** (`viewer.py`): per-object transforms, so an object moves without uploading the level again,
-   and add/remove of a batch. This is the largest change to the core.
-2. **Gizmo:** translate, rotate, snap to the terrain and to a grid, and local or world axes.
-3. **Selection:** box and polygon selection and a command log. These are planned in the retired DESIGN.md 3.3 and today exist
-   only in the Navigation Studio.
-4. **`levelwrite.py`:** one DBX mutation API for the level partition. It clones a prototype, makes UUIDv5 guids,
-   sets transforms and typed fields from `dbxcatalogue`'s schema, and wires `LevelData.Objects` and
-   `EventConnections`. It would consolidate `author.py` / `dbxbin.py` and the needs of DbxEdit's
-   `graft` / `setfield`, and would be fixed by tests against DbxEdit's round trip. Fields are always typed from the
-   schema, never guessed (DbxEdit guesses an unknown new field as a float). Values are scanned in binary, not
-   through XML (the denormal trap).
-5. **Content profiles:** per mode, the asset roots allowed, the kits, the common bundles, MatchmakingModID, the
-   description donor and the game-mode set. The WW2 profile refuses modern kits and BFBC2/Vietnam-only assets that
-   need a licence.
+1. **The dynamic scene** (`rust/bc2-scene`): entities are owned and mutable (`set_transform`); collision is kept once
+   per blueprint in local space and placed by each entity's transform, so a move changes one matrix and copies no
+   triangles; the partitions' bytes are kept and their trees read again on demand. The terrain mesh, height field and
+   partition bytes are shared `Arc`s (3.1).
+2. **The gizmo** (`gizmo.rs`): move and rotate handles on screen, in world or local axes; snapping to the grid, by
+   angle and to surfaces, with the sink depth (3.10, item 3).
+3. **Selection**: a click, a box, or a polygon (P); several objects' fields are edited at once in Properties (3.10,
+   round E2b).
+4. **The level writer** (`bc2_levelwrite::write`, `LevelWriter`): one mutation API for a level partition. It clones a
+   template, makes UUIDv5 guids, sets transforms and fields typed from the schema (`schema.rs`: never guessed, where
+   DbxEdit's import would guess a decimal), wires `LevelData.Objects` and event connections, and deletes with every
+   reference and connection cut (`delete_many`). Values are compared in binary, never through XML (the denormal
+   trap). Edits of the level's other files are 3.1's `files` operation.
+5. **Content profiles** (`bc2_levelwrite::profile`): each set's common bundles, donors, level fields and announcer,
+   read from the stock levels of the set in the game copy, never a hand-kept list (3.12, "Round E3b").
 
 ### 3.3 The asset browser
 
-The browser is a catalogue of placeable blueprints from the stock bundles, Vietnam and ww2_common, filtered by the
-content profile. Thumbnails come from `meshview` / `renderqa`, renders made once and cached. Each asset is marked
-as safe to place:
+The browser (`content.rs`, `app/assetviewui.rs`) lists every placeable blueprint of the level's content set: the
+level's placements first, then the blueprints of its prepared folders, then every bundle of the set by its header only
+(the whole set in about a second); an entry is read from its bundle when it is placed. Its modes are Place Objects,
+Spawners and Objectives (round E2b, 3.10) and Meshes (round GR3, 9.3). A tile shows a type icon until rendered
+thumbnails exist (`content::thumbnail_file`, the hook for them).
+
+The export makes most placements safe on its own: it merges the shader entries of every mesh the level draws and gives
+each object its own blueprint's cull shape, or slot 0 when no level has one, which `mapexport check` refuses (3.12,
+"Round XF1"). The browser does not yet mark an asset unsafe to place in advance; the rules it is to show are:
 
 - it has a shader entry source to clone from;
-- it has a cull shape somewhere (otherwise `culltree add` cannot place it, and an object at slot 0 draws
-  see-through and cannot be destroyed);
+- it has a cull shape somewhere (otherwise it is placed at slot 0, which draws see-through and cannot be destroyed);
 - it has collision;
 - its partition's references resolve. A blueprint whose references resolve nowhere crashes the level checksum at
   0x6EFCA4.
+The one audit and modding viewer in the asset browser is task EDIT-07.
 
 ### 3.4 Gameplay editing
 
-This covers editing flags and capture points, spawn points, vehicle spawners, objectives (M-COMs), combat-area
-and team-area polygons, ceilings, spectator cameras and markers. The WW2 pipeline already authors these in code
-(`wake_level.py`); the editor moves that authoring into `levelwrite.py` and gives each a panel. Per mode, the editor
-shows what the mode needs (Conquest flags, Rush stages, Air Superiority). The needs come from data-driven mode
-definitions, so custom modes work the same way as built-in ones (section 6, ruling 4).
+Gameplay objects are flags and capture points, spawn points, vehicle spawners, objectives (M-COMs), combat-area and
+team-area polygons and markers. They are edited in the Gameplay workspace. What a mode needs comes from the mode's
+data, its donor's layer (3.12, "Round E3d"), so no mode is hard-coded (decision record 0008).
 
 **Built in round E4 (2026-11-22).** A gameplay object's **unit** (`bc2_levelwrite::gameplay::unit`, spec GAME-CQ-11)
 is the object, what moves with it (`modelayer::cluster`: a flag's zone, marker, spawners and spawn points; an M-COM's
@@ -227,82 +231,59 @@ counterparts, so an inserted stage taken out gives back every connection. The ed
 and the panel's "Insert after". What stays unproven until a playtest: the game playing an added, inserted or
 shortened stage chain, the new texts on the HUD and deploy screen, a spawner added to a flag.
 
-### 3.4a The AI workspace (the user, 2026-11-16)
+### 3.4a The AI workspace
 
-The editor has a switchable **AI workspace** for the bot side of a map. It works on any map, whether being built
-or only viewed: stock, Vietnam, WW2 and custom. It brings the Navigation Studio's editing and the stockmp-ai layer
-into the editor's own project, undo and apply, rather than being a separate tool:
+The AI workspace edits the bot side of any map, stock or exported, in the same project, undo and save as object edits.
+Only AI orders, AI spawns and area points can be selected in it.
 
-- **AI spawners and orders:** place, move and delete AI spawners and AI orders (area, patrol, defend, objective),
-  and edit their event wiring, teams, squads, kits and HasAI / PathfindingTypes / SectorOffsets. The stockmp-ai
-  layer is proposed from the map's objectives and spawns as a starting point.
-- **Routes and connections:** patrol routes and waypoints, and links between areas: jump, climb and door
-  traversals, and hand-made links. The cross-domain routes are edited here too, from NavKit's
-  `bfbc2-auto-navkit/research/CROSS_DOMAIN_ROUTES.md`:
-  - boat legs and shore links;
-  - vehicle enter and exit points and seat claims;
-  - for WW2, carrier spawns, LCVP boarding and the drop, and beach exits (battlefield-opfor's knowledge base,
-    `bfo:docs/plans/opfor/WW2_BOT_ROUTES_PLANNING_2026-11-16.md`).
-- **Navmesh coverage:** the navigation layers with their islands, sectors and coverage gaps, drawn over the map.
-  Coverage can be edited with walkable and unwalkable regions and seeds, NavKit regenerated from the editor, and the
-  result compared with DICE's data where a stock map has it. Navigation Studio's anomaly overlay and path test
-  are available in the workspace.
-- **Checks in the workspace:** spawns with no path to an objective, islands off the main network, orders outside
-  the path data, routes crossing unwalkable ground, and a vehicle spawn with no route for its domain.
+- **Navigation data:** NavKit's build and DICE's path data drawn side by side (`navdata.rs`, `navview.rs`), coloured
+  by island, sector, pitch, difference or anomaly; the islands and the spawns off the main network to fly to; the path
+  test (Shift+P, `bc2_navbuild::astar`); a reference level's AI layer drawn over the map. Section 9.2 lists every
+  feature.
+- **Navigation edits:** walkable and unwalkable regions, seeds, links, route edges, traversals and notes, drawn with
+  `navtool::NavDrawTool` (3.1) and kept as operations of the log (`Op::NavAdd` / `NavRemove` / `NavLoad`,
+  `bc2_levelwrite::navedit`). They are stored by position in `navtune`'s form, so they survive a regenerated base.
+  Build runs NavKit in process (`nav::start_apply`); Install and Restore show what they write in the game copy first.
+- **Checks:** XVAL-PLACE-5 (spawns, flags and M-COMs off the main route network) once the path data is read (3.7,
+  round A1).
 
-These edits go in the same operation log as object edits, so one project carries the map and its bot side. On
-apply, AI steps run after the level steps (3.5, step 6). Navigation edits stay stored by position, as in
-`navtune.json`, so they survive a regenerated base.
+Not built: placing AI spawners and orders, patrol routes, and the cross-domain links (boat legs, vehicle seats, the WW2
+carrier decks and landing craft). WW2 maps are edited like any other; the WW2 content profile keeps modern kits off
+them.
 
-**WW2 maps are fully editable,** both their objects and their bot side. The WW2 content profile and the WW2 AI mode
-keep modern kits off them. The workspace's WW2 tools follow the WW2 bot planning:
-- carrier decks as walkable ground;
-- choosing among spawns;
-- LCVP boarding and beach exits;
-- for planes (single seaters, no transport), a damaged-plane bail-out or a return to the repair pad, then the pilot
-  continues as infantry.
+### 3.5 Build, check, stage
 
-Building them follows that planning, not ahead of it.
+There is no separate apply step. `mapexport build <project> <export.json> --game <game> --out <stage>`, or the editor's
+Export window on a worker, builds a stage; `mapexport check` proves it offline; `bc2_install::mapedit` installs it
+(3.6). The build's steps (3.12, "Building it", has the detail):
 
-### 3.5 Apply: build, validate, stage
+1. **The level's files** are written from the base and the log (`write::apply_with`), the base checked against the
+   project's sha1s first.
+2. **The campaign's scripting** that the checklist removes is stripped (`mpconvert::strip`); the mode layer is
+   already in the log (`Op::SetMode`).
+3. **The closure:** every partition the level reaches resolves in the bundles it loads or is copied into its own
+   bundle (`export::closure`), and the shader entries of every mesh it draws are merged in
+   (`bc2_levelwrite::shaders`).
+4. **The cull tree:** each moved, placed or copied object gets leaves of its own blueprint's shape
+   (`culltree::reslot`).
+5. **The terrain:** the strokes' rasters are written into the terrain resources (3.12, "Round E5").
+6. **The path data:** built in process from the edited collision; the install writes it through the ledger (3.12,
+   "Install and uninstall").
+7. **The bundles** (level, terrain, ingame, loader, and the donor's voice-over) are packed, the description and the
+   registration written, with `stage.json`, `report.txt` and `registration.txt`.
+8. **The check:** `mapexport check` and the rule registry (3.7). An error refuses the build with its code.
 
-The 2026-11-16 plan. As built (3.12): there is no `mapedit apply`; the build is `mapexport build` (or the editor's
-Export window), the gate `mapexport check` and the rule registry (3.7, round V1), and the install
-`bc2_install::mapedit` (`bfbc2.exe install mapedit`, round OR6), the reusable level installer this section asks for.
-
-`mapedit apply <project>` is the same command from the GUI and the CLI. The editor then streams its log and report,
-as the Navigation Studio does with `navkit apply`. The steps:
-
-1. **Write the level partition(s)** from the base and the log (`levelwrite.py`).
-2. **Closure:** every referenced partition and resource is found in the outputs or the stock bundles.
-3. **Shader entries** for every drawn mesh, cloned with `shaderdb`.
-4. **Cull tree:** `culltree add`, then `verify`.
-5. **Bundles:** level, terrain, ingame and loader, packed with FbrbTool.
-6. **AI:** NavKit regenerated from the changed collision, and the AI layer re-proposed by stockmp-ai. Under the WW2
-   profile, the WW2 AI mode once it exists.
-7. **Validation:** a single gate. It runs validate.py's 9 checks, DbxEdit check, the qa checks (shader entries,
-   textures, references), renderqa over placed objects, and the harness's structure and reachability. Errors block
-   staging; warnings are listed with their object, and the GUI jumps to it.
-8. **Stage** into a work folder. Nothing in the game copy changes yet.
-
-The step needing the most refactoring is the reusable level installer. `wake_install.py` proves the steps but is
-WW2-specific: the editor needs them as a library **in the suite** (section 6, ruling 3), shared by OPFOR's WW2
-install, stockmp-ai and the editor. Its hard rules carry over:
-
-- registration (`package.mft` + `bundleManifest`) is written **last** and undone first;
-- backups never hold an earlier install's content;
-- the description, LevelListQuery and localization are written with the level.
-
-The suite architecture audit (2026-11-09) should be read before this split.
+Nothing in the game copy changes until the install.
 
 ### 3.6 Install, play-test, revert
 
-The install and revert buttons follow `navkit install` / `restore`. Every install gets a new level name, its own
-registration and a description. A stock map (BFBC2, Vietnam, WW2) is never overwritten. A custom map may be
-replaced by a later build of its own project (section 6).
+The install (`bc2_install::mapedit`: `bfbc2 install mapedit plan | apply | revert | status`; the editor's Install
+dialog runs it in process) gives every export a new level name, its own registration and a description, written last
+and undone first. A stock map is never overwritten (decision record 0006); an earlier install of the same export may be
+replaced. 3.12, "Install and uninstall", has the order and the ledger.
 
-**Play-test** builds, installs and starts the level offline: OPFOR's `opfor.ini [dev] level`, then the crash reader
-on a crash. The GUI asks first, because the game starts.
+**Play-test** is not a button of the editor. After an install, set `level` in battlefield-opfor's `config/opfor.ini`
+`[dev]` section to the new `Levels/<LV>`, start the game, and read a crash with the crash reader.
 
 **What waits for what (round DF1, audit AU4).** The editor counts a *project generation*: a new number each time a
 level or project is shown or the map is closed (`EditorApp::generation`). The state made for one project carries
@@ -332,14 +313,8 @@ code, operation, objects). The two state structs are split into focused parts (`
 
 ### 3.7 Live validation in the GUI
 
-These warnings show while editing, before an apply:
-
-- objects outside the combat area;
-- spawns with no path to an objective (from the last NavKit build);
-- an asset not safe to place (3.3);
-- overlapping vehicle spawns;
-- a flag with no spawn;
-- the WW2 profile's kit and asset rules.
+The editor checks a project while it is edited, with the rules the export and `mapexport check` apply, so a problem
+shows where it is made.
 
 **Round V1 (2026-11-21): the rule registry and live validation.** Every way an export can fail in the game, or be
 refused, is a rule of `bc2_levelwrite::rules` with a code, a severity, a plain-language message and its spec
@@ -372,7 +347,7 @@ L1's metrics against `l1_a1_params.json`; the proposal is drawn over the views (
 spawns, the new combat outlines) and listed with its findings and statistics, and Accept commits it as one move
 operation (a stale proposal - the project changed since - cannot be accepted).
 
-### 3.8 Performance: a hybrid Rust core (the user, 2026-11-16)
+### 3.8 Performance: a Rust core
 
 **The crate shape** (round PR1b-2, 2026-11-22; the multi-game goal in mind): `bc2-formats` reads and writes the game's
 formats (bytes, and files read) and nothing else; `bc2-gamefs` is the game layer over it - which game a copy is
@@ -387,186 +362,70 @@ the donor level's (`bc2_render::files::Files::with`, `World::load_generated`; th
 round TG2). The editor reads and edits DBX through one document, `bc2_formats::dbx::edit::EditDbx`
 (DbxEdit's rules through `dbxedit::read` / `serialize` in the DBX inspector), and runs its background jobs as `Task`s.
 
-The editor must be very fast and use parallelism. The user chose a **hybrid Rust core**:
+How the editor stays fast:
 
-**Rust is the preferred language** (the user, 2026-11-17; this widens the hybrid plan below):
-- New code in the suite and in Project OPFOR's pipeline (`src\tools`: the WW2 and Onslaught converters and
-  installers) is written in Rust. Existing code is ported wherever Rust is measurably faster, however slightly, not
-  only the hot spots; profiles set the order, the largest gain first.
-- The gate is unchanged: a port is used only once it is proven identical to the code it replaces on real data (for
-  OPFOR, the staged bundles and installs byte for byte), with timings before and after.
-- **Everything is ported, then the Python retired** (the user, 2026-11-18, superseding "format readers stay"): every
-  Python module - format readers and writers included, the suite's and OPFOR's (`src\rust\opfor-pipeline`) - is
-  ported, proven a perfect port on real data, and its Python retired once its Rust passes a full test tier. The
-  **recorded reference data** taken from the Python before it is deleted (goldens, digests) is kept for good, as
-  documentation of the behaviour and as what future changes are compared against. A retired piece needs the Rust
-  module: people get it prebuilt (`rust\build_native.py --download`, a release per Rust fingerprint) or build it.
-  Retired so far: texture conversion and NavKit's grid walks (2026-11-17, full tier 140 of 140); the converters,
-  the translator's emission and all of NavKit's ported Python (2026-11-18, full tier 173 of 173); the core format
-  readers and writers - DBX, FBRB, terrain, water, the collision index, the level loader, the cull tree element
-  reader (2026-11-18, round F1a) - README.md, "The Rust core"; `rust/BENCHMARKS.md`, "Retired Python". The tests themselves move to Rust once every Python tool is
-  retired (the user, 2026-11-18).
-  The C# tools whose commands were ported went the same way (round R4, 2026-11-18, after the full tier's 173 of
-  173): DbxEdit.exe and FbrbTool.exe are retired, their answers recorded (`core/tests/*_golden*.json`); DbxEditGUI,
-  built on DbxEdit.cs, was folded into this editor as the DBX inspector in round GR4 and retired with it (9.4).
-- The suite's GUIs (Map Inspector, Navigation Studio, NavKit's window, DbxEditGUI, the launcher) are rebuilt in Rust
-  (`egui`, the shared design language, `docs/dev/explanation/architecture.md`) inside the map editor application, as its views and workspaces.
-  Each Python GUI stays until its replacement works. **Status (G2, 2026-11-18):** the editor application's shell and
-  its read-only map view (`rust/bc2-editor`, the "View a map" of 3.9; round G1), with 3.10's decisions on it (round
-  G2): faction team labels, the 3D view's own tokens and the third neutral, the Help menu, and levels prepared from
-  the editor; the Map Inspector was replaced and retired in round GR1 (section 9, with the other GUIs' plan).
+- **One language.** The editor, the formats and every tool are Rust (decision record 0001). The Python and C# tools
+  they replaced were retired once their Rust was proven identical on real data; their recorded answers stay as test
+  data (`docs/dev/reference/retired-tools.md`).
+- **Parallel work.** Levels, partitions and bundles load on the worker pool, and the window stays usable while a level
+  loads. Every build, preparation and install runs as a `Task` (3.1), never on the interface thread.
+- **Two DBX trees.** `dbx::DbxTree` reads a file read-only with a few allocations (every element in one vector in file
+  order, strings borrowed from the file's bytes): what a reader of many files uses. `dbx::DbxFile` is owned and
+  editable and made from the tree (`DbxTree::to_file`), so the two readers cannot drift apart; untouched partitions are
+  written back as their original bytes.
+- **Byte-exact writers.** `dbx::Writer` and `fbrb::pack_path` write the bytes DICE's tools wrote; `bc2_formats::zlib`
+  is a byte-exact port of zlib's lazy deflate at level 6, which FbrbTool's .NET gzip used.
+- **Caches.** The collision index's answers are cached per data folder, keyed by each file's size and modification
+  time; bundles are read through the suite's bundle cache; Package levels are prepared once into the editor's cache
+  (3.10, round G3). `docs/user/reference/settings-and-caches.md` lists them.
+- **Measured.** A change that claims speed records its timings before and after in `rust/BENCHMARKS.md`; the older
+  measurements are in `rust/BENCHMARKS_ARCHIVE_1.md`.
 
-- **In Rust:**
-  - the editor application: window, 3D view, gizmos, panels;
-  - a shared core library: the formats (DBX read and write, FBRB read and pack, terrain, water, shader databases,
-    cull trees), the scene, `levelwrite`, and the multithreaded build steps.
-  - Candidate stack *(to confirm when E1 starts)*: `wgpu` for rendering, `egui` for the interface, `rayon` for data
-    parallelism, background worker threads for loading and builds.
-- **Exposed to Python through PyO3.** The existing Python tools call the same Rust core, so every format has one
-  implementation and Python gets its speed. This covers the WW2 converters, NavKit, stockmp-ai, the harness and the
-  Map Inspector's Python side while it remains.
-- **The converter pipeline stays in Python** for now (2026-11-16; superseded by the rulings above: Project OPFOR's
-  pipeline moved to Rust in the "OPFOR in Rust" rounds OR1 on, and the Python exit PX1 - PX7 retires the rest,
-  `ROADMAP.md`). Its hot spots are ported to the core one at a time, where a profile shows the time goes. These include DBX parsing, bundle packing, texture encoding, the shader database
-  merge and level builds (a WW2 level build takes about 28 minutes today).
-- **Parallelism:**
-  - Loading: partitions, meshes and textures load in parallel; the window is usable while a level streams in.
-  - Building: the apply steps run as a dependency graph, independent steps at once: per-level builds, per-texture
-    encoding, shader entries, cull tree, bundle packing.
-  - The interface never waits on a build: builds run on workers and report progress.
-- **Correctness first:** a Rust format replaces the Python one only when it passes the same test corpora. These
-  include the DBX XML being identical to DbxEdit's on 31,404 files, the FBRB round trips, terrain against the
-  in-game samples, and the level loader against its snapshot. The Python implementation stays as the reference
-  until then.
-- **Measured, not assumed:** each milestone records load and build times before and after.
-- **Toolchain** (E0, 2026-11-16): Rust 1.100.0 (pinned in `rust/rust-toolchain.toml`), the Cargo workspace `rust/`
-  (`bc2-formats`, `bc2-py`), maturin for the Python module; `run_tests.py` runs `cargo fmt`, clippy and the tests
-  (quick) and the corpus checks (game), and skips them on a machine without Rust (README.md, "The Rust core").
-- **Two DBX trees** (E0b, 2026-11-16; measured in `rust/BENCHMARKS.md`):
-  - `dbx::DbxTree<'a>` (`parse_tree`), **read-only**: every element of a file in one vector in file order (each
-    knows where its subtree ends), every attribute in another, strings and values borrowed from the file's bytes.
-    A few allocations per file however large; what a reader of many files keeps (loading a level, the corpus
-    checks, the Python bindings, which build their Python trees from it).
-  - `dbx::DbxFile` / `Element` (`parse`), **owned and editable**: what `dbx::write` takes and what E1's editing
-    path (the scene's changes, `levelwrite`) builds on. `parse` is `parse_tree` then `DbxTree::to_file`: one
-    reader, so the two cannot drift apart; `Node::to_element` copies one subtree out.
-  - Trade-offs for E1: a `DbxTree` borrows its file's bytes, so whatever holds trees must hold the bytes too, and
-    longer (Rust does not let one struct hold the bytes and a tree borrowing them, so the scene keeps the bytes in
-    its own store and the trees beside it, or re-parses). It cannot be edited: an edit converts the partitions it
-    touches to `DbxFile` (about the old parse's cost per partition) and writes those; untouched partitions stay
-    compact and can be written back as their original bytes. Positions are 32-bit (files under 4 GiB;
-    `DbxError::TooLarge` beyond).
-- **The scene** (E1a, 2026-11-16; `rust/bc2-scene`, measured in `rust/BENCHMARKS.md`):
-  - **What a level load costs was measured first.** With the Rust DBX reader a whole `level.load` took 6-15 s, of
-    which 85-95 % was NavKit's collision index: `mesh_aliases` reads and regex-scans every converted XML file of the
-    level and the shared data (17,589 files, 205 MB on MP_005) and `havok_index` globs the same folders again. The
-    height field, water and Havok triangles were 0.1-0.2 s together. So the port order was the index, then the
-    readers; the index is one walk per folder with the subfolders and files on all cores.
-  - **`bc2_scene::scene::load`** builds what `level.py` builds (entities, blueprint types, categories, teams,
-    outlines, collision, terrain, water) on the compact `DbxTree`, the entity pipeline and the geometry at once.
-    The caller finds the files and prepares / unpacks (those run tools and write); `LoadOptions` names them. Python's
-    `level.load` keeps its own element trees for `Entity.element` (the scene's `Source` says where each entity's
-    element is) and does the world-space transform in NumPy, so its results stay bit for bit the Python loader's.
-  - **Editing:** entities are owned and mutable (`set_transform`, `changed`); collision is kept once per blueprint
-    in local space and placed by each entity's transform (`world_triangles`), the instancing the editor's view
-    needs (a move changes one matrix, no triangles are copied); the partitions' bytes are kept (`file`, `tree`), so
-    the trees are re-read on demand rather than held (the "Two DBX trees" trade-off: no self-borrowing struct), and
-    a partition that is edited converts to `DbxFile` for `levelwrite`.
-  - **The alias table** (E1e, 2026-11-16): each blueprint's `Mesh` is read from its binary `.dbx`
-    (`dbx::field_ref`: what `xmlinst.field_ref` finds in the XML, without building the text), the converted XML only
-    where the binary cannot answer (an empty *deleted* marker whose XML was left over - MP_005 has one with a
-    `Mesh` -, a text or damaged file). The XML files still decide which partitions count and in which order, as
-    NavKit's reference does, so both backends give the same table (all 37 prepared levels). Measured, the binary
-    alone did not make the index faster: opening 17,600 files costs about the same whatever their size
-    (`rust/BENCHMARKS.md`, "The alias table"). So each answer is also **cached** per data folder, keyed by the size
-    and modification time of the XML file and of its `.dbx` (from the folder listing the index makes anyway): an
-    unchanged level is indexed without opening a partition (MP_005 0.36 -> 0.11 s), a changed file is read again,
-    a damaged or foreign cache file is ignored and replaced, a write is a temporary file renamed over the old one,
-    and an error writing is ignored. The cache lives outside the game data (`%LOCALAPPDATA%\bfbc2-tool-suite\cache\
-    collision`, or `BFBC2_COLLISION_CACHE`; `0` turns it off); the index is the same with or without it.
-  - **NavKit's own collision readers** (`detailed`, `ladders`, `navsample_offline`, `navwater_mesh`) read through
-    `bfbc2core.collision` (`havok_index`, `index`, `blueprint_triangles`), so they run on the Rust core too, with
-    their output unchanged (byte for byte on four levels, `rust/BENCHMARKS.md`). `levelobjects.py` (NavKit's
-    prepare step and the Python reference) is unchanged.
-  - **Still open for E1:** new / deleted entities and field edits (with `levelwrite`), undo; a level that is not
-    prepared still needs NavKit's prepare (unpack and DbxEdit's XML) before it loads.
-- **The writers** (E1b, 2026-11-16; measured in `rust/BENCHMARKS.md`): `dbx.write` runs in Rust
-  (`dbx::Writer`, element by element, driven straight from the Python tree: the Python writer's bytes on every
-  corpus file, as read and edited) and bundles are packed in Rust (`fbrb::pack_path`, `bfbc2core.fbrb.pack`:
-  FbrbTool's bytes on all 1,086 bundles of the game copy, unpacked and packed again). FbrbTool's gzip is .NET's
-  `GZipStream`, which is zlib at level 6, so `bc2_formats::zlib` is a byte-exact port of zlib's lazy deflate (the
-  Rust deflaters choose other matches). `levelwrite` builds on both; unpacking stays with FbrbTool.
-- **Shader databases and cull trees** (E1c, 2026-11-16; measured in `rust/BENCHMARKS.md`):
-  - `bc2_formats::shaderdb` reads and writes every database the suite reads (PC Dx9 / Dx10 / Dx11, Xbox 360 v120
-    and BF1943's v117), records as slices of the file; `shaderdb.py`'s `ShaderDb.parse` / `to_bytes` use it with the
-    Python code as the fallback. Identical on all 745 databases of the game copy, OPFOR's Xbox and BF1943 levels and
-    work folders, and on the four WW2 levels' merges.
-  - The profile put the merge's time in an algorithm (every name against every needed path), fixed in Python
-    (`needed_test`); the merge stayed Python then, as the WW2 tools drove `Merger` directly (in Rust since round OR3a:
-    `shaderdb.merger`, `bc2_native.ShaderMerger`). A level's shaders-step merge:
-    40 -> 26 s, of which 20 s is now reading the databases out of the bundles (three reads per level where one would
-    do: a caller change).
-  - `bc2_formats::culltree` reads the element stream `culltree.py`'s `Doc` reads and finds the `--ref-dir` levels on
-    all cores (an add run 190 -> 61 s). The tree builder and writer stay Python (seconds per run). For the editor,
-    cull trees are DBX partitions: E1's `levelwrite` writes them with the other partitions.
-- **The converter pipeline and NavKit** (E1d, 2026-11-16; `rust/BENCHMARKS.md`, "The converter pipeline and
-  NavKit"):
-  - **Profiled first.** A WW2 level build (coral_sea) spent half its time in `fbrb.read`: the converters read
-    BFBC2's partitions one at a time through `meshview.Index.read`, and a bundle is one gzip stream, so each read
-    decompressed its bundle up to the entry. Not a format to port but a read pattern: `meshview.Partitions` reads a
-    bundle's partitions in one pass and keeps them (coral_sea's grid step 777 -> 101 s, the build 1,293 -> 667 s).
-    Texture, mesh and Havok conversion were under 4 s of a level build; texture conversion is ported anyway
-    (`bc2-convert`), as Wake's steps convert all 704 BF1943 textures (48 s -> 0.4 s).
-  - **NavKit:** 62 % of a build was one question asked 142 million times (which kept surface of a neighbouring column
-    links to this one); the four walks that ask it, and the floods of the walkability rules, are ported whole
-    (`bc2-navbuild`), so the calls stay in Rust. The floats are computed as the reference computes them (NumPy 2's
-    float32 / float64 promotion, Python's rounding), so the path data is byte-identical.
-  - **Still in Python, by the profile:** the HLSL compiles of the shader translation (9 % of a level build; the
-    compiler, not Python, takes the time - running compiles on several threads is the open gain), the DBX trees
-    Python builds (10 %), the shader-database parsing (the shader databases are E1c's), OPFOR's own donor scoring
-    (`wake_shaders.role_score`, 8 %), NavKit's remaining walkability rules (`stair_slope`, `narrow_lips`,
-    `headroom`: 1-5 % each).
+### 3.9 UX and workflow
 
-### 3.9 UX and workflow (draft, 2026-11-16)
+The editor is one window: a top bar, the docked views and panels, and a status line, in the suite's design language
+(`design/project/README.md`). **Workspaces** are editing methods (`workspace.rs`; the switcher's order is
+`help::WORKSPACES`): View (read only), Objects, Terrain, Vegetation (its brushes are not built: EDIT-01), Gameplay and
+AI. A workspace decides what can be selected, which tools and context-menu entries it offers, and which panels open.
+Every action is one entry of the action registry (`actions.rs`) and appears in the menus, the context menus, the
+command palette and Help (3.10, item 8). The start flow is round G4's (3.10): Open project, Edit existing level,
+Create level.
 
-The 2026-11-16 draft (start screen, main window, workspaces, build / install / play-test, guard rails, getting
-started) moved to `bfo:docs/plans/map-editor.md` in round KB2; what was built is 3.10's "Done in round" lists (the start flow is
-round G4's, the Problems panel V1's, Install / Uninstall 3.12's) and the editor's README. One guard rail of
-the draft is built and stays here:
+One guard rail is the editor's own:
 - One editor per project (round QW2, audit AU1 R4): an open project holds `<project>.mapedit.json.lock`; a
   second editor refuses it in words, a lock whose process is gone is taken over, and a save first checks that the
   file is still the one this editor read or wrote (modified time and length), else writes nothing and says so.
 
-### 3.10 Parity with modern editors (the user, 2026-11-18)
+### 3.10 Parity with modern editors
 
-The editor matches what modders expect from modern engine editors (Unreal, Unity, Frostbite-era tools). Core
-features, beyond 3.1 - 3.9, each in the operation log and undoable like any edit:
+The editor is to match what modders expect from modern engine editors (Unreal, Unity, Frostbite-era tools), each
+feature in the operation log and undoable like any edit. The list (the user, 2026-11-18) and where each item stands:
 
-1. **Prefabs and groups.** Save a selection as a prefab (a checkpoint, a fortified position) and place it anywhere;
-   edits to the prefab can update its instances; group and ungroup in place.
-2. **Layers and outliner control.** Layers with hide, isolate, lock and a colour; folders in the outliner; hidden
-   objects stay in the build unless excluded.
-3. **Snapping and placement.** To the grid, by angle, to vertices and edges, and **to surfaces**: an object dropped
-   or dragged onto terrain or a mesh sits on it, optionally aligned to the surface normal. **Sinking below the
-   surface** (the user, 2026-11-18): a sink depth (metres, or a fraction of the object's height) pushes the object
-   partly underground along the surface normal or straight down - a rock half buried, a bunker sunk into a hill - and
-   stays with it when it is moved again. Align and distribute tools; a ruler and distance read-out.
-4. **Several viewports.** Top, side and front orthographic views beside the 3D view, each with its own camera.
-5. **Viewport modes.** Lit with the game's own shaders (the shader translator and shaderview), unlit, wireframe,
-   collision, navmesh and cull-tree views.
-6. **Terrain sculpting and painting** as core tools, not only stage 2: raise, lower, smooth and flatten brushes;
-   texture-layer painting under the terrain-patch rules (the mask atlas layout of the donor); a foliage and scatter
-   brush whose objects pass the safe-to-place rules.
-7. **Splines.** Roads, fences, rivers and AI patrol routes edited by control points.
-8. **Search everywhere.** A command palette (Ctrl+Shift+P for actions, Ctrl+P for assets and objects).
-9. **Autosave and crash recovery** of the project and its log.
-10. **Copy and paste** between maps and projects, references kept or reported.
-11. **Performance budgets.** Live counts against the engine's limits (draw calls, entities, memory, cull-tree
-    slots), warnings in the Problems panel as a map nears them.
-12. **Version control.** Project history with diffs between versions and branches, on top of the data-only project
-    format (which is already friendly to `git`).
+1. **Prefabs and groups.** Group and ungroup are built; prefabs (a saved selection placed anywhere, its instances
+   updated) are task EDIT-03.
+2. **Layers and outliner control.** Built: layers with hide, isolate, lock and a colour; folders in the outliner.
+3. **Snapping and placement.** Built: to the grid, by angle and to surfaces (terrain or a mesh, optionally aligned to
+   the normal), with a sink depth that pushes an object partly underground and stays with it when it moves (round
+   E2b); align and distribute; the ruler.
+4. **Several viewports.** Built: top, side and front orthographic views beside the 3D view, each with its own camera.
+5. **Viewport modes.** Built: lit, unlit, wireframe, collision, navmesh and cull tree (round E2b), and the
+   game-accurate view with DICE's own shaders (3.11).
+6. **Terrain sculpting and painting.** Built: rounds E5 and E5-rest (3.12). A foliage and scatter brush is EDIT-01;
+   what E5-rest left is EDIT-10.
+7. **Splines** (roads, fences, rivers, patrol routes by control points): EDIT-09.
+8. **Search everywhere.** Built: the command palette (Ctrl+Shift+P) over the action registry, and the outliner's
+   search.
+9. **Autosave and crash recovery.** Built: the journal (3.1) and the start screen's offer of a newer autosave (round
+   G4).
+10. **Copy and paste.** Built within a project: Paste is a deep duplicate (round XF1). Between projects: not checked in
+    code.
+11. **Performance budgets** (live counts against the engine's limits): not built, no task yet.
+12. **Version control.** History (undo to any step) and the Diff panel against the base or another level (3.12,
+    "Round EX1") are built; branches between project versions are not.
 
-**Decisions on G1's first version** (the user, 2026-11-18): ADRs 0005-0008 (`docs/decisions/`) (moved in KB2).
+**Decisions on G1's first version** are in decision records 0005 to 0008.
+
+The rounds that built the editor, in order:
 
 *Done in round G2 (2026-11-18; `rust/BENCHMARKS.md` "G2"):* the labels by faction (`LevelDescription`'s
 `FactionTeam1` / `FactionTeam2` read through the content profile: `FactionRUS` is RU, NVA or JP; T1 / T2 where the
@@ -757,10 +616,11 @@ shape is read from the level's partitions, never made up (`rust/bc2-editor/src/o
   intact and destroyed (`Destruction::Stage`), up / down arrows and Page Up / Page Down, and says plainly when a
   blueprint's collision is one piece in its files.
 
-**Later:** the features the user deferred on 2026-11-18 (scripting and plugins, customisable hotkeys, a live
-connection to the running game): `bfo:docs/plans/map-editor.md` (moved in KB2).
+Not built, by task: the authoring block with prefabs and the logic graph (EDIT-03), vegetation (EDIT-01), the weather
+editor (EDIT-02), the level look panel (EDIT-08), splines (EDIT-09), the asset viewer (EDIT-07) and the AI workspaces
+of section 10 (EDIT-12).
 
-### 3.11 Game-accurate rendering (round R5, 2026-11-18: study and prototype)
+### 3.11 Game-accurate rendering
 
 The goal of 3.10 ("live rendering"): terrain, buildings and objects in the 3D view look as they do in BFBC2 on PC under
 Direct3D 11. This section is what the game draws (read from its data), the two routes compared, the route chosen and
@@ -986,13 +846,12 @@ The editor keeps wgpu for its own drawing (the editor's view, the overlays, coll
    was never written, the water's alpha was 0 everywhere and the black sea floor showed to the horizon (R5d's
    "haze" reading of the deep sea was wrong: no fog is needed). DICE's levels draw bit for bit as before.
 
-### 3.12 Exporting a level as a new multiplayer level (round E3, 2026-11-18: study and first export)
+### 3.12 Exporting a level as a new multiplayer level
 
-The user's goal for the export: ADRs 0005-0008 (`docs/decisions/`). A campaign level is exported as a NEW multiplayer level; no
-original is ever written. Built in round E3:
-`bc2_levelwrite::{export, mpconvert, culltree}`, the `mapexport` binary, the editor's Export window
-(`bc2-editor/src/export_ui.rs`), and OPFOR's `src\tools\mapedit\mapedit_install.py` (the install moved into the
-suite as `bc2_install::mapedit` in round OR6).
+A level, campaign or multiplayer, is exported as a NEW multiplayer level; no original is ever written (decision record
+0006). Round E3 built `bc2_levelwrite::{export, mpconvert, culltree}`, the `mapexport` program and the editor's Export
+window (`bc2-editor/src/export_ui.rs`); the install is `bc2_install::mapedit`. The rounds after it are the subsections
+below.
 
 #### What a campaign level lacks for multiplayer (from the data)
 
@@ -1125,8 +984,8 @@ his Aurora Conquest).
 - the cull tree is one preorder tree, every slotted object has its own slot, and every slot is a leaf.
 
 **Install and uninstall.** The install is `bc2_install::mapedit` (round OR6, "OPFOR in Rust": `bfbc2 install
-mapedit plan | apply | revert | status`; the editor's Install dialog calls it in process, and Project OPFOR's
-`src\tools\mapedit\mapedit_install.py` runs the command - its Python, rounds E3 to E3d, was retired after OR6's
+mapedit plan | apply | revert | status`; the editor's Install dialog calls it in process; the Python install of
+rounds E3 to E3d, OPFOR's `mapedit_install.py`, was retired after OR6's
 parity proof). `plan <stage>` runs the check, then builds the shared files into `work\mapedit\<lv>\shared` (removed
 when the run goes through) and prints every change. `apply` installs in WW2's order, and every check runs before the
 first write (spec/transforms/install.md section 2):
@@ -1449,7 +1308,7 @@ squads)"). The editor's Export window shows the same lines and keeps Export disa
   target era's (`FactionRUS` is RU, NVA or JP); Help names the target.
 - **Install**: "Install..." runs the install's plan of the stage on a worker and shows what an install changes;
   "Install now" (the game closed) applies it; "Uninstall..." asks, then reverts the level (in process since round
-  OR6, `bc2_install::mapedit`; before, OPFOR's `mapedit_install.py --plan / --apply / --revert`).
+  OR6, `bc2_install::mapedit`).
   The install side was already mode-free (`maps.ini` gets `<Mode>=Levels/<LV>` with the stage's mode, now `Rush`,
   `Squad Rush`, `Squad Deathmatch` too; one exported level is one mode, as DICE's mode levels are); `--check-game`
   checks a stage against the real game copy while installing into a scratch copy.
@@ -1511,8 +1370,6 @@ picture is `loadingScreens/<id>` and nothing of a stock level is renamed.
   two new lines: the names' rules on the stage, and *names agree* (the description, the menus' list items, every
   `package.mft` block and `bundleManifest` line name the same level, and the name key names the picture staged) -
   section 8's checksum crash and black loading screen.
-- OPFOR's `mapedit_install.py` describes the per-language texts and the browser row; its install was already
-  name-driven (`[<ID>]`, `Levels/<ID>`, `levels/<id>/`).
 
 **Preview export.** After a build, the stage opens read only as a level (`compare::stage_level`: the stage's bundles in
 front of the targets its registration names, prepared like a Package level into the editor's cache), beside the
@@ -1673,12 +1530,11 @@ byte for byte but the intended changes, every check line passing; install and re
   painted (`material_overlay`); the game-accurate view takes the heights of a stroke under way every 150 ms. The
   toolbar has the layer, "Paired material", "Lighten", "Re-shade sculpted area", "Widen range" and "Add material".
 - **Left**: the per-shader tiled-layer model for the 16 terrains whose layers are not one kind each, growing the atlas,
-  the formats of SP_04's and SP_006's colour maps, and the in-game playtest.
 
-## 4. Stage 2: new maps from imported or randomized terrain
+## 4. Stage 2: new maps from imported or generated terrain
 
-The stage 2 and stage 3 plan (terrain sources, the new-level shell, populating, terrain collision, new
-models): `bfo:docs/plans/map-editor.md` (moved in KB2). Built so far:
+Stage 2 makes a new map on a base level's shell from a height map or from the terrain generator (Create level, 3.10,
+"Done in round G4"). New models and new collision for them are not built. What is built:
 - **Terrain writer:** done for a generated terrain (rounds E5, TG1 and TG2, `spec/transforms/terrain_gen.md`): the
   main block and the ring from new heights (`bc2_formats::terrain_codec`), the material map, a rule-layer
   VisualTerrain and the visual water from a donor's (`visual_terrain`, `water::VisualWaterFile`), the colour /
@@ -1688,49 +1544,54 @@ models): `bfo:docs/plans/map-editor.md` (moved in KB2). Built so far:
 
   The terrain-patch rule applies: the material/mask atlas layout must match the donor's, or tiled cells draw black.
 
+The generator's leftovers are EDIT-11.
 
-## 5. Order of work (rough)
+## 5. Order of work
 
-The 2026-11-16 order (E0 - E6, S2, S3) with the status the early rounds wrote into it: `bfo:docs/plans/map-editor.md` (moved in KB2).
-The rounds since, with the live queue, are in `ROADMAP.md`.
+The editor's open work is in the task registry (the `EDIT-*` tasks) and `ROADMAP.md`.
 
 ## 6. Rulings on the open questions (the user, 2026-11-16)
 
-The user's four rulings (stock maps never overwritten; projects data-only and shareable; the level installer
-in the suite; every game mode, custom modes included): ADRs 0005-0008 (`docs/decisions/`) (moved in KB2).
+This page refers to these rulings by number:
+
+1. Stock maps are never overwritten; a custom map may be replaced by a later build of its own project (decision record
+   0006).
+2. Projects are data only and shareable (decision record 0007).
+3. The level installer is a library in the suite (built as `bc2_install::mapedit`).
+4. Every game mode is supported, custom modes included, as data (decision record 0008).
 
 ## 7. Still open
 
-The WW2 AI mode's timing and custom modes that need engine work: `bfo:docs/plans/map-editor.md`, "Still open" (moved in KB2).
+Two questions have no round yet: custom game modes that need engine changes rather than data, and a WW2 mode for the
+bots on Pacific War maps.
 
-## 8. Known risks (from OPFOR's records)
+## 8. Known risks
 
-The validation gate checks each of these, or the design avoids it.
+Each of these crashes the game or breaks a level, and the export or `mapexport check` prevents it. The spec rule holds
+the evidence.
 
-| Risk | Source |
-|---|---|
-| A level registered while its bundles are missing, or a new name not registered: the level checksum crashes at start-up | `spec/model/registration.md`; `bfo:docs/engine/bundles-registration.md`; `wake_install.register` |
-| A placement whose blueprint references resolve nowhere: null blueprint in the checksum (0x6EFCA4) | `wake_install.py` |
-| A model-group member's physics part count differs from the group's (0xAB4E58) | OPFOR DEVELOPMENT_NOTES.md (private research notes) |
-| Streaming wave data placed in a level bundle (0x49EDF4); waves hidden by deleted markers (0xFF2AC2) | `wake_install.py` |
-| A description whose GameMode does not resolve (0x74EAB3, Coral Sea) | `wake_install.py` |
-| A mesh part with no shader vertex layout; console-only shader entries; a mesh brought in without entries in the level's databases (0x98BD6E: a null program read in the draw-record builder 0x98BCE0) - the export adds them and `mapexport check` refuses a mesh without them (round XF1, 3.12; spec SHDB-LVL-1/2, RNDR-DRAW-6) | `wake_install.py`; `spec/transforms/console.md` (the console resource formats) |
-| A level missing from LevelListQuery: in no menu; a `_NAME` prefix mismatch: a black loading screen; a key shared by two modes: blank browser rows (2026-11-16) - the names' rules and *names agree* of `mapexport check` (round EX1, 3.12) | OPFOR research notes; commit 6f809e1 |
-| An object at cull slot 0: draws see-through and cannot be destroyed | `bfbc2-culltree` |
-| A terrain mask atlas that differs from the donor's: black terrain cells | `spec/formats/terrain.md` (TERR-VT-3, tiled and rule layers) |
+| Risk | How the editor prevents it | Spec |
+|---|---|---|
+| A level registered while its bundles are missing, or a new name not registered: the start-up checksum crashes | registration is written last and undone first (3.12, "Install and uninstall") | CSUM-CHK-2, REG-NEW-4 |
+| A placement whose blueprint's references resolve nowhere: a null blueprint read in the checksum (0x6EFCA4) | `mapexport check` resolves every reference of the level (3.12, "Building it") | CSUM-CHK-3, REF-RES-5 |
+| A model-group member's physics part count differs from the group's (0xAB4E58) | each edited group's physics is laid out again; `mapexport check` holds every group to DICE's rules (3.1) | LEVEL-MG-4 |
+| Streaming wave data placed in a level bundle (0x49EDF4) | `mapexport check` refuses a staged bundle holding such an entry | SND-STRM-1 |
+| A wave reference that does not resolve: a null wave in a sampler (0xFF2AC2) | the closure copies what the level's sounds name (3.12, "Round E3d") *(inferred)* | SND-NULL-1 |
+| A description whose GameMode does not resolve (0x74EAB3, Coral Sea) | the description is the donor's, with the target era's game mode | LEVEL-DESC-2 |
+| A mesh without entries in the level's shader databases (0x98BD6E: a null program read in the draw-record builder 0x98BCE0) | the export merges the entries; `mapexport check` refuses a mesh without them (3.12, "Round XF1") | RNDR-DRAW-6, SHDB-LVL-1, SHDB-LVL-2 |
+| A level missing from LevelListQuery: in no menu; a `_NAME` prefix mismatch: a black loading screen; a key shared by two modes: blank browser rows | the names' rules and *names agree* of `mapexport check` (3.12, "Round EX1") | LEVEL-DESC-1, LVL-DESC-2, XVAL-NAME-1 to 6 |
+| An object at cull slot 0: it draws see-through and cannot be destroyed | each object takes its own blueprint's cull shape; `mapexport check` refuses slot 0 (3.12, "Round XF1") | CULL-SLOT-3 |
+| A terrain mask atlas that differs from the donor's: black tiled cells | the paint writer keeps the terrain's own atlas layout *(inferred)* | TERR-VT-3, RNDR-TERR-3, TEDIT-ATL-1 |
 
-## 9. Folding the older GUIs into the editor (rounds GR1 on, 2026-11-20)
+## 9. Folding the older GUIs into the editor
 
-The user's plan (2026-11-19): for each of the suite's older GUIs, list what it does that the editor
-(`rust/bc2-editor`, `bfbc2-editor`) does not, add that to the editor, then retire the GUI - removed from the
-repository and from the hub's launcher, its docs pointing at the editor. The hub (`BFBC2 Tool Suite.pyw`) stays as
-the launcher. The planned AI behaviour simulator, bot AI debugger and tactical map tools become editor workspaces
-later, not tools of their own (section 10; their placeholder folders were deleted in round FM1). This replaces 3.8's "each Python GUI stays until its replacement works" with an
-order: the Map Inspector (GR1), the Navigation Studio (GR2), the mesh viewer's page (GR3), DbxEditGUI (GR4, the last C#);
-LevelDiff, which has no window, became the editor's Diff panel and a `bfbc2.exe leveldiff` command in round EX1 (9.5).
+For each of the suite's older GUIs, round GR1 listed what it did that the editor did not, the rounds added that to the
+editor, and the GUI was retired: removed from the repository, its record in `docs/dev/reference/retired-tools.md`. The
+order was the Map Inspector (GR1), the Navigation Studio (GR2), the mesh viewer's page (GR3) and DbxEditGUI (GR4, the
+last C#); LevelDiff, which had no window, became the editor's Diff panel and `bfbc2.exe leveldiff` in round EX1 (9.5).
+The planned AI tools become editor workspaces, not tools of their own (section 10).
 
-What each does, whether the editor has it (round GR1's read of their code and READMEs), and the plan. "Partly"
-says which part.
+Each table lists what the GUI did, whether the editor has it, and what stays. "Partly" says which part.
 
 ### 9.1 Map Inspector (`bfbc2-map-inspector/inspector.py`, a folder deleted in FM1): retired in GR1
 
@@ -1771,8 +1632,8 @@ where each feature went (this table) until round FM1 moved the plan to `bfbc2-ma
 | Edit mode: walkable / unwalkable regions, seed, unseed, link areas, add or remove a route edge, traversals (ladder, jump, vault, drop), notes; `navtune.json` with who and when; undo, redo, save, reload | **Added in GR2**: the Navigation edits panel's tools (and the AI ground menu's), each edit an operation of the project's log (`Op::NavAdd` / `NavRemove` / `NavLoad`, `bc2_levelwrite::navedit`): undo, redo, autosave and save with the project; the side file written and read in `navtune`'s form (the Rust core's `navtune::dumps` / `validate` / `summary`); `when` is UTC | Placing spawners and orders, routes and cross-domain links: E5a |
 | Build with these edits (`navkit apply` in the background, its log), open the result, install into the game, restore DICE's original, the report | **Added in GR2**: `bfbc2.exe navkit apply / install / restore` (Python `navkit.py` without the binary). **Round NK6**: Build runs in process (`nav::start_apply`: `bc2_navbuild::apply` on a `Task`, the lines streamed, Cancel stopping it between the build's steps; byte-identical to the `bfbc2.exe` child on 15 of 15 regression levels); install and restore show their plan (what they write in the game copy's AI path data) in a confirm dialog first | - |
 | DICE's data edited additively (links, edges, traversals) into a copy | **Added in GR2** (a DICE base: region tools disabled with the reason) | - |
-| Compare with a reference AI layer (`level:`, `xbox:`, a level XML): spawners, orders, objectives, path outlines, filters, the nearest route node, export JSON | **Added in GR2**: the Navigation panel's Compare (read from the partitions in Rust: `level:`, `xbox:`, a `.dbx` or the `.xml` beside one), markers in `view-ref-*`, filters, a marker clicked shows its nearest NavKit node, Export JSON | `overlay.py --reference` stays a command |
-| Anomaly overlay: spawns on small islands, orders without a node, sliver areas, lonely nodes; export JSON | **Added in GR2** (layers, counts, the anomaly colouring, Export JSON) | `overlay.py --anomalies` stays a command |
+| Compare with a reference AI layer (`level:`, `xbox:`, a level XML): spawners, orders, objectives, path outlines, filters, the nearest route node, export JSON | **Added in GR2**: the Navigation panel's Compare (read from the partitions in Rust: `level:`, `xbox:`, a `.dbx` or the `.xml` beside one), markers in `view-ref-*`, filters, a marker clicked shows its nearest NavKit node, Export JSON | - |
+| Anomaly overlay: spawns on small islands, orders without a node, sliver areas, lonely nodes; export JSON | **Added in GR2** (layers, counts, the anomaly colouring, Export JSON) | - |
 | Panels: per-file figures, islands largest first with fly-to, spawns off the main network, the selected area (sector, tile, layer, cells, island); hover shows the area | **Added in GR2**: Navigation (files, figures, selection), Islands and spawns; the hover's area beside the pointer | - |
 | Camera, `--screenshot` for tests | Yes (`bfbc2-editor <level> --navmesh` opens the navigation) | - |
 
@@ -1782,16 +1643,16 @@ SP_01, ONS_MP_004, ONS_MP_002 and SP_009, both files each - the summary, areas, 
 the five colourings' classes, the difference figures, the spawns' islands, the islands' gaps, the anomalies and 12
 path tests - and the compare layers of ONS_MP_004 and MP_002 against `level:ons_mp_002`, SP_009 against `level:sp_01`
 and the WW2 level GUADAL_CANAL's own layer: all identical. `tests/gr2.rs` drives the workspace headless and runs the
-edit, build, install and restore round trip on a scratch OPFOR copy. The folder keeps `overlay.py` (its README says
-only that); OPFOR's code never called the Studio.
+edit, build, install and restore round trip on a scratch copy of the game's files. `overlay.py` went with the Python
+(decision record 0001).
 
 ### 9.3 Mesh viewer (`bfbc2-mesh-viewer/meshview.py`): its page retired in GR3
 
 The mesh viewer's GUI was the page for a browser it wrote (`meshview.py <mesh>`: three.js, the models embedded). Round
 GR3 read `meshview.py` and the page's script for every feature, added what the editor lacked as the **Asset preview**
 panel (`src/preview.rs`, `src/app/previewui.rs`; a tab beside Properties, shown when an asset is picked) and the asset
-browser's **Meshes** mode, then retired the page. The picture command line stays (`meshview.py <mesh> [--view]
-[--size]`, `bfbc2.exe meshview`), and so does `meshview.py` as the library other tools read the game copy through.
+browser's **Meshes** mode, then retired the page. The picture command line stays as `bfbc2.exe meshview`, and `bc2_convert::meshview` is the
+library other tools read meshes through.
 
 | Feature | In the editor? | Plan |
 |---|---|---|
@@ -1866,21 +1727,12 @@ window headless (Apply gives `dbxedit edit setfield=`'s bytes) and the project r
 | `--match-objects` (placed objects paired by blueprint and position), `--type`, `--ignore`, `--summary`, `--all`, `--json`; exit codes 0 / 1 / 2 / 3 | **Added in EX1**: `bfbc2.exe leveldiff` (the hub's Level diff tab, OPFOR's `opforcore.paths.leveldiff()`) | - |
 | (no window) | **Added in EX1**: the Diff panel (Compare with base, Compare with level, the export's preview), the differences drawn in the 3D view | - |
 
-## 10. Planned workspaces: tactical authoring, the bot AI debugger, the AI behaviour simulator (round FM1, 2026-11-20)
+## 10. Planned workspaces: tactical authoring, the bot AI debugger, the AI behaviour simulator
 
-Moved to battlefield-opfor's knowledge base in round KB2 (2026-11-28): `bfo:docs/plans/map-editor.md`, "Planned workspaces". Three tools
-of `docs/dev/explanation/architecture.md`'s first plan (2026-10-16), never built, became workspaces of the editor (round FM1, 2026-11-20);
-nothing here is scheduled: each waits for Project OPFOR's bot layer (`ROADMAP.md`).
+Three tools of the suite's first plan, never built, are to be workspaces of the editor (task EDIT-12):
 
-### 10.1 Tactical authoring (milestone M7, when OPFOR's bot layer takes shape)
-
-Candidate cover, firing positions, routes and regions, corrected by hand, written to `<level>.tactical.json`: `bfo:docs/plans/map-editor.md`.
-
-### 10.2 The bot AI debugger (milestone M6, as soon as AI runs in OPFOR; first for the game's own AI)
-
-OPFOR's AI state streamed over 127.0.0.1 and drawn over the level, with a timeline and recordings: `bfo:docs/plans/map-editor.md`.
-
-### 10.3 The AI behaviour simulator (with OPFOR's bot layer, Goal 3)
-
-OPFOR's bot decision code run on simplified maps without the game: `bfo:docs/plans/map-editor.md`.
-
+- **Tactical authoring:** candidate cover, firing positions, routes and regions, corrected by hand. causeway's
+  tactical layer now generates cover and vantage points (`rust/bc2-causeway`).
+- **The bot AI debugger:** the bots' state streamed from the running game and drawn over the level, with a timeline
+  and recordings.
+- **The AI behaviour simulator:** the bots' decision code run on simplified maps without the game.

@@ -38,7 +38,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1450-1452"
+     "ref": "docs/dev/explanation/editor-architecture.md:1312-1313"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -55,11 +55,11 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1038-1042"
+     "ref": "docs/dev/explanation/editor-architecture.md:897-903"
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1413-1421"
+     "ref": "docs/dev/explanation/editor-architecture.md:1276-1283"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -101,7 +101,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1215-1221"
+     "ref": "docs/dev/explanation/editor-architecture.md:1077-1080"
     }
    ],
    "file": "spec/engine/levels.md",
@@ -126,11 +126,11 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1234-1240"
+     "ref": "docs/dev/explanation/editor-architecture.md:1101-1102"
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1715"
+     "ref": "docs/dev/explanation/editor-architecture.md:1582"
     }
    ],
    "file": "spec/engine/levels.md",

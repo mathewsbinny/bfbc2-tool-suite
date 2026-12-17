@@ -205,7 +205,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1067-1075"
+     "ref": "docs/dev/explanation/editor-architecture.md:929-936"
     }
    ],
    "file": "spec/model/registration.md",
@@ -221,7 +221,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1059-1062"
+     "ref": "docs/dev/explanation/editor-architecture.md:921-923"
     }
    ],
    "file": "spec/model/registration.md",
@@ -237,7 +237,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1052-1053"
+     "ref": "docs/dev/explanation/editor-architecture.md:1161-1165"
     },
     {
      "kind": "test",
@@ -265,7 +265,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1124-1140"
+     "ref": "docs/dev/explanation/editor-architecture.md:986-1000"
     }
    ],
    "file": "spec/model/registration.md",
@@ -277,7 +277,7 @@
    "evidence": [
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1045-1049"
+     "ref": "docs/dev/explanation/editor-architecture.md:907-910"
     },
     {
      "kind": "code",
@@ -321,7 +321,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1709"
+     "ref": "docs/dev/explanation/editor-architecture.md:1575"
     }
    ],
    "file": "spec/model/registration.md",
@@ -337,7 +337,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1710"
+     "ref": "docs/dev/explanation/editor-architecture.md:1576"
     }
    ],
    "file": "spec/model/registration.md",

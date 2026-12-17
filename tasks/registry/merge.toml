@@ -1,4 +1,18 @@
 [[task]]
+id = "docs-std2b"
+code = "DOCS-STD2B"
+title = "The suite's editor-architecture.md and spec/coverage.md rewritten as built"
+lane = "merge"
+repos = ["suite"]
+category = "docs"
+raised = "2026-12-12"
+started = "2026-12-16"
+parent = "docs-std0"
+depends = ["docs-std-suite"]
+body = "Round DOCS-STD2B (_rounds/docs-std2b/results.json): docs/dev/explanation/editor-architecture.md rewritten to the editor as built (173 KB to 157 KB): the plan-era parts (sections 2, 3.2, 3.3, 3.5, 3.8's Python history, 3.9, 3.10's list) now say what the code does and name the EDIT-* tasks for what is not built; every pointer to deleted bfo pages and KB2 notes gone; section 8's risks name their spec rules; section numbers and the subsection names code cites kept. The 66 spec citations of the page re-lined by the passage each rule cites (most were 2 to 5 lines off before). spec/COVERAGE.md renamed spec/coverage.md and rewritten: the matrix names the suite's crates, battlefield-opfor's host and xenolith's ports (no Project OPFOR pipeline columns, no SPG-era history columns), a per-chapter status table at 1,813 rules, how an observed rule is verified. spec/README.md, glossary.md and coverage.md carry front matter and are under docs-check's standard (.docs-check.toml, checks.yml, CONTRIBUTING.md, build-and-test.md). HOST-PATCH-DOCS-GEN registered (later), not small."
+source = "DOCS-STD2 (2026-12-12)"
+
+[[task]]
 id = "hk-code"
 code = "HK-CODE"
 title = "Housekeeping code items: BF1943 work reports in the Python's JSON form (serde_json preserve_order), TEST-DATA1, xenolith's version and migrate.py hint, the bots lint"
