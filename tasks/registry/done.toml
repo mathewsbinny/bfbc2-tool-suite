@@ -3630,6 +3630,21 @@ body = "Create Level's terrain : \"From a height map\" and \"Generate\" (the ter
 source = "ROADMAP Done (Process and specification); TR0 group EDITOR-3"
 
 [[task]]
+id = "editor-flaky"
+code = "EDITOR-FLAKY"
+title = "bc2-editor's view_tools frame-time test robust under machine load (fastest of 40 frames, a tool over budget measured again, at most 3 tries)"
+lane = "done"
+repos = ["suite"]
+category = "tooling"
+raised = "2026-12-16"
+started = "2026-12-17"
+done = "2026-12-17"
+owner = "suite-night"
+links = ["TRAIN8-PREP", "SUITE-NIGHT"]
+body = "Round SUITE-NIGHT (2026-12-17, _rounds/suite-night/results.json). TRAIN8-PREP saw placing_and_the_navigation_tools_are_view_tools fail twice under a RAM-starved machine (the navigation tool's median frame 22-26 ms against Select's 3-4 ms + 16) and pass on the same commit right after (7.8 / 9.4 ms). Each figure is now the fastest of its 40 frames, not the median, and a tool over Select's fastest + 16 ms is measured again, at most 3 times in all, before the test fails; the medians are still printed and named in the failure. Load only adds time and seldom slows every frame of three runs; work a tool adds to every frame slows the fastest too, so a real regression still fails. Kept in the ordinary test run (not an ignored bench), with the 16 ms budget unchanged."
+source = "_rounds/train8-prep/facts2.json"
+
+[[task]]
 id = "ep0"
 code = "EP0"
 title = "Research: engine patching for per-era data"
@@ -8701,6 +8716,23 @@ body = "The CI test audit's TEST-DATA1 item with the user's ruling of 2026-12-11
 source = "_rounds/ci-test-audit/results.json; _rounds/ci-32bit1/results.json follow_up"
 
 [[task]]
+id = "test-data2"
+code = "TEST-DATA2"
+title = "bfo's game tier (tools/game_tier.ps1) run by bc2tools test game; xenolith's bundle_roundtrip moved to the suite's game tier"
+lane = "done"
+repos = ["suite", "xenolith"]
+category = "tooling"
+raised = "2026-12-16"
+started = "2026-12-17"
+done = "2026-12-17"
+owner = "suite-night"
+depends = ["test-data1"]
+version = "unreleased"
+links = ["TEST-DATA1", "CI-TEST-AUDIT", "SUITE-NIGHT"]
+body = "The rest of the CI test audit's TEST-DATA1 item, split out by round HK-CODE (2026-12-16): the suite's bc2tools test game also runs bfo's game tier (tools/game_tier.ps1 against BFO_ROOT, -Strict on a machine with the data), and xenolith's frostbite-core bundle_roundtrip test moves to the suite's game tier. Done in round SUITE-NIGHT (2026-12-17, _rounds/suite-night/results.json; branches suite-night in the suite and xenolith): bc2tools test game has two more entries, bfo-game (the game copy's tools/game_tier.ps1, BFO_ROOT set to it) and xenolith-bundle-roundtrip (cargo test --release -p frostbite-core --test bundle_roundtrip -- --ignored in a xenolith checkout: XENOLITH_ROOT, else a xenolith folder beside the suite or above it; on FROSTBITE_ROUNDTRIP_DIRS, else the retail install's Dist/win32/menu and levels/mp_005, bc2_gamefs::game::retail_install); a test's 'game tier: SKIPPED: <why>' lines are counted on the result line; --strict passes -Strict / BFO_GAME_TIER_STRICT and XENOLITH_GAME_TIER_STRICT. xenolith's test is ignored as 'game tier: ...' with the same defaults on its own (BFBC2_RETAIL, else <system drive>\\Games\\Battlefield Bad Company 2) and prints 'game tier: SKIPPED: <why>' without data; on the retail install: menu 17 bundles / 1,910 partitions and mp_005 4 / 2,089, all byte for byte, 24 s."
+source = "round HK-CODE (_rounds/hk-code/results.json)"
+
+[[task]]
 id = "test-gaps1"
 code = "TEST-GAPS1"
 title = "Fill the test gaps the CI test audit found: a synthetic Setup end-to-end, one shared launch.ini type, the network-guard coverage table, pad patch sites, the bot contract checks"
@@ -10277,6 +10309,22 @@ version = "0.29.0"
 benchmarks = ["XD2"]
 body = "The shader translator's differential proof widened : vertex shaders (xdiff --vs, the interpreter runs vfetch and exports) and every Xbox database (--db <level>, bfbc2:<level>) ..."
 source = "ROADMAP Done (The Rust core (`bc2_native`) and retiring the Python); TR0 group PROCESS"
+
+[[task]]
+id = "xen-pin-032"
+code = "XEN-PIN-032"
+title = "The suite's xenolith dependencies repinned from tag v0.3.1 to v0.3.2 (99d36ad)"
+lane = "done"
+repos = ["suite"]
+category = "repos"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+owner = "suite-night"
+version = "unreleased"
+links = ["HK-CODE", "SUITE-NIGHT"]
+body = "Round SUITE-NIGHT (2026-12-17, _rounds/suite-night/results.json): every xenolith dependency in rust/Cargo.toml (frostbite-core, xenolith-ledger, x360-containers, x360-granny, x360-havok, x360-frostbite, x360-xenos-shader, x360-frostbite-shaders) at tag v0.3.2 (99d36add, the HK-CODE release); rust/Cargo.lock (10 packages) and rust/bc2-causeway/Cargo.lock (9, through the suite's readers) relocked to it, no other package moved; the README's LGPL source note names v0.3.2 and its commit. Workspace build, clippy and tests, and bc2-causeway's, pass."
+source = "the coordinator's brief, 2026-12-17"
 
 [[task]]
 id = "xeno-bfbc1"
