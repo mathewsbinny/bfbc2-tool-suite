@@ -425,14 +425,19 @@ fn session_of(rel: &str, session_dirs: &BTreeSet<String>) -> (String, String, u8
     let base = usize::from(parts.first() == Some(&"_archive"));
     let round = parts.get(base).copied().unwrap_or_default().to_owned();
     let dir_parts = parts.len().saturating_sub(1);
-    if let Some(i) = parts.iter().take(dir_parts).position(|p| *p == "sessions")
+    let sessions_at = parts.iter().take(dir_parts).position(|p| *p == "sessions");
+    // the deepest folder holding a session.json (sessions may be grouped: sessions/<group>/<session>/)
+    for n in (1..=dir_parts).rev() {
+        let dir = parts.get(..n).unwrap_or_default().join("/");
+        if session_dirs.contains(&dir) {
+            let rank = if sessions_at.is_some_and(|i| i < n) { 3 } else { 2 };
+            return (round, dir, rank);
+        }
+    }
+    if let Some(i) = sessions_at
         && i + 1 < dir_parts
     {
         return (round, parts.get(..=i + 1).unwrap_or_default().join("/"), 3);
-    }
-    let parent = parts.get(..dir_parts).unwrap_or_default().join("/");
-    if session_dirs.contains(&parent) {
-        return (round, parent, 2);
     }
     let stem = rel.rsplit_once('.').map_or(rel, |(s, _)| s);
     (round, stem.to_owned(), 1)
@@ -1706,6 +1711,8 @@ mod tests {
             ("bot-live1".to_owned(), "_archive/bot-live1/host-logs/x".to_owned(), 1)
         );
         assert_eq!(session_of("r1/run/a/host.log", &dirs).2, 2);
+        let grouped: BTreeSet<String> = ["t8/sessions/g/s1".to_owned()].into_iter().collect();
+        assert_eq!(session_of("t8/sessions/g/s1/fc.dmp", &grouped).1, "t8/sessions/g/s1");
     }
 
     fn sighting(line: &str, path: &str, session: &str) -> Sighting {
