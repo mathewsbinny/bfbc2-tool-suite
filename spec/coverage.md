@@ -1,264 +1,212 @@
-# Specification coverage: every BFBC2 system against the tools, the rounds and the rules
+---
+title: Specification coverage
+type: reference
+audience: developer
+status: current
+owner: spec
+last-reviewed: 2026-12-16
+---
+# Specification coverage
 
-Which of BFBC2's systems the specification covers, which tools and rounds touch each one (now or queued in
-`ROADMAP.md`, and Project OPFOR BFBC2's WW2 / Onslaught pipeline and game module), and where the gaps are. Written by
-round SPG (2026-11-22); keep it current when a round adds a spec file or a system gains a tool. Rule counts are
-`rules.json`'s after SPG (the index, split into `rules/` by round SPLIT1 on 2026-11-27) (`python spec/trace.py --coverage` for the live numbers). Section 4 is round SPV1's
-verification census: every file's statuses before and after it, and what would verify each rule still observed.
+This page maps every BFBC2 system to the code that reads, writes or patches it and to the spec chapters that describe
+it, and says how far each chapter goes. Use it to find the chapter for a system and to see what is still thin. Keep it
+current when a round adds a chapter or a system gains a tool.
 
-**Status.** **covered**: the system's data and the engine's use of it are specified to the depth the planned work
-needs, most rules observed or better. **thin**: some rules, but the planned work needs more (a format without its
-engine side, an engine side without its data, or prose without rules). **none**: no rule.
+The numbers are from `bc2tools spec --coverage` on 2026-12-16 (suite main f816c15a); run it for live counts. It also
+lists the rules no test cites.
 
-**Tools named.** Suite crates: `bc2-formats`, `bc2-convert`, `bc2-render`, `bc2-editor` (the map editor),
-`bc2-levelwrite` (its export), `bc2-install`, `bc2-cli` (`bfbc2.exe`), `bc2-shader`. Suite Python folders by their
-short names (`bf1943-import`: dbxport, havokport, emitteratlas, xenos; `console-convert`, `shader-tools`,
-`anim-tools`, `model-tools`, `menu-tools`, `auto-navkit`, `stockmp-ai`, `culltree`, the test harness). OPFOR:
-`src/tools/ww2` (the WW2 port: `wake_*`, `bf1943_*`, `ww2_*`), `src/tools/onslaught` (the console port's stages),
-`src/dll` (the game module: hooks and patches in `BFBC2Game.exe`), `src/menus`, `src/tools/controller`.
+**Coverage.** **covered**: the system's data and the engine's use of it are specified to the depth the planned work
+needs, most rules observed or better. **thin**: some rules, but the work needs more (a format without its engine side,
+an engine side without its data, or prose without rules). **none**: no rule.
+
+**Code named.** The suite's crates (`bc2-formats`, `bc2-gamefs`, `bc2-convert`, `bc2-scene`, `bc2-render`,
+`bc2-editor` the map editor, `bc2-levelwrite` its export, `bc2-install`, `bc2-navbuild`, `bc2-causeway`,
+`bc2-stockmp`, `bc2-shader`, `bc2-menu`, `bc2-terragen`, `bc2-tools`, `bc2-cli`); battlefield-opfor's host
+(`opfor-host`: the hooks and patches in `BFBC2Game.exe`, the eras, the menus' patches) and its bots (`opfor-bots`);
+xenolith's ports (`ports/bf1943`, `ports/bfbc1`, `ports/bfbc2-console`) and middleware readers (`middleware/havok`,
+`middleware/granny`). Project OPFOR BFBC2, which held the first WW2 and Onslaught ports and the game module, is
+retired; spec evidence from it is cited as `opfor@<commit>:` (`README.md`, "Reading a rule").
 
 ## 1. The matrix
 
-| System | Tools now | Rounds queued / on hold | Spec files (rules) | Before SPG | After SPG | After SPG2 |
-|---|---|---|---|---|---|---|
-| **Containers**: FBRB, resources, BIGF, STFS, XISO | bc2-formats, fbrb tool, bc2-cli | PR1b-1 (one reader) | formats/fbrb (27), res (8), bigf (3), stfs (4), xiso (2) | covered | covered | as after SPG |
-| **DBX** binary / XML / types / references | bc2-formats, dbx tools, editor DBX inspector | PY1, PR1b-1 (one DBX document) | formats/dbx (28), xmlinst (4), model/types (27), references (19) | covered | covered | as after SPG |
-| **Bundles, precedence, registration, checksum** | bc2-formats, bc2-install, levelwrite export | IN1, OPFOR in Rust 2 | model/bundles (16), registration (18), engine/loading (13) | covered | covered | as after SPG |
-| **Level structure, modes, gameplay** | editor (E3, V1, VW2 mode layer), levelwrite, L1 study | E4, A1 | model/level (31), engine/levels (6), engine/gameplay (45), transforms/validation (59) | covered | covered | as after SPG |
-| **Game modes and eras** (GameModeData, the game mod 0 / 1, per-era resources, licence checks) | OPFOR's module (gamemode, levelfix, server_browser), bc2-install onslaught mode | UI0 - UI7, the battlefield-opfor era work | none -> **engine/gamemodes (24)** (GM0), **engine/eras (21)** (GM1), **engine/eras_n (13)** (GM4) | thin (GAME-MODE-1 - 8, MOD-MODE-1) | thin | GM0: covered statically: every reader of GameModeData's fields and of the game mod (33 + 8 instructions), the 26 mode-id compares, per-era resources, the licence checks, the authoring design; GM1: a decision and patch range for every reader for native eras 2 / 3 (45 ranges and 10 kept Vietnam checks digest-checked); GM4: every limit on the era count, the menu tracker's pages, the launcher pipe, a host era table for N eras (9 further ranges digest-checked); in-game checks pending |
-| **Terrain** (height field, patches, masks, destruction layer) | bc2-formats terrain, bc2-render, editor | E5 sculpt and paint, E7 | formats/terrain (19), RNDR-TERR (5), DSTR-TERR (4) | thin (no writer side) | thin: E5 needs the terrain writer rules (TERR open questions) | covered for E5: transforms/terrain_edit (15): what an edit writes, the atlas, flags, donors; SPG2-rest: covered for E7 too - the main block's tail (TERR-HF-4, 9 - 11: depth map, min / max tree, lower envelope) and the material map (TERR-MM-2 - 4) decoded, 30 of 30 re-encoded byte for byte |
-| **Water** | bc2-formats, bc2-render, wake_water | - | formats/water (8), RNDR-WATER (3) | covered | covered | as after SPG |
-| **Collision / Havok** | bc2-convert havokport, bc2-formats havok | OPFOR in Rust 4 | formats/havok (24), collision (9) | covered | covered (the material hash closed, MAT-SLOT-1) | as after SPG |
-| **Meshes, mesh sets** (PC and Xbox 360) | bc2-convert, mesh viewer (editor), console-convert | Dx9 port (hold) | formats/mesh (26) | covered | covered | as after SPG |
-| **Textures** | bc2-convert, texqa, texwrite | E5 paint | formats/texture (18) | covered | covered | as after SPG |
-| **Shader databases, Xenos** | bc2-formats shaderdb, shader-tools, bc2-shader | OPFOR in Rust 3 (Merger), Dx9 port (hold) | formats/shaderdb (30), RNDR-DB / DRAW (11) | covered | covered | as after SPG |
-| **Shader translation** (BF1943 Xenos -> HLSL) | xenos.py, xenos_hlsl.py, pcbuild.py, OPFOR wake_translate | translate weapons and soldiers (hold), Dx9 port (hold) | XENOS (4) in shaderdb; none in transforms/ | thin | thin (plan: transforms/shaders.md, section 3) | covered: transforms/shaders (14) |
-| **Rendering pipeline** (draws, order, post, shadows, LOD) | bc2-render (game-accurate view) | RenderDoc round | engine/rendering (45) | covered | covered | as after SPG |
-| **Lighting and baked data** (`_Oc`, `_SkyOc`, irradiance volumes, cube maps, outdoor light) | bc2-render weather, levelwrite night | VW2e, E5 (paint layer, re-bake), RenderDoc | RNDR-LIGHT-1 (1) -> **engine/lighting (26)** | thin | covered | as after SPG |
-| **Point lights** (ActAsPointLight emitters, `PointLightEntityData`) | editor Lights overlay | VW2c lamp tool, VW2e night conversion | none -> LIGHT-PT (9) | none | covered for VW2c / VW2e; the per-draw choice and the instance cap open (RE) | as after SPG |
-| **Weather system** (states, switches, effects) | bc2-render weather, editor weather picker, levelwrite weather (VW2a-c) | VW2d, VW3 weather editor | RNDR-WTHR (9) -> **engine/weather (12)** | thin | covered | as after SPG |
-| **Sky, moon, god rays** | bc2-render sky dome | VW2e (moon, god rays), RenderDoc (clouds) | RNDR-SKY (3) + LIGHT-SKY (4) | thin | covered (the panoramic clouds' composite still open, RNDR-SKY-3) | as after SPG |
-| **Effects, emitters, emitter atlases** | editor Effects overlay, emitteratlas (suite), OPFOR emitter_atlas, E3d cross-set copy | VW2c, VW2d | none -> **engine/effects (11)** | none | covered for the atlas and placement; the processor chain is thin | covered: the processor chain FX-PROC (4: SPG2-rest2 adds the executable's enums; its semantics open); SPG2-rest4: the evaluator dispatch and the polynomial (FX-PROC-5); SPG2-rest5: the evaluators, inputs and particle record (FX-PROC-6 to 8) |
-| **Weapons and projectiles** (firing, damage, sway, zoom, ammo, grenades, attachments) | OPFOR bf1943_weapons, weapons, rifle_grenades, rg_projectiles, scopes, attachments; dbxport | translate weapons (hold), air raid (hold) | none -> **engine/weapons (34)** | none | covered | as after SPG |
-| **Vehicles** (entity, physics, seats, health, spawners) | OPFOR bf1943_vehicles, vehicle_input_profile, boatrelease (DLL), console_vehicles / console_markv | repair stations, air raid, Air Superiority (hold) | SND-VEH-1 (1) -> **engine/vehicles (22)** | none | covered | as after SPG |
-| **Materials and the material grid** (part / hit material, penetration, impact effects) | OPFOR material_grid, physmat, wake_material_states; havokport | OPFOR in Rust 4 | HAVOK-MAT (2), GAME-DMG-1 -> **engine/materials (30)** | none | covered; the hit material of plain objects open (playtest) | as after SPG |
-| **Destruction** (health states, parts, bangers, destroyed meshes, collapse) | bc2-render destruction states, editor (SG1 members), levelwrite members | E4 (M-COMs), the map editor's group edits | HAVOK-RUN-3, GAME-DMG-1 -> **engine/destruction (22)** | none | covered | as after SPG |
-| **Grime, dirt, camouflage** | OPFOR grime, grime_models, grime_sheet | translate soldiers (hold) | none -> MAT-TEX (4) | none | thin: MAT-TEX-3 inferred; the grime pipeline's own rules not written | SPG2-rest: covered (data side): MAT-TEX (19): dirt slots and constants, terrain dirt triggers, vehicle / soldier / weapon camouflage per level, OPFOR's weathering pass; SPG2-rest2: the run-time build-up (MAT-TEX-20) |
-| **Vegetation and undergrowth** (TreeMeshSet, undergrowth, billboards) | mesh readers, bc2-render, conversion (TreeMeshSet) | **E6 vegetation** | MSET-PART-2, RNDR-TERR-4 (2) | thin | thin (plan, section 2) | covered: engine/vegetation (8); SPG2-rest: the undergrowth entry is the engine's TerrainUndergrowthType (VEG-UG-3, 5), the NAM_MP_003 reader fix; SPG2-rest2: bc2-convert's reader fixed too, the loader not found (VEG-UG-6); SPG2-rest4: the loader and the generator read, the 12 numbers verified (VEG-UG-5 to 7); SPG2-rest5: the render settings and the wind (VEG-UG-8, 9) |
-| **Animation and characters** (Granny, anim trees, aim, skeletons, soldiers, kits) | granny, aimanim, anim-tools, OPFOR anims / animswap / soldiers / kits / kitbags / skinning | translate soldiers (hold) | formats/granny (8), aimanim (3) | thin | thin (plan, section 2) | covered: engine/animation (17); SPG2-rest4: the compiled tree's three blocks (ATREE-BLK-1 to 3); SPG2-rest5: the 26 node types named, blocks B and C per animation node (ATREE-NODE-1, ATREE-BLK-4) |
-| **Decals and roads** | bc2-render (baked strips) | E5 | RNDR-TERR-4 (1) | thin | thin (plan, section 2) | covered: engine/decals (6) |
-| **Audio and voice-over** | console-convert XAS, OPFOR wake_vo / wake_ambience | E3c done | formats/audio (16), engine/audio (16) | covered | covered | as after SPG |
-| **AI and navigation** (Kynapse) | auto-navkit, stockmp-ai, editor AI workspace, DLL navgen / navquery / forceai | **NKS (now)**, NK3-NK5, A1, WW2 navmesh (hold) | formats/hpd (36), navsample (8), engine/ai (16), engine/bot_ai (41, round AIS), model/ai_orders (16, AIS), transforms/navkit (8), stockmp (7) | covered (generator rules in NKS) | covered; NKS owns the rest | as after SPG |
-| **Cull trees** | culltree, bc2-formats | PR1b-1 | formats/culltree (17), transforms/culltree (8) | covered | covered | as after SPG |
-| **Menus, HUD, APT** | menu-tools, aptgraft, OPFOR menus, DLL menutree / onslaught_hud | IN1 diagnostics | formats/apt (31), engine/menus (4) | thin (runtime) | thin (the action-script runtime and the HUD patches) | SPG2-rest: covered (data side): engine/menus (30): the movies' action script measured, the interpreter's handler table, events and externs, the HUD movies, OPFOR's DLL patches, what a menu edit must keep; SPG2-rest4: the FSCommand callback and the event queue's drain (MENU-RT-6, MENU-EVT-4); SPG2-rest5: the loading and HUD roots, the screens' FSCommand handlers, no event delay (MENU-LOAD-2, MENU-RT-7, MENU-EVT-5) |
-| **Networking and hosting** | DLL net / server_browser / patches | NET2 (2026-11-23); remote play studied, not queued | engine/network (9) | covered | covered | as after SPG; NET2: covered statically, engine/network (25): the transports, the connection layer, settings and start-up options, versions and disconnect reasons, PunkBuster, the server's listen path, the join by address, the Plasma back-end and its LAN mode; remote play in engine/network_feasibility (study); thin at run time (nothing NET2 adds was run) |
-| **Persistence** (stats, ranks, unlocks, licences, awards) | DLL persistence, stats_screens; OPFOR ww2_awards | Pacific War awards (decided 2026-11-15) | GAME-AWARD-1 (1) -> **engine/persistence (7)** | none | thin: the game's path and OPFOR's hooks; the award engine and `Persistence/*.dbx` classes not written | covered: PERS-DATA / RANK / AWD / SCORE / WW2 (12 more); the award engine not built; SPG2-rest4: the award listener and grant (PERS-AWD-5), why the career save drops kills (PERS-SCORE-2); SPG2-rest5: criteria resets by type, the award stats are Final templates (PERS-AWD-6, 7) |
-| **OPFOR's game module: patch points** (27 files, about 170 addresses in `BFBC2Game.exe`) | `src/dll` | air raid, repair stations (hold) | network, persistence, AI-NEED-5, GAME-AWARD-1, crashes index | thin | thin (plan, section 2) | covered: engine/module (15): 221 addresses |
-| **Streaming** (`async`, `streaming_*`, `ondemand_*`) | bc2-formats | - | SND-WAVE-2, SND-OD-1 | thin | thin | covered: engine/streaming (7); the mount functions not traced |
-| **BF1943 as a source** (bundles, Havok 4.6.1, DBX classes, Xenos) | bf1943-import, OPFOR ww2 | Pacific War (hold) | HAVOK-V461 (2), XWW2 (9), WPN-WW2, VEH-WW2, MAT-WW2, LIGHT-SKY-4 | thin | thin (a source-side file still missing, section 2) | covered: formats/bf1943 (7, an index of the rest) |
-| **Xbox 360 / Onslaught DLC data** | console-convert, console-readers, OPFOR onslaught (14 stages) | Onslaught without Napisal (hold), OPFOR in Rust 5 | transforms/console (8), TEX-X / MESH-CONV / HAVOK-X360 / GRANNY-CONV, LIGHT-PT-3 / 4 | thin | thin (Onslaught's mode rules and the DLC's content list) | covered: engine/onslaught (14); the DLC's full content list per port open |
-| **Install, export, project log** | bc2-install, levelwrite, editor | IN1 | transforms/install (20), export (12), projectlog (20), pack (9), dbx (8), ww2 (9) | covered | covered | as after SPG |
-| **Options and settings** (`settings.ini`, `GameSettings.ini` / `.bin` and their defaults, the engine settings objects, the command line, the options screens) | OPFOR's DLL (the user-data redirect, `stats_screens`'s getters) | - | engine/settings (14) | none | none | none; **SPG3: covered** (the files, sections and keys, the defaults partition, the read / write paths, the menus' getters and commands); **SPG3-rest**: `GameSettings.bin`'s layout (SET-BIN-1), bad values (SET-PARSE-1), no `-<Object>.<Field>` option (SET-CLI-2) |
-| **Input** (entry input actions, concepts, device bindings, mappings, the user's binding files, the controls screen, the pad path, tuning data) | OPFOR's DLL (`input`, `prompts`, `padaimer`), `src/tools/controller` | controller presets, rumble, PlayStation pads (`bfo:docs/plans/opfor/CONTROLLER_PLAN.md`) | engine/input (13), BOT-CTL-3, MOD-IN-1, VEH-SEAT-2 | none | thin (MOD-IN-1 only) | thin (BOT-CTL-3, MOD-IN-1); **SPG3: covered** (both enumerations, the three data layers, the user files' load / save and version gate, the controls screen, the PC pad path); **SPG3-rest**: which slider and switch writes which setting (INP-SET-2); the schemes open |
-| **Scriptability** (the authoring layers, the level event graph's classes, data entities that reach the engine, consoles, server administration) | the data (editor, levelwrite), OPFOR's menu patches and DLL hooks | a modder-facing scripting layer (none queued) | engine/scripting (12), LEVEL-EVT (model/level), MENU-*, MOD-* | none | none | none; **SPG3: covered as a survey**; **SPG3-rest**: the factories and input events of the 107 classes DICE's graphs never use (SCR-EVT-3), the setting and console entities (SCR-CMD-2), the document server never made (SCR-DEV-2); the dedicated server is not on this PC |
-| **Dependency graphs** (the asset graph; the WW2 rebuild's step graph) | levelwrite's closure (XEXP-CLO-1), OPFOR's `rebuild_all` / `stepstamps` | OPFOR in Rust: `rebuild_all` as a step graph | transforms/dependencies (12) | none | none | none; **SPG3: covered**: the asset graph measured over DICE's bundles (verified), the step graph from the records (observed) and a runner's constraints; **SPG3-rest**: the references held inside resources and the voice-over waves by name (XDEP-RES-2) |
-| **Game folder files outside the bundles** (movies, the aerial height map, `database.dbmanifest`, `dfe`, the patcher's files, the DLLs) | none (copied) | - | formats/game_folder (6), bink (4) | none | none | none; **SPG4: covered**: every DICE file kind specified or out of scope (DirectX, `winui.dll`, `Support`), the census its gate |
-| **Remaining resource types** (OccluderMesh, SootMesh, AnimTreeInfo, ImpulseResponse, RagdollResource, the shader types) | copied; `soot_mesh` converts | - | formats/occluder (3), soot (5), animtree (2), IR-HDR-1, IR-PART-1, HAVOK-RAG-1, SHDB-TYPE-1 | none | none | none; **SPG4: covered** (header and structure, verified on every DICE entry); **SPG4-rest**: the occluder's part masks, the soot's flags and slots, the IR partitions decoded from the loaders |
-| **The soldier** (character controller, stances, sprint, cameras, view recoil, FOV, aim assistance, spotting) | OPFOR's controller patch, kits | controller presets (OPFOR) | engine/soldier (10) | none | none | none; **SPG4: covered (data side)**; **SPG4-rest**: the controller's nine states and transitions (SOLD-PHYS-2) |
-| **Teams and squads** | - | - | engine/squads (4), BOT-SQD | none | none | none; **SPG4: covered (data side)**; **SPG4-rest**: spawn on a squad mate (SQD-PLAY-2); squad size open |
-| **HUD data** (minimap, markers, nametags, screen effects, spectator, kill cam) | menu-tools, OPFOR's HUD patches | - | engine/hud (8), MENU-HUD | thin | thin | thin; **SPG4: covered (data side)**; **SPG4-rest**: the kill cam's server side (HUD-KILL-2) |
-| **Single-player campaign** (objectives, saves, cutscenes, triggers, waypoints) | editor (event graph) | - | engine/campaign (7) | none | none | none; **SPG4: covered (data side)**; **SPG4-rest**: the save's header and body framing (CAMP-SAVE-1) |
-| **Text and fonts** (fonts, text databases, atlases, subtitles) | bc2loc (loc tables) | - | engine/text (4), formats/loc (7) | thin | thin | thin; **SPG4: covered** |
-| **Sound graphs, voice-over trees, the mix** | console-convert (Waves), OPFOR wake_vo | - | engine/sound_graph (6), engine/audio | thin | thin | thin; **SPG4: covered (data side)**; **SPG4-rest**: the nodes' factories and enumerations (SGR-NODE-2); their evaluation open |
-| **Engine internals** (typeinfo, memory, jobs, scenes) | the census | - | engine/internals (7), engine/typeinfo (31) | none | none | none; **SPG4: covered**: the typeinfo records decoded (1,900, 22 modules); **SPG4-rest**: every record named with its layout (RTTI-*), DICE's pipeline-only fields (RTTI-DBX-1, 2), the factories' classes (RTTI-FAC-1) |
-| **Every DBX class** (the long tail: emitter updates, tree parameters, vehicle physics parts, gadgets, AI constants, matchmaking, edge models) | the DBX readers | - | engine/data_classes (10) | - | - | **SPG4: 630 of 630 classes named by a rule** (304 before) |
-
-**Totals** (36 systems). Before SPG: 769 rules in 46 files; covered 15, thin 13, none 8 (point lights, effects,
-weapons, vehicles, materials, destruction, grime / camo, persistence - the last with one crash rule). After SPG: 933
-rules in 54 files (164 new: 14 verified, 17 implemented, 114 observed, 19 inferred); covered 24, thin 12, none 0.
-
-After SPG and AIS (round AIS added the bot AI's 57 rules): 1,051 rules in 59 files. After SPG2 (2026-11-22): 1,169
-rules in 68 files (118 new: 22 verified, 42 implemented, 46 observed, 8 inferred; DSTR-TERR-4 observed -> verified by
-the new game-tier check); covered 34, thin 2 (grime / camouflage, the menus' runtime), none 0.
-
-After SPG2-rest (2026-11-22): 1,231 rules in 68 files (from 1,183 at its start, NKS-rest included: 48 new; 531 -> 605
-verified, 116 -> 126 implemented, 487 -> 453 observed, 49 -> 47 inferred); covered 36, thin 0, none 0. The game-tier
-check (`core/tests/test_spec_probes.py`) now holds every probe's stable counts: 172 checks, about 3.5 minutes.
-
-After SPG3 (2026-11-23): 1,332 rules in 72 files with main's of the same day (43 new in four new files: 17 verified, 2 implemented, 16 observed, 8
-inferred); 40 systems (four new: options and settings, input, scriptability, dependency graphs), all covered. The
-game-tier check gained three probes' `checks()` (`options`, `scripting`, `dependencies`: about 40 seconds more).
-
-After SPG4 (2026-11-23): 1,420 rules in 85 files (72 new: 13 new files, three extended); 50 systems (ten new rows: the
-game folder's files, the remaining resource types, the soldier, squads, HUD data, the campaign, text, sound graphs,
-internals, every DBX class). The game tier gained `resources.py`'s and `census.py`'s checks (about 3 minutes more).
-
-## 2. What is left
-
-The lists of what was left after each gap pass (sections 2, 2c, 2b, 2a and 3 until round KB2: SPG, SPG2 and its
-rests, SPG3, SPG4 and the later research rounds, each kept as written) moved to battlefield-opfor's knowledge base in
-round KB2 (2026-11-28) as history: `bfo:docs/research/suite/spec-history.md`, part 2. Each chapter's own "Open
-questions" section is what is open now; the playtests and reverse engineering the chapters listed are tasks `RE-01` and `LIVE-02`, which
-round TK0 registers as tasks.
-
-## 4. The verification census (round SPV1, 2026-11-22)
-
-Round SPV1 checked the **observed** rules (seen in DICE's data or code, no test) against DICE's files and promoted to
-**verified** every one whose claims a game-tier check now counts: 127 of 473. The checks: the Rust corpus test
-`rust/bc2-formats/tests/spec_corpus.rs` (one pass over DICE's 1,021 bundles - every `.fbrb` of the game copy dated
-before 2013 - for the container, resource, DBX, type, instance and reference, texture, mesh and BIGF rules; about 40 s
-in release) and `core/tests/test_spec_probes.py` (two new probes, `probes/level.py` for the level partitions, cull
-trees, vegetation and terrain splines and `probes/registry.py` for the stock `package.mft` / `bundleManifest`; SPG's
-five print-only probes' output lines for the weapon, vehicle, material, destruction, lighting and weather rules). A
-rule is verified only when every number it states is checked; nine rules whose numbers the data contradicted were
-corrected in place (the wording, each saying so) and then verified: FBRB-HDR-10, FBRB-DEL-2, TYPE-ATTR-3, LEVEL-ENV-1,
-WPN-DMG-3, WPN-AMMO-1, WPN-SWAY-2, VEH-HP-4, VEH-MAT-1, and the DICE-only counts that differ from the game copy's
-(DBX-STR-3, MSET-LOD-2, VEG-CLS-1, the corpus rules) are new `[data: ...]` lines beside the old ones.
-
-### 4a. Status per file, before -> after
-
-Over the 1,269 rules SPV1 started from (round E4's five new rules, merged beside it, are verified and not counted).
-
-| File | Verified | Implemented | Observed | Inferred |
+| System | Code | Spec chapters (rules) | Coverage | Open |
 |---|---|---|---|---|
-| `engine/ai.md` | 0 | 0 | 15 | 2 |
-| `engine/animation.md` | 3 | 5 | 8 | 1 |
-| `engine/audio.md` | 3 | 0 | 13 | 0 |
-| `engine/bot_ai.md` | 2 | 0 | 44 | 7 |
-| `engine/decals.md` | 1 -> 2 | 1 | 3 -> 2 | 1 |
-| `engine/destruction.md` | 14 -> 18 | 1 | 5 -> 1 | 2 |
-| `engine/effects.md` | 8 -> 10 | 1 | 4 -> 2 | 2 |
-| `engine/gameplay.md` | 9 | 1 | 39 | 0 |
-| `engine/kynapse_runtime.md` | 0 | 0 | 17 | 1 |
-| `engine/levels.md` | 0 | 0 | 6 | 0 |
-| `engine/lighting.md` | 7 -> 8 | 2 | 13 -> 12 | 4 |
-| `engine/loading.md` | 1 | 1 | 11 | 0 |
-| `engine/materials.md` | 21 -> 25 | 8 | 11 -> 7 | 6 |
-| `engine/menus.md` | 20 | 7 | 4 | 0 |
-| `engine/module.md` | 0 | 14 | 1 | 0 |
-| `engine/network.md` | 0 | 0 | 9 (NET2: 23) | 0 (NET2: 2) |
-| `engine/onslaught.md` | 0 | 7 | 8 | 0 |
-| `engine/persistence.md` | 3 | 3 | 14 | 0 |
-| `engine/rendering.md` | 25 | 4 | 14 | 2 |
-| `engine/streaming.md` | 0 -> 1 | 1 | 7 -> 6 | 0 |
-| `engine/vegetation.md` | 3 -> 4 | 1 | 5 -> 4 | 1 |
-| `engine/vehicles.md` | 5 -> 16 | 4 | 12 -> 1 | 1 |
-| `engine/weapons.md` | 7 -> 30 | 2 | 23 -> 0 | 2 |
-| `engine/weather.md` | 3 -> 6 | 0 | 8 -> 5 | 1 |
-| `formats/aimanim.md` | 3 | 0 | 0 | 0 |
-| `formats/apt.md` | 22 | 4 | 4 | 1 |
-| `formats/audio.md` | 14 | 1 | 2 | 0 |
-| `formats/bf1943.md` | 0 | 1 | 6 | 0 |
-| `formats/bigf.md` | 2 -> 3 | 0 | 1 -> 0 | 0 |
-| `formats/collision.md` | 4 | 1 | 2 | 2 |
-| `formats/culltree.md` | 9 -> 12 | 1 | 7 -> 4 | 0 |
-| `formats/dbx.md` | 20 -> 27 | 0 | 7 -> 0 | 1 |
-| `formats/fbrb.md` | 16 -> 25 | 0 | 11 -> 2 | 0 |
-| `formats/granny.md` | 6 | 2 | 0 | 0 |
-| `formats/havok.md` | 17 -> 18 | 2 | 5 -> 4 | 0 |
-| `formats/hpd.md` | 22 | 0 | 14 | 1 |
-| `formats/kynapse.md` | 11 | 0 | 10 | 0 |
-| `formats/loc.md` | 6 | 0 | 1 | 0 |
-| `formats/mesh.md` | 15 -> 21 | 2 | 9 -> 3 | 0 |
-| `formats/navsample.md` | 4 | 2 | 2 | 0 |
-| `formats/res.md` | 2 -> 5 | 1 | 5 -> 2 | 0 |
-| `formats/shaderdb.md` | 25 | 4 | 2 | 0 |
-| `formats/stfs.md` | 4 | 0 | 0 | 0 |
-| `formats/terrain.md` | 21 -> 23 | 0 | 4 -> 2 | 0 |
-| `formats/texture.md` | 12 -> 16 | 1 | 5 -> 1 | 0 |
-| `formats/water.md` | 5 | 3 | 0 | 0 |
-| `formats/xiso.md` | 2 | 0 | 0 | 0 |
-| `formats/xmlinst.md` | 3 | 1 | 0 | 0 |
-| `model/ai_orders.md` | 3 | 0 | 12 | 2 |
-| `model/bundles.md` | 5 -> 8 | 8 | 3 -> 0 | 0 |
-| `model/level.md` | 14 -> 24 | 1 | 15 -> 5 | 1 |
-| `model/references.md` | 5 -> 12 | 5 | 9 -> 2 | 0 |
-| `model/registration.md` | 5 -> 9 | 3 | 9 -> 5 | 1 |
-| `model/types.md` | 3 -> 19 | 6 | 17 -> 1 | 1 |
-| `transforms/console.md` | 7 | 1 | 1 | 0 |
-| `transforms/culltree.md` | 8 | 0 | 0 | 0 |
-| `transforms/dbx.md` | 8 | 0 | 0 | 0 |
-| `transforms/export.md` | 12 | 0 | 0 | 0 |
-| `transforms/install.md` | 29 | 0 | 0 | 0 |
-| `transforms/kynapse_generation.md` | 8 | 0 | 13 | 0 |
-| `transforms/navkit.md` | 8 | 1 | 0 | 0 |
-| `transforms/pack.md` | 9 | 0 | 0 | 0 |
-| `transforms/projectlog.md` | 19 | 1 | 0 | 0 |
-| `transforms/shaders.md` | 3 | 9 | 2 | 0 |
-| `transforms/stockmp.md` | 7 | 0 | 0 | 0 |
-| `transforms/terrain_edit.md` | 9 | 2 | 0 | 4 |
-| `transforms/validation.md` | 70 | 1 | 0 | 0 |
-| `transforms/ww2.md` | 10 | 0 | 1 | 0 |
-| **all: 1269 rules** | **622 -> 749** | **127** | **473 -> 346** | **47** |
+| **Containers**: FBRB, resources, BIGF, STFS, XISO | bc2-formats, bc2-tools, bc2-cli | formats/fbrb (27), res (8), bigf (3), stfs (4), xiso (2) | covered | - |
+| **DBX**: binary, XML, types, references | bc2-formats (`dbx`, `dbxedit`), the editor's DBX inspector | formats/dbx (28), xmlinst (4), model/types (27), references (19) | covered | - |
+| **Bundles, precedence, registration, checksum** | bc2-formats, bc2-install, bc2-levelwrite | model/bundles (16), registration (18), engine/loading (13) | covered | - |
+| **Level structure, modes, gameplay** | bc2-editor, bc2-levelwrite (mode layer, validation) | model/level (31), engine/levels (6), engine/gameplay (55), transforms/validation (74) | covered | - |
+| **Game modes and eras** (GameModeData, the game mod, per-era resources, licence checks) | opfor-host (`eras`, `era_table`, `levelfix`, `server_browser`), bc2-install | engine/gamemodes (24), eras (21), eras_n (13) | covered statically: every reader of GameModeData and the game mod, the mode-id compares, a patch range per reader for eras 2 and 3 and for N eras | in-game checks |
+| **Terrain** (height field, patches, masks, destruction layer) | bc2-formats (`terrain`, `terrain_codec`), bc2-render, bc2-editor, bc2-terragen | formats/terrain (28), transforms/terrain_edit (24), terrain_gen (44), RNDR-TERR | covered: the main block, material map, atlas and ring re-encoded byte for byte on DICE's 30 terrains | EDIT-10 |
+| **Water** | bc2-formats, bc2-render | formats/water (9), RNDR-WATER | covered | - |
+| **Collision, Havok** | bc2-formats (`havok`), xenolith `middleware/havok` | formats/havok (25), collision (9) | covered | - |
+| **Meshes, mesh sets** (PC and Xbox 360) | bc2-convert, bc2-editor (asset preview), xenolith | formats/mesh (26) | covered | - |
+| **Textures** | bc2-convert (`texwrite`), xenolith `platform/x360-xenos-texture` | formats/texture (18) | covered | - |
+| **Shader databases, Xenos** | bc2-formats (`shaderdb`), bc2-shader, xenolith `platform/x360-xenos-shader` | formats/shaderdb (36) | covered | - |
+| **Shader translation** (BF1943 Xenos to HLSL) | xenolith (`engines/frostbite-shaders`, `ports/bf1943`) | transforms/shaders (15), XENOS | covered | - |
+| **Rendering pipeline** (draws, order, post, shadows, LOD) | bc2-render (the game-accurate view) | engine/rendering (54) | covered | the haze pass, `MinScreenArea` (chapter's open questions) |
+| **Lighting and baked data** (occlusion textures, irradiance volumes, cube maps, outdoor light) | bc2-render, bc2-levelwrite (`weather`) | engine/lighting (26) | covered | - |
+| **Point lights** (`ActAsPointLight` emitters, `PointLightEntityData`) | bc2-editor (Lights overlay) | LIGHT-PT in engine/lighting | covered for placement | the per-draw choice and the instance cap (RE-01) |
+| **Weather system** (states, switches, effects) | bc2-render, bc2-editor, bc2-levelwrite (`weather`) | engine/weather (13) | covered | EDIT-02 |
+| **Sky, moon, god rays** | bc2-render (`sky`) | RNDR-SKY, LIGHT-SKY | covered | the panoramic clouds' composite (RNDR-SKY-3) |
+| **Effects, emitters, emitter atlases** | bc2-editor (Effects overlay), bc2-levelwrite (closure) | engine/effects (22) | covered: the atlas, placement, the processor chain, evaluators and particle record | the processors' semantics |
+| **Weapons and projectiles** | xenolith `ports/bf1943`, opfor-host | engine/weapons (34) | covered | - |
+| **Vehicles** (entity, physics, seats, health, spawners) | xenolith ports, opfor-host | engine/vehicles (22) | covered | - |
+| **Materials and the material grid** (part and hit material, penetration, impact effects) | bc2-formats (`havok`), xenolith ports | engine/materials (46) | covered | the hit material of plain objects (LIVE-02) |
+| **Destruction** (health states, parts, destroyed meshes) | bc2-render, bc2-editor, bc2-levelwrite (group members) | engine/destruction (22) | covered | - |
+| **Grime, dirt, camouflage** | xenolith `ports/bf1943` | MAT-TEX in engine/materials | covered (data side) | - |
+| **Vegetation and undergrowth** (TreeMeshSet, undergrowth, billboards) | bc2-formats, bc2-convert, bc2-render, bc2-terragen | engine/vegetation (15) | covered: the undergrowth loader, generator, render settings and wind | EDIT-01 |
+| **Animation and characters** (Granny, animation trees, aim, skeletons, kits) | xenolith `middleware/granny`, bc2-formats | formats/granny (9), aimanim (3), animtree (12), engine/animation (17) | covered: the compiled tree's blocks and node types | - |
+| **Decals and roads** | bc2-render (baked strips) | engine/decals (6) | covered | EDIT-09 |
+| **Audio and voice-over** | bc2-formats, xenolith `platform/x360-xma`, bc2-levelwrite (announcer) | formats/audio (19), engine/audio (17) | covered | - |
+| **AI and navigation** (Kynapse) | bc2-navbuild (NavKit), bc2-causeway, bc2-stockmp, bc2-editor (AI workspace), opfor-bots | formats/hpd (38), kynapse (22), navsample (11), engine/ai (19), bot_ai (57), kynapse_runtime (21), model/ai_orders (17), transforms/navkit (22), kynapse_generation (35), stockmp (7), botmeasure (17) | covered | - |
+| **Cull trees** | bc2-formats, bc2-levelwrite (`culltree`) | formats/culltree (17), transforms/culltree (8) | covered | - |
+| **Menus, HUD, APT** | bc2-menu, opfor-host (`apt_*`, `console_menu`, `menu_*`), bfo `opfor-apt` | formats/apt (35), engine/menus (42) | covered (data side): the action script, the interpreter's handlers, events and externs, the HUD movies, the loading and HUD roots | the runtime past what is read |
+| **Networking and hosting** | opfor-host (`net_guard`, `server_browser`) | engine/network (25) | covered statically: transports, the connection layer, settings, versions, PunkBuster, the listen path, joins, the Plasma back-end's LAN mode | run-time checks |
+| **Persistence** (stats, ranks, unlocks, licences, awards) | opfor-host (`persistence`, `stats_screens`) | engine/persistence (26) | covered: data, ranks, awards, scores, the award listener and grant | - |
+| **The game module's patch points** | opfor-host (`patch_sites`, `hooks`, `levelfix`) | engine/module (21), the patch-site table `engine/patch_sites/` | covered | - |
+| **Streaming** (`async`, `streaming_*`, `ondemand_*`) | bc2-formats | engine/streaming (8) | covered | the mount functions |
+| **BF1943 as a source** (bundles, Havok 4.6.1, DBX classes, Xenos) | xenolith `ports/bf1943` | formats/bf1943 (8, an index of the rest), transforms/ww2 (22) | covered | - |
+| **Xbox 360 and the Onslaught DLC** | xenolith (`platform/x360-*`, `ports/bfbc2-console`) | transforms/console (27), engine/onslaught (15) | covered | the DLC's full content list per port |
+| **Install, export, project log** | bc2-install, bc2-levelwrite, bc2-editor | transforms/install (37), export (12), projectlog (23), pack (9), dbx (8) | covered | - |
+| **Options and settings** (`settings.ini`, `GameSettings`, the options screens) | opfor-host (`userdata`, `stats_screens`) | engine/settings (14) | covered | - |
+| **Input** (input actions, concepts, bindings, the controls screen, the pad path) | opfor-host (`pad`, `padaimer`, `input_scheme`, `prompts`, `controller`) | engine/input (13) | covered | the control schemes |
+| **Scriptability** (authoring layers, the event graph's classes, consoles, server administration) | bc2-editor, bc2-levelwrite | engine/scripting (12) | covered as a survey | EDIT-03 |
+| **Dependency graphs** (the asset graph, a rebuild's step graph) | bc2-levelwrite (closure) | transforms/dependencies (18) | covered | - |
+| **Game folder files outside the bundles** (movies, `database.dbmanifest`, the patcher's files) | none (copied) | formats/game_folder (6), bink (4) | covered | - |
+| **Remaining resource types** (occluder, soot, animation-tree info, impulse responses, ragdolls) | copied; bc2-convert (soot) | formats/occluder (3), soot (5), animtree, IR, HAVOK-RAG | covered | the occluder's part masks |
+| **The soldier** (controller, stances, cameras, recoil, FOV, aim assistance, spotting) | opfor-host (`padaimer`) | engine/soldier (11) | covered (data side) | - |
+| **Teams and squads** | opfor-bots | engine/squads (4) | covered (data side) | squad size |
+| **HUD data** (minimap, markers, nametags, kill cam) | bc2-menu, opfor-host (`console_hud`, `eras/onslaught_hud`) | engine/hud (8), engine/ui_3d_scenes (6) | covered (data side) | the kill cam's server side |
+| **Single-player campaign** (objectives, saves, cutscenes, triggers) | bc2-levelwrite (campaign checklist) | engine/campaign (10) | covered (data side) | - |
+| **Text and fonts** | bc2-formats (`loc`) | engine/text (4), formats/loc (7) | covered | - |
+| **Sound graphs, voice-over trees, the mix** | bc2-formats | engine/sound_graph (6) | covered (data side) | the graphs' evaluation |
+| **Engine internals** (typeinfo, memory, jobs) | the census | engine/internals (7), engine/typeinfo/ (31), middleware (11), frostbite_evolution (12) | covered | - |
+| **Every DBX class** | the DBX readers | engine/data_classes (10) | covered: every class is named by a rule | - |
 
-### 4b. The observed rules left, and what would verify each
+Section 2 lists the rule count and statuses of every chapter.
 
-346 rules stay observed. Kinds of evidence that would verify them:
+## 2. Status per chapter
 
-- **P** (67): a data probe over DICE's PC files could count them (not written in SPV1: the shader
-  databases' programs, animation and persistence partitions, the terrain probe's strip and tree sections, the
-  weather states' classification, the levels' descriptions).
-- **A** (23): the AI's data, measured by `rust/bc2-formats/examples/ai_probe.rs`: its value lists can
-  become checks in `rust/bc2-formats/tests/ai_corpus.rs`.
-- **L** (24): DICE's placement conventions measured by the map editor's L1 / A1 / A2 study
-  (`bfbc2-map-editor/placement`): a re-run of the study as a check.
-- **M** (23): a count over DICE's files backs part of the rule; its mechanism is the executable's (RE)
-  or needs the game running.
-- **X** (32): measured on another corpus than DICE's PC files - the Xbox 360 or BF1943 data, Napisal's
-  or OPFOR's builds, OPFOR's sources, research rounds' scripts (WX0, WX1) - a check needs that corpus in the tests.
-- **G** (21): only the game running settles it (playtests, RenderDoc captures, crash reproductions):
-  in-game tests are paused.
-- **R** (119): read from `BFBC2Game.exe` only; verified by a playtest or kept as RE.
-- **N** (37): the Kynapse / NavKit files, left to round NKG2.
+Every chapter's rules by status, counted from the chapters' `Status:` lines (the same numbers as
+`bc2tools spec --coverage`). A chapter's own "Open questions" section is what is open in it; the playtests and the
+reverse engineering it needs are tasks RE-01 and LIVE-02.
 
-| File | Observed | By kind |
-|---|---|---|
-| `engine/ai.md` | 15 | P: AI-NEED-4; X: AI-NEED-1, AI-NEED-2; G: AI-NEED-3; R: AI-CRASH-1, AI-CRASH-2, AI-CRASH-3, AI-CRASH-4, AI-KY-1, AI-KY-2, AI-KY-3, AI-KY-4, AI-NEED-5, AI-START-1, AI-START-2 |
-| `engine/animation.md` | 8 | P: ANIM-KIT-1, ANIM-KIT-3, ANIM-RAG-1, ANIM-RES-1, ANIM-RIG-1; G: ANIM-ZOOM-1, ANIM-ZOOM-2, ANIM-ZOOM-3 |
-| `engine/audio.md` | 13 | P: SND-VEH-1, SND-VO-5, SND-WAVE-1, SND-WAVE-2; X: SND-OD-1, SND-VO-1; G: SND-LOAD-1; R: SND-EVT-1, SND-EVT-2, SND-EVT-3, SND-EVT-4, SND-NULL-1, SND-STRM-1 |
-| `engine/bot_ai.md` | 44 | A: BOT-CMB-1, BOT-CMB-2, BOT-CMB-5, BOT-DIF-3, BOT-MOV-2, BOT-MOV-4, BOT-MOV-5, BOT-PER-1, BOT-PER-2, BOT-PER-5, BOT-SQD-1, BOT-VEH-1, BOT-VEH-2, BOT-VEH-4; G: BOT-DIF-4; R: BOT-CTL-1, BOT-CTL-2, BOT-CTL-3, BOT-CTL-6, BOT-CTL-7, BOT-CTL-8, BOT-GS-2, BOT-GS-3, BOT-GS-4, BOT-GS-5, BOT-PER-3, BOT-RT-1, BOT-RT-2, BOT-RT-3, BOT-RT-5, BOT-RT-6, BOT-RT-9, BOT-SCO-1, BOT-SCO-2, BOT-SCO-3, BOT-SCO-4, BOT-VEH-5 |
-| `engine/decals.md` | 2 | P: DECAL-STRIP-1 |
-| `engine/destruction.md` | 1 | R: DSTR-STATE-5 |
-| `engine/effects.md` | 2 | P: FX-NS-1; R: FX-PROC-4 |
-| `engine/gameplay.md` | 39 | P: GAME-LAYER-3, GAME-MODE-1; L: GAME-AREA-1, GAME-AREA-2, GAME-CQ-2, GAME-CQ-3, GAME-CQ-4, GAME-CQ-5, GAME-CQ-6, GAME-CQ-7, GAME-CQ-9, GAME-DMG-1, GAME-RUSH-2, GAME-RUSH-3, GAME-RUSH-4, GAME-RUSH-5, GAME-RUSH-6, GAME-RUSH-7, GAME-RUSH-8, GAME-SDM-2, GAME-SPAWN-1, GAME-SPAWN-2, GAME-SPAWN-3, GAME-TKT-1, GAME-VEH-1, GAME-VEH-2; X: GAME-AS-1; G: GAME-CQ-8, GAME-LAYER-1; R: GAME-AWARD-1, GAME-CQ-10, GAME-MODE-5, GAME-MODE-7, GAME-TKT-5 |
-| `engine/kynapse_runtime.md` | 17 | R: KYRT-AREA-1, KYRT-CFG-1, KYRT-CRASH-1, KYRT-IGN-1, KYRT-LINK-1, KYRT-LOAD-1, KYRT-LOAD-2, KYRT-LOAD-3, KYRT-MOVE-1, KYRT-NODE-1, KYRT-NODE-2, KYRT-PATH-1, KYRT-PATH-2, KYRT-PATH-3, KYRT-SEC-1, KYRT-TILE-1 |
-| `engine/levels.md` | 6 | P: LVL-DESC-1, LVL-MODE-1, LVL-MODE-2; G: LVL-DESC-2; R: LVL-RT-1 |
-| `engine/lighting.md` | 12 | P: LIGHT-BAKE-1, LIGHT-BAKE-2, LIGHT-BAKE-4, LIGHT-BAKE-5, LIGHT-ENV-2, LIGHT-OUT-2, LIGHT-PT-1, LIGHT-PT-6; X: LIGHT-PT-3, LIGHT-PT-4, LIGHT-SKY-3, LIGHT-SKY-4 |
-| `engine/loading.md` | 11 | R: LOAD-CSUM-1, LOAD-MG-1, LOAD-PART-1, LOAD-PART-2, LOAD-PART-3, LOAD-PART-4, LOAD-PART-5, LOAD-PART-6, LOAD-PH-1, LOAD-PH-2, LOAD-START-2 |
-| `engine/materials.md` | 7 | P: MAT-TEX-2; X: MAT-WW2-2; R: MAT-SLOT-5, MAT-TEX-20 |
-| `engine/menus.md` | 4 | R: MENU-CAT-1, MENU-EVT-1, MENU-RT-3, MENU-UNL-1 |
-| `engine/module.md` | 1 | X: MOD-CNT-1 |
-| `engine/network.md` | 9 (NET2: 23) | R: NET-JOIN-1, NET-SB-1, NET-SB-2, NET-SB-3, NET-SES-1, NET-SES-2, NET-SES-3, NET-SES-4, NET-SES-5; NET2 adds R: NET-AC-1, NET-CFG-1, NET-CFG-2, NET-CFG-3, NET-ONL-1, NET-ONL-2, NET-SRV-1, NET-SRV-3, NET-TRN-1, NET-TRN-2, NET-TRN-3, NET-VER-1, NET-VER-2, NET-VER-3 |
-| `engine/onslaught.md` | 8 | X: ONS-LVL-1, ONS-PORT-1, ONS-PORT-3, ONS-REG-1, ONS-WAVE-1; G: ONS-CAP-1, ONS-CAP-3; R: ONS-MODE-1 |
-| `engine/persistence.md` | 14 | P: PERS-AWD-1, PERS-AWD-3, PERS-DATA-1, PERS-DATA-2, PERS-DATA-3, PERS-RANK-1; R: PERS-AWD-4, PERS-JOIN-1, PERS-LIC-1, PERS-OPF-3, PERS-SAVE-1, PERS-SCORE-1, PERS-UNLK-1 |
-| `engine/rendering.md` | 14 | P: RNDR-DB-2, RNDR-LIGHT-1, RNDR-SHAD-1, RNDR-SKY-3, RNDR-TERR-3, RNDR-WTHR-3, RNDR-WTHR-4; X: RNDR-DB-3, RNDR-WTHR-6; R: RNDR-CRASH-1, RNDR-CRASH-2, RNDR-DRAW-6, RNDR-DRAW-7, RNDR-POST-3 |
-| `engine/streaming.md` | 6 | P: STRM-CNT-1; R: STRM-MNT-1, STRM-MNT-2, STRM-MNT-3 |
-| `engine/vegetation.md` | 4 | P: VEG-TREE-1; X: VEG-UG-4; R: VEG-UG-3, VEG-UG-6 |
-| `engine/vehicles.md` | 1 | R: VEH-HP-5 |
-| `engine/weather.md` | 5 | P: WTH-FX-1, WTH-FX-2, WTH-STATE-2, WTH-STATE-4, WTH-STATE-5 |
-| `formats/apt.md` | 4 | G: APT-FRM-2, APT-WR-4; R: APT-LOAD-1, APT-LOAD-3 |
-| `formats/audio.md` | 2 | P: WAVE-SEG-2, WAVE-SEG-3 |
-| `formats/bf1943.md` | 6 | X: B43-BNDL-1, B43-BNDL-2, B43-DBX-1, B43-HK-1, B43-LVL-1, B43-WPN-1 |
-| `formats/collision.md` | 2 | P: COLL-ALIAS-2; R: COLL-MG-2 |
-| `formats/culltree.md` | 4 | P: CULL-SLOT-1; X: CULL-SLOT-3; G: CULL-PLAT-1; R: CULL-TRV-1 |
-| `formats/fbrb.md` | 2 | P: FBRB-LAY-1; G: FBRB-ENT-6 |
-| `formats/havok.md` | 4 | P: HAVOK-MAT-1, HAVOK-PF-5, HAVOK-RUN-2 |
-| `formats/hpd.md` | 14 | N: HPD-EDGE-2, HPD-NODE-3, HPD-NODE-4, HPD-NODE-5, HPD-NODE-6, HPD-NODE-7, HPD-RT-1, HPD-SET-1, HPD-TAB-3, HPD-USE-1, HPD-USE-2, KYM-AREA-3, KYM-DF-1, KYM-HDR-2 |
-| `formats/kynapse.md` | 10 | N: KYN-AREA-1, KYN-B-1, KYN-C-1, KYN-DF-1, KYN-EDGE-2, KYN-EDGE-3, KYN-NODE-2, KYN-SEC-4, KYN-UNIT-1, KYN-WORLD-1 |
-| `formats/loc.md` | 1 | X: LOC-KEY-2 |
-| `formats/mesh.md` | 3 | P: MESH-PART-4, MESH-VTX-3, MSET-PART-2 |
-| `formats/navsample.md` | 2 | P: NAVS-HDR-2, NAVS-HDR-3 |
-| `formats/res.md` | 2 | P: RES-NAME-1; X: RES-TYPE-3 |
-| `formats/shaderdb.md` | 2 | P: SHDB-PB-2, SHDB-RS-2 |
-| `formats/terrain.md` | 2 | P: TERR-HF-6; G: TERR-VT-5 |
-| `formats/texture.md` | 1 | X: TEX-X-8 |
-| `model/ai_orders.md` | 12 | A: AIO-ASN-1, AIO-ASN-2, AIO-CLS-2, AIO-EVT-2, AIO-EVT-3, AIO-EVT-4, AIO-FLD-1, AIO-FLD-3, AIO-RDY-4; R: AIO-CLS-1, AIO-RT-1 |
-| `model/level.md` | 5 | P: LEVEL-DATA-3, LEVEL-MG-4; G: LEVEL-MP-1; R: LEVEL-DESC-1, LEVEL-DESC-2 |
-| `model/references.md` | 2 | P: REF-RES-3; R: REF-RES-5 |
-| `model/registration.md` | 5 | G: CSUM-CHK-1, CSUM-CHK-2, REG-MFT-6, REG-NEW-5; R: CSUM-CHK-3 |
-| `model/types.md` | 1 | P: TYPE-CPLX-1 |
-| `transforms/console.md` | 1 | R: XCONS-STG-2 |
-| `transforms/kynapse_generation.md` | 13 | N: KYG-AREA-1, KYG-AREA-2, KYG-AREA-3, KYG-DET-1, KYG-DF-1, KYG-DF-2, KYG-IN-1, KYG-NODE-1, KYG-NODE-2, KYG-NODE-3, KYG-NODE-5, KYG-SEC-2, KYG-SEED-1 |
-| `transforms/shaders.md` | 2 | X: XSH-DX-1, XSH-DX-2 |
-| `transforms/ww2.md` | 1 | X: XWW2-RB-2 |
+| Chapter | Rules | Verified | Implemented | Observed | Inferred |
+|---|---|---|---|---|---|
+| [`engine/ai.md`](engine/ai.md) | 19 | 0 | 0 | 18 | 1 |
+| [`engine/animation.md`](engine/animation.md) | 17 | 1 | 4 | 9 | 3 |
+| [`engine/audio.md`](engine/audio.md) | 17 | 3 | 0 | 14 | 0 |
+| [`engine/bot_ai.md`](engine/bot_ai.md) | 57 | 2 | 0 | 48 | 7 |
+| [`engine/campaign.md`](engine/campaign.md) | 10 | 0 | 0 | 10 | 0 |
+| [`engine/data_classes.md`](engine/data_classes.md) | 10 | 0 | 0 | 10 | 0 |
+| [`engine/decals.md`](engine/decals.md) | 6 | 0 | 1 | 4 | 1 |
+| [`engine/destruction.md`](engine/destruction.md) | 22 | 3 | 1 | 16 | 2 |
+| [`engine/effects.md`](engine/effects.md) | 22 | 1 | 2 | 16 | 3 |
+| [`engine/eras.md`](engine/eras.md) | 21 | 0 | 1 | 11 | 9 |
+| [`engine/eras_n.md`](engine/eras_n.md) | 13 | 0 | 0 | 8 | 5 |
+| [`engine/frostbite_evolution.md`](engine/frostbite_evolution.md) | 12 | 0 | 6 | 1 | 5 |
+| [`engine/gamemodes.md`](engine/gamemodes.md) | 24 | 0 | 2 | 18 | 4 |
+| [`engine/gameplay.md`](engine/gameplay.md) | 55 | 15 | 1 | 39 | 0 |
+| [`engine/hud.md`](engine/hud.md) | 8 | 0 | 0 | 8 | 0 |
+| [`engine/input.md`](engine/input.md) | 13 | 0 | 1 | 12 | 0 |
+| [`engine/internals.md`](engine/internals.md) | 7 | 0 | 0 | 7 | 0 |
+| [`engine/kynapse_runtime.md`](engine/kynapse_runtime.md) | 21 | 0 | 0 | 20 | 1 |
+| [`engine/levels.md`](engine/levels.md) | 6 | 0 | 0 | 6 | 0 |
+| [`engine/lighting.md`](engine/lighting.md) | 26 | 1 | 2 | 19 | 4 |
+| [`engine/loading.md`](engine/loading.md) | 13 | 0 | 2 | 11 | 0 |
+| [`engine/materials.md`](engine/materials.md) | 46 | 7 | 8 | 25 | 6 |
+| [`engine/menus.md`](engine/menus.md) | 42 | 2 | 9 | 30 | 1 |
+| [`engine/middleware.md`](engine/middleware.md) | 11 | 0 | 2 | 3 | 6 |
+| [`engine/module.md`](engine/module.md) | 21 | 0 | 14 | 6 | 1 |
+| [`engine/network.md`](engine/network.md) | 25 | 0 | 0 | 23 | 2 |
+| [`engine/onslaught.md`](engine/onslaught.md) | 15 | 0 | 5 | 10 | 0 |
+| [`engine/persistence.md`](engine/persistence.md) | 26 | 3 | 3 | 20 | 0 |
+| [`engine/rendering.md`](engine/rendering.md) | 54 | 33 | 5 | 15 | 1 |
+| [`engine/scripting.md`](engine/scripting.md) | 12 | 0 | 0 | 8 | 4 |
+| [`engine/settings.md`](engine/settings.md) | 14 | 0 | 0 | 14 | 0 |
+| [`engine/soldier.md`](engine/soldier.md) | 11 | 0 | 0 | 11 | 0 |
+| [`engine/sound_graph.md`](engine/sound_graph.md) | 6 | 0 | 0 | 6 | 0 |
+| [`engine/squads.md`](engine/squads.md) | 4 | 0 | 0 | 4 | 0 |
+| [`engine/streaming.md`](engine/streaming.md) | 8 | 0 | 1 | 7 | 0 |
+| [`engine/text.md`](engine/text.md) | 4 | 0 | 0 | 4 | 0 |
+| [`engine/typeinfo/core.md`](engine/typeinfo/core.md) | 5 | 0 | 0 | 5 | 0 |
+| [`engine/typeinfo/game_shared.md`](engine/typeinfo/game_shared.md) | 8 | 0 | 0 | 8 | 0 |
+| [`engine/typeinfo/gamedll.md`](engine/typeinfo/gamedll.md) | 3 | 0 | 0 | 3 | 0 |
+| [`engine/typeinfo/modules.md`](engine/typeinfo/modules.md) | 15 | 0 | 0 | 15 | 0 |
+| [`engine/ui_3d_scenes.md`](engine/ui_3d_scenes.md) | 6 | 0 | 0 | 0 | 6 |
+| [`engine/vegetation.md`](engine/vegetation.md) | 15 | 3 | 0 | 11 | 1 |
+| [`engine/vehicles.md`](engine/vehicles.md) | 22 | 1 | 3 | 17 | 1 |
+| [`engine/weapons.md`](engine/weapons.md) | 34 | 2 | 5 | 25 | 2 |
+| [`engine/weather.md`](engine/weather.md) | 13 | 3 | 1 | 8 | 1 |
+| [`formats/aimanim.md`](formats/aimanim.md) | 3 | 3 | 0 | 0 | 0 |
+| [`formats/animtree.md`](formats/animtree.md) | 12 | 0 | 0 | 12 | 0 |
+| [`formats/apt.md`](formats/apt.md) | 35 | 18 | 9 | 6 | 2 |
+| [`formats/audio.md`](formats/audio.md) | 19 | 14 | 1 | 4 | 0 |
+| [`formats/bf1943.md`](formats/bf1943.md) | 8 | 0 | 1 | 6 | 1 |
+| [`formats/bigf.md`](formats/bigf.md) | 3 | 3 | 0 | 0 | 0 |
+| [`formats/bink.md`](formats/bink.md) | 4 | 0 | 0 | 4 | 0 |
+| [`formats/collision.md`](formats/collision.md) | 9 | 4 | 1 | 2 | 2 |
+| [`formats/culltree.md`](formats/culltree.md) | 17 | 5 | 5 | 7 | 0 |
+| [`formats/dbx.md`](formats/dbx.md) | 28 | 27 | 0 | 0 | 1 |
+| [`formats/fbrb.md`](formats/fbrb.md) | 27 | 25 | 0 | 2 | 0 |
+| [`formats/game_folder.md`](formats/game_folder.md) | 6 | 0 | 0 | 6 | 0 |
+| [`formats/granny.md`](formats/granny.md) | 9 | 6 | 2 | 0 | 1 |
+| [`formats/havok.md`](formats/havok.md) | 25 | 10 | 10 | 5 | 0 |
+| [`formats/hpd.md`](formats/hpd.md) | 38 | 21 | 0 | 16 | 1 |
+| [`formats/kynapse.md`](formats/kynapse.md) | 22 | 12 | 0 | 10 | 0 |
+| [`formats/loc.md`](formats/loc.md) | 7 | 6 | 0 | 1 | 0 |
+| [`formats/mesh.md`](formats/mesh.md) | 26 | 20 | 3 | 3 | 0 |
+| [`formats/navsample.md`](formats/navsample.md) | 11 | 5 | 2 | 3 | 1 |
+| [`formats/occluder.md`](formats/occluder.md) | 3 | 0 | 0 | 3 | 0 |
+| [`formats/res.md`](formats/res.md) | 8 | 5 | 1 | 2 | 0 |
+| [`formats/shaderdb.md`](formats/shaderdb.md) | 36 | 23 | 8 | 4 | 1 |
+| [`formats/soot.md`](formats/soot.md) | 5 | 0 | 2 | 3 | 0 |
+| [`formats/stfs.md`](formats/stfs.md) | 4 | 4 | 0 | 0 | 0 |
+| [`formats/terrain.md`](formats/terrain.md) | 28 | 14 | 6 | 8 | 0 |
+| [`formats/texture.md`](formats/texture.md) | 18 | 16 | 1 | 1 | 0 |
+| [`formats/water.md`](formats/water.md) | 9 | 6 | 3 | 0 | 0 |
+| [`formats/xiso.md`](formats/xiso.md) | 2 | 2 | 0 | 0 | 0 |
+| [`formats/xmlinst.md`](formats/xmlinst.md) | 4 | 3 | 1 | 0 | 0 |
+| [`model/ai_orders.md`](model/ai_orders.md) | 17 | 3 | 0 | 12 | 2 |
+| [`model/bundles.md`](model/bundles.md) | 16 | 5 | 9 | 2 | 0 |
+| [`model/level.md`](model/level.md) | 31 | 9 | 9 | 12 | 1 |
+| [`model/references.md`](model/references.md) | 19 | 9 | 8 | 2 | 0 |
+| [`model/registration.md`](model/registration.md) | 18 | 5 | 4 | 8 | 1 |
+| [`model/types.md`](model/types.md) | 27 | 19 | 6 | 1 | 1 |
+| [`transforms/botmeasure.md`](transforms/botmeasure.md) | 17 | 15 | 1 | 1 | 0 |
+| [`transforms/console.md`](transforms/console.md) | 27 | 7 | 16 | 3 | 1 |
+| [`transforms/culltree.md`](transforms/culltree.md) | 8 | 3 | 4 | 0 | 1 |
+| [`transforms/dbx.md`](transforms/dbx.md) | 8 | 5 | 3 | 0 | 0 |
+| [`transforms/dependencies.md`](transforms/dependencies.md) | 18 | 0 | 6 | 8 | 4 |
+| [`transforms/export.md`](transforms/export.md) | 12 | 11 | 0 | 0 | 1 |
+| [`transforms/install.md`](transforms/install.md) | 37 | 26 | 0 | 4 | 7 |
+| [`transforms/kynapse_generation.md`](transforms/kynapse_generation.md) | 35 | 11 | 0 | 22 | 2 |
+| [`transforms/levelcheck.md`](transforms/levelcheck.md) | 38 | 17 | 21 | 0 | 0 |
+| [`transforms/navkit.md`](transforms/navkit.md) | 22 | 6 | 7 | 2 | 7 |
+| [`transforms/pack.md`](transforms/pack.md) | 9 | 7 | 2 | 0 | 0 |
+| [`transforms/projectlog.md`](transforms/projectlog.md) | 23 | 20 | 3 | 0 | 0 |
+| [`transforms/shaders.md`](transforms/shaders.md) | 15 | 1 | 9 | 1 | 4 |
+| [`transforms/stockmp.md`](transforms/stockmp.md) | 7 | 1 | 2 | 0 | 4 |
+| [`transforms/terrain_edit.md`](transforms/terrain_edit.md) | 24 | 13 | 6 | 3 | 2 |
+| [`transforms/terrain_gen.md`](transforms/terrain_gen.md) | 44 | 20 | 8 | 10 | 6 |
+| [`transforms/validation.md`](transforms/validation.md) | 74 | 70 | 4 | 0 | 0 |
+| [`transforms/ww2.md`](transforms/ww2.md) | 22 | 13 | 6 | 1 | 2 |
+| **all: 98 files** | **1,813** | **628** | **269** | **783** | **133** |
 
+## 3. Verifying an observed rule
+
+An **observed** rule was seen in DICE's data or code without a test. It becomes **verified** when a check counts every
+number it states. The kinds of evidence that verify one:
+
+- **A data probe** over DICE's PC files: the Rust corpus test `rust/bc2-formats/tests/spec_corpus.rs` (one pass over
+  DICE's bundles) and the game-tier tests (`bc2tools test game`).
+- **The AI's data**, measured by `rust/bc2-formats/examples/ai_probe.rs`, made checks in
+  `rust/bc2-formats/tests/ai_corpus.rs`.
+- **DICE's placement conventions**, measured by the map editor's placement study
+  (`docs/dev/reference/dice-gameplay-placement/`), re-run as a check.
+- **Another corpus** (the Xbox 360 or BF1943 data): a check needs that corpus in the tests.
+- **The game running** (playtests, RenderDoc captures, crash reproductions): task LIVE-02.
+- **`BFBC2Game.exe` only**: verified by a playtest, or kept as reverse engineering (task RE-01).
+
+A rule is verified only when every number it states is checked. When the data contradicts a number, correct the rule
+in place and say so in it.

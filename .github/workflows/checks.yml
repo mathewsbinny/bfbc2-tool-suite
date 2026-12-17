@@ -59,7 +59,7 @@ jobs:
         run: cargo install --locked --git https://github.com/mathewsbinny/battlefield-opfor --rev $env:DOCS_CHECK_REV docs-check
 
       - name: docs-check (links, hygiene, the documentation standard)
-        run: docs-check --hygiene --deny-warnings docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md
+        run: docs-check --hygiene --deny-warnings docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md spec/README.md spec/glossary.md spec/coverage.md
 
   checks:
     runs-on: windows-latest

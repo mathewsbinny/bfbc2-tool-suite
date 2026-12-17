@@ -53,7 +53,7 @@ merge.
 | Spec | `bc2tools spec --check` | `checks` |
 | MIT-only build | `bc2-cli` built, linted and `bc2-convert` tested with `--no-default-features` (no `xma`) | `mit-only` |
 | causeway adapter | `cargo metadata --locked`, fmt, clippy `-D warnings` and `cargo test --locked` in `rust/bc2-causeway` | `bc2-causeway` |
-| Documentation | `docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md` (from `<suite>`) | CI (`checks.yml`, job `docs`, docs-check pinned by `DOCS_CHECK_REV`) |
+| Documentation | `docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md spec/README.md spec/glossary.md spec/coverage.md` (from `<suite>`) | CI (`checks.yml`, job `docs`, docs-check pinned by `DOCS_CHECK_REV`) |
 
 The workflow file is the source of truth: if this table and `checks.yml` disagree, `checks.yml` wins, and this table
 needs a fix.
@@ -110,7 +110,7 @@ Pages for modders go in `docs/user/`, pages for contributors in `docs/dev/`, eac
 Run the docs checker from `<suite>` before every docs change:
 
 ```powershell
-docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md
+docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md spec/README.md spec/glossary.md spec/coverage.md
 ```
 
 It checks relative links and anchors, front matter, file names and hygiene (no decompiler auto-names, profile paths

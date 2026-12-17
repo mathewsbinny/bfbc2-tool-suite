@@ -138,7 +138,7 @@ From `<suite>`:
 
 ```powershell
 cd ..
-docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md
+docs-check --hygiene docs README.md CONTRIBUTING.md rust/README.md tasks/README.md tools/exedb/README.md design/project/README.md design/icons/README.md rust/bc2-causeway/README.md spec/README.md spec/glossary.md spec/coverage.md
 ```
 
 It must report no errors.
