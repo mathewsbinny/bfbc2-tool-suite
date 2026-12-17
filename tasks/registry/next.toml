@@ -1946,17 +1946,17 @@ scope = "Record, from the files bfo's pipelines read today, the exact version of
 source = "user ruling 2026-12-04 (coordinator session)"
 
 [[task]]
-id = "test-data1"
-code = "TEST-DATA1"
-title = "Game-data tests resolve their data from BFO_ROOT with a minimum count instead of skipping silently; bfo's game tier in bc2tools test game"
+id = "test-data2"
+code = "TEST-DATA2"
+title = "bfo's game tier (tools/game_tier.ps1) run by bc2tools test game; xenolith's bundle_roundtrip moved to the suite's game tier"
 lane = "next"
-repos = ["suite", "bfo", "xenolith"]
+repos = ["suite", "xenolith"]
 category = "tooling"
-raised = "2026-12-11"
-links = ["CI-TEST-AUDIT", "CI-32BIT1", "TEST-PRUNE2"]
-needs_slot = true
-body = "The CI test audit's TEST-DATA1 item with the user's ruling of 2026-12-11 (a bfo game-data tier through BFO_ROOT): the env-gated tests that pass unrun when their data is missing become #[ignore = \"game: ...\"] and read their data from BFO_ROOT (the 9 bfo tests CI-32BIT1 left, with BFO_ROOT defaults), with a minimum count so an empty folder fails; bfo's tools/game_tier.ps1 hooked into bc2tools test game; xenolith's bundle_roundtrip moves to the suite's game tier. Queued."
-source = "_rounds/ci-test-audit/results.json; _rounds/ci-32bit1/results.json follow_up"
+raised = "2026-12-16"
+depends = ["test-data1"]
+links = ["TEST-DATA1", "CI-TEST-AUDIT"]
+body = "The rest of the CI test audit's TEST-DATA1 item, split out by round HK-CODE (2026-12-16): the suite's bc2tools test game also runs bfo's game tier (tools/game_tier.ps1 against BFO_ROOT, -Strict on a machine with the data), and xenolith's frostbite-core bundle_roundtrip test moves to the suite's game tier."
+source = "round HK-CODE (_rounds/hk-code/results.json)"
 
 [[task]]
 id = "tool-11"
