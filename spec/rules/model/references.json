@@ -281,7 +281,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1116-1120"
+     "ref": "docs/dev/explanation/editor-architecture.md:978-979"
     }
    ],
    "file": "spec/model/references.md",
@@ -301,7 +301,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1118-1120"
+     "ref": "docs/dev/explanation/editor-architecture.md:980-982"
     }
    ],
    "file": "spec/model/references.md",
@@ -341,7 +341,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:179-180"
+     "ref": "docs/dev/explanation/editor-architecture.md:184-185"
     }
    ],
    "file": "spec/model/references.md",

@@ -13,11 +13,11 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:768-771"
+     "ref": "docs/dev/explanation/editor-architecture.md:631-632"
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1038-1042"
+     "ref": "docs/dev/explanation/editor-architecture.md:900-902"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -38,7 +38,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:768-784"
+     "ref": "docs/dev/explanation/editor-architecture.md:631-637"
     },
     {
      "kind": "retired-doc",
@@ -88,7 +88,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:782-788"
+     "ref": "docs/dev/explanation/editor-architecture.md:642-650"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -113,7 +113,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:891-895"
+     "ref": "docs/dev/explanation/editor-architecture.md:753-755"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -134,7 +134,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:773-781"
+     "ref": "docs/dev/explanation/editor-architecture.md:636-641"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -172,7 +172,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:896-897"
+     "ref": "docs/dev/explanation/editor-architecture.md:759-760"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -205,7 +205,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1714"
+     "ref": "docs/dev/explanation/editor-architecture.md:1581"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -309,7 +309,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:923-935"
+     "ref": "docs/dev/explanation/editor-architecture.md:785-798"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -338,7 +338,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:898-909"
+     "ref": "docs/dev/explanation/editor-architecture.md:761-772"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -384,7 +384,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:796-812"
+     "ref": "docs/dev/explanation/editor-architecture.md:659-673"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -422,7 +422,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:799-804"
+     "ref": "docs/dev/explanation/editor-architecture.md:662-667"
     },
     {
      "kind": "doc",
@@ -430,7 +430,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:1686"
+     "ref": "docs/dev/explanation/editor-architecture.md:1545"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -451,7 +451,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:811-812"
+     "ref": "docs/dev/explanation/editor-architecture.md:674-675"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -505,7 +505,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:814-816"
+     "ref": "docs/dev/explanation/editor-architecture.md:677-679"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -576,7 +576,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:818-821"
+     "ref": "docs/dev/explanation/editor-architecture.md:681-684"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -610,7 +610,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:821-825"
+     "ref": "docs/dev/explanation/editor-architecture.md:684-688"
     },
     {
      "kind": "doc",
@@ -635,7 +635,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:843-849"
+     "ref": "docs/dev/explanation/editor-architecture.md:706-708"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -789,7 +789,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:786-794"
+     "ref": "docs/dev/explanation/editor-architecture.md:649-657"
     },
     {
      "kind": "doc",
@@ -927,7 +927,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:827-833"
+     "ref": "docs/dev/explanation/editor-architecture.md:690-694"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -977,7 +977,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:830-831"
+     "ref": "docs/dev/explanation/editor-architecture.md:693-694"
     }
    ],
    "file": "spec/engine/rendering.md",
@@ -994,7 +994,7 @@
     },
     {
      "kind": "doc",
-     "ref": "docs/dev/explanation/editor-architecture.md:831-833"
+     "ref": "docs/dev/explanation/editor-architecture.md:694-696"
     },
     {
      "kind": "retired-doc",
