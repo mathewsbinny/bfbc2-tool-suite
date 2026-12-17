@@ -2,7 +2,7 @@
 //! still exists after PX2-PX7 deleted the suite's Python on 2026-12-01).
 //!
 //! ```text
-//! bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game]
+//! bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game] [--strict]
 //! ```
 //!
 //! - `quick` (no game data): cargo fmt --check, clippy -D warnings, the workspace's tests built and run (every test
@@ -12,6 +12,11 @@
 //!   `#[ignore = "game tier: ..."]` and the DBX and FBRB corpus tests (release). A test ignored for another reason
 //!   runs in no tier (round TEST-PRUNE2): `#[ignore = "blocked: <TASK>: ..."]` waits for that task (the test is its
 //!   proof), `#[ignore = "tool: ..."]` is a recorder or a measurement run by hand; [`not_in_a_tier`] finds them.
+//!   Round SUITE-NIGHT (TEST-DATA2): the game tier also runs battlefield-opfor's own game tier (its
+//!   `tools/game_tier.ps1` in the game copy, `BFO_ROOT` set to it) and xenolith's `frostbite-core` bundle round trip
+//!   (`tests/bundle_roundtrip.rs`, release) in the xenolith checkout ([`find_xenolith`]) on the retail BFBC2's `menu`
+//!   and `levels/mp_005` bundles (`FROSTBITE_ROUNDTRIP_DIRS` when set). `--strict` makes a test that finds no data fail
+//!   instead of printing `game tier: SKIPPED: <why>` (`BFO_GAME_TIER_STRICT=1`, `XENOLITH_GAME_TIER_STRICT=1`).
 //! - `full`: the game tier.
 //!
 //! Entries run `-j N` at a time (default half the CPU threads, at most 8); the cargo entries one at a time in their
@@ -42,6 +47,10 @@ pub enum Action {
     Tasks,
     /// `bc2tools spec --check`, in process
     Spec,
+    /// battlefield-opfor's game tier: its `tools/game_tier.ps1` in the game copy (round SUITE-NIGHT, TEST-DATA2)
+    BfoGameTier,
+    /// xenolith's `frostbite-core` bundle round trip on real bundles, in the xenolith checkout (round SUITE-NIGHT)
+    XenolithRoundtrip,
     /// an entry that cannot run here, with why (listed as skipped)
     Absent(String),
 }
@@ -63,7 +72,95 @@ pub struct Entry {
 
 impl Entry {
     fn uses_cargo(&self) -> bool {
-        matches!(self.action, Action::Cargo(_))
+        matches!(
+            self.action,
+            Action::Cargo(_) | Action::BfoGameTier | Action::XenolithRoundtrip
+        )
+    }
+}
+
+/// Where the game tier's data and the other repos are (`bc2tools test` finds them; round SUITE-NIGHT).
+#[derive(Debug, Clone, Default)]
+pub struct Places {
+    /// the game copy: battlefield-opfor's checkout with its install (`bc2_gamefs::game::find_opfor`)
+    pub game: Option<PathBuf>,
+    /// the retail BFBC2 install, read only (`bc2_gamefs::game::retail_install`)
+    pub retail: Option<PathBuf>,
+    /// a xenolith checkout ([`find_xenolith`])
+    pub xenolith: Option<PathBuf>,
+}
+
+/// The variable naming a xenolith checkout for the game tier.
+pub const XENOLITH_VAR: &str = "XENOLITH_ROOT";
+/// The variable xenolith's bundle round trip reads its folders from (`;`-separated).
+pub const ROUNDTRIP_VAR: &str = "FROSTBITE_ROUNDTRIP_DIRS";
+/// The retail BFBC2's folders the bundle round trip reads by default: the menu's 17 bundles and one level's 4
+/// (round XM3 proved both; the whole `Dist/win32` takes about 11 minutes).
+pub const ROUNDTRIP_DEFAULTS: [&str; 2] = ["Dist/win32/menu", "Dist/win32/levels/mp_005"];
+
+/// A xenolith checkout: `XENOLITH_ROOT`, else the first `xenolith` folder beside the suite or above it (a round's
+/// worktrees sit side by side in `_rounds/<round>/`) that holds `engines/frostbite-core`.
+#[must_use]
+pub fn find_xenolith(suite: &Path) -> Option<PathBuf> {
+    let is_xenolith = |p: &Path| p.join("engines").join("frostbite-core").join("Cargo.toml").is_file();
+    if let Some(v) = std::env::var_os(XENOLITH_VAR).filter(|v| !v.is_empty()) {
+        return Some(PathBuf::from(v)).filter(|p| is_xenolith(p));
+    }
+    let suite = suite.canonicalize().unwrap_or_else(|_| suite.to_path_buf());
+    suite
+        .ancestors()
+        .skip(1)
+        .map(|a| a.join("xenolith"))
+        .find(|p| is_xenolith(p))
+}
+
+/// The folders the bundle round trip reads: `FROSTBITE_ROUNDTRIP_DIRS` when set, else [`ROUNDTRIP_DEFAULTS`] below
+/// the retail install, those that exist. None: no folder.
+fn roundtrip_dirs(retail: Option<&Path>) -> Option<String> {
+    if let Some(v) = std::env::var_os(ROUNDTRIP_VAR).filter(|v| !v.is_empty()) {
+        return Some(v.to_string_lossy().into_owned());
+    }
+    let r = retail?;
+    let dirs: Vec<String> = ROUNDTRIP_DEFAULTS
+        .iter()
+        .map(|d| r.join(d))
+        .filter(|d| d.is_dir())
+        .map(|d| d.display().to_string())
+        .collect();
+    (!dirs.is_empty()).then(|| dirs.join(";"))
+}
+
+/// The output's `game tier: SKIPPED: <why>` lines (bfo's and xenolith's tests print them when their data is missing).
+fn game_tier_skips(out: &str) -> usize {
+    splitlines(out)
+        .iter()
+        .filter(|l| strip(l).starts_with("game tier: SKIPPED:"))
+        .count()
+}
+
+/// A shell for a repository's PowerShell script: `pwsh` when present, else Windows PowerShell.
+fn powershell(script: &Path, args: &[&str]) -> Command {
+    let pwsh = Command::new("pwsh")
+        .arg("-NoProfile")
+        .arg("-Command")
+        .arg("exit 0")
+        .output()
+        .is_ok_and(|o| o.status.success());
+    let mut c = Command::new(if pwsh { "pwsh" } else { "powershell" });
+    c.args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
+        .arg(script)
+        .args(args);
+    c
+}
+
+/// A command's (passed, stdout + stderr).
+fn output_of(mut c: Command, what: &str) -> (bool, String) {
+    match c.output() {
+        Ok(o) => (
+            o.status.success(),
+            String::from_utf8_lossy(&o.stdout).into_owned() + &String::from_utf8_lossy(&o.stderr),
+        ),
+        Err(err) => (false, format!("{what} could not start: {err}")),
     }
 }
 
@@ -145,6 +242,20 @@ pub fn entries(suite: &Path) -> Vec<Entry> {
             true,
         ),
         e(
+            "bfo-game",
+            "battlefield-opfor: its game tier (tools/game_tier.ps1 in the game copy, BFO_ROOT set to it)",
+            "game",
+            Action::BfoGameTier,
+            true,
+        ),
+        e(
+            "xenolith-bundle-roundtrip",
+            "xenolith: frostbite-core's bundle round trip on the retail BFBC2's menu and mp_005 bundles (release)",
+            "game",
+            Action::XenolithRoundtrip,
+            false,
+        ),
+        e(
             "rust-dbx-corpus",
             "Rust DBX reader against DbxEdit, every fingerprinted file; every bundle extracted (release)",
             "game",
@@ -214,17 +325,25 @@ fn not_in_a_tier_of(text: &str) -> Vec<String> {
     out
 }
 
+/// What a run does: run the entries, or list them (`--list`), or print their schedule (`--plan`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Show {
+    Run,
+    List,
+    Plan,
+}
+
 #[derive(Debug, Clone)]
 struct Opts {
     tier: &'static str,
     jobs: usize,
     only: Option<String>,
-    list: bool,
-    plan: bool,
+    show: Show,
     no_game: bool,
+    strict: bool,
 }
 
-const USAGE: &str = "usage: bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game] [--suite <folder>]\n";
+const USAGE: &str = "usage: bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game] [--strict] [--suite <folder>]\n";
 
 fn parse(argv: &[String]) -> Result<Opts, String> {
     let threads = std::thread::available_parallelism().map_or(2, std::num::NonZero::get);
@@ -232,9 +351,9 @@ fn parse(argv: &[String]) -> Result<Opts, String> {
         tier: "quick",
         jobs: (threads / 2).clamp(1, 8),
         only: None,
-        list: false,
-        plan: false,
+        show: Show::Run,
         no_game: false,
+        strict: false,
     };
     let mut it = argv.iter();
     while let Some(a) = it.next() {
@@ -250,9 +369,11 @@ fn parse(argv: &[String]) -> Result<Opts, String> {
                     .ok_or("-j needs a number of at least 1")?;
             }
             "--only" => o.only = Some(it.next().ok_or("--only needs a name")?.to_lowercase()),
-            "--list" => o.list = true,
-            "--plan" => o.plan = true,
+            "--list" => o.show = Show::List,
+            "--plan" if o.show == Show::Run => o.show = Show::Plan,
+            "--plan" => {}
             "--no-game" => o.no_game = true,
+            "--strict" => o.strict = true,
             other => return Err(format!("unknown argument {}", crate::text::repr(other))),
         }
     }
@@ -356,25 +477,72 @@ fn schedule(chosen: &[&Entry], jobs: usize, times: &HashMap<String, f64>) -> Vec
 /// One entry's run: (passed, output, its last line, seconds).
 type Ran = (bool, String, String, f64);
 
-fn run_one(e: &Entry, suite: &Path, game: Option<&Path>) -> Ran {
+fn run_one(e: &Entry, suite: &Path, places: &Places, strict: bool) -> Ran {
     let t0 = Instant::now();
+    let game = places
+        .game
+        .as_deref()
+        .filter(|g| g.join("engine").is_dir() && g.join("modules").is_dir());
     let (ok, out) = match &e.action {
         Action::Cargo(args) => {
             let mut c = Command::new("cargo");
             c.args(args).current_dir(suite.join("rust"));
             // round REPO-05: battlefield-opfor only (the retired OPFOR_ROOT is gone; another root, a game install, is
             // found by the tests themselves)
-            if let Some(g) = game.filter(|g| g.join("engine").is_dir() && g.join("modules").is_dir()) {
+            if let Some(g) = game {
                 c.env("BFO_ROOT", g);
             }
-            match c.output() {
-                Ok(o) => (
-                    o.status.success(),
-                    String::from_utf8_lossy(&o.stdout).into_owned() + &String::from_utf8_lossy(&o.stderr),
+            output_of(c, "cargo")
+        }
+        Action::BfoGameTier => {
+            let script = game.map(|g| g.join("tools").join("game_tier.ps1"));
+            match (game, script.filter(|s| s.is_file())) {
+                (Some(g), Some(script)) => {
+                    let mut c = powershell(&script, if strict { &["-Strict"] } else { &[] });
+                    c.current_dir(g).env("BFO_ROOT", g);
+                    output_of(c, "PowerShell")
+                }
+                _ => (
+                    true,
+                    "skipped: the game copy holds no tools/game_tier.ps1 (a battlefield-opfor checkout has it)"
+                        .to_owned(),
                 ),
-                Err(err) => (false, format!("cargo could not start: {err}")),
             }
         }
+        Action::XenolithRoundtrip => match (&places.xenolith, roundtrip_dirs(places.retail.as_deref())) {
+            (None, _) => (
+                !strict,
+                format!("skipped: no xenolith checkout ({XENOLITH_VAR}, or a xenolith folder beside the suite)"),
+            ),
+            (Some(_), None) => (
+                !strict,
+                format!(
+                    "skipped: no bundles to read ({ROUNDTRIP_VAR} unset and no retail BFBC2 install: BFBC2_RETAIL, \
+                     or the data registry's bfbc2-retail)"
+                ),
+            ),
+            (Some(x), Some(dirs)) => {
+                let mut c = Command::new("cargo");
+                c.args([
+                    "test",
+                    "--release",
+                    "--locked",
+                    "-p",
+                    "frostbite-core",
+                    "--test",
+                    "bundle_roundtrip",
+                    "--",
+                    "--ignored",
+                    "--nocapture",
+                ])
+                .current_dir(x)
+                .env(ROUNDTRIP_VAR, dirs);
+                if strict {
+                    c.env("XENOLITH_GAME_TIER_STRICT", "1");
+                }
+                output_of(c, "cargo")
+            }
+        },
         Action::Tasks => {
             let o = crate::tasks::cli::run(&["--check".to_owned()], suite, "");
             (o.code == 0, o.stdout + &o.stderr)
@@ -385,13 +553,17 @@ fn run_one(e: &Entry, suite: &Path, game: Option<&Path>) -> Ran {
         }
         Action::Absent(why) => (true, format!("skipped: {why}")),
     };
-    let last = splitlines(&out)
+    let mut last = splitlines(&out)
         .into_iter()
         .rev()
         .map(strip)
         .find(|l| !l.is_empty())
         .unwrap_or("")
         .to_owned();
+    let skips = game_tier_skips(&out);
+    if ok && skips > 0 && !last.to_lowercase().starts_with("skipped") {
+        last = format!("{skips} game-tier test(s) SKIPPED for want of data; {last}");
+    }
     (ok, out, last, t0.elapsed().as_secs_f64())
 }
 
@@ -456,9 +628,11 @@ fn plan(chosen: &[&Entry], tier: &str, jobs: usize) {
     );
 }
 
-/// Run `bc2tools test <argv>` on the suite at `suite`; `game` is the game copy (battlefield-opfor) if found.
+/// Run `bc2tools test <argv>` on the suite at `suite`; `places` holds the game copy (battlefield-opfor), the retail
+/// install and the xenolith checkout, each if found.
 #[must_use]
-pub fn run(argv: &[String], suite: &Path, game: Option<&Path>) -> i32 {
+pub fn run(argv: &[String], suite: &Path, places: &Places) -> i32 {
+    let game = places.game.as_deref();
     if argv.iter().any(|a| a == "--help" || a == "-h") {
         let _ = std::io::stdout().write_all(USAGE.as_bytes());
         return 0;
@@ -516,11 +690,11 @@ pub fn run(argv: &[String], suite: &Path, game: Option<&Path>) -> i32 {
             chosen.push(e);
         }
     }
-    if opts.list {
+    if opts.show == Show::List {
         list(&chosen, &skipped);
         return 0;
     }
-    if opts.plan {
+    if opts.show == Show::Plan {
         plan(&chosen, opts.tier, opts.jobs);
         return 0;
     }
@@ -539,7 +713,7 @@ pub fn run(argv: &[String], suite: &Path, game: Option<&Path>) -> i32 {
         say!("skip {}: {why}", e.name);
     }
     let start = Instant::now();
-    let results = run_all(&chosen, opts.jobs, suite, game);
+    let results = run_all(&chosen, opts.jobs, suite, places, opts.strict);
     let mut failures = Vec::new();
     let mut no_data = Vec::new();
     let mut passed = Vec::new();
@@ -593,7 +767,7 @@ pub fn run(argv: &[String], suite: &Path, game: Option<&Path>) -> i32 {
 }
 
 /// Run the entries `jobs` at a time, the cargo entries one at a time in order; one line each as it finishes.
-fn run_all(chosen: &[&Entry], jobs: usize, suite: &Path, game: Option<&Path>) -> HashMap<usize, Ran> {
+fn run_all(chosen: &[&Entry], jobs: usize, suite: &Path, places: &Places, strict: bool) -> HashMap<usize, Ran> {
     let (tx, rx) = mpsc::channel::<(usize, Ran)>();
     let mut results: HashMap<usize, Ran> = HashMap::new();
     let mut pending: Vec<usize> = (0..chosen.len()).collect();
@@ -609,7 +783,7 @@ fn run_all(chosen: &[&Entry], jobs: usize, suite: &Path, game: Option<&Path>) ->
                 let Some(e) = chosen.get(i).copied() else { continue };
                 let tx = tx.clone();
                 scope.spawn(move || {
-                    let r = run_one(e, suite, game);
+                    let r = run_one(e, suite, places, strict);
                     let _ = tx.send((i, r));
                 });
             }
@@ -670,6 +844,14 @@ mod tests {
         let es = entries(Path::new("."));
         assert!(es.iter().all(|e| TIERS.contains(&e.tier)));
         assert!(!es.iter().any(|e| e.id.contains("golden")));
+        let o = parse(&["game".into(), "--strict".into()]).unwrap();
+        assert!(o.strict);
+        // round SUITE-NIGHT (TEST-DATA2): bfo's tier and xenolith's round trip ride the game tier, one cargo at a time
+        for id in ["bfo-game", "xenolith-bundle-roundtrip"] {
+            let x = es.iter().find(|e| e.id == id).unwrap();
+            assert_eq!(x.tier, "game");
+            assert!(x.uses_cargo());
+        }
     }
 
     #[test]
@@ -702,6 +884,8 @@ fn a_tool_one() {}
     #[test]
     fn result_lines_and_skips() {
         assert!(is_skip(true, "skipped: no game copy"));
+        let out = "running 2 tests\n game tier: SKIPPED: no data\ngame tier: unset, reading x\ntest result: ok";
+        assert_eq!(game_tier_skips(out), 1);
         assert!(!is_skip(false, "skipped: no game copy"));
         assert_eq!(
             result_line(true, "x", 1.25, "done"),

@@ -262,7 +262,7 @@ const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      data where|doctor|plan|apply ...   the data root: where each data set is, its check, the migration to it\n  \
      tasks [--check|--fmt|show|merge|cut|next|stale|budget] ...   the task registry and its generated trackers\n  \
      spec --check|--emit|--lint|--coverage|--json   the specification's rule index and citations\n  \
-     test [quick|game|full] [-j N] [--only <name>] [--list] [--plan] [--no-game]   the suite's tiered tests\n  \
+     test [quick|game|full] [-j N] [--only <name>] [--list] [--plan] [--no-game] [--strict]   the suite's tiered tests\n  \
      terrain generate --biome <b> --size 1024|2048 --seed <n> --out <folder> ...   a new terrain from a seed\n  \
      botmeasure measure|run|gate|fixture ...   the bot navigation gate: spawns routed to objectives, against a baseline\n  \
      levelcheck <level> [--stage|--server|--compare|--deep|--json] | --all   a built level's wiring into the game copy\n  \
