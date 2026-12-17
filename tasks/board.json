@@ -6129,14 +6129,14 @@
 "decided": false,
 "depends": [],
 "id": "crash-group-1",
-"lane": "run",
+"lane": "done",
 "note": "User-approved crash grouping (2026-12-17). bc2tools crashes scan reads the live runs' evidence under _rounds (host CRASH lines in logs and session.json, minidump exception streams, results files' crash records), groups it by (module, address, code) with the top of the stack, first / last seen, sessions, rounds, the registry tasks naming the address and known fixes from _rounds/crashes/known.json, and points at the evidence by path and SHA-1 (no copies). list / show read the index. Rounds read it before diagnosing a crash (agent_rules.md, Crash grouping). Backfilled from live trains 4-7 and the archived live rounds.",
 "onRoadmap": true,
 "repo": "suite",
 "score": null,
 "tags": [],
 "title": "Crash index: bc2tools crashes scan|list|show groups the live runs' crashes by module, faulting address and exception code into _rounds/crashes/index.json + index.md",
-"version": ""
+"version": "unreleased"
 },
 {
 "category": "host",

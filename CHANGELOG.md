@@ -62,6 +62,11 @@ Round SUITE-NIGHT (the game tier; xenolith).
 - `bc2tools test game` also runs battlefield-opfor's own game tier (`tools/game_tier.ps1` in the game copy) and xenolith's bundle round trip (`frostbite-core`, release) on the retail BFBC2's `menu` and `mp_005` bundles, from a xenolith checkout beside the suite (`XENOLITH_ROOT` names another). Tests that find no data are counted on the result line (`game tier: SKIPPED: <why>`); `--strict` makes them fail.
 - xenolith: the bundle round trip test needs no variable on a machine with BFBC2 installed: `FROSTBITE_ROUNDTRIP_DIRS`, else the retail install's `menu` and `mp_005` folders (`BFBC2_RETAIL`, else the default install folder); without data it prints `game tier: SKIPPED: <why>` (`XENOLITH_GAME_TIER_STRICT=1` fails instead).
 
+Round CRASH-GROUP-1 (the live runs' crash index, offline).
+
+### Added
+- `bc2tools crashes scan|list|show`: the live runs' crashes grouped by module, faulting address and exception code (host crash lines, minidump exception streams, results files' crash records), with first / last seen, sessions, rounds, the registry tasks naming the address, known fixes from `known.json` and evidence pointers by path and SHA-1; written to `_rounds/crashes/index.json` and `index.md`. How-to: `docs/dev/how-to/use-the-crash-index.md`.
+
 ## [0.42.0] - 2026-12-12
 
 ### Added
