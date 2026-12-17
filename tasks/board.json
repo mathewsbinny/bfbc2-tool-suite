@@ -4332,7 +4332,7 @@
 "decided": false,
 "depends": [],
 "id": "bfo-xen-pin-032",
-"lane": "merge",
+"lane": "done",
 "note": "Round BFO-XEN-PIN-032 (2026-12-17, _rounds/bfo-xen-pin-032/results.json; branch bfo-xen-pin-032 in bfo). crates/opfor-cli/Cargo.toml's three xenolith dependencies (x360-containers, x360-frostbite, xenolith-ledger) move from rev ca997a5 to rev 99d36add, the commit of tag v0.3.2 (the HK-CODE release the suite took in XEN-PIN-032); kept as a rev, not a tag, because release.yml reads the rev to build the bundled xenolith.exe from the same commit. Cargo.lock relocked: the 8 xenolith packages only (0.1.0 at ca997a5 to 0.3.2 at 99d36add), no other package moved. bfo's CI-equivalent checks (fmt, docs, notices, 64- and 32-bit builds and tests, release32 headroom, lockfile) pass.",
 "onRoadmap": false,
 "repo": "bfo",
