@@ -2990,6 +2990,22 @@ body = "Round DOCS-STD2 (_rounds/docs-std2/results.json): the suite's docs per D
 source = "the user, 2026-12-11 (housekeeping item 14)"
 
 [[task]]
+id = "docs-std2b"
+code = "DOCS-STD2B"
+title = "The suite's editor-architecture.md and spec/coverage.md rewritten as built"
+lane = "done"
+repos = ["suite"]
+category = "docs"
+raised = "2026-12-12"
+started = "2026-12-16"
+done = "2026-12-17"
+parent = "docs-std0"
+depends = ["docs-std-suite"]
+version = "unreleased"
+body = "Round DOCS-STD2B (_rounds/docs-std2b/results.json): docs/dev/explanation/editor-architecture.md rewritten to the editor as built (173 KB to 157 KB): the plan-era parts (sections 2, 3.2, 3.3, 3.5, 3.8's Python history, 3.9, 3.10's list) now say what the code does and name the EDIT-* tasks for what is not built; every pointer to deleted bfo pages and KB2 notes gone; section 8's risks name their spec rules; section numbers and the subsection names code cites kept. The 66 spec citations of the page re-lined by the passage each rule cites (most were 2 to 5 lines off before). spec/COVERAGE.md renamed spec/coverage.md and rewritten: the matrix names the suite's crates, battlefield-opfor's host and xenolith's ports (no Project OPFOR pipeline columns, no SPG-era history columns), a per-chapter status table at 1,813 rules, how an observed rule is verified. spec/README.md, glossary.md and coverage.md carry front matter and are under docs-check's standard (.docs-check.toml, checks.yml, CONTRIBUTING.md, build-and-test.md). HOST-PATCH-DOCS-GEN registered (later), not small."
+source = "DOCS-STD2 (2026-12-12)"
+
+[[task]]
 id = "dp1"
 code = "DP1"
 title = "The data root and BF1943's extracted data out of the retired operation-rising-sun folder"
@@ -4179,6 +4195,23 @@ version = "0.11.0"
 benchmarks = ["HG1"]
 body = "The Rust test binaries' hangs and slow tests: the g3 / g4 editor hang was a loader-lock deadlock in NVIDIA's driver (a Vulkan device made while another thread exited through nvoglv64.dll's DllMain ..."
 source = "ROADMAP Done (Process and specification); TR0 group PROCESS"
+
+[[task]]
+id = "hk-code"
+code = "HK-CODE"
+title = "Housekeeping code items: BF1943 work reports in the Python's JSON form (serde_json preserve_order), TEST-DATA1, xenolith's version and migrate.py hint, the bots lint"
+lane = "done"
+repos = ["xenolith", "bfo", "suite"]
+category = "repos"
+raised = "2026-12-16"
+started = "2026-12-16"
+done = "2026-12-17"
+owner = "hk-code"
+parent = "hk-1211"
+version = "unreleased"
+links = ["HK-1211", "TEST-DATA1", "CLIPPY-HOST1", "BF43-PORT-15", "OPFOR-RETIRE0"]
+body = "Round HK-CODE (2026-12-16, _rounds/hk-code/results.json), branches hk-code in xenolith, bfo and the suite. (1) HK-1211 item 8: xenolith-port-bf1943 and the app turn on serde_json's preserve_order; the vehicles' and objects' work reports are written by families::py_dump_value (json.dump indent 1, CRLF, Python's float repr, insertion order); the install ledger writes its lock, journal and records with sorted keys (ledger::sorted_keys) so its bytes do not depend on the feature. (2) TEST-DATA1's bfo part. (3) xenolith's workspace version follows the tags (0.3.2 after v0.3.1; CONTRIBUTING's rule changed) and the ledger's refusal for Project OPFOR's markers points at docs/how-to/clear-project-opfor-install-markers.md (OPFOR-RETIRE0's open hint). (4) The bots lint (11 old i686 lints, part of CLIPPY-HOST1) is already fixed and gated on bfo branch clippy-host1 (23e06c9): nothing left here."
+source = "the coordinator's brief, 2026-12-16 (_rounds/HANDOFF_2026-12-07.md, line 313)"
 
 [[task]]
 id = "hk-reg"
@@ -8649,6 +8682,23 @@ done = "2026-12-01"
 score = { d = 2, t = 2, h = 1.5 }
 body = "REF1 P1-P5: TERR-HF-13 (BFBC1 0x29 / 0x2D / 0x31 headers, 512 x 512, from xenolith bfbc1/terrain.rs; verified on a twin proof from the BFBC1 ISO); 512 in TERR-HF-1 plus the question whether BFBC2 takes a 512 block; XCONS-DET-1 (platform from the source, refuse when both byte orders pass); the size-floor open question; the PS3 scope line; the TEX-FMT-1 community-names note"
 source = "REF1 report (_rounds/ref1/REPORT.md)"
+
+[[task]]
+id = "test-data1"
+code = "TEST-DATA1"
+title = "bfo's game-data tests: a default for every input (the install, the stock BFBC2 folder, the suite's data root) and a printed skip when the data is nowhere"
+lane = "done"
+repos = ["bfo"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-16"
+done = "2026-12-17"
+owner = "hk-code"
+parent = "hk-1211"
+links = ["CI-TEST-AUDIT", "CI-32BIT1", "TEST-PRUNE2", "TEST-DATA2", "HK-CODE"]
+needs_slot = true
+body = "The CI test audit's TEST-DATA1 item with the user's ruling of 2026-12-11 (a bfo game-data tier through BFO_ROOT), bfo part, done in round HK-CODE (_rounds/hk-code/results.json; bfo branch hk-code). opfor_vfs::game_tier: the install is BFO_ROOT, else the checkout the test was built from when it holds one; the stock BFBC2 folder is OPFOR_BFBC2_DIR, else <system drive>\\Games\\Battlefield Bad Company 2 (the data registry's bfbc2-retail); the suite's data root is BFBC2_DATA, else the _data folder above the checkout; input / inputs take a test's variable, else its first default that exists, and print 'game tier: SKIPPED: <why>' when neither (BFO_GAME_TIER_STRICT=1 fails instead). The 9 tests CI-32BIT1 left (bigf corpus, fn2 bundles, refs case, BF1943 menu, BFBC2 menus, icons, console menus, aptcheck, the stock-game install) and the 3 hpd_world diagnoses (MP_005 by default, built-in pairs on the largest connected part) read their data that way; minimum counts where a list is read. tools/game_tier.ps1 lost its skip table (-Strict added). The suite hook and xenolith's bundle_roundtrip are TEST-DATA2."
+source = "_rounds/ci-test-audit/results.json; _rounds/ci-32bit1/results.json follow_up"
 
 [[task]]
 id = "test-gaps1"
