@@ -4,6 +4,11 @@
 //! AI workspace's navigation edit tools are the views' tool (a seed by a click, a route edge's first point dropped by
 //! Esc, another tool chosen turns them off). The frames' times while each is used are measured against a frame's
 //! budget (16 ms over the same frames with the Select tool).
+//!
+//! The timing is made robust against a loaded machine (round SUITE-NIGHT, EDITOR-FLAKY): each figure is the fastest
+//! of its frames, not the median, and a tool over budget is measured again (at most [`TRIES`] times in all) before
+//! the test fails. Load only ever adds time, so it rarely slows every frame of three runs; work a tool adds to each
+//! frame slows every frame, the fastest too, so a real regression still fails. The medians are still printed.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -45,8 +50,13 @@ fn ground(app: &EditorApp, x: f64, z: f64) -> Pos2 {
     rect.min + Vec2::new(s[0] as f32, s[1] as f32)
 }
 
-/// The median time of `n` frames with the pointer moving over the ground near `at` (ms).
-fn frames(h: &mut Headless, app: &mut EditorApp, at: Pos2, n: usize) -> f64 {
+/// The frame budget a tool may add to Select's frame (ms).
+const BUDGET_MS: f64 = 16.0;
+/// How many times a tool's frames are measured before its time counts as over budget.
+const TRIES: usize = 3;
+
+/// The times of `n` frames with the pointer moving over the ground near `at` (ms): (fastest, median).
+fn frames(h: &mut Headless, app: &mut EditorApp, at: Pos2, n: usize) -> (f64, f64) {
     let mut t: Vec<f64> = (0..n)
         .map(|k| {
             let p = at + Vec2::new((k % 7) as f32 * 3.0, (k % 5) as f32 * 2.0);
@@ -56,7 +66,23 @@ fn frames(h: &mut Headless, app: &mut EditorApp, at: Pos2, n: usize) -> f64 {
         })
         .collect();
     t.sort_by(f64::total_cmp);
-    t[t.len() / 2]
+    (t[0], t[t.len() / 2])
+}
+
+/// A tool's frames against Select's fastest frame plus [`BUDGET_MS`]: measured again while over budget, at most
+/// [`TRIES`] times in all; the fastest frame of the tries and the medians of each try.
+fn tool_frames(h: &mut Headless, app: &mut EditorApp, at: Pos2, select: f64) -> (f64, Vec<f64>) {
+    let mut best = f64::INFINITY;
+    let mut medians = Vec::new();
+    for _ in 0..TRIES {
+        let (fast, median) = frames(h, app, at, 40);
+        best = best.min(fast);
+        medians.push(median);
+        if best < select + BUDGET_MS {
+            break;
+        }
+    }
+    (best, medians)
 }
 
 #[test]
@@ -88,7 +114,7 @@ fn placing_and_the_navigation_tools_are_view_tools() {
         app.run(&gpu, &ctx, Action::ShowPanel(PanelKind::Content));
         h.settle(&mut app, 4);
         let at = ground(&app, -30.0, 25.0);
-        let select = frames(&mut h, &mut app, at, 40);
+        let (select, select_median) = frames(&mut h, &mut app, at, 40);
         // ------------------------------------------------------------------ placing
         let entry = app
             .view()
@@ -101,7 +127,7 @@ fn placing_and_the_navigation_tools_are_view_tools() {
         let before = app.view().unwrap().tool;
         app.view_mut().unwrap().start_placing(entry.clone());
         assert_eq!(app.view().unwrap().tool, Tool::Place, "placing is the views' tool");
-        let placing = frames(&mut h, &mut app, at, 40);
+        let (placing, placing_medians) = tool_frames(&mut h, &mut app, at, select);
         assert!(
             app.view().unwrap().tools.place.placing.as_ref().unwrap().at.is_some(),
             "it follows the pointer"
@@ -128,7 +154,7 @@ fn placing_and_the_navigation_tools_are_view_tools() {
         app.run(&gpu, &ctx, Action::NavTool(NavTool::Seed));
         assert_eq!(app.view().unwrap().tool, Tool::Nav);
         assert_eq!(app.view().unwrap().nav_tool(), Some(NavTool::Seed));
-        let nav = frames(&mut h, &mut app, at, 40);
+        let (nav, nav_medians) = tool_frames(&mut h, &mut app, at, select);
         let n = app.view().unwrap().nav_edits().len();
         let s = std::time::Instant::now();
         h.click(&mut app, at);
@@ -166,17 +192,21 @@ fn placing_and_the_navigation_tools_are_view_tools() {
             "a click with no navigation tool adds nothing"
         );
         println!(
-            "{}: frame median with Select {select:.2} ms, placing {placing:.2} ms, a navigation tool {nav:.2} ms; \
-             a placing click {place_click:.2} ms, a seed's click {seed_click:.2} ms",
+            "{}: fastest frame with Select {select:.2} ms, placing {placing:.2} ms, a navigation tool {nav:.2} ms; \
+             medians {select_median:.2} / {placing_medians:.2?} / {nav_medians:.2?} ms; a placing click \
+             {place_click:.2} ms, a seed's click {seed_click:.2} ms",
             theme.key()
         );
         assert!(
-            placing < select + 16.0,
-            "placing's frame {placing:.2} ms, Select's {select:.2} ms"
+            placing < select + BUDGET_MS,
+            "placing's fastest frame {placing:.2} ms in {} tries (medians {placing_medians:.2?}), Select's {select:.2} ms",
+            placing_medians.len()
         );
         assert!(
-            nav < select + 16.0,
-            "the navigation tool's frame {nav:.2} ms, Select's {select:.2} ms"
+            nav < select + BUDGET_MS,
+            "the navigation tool's fastest frame {nav:.2} ms in {} tries (medians {nav_medians:.2?}), Select's \
+             {select:.2} ms",
+            nav_medians.len()
         );
         let _ = std::fs::remove_dir_all(&dir);
     }
