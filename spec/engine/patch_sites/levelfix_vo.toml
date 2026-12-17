@@ -4710,9 +4710,9 @@ address = 0x00AF82B0
 length = 10
 kind = "guard"
 family = "levelfix"
-status = "retired"
-retired = "2026-12-01 bfo 2ce86a9 (no round or ADR named): one of the 228 obsolete BFBC1 level-fix guards retired (BFBC1 292 -> 64 guards, 15/15 maps verified live); buckets HK-R2 / HK-R4 / HK-R5 / HK-R7 (vo.rs) in bfo docs/dev/reference/host-patches/guard-retirement.md"
-era = "bfbc1"
+status = "applied"
+pending = "EXIT-CRASH-FIX (2026-12-17): installed again in every era by bfo's exit-crash-fix branch, listed in its PENDING_SUITE; vendor it (and drop it from PENDING_SUITE) once that branch is on main"
+era = "all"
 function = 0x00AF82B0
 function_size = 13
 at_start = true
@@ -4723,23 +4723,64 @@ purpose = "Physics body clear on a null body [ecx+0x44]."
 convention = "thiscall(1 arg), ret 4; whole function"
 preserve = "Re-implements the function with null checks. yes."
 callers = "2 callers per DC0; 2 callers 0x006C46A0, 0x008C3730"
-gate = "era: bfbc1 (levelfix::install(initial_mode) at host boot, main.rs:371; after `if !is_bfbc1 { return }` in vo.rs:4359; no other condition)"
+gate = "always (levelfix::install(initial_mode) at host boot, vo.rs install before the console-port return; every era since EXIT-CRASH-FIX)"
 rules = [
   "MOD-FIX-2",
 ]
-code = "crates/opfor-host/src/levelfix/vo.rs:6017"
+code = "crates/opfor-host/src/levelfix/vo.rs:571"
 opfor = "absent (no OPFOR C++ guard at this address)"
-root_cause = "data"
-converter_fix = "Havok 4.6.1 -> 5.5.0 packfile upgrade (221 of 226 converted per docs/eras/bfbc1.md) and the physics-data references of converted entities: no entity may reach the game with a null rigid body / shape / material reference"
-verdict = "retire"
-confidence = "medium"
-issues = []
+root_cause = "engine"
+converter_fix = "none in a converter: the trigger is the bots' spawn before the human's team join (bfo opfor-bots opfor_nemesis.rs spawn gate, EXIT-CRASH-FIX), which leaves a half-built ServerSoldierEntity (no character physics at +0x120) whose destructor 0x006C46A0 calls here unchecked at 0x006C479D at level teardown"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "A seatbelt behind the spawn gate: with the gate its exit hit count must be 0; a hit means a soldier was half-built again (read the host log's SpawnFaulted line).",
+]
 added = "d667854 2026-11-26 Enforce Trie bounds/locking and stabilize BFBC1 SP_01_GreenAcres past ingame-00"
 changed = [
   "2026-11-28 HK1b: hit counter - its reject path calls levelfix::hits (opfor_guard_hit / note_hit); the count is logged at each level start and at exit (levelfix.md, 'Hit counters')",
+  "2026-12-01 bfo 2ce86a9: retired with the obsolete BFBC1 level-fix guards (HK-R2 / HK-R4 / HK-R5 / HK-R7)",
+  "2026-12-07 BOT-MODES-2 (bfo 2502a1d, bot stack only): back for every era, BFBC2 MP_005 / MP_005SR with bots crashed here at level unload (HOST-15)",
+  "2026-12-17 EXIT-CRASH-FIX: on bfo main for every era, verdict keep; root cause from EXIT-CRASH-RE (a bot spawn that faulted in the soldier constructor 0x006C4040 before the human's team join)",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_af82b0_guard"
+
+[[site]]
+id = "lf.vo.sp_6c47fc_guard"
+address = 0x006C47FC
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+pending = "EXIT-CRASH-FIX (2026-12-17): installed in every era by bfo's exit-crash-fix branch, listed in its PENDING_SUITE; vendor it (and drop it from PENDING_SUITE) once that branch is on main"
+era = "all"
+function = 0x006C46A0
+at_start = false
+dc0 = "confirmed"
+original = "8B 86 90 00 00 00 8B 38"
+patch = "E9 <rel32 to sp_6c47fc_guard_entry> + 3 x 90"
+purpose = "ServerSoldierEntity destructor's +0x90 list walk on a null list: skip to the empty-list exit 0x006C4824."
+convention = "mid-function in the ServerSoldierEntity destructor body 0x006C46A0 (vtable 0x01424850; deleting wrapper 0x006C6600)"
+preserve = "The entry does the replaced `mov eax, [esi+0x90]; mov edi, [eax]` and returns to CONT 0x006C4804 (`test edi, edi` sets its own flags); a list below 0x10000 is counted and goes to SKIP 0x006C4824, the original's own exit for an empty list (edi 0), with ebx untouched as there; eax is clobbered by the free at 0x006C482B before any use. yes."
+callers = "1 function 0x006C46A0, reached at level teardown from 0x00627CA0 (the entity owner's ring walk) through 0x00610B7D and 0x006C6608"
+gate = "always (levelfix::install(initial_mode) at host boot, vo.rs install before the console-port return)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:591"
+opfor = "absent (no OPFOR C++ guard at this address)"
+root_cause = "engine"
+converter_fix = "none in a converter: a soldier whose constructor 0x006C4040 faulted between 0x006C42EF and 0x006C44BB (a bot spawned before the human's team join) has +0x90 = 0 (set by the base constructor 0x006A6B90 at 0x006A6C0F); DICE's destructor does not check it, the base destructor 0x006A0140 does. Prevented by bfo's bot spawn gate (opfor-bots opfor_nemesis.rs, EXIT-CRASH-FIX)"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "A seatbelt behind the spawn gate: with the gate its exit hit count must be 0; a hit means a soldier was half-built again (read the host log's SpawnFaulted line).",
+]
+added = "2026-12-17 EXIT-CRASH-FIX (bfo exit-crash-fix): every bot session whose first spawn wave faulted crashed here at quit (EXIT-CRASH-RE: 34 of 34 live-train 5-7 crash sessions, every era)"
+changed = []
+audited = "2026-12-17 EXIT-CRASH-RE (static disassembly of 0x006C46A0..0x006C49D2, 0x006C4040, 0x006A6B90, 0x006A0140)"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_6c47fc_guard"
 
 [[site]]
 id = "lf.vo.sp_b11870_guard"
