@@ -1933,19 +1933,6 @@ scope = "Record, from the files bfo's pipelines read today, the exact version of
 source = "user ruling 2026-12-04 (coordinator session)"
 
 [[task]]
-id = "test-data2"
-code = "TEST-DATA2"
-title = "bfo's game tier (tools/game_tier.ps1) run by bc2tools test game; xenolith's bundle_roundtrip moved to the suite's game tier"
-lane = "next"
-repos = ["suite", "xenolith"]
-category = "tooling"
-raised = "2026-12-16"
-depends = ["test-data1"]
-links = ["TEST-DATA1", "CI-TEST-AUDIT"]
-body = "The rest of the CI test audit's TEST-DATA1 item, split out by round HK-CODE (2026-12-16): the suite's bc2tools test game also runs bfo's game tier (tools/game_tier.ps1 against BFO_ROOT, -Strict on a machine with the data), and xenolith's frostbite-core bundle_roundtrip test moves to the suite's game tier."
-source = "round HK-CODE (_rounds/hk-code/results.json)"
-
-[[task]]
 id = "tool-11"
 code = "TOOL-11"
 title = "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does"
