@@ -27,6 +27,7 @@
 //!                                             round AV-P18: a built level's wiring into the game copy
 //! bfbc2 causeway scene|bake|batch ...         round CW4: a level as causeway's source scene and its bake
 //!                                             (runs rust/bc2-causeway's own binary: src/causeway_cli.rs)
+//! bfbc2 crashes scan|list|show ...          round CRASH-GROUP-1: the live runs' crash index (src/crash/index.rs)
 //! bfbc2 --source-hash                        the Rust sources' fingerprint it was built from (bfbc2core.native)
 //! bfbc2 --version                            the suite's version (the VERSION file at the repository's root)
 //! ```
@@ -273,6 +274,7 @@ const USAGE: &str = "usage: bc2tools <tool> <arguments>\n  \
      aptview <movie> [--compare <movie>] [--exe ...] [--json <out>]   the asset viewer's APT panel as text / JSON\n  \
      aptpatch, menuart onslaught ...   Project OPFOR's menu build: its patch files applied, the Onslaught mode picture\n  \
      exeref, crashreader ...   the crash reader's tools (bfbc2-automated-map-and-bot-test-harness\\crash-reader)\n  \
+     crashes scan|list|show ...   the crash index: live-run crashes grouped by module, address and code\n  \
      hpdtool, hkpack, convert, aimanim ...   NavKit's hpdtool / hkpack, the console converter, aim poses\n  \
      caches, stockmp, aptgraft, audio, meshview, culltree ...   the caches, stock-MP AI, APT grafting, sounds, meshes, cull trees\n  \
      navkit, prepare_level, levelobjects, ladders, ordercheck, navcompare ...   NavKit's driver, prepare and tools\n  \
@@ -469,6 +471,10 @@ fn main() -> ExitCode {
     }
     if first == "assetview" {
         return assetview_cli::main(rest);
+    }
+    #[cfg(feature = "crash")]
+    if first == "crashes" {
+        return crash::index::main(rest);
     }
     match first.as_str() {
         "baseline" => return baseline_cli::main(rest),

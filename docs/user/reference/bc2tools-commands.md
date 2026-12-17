@@ -160,7 +160,8 @@ These tools are in the same program. Each takes its own arguments.
 | `apt`, `stfs`, `xiso`, `bf1943import`, `fbrb1943` | the console file readers, the BF1943 importer and bundle tool |
 | `botmeasure` | the bot navigation gate: spawns routed to objectives, against a baseline |
 
-`tasks`, `spec`, `test` and `baseline` are for contributors to the suite.
+`tasks`, `spec`, `test`, `baseline` and `crashes` (the live runs' crash index: `scan`, `list`, `show`; see
+[Use the crash index](../../dev/how-to/use-the-crash-index.md)) are for contributors to the suite.
 
 ## See also
 - [Exit codes](exit-codes.md)

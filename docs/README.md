@@ -40,6 +40,7 @@ under "Develop".
 - [Add a spec rule](dev/how-to/add-a-spec-rule.md)
 - [Register a task](dev/how-to/register-a-task.md)
 - [Add a CHANGELOG fragment](dev/how-to/add-a-changelog-fragment.md)
+- [Use the crash index](dev/how-to/use-the-crash-index.md)
 
 ### Reference
 - [Retired tools](dev/reference/retired-tools.md)

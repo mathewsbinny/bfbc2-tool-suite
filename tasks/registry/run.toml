@@ -1,4 +1,17 @@
 [[task]]
+id = "crash-group-1"
+code = "CRASH-GROUP-1"
+title = "Crash index: bc2tools crashes scan|list|show groups the live runs' crashes by module, faulting address and exception code into _rounds/crashes/index.json + index.md"
+lane = "run"
+repos = ["suite"]
+category = "tooling"
+raised = "2026-12-17"
+started = "2026-12-17"
+owner = "crash-group-1"
+body = "User-approved crash grouping (2026-12-17). bc2tools crashes scan reads the live runs' evidence under _rounds (host CRASH lines in logs and session.json, minidump exception streams, results files' crash records), groups it by (module, address, code) with the top of the stack, first / last seen, sessions, rounds, the registry tasks naming the address and known fixes from _rounds/crashes/known.json, and points at the evidence by path and SHA-1 (no copies). list / show read the index. Rounds read it before diagnosing a crash (agent_rules.md, Crash grouping). Backfilled from live trains 4-7 and the archived live rounds."
+source = "the user, 2026-12-17 (crash grouping approved)"
+
+[[task]]
 id = "hk-1211"
 code = "HK-1211"
 title = "Housekeeping queue of 2026-12-11: registry sync, Task Board, local mains, memory, branch sweep, causeway pin, bfo lints, JSON order, spec check, build-cache budget, old worktrees, OPFOR retirement, docs standard"
