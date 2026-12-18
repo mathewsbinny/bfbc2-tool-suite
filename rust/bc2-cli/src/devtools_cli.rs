@@ -4,6 +4,7 @@
 //! bc2tools tasks [--check | --fmt | show | merge | cut | next | stale | budget] ...   the task registry
 //! bc2tools spec --check | --emit | --lint [FILE ...] | --coverage | --json            the specification's index
 //! bc2tools test [quick | game | full] [-j N] [--only <name>] [--list] [--plan] [--no-game] [--strict]   the tiered tests
+//! bc2tools patch-sites --rust <out.rs> | --check [--bfo <checkout>] [--strict]       the patch-site table
 //! ```
 //! Each takes `--suite <folder>` (default: the checkout holding the current folder, else the binary's).
 
@@ -11,7 +12,7 @@ use std::io::Write as _;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use bc2_devtools::{spec, tasks, testrun};
+use bc2_devtools::{patch_sites, spec, tasks, testrun};
 
 /// `tasks`, `spec` or `test`: its entry point.
 pub fn tool(name: &str) -> Option<fn(&[String]) -> ExitCode> {
@@ -19,6 +20,7 @@ pub fn tool(name: &str) -> Option<fn(&[String]) -> ExitCode> {
         "tasks" => Some(tasks_main),
         "spec" => Some(spec_main),
         "test" => Some(test_main),
+        "patch-sites" => Some(patch_sites_main),
         _ => None,
     }
 }
@@ -75,6 +77,18 @@ pub fn spec_main(args: &[String]) -> ExitCode {
         Err(c) => return c,
     };
     let o = spec::run(&rest, &root);
+    emit(&o.stdout, &o.stderr);
+    code(o.code)
+}
+
+/// `bc2tools patch-sites --rust <out.rs> | --check [--bfo <checkout>] [--strict]` (rounds CODE-BUGS1, PATCH-TABLE-SYNC)
+pub fn patch_sites_main(args: &[String]) -> ExitCode {
+    let (given, rest) = split_suite(args);
+    let root = match suite(given.as_deref(), "patch-sites") {
+        Ok(r) => r,
+        Err(c) => return c,
+    };
+    let o = patch_sites::run(&rest, &root);
     emit(&o.stdout, &o.stderr);
     code(o.code)
 }

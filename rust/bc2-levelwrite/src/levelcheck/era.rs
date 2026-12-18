@@ -10,8 +10,9 @@ const TYPEINFO: &str = include_str!("../../../../spec/typeinfo.json");
 
 /// The patch-site tables a level's data can meet (the level fixes, the console and WW2 ports, the host's core and
 /// OPFOR's module).
-const SITES: [&str; 9] = [
+const SITES: [&str; 10] = [
     include_str!("../../../../spec/engine/patch_sites/levelfix_vo.toml"),
+    include_str!("../../../../spec/engine/patch_sites/levelfix_bfo.toml"),
     include_str!("../../../../spec/engine/patch_sites/levelfix_havok.toml"),
     include_str!("../../../../spec/engine/patch_sites/levelfix_net.toml"),
     include_str!("../../../../spec/engine/patch_sites/levelfix_render_ui.toml"),
@@ -203,10 +204,26 @@ mod tests {
     // spec: LVCHK-ERA-2
     #[test]
     fn guarded_sites_follow_the_era() {
-        assert!(sites().iter().any(|s| s.id == "lf.vo.ref_obj_bp2"));
+        assert!(sites().iter().any(|s| s.id == "lf.render.render_param_guard"));
+        let bc1 = guards(&["SHDB-LVL-1"], None, "bfbc1");
+        assert!(
+            bc1.iter().any(|g| g.starts_with("lf.render.render_param_guard ")),
+            "{bc1:?}"
+        );
+        let bc2 = guards(&["SHDB-LVL-1"], None, "bfbc2");
+        assert!(
+            !bc2.iter().any(|g| g.starts_with("lf.render.render_param_guard ")),
+            "{bc2:?}"
+        );
+        // a guard battlefield-opfor retired guards nothing (PATCH-TABLE-SYNC: lf.vo.ref_obj_bp2, bfo 2ce86a9)
+        assert!(!sites().iter().any(|s| s.id == "lf.vo.ref_obj_bp2"));
         let bc1 = guards(&["CSUM-CHK-3"], Some(0x006E_FCA4), "bfbc1");
-        assert!(bc1.iter().any(|g| g.starts_with("lf.vo.ref_obj_bp2 ")), "{bc1:?}");
-        let bc2 = guards(&["CSUM-CHK-3"], Some(0x006E_FCA4), "bfbc2");
-        assert!(!bc2.iter().any(|g| g.starts_with("lf.vo.ref_obj_bp2 ")), "{bc2:?}");
+        assert!(!bc1.iter().any(|g| g.starts_with("lf.vo.ref_obj_bp2 ")), "{bc1:?}");
+        // the sites bfo added by hand are named too (levelfix_bfo.toml)
+        let added = guards(&["MOD-FIX-2"], None, "bfbc1");
+        assert!(
+            added.iter().any(|g| g.starts_with("lf.vo.sp_state_table_guard ")),
+            "{added:?}"
+        );
     }
 }

@@ -519,6 +519,18 @@
   {
    "evidence": [
     {
+     "kind": "code",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs:383-581"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs::the_schema_check_finds_each_kind_of_problem"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs::the_suite_s_own_table_passes_the_check"
+    },
+    {
      "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:77-185"
     },
@@ -537,6 +549,10 @@
     {
      "kind": "data",
      "ref": "spec/engine/patch_sites/*.toml, round HK0 2026-11-27: 471 records, 2 declared overlaps (0x4CF9A2 + 7 covers the 0x4CF9A6 site; the prompts' push immediate written at start and at run time)"
+    },
+    {
+     "kind": "data",
+     "ref": "spec/engine/patch_sites/*.toml, round PATCH-TABLE-SYNC 2026-12-12: 497 records, bc2tools patch-sites --check: 0 problems, 1 declared overlap"
     }
    ],
    "file": "spec/engine/module.md",
@@ -589,6 +605,26 @@
   },
   {
    "evidence": [
+    {
+     "kind": "code",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs:146-218"
+    },
+    {
+     "kind": "code",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs:583-762"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs::the_module_is_the_retired_probe_s_output"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs::the_vendored_module_must_be_the_table_s"
+    },
+    {
+     "kind": "test",
+     "ref": "rust/bc2-devtools/src/patch_sites.rs::code_locations_are_stale_notes_unless_strict"
+    },
     {
      "kind": "retired-code",
      "ref": "spec/probes/patch_sites.py:339-395"

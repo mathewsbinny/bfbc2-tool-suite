@@ -896,3 +896,107 @@ confidence = "high"
 issues = []
 added = "6abdc31 2026-11-28 fix5 D6 (battlefield-opfor)"
 audited = "2026-11-28 merge train (fix5)"
+
+# opfor-bots (opfor_bots.dll, HOST-11): the bot runtime's own exe sites (MERGE-T8 records them; until then bfo's
+# PENDING_SUITE listed them).
+
+[[site]]
+id = "bots.nemesis.server_level_load"
+address = 0x00574FB0
+length = 6
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00574FB0
+function_size = 797
+function_name = "AI_server_level_load"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC D8 00 00 00"
+patch = "E9 <rel32 to server_level_load_entry> + 1 x 90; the entry bumps the bots' level generation, then runs the relocated `sub esp, 0xD8` in the trampoline and continues at 0x00574FB6"
+purpose = "The bots' spawn gate keys on a level generation: each server level load (before the level's entities exist) starts a new one, so the gate waits for the human's team join on every level, not once per process (EXIT-CRASH-FIX-2)."
+convention = "whole-function entry, 5 stack arguments, ret 0x14 (0x005752CA); reached on the ServerLoad thread (thread proc 0x0085FAE4 -> 0x0085F8A0) and from 0x0086B8E4; the detour saves the registers and flags, reads the spawn holder, bumps an atomic generation, and returns through the trampoline"
+preserve = "the stack is left alone (the 5 arguments pushed at 0x0085FA3B - 0x0085FA42); the relocated `sub esp, 0xD8` has no relative operand; no branch lands inside 0x00574FB1 - 0x00574FB5. yes."
+callers = "1 call site: 0x0085FA48 in the server level load 0x0085F8A0, which runs from the ServerLoad thread proc (0x0085FAE4) and inline from 0x0086B8E4"
+gate = "the bot runtime's hook install (opfor-bots opfor_nemesis.rs, bots enabled); a failed install is logged and the gate falls back to the spawn holder's change"
+rules = [
+  "LOAD-PH-2",
+  "AI-START-1",
+  "MOD-HOOK-1",
+]
+code = "crates/opfor-bots/src/opfor_nemesis.rs:91"
+opfor = "absent (OPFOR had only the dev probe opfor.probes.ai_server_level_load at this address)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Same address and length as the OPFOR dev probe record opfor.probes.ai_server_level_load (opfor-only, probes.toml family): never install a probe there on top of this detour.",
+]
+added = "2026-12-17 EXIT-CRASH-FIX-2 (bfo exit-crash-fix-2 a683315..b7fb5b9; independent reviews 1-4)"
+audited = "2026-12-17 REVIEW-EXIT-CRASH-FIX-2 (prologue and thread read against BFBC2Game.exe 795745); bytes re-read by MERGE-T8"
+trail = "battlefield-opfor:docs/dev/reference/bots.md"
+
+[[site]]
+id = "bots.mcom.interaction_create_slot"
+address = 0x01427B90
+length = 4
+kind = "vtable_slot"
+family = "host-core"
+status = "applied"
+era = "all"
+original = "20 DC 6F 00"
+original_note = "GameInteractionEntityData's factory record create slot: 0x006FDC20"
+patch = "4-byte pointer to interaction_create_detour, written only while the slot still holds 0x006FDC20 (VirtualProtect around the write)"
+purpose = "Registers every ServerInteractionEntity at creation (the M-COMs' arming interactions), because the per-type iterator never lists them (BOT-RUSH-1)."
+convention = "2 stack arguments, ret 8, the entity or 0 in eax; 0x006FDC20 never reads ecx (it overwrites it at 0x006FDC45), so it is effectively stdcall: the detour forwards ecx anyway (harmless), calls the original and registers a non-zero result"
+preserve = "yes: the original runs first with the same arguments; its result is returned unchanged"
+callers = "the entity factory, once per GameInteractionEntityData instance a level creates"
+gate = "the bot runtime's hook install (opfor-bots opfor_nemesis.rs install_interaction_registry), before any level loads"
+rules = [
+  "BOT-GS-9",
+  "MOD-HOOK-3",
+]
+code = "crates/opfor-bots/src/opfor_nemesis.rs:7907"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Writes a slot in .rdata shared by every object of the class; checked against the original value before the write.",
+]
+added = "2026-12-17 BOT-RUSH-1 (bfo bot-rush-1 723d499)"
+audited = "2026-12-17 BOT-MODES-RUSH-0 (static); bytes re-read by MERGE-T8"
+trail = "battlefield-opfor:docs/dev/reference/bots.md"
+
+[[site]]
+id = "bots.mcom.interaction_dtor_slot"
+address = 0x01423AB4
+length = 4
+kind = "vtable_slot"
+family = "host-core"
+status = "applied"
+era = "all"
+original = "E0 83 6A 00"
+original_note = "ServerInteractionEntity vtable 0x01423AA8 slot 3, the scalar deleting destructor 0x006A83E0"
+patch = "4-byte pointer to interaction_dtor_detour, written only after the create slot and only while the slot still holds 0x006A83E0"
+purpose = "An interaction leaves the bots' registry before it is destroyed (BOT-RUSH-1)."
+convention = "thiscall(ecx = this, flags on the stack) ret 4; the detour removes the entity, then calls the original"
+preserve = "yes"
+callers = "every destruction of a ServerInteractionEntity (the class's vtable)"
+gate = "the bot runtime's hook install (opfor-bots opfor_nemesis.rs install_interaction_registry), with the create slot"
+rules = [
+  "BOT-GS-9",
+  "MOD-HOOK-3",
+]
+code = "crates/opfor-bots/src/opfor_nemesis.rs:7907"
+opfor = "absent"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "Writes a slot in .rdata shared by every object of the class; checked against the original value before the write.",
+]
+added = "2026-12-17 BOT-RUSH-1 (bfo bot-rush-1 723d499)"
+audited = "2026-12-17 BOT-MODES-RUSH-0 (static); bytes re-read by MERGE-T8"
+trail = "battlefield-opfor:docs/dev/reference/bots.md"

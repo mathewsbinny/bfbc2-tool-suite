@@ -29,19 +29,3 @@ parent = "hk-1211"
 links = ["HK-1211"]
 body = "Fast-forward the local main checkouts (bfo was 195 behind; causeway, xenolith) and refresh bfo's untracked utility/bc2tools.exe; delete merged branches in all 5 repositories, keeping every branch a live-queue package uses; check play1, bc1fix1 and gold1 against main and keep only what is still relevant."
 source = "the user's housekeeping queue, 2026-12-11"
-
-[[task]]
-id = "uninstall-eras"
-code = "UNINSTALL-ERAS"
-title = "The era port steps write through the install ledger, so a single-era uninstall also restores the folder"
-lane = "run"
-repos = ["bfo"]
-category = "release"
-tags = ["setup", "baseline"]
-raised = "2026-12-11"
-started = "2026-12-11"
-owner = "uninstall-eras"
-depends = ["uninstall-restore"]
-links = ["UNINSTALL-RESTORE"]
-body = "Follow-up of UNINSTALL-RESTORE (the user, 2026-12-11), built on its branch: the BFBC1, BF1943 and Onslaught port steps, mp-navmeshes, mp-bots and gm3-data are captured in the ledger like the core steps, so uninstall --era <one era> removes exactly what that era added and --era all no longer relies on the sweep. Runtime change through LIVE-TRAIN-5 with UNINSTALL-RESTORE."
-source = "the user, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
