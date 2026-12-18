@@ -1695,6 +1695,20 @@ body = "Round BOT-CONTRACT1 (2026-12-11, _rounds/bot-contract1/results.json), pu
 source = "_rounds/ci-test-audit/results.json; _rounds/bot-contract1/results.json (round BOT-CONTRACT1, 2026-12-11)"
 
 [[task]]
+id = "bot-join-1"
+code = "BOT-JOIN-1"
+title = "Bots join one by one after the human is placed and leave through the engine's own paths; a team without the human keeps a slot free (team_balance.rs)"
+lane = "done"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-18"
+links = ["EXIT-CRASH-FIX-2", "STALE-PTR-1", "HANG-REPRO-1", "MERGE-RES"]
+body = "bfo bot-join-1 eea8b1a..f062fe3 (own commits eea8b1a f71180f e963c07 abf1e6f a52b2c5 on EXIT-CRASH-FIX-2): the fill starts once the human is on a team, one join per refill delay, all in before the start hold ends; leaves through the engine's paths with a purge after the delete; per-level forgetting of freed bots; joins back off after refusals. Independent review (review-bot-join-1) fixed. Live: j1/j2 fill 30 in ~12 s, leave tests ok, no ghost rows, 0 create faults; the level-2 hang j4 was root-caused by HANG-REPRO-1 and fixed by STALE-PTR-1. Merged by MERGE-RES (replayed on main without the TRAIN8-PREP-3 base)."
+source = "_rounds/bot-join-1/results.json; _rounds/live-queue/done/bot-join-1.json"
+
+[[task]]
 id = "bot-meas1"
 code = "BOT-MEAS1"
 title = "The bot navigation measurement gate in Rust (bfbc2 botmeasure)"
@@ -4386,6 +4400,20 @@ version = "0.10.0"
 benchmarks = ["GW1"]
 body = "The game-accurate view finds a level's weather through its weather entity and the bundle stack (Guadalcanal and Iwo Jima open; all four WW2 levels draw their whole terrain), a default sky when a level has none"
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-R"
+
+[[task]]
+id = "hang-repro-1"
+code = "HANG-REPRO-1"
+title = "Reproduce and root-cause BOT-JOIN-1's level-2 hang: squad orders aimed at the previous level's capture point; the live driver takes full dumps and thread stacks before anything closes"
+lane = "done"
+repos = ["bfo"]
+category = "re"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-18"
+links = ["BOT-JOIN-1", "STALE-PTR-1"]
+body = "No code merged of its own: the diagnosis (stale squad-order targets after quit to menu + host; 1 hang + 5 crashes in 7 runs) went to STALE-PTR-1. Its live driver (evidence gate, procdump -cancel then -ma, -mm light dumps, hang_stacks.py) became _rounds/live-template; finding: this machine's procdump -mp dumps of the 32-bit game hold no threads."
+source = "_rounds/hang-repro-1/results.json"
 
 [[task]]
 id = "harn1"
@@ -7488,6 +7516,21 @@ body = "Retired after the full tier (140 of 140); the Rust core required for the
 source = "suite merge retire-e1; TR0 group E0-E4f"
 
 [[task]]
+id = "round-end-stats"
+code = "ROUND-END-STATS"
+title = "Career stats accumulate once per multiplayer round at DICE's RoundOver 0x86FAD0 (round ledger of per-kind deltas), not at every stats finalize"
+lane = "done"
+repos = ["bfo", "suite"]
+category = "persistence"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-18"
+spec = ["PERS-SAVE-2", "PERS-SCORE-1", "MOD-PERS-1"]
+links = ["BOT-JOIN-1", "STALE-PTR-1", "MERGE-RES"]
+body = "bfo ad47eed 8801441 fe204f2 b552947: a detour on the scoring object's RoundOver 0x86FAD0 (only caller 0x870F21 in the scoring message handler) folds the round into the career and writes stats.txt once; the finalize hook only feeds the ledger in MP (a finalize also follows a redeploy). DICE zeroes the filled object before its first hand-over, so a first read counts from 0. [dev] round_tickets test aid (ticket setter 0x681A70). Reviews: review-round-end-stats (F1-F10), REVIEW-RES2 (R1-R6), REVIEW-RES3 (0 blockers; N1/N2 should-fix pending). Suite: patch-site record pers.persistence.round_over (MERGE-RES)."
+source = "_rounds/round-end-stats/results.json; _rounds/live-queue/done/round-end-stats.json; _rounds/review-res3/results.json"
+
+[[task]]
 id = "rq-dx9"
 code = "RQ-DX9"
 title = "renderqa on Direct3D 9: the Dx9 programs drawn offline (D3D9Ex) and held against Dx10 / 11"
@@ -8861,6 +8904,20 @@ tags = ["shaders", "editor", "formats"]
 done = "2026-11-09"
 body = "Weather in DICE's units, own sky, sound streaming, shader coverage fixes"
 source = "OPFOR git merge a4c14b1"
+
+[[task]]
+id = "stale-ptr-1"
+code = "STALE-PTR-1"
+title = "No engine pointer outlives its level: squad-order targets, per-level caches and the dev deploy HUD follow the level generation; player_controllables calls only a game vtable's code slot"
+lane = "done"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-18"
+links = ["HANG-REPRO-1", "BOT-JOIN-1", "MERGE-RES"]
+body = "bfo ba6c74b f8e491f d457899 (REVIEW-SP1 fixes) on bot-join-1: the squad poller keys targets by level generation, drops stale ones and re-reads the live level's capture points; caches purged per server level load; guarded engine calls only into game code. Live: 7/7 second levels clean (HANG-REPRO-1: 1 hang + 5 crashes in 7), 0 call_failed, exit 0; REVIEW-SP1 live 3/3."
+source = "_rounds/stale-ptr-1/results.json; _rounds/live-queue/done/stale-ptr-1.json"
 
 [[task]]
 id = "stats-screens"
