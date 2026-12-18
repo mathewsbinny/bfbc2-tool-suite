@@ -1982,6 +1982,7 @@ links = ["SUITE-CW-PIN", "CW-I686-CLIPPY"]
 body = "Round TRAIN8-PREP (_rounds/train8-prep/results.json): rust/bc2-causeway/Cargo.toml and Cargo.lock move from causeway 261123d to bb625f4 (causeway main pushed by MERGE-T7, with CW-I686-GOLDEN's deterministic maths through nemesis). No nemesis enters the adapter's lock. The adapter's own fmt, clippy -D warnings and tests pass on the new pin."
 source = "_rounds/HANDOFF_2026-12-07.md (MERGE-T7 TODO for TRAIN8-PREP)"
 
+[[task]]
 id = "tool-11"
 code = "TOOL-11"
 title = "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does"
