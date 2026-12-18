@@ -1459,6 +1459,43 @@ scope = "Read the kit count from the era's kit set (opfor-vfs kitsets / module k
 source = "round BF43-FIX-03 (2026-12-04), _rounds/bf43-fix-03/results.json"
 
 [[task]]
+id = "bot-11"
+code = "BOT-11"
+title = "Bots issue and follow commands dynamically: squad-leader attack / defend orders, commo-rose requests (medic, ammo, repair, pick-up), spotting, and orders from human players"
+lane = "done"
+repos = ["bfo", "nemesis"]
+category = "navai"
+tags = ["bots", "v1-bots", "baseline"]
+raised = "2026-12-04"
+started = "2026-12-04"
+done = "2026-12-17"
+version = "unreleased"
+score = { d = 3, t = 4, h = 24.0 }
+needs_slot = true
+est_h = 24.0
+body = "User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. No task covered commands yet. Research half (2026-12-05, _rounds/bot-11-12/design.md): all eras run BFBC2's squad / order / spot / radio code; squads +0xA8 team, +0xAC squad (24 none), +0xBC8 leader flags; join 0x54F430, make leader 0x548E60; orders per member (+0xB8C target, +0xB90 seq, +0xD78 attack/defend); server handler 0x659400; spotting 0x6B6A10; commo rose playback 0x800CF0 (client->server path open). Design: game squads as nemesis squad nodes, bot leaders turn the team plan into orders (20 s hysteresis), human orders override, per-team request board, skill-rated spotting. KEY GAP (hurts BOT-01 too): bfo creates only two nemesis commanders and no squads, so the team plan never runs live; host supports teams 1-2 only. Spec fix: bot_ai.md BOT-CTL-1 0x54F2A0 sets the squad, not the team. Estimate revised 12 h -> 24 h (RE 6, nemesis 8, host 6, live 4). User decisions 2026-12-05: B1 in BFBC1 and BF1943 Vanilla offer BOTH: bots coordinate internally (faithful, default) or show BFBC2's orders, request wheel and spot markers; a choice in Setup and in the OPFOR Hub (BOT-14); BF1943+ may show them. B2 a bot squad leader hands the lead to a human who joins (opfor.ini switch to turn off); B3 only a squad's own leader orders it (BFBC2 rule); B4 acceptance at full DICE round lengths plus one shortened smoke pass; B5 Air Superiority: spare bots man the carrier AA. BOT-RE2 2026-12-05 (_rounds/bot-re2/notes.md): spot, order and request all use client-to-server msg 0x29 (factory 0x85D520, 0x7C bytes, vtable 0x14338E8: read 0x860C20, process 0x865CE0 -> 0x659400 thiscall ret 0x6C); layout +8 sender, +0x10 request type (7 bits), +0x18 order target, +0x1C up to 8 players, +0x4C up to 8 entities; order setter ServerPlayer vtable 0x14188D8 slot +0x28 = 0x5321D0 -> 0x6E45F0; the server never checks the sender is squad leader (host enforces B3). Bot leader: call 0x659400 with empty vectors and the target; humans: hook slot 2 of 0x14338E8. Requests: client 0x828430 / type 0x7F95A0; the server sends 0x2A {requester, type} only to the target's connection, so nemesis reads requests from the 0x29 hook. Join msg 0x1D (3 sub-kinds via 0x54F430), team cap table 0x1505054, msg 0x1E team / slot preference; spot state on the spotted entity +0x44 kind, +0xAC spotter, +0xB0 seconds. BF1943's EIAGiveOrder radio menu carries attack / defend, requests and spot; the path is live in every era (EiaOrder 39). Coordinator decision (applying B1): BF1943's own radio-menu orders and spotting ARE its faithful UI, so the Faithful setting shows them in BF1943 Vanilla; BFBC1 Faithful stays internal-only. BOT-LIVE1 2026-12-05 (_rounds/bot-live1/results.json; merged nemesis 02b41d6, causeway 45a9171, bfo bot-live1 on BOT-SQ1): live L1 (Conquest, 16 bots): bots join squads and receive orders, no crash. L2 (orders from a human through the squad menu) needs a real player."
+scope = "RE (private decomp) how each era carries squad orders, commo-rose requests and spotting (BFBC2 / Vietnam, BFBC1, BF1943; Onslaught's co-op squad), then in nemesis: bot squad leaders issue objective orders from the team plan, bots follow their leader's and human players' orders, answer and make requests (medic, ammo, repair, ride), spot enemies; orders change as the round changes. Proof live: a human orders a bot squad to attack / defend and it does; a bot leader's order moves its squad; requests are answered; per era. Live slot. Est 12 h."
+source = "user ruling 2026-12-04 (coordinator session): v1.0 = all five games; v1 bot bar"
+
+[[task]]
+id = "bot-14"
+code = "BOT-14"
+title = "Squad command display choice for BFBC1 and BF1943 Vanilla: Faithful (bots coordinate internally) or BFBC2-style (orders, request wheel, spot markers shown), chosen in Setup and in the OPFOR Hub"
+lane = "done"
+repos = ["bfo", "nemesis"]
+category = "navai"
+tags = ["bots", "v1-bots", "baseline"]
+raised = "2026-12-05"
+started = "2026-12-05"
+done = "2026-12-17"
+score = { d = 2, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "User decision B1 (2026-12-05): incorporate both. Faithful is the default (matches the original games); BFBC2-style shows BFBC2's order / request / spotting UI in those eras. BF1943+ may show them either way. Builds on BOT-11's command layer. Coordinator note 2026-12-05 (BOT-RE2): BF1943 had its own order / spot radio menu (EIAGiveOrder), so BF1943 Vanilla's Faithful mode shows BF1943's radio-menu orders and spotting; the BFBC2-style option adds BFBC2's order HUD and commo rose. BFBC1 Faithful = internal only."
+scope = "Setup page and Hub setting (per era: BFBC1, BF1943 Vanilla) written to the era's config; the host shows or suppresses BFBC2's order HUD, commo rose and spot markers per the setting; nemesis behaviour is identical in both. Proof: unit tests on the setting; live screenshots of both modes per era. Live slot. Est 6 h."
+source = "user decisions 2026-12-05 (coordinator session): menu swap A2-A6, bots B1-B5"
+
+[[task]]
 id = "bot-16"
 code = "BOT-16"
 title = "Bot vehicle follow-ups from BOT-LIVE1: turrets never turn, passenger seats 2 / 3 refused, bots rarely choose vehicles, human seat takeover and squad-menu orders unproven live"
@@ -1629,6 +1666,21 @@ scope = "Fix at spawn, not after: give bot soldiers an unlock owner that owns no
 source = "BOT-42-LIVE hand-back (coordinator session, 2026-12-06)"
 
 [[task]]
+id = "bot-blindfire"
+code = "BOT-BLINDFIRE"
+title = "The bots' fire and aim audits judge the contact a bot fights, not the perception's top threat (train 8's blind_fire > 0)"
+lane = "done"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+version = "unreleased"
+links = ["BOT-17", "BOT-18", "BOT-20", "BOT-22", "BOT-TARGET-DOMAIN", "MERGE-T8"]
+body = "Not real blind fire: since BOT-TARGET-DOMAIN a bot fights the contact its kit can hurt, which can differ from primary_threat(); the audit judged the latter. bfo e5d6cd9 + 7c85785. Live: blind_fire 0 on MP_005 and MP_012GR (15 min each, 31 bots, exit 0; train 8: 28 / 19). Merged by MERGE-T8."
+source = "_rounds/bot-blindfire/results.json"
+
+[[task]]
 id = "bot-contract1"
 code = "BOT-CONTRACT1"
 title = "Bot contract tests: a NavWorld conformance suite in nemesis run by causeway, a nemesis state-hash ratchet, the bake format checked between the suite's baker pin and bfo's runtime pin"
@@ -1704,6 +1756,36 @@ decisions = [
 ]
 
 [[task]]
+id = "bot-proto-05"
+code = "BOT-PROTO-05"
+title = "nemesis protocol 0.5: a player's side and domain on every update"
+lane = "done"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-17"
+links = ["BOT-DETECT", "MERGE-T8"]
+body = "Part of the train-8 bot stack (nemesis 4eb4541, causeway 6ef1e3e, bfo 0e5ea9e). Its user-played plan (a human tank and a team switch) is deferred to a later live run. Merged by MERGE-T8."
+source = "_rounds/live-queue/done/BOT-PROTO-05-T8.json"
+
+[[task]]
+id = "bot-rush-1"
+code = "BOT-RUSH-1"
+title = "Bots find and use the M-COMs: every server interaction registered at creation (0x01427B90 / 0x01423AB4), DICE's use test, Rush attack and defend"
+lane = "done"
+repos = ["bfo", "nemesis", "causeway", "suite"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+aliases = ["BOT-RUSH-2"]
+version = "unreleased"
+links = ["BOT-MODES-RUSH-0", "BOT-MODES", "MERGE-T8"]
+body = "bfo bot-rush-1 723d499 (the interaction registry by the factory create slot and the vtable destructor slot, live use values) + nemesis bot-rush-2 f483ce0 (DICE's use test 0x6A20E0, Rush defend / attack, golden phase20_rush_stage) + causeway pin. Live train 8: rush2 (MP_004) pass; rush1 (MP_012GR) M-COMs 8/8, arms, defuses, stages, but attackers median 173.5 m from the M-COMs after 90 s (bar 60): RUSH-FRONT / attacker advance follow-up. MERGE-T8 review: the create slot goes back if the destructor slot cannot be hooked, the reader holds the registry lock for its walk. The suite records both slots."
+source = "_rounds/bot-rush/results.json; _rounds/live-train-8/results.json; _rounds/review-merge-t8/findings.json"
+
+[[task]]
 id = "bot-setup1"
 code = "BOT-SETUP1"
 title = "Setup's bots stage: suite stockmp generate / build / validate / install per level into the era's overlay"
@@ -1718,6 +1800,36 @@ score = { d = 4, t = 2, h = 2.5 }
 est_h = 0.2
 body = "Completed (2026-12-02, bfo bad3f22): wired BOT-SETUP1 mp-bots stage in opfor-cli/Setup (install.rs, stockmp_ai.rs, port.rs) with per-level overlay installation and WW2 kit enforcement."
 source = "TK1 (2026-11-28) from _rounds/setup-aud0/plan.json"
+
+[[task]]
+id = "bot-target-domain"
+code = "BOT-TARGET-DOMAIN"
+title = "Bots fight what their kit can hurt: a target choice by DICE's strengths and class danger, launchers at armour"
+lane = "done"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+version = "unreleased"
+links = ["BOT-TARGET-DOMAIN-2", "MERGE-T8"]
+body = "nemesis 6fc3e62 / causeway 147af24 / bfo f8fb194 (the head of the train-8 bot stack). Live train 8: blocked, not failed (no armour met in the sessions; no crash, no small arms on armour). Merged by MERGE-T8 with the stack; the armour plan (the user's tank / jeep) is still to run."
+source = "_rounds/live-queue/done/BOT-TARGET-DOMAIN-T8.json"
+
+[[task]]
+id = "bot-target-domain-2"
+code = "BOT-TARGET-DOMAIN-2"
+title = "40 mm by DICE's AIData, exposed vehicle seats as infantry targets, seat gun choice by DICE's scores, engineers lay AT mines"
+lane = "done"
+repos = ["nemesis", "causeway", "bfo"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+version = "unreleased"
+links = ["BOT-TARGET-DOMAIN", "MERGE-T8"]
+body = "nemesis cf7e035, causeway 452632c, bfo 7f7523a. Live train 8: blocked (no bot vehicle moved, so no mines and no armour; rockets without a weapon choice 0, 40 mm at heavy 0, seated target lines 735). Open: 40 mm drop past ~50 m, heli gunner gun choice, drivers ignore mines; the user's jeep plan. Merged by MERGE-T8."
+source = "_rounds/bot-target-domain-2/results.json; _rounds/live-queue/done/BOT-TARGET-DOMAIN-2-T8.json"
 
 [[task]]
 id = "bot0"
@@ -1937,6 +2049,39 @@ source = "the coordinator, 2026-11-28 (the user ruling)"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "the coordinator, 2026-11-28", choice = "bfbc2.exe is renamed bc2tools.exe; a forwarding shim for one release; BFBC2_EXE stays as a deprecated alias" },
 ]
+
+[[task]]
+id = "clippy-host1"
+code = "CLIPPY-HOST1"
+title = "bfo lint cleanup: workspace lints, opfor-host's 139 clippy errors and opfor-bots' i686 lints fixed, about 159 i686 warnings, then the clippy step gating"
+lane = "done"
+repos = ["bfo"]
+category = "tooling"
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-17"
+parent = "hk-1211"
+depends = ["ci-32bit1"]
+links = ["CI-32BIT1", "CI-TEST-AUDIT"]
+needs_slot = true
+body = "From CI-32BIT1 (_rounds/ci-32bit1/results.json): opfor-host alone has 139 clippy errors on Rust 1.100.0 (53 collapsible_if, 48 manual C-string literals, 12 upper_case_acronyms on Win32 type names, 5 deref_addrof and others), all in hook code touched by about 25 open branches; the bots lint step fails on 11 old lints; about 159 i686 warnings. Add [workspace.lints], fix them, then make the clippy step gating. Housekeeping item 7 (HK-1211). After CI-32BIT1's formatting commit has merged."
+source = "_rounds/ci-32bit1/results.json; the user's housekeeping queue, 2026-12-11"
+
+[[task]]
+id = "code-bugs1"
+code = "CODE-BUGS1"
+title = "Five code bugs DOCS-STD1b found: the patch-site regenerator, controller_prompts with spaces, the CLI banner's encoding, the host's /BASE stated three ways, bot kills never in the career save (C10)"
+lane = "done"
+repos = ["bfo", "suite"]
+category = "repos"
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+owner = "code-bugs1"
+version = "unreleased"
+links = ["DOCS-STD1b", "HK1c", "PERS-SCORE-2"]
+body = "1. bfo's regen_patch_sites.ps1 called the deleted spec/probes/patch_sites.py: the suite gets bc2tools patch-sites --rust (bc2-devtools::patch_sites, the probe's --rust output line for line), the script calls it. 2. controller_prompts was read with strip_prefix(\"controller_prompts=\"): now read like every other ini key (no other key had the bug). 3. opfor-cli's usage banner and ledger header held UTF-8 read as cp1252: fixed, and a test scans the workspace. 4. The host's /BASE: build.rs 0x00100000 (true; every link map says so), host_headroom.ps1 0x00010000, pe_loader.rs 0x10000000: one source, crates/opfor-host/src/image_layout.rs, included by build.rs and read by the script, with a test that fails on divergence. 5. PERS-SCORE-2 (C10): the host now attaches the seeded local stats to the player's scoring record (0x866240 on [server+0x24]) as EA's answer did, so a human's kills of bots reach stats.txt (live check in the next train)."
+source = "_rounds/docs-std1b/results.json code_bugs_for_a_separate_round; _rounds/code-bugs1/results.json"
 
 [[task]]
 id = "conc-all"
@@ -3740,6 +3885,21 @@ body = "Every name of an export editable and checked together (level id, its fol
 source = "ROADMAP Done (The map editor (`rust/bc2-editor`, `rust/bc2-levelwrite`, `rust/bc2-render`)); TR0 group EDITOR-1; OPFOR git 68a345e"
 
 [[task]]
+id = "exit-crash-fix-2"
+code = "EXIT-CRASH-FIX-2"
+title = "The bot spawn gate keyed by a level generation from the server level load 0x00574FB0; the human's team per level; no timeout while a human is seen"
+lane = "done"
+repos = ["bfo", "suite"]
+category = "host"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+version = "unreleased"
+links = ["HOST-15", "EXIT-CRASH-RE", "BOT-JOIN-1", "MERGE-T8"]
+body = "battlefield-opfor a683315..b7fb5b9 on EXIT-CRASH-FIX's stack: a detour on 0x00574FB0 bumps a level generation, round ends bump it too, the gate opens on a fresh join seen on that generation (or after 25 s alive once the generation is shown live), a stuck-gate WARNING after 120 s, an atomic spawn-call fault flag. Four independent reviews. Live: 41f9a0a 4 sessions 0 SpawnFaulted; b7fb5b9 through BOT-JOIN-1 (gate open per level, 0 pre-gate spawns, 0 stuck warnings). Open (BOT-JOIN-1 F2): a mid-round stats finalize also bumps the generation, closing the gate until the human's next death and respawn. The suite records the site (bots.nemesis.server_level_load, MERGE-T8)."
+source = "_rounds/exit-crash-fix-2/results.json; _rounds/live-queue/done/bot-join-1.json"
+
+[[task]]
 id = "f0"
 code = "F0"
 title = "The file formats with no Rust yet ported"
@@ -3834,6 +3994,21 @@ est_h = 4.0
 body = "INPUT-INV G5 (functional, BF1943 and Onslaught): Seven instances (GUIDs 1F8A5AB4, 467D18BB, ...) override BFBC2 PC's aimer with 5000 yaw / pitch, which answers INP0's open question about the odd turn rate. Progress 2026-12-07 (round FIX01-PORT04, _rounds/fix01-port04/results.json; unmerged): root cause: no step kept a module bundle from carrying a partition BFBC2 PC's mp_common owns, so the ported ww2_common carried the 5000 / 5000 DefaultHaloAimer (partition 1F8A5AB4, 7 instances) under DICE's GUIDs. Fix: xenolith bundle_port PC_OWNED_PARTITIONS / is_pc_owned_partition (port_archive leaves them out); bfo console_aimer::drop_pc_owned_partitions; the ww2_common recipe stays the byte-identity record. Offline proof on copies of the installed ww2_common (306 MB) and ons_mp_002 level-00. Decision for the user: Vietnam's own levels keep DICE's 5000 copy (stock nam_common, untouched). Live proof by the train."
 scope = "Remove the partition from the ported bundles (BFBC2 PC's mp_common copy then serves) or replace it with the console values per scheme; fix the porter so it never emits it. Proof: live mouse and pad turn rate in Wake and one Onslaught level match BFBC2. Est 3-5 h."
 source = "round INPUT-INV (2026-12-04), _rounds/input-inv/inventory.md section 13"
+
+[[task]]
+id = "fix-t6-misc"
+code = "FIX-T6-MISC"
+title = "An extracted BF1943 XBLA folder works wherever the package path is taken (export-bf1943-menu, menu port)"
+lane = "done"
+repos = ["xenolith", "bfo"]
+category = "bf1943-native"
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+version = "unreleased"
+links = ["UNINSTALL-ERAS", "MERGE-T8"]
+body = "xenolith e6fef07 (x360_containers::stfs::read_package_file reads a package or the folder it was extracted into, read-only) and bfo's port reading an extracted folder. Live: train 8's UNINSTALL-ERAS plan C (extracted-folder line yes, os error 5 = 0). Merged by MERGE-T8."
+source = "_rounds/live-queue/done/UNINSTALL-ERAS-T8.json"
 
 [[task]]
 id = "fix5"
@@ -4400,6 +4575,24 @@ scope = "Measure what fills the image (cargo-bloat on i686), choose: lower base 
 source = "LIVE-05 (coordinator session, 2026-12-06)"
 
 [[task]]
+id = "host-15"
+code = "HOST-15"
+title = "The 0x00AF82B0 soldier-teardown guard is needed in every era, root cause unknown: the suite's patch-site record lf.vo.sp_af82b0_guard wrongly says era bfbc1, verdict retire"
+lane = "done"
+repos = ["suite", "bfo"]
+category = "host"
+tags = ["host", "guard", "bots", "crash"]
+raised = "2026-12-07"
+started = "2026-12-07"
+done = "2026-12-17"
+version = "unreleased"
+score = { d = 3, t = 3, h = 4.0 }
+est_h = 4.0
+body = "Live train 2 (BOT-MODES, 2026-12-07): MP_005 and MP_005SR with bots crash 2 of 2 at eip 0x00AF82B0 (read [ecx+0x44], ecx 0; 355 s and 1772 s; return chain 0x006C47A2 / 0x006C6608 ServerSoldierEntity, 0x00610B7D, 0x00627CD2, 0x006767A7, 0x00570D62, 0x00574F98). BOT-MODES-2 (_rounds/bot-modes-2/results.json, bfo 2502a1d): the guard lf.vo.sp_af82b0_guard is restored for every era: the soldier teardown 0x006C46A0 calls 0x00AF82B0 with [soldier+0x120] unchecked at 0x006C479D during level unload (DICE null-checks +0x120 later in the same function). The suite's record (spec/engine/patch_sites/levelfix_vo.toml) still says gate era bfbc1, HK0 verdict retire; bfo lists 0x00AF82B0 in PENDING_SUITE; coordinator decision: record becomes era all, keep. Root cause not found: why the bots' soldiers reach level unload without character physics (+0x120). Progress 2026-12-17: EXIT-CRASH-RE (_rounds/exit-crash-re/results.json) found the root cause: every bot session whose first spawn wave logged SpawnRefused (34 of 34 crash sessions, every era; 0 of 20 clean bot sessions) had a faulted spawn, not a refusal: the bots spawned before the local human joined a team, the soldier constructor 0x006C4040 faulted, the SEH guard unwound it and the half-built ServerSoldierEntity (+0x120 and +0x90 both 0) stayed in the level until its destructor 0x006C46A0 faulted at 0x00AF82B0 (guarded) then 0x006C4802 at quit. EXIT-CRASH-FIX (bfo + suite branch exit-crash-fix, _rounds/exit-crash-fix/results.json): the bots wait for the human's ServerPlayer +0xA8 team (60 s fallback), a faulted spawn logs SpawnFaulted with the fault address and stops the level's bot spawns, lf.vo.sp_af82b0_guard back on main for every era (record: era all, keep) and a new seatbelt lf.vo.sp_6c47fc_guard; live proof in live-queue/exit-crash-fix.json. Left: the exact faulting instruction (the SpawnFaulted address will name it) and joining bots through the engine's join path instead of the faulting team setter 0x00532F60."
+scope = "Update the suite record (era all, verdict keep, with this evidence) and bfo's PENDING_SUITE; then RE why the bots' soldiers have no character physics at teardown (private decomp), fix at the cause so the guard can retire in a later HK pass. Est 4 h."
+source = "round BOT-MODES-2 (2026-12-07), live train 2"
+
+[[task]]
 id = "i1"
 code = "I1"
 title = "The suite's application icon"
@@ -4736,6 +4929,21 @@ source = "the user, in conversation (2026-12-04) on keyboard and mouse in BF1943
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, in conversation (2026-12-04) on keyboard and mouse in BF1943's menus", choice = "add a task for a real mouse pointer in the console menus" },
 ]
+
+[[task]]
+id = "menu-09-07"
+code = "MENU-09-07"
+title = "Console menus: the in-game menu by keyboard and pad, quick match from the console menu (MENU-07 / MENU-09 work)"
+lane = "done"
+repos = ["bfo"]
+category = "menus"
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+version = "unreleased"
+links = ["MENU-07", "MENU-09", "MERGE-T8"]
+body = "battlefield-opfor menu-09-07 8aafa0e. Live train 8: pass (BFBC1 quick match in-game menu open / closed by Esc, no crash; m09_cmd_bfbc2 all pass); the pauseGame metric does not count BFBC1's in-game menu (metric follow-up). MENU-07 and MENU-09 stay open for their full scope. Merged by MERGE-T8."
+source = "_rounds/live-queue/done/MENU-09-07-T8.json"
 
 [[task]]
 id = "mm1"
@@ -6594,6 +6802,65 @@ body = "Completed on opfor-host: DMZ/minimap combat-area bypass + Wake ocean min
 source = "TK0 review page (PAC-SYSTEMS)"
 
 [[task]]
+id = "pad-aim-era"
+code = "PAD-AIM-ERA"
+title = "Mouse aims as BFBC2 PC in every game; a pad aims with each game's own Xbox 360 aimer (BFBC2, BF1943 + knife, Onslaught u3, BFBC1)"
+lane = "done"
+repos = ["bfo"]
+category = "input"
+tags = ["input", "bf1943-vanilla", "onslaught"]
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+depends = ["fix-01"]
+version = "unreleased"
+score = { d = 3, t = 3, h = 6.0 }
+needs_slot = true
+est_h = 6.0
+body = "User ruling 2026-12-12: 'mouse aim between all three games should be at bfbc2 settings. for controller lets stick with their console original values.' Facts (round AIM-XBOX-CHECK): BFBC2 PC's stock levels play DICE's patched DefaultHaloAimer (yaw = pitch = 5000, 42 of 56 Package/levels patch bundles, SHA-1 59602e7a); retail mp_common (50 / 105) only where no patch bundle stacks (13 bc1_* / mp_sp_* patch bundles, every BFBC1 level). Progress 2026-12-12 (round PAD-AIM-ERA, _rounds/pad-aim-era/results.json; bfo branch pad-aim-era on fix01-port04, unmerged): bfo patch-module-aimers gives ww2_common and the Onslaught levels the player's DICE-patched copy (replaces FIX-01's drop); extract-console-aimer --set / extract-console-aimers write one pad ini per console game (BF1943's knife aimer on PC instance CE2E9E89, BFBC1 without ZoomedInputPolynomial); the BF1943 / Onslaught / BFBC1 ports call it; the host picks the set by era and level; BF1943 Vanilla's era-tags point each weapon's HaloAimer at BF1943's own choice (bayonets and Japanese wrench on the knife slot). Live proof by the train (live-queue/pad-aim-era.json)."
+scope = "Proof: pad switch lines name each game's set with its console speeds (BFBC2 3.5 / 2.5, Onslaught 3.5 / 2.5, BF1943 3.5 / 1.5, BFBC1 4.5 / 1.5) and the mouse switch reads 5000 / 5000 in MP_005, Wake and ONS_MP_002. BFBC1's mouse and a Setup input for the BFBC2 Xbox disc moved to PAD-AIM-ERA-2."
+source = "user ruling 2026-12-12; rounds AIM-XBOX-CHECK and PAD-AIM-ERA"
+
+[[task]]
+id = "pad-aim-era-2"
+code = "PAD-AIM-ERA-2"
+title = "BFBC1's mouse aims as BFBC2 PC too (DICE's patched aimer on every BFBC1 level); Setup takes the BFBC2 Xbox 360 copy for BFBC2's pad aimer"
+lane = "done"
+repos = ["bfo"]
+category = "input"
+tags = ["input", "bfbc1", "setup"]
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+depends = ["pad-aim-era"]
+version = "unreleased"
+score = { d = 2, t = 2, h = 3.0 }
+needs_slot = true
+est_h = 3.0
+body = "User rulings 2026-12-12: 'Mouse on BFBC1 should use BFBC2's setting if it will be read and registered the same.' and 'Setup can ask for console copy'. Verified (static): BFBC1 runs in the same engine; its Xbox aimer partition is not installed, so its weapons' references (defaulthaloaimer/467d18bb, /bf54914a; 238 weapon partitions) resolve to BFBC2 PC's own DefaultHaloAimer instances; the aimer math 0x626540 (callers 0x629E10, 0x62A080) reads only the instance's fields, no mode / era check. So patch-module-aimers now gives every BFBC1 level (not its mp_common / sp_common HUD folders) DICE's patched copy, from port-bfbc1 and the BFBC1 era parity. Setup gains an optional 'BFBC2 Xbox 360 ISO' input: install --bfbc2-xbox and the install step console-aimers copy mp_common's level-00.fbrb from the disc image (or read an extracted folder / the bundle) into work and write config/opfor_console_aimer.ini; nothing from it is shipped; without it BFBC2's pads keep the PC aimer. Difference found: BFBC1's us_rif_xm8 (sp_01 only) carries an inline HaloAimerData with Xbox values (1.4 / 0.5) that neither the module copy nor the pad swap touches."
+scope = "Proof: MP_Harbour_Day1 reads patched 7, retail 0 and the mouse switch 5000 / 5000 (live-queue/pad-aim-era.json v3, plan padera_harbour_bfbc1); SP_01 Greenacres: patch-module-aimers reports the XM8 repointed and --check passes (plan padera_sp01_xm8). TRAIN8-PREP: BFBC1's XM8 now points at the shared defaulthaloaimer/467d18bb like the other BFBC1 rifles (inline 7050F30D left unused); the BFBC2 Xbox 360 input also reads a Games on Demand copy (SVOD: header + .data folder, or the folder) and an STFS package (xenolith's STFS and XDVDFS readers; proven on synthetic copies only)."
+source = "user rulings 2026-12-12; round PAD-AIM-ERA-2; TRAIN8-PREP"
+decisions = [
+    { date = "2026-12-12", by = "the coordinator (within the user's aim ruling)", source = "TRAIN8-PREP brief", choice = "BFBC1's XM8 uses the shared BFBC2 PC aimer like the other BFBC1 rifles; Setup's BFBC2 Xbox input also reads Games on Demand / STFS copies" },
+]
+
+[[task]]
+id = "patch-table-sync"
+code = "PATCH-TABLE-SYNC"
+title = "The patch-site table follows battlefield-opfor's guard retirements; bc2tools patch-sites --check [--bfo] in CI"
+lane = "done"
+repos = ["bfo", "suite"]
+category = "repos"
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+owner = "patch-table-sync"
+version = "unreleased"
+links = ["CODE-BUGS1", "HK1c", "DOCS-STD2"]
+body = "The table applied 393 records (325 SITES lines) while bfo's vendored patch_sites.rs held 89: bfo retired 254 guards by hand (2ce86a9, 753b270, badf9ee) and added 21 (2ce86a9, 7fce269) without the table. Now each retired record says when and why (retired / superseded_by), the 21 are recorded in levelfix_bfo.toml (not yet audited), and lf.ui.movie_part_probe, which bfo's host applies but its vendored file never had, is vendored (decision of the main session). bc2tools patch-sites --check ports the retired probe's --check (MOD-SITE-1) and --bfo (the vendored module must be the table's; code locations as notes, failures with --strict); CI runs it against bfo's main. bfo's patch_sites.rs regenerated: the same entries plus 0xF90CE0, one moved back into address order; PENDING_SUITE loses 0xF90CE0 and the retired 0xF9CAA0."
+source = "_rounds/code-bugs1/results.json not_done; _rounds/patch-table-sync/results.json"
+
+[[task]]
 id = "phx0"
 code = "PHX0"
 title = "Project Phoenix's server-side mechanisms mapped to BFBC2Game.exe"
@@ -8242,6 +8509,51 @@ decisions = [
 ]
 
 [[task]]
+id = "sim-1"
+code = "SIM-1"
+title = "nemesis-sim as a game stand-in: Terrain hook, ballistic fire, stance kinematics, counters, shared mode rules"
+lane = "done"
+repos = ["nemesis"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+version = "unreleased"
+links = ["SIM-0", "SIM-2", "MERGE-T8"]
+body = "nemesis c8e5abf (on the train-8 bot stack 152fb78): a Terrain hook (height, step, line clear, concealment), shared rules.rs (Conquest, Rush moved from phase 20 unchanged, Squad Deathmatch, MatchRules), opt-in combat v2 ballistics, stance timings and counters. The 9 goldens unchanged, new phase28_conquest_match. Checks x64 + i686 315/0. Merged by MERGE-T8."
+source = "_rounds/sim-0/results.json; _rounds/sim-1/results.json"
+
+[[task]]
+id = "sim-2"
+code = "SIM-2"
+title = "causeway_nemesis::sim: the simulation host made public (feature sim), a real-level loader, a ballistic parachute model"
+lane = "done"
+repos = ["causeway"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+version = "unreleased"
+links = ["SIM-1", "SIM-3", "MERGE-T8"]
+body = "causeway 8f51e50 (pins nemesis c8e5abf): the arena public behind feature sim, RealLevel loader, ballistic chute model (not calibrated yet). Found: bfo main's three bakes are stale cwnav 1.5 without concealment (rebake needed). The parallel-bake test step ran in MERGE-T8 (pass). Merged by MERGE-T8."
+source = "_rounds/sim-2/results.json"
+
+[[task]]
+id = "sim-6"
+code = "SIM-6"
+title = "The host_contract line: per-era host contract bars read from one live session"
+lane = "done"
+repos = ["bfo"]
+category = "navai"
+raised = "2026-12-17"
+started = "2026-12-17"
+done = "2026-12-17"
+version = "unreleased"
+links = ["SIM-0", "MERGE-T8"]
+body = "battlefield-opfor sim-6 6a69d11 + 4939a72: [dev] host_contract, host_contract.rs and an extractor with 18 bars (live package host-contract.json, per-task run after the merge). Independent review: 10 findings fixed or answered. Merged by MERGE-T8 (cherry-picked off the train-8 integration)."
+source = "_rounds/sim-6/results.json; _rounds/review-sim-6/findings.json"
+
+[[task]]
 id = "skin-remap"
 code = "SKIN-REMAP"
 title = "The BF1943 hand-held weapons' remapped bone palettes proven by bone name (AUD-R1)"
@@ -8665,6 +8977,21 @@ decisions = [
 ]
 
 [[task]]
+id = "suite-cw-pin-2"
+code = "SUITE-CW-PIN-2"
+title = "bc2-causeway pins causeway bb625f4, causeway's main after merge train 7 (was 261123d)"
+lane = "done"
+repos = ["suite"]
+category = "navai"
+raised = "2026-12-12"
+started = "2026-12-12"
+done = "2026-12-17"
+version = "unreleased"
+links = ["SUITE-CW-PIN", "CW-I686-CLIPPY"]
+body = "Round TRAIN8-PREP (_rounds/train8-prep/results.json): rust/bc2-causeway/Cargo.toml and Cargo.lock move from causeway 261123d to bb625f4 (causeway main pushed by MERGE-T7, with CW-I686-GOLDEN's deterministic maths through nemesis). No nemesis enters the adapter's lock. The adapter's own fmt, clippy -D warnings and tests pass on the new pin."
+source = "_rounds/HANDOFF_2026-12-07.md (MERGE-T7 TODO for TRAIN8-PREP)"
+
+[[task]]
 id = "suite-m1-m4"
 code = "SUITE-M1-M4"
 title = "The suite: the tools merged into one repository; core M1-M4"
@@ -9047,6 +9374,24 @@ source = "TR0; ROADMAP Queued UI0 - UI7; TK1: XBM-T0 track"
 decisions = [
     { date = "2026-11-28", by = "the user", source = "TK0 review page (decided.json, 2026-11-28)", choice = "shrink to UI7 only" },
 ]
+
+[[task]]
+id = "uninstall-eras"
+code = "UNINSTALL-ERAS"
+title = "The era port steps write through the install ledger, so a single-era uninstall also restores the folder"
+lane = "done"
+repos = ["bfo"]
+category = "release"
+tags = ["setup", "baseline"]
+raised = "2026-12-11"
+started = "2026-12-11"
+done = "2026-12-17"
+owner = "uninstall-eras"
+depends = ["uninstall-restore"]
+version = "unreleased"
+links = ["UNINSTALL-RESTORE"]
+body = "Follow-up of UNINSTALL-RESTORE (the user, 2026-12-11), built on its branch: the BFBC1, BF1943 and Onslaught port steps, mp-navmeshes, mp-bots and gm3-data are captured in the ledger like the core steps, so uninstall --era <one era> removes exactly what that era added and --era all no longer relies on the sweep. Runtime change through LIVE-TRAIN-5 with UNINSTALL-RESTORE."
+source = "the user, 2026-12-11 (_rounds/HANDOFF_2026-12-07.md)"
 
 [[task]]
 id = "uninstall-restore"

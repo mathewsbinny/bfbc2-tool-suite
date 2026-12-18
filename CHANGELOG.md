@@ -67,6 +67,144 @@ Round CRASH-GROUP-1 (the live runs' crash index, offline).
 ### Added
 - `bc2tools crashes scan|list|show`: the live runs' crashes grouped by module, faulting address and exception code (host crash lines, minidump exception streams, results files' crash records), with first / last seen, sessions, rounds, the registry tasks naming the address, known fixes from `known.json` and evidence pointers by path and SHA-1; written to `_rounds/crashes/index.json` and `index.md`. How-to: `docs/dev/how-to/use-the-crash-index.md`.
 
+Round SIM-1 (nemesis).
+
+### Added
+
+- nemesis-sim stands in for the game: terrain, ballistic fire, stance timings, counters and shared mode rules (Conquest, Rush, Squad Deathmatch).
+
+Round SIM-2 (causeway).
+
+### Added
+
+- `causeway_nemesis::sim` (feature `sim`): the simulation host on real levels.
+
+Round SIM-6 (battlefield-opfor).
+
+### Added
+
+- `[dev] host_contract`: one log line per era with the bars the bot simulation must match.
+
+Round BOT-BLINDFIRE (battlefield-opfor).
+
+### Fixed
+
+- The bots' fire and aim audits judge the contact a bot fights, so `blind_fire` no longer counts shots at a seen soldier while a tank out of sight is the top threat.
+
+Round EXIT-CRASH-FIX-2 (battlefield-opfor; the suite records its site).
+
+### Fixed
+
+- battlefield-opfor: the bots wait for the human's team join on every level, not once per process: a detour on the server level load (0x00574FB0) starts a new level generation, a round end does too, and the gate opens only on a join seen on that generation. A gate closed for 120 s logs a warning.
+
+### Changed
+
+- The patch-site table records `bots.nemesis.server_level_load` (0x00574FB0) as applied; battlefield-opfor vendors it.
+
+Round BOT-RUSH-1 / BOT-RUSH-2 (battlefield-opfor, nemesis).
+
+### Added
+
+- Bots find the M-COMs and play Rush: every server interaction is registered when it is created (the factory slot 0x01427B90 and the destructor slot 0x01423AB4), bots arm and defuse with DICE's use test, attackers push and defenders hold.
+- The patch-site table records both slots (`bots.mcom.interaction_create_slot`, `bots.mcom.interaction_dtor_slot`).
+
+Round BOT-TARGET-DOMAIN (nemesis, causeway, battlefield-opfor).
+
+### Changed
+
+- Bots fight what their kit can hurt: the target is chosen by DICE's weapon strengths and the class danger, and launchers go to armour.
+
+Round BOT-TARGET-DOMAIN-2 (nemesis, causeway, battlefield-opfor).
+
+### Changed
+
+- Bots use the 40 mm grenade by DICE's AIData, shoot exposed vehicle seats as infantry, pick a seat's gun by DICE's scores, and engineers lay AT mines.
+
+Round MENU-09-07 (battlefield-opfor).
+
+### Fixed
+
+- Console menus: the in-game menu opens and closes by keyboard and pad, and a quick match starts from the console menu.
+
+Round FIX-T6-MISC (xenolith, battlefield-opfor).
+
+### Fixed
+
+- `xenolith export-bf1943-menu` and the BF1943 port take the folder an XBLA package was extracted into as well as the package, read-only.
+
+Round CODE-BUGS1 (five code bugs from DOCS-STD1b; battlefield-opfor and the suite).
+
+### Added
+
+- `bc2tools patch-sites --rust <out.rs>` (`bc2-devtools::patch_sites`): the patch-site table's applied exe sites as
+  the Rust module battlefield-opfor vendors (`crates/opfor-host/src/patch_sites.rs`), the retired
+  `spec/probes/patch_sites.py --rust` output line for line. battlefield-opfor's `tools/regen_patch_sites.ps1` calls it.
+
+Round PATCH-TABLE-SYNC (the patch-site table against battlefield-opfor's vendored copy).
+
+### Added
+
+- `bc2tools patch-sites --check [--bfo <checkout>] [--strict]`: the retired probe's table checks (MOD-SITE-1) and,
+  with battlefield-opfor's checkout, that its vendored `patch_sites.rs` is exactly the table's (MOD-SITE-4); CI's
+  checks job runs it against bfo's main.
+- `spec/engine/patch_sites/levelfix_bfo.toml`: the 21 level-fix sites bfo's host applies that the table never
+  recorded (not yet audited).
+
+### Changed
+
+- The patch-site table: 256 records bfo retired by hand are `retired` with the reason (`retired`, `superseded_by`);
+  `lf.ui.movie_part_probe` (applied by the host, never vendored) is now in bfo's module.
+- levelcheck names the guards bfo still applies (levelfix_bfo.toml in, the retired ones out).
+
+### Changed
+- `bc2-causeway` pins causeway bb625f4 (was 261123d): causeway's main after merge train 7.
+
+Round PAD-AIM-ERA (battlefield-opfor).
+
+### Changed
+
+- The mouse aims as BFBC2 PC in every game (DICE's patched aimer); a pad aims with each game's own Xbox 360 aimer.
+
+Round PAD-AIM-ERA-2 (battlefield-opfor).
+
+### Added
+
+- Setup (`install --bfbc2-xbox`) takes the player's BFBC2 Xbox 360 copy (disc image, Games on Demand, STFS or folder) for BFBC2's pad aimer.
+
+### Changed
+
+- BFBC1's levels carry DICE's patched PC aimer too.
+
+Round UNINSTALL-ERAS (battlefield-opfor).
+
+### Fixed
+
+- The era port steps write through the install ledger, so `install --uninstall --era <era>` restores the folder it changed.
+
+Round EXIT-CRASH-FIX (HOST-15: the exit crash at 0x006C4802 in bot sessions).
+
+### Changed
+
+- The patch-site table: `lf.vo.sp_af82b0_guard` is applied again, era `all`, verdict keep (a seatbelt in the
+  ServerSoldierEntity destructor 0x006C46A0; root cause found by EXIT-CRASH-RE: a bot spawn that faulted in the soldier
+  constructor before the human's team join); held out of bfo's vendored module (`pending`) until bfo's exit-crash-fix
+  branch is on main.
+
+### Added
+
+- `lf.vo.sp_6c47fc_guard` (0x006C47FC, era `all`, keep): the same destructor's +0x90 list walk on a null list skips
+  to its own empty-list exit 0x006C4824; also `pending` until bfo's branch lands.
+
+Round BOT-SQ1 (squad groundwork for BOT-11 / BOT-12, offline; nemesis e85b1e5+, causeway pin, battlefield-opfor).
+
+### Added
+- nemesis: the game's squads as squad nodes under one commander per team (any number of teams); the team plan turned into squad orders with a 20 s hysteresis; a human leader's order overrides the plan; only a squad's own leader orders it (B3); a bot leader hands the lead to a joining human (B2); followers weigh the order against survival, combat, kit duty and claimed requests; a per-team request board (one claim per request).
+- battlefield-opfor: the MP bots join the game's squads (0x54F430) and get leaders (0x548E60); squad orders are read per member (+0xB8C / +0xB90 / +0xD78); teams 1..4; `[dev] bot_squad_lead_to_human`, `bot_teams`.
+
+### Fixed
+- BOT-10: a bot's kit choice stays inside the era's kit set (BF1943 Vanilla: never kit index 3).
+- Spec BOT-CTL-1: 0x54F2A0 sets the squad, not the team.
+
 ## [0.42.0] - 2026-12-12
 
 ### Added
