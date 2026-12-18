@@ -914,10 +914,10 @@ function_name = "AI_server_level_load"
 at_start = true
 dc0 = "confirmed"
 original = "81 EC D8 00 00 00"
-patch = "E9 <rel32 to server_level_load_entry> + 1 x 90; the entry bumps the bots' level generation, then runs the relocated `sub esp, 0xD8` in the trampoline and continues at 0x00574FB6"
-purpose = "The bots' spawn gate keys on a level generation: each server level load (before the level's entities exist) starts a new one, so the gate waits for the human's team join on every level, not once per process (EXIT-CRASH-FIX-2)."
-convention = "whole-function entry, 5 stack arguments, ret 0x14 (0x005752CA); reached on the ServerLoad thread (thread proc 0x0085FAE4 -> 0x0085F8A0) and from 0x0086B8E4; the detour saves the registers and flags, reads the spawn holder, bumps an atomic generation, and returns through the trampoline"
-preserve = "the stack is left alone (the 5 arguments pushed at 0x0085FA3B - 0x0085FA42); the relocated `sub esp, 0xD8` has no relative operand; no branch lands inside 0x00574FB1 - 0x00574FB5. yes."
+patch = "E9 <rel32 to server_level_load_entry> + 1 x 90; a call-through since STALE-PTR-2: the entry bumps the bots' level generation and records the level object (ecx) and the server object (esi of 0x0085F8A0), pushes the same 5 stack arguments again and calls the trampoline (the relocated `sub esp, 0xD8`, then 0x00574FB6), records the load's return, and returns with `ret 0x14`"
+purpose = "The bots' spawn gate keys on a level generation: each server level load (before the level's entities exist) starts a new one, so the gate waits for the human's team join on every level, not once per process (EXIT-CRASH-FIX-2). The level hold (STALE-PTR-2, bots.nemesis.server_level_dtor) lifts only once the level of a returned load, not torn down since, is the server's live level (the server object's +0x9C, promoted from +0xA0 by the server tick 0x00871280)."
+convention = "whole-function entry, thiscall (ecx = the server level object made by 0x00567D30), 5 stack arguments, ret 0x14 (0x005752CA); reached on the ServerLoad thread (thread proc 0x0085FAE4 -> 0x0085F8A0) and from 0x0086B8E4; the detour saves the registers and flags around each callback (eax of the original's return kept), and the original's frame is the copy of the 5 arguments it pushed"
+preserve = "the caller's 5 arguments stay where they were (pushed at 0x0085FA3B - 0x0085FA42) and the detour pops them with its own `ret 0x14`; the relocated `sub esp, 0xD8` has no relative operand; no branch lands inside 0x00574FB1 - 0x00574FB5; the original never reads its return address (it only returns through it). yes."
 callers = "1 call site: 0x0085FA48 in the server level load 0x0085F8A0, which runs from the ServerLoad thread proc (0x0085FAE4) and inline from 0x0086B8E4"
 gate = "the bot runtime's hook install (opfor-bots opfor_nemesis.rs, bots enabled); a failed install is logged and the gate falls back to the spawn holder's change"
 rules = [
@@ -933,8 +933,41 @@ confidence = "high"
 issues = [
   "Same address and length as the OPFOR dev probe record opfor.probes.ai_server_level_load (opfor-only, probes.toml family): never install a probe there on top of this detour.",
 ]
-added = "2026-12-17 EXIT-CRASH-FIX-2 (bfo exit-crash-fix-2 a683315..b7fb5b9; independent reviews 1-4)"
-audited = "2026-12-17 REVIEW-EXIT-CRASH-FIX-2 (prologue and thread read against BFBC2Game.exe 795745); bytes re-read by MERGE-T8"
+added = "2026-12-17 EXIT-CRASH-FIX-2 (bfo exit-crash-fix-2 a683315..b7fb5b9; independent reviews 1-4); call-through 2026-12-18 STALE-PTR-2"
+audited = "2026-12-17 REVIEW-EXIT-CRASH-FIX-2 (prologue and thread read against BFBC2Game.exe 795745); bytes re-read by MERGE-T8; the call-through's push order and ret read by REVIEW-SP5"
+trail = "battlefield-opfor:docs/dev/reference/bots.md"
+
+[[site]]
+id = "bots.nemesis.server_level_dtor"
+address = 0x00570CF0
+length = 10
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x00570CF0
+function_size = 944
+at_start = true
+dc0 = "confirmed"
+original = "53 56 8B F1 C7 06 00 87 41 01"
+patch = "E9 <rel32 to server_level_dtor_entry> + 5 x 90; the entry starts the bots' level hold on the level object (ecx), waits bounded for the bots' game-call section under way on another thread, then jumps to the trampoline (the relocated `push ebx / push esi / mov esi, ecx / mov dword [esi], 0x01418700`, then 0x00570CFA)"
+purpose = "The level hold (STALE-PTR-2): from the server level's teardown until a new level has loaded and is live, no bot squad order, target scan, spawn, join, leave, name check or soldier/seat read reaches the game. An order in that window faulted in the order handler 0x659400 on the dying level's capture point (MERGE-RES F1). This destructor is the one choke point of every teardown, at a round end (server thread) and at a quit to the menu (main thread)."
+convention = "thiscall (ecx = the server level), no stack argument; the body of the scalar-deleting destructor 0x00574F90; the detour saves the registers and flags around its callback and enters the original with every register as it found them"
+preserve = "the relocated 10 bytes have no relative operand (the vtable store is an absolute imm32; the image has no relocations); no branch lands inside 0x00570CF1 - 0x00570CF9. The wait is at most 64 sleeps of 1 ms (~1 s) and never on the destructor's own thread. yes."
+callers = "1 call site: 0x00574F93 in the scalar-deleting destructor 0x00574F90, whose only reference is slot 0 of the server level's vtable 0x01418700 (written only by the constructor 0x00567D30 at 0x00567D42 and by this destructor)"
+gate = "the bot runtime's hook install (opfor-bots opfor_nemesis.rs, bots enabled); the hold is armed only when the level load detour (bots.nemesis.server_level_load) is in too, else a teardown hold could never lift"
+rules = [
+  "LOAD-PH-2",
+  "MOD-HOOK-1",
+]
+code = "crates/opfor-bots/src/opfor_nemesis.rs:101"
+opfor = "absent"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = []
+added = "2026-12-18 STALE-PTR-2 (bfo stale-ptr-2; independent reviews REVIEW-SP2 to REVIEW-SP5)"
+audited = "2026-12-18 REVIEW-SP4 (choke point, prologue and threads read against BFBC2Game.exe 795745); bfo's pending-site test read the prologue in the game image"
 trail = "battlefield-opfor:docs/dev/reference/bots.md"
 
 [[site]]
