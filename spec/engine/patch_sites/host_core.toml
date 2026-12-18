@@ -1055,14 +1055,14 @@ original = "84 DB 74 38 8B CE"
 patch = "E9 <rel32 to enter_entry> + 90; the stub: test bl,bl / jz no / pushad / call retry_allowed / test al,al / popad / jz no / mov ecx,esi / push 0x9EEB9B / ret; no: push 0x9EEBD1 / ret (the trampoline install_detour allocates is never used)"
 purpose = "DICE's per-frame fullscreen retry held until the game window is really in the foreground (ONS-FOCUS-1). The present 0x9EEA30 enters fullscreen when renderer +0x184 is 0, the active flag 0x155D024 (0x4E2500) is set and settings +0x35 asks for fullscreen (bl). The active flag only says the window is its thread's active window: a game started while another program holds the foreground gets WM_ACTIVATE(WA_ACTIVE), SetFullscreenState (0x9D801E) fails every frame, and the present retried every frame (views released, containing output looked up, depth buffer rebuilt; 40-95 a second, 234,204 in one ONS-LEAK-1 run). The detour adds one test to the enter branch: GetForegroundWindow() must be the game window (0x155D020, 0x4E24F0), and a background run (OPFOR_BACKGROUND_WINDOW) never enters."
 convention = "mid-function in 0x9EEA30 (esi = renderer, bl = DICE's enter decision; eax/ecx/edx scratch, ecx set to esi on DICE's enter path); jmp in, push/ret out; the replaced bytes hold one rel8 branch (je 0x9EEBD1), re-implemented in the stub, not copied"
-preserve = "every register and esp as DICE leaves them on each path (pushad/popad around the call; popad keeps the flags of test al,al); bl == 0 goes to 0x9EEBD1 exactly as DICE's je; bl != 0 with the game in the foreground goes on at 0x9EEB9B with ecx = esi as DICE's mov; bl != 0 not in the foreground goes to 0x9EEBD1 (a frame in which DICE decided not to enter). No jump in 0x9EEA30 targets 0x9EEB96-0x9EEB9A (ONS-FOCUS-1 disassembly). The leave branch (0x9EEB6A), the mode-change path (0x9EEADC-0x9EEB65, one 0x9E1150 call per mode change with the state +0x184 already holds) and the frame pacing are DICE's."
+preserve = "every register and esp as DICE leaves them on each path (pushad/popad around the call; popad keeps the flags of test al,al); bl == 0 goes to 0x9EEBD1 exactly as DICE's je; bl != 0 with the game in the foreground goes on at 0x9EEB9B with ecx = esi as DICE's mov; bl != 0 not in the foreground goes to 0x9EEBD1 (a frame in which DICE decided not to enter). No jump in 0x9EEA30 targets 0x9EEB96-0x9EEB9A (ONS-FOCUS-1 disassembly). The leave branch (0x9EEB6A), the mode-change path (0x9EEADC-0x9EEB65, two 0x9E1150 calls per mode change: windowed (push 0 at 0x9EEAE7, call 0x9EEAF2), then the state +0x184 already holds (0x9EEB5F / 0x9EEB65)) and the frame pacing are DICE's."
 callers = "1: 0x9EEA30 runs once per presented frame on the window's thread (it returns early on any other thread, 0x9EEAAE); no call, jump or pointer into 0x9EEB95-0x9EEB9A elsewhere"
 gate = "always (every era: the renderer is shared); a byte mismatch is logged and DICE's branch stays"
 rules = [
   "MOD-HOOK-1",
   "MOD-BFO-1",
 ]
-code = "crates/opfor-host/src/fullscreen_focus.rs:35"
+code = "crates/opfor-host/src/fullscreen_focus.rs:37"
 opfor = "absent"
 root_cause = "engine"
 verdict = "keep"
