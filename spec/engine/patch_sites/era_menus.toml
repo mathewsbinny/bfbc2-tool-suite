@@ -603,3 +603,38 @@ issues = []
 added = "2026-11-26 68d3323 (initial Rust workspace; no round named)"
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md#era-pacific-hud_rank_slot"
+
+[[site]]
+id = "era.bfbc1_minimap.mode_dispatch"
+address = 0x00933146
+length = 10
+kind = "detour"
+family = "era-menus"
+status = "applied"
+pending = "BC1-MMAP-B (2026-12-17, v3 scope): installed by bfo's bc1-mmap-b branch (crates/opfor-host/src/bfbc1_minimap.rs), listed in its PENDING_SUITE; that branch is not on main (BFBC1 is v3). Vendor it (and drop it from PENDING_SUITE) once it lands"
+era = "bfbc1"
+function = 0x009330C0
+at_start = false
+dc0 = "confirmed"
+original = "8B 06 2B C3 0F 84 F2 00 00 00"
+patch = "E9 <rel32 to the mode-dispatch entry> + 5 x 90; the entry logs the HUD minimap mode once per match, may force mode 1 under [debug] bfbc1_minimap_3d, then branches as the replaced `sub eax, ebx; je 0x00933242` (mode 0) or continues at 0x00933150"
+purpose = "BFBC1's HUD minimap uses DICE's PC 2D MinimapTexture (mode 0); the detour reports the engine's choice and keeps the 3D scene (mode 1) as a debug switch (BC1-MMAP-B, option b)."
+convention = "mid-function in the HUD minimap set-up 0x009330C0, right after the mode store (0x0093313C / 0x00933144); esi = the minimap object, ebx = 0"
+preserve = "the replaced `mov eax, [esi]; sub eax, ebx; je` is re-implemented with its flags; the je's rel32 target 0x00933242 is re-encoded. yes."
+callers = "1: the HUD minimap set-up, once per match"
+gate = "BFBC1 era only"
+rules = [
+  "UI3D-MMAP-1",
+]
+code = "crates/opfor-host/src/bfbc1_minimap.rs:20"
+opfor = "absent"
+root_cause = "data"
+converter_fix = "era_parity wrote minimapTexture.dbx in level-00 with entry flags 0 (deleted marker); bc1-mmap-b makes the 8 partitions live"
+verdict = "keep"
+confidence = "medium"
+issues = [
+  "Not on bfo main: v3 (BFBC1) scope since the user's 2026-12-17 release ruling.",
+]
+added = "2026-12-17 BC1-MMAP-B (bfo bc1-mmap-b 36e4654)"
+audited = "2026-12-17 BC1-MMAP-WHITE (static); bytes re-read by MERGE-T8"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/era-menus.md"

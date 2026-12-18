@@ -4711,7 +4711,6 @@ length = 10
 kind = "guard"
 family = "levelfix"
 status = "applied"
-pending = "EXIT-CRASH-FIX (2026-12-17): installed again in every era by bfo's exit-crash-fix branch, listed in its PENDING_SUITE; vendor it (and drop it from PENDING_SUITE) once that branch is on main"
 era = "all"
 function = 0x00AF82B0
 function_size = 13
@@ -4742,6 +4741,7 @@ changed = [
   "2026-12-01 bfo 2ce86a9: retired with the obsolete BFBC1 level-fix guards (HK-R2 / HK-R4 / HK-R5 / HK-R7)",
   "2026-12-07 BOT-MODES-2 (bfo 2502a1d, bot stack only): back for every era, BFBC2 MP_005 / MP_005SR with bots crashed here at level unload (HOST-15)",
   "2026-12-17 EXIT-CRASH-FIX: on bfo main for every era, verdict keep; root cause from EXIT-CRASH-RE (a bot spawn that faulted in the soldier constructor 0x006C4040 before the human's team join)",
+  "2026-12-17 MERGE-T8: vendored (bfo merge-t8 carries EXIT-CRASH-FIX / EXIT-CRASH-FIX-2); its pending note and bfo's PENDING_SUITE entry dropped",
 ]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_af82b0_guard"
@@ -4753,7 +4753,6 @@ length = 8
 kind = "guard"
 family = "levelfix"
 status = "applied"
-pending = "EXIT-CRASH-FIX (2026-12-17): installed in every era by bfo's exit-crash-fix branch, listed in its PENDING_SUITE; vendor it (and drop it from PENDING_SUITE) once that branch is on main"
 era = "all"
 function = 0x006C46A0
 at_start = false
@@ -4778,7 +4777,9 @@ issues = [
   "A seatbelt behind the spawn gate: with the gate its exit hit count must be 0; a hit means a soldier was half-built again (read the host log's SpawnFaulted line).",
 ]
 added = "2026-12-17 EXIT-CRASH-FIX (bfo exit-crash-fix): every bot session whose first spawn wave faulted crashed here at quit (EXIT-CRASH-RE: 34 of 34 live-train 5-7 crash sessions, every era)"
-changed = []
+changed = [
+  "2026-12-17 MERGE-T8: vendored (bfo merge-t8 carries EXIT-CRASH-FIX / EXIT-CRASH-FIX-2); its pending note and bfo's PENDING_SUITE entry dropped",
+]
 audited = "2026-12-17 EXIT-CRASH-RE (static disassembly of 0x006C46A0..0x006C49D2, 0x006C4040, 0x006A6B90, 0x006A0140)"
 trail = "battlefield-opfor:docs/dev/reference/host-patches/levelfix-vo.md#lf-vo-sp_6c47fc_guard"
 
