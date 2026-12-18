@@ -13915,6 +13915,23 @@
 "version": ""
 },
 {
+"category": "host",
+"code": "ONS-LEAK-1",
+"contention": false,
+"date": "2026-12-18",
+"decided": false,
+"depends": [],
+"id": "ons-leak-1",
+"lane": "done",
+"note": "VS-ONS-0's Onslaught memory leak is DICE engine behaviour in every era, not Onslaught content: a game started while another program holds the foreground is active (0x155D024) but never reaches fullscreen, so the present 0x9EEA30 retries fullscreen every frame, and each retry's containing-output lookup 0x9E07F0 leaks at least one 12,808-byte DXGI output (never releases rejects, AddRefs the kept output on top of EnumOutputs' reference). 1-2 MB/s in ONS_MP_008 and BFBC2 MP_008 alike. bfo output_ref.rs detours 0x9E07F0 with the same walk and balanced references; [debug] dxgi_output_probe counts DXGI calls by caller. Live: ONS_MP_002 behind another window, 69,367 lookups, flat (0.006 MB/s). No converter change. Review REVIEW-LEAK1: 0 blockers. Suite: patch-site record core.output_ref.find_output. Follow-up F2 (gate DICE's per-frame fullscreen retry on the real foreground) waits for a ruling.",
+"onRoadmap": true,
+"repo": "bfo · suite",
+"score": null,
+"tags": [],
+"title": "No DXGI output leak when the game starts behind another window: DICE's containing-output lookup 0x9E07F0 replaced with balanced references (every era)",
+"version": ""
+},
+{
 "category": "onslaught",
 "code": "ONS-M1",
 "contention": false,
