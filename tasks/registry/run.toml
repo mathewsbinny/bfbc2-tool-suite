@@ -29,20 +29,3 @@ parent = "hk-1211"
 links = ["HK-1211"]
 body = "Fast-forward the local main checkouts (bfo was 195 behind; causeway, xenolith) and refresh bfo's untracked utility/bc2tools.exe; delete merged branches in all 5 repositories, keeping every branch a live-queue package uses; check play1, bc1fix1 and gold1 against main and keep only what is still relevant."
 source = "the user's housekeeping queue, 2026-12-11"
-
-[[task]]
-id = "ons-focus-1"
-code = "ONS-FOCUS-1"
-title = "Fullscreen retry only with the game in the foreground: the present 0x9EEA30 stops retrying SetFullscreenState every frame while the game sits behind another window (every era)"
-lane = "run"
-repos = ["bfo", "suite"]
-category = "host"
-raised = "2026-12-18"
-started = "2026-12-18"
-owner = "ons-focus-1"
-links = ["ONS-LEAK-1", "LIVE-BG-1"]
-body = "ONS-LEAK-1's follow-up F2, ruled by the user on 2026-12-18: retry fullscreen only when the game window really has the focus. The present 0x9EEA30 enters fullscreen when renderer +0x184 is 0, the active flag 0x155D024 is set and settings +0x35 asks for it; a game started behind another program still gets WM_ACTIVATE(WA_ACTIVE), so SetFullscreenState failed and the retry (views released, output lookup, depth-buffer rebuild) ran 40-95 times a second. bfo fullscreen_focus.rs detours the enter branch at 0x9EEB95: the retry also needs GetForegroundWindow() to be the game window 0x155D020, and never runs in a background run. Leave branch and mode-change path unchanged. Suite: patch-site record core.fullscreen_focus.enter_retry. Needs the independent review (patch site) before merge; a focused fullscreen alt-tab check is a user playtest item."
-source = "_rounds/ons-focus-1/results.json"
-decisions = [
-    { date = "2026-12-18", by = "the user", source = "coordinator session, 2026-12-18", choice = "retry fullscreen only when the game window actually has the focus; stock behaviour when focused unchanged" },
-]
