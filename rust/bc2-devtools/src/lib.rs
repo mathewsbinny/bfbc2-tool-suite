@@ -3,7 +3,9 @@
 //!
 //! - [`tasks`]: `bc2tools tasks`, the task registry's generator and checks (was `tasks/build.py`);
 //! - [`spec`]: `bc2tools spec`, the specification's rule index and citation check (was `spec/trace.py`);
-//! - [`testrun`]: `bc2tools test`, the tiered test runner (was `run_tests.py`), for what still exists.
+//! - [`testrun`]: `bc2tools test`, the tiered test runner (was `run_tests.py`), for what still exists;
+//! - [`patch_sites`]: `bc2tools patch-sites --rust`, the patch-site table as battlefield-opfor's vendored Rust module
+//!   (was `spec/probes/patch_sites.py --rust`; round CODE-BUGS1).
 //!
 //! The outputs are the Python's byte for byte on the same inputs (`rust/BENCHMARKS.md` "TOOLS-RS1"), except that
 //! the commands they name are the new ones (`bc2tools tasks ...` for `python tasks\build.py ...`).
@@ -24,6 +26,7 @@
     reason = "ports of three Python scripts: their names, string building and hour sums kept close to the original"
 )]
 
+pub mod patch_sites;
 pub mod spec;
 pub mod tasks;
 pub mod testrun;

@@ -1,0 +1,552 @@
+# The patch-site table: level-fix sites battlefield-opfor's host applies that round HK0 never audited (spec/engine/module.md MOD-SITE-1;
+# checked by bc2tools patch-sites --check). Recorded by round PATCH-TABLE-SYNC (2026-12-12) from bfo's source and its vendored
+# patch_sites.rs (bfo 2ce86a9 added 20 of them by hand, 7fce269 one); their bytes and functions are bfo's, not yet checked against
+# the exe or DC0 (MOD-SITE-2 / MOD-SITE-3).
+
+[[site]]
+id = "lf.vo.sp_459530_guard"
+address = 0x00459530
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00459530
+at_start = true
+original = "8B 44 24 04 8B 10"
+purpose = "Null/low-ptr deref guard on `0x00459530` (`mov eax, [esp+4]; mov edx, [eax]` -> tail-calls `0x00449810` with `edx = 0`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:28"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+  "Supersedes lf.vo.res_proxy_load (same address).",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_5d20d4_guard"
+address = 0x005D20D4
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x005D2080
+at_start = false
+original = "8B 06 8B 48 0C 83 C4 08"
+purpose = "Entity mesh/lod null `[esi]` deref guard (`0x005D20D4`: `mov eax, [esi]; mov ecx, [eax+0xc]; add esp, 8` -> `0x005D2102`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:35"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+  "Supersedes lf.render.mesh_model_res_null (same address).",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_state_table_guard"
+address = 0x0079C150
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x0079C120
+at_start = false
+original = "8B 86 D0 03 00 00"
+purpose = "ClientSoldierEntity empty anim-state table guard (`0x0079C150`: `edi == 0` -> skip to `0x0079C1E0`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:165"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_89ddf2_guard"
+address = 0x0089DDF2
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x0089DD80
+at_start = false
+original = "8B 56 7C 8B 4A 0C"
+purpose = "Entity `[esi+0x7c]` / `eax` null deref guard (`0x0089DDF2`: `mov edx, [esi+0x7c]; mov ecx, [edx+0xc]` -> `0x0089DE59`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:44"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_8a4292_guard"
+address = 0x008A4292
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x008A4240
+at_start = false
+original = "8B 42 08 8A 4C 88 10"
+purpose = "Entity `[edx+8]` null array guard (`0x008A4292`: `mov eax, [edx+8]; mov cl, [eax+ecx*4+0x10]` -> `0x008A42C6`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:58"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.render_tex_slot_guard"
+address = 0x009A00E4
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x009A0080
+at_start = false
+original = "F6 81 C5 03 00 00 10"
+purpose = "Renderer unbound engine-texture slot null guard (`0x009A00E4`: `test byte ptr [ecx+0x3c5], 0x10` -> `[eax+0x38]`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:83"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.render_9a12c0_guard"
+address = 0x009A12C0
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x009A12C0
+at_start = true
+original = "8B 41 30 8B 08 8B 14 88"
+purpose = "Renderer state-stack popState empty/null guard (`0x009A12C0`, paired with `0x00A13FCE` skip)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:37"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.render_target_resize_guard"
+address = 0x009C10A0
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x009C10A0
+at_start = true
+original = "8B 44 24 04 56 8B F1"
+purpose = "RenderTarget::resize(w, h) null-this guard (`0x009C10A0`, `ret 8`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:76"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.render_cmd_submit_guard"
+address = 0x009CBEE0
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x009CBEE0
+at_start = true
+original = "83 79 14 40 56"
+purpose = "Render command-buffer submit null-arg0 guard (`0x009CBEE0`, `ret 8`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:62"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.ps_tex_bind"
+address = 0x009F494B
+length = 10
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "all"
+function = 0x009F4780
+at_start = false
+original = "8B 54 81 40 8B 86 78 07 00 00"
+purpose = "Direct Dx11Renderer::setPixelShaderTexture SRV bind guard (`0x009F494B`: `mov edx, [ecx + eax*4 + 0x40]; mov eax, [esi + 0x778]` before direct `PSSetShaderResources` at `0x009F496B`, used by shadow cascade / lighting binds that bypass `PS_BIND`)."
+gate = "always (levelfix::render::install, every era)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:28"
+opfor = "absent"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 7fce269 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.render_a073e7_guard"
+address = 0x00A073E7
+length = 10
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00A073E0
+at_start = false
+original = "8B 45 04 80 B8 DF 00 00 00 00"
+purpose = "Renderer `[ebp+4]` null guard (`0x00A073E7`: `mov eax, [ebp+4]; cmp byte ptr [eax+0xdf], 0`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:44"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.render.render_a13fce_guard"
+address = 0x00A13FCE
+length = 8
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00A13C20
+at_start = false
+original = "8B 4D 08 E8 2A 19 17 00"
+purpose = "Renderer null `[ebp+8]` state-cache guard at `0x00A13FCE` (skips lock/get/unlock/bind block -> `0x00A14000`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:51"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_refcount_inc_guard"
+address = 0x00A326DC
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00A32670
+at_start = false
+original = "8B C6 B9 01 00 00 00"
+purpose = "Null refcount increment guard (`0x00A326DC`: `mov eax, esi; mov ecx, 1; lock xadd [eax], ecx`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:156"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_b85900_guard"
+address = 0x00B85900
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B85900
+at_start = true
+original = "56 8B F1 6A 00"
+purpose = "guard at 0x00B85900"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/render.rs:53"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_b85920_guard"
+address = 0x00B85920
+length = 9
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00B85920
+at_start = true
+original = "C6 41 04 00 B9 80 93 87 01"
+purpose = "Symmetric unlock null-this guard on `0x00B85920` (`mov byte ptr [ecx+4], 0; mov ecx, 0x1879380; jmp 0x508f80`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:100"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_bb15d2_guard"
+address = 0x00BB15D2
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00BB11D6
+at_start = false
+original = "8B 4D 70 8B 01"
+purpose = "Renderer post-pass `[ebp+0x70]` null guard (`0x00BB15D2`: `mov ecx, [ebp+0x70]; mov eax, [ecx]` -> `0x00BB160C`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:107"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_bb19ed_guard"
+address = 0x00BB19ED
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00BB11D6
+at_start = false
+original = "8B 4F 70 8B 11"
+purpose = "Renderer post-pass `[edi+0x70]` null guard #2 (`0x00BB19ED`: `mov ecx, [edi+0x70]; mov edx, [ecx]` -> `0x00BB1A04`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:116"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_bb48d0_guard"
+address = 0x00BB48D0
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00BB48D0
+at_start = true
+original = "55 8B EC 83 E4 F0"
+purpose = "Null-this lookup guard on `0x00BB48D0` (called between `0x00B85900` lock and `0x00B85920` unlock)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:125"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_bb5830_guard"
+address = 0x00BB5830
+length = 6
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00BB5830
+at_start = true
+original = "55 8B EC 83 E4 F0"
+purpose = "Null-this lookup guard on `0x00BB5830` (2-arg twin of `0x00BB48D0`, `ret 8`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:132"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_f495b0_guard"
+address = 0x00F495B0
+length = 5
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00F495B0
+at_start = true
+original = "80 7C 24 04 00"
+purpose = "Audio/VO `0x00F495B0` invalid-this SEH guard (`cmp byte ptr [esp+4], 0; movss xmm0, [ecx+4]`, `ret 4`)"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:143"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"
+
+[[site]]
+id = "lf.vo.sp_loop_recursion_guard"
+address = 0x00F5A440
+length = 7
+kind = "guard"
+family = "levelfix"
+status = "applied"
+era = "bfbc1"
+function = 0x00F5A380
+at_start = false
+original = "8B 4E 14 80 79 1A 00"
+purpose = "guard at 0x00F5A440"
+gate = "era: bfbc1 (levelfix install returns unless the start mode is BFBC1)"
+rules = [
+  "MOD-FIX-2",
+]
+code = "crates/opfor-host/src/levelfix/vo.rs:147"
+opfor = "absent (OPFOR C++ has no BFBC1 / console-port guards)"
+verdict = "keep"
+confidence = "low"
+issues = [
+  "Not audited: recorded from bfo's source by PATCH-TABLE-SYNC; DC0 function, callers, root cause and converter fix still to read.",
+]
+added = "2026-12-01 bfo 2ce86a9 (by hand in bfo's vendored patch_sites.rs; no suite record until PATCH-TABLE-SYNC)"
+audited = "not audited (PATCH-TABLE-SYNC 2026-12-12 recorded it from bfo's source)"

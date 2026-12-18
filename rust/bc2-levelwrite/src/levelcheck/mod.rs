@@ -89,7 +89,7 @@ pub struct Finding {
     /// The address the game stops at, when it crashes (`0x006EFCA4`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub crash_at: Option<String>,
-    /// The patch sites of OPFOR's host that guard the crash for the level's era (`lf.vo.ref_obj_bp2 at 0x006EFCA1
+    /// The patch sites of OPFOR's host that guard the crash for the level's era (`lf.render.render_param_guard at 0x0098BD66
     /// (bfbc1)`): an unpatched game still crashes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub guarded_by: Vec<String>,
