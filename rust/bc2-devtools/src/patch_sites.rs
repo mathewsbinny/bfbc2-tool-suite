@@ -585,9 +585,10 @@ fn check_overlaps(records: &[(String, toml::Table)], r: &mut Report) {
 /// The two lists of a vendored `patch_sites.rs` (as `--rust` writes it, before or after rustfmt).
 ///
 /// # Errors
-/// A file with no `SITES` or no `OTHER_APPLIED` list.
+/// A file with no `SITES` or no `OTHER_APPLIED` list, or a byte or address that is not a hex number.
 pub fn parse_vendored(text: &str) -> Result<Lists, String> {
-    let hex = |s: &str| i64::from_str_radix(&s.replace('_', ""), 16).unwrap_or(-1);
+    // review R4-2: a malformed number is a parse error, not a value that only shows up later as "other bytes"
+    let hex = |s: &str| i64::from_str_radix(&s.replace('_', ""), 16).map_err(|e| format!("bad hex number {s:?}: {e}"));
     let (sites, other) = text
         .split_once("pub const OTHER_APPLIED")
         .ok_or("no OTHER_APPLIED list")?;
@@ -598,24 +599,28 @@ pub fn parse_vendored(text: &str) -> Result<Lists, String> {
         r#"Site\s*\{\s*id:\s*"([^"]+)",\s*address:\s*0x([0-9A-Fa-f_]+),\s*original:\s*&\[([^\]]*)\],\s*function:\s*0x([0-9A-Fa-f_]+),?\s*\}"#,
     );
     let other_re = re(r#"\(\s*"([^"]+)",\s*0x([0-9A-Fa-f_]+),?\s*\)"#);
-    let with = site_re
-        .captures_iter(sites)
-        .map(|c| Entry {
+    let mut with = Vec::new();
+    for c in site_re.captures_iter(sites) {
+        let original = cap(&c, 3)
+            .split(',')
+            .map(str::trim)
+            .filter(|b| !b.is_empty())
+            .map(|b| {
+                u8::from_str_radix(b.trim_start_matches("0x"), 16)
+                    .map_err(|e| format!("{}: bad byte {b:?}: {e}", cap(&c, 1)))
+            })
+            .collect::<Result<Vec<u8>, String>>()?;
+        with.push(Entry {
             id: cap(&c, 1).to_owned(),
-            address: hex(cap(&c, 2)),
-            original: cap(&c, 3)
-                .split(',')
-                .map(str::trim)
-                .filter(|b| !b.is_empty())
-                .map(|b| u8::from_str_radix(b.trim_start_matches("0x"), 16).unwrap_or(0))
-                .collect(),
-            function: hex(cap(&c, 4)),
-        })
-        .collect();
-    let other = other_re
-        .captures_iter(other)
-        .map(|c| (cap(&c, 1).to_owned(), hex(cap(&c, 2))))
-        .collect();
+            address: hex(cap(&c, 2))?,
+            original,
+            function: hex(cap(&c, 4))?,
+        });
+    }
+    let mut other = Vec::new();
+    for c in other_re.captures_iter(other) {
+        other.push((cap(&c, 1).to_owned(), hex(cap(&c, 2))?));
+    }
     Ok((with, other))
 }
 
@@ -1033,6 +1038,17 @@ pub const OTHER_APPLIED: &[(&str, usize)] = &[
 
     // spec: MOD-SITE-4
     #[test]
+    fn a_malformed_byte_or_address_is_a_parse_error() {
+        let good = "pub const SITES: &[Site] = &[\n    Site { id: \"a\", address: 0x00401000, original: &[0x55, 0x8B], \
+                    function: 0x00401000 },\n];\npub const OTHER_APPLIED: &[(&str, usize)] = &[\n    (\"b\", 0x00402000),\n];\n";
+        assert!(parse_vendored(good).is_ok());
+        let bad_byte = good.replace("0x8B]", "0xZZ]");
+        assert!(parse_vendored(&bad_byte).unwrap_err().contains("bad byte"));
+        let bad_addr = good.replace("0x00402000", "0x0040200000000000000000");
+        assert!(parse_vendored(&bad_addr).unwrap_err().contains("bad hex"));
+    }
+
+    #[test]
     fn the_vendored_module_must_be_the_table_s() {
         let (_d, sites) = table();
         // as written, and as rustfmt lays it out (one field per line, underscores kept out)
@@ -1153,7 +1169,8 @@ audited = "t"
             ("length = 2", "length = 3", "length 3 but 2 original bytes"),
             (
                 "purpose = \"p\"\nrules = [\"R-1\"]\nverdict = \"keep\"",
-                "purpose = \"FUN_00401000\"\nrules = [\"R-1\"]\nverdict = \"keep\"",
+                // a decompiler's auto-generated type name (neutral fixture: no function address)
+                "purpose = \"reads an undefined4\"\nrules = [\"R-1\"]\nverdict = \"keep\"",
                 "auto-name",
             ),
             ("era = \"all\"\nfunction", "era = \"ww3\"\nfunction", "era \"ww3\""),

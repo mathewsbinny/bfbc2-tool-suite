@@ -978,7 +978,9 @@ opfor = "src/dll/probes.cpp:101 (kProbes table)"
 needed = "no for play; a research aid"
 verdict = "dev-only"
 confidence = "high"
-issues = []
+issues = [
+  "The bots' applied detour bots.nemesis.server_level_load (host_core.toml, EXIT-CRASH-FIX-2) holds the same 6 bytes since 2026-12-17: a probe here would have to chain behind it.",
+]
 audited = "2026-11-27 HK0"
 trail = "retired: battlefield-opfor:docs/engine/host-patching/opfor-only.md#opfor-probes-ai_server_level_load"
 
