@@ -617,11 +617,11 @@ pub fn parse_vendored(text: &str) -> Result<Lists, String> {
             function: hex(cap(&c, 4))?,
         });
     }
-    let mut other = Vec::new();
+    let mut others = Vec::new();
     for c in other_re.captures_iter(other) {
-        other.push((cap(&c, 1).to_owned(), hex(cap(&c, 2))?));
+        others.push((cap(&c, 1).to_owned(), hex(cap(&c, 2))?));
     }
-    Ok((with, other))
+    Ok((with, others))
 }
 
 /// The table against battlefield-opfor's vendored module: every entry the same, in the same order. Each difference
