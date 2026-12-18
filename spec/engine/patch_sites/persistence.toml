@@ -111,8 +111,50 @@ issues = [
   "save_stats walks the stats map (+0xA0 first node, +0x9C anchor, node +0x10 name, +0x14 value) with no fault containment (OPFOR: SEH around ReadStatsRaw).",
 ]
 added = "2026-11-26 68d3323 (initial Rust workspace)"
+changed = [
+  "2026-12-17 ROUND-END-STATS: in a multiplayer session a hand-over only feeds the round ledger (deltas per DICE value kind, a falling counter is a reset); stats.txt is written once per round by pers.persistence.round_over (or on quit), no longer at every finalize (a finalize also follows a redeploy: 0x84F2E0)",
+]
 audited = "2026-11-27 HK0"
 trail = "battlefield-opfor:docs/dev/reference/host-patches/persistence.md#pers-persistence-listener_commit_slot"
+
+[[site]]
+id = "pers.persistence.round_over"
+address = 0x0086FAD0
+length = 6
+kind = "detour"
+family = "persistence"
+status = "applied"
+era = "all"
+function = 0x0086FAD0
+function_size = 615
+function_name = "Scoring::RoundOver"
+at_start = true
+dc0 = "confirmed"
+original = "81 EC FC 00 00 00"
+patch = "E9 <rel32 to detour_round_over> + 1 x 90 (trampoline: the sub esp,0FCh verbatim, no relative operand)"
+purpose = "The round's end where DICE ends it: after the original (its finalize 0x84CB90 at 0x86FCF6 hands the local stats object over), a multiplayer session folds the round into the career and writes stats.txt once, ends the Onslaught clock and tells the bots (level generation, roster). Replaces saving at every stats finalize, which also fires after a redeploy (ROUND-END-STATS)."
+convention = "thiscall(ecx = scoring object, 2 stack args winning team i32, flag byte) ret 8; the detour is fastcall(scoring, edx, winning_team, flag) with callee cleanup: matches"
+preserve = "yes: the original runs first with the same arguments; nothing is returned"
+callers = "1: the scoring object's message handler 0x870070 (call at 0x870F21), for its event type 0x18 (jump table 0x8711FC entry 24 -> 0x870E57, logged as \"RoundOver\" with WinningTeam / WinningTeamCount / Side); 0x870070 is not a DC0 function (DC0 shows no caller)"
+gate = "always installed with the persistence hooks (a prologue mismatch is logged and stats are then saved on quit only); acts only in a multiplayer session; a second call within 5 s is logged and ignored"
+rules = [
+  "MOD-PERS-1",
+  "PERS-SAVE-2",
+  "PERS-SCORE-1",
+  "MOD-HOOK-1",
+]
+code = "crates/opfor-host/src/persistence.rs:836"
+opfor = "absent (OPFOR saved through the commit slot at every finalize)"
+root_cause = "n/a"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "A crash mid-round loses that round's stats (nothing is folded before RoundOver or quit).",
+  "Onslaught's RoundOver path is not yet verified live.",
+]
+added = "2026-12-17 ROUND-END-STATS (bfo round-end-stats ad47eed..34e5ab2; independent reviews REVIEW-ROUND-END-STATS, REVIEW-RES2)"
+audited = "2026-12-18 MERGE-RES (prologue read against BFBC2Game.exe 795745 by the round's pending-site test; caller and jump-table entry from the private decompile notes)"
+trail = "battlefield-opfor:docs/dev/explanation/engine/persistence.md"
 
 [[site]]
 id = "pers.profile.client_send_join"
