@@ -1000,3 +1000,40 @@ issues = [
 added = "2026-12-17 BOT-RUSH-1 (bfo bot-rush-1 723d499)"
 audited = "2026-12-17 BOT-MODES-RUSH-0 (static); bytes re-read by MERGE-T8"
 trail = "battlefield-opfor:docs/dev/reference/bots.md"
+
+[[site]]
+id = "core.output_ref.find_output"
+address = 0x009E07F0
+length = 5
+kind = "detour"
+family = "host-core"
+status = "applied"
+era = "all"
+function = 0x009E07F0
+function_size = 304
+function_name = "FindContainingOutput"
+at_start = true
+dc0 = "confirmed"
+original = "83 EC 70 53 56"
+patch = "E9 <rel32 to find_output_entry>; the original is never called (its trampoline is unused)"
+purpose = "The D3D11 renderer's containing-output lookup without leaked DXGI outputs (ONS-LEAK-1). DICE's lookup never releases the outputs that do not hold the window centre and AddRefs the kept one on top of EnumOutputs' reference: at least one 12,808-byte DXGI output leaks per call. The present 0x9EEA30 calls it every frame while the window counts as active (0x155D024) but fullscreen fails (SetFullscreenState at 0x9D801E), i.e. when the game started behind another window: 1-2 MB/s until the 32-bit process ran out of memory. The replacement keeps DICE's walk and result with balanced references."
+convention = "thiscall(ecx = D3D11 renderer), no stack args, plain ret, result in al; the naked entry passes ecx and the return address to an extern C function (eax is the result register): matches"
+preserve = "the same output kept at renderer +0x74 (adapter +0x70, window +0x160, EnumOutputs vt+0x1C, GetDesc vt+0x1C, DesktopCoordinates desc+0x40, centre truncated toward zero, half-open test, fallback output 0, 0 only when output 0 is DXGI_ERROR_NOT_FOUND); +0x74 holds exactly one reference, released by the next lookup or the destructor 0x9F4070. The previous output is released only when a new one replaces it, so +0x74 is never left null by an enumeration error (0x9E0920 and 0x9F72F0 dereference it unchecked)."
+callers = "4, all ignore al: 0x9E0FE8 (swap-chain create), 0x9EEB00 (present: mode/resize path), 0x9EEBA9 (present: the per-frame fullscreen retry), 0x9FBF30 (renderer init); no other call, jump or pointer to 0x9E07F0 in the image (REVIEW-LEAK1)"
+gate = "always (every era: the renderer is shared); a prologue mismatch is logged and DICE's lookup stays"
+rules = [
+  "MOD-HOOK-1",
+  "MOD-BFO-1",
+]
+code = "crates/opfor-host/src/output_ref.rs:31"
+opfor = "absent"
+root_cause = "engine"
+verdict = "keep"
+confidence = "high"
+issues = [
+  "DICE's per-frame fullscreen retry (SetFullscreenState and a depth-buffer rebuild every frame while the game runs behind another window) still runs; it no longer leaks. Gating it on the real foreground is a separate ruling (F2).",
+  "The unused trampoline install_detour allocates is kept (one allocation per process).",
+]
+added = "2026-12-18 ONS-LEAK-1 (bfo ons-leak-1; independent review REVIEW-LEAK1)"
+audited = "2026-12-18 REVIEW-LEAK1 (0x9E07F0-0x9E091F and its four call sites disassembled from the ONS-LEAK-1 dump; prologue read against BFBC2Game.exe 795745 by bfo's pending-site test)"
+trail = "battlefield-opfor:docs/dev/reference/host-patches/host-core.md#core-output_ref-find_output"
