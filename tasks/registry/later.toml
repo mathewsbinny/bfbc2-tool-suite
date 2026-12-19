@@ -691,7 +691,7 @@ repos = ["bfo"]
 category = "onslaught"
 tags = ["onslaught", "baseline"]
 raised = "2026-12-04"
-depends = ["ons-faithful", "nav-07"]
+depends = ["ons-faithful"]
 score = { d = 3, t = 3, h = 8.0 }
 needs_slot = true
 est_h = 2.0
@@ -700,6 +700,8 @@ scope = "Setup offers Onslaught without the DLC once NAV-07 lands, labelled as t
 source = "ONS-PORT-04 + the user's answers (2026-12-04)"
 decisions = [
     { date = "2026-12-04", by = "the user", source = "the user, answering the ONS-PORT-04 questions (2026-12-04)", choice = "without the DLC, ONS_MP_002's Mark V becomes BFBC2's PBL at the same spawns, labelled as a stand-in" },
+    { date = "2026-12-19", by = "the user", source = "the user, in conversation (2026-12-19) on the Linux files and a no-Xbox pipeline", choice = "Setup builds Onslaught three ways: the Xbox world (Xbox data + PC install) is the default; the Linux server files path stays optional for players who have them; a nemesis + causeway version from the PC install alone is the fallback for players who cannot source the files" },
+    { date = "2026-12-19", by = "the user", source = "the user, in conversation (2026-12-19)", choice = "the fallback edition's enemies are nemesis bots on causeway navmeshes (no Xbox .hpd without the files); DICE's own AI stays untouched wherever the Xbox path is used" },
 ]
 
 [[task]]

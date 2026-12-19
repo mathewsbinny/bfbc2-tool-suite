@@ -14144,8 +14144,7 @@
 "date": "2026-12-04",
 "decided": true,
 "depends": [
-"ons-faithful",
-"nav-07"
+"ons-faithful"
 ],
 "id": "ons-port-06",
 "lane": "later",
