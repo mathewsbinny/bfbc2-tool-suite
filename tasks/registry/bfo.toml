@@ -10,7 +10,7 @@ raised = "2026-11-12"
 renamed_from = ["AIRRAID"]
 kb = ["docs/dev/reference/bf1943-as-shipped.md"]
 score = { d = 5, t = 5, h = 90.0 }
-est_h = 11.2
+est_h = 2.8
 body = "OPFOR's branch ww2/air-raid (reference only, kept in _archive/opfor-legacy's bundle and mirror.git at 99db092; 34 ahead / 176 behind, last 2026-11-15, never run in a human game; the _rounds/airraid copy is gone). Audit 2026-12-04: its DLL half (airraid.cpp / airraid_rules.h, about 840 lines) is already ported to bfo's crates/opfor-host/src/eras/airraid.rs (class registration, the 0x90A920 minimap hook, bunker auto-fire) and extended there; its data half (Python: air_raid.py, minimap_icons.py, the bf1943_vehicles / material_grid / wake_level / wake_install changes, about 1,000 lines) exists nowhere in bfo or xenolith, so nothing today puts the raid into the levels. The branch's research/AIR_RAID_SPEC.md (570 lines) is the useful part: addresses and BF1943 behaviour. Repair stations and Air Superiority / Coral Sea were done 2026-11-14 (the ROADMAP line is stale). 2026-12-01 (bfo 848f7b5): opfor-host eras/airraid.rs now tracks live HudVehicleTrackerData & ScorePartComponentData instances and audits ScaleIconSizeDist. Still open: full host round with BFBC-M4 entity factory, Guadalcanal / Iwo Jima raid bunkers, live proof. BF1943 port gap G3 (from BFBC-G) AUD-BF43 (2026-12-04): mitchell_bomber, sally_bomber, cockpit_bombingraid_us and airraiddummy are in BF1943's Xbox databases and in no PC level (not converted); their own Xbox entries are translated with the air raid (shader-100 ruling)."
 source = "TR0; ROADMAP On hold; memory pacific-war-queue-order, air-raid-exact-fidelity; OPFOR git ww2/air-raid 99db092; PACIFIC_GAP_ANALYSIS G3; OPFOR git 85b4a81; PACIFIC_GAP_ANALYSIS roadmap 1"
 decisions = [
@@ -34,7 +34,7 @@ parent = "ctr1"
 depends = ["lv4"]
 renamed_from = ["CV11c"]
 score = { d = 4, t = 3, h = 4.0 }
-est_h = 0.7
+est_h = 0.2
 body = "Coral Sea plane-death crash: fault-report decode (needs the live repro first). CT1 impact: broken; when: after LIVE-CT1; 2 tracker items; groups: coral-sea-crash, hut-c7-live."
 source = "TK1 (2026-11-28) from _rounds/ct1/triage.json"
 
@@ -49,7 +49,7 @@ tags = ["bfbc1", "shaders", "formats"]
 raised = "2026-11-28"
 renamed_from = ["HK-R1-R7"]
 score = { d = 4, t = 5, h = 48.0 }
-est_h = 1.5
+est_h = 0.4
 body = "R1 character physics, R2 AI settings, R3 Havok packfiles, R4 ANT animation, R5 BFBC1 reference closure (~100), R6 shader-database staging, R7 stock-map AI data; a guard goes when L3 shows zero hits. 2026-12-01/02 (bfo 2ce86a9, 753b270, 73af5ab + xenolith 29beb18/5cea8b6/4e35ecd/cf7d1ea): retired 251 obsolete guards (BFBC1 292 -> 41, BF1943 39 -> 15, BFBC2/Vietnam 12; 15/15 BFBC1 + 4/4 BF1943 levels live-boot verified; havok.rs 53->1, vo.rs 151->18, net.rs 31->0, trie.rs 25->4, ui.rs 4->1+probe). DC0 decomp root-cause map of remaining 25 BFBC1-only active guards recorded in guard-retirement-manifest.md: VisualTerrain/WorldRenderer ShaderStateCache cluster (8 guards: Mutex::lock/unlock 0xB85900/0xB85920, ShaderStateCache::get 0xBB48D0/0xBB5830, VisualTerrain::drawTiles 0xA13FCE, TerrainStreamingTree::renderNode 0xA073E7, WorldRenderer::buildRenderPasses 0xBB15D2/0xBB19ED), BFBC1 ShaderParameterBlock binding cluster (6 guards: 0x98BD66/9A00E4/9A12C0/9C10A0/9C28A9/9CBEE0), and 11 SP cutscene/AI/refcount edge guards. Remaining 25 require full Frostbite 1.0 -> 1.5 terrain ShaderStateCache + ShaderParameterBlock synthesis in xenolith. Absorbs TASKS 'Triage the 272 BFBC1 guards'. Note 2026-12-07: round WRS-RE (read-only, _rounds/wrs-re/results.json) corrected the WorldRenderSettings field table: DynamicCubemapFilterMode is read on PC at 0x00BDCAA0 (confirmed, not 'effect unproven'), XenonFastHdrColorScale is Xbox-only (compiled out on PC), ShadowmapMinScreenArea is never read on any build. Details under BC1-HOST-01."
 source = "TR0; HK0 report sections 3 and 5; KB TASKS; memory three-repo-plan"
 
@@ -63,7 +63,7 @@ category = "menus"
 raised = "2026-11-27"
 renamed_from = ["HUB0-HUB5"]
 score = { d = 5, t = 5, h = 90.0 }
-est_h = 15.0
+est_h = 3.8
 body = "HUB0 static (with UI0), HUB1 mutable router (UI6a), HUB2 superset registration (UI6b), HUB3 hub v0 via host overlay, HUB4 APT hub movie, HUB5 grafted Back buttons."
 scope = "battlefield-opfor phase (the user, 2026-11-27; research round XBM0, its report `_rounds/xbm0/REPORT.md`, kept outside the repos): the in-engine 4-blade hub in OPFOR.exe's style (battlefield-opfor `opfor-launcher` `ui_hub()`), leading to every game's own menu and back - **HUB0** static (part of UI0): the front-end bundle's lifetime and reload trigger, digests for the +0xC3F20 patch ranges (S - M); **HUB1** (UI6a) a mutable router, era hooks always installed and gated at run time, the era codes aligned, a host-only hub era (M); **HUB2** (UI6b) superset bundle registration, the bundle-name thunk, a front-end reload with no level, a hidden soft-restart fallback (M); **HUB3** (UI5 v0) the hub drawn by the host overlay, `opforEnterMode`, back by remapping each game's own quit (BF1943 `quit`, BFBC2 `quitgame`) and a chord for BFBC1 (S - M); **HUB4** (UI5 v1) an APT hub movie from OPFOR's own art, own class names, aptcheck-gated (M - L); **HUB5** grafted Back buttons, append-only and verified against the pristine movie (S per game)"
 source = "TR0; ROADMAP Queued HUB0 - HUB5"
@@ -81,7 +81,7 @@ parent = "lv0-lv4"
 depends = ["fix5"]
 renamed_from = ["LV4"]
 score = { d = 3, t = 3, h = 3.0 }
-est_h = 0.5
+est_h = 0.1
 body = "Combined approved live verification session series in dependency order under the live protocol (all L-*/LT-*/LX-* steps). Absorbs LIVE-CT1 (12-item CT1 checklist: horns, VO, repair pads, gear, kit bags, signs, skies, HUDs, menus) and LIVE-RUNS (Wireshark DNS/Winsock offline traffic audit and Gunrack live scene verification)."
 source = "TK1 (2026-11-28) from _rounds/xbm1/track.json"
 
@@ -96,7 +96,7 @@ raised = "2026-11-27"
 depends = ["ui0-ui3", "xbm2"]
 renamed_from = ["QM"]
 score = { d = 3, t = 3, h = 3.0 }
-est_h = 0.3
+est_h = 0.1
 body = "From the LV decision to keep quick match; new-screen work (MC0 option 3) once UI1 / UI3 exist."
 source = "TR0; memory console-menu-offline-ruling; session; TK1: XBM-T0 track"
 
@@ -111,7 +111,7 @@ tags = ["v1-bots"]
 raised = "2026-10-26"
 renamed_from = ["STOCKMP-NEXT"]
 score = { d = 4, t = 4, h = 16.0 }
-est_h = 1.6
+est_h = 0.4
 body = "Next layers of battlefield-opfor's multiplayer bots, now Nemesis simulated players (virtual ServerPlayers on player input): Conquest re-targeting on capture, squads, vehicles and patrols as Nemesis behaviour; BOTS-SCOREBOARD (named bots on both teams' scoreboards) and BOTS-KITS (randomised 4-class MP kits) follow from the players being real ServerPlayers; BOTS-BREACH becomes causeway's part-tagged tile rebuild (CW5 / CW13). BOTS-COMMAND (native AI order injection) is obsolete. The stock-MP Kynapse layers retire with NavKit once causeway replaces it (NAV-02; the user's ruling of 2026-12-04). User 2026-12-04, v1 bot bar: bots play every game mode, use every vehicle, achieve objectives, and issue and follow commands dynamically; refinement and polish are medium term. This task is part of that v1 bar. BOTS-SCOREBOARD progress (round BOT-NAMES, 2026-12-07, _rounds/bot-names/results.json; bfo bot-names 27b322a, unmerged): bots showed blank names on the Tab scoreboard because the rows print the player's OnlineIdentity (player+0x18), which only the human join sets; opfor-host now sets each bot's identity (id 0, roster name) through the game's setter 0x531F00 after create_player, logs a read-back and repairs it every ~60 s. Live package live-queue/bot-names.json rides LIVE-TRAIN-5. Left: the console HUD scoreboards (BF1943 / BFBC1 top5Scores / localScores) may need their own round; bots still score 0 (BOT-SCO)."
 source = "STOCK_MP_AI_PLAN 13.4"
 decisions = [
