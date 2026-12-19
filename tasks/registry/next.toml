@@ -1871,6 +1871,19 @@ scope = "Record, from the files bfo's pipelines read today, the exact version of
 source = "user ruling 2026-12-04 (coordinator session)"
 
 [[task]]
+id = "suite-cw-pin-3"
+code = "SUITE-CW-PIN-3"
+title = "bc2-causeway pins causeway fdae05d (BOT-PERF-2, navmesh-5); infantry jumps 0.95 m, no class prone"
+lane = "next"
+repos = ["suite", "bfo"]
+category = "navai"
+raised = "2026-12-18"
+started = "2026-12-18"
+links = ["SUITE-CW-PIN-2", "BOT-PERF-2"]
+body = "Round SUITE-CW-PIN2 (_rounds/suite-cw-pin2/results.json): rust/bc2-causeway pins causeway fdae05d (was bb625f4; baker tags navmesh-5 hpa-1 cache-3 water-1 tact-1). agent_classes gives the foot class jump_mm 950 (the soldier's JumpStateData.JumpHeight, INFANTRY_JUMP_MM) and leaves CLASS_PRONE clear on every class (BFBC2 has no prone). Stock bakes and bfo's meadow fixture rebaked at navmesh-5; bfo repins SUITE_CAUSEWAY_REV so its contract skew guard passes."
+source = "_rounds/bot-perf-2/results.json suite_followup"
+
+[[task]]
 id = "tool-11"
 code = "TOOL-11"
 title = "The editor's and levelwrite's export reader see only bfo's engine folder, not its modules: read the same layered view the game does"

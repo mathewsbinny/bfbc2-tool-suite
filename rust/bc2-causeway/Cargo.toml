@@ -28,9 +28,9 @@ parallel = ["causeway-build/parallel"]
 
 [dependencies]
 # causeway, by git revision (its own nemesis dependency resolves by git too); a local checkout: README.md
-causeway-format = { git = "https://github.com/mathewsbinny/causeway", rev = "bb625f4606321f987513f6b0a1e818c27fe3c3d9" }
-causeway-build = { git = "https://github.com/mathewsbinny/causeway", rev = "bb625f4606321f987513f6b0a1e818c27fe3c3d9" }
-causeway-runtime = { git = "https://github.com/mathewsbinny/causeway", rev = "bb625f4606321f987513f6b0a1e818c27fe3c3d9" }
+causeway-format = { git = "https://github.com/mathewsbinny/causeway", rev = "fdae05d8e542515850d0025128f60e80a37b893b" }
+causeway-build = { git = "https://github.com/mathewsbinny/causeway", rev = "fdae05d8e542515850d0025128f60e80a37b893b" }
+causeway-runtime = { git = "https://github.com/mathewsbinny/causeway", rev = "fdae05d8e542515850d0025128f60e80a37b893b" }
 # the suite's readers (their exact dependency versions come from the suite's workspace)
 bc2-formats = { path = "../bc2-formats" }
 bc2-scene = { path = "../bc2-scene" }

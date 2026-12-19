@@ -352,10 +352,18 @@ fn kind_class(k: VehicleKind) -> u16 {
     }
 }
 
+/// How high a BFBC2 soldier's jump lifts the feet, mm: the soldier's `JumpStateData.JumpHeight`, 0.95 m (round
+/// BOT-PERF-2; `MP_012GR`'s ~0.9 m low walls at objectives 0 and 3).
+pub const INFANTRY_JUMP_MM: u32 = 950;
+
 /// The agent classes and their bake settings. Infantry's radius, height, step and slope and the heavy vehicles'
 /// radius and height are DICE's `PathfindingSettings` (KYG-PAR-2: 0.4 / 1.9 / 0.28 / 40 and 2.5 / 4); the rest are
 /// estimates until causeway's vehicle rounds measure them in game. Cell sizes follow CW0's decisions (infantry 0.2 m,
 /// ground vehicles 0.6 m). `origin` is the scene box's corner, millimetres, Z up.
+///
+/// Infantry jumps [`INFANTRY_JUMP_MM`] (the bake places jump links over low walls). No class sets
+/// `causeway_format::common::CLASS_PRONE`: BFBC2 soldiers cannot lie prone, so floors with prone-only clearance are
+/// not walkable (round BOT-PERF-2, `MP_012GR` objective 0's crawlspace).
 #[must_use]
 pub fn agent_classes(origin: [i32; 3], with_planes: bool) -> Vec<AgentClass> {
     let c = |name: &str, id: u16, domain: Domain, v: [u32; 10], tile: u16| {
@@ -375,6 +383,9 @@ pub fn agent_classes(origin: [i32; 3], with_planes: bool) -> Vec<AgentClass> {
             tile_cells: tile,
             layer: id,
             origin_mm: origin,
+            // CLASS_PRONE clear for every class: the Bad Company games have no prone.
+            flags: 0,
+            jump_mm: if domain == Domain::Foot { INFANTRY_JUMP_MM } else { 0 },
             ..AgentClass::default()
         }
         .with_name(name)
@@ -1463,5 +1474,19 @@ mod tests {
         ];
         assert!((yaw(&m) - std::f32::consts::FRAC_PI_2).abs() < 1e-6);
         assert_eq!(yaw(&IDENTITY), 0.0);
+    }
+
+    #[test]
+    fn infantry_jumps_and_no_class_goes_prone() {
+        let classes = agent_classes([0, 0, 0], true);
+        let inf = classes.iter().find(|c| c.id == class::INFANTRY).unwrap();
+        assert_eq!(inf.jump_mm, 950);
+        assert_eq!(INFANTRY_JUMP_MM, 950);
+        for c in &classes {
+            assert_eq!(c.flags & causeway_format::common::CLASS_PRONE, 0, "{}", c.name_str());
+            if c.domain != Domain::Foot as u8 {
+                assert_eq!(c.jump_mm, 0, "{}", c.name_str());
+            }
+        }
     }
 }

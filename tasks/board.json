@@ -20613,6 +20613,23 @@
 "version": "unreleased"
 },
 {
+"category": "navai",
+"code": "SUITE-CW-PIN-3",
+"contention": false,
+"date": "2026-12-18",
+"decided": false,
+"depends": [],
+"id": "suite-cw-pin-3",
+"lane": "next",
+"note": "Round SUITE-CW-PIN2 (_rounds/suite-cw-pin2/results.json): rust/bc2-causeway pins causeway fdae05d (was bb625f4; baker tags navmesh-5 hpa-1 cache-3 water-1 tact-1). agent_classes gives the foot class jump_mm 950 (the soldier's JumpStateData.JumpHeight, INFANTRY_JUMP_MM) and leaves CLASS_PRONE clear on every class (BFBC2 has no prone). Stock bakes and bfo's meadow fixture rebaked at navmesh-5; bfo repins SUITE_CAUSEWAY_REV so its contract skew guard passes.",
+"onRoadmap": true,
+"repo": "suite · bfo",
+"score": null,
+"tags": [],
+"title": "bc2-causeway pins causeway fdae05d (BOT-PERF-2, navmesh-5); infantry jumps 0.95 m, no class prone",
+"version": ""
+},
+{
 "category": "tooling",
 "code": "SUITE-M1-M4",
 "contention": false,
